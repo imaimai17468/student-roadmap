@@ -47,6 +47,9 @@
     // Restates the exact tsrs version vite-plus depends on, so the pin check
     // can compare the two.
     "tsrs",
+    // Run as `bunx cf` for the Cloudflare operations no `void` command
+    // covers, so no import names it.
+    "cf",
   ],
   "rules": {
     // The rule predicts that a production install omitting devDependencies
