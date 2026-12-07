@@ -1,0 +1,264 @@
+import { describe, expect, it } from "vite-plus/test";
+import type { Point } from "./graph.ts";
+import {
+  MAX_SCALE,
+  MIN_SCALE,
+  READABLE_PIXELS_PER_UNIT,
+  WIDE_SCREEN,
+} from "./map.tuning.ts";
+import type { KeyCommand, View } from "./viewport.ts";
+import {
+  applyKeyCommand,
+  applyPinch,
+  centerOn,
+  clientToViewBox,
+  detailAnchor,
+  FIT_VIEW,
+  focusView,
+  initialView,
+  keyCommand,
+  panBy,
+  pinchOf,
+  viewBoxToGraph,
+  wheelFactor,
+  zoomAt,
+} from "./viewport.ts";
+
+const viewBox = { height: 1000, width: 2000, x: -1000, y: -500 };
+
+const rounded = (view: View | Point) =>
+  Object.fromEntries(
+    Object.entries(view).map(([key, value]) => [
+      key,
+      Math.round(value * 1000) / 1000,
+    ])
+  );
+
+describe(zoomAt, () => {
+  it("should keep the graph point under the anchor when zooming in", () => {
+    const anchor = { x: 100, y: 50 };
+    const view = { scale: 1, x: 10, y: 20 };
+    expect(
+      rounded(viewBoxToGraph(zoomAt(view, 2, anchor), anchor))
+    ).toStrictEqual(rounded(viewBoxToGraph(view, anchor)));
+  });
+
+  it.each([
+    ["in past the largest scale", 100, MAX_SCALE],
+    ["out past the smallest scale", 0.01, MIN_SCALE],
+  ])("should stop at the limit when zooming %s", (_label, factor, limit) => {
+    expect(zoomAt(FIT_VIEW, factor, { x: 0, y: 0 }).scale).toBe(limit);
+  });
+});
+
+describe(panBy, () => {
+  it("should move by the delta and keep the scale when panning", () => {
+    expect(panBy({ scale: 2, x: 1, y: 2 }, { x: 3, y: -4 })).toStrictEqual({
+      scale: 2,
+      x: 4,
+      y: -2,
+    });
+  });
+});
+
+describe(centerOn, () => {
+  it("should draw the target at the anchor when centring", () => {
+    expect(centerOn(2, { x: 10, y: 5 }, { x: 100, y: 50 })).toStrictEqual({
+      scale: 2,
+      x: 80,
+      y: 40,
+    });
+  });
+});
+
+describe(clientToViewBox, () => {
+  it.each([
+    [
+      "the top-left corner of a box letterboxed top and bottom",
+      { height: 400, left: 10, top: 20, width: 400 },
+      { x: 10, y: 120 },
+      { x: -1000, y: -500 },
+    ],
+    [
+      "the middle of a box letterboxed top and bottom",
+      { height: 400, left: 10, top: 20, width: 400 },
+      { x: 210, y: 220 },
+      { x: 0, y: 0 },
+    ],
+    [
+      "the top-left corner of a box letterboxed left and right",
+      { height: 100, left: 30, top: 5, width: 600 },
+      { x: 230, y: 5 },
+      { x: -1000, y: -500 },
+    ],
+  ])(
+    "%s maps to its point in the viewBox",
+    (_label, rect, client, expected) => {
+      expect(clientToViewBox(client, viewBox, rect)).toStrictEqual(expected);
+    }
+  );
+});
+
+describe(initialView, () => {
+  it("should show the whole graph when it is readable with room to spare", () => {
+    expect(
+      initialView(viewBox, { height: 1000, width: 2000 }, { x: 0, y: 0 })
+    ).toBe(FIT_VIEW);
+  });
+
+  it("should show the whole graph when it is just readable at full size", () => {
+    expect(
+      initialView(
+        viewBox,
+        {
+          height: 1000 * READABLE_PIXELS_PER_UNIT,
+          width: 2000 * READABLE_PIXELS_PER_UNIT,
+        },
+        { x: 0, y: 0 }
+      )
+    ).toBe(FIT_VIEW);
+  });
+
+  it("should zoom in on the focus when the screen is too small to read the whole graph", () => {
+    expect(
+      rounded(
+        initialView(viewBox, { height: 844, width: 390 }, { x: 10, y: 20 })
+      )
+    ).toStrictEqual({ scale: 3.179, x: -31.795, y: -63.59 });
+  });
+});
+
+describe(detailAnchor, () => {
+  it("should aim left of the side panel when the screen is wide", () => {
+    expect(
+      detailAnchor({ height: 800, left: 0, top: 0, width: 1000 })
+    ).toStrictEqual({ x: 292, y: 400 });
+  });
+
+  it("should aim left of the side panel when the screen is just wide enough", () => {
+    expect(
+      detailAnchor({ height: 800, left: 4, top: 6, width: WIDE_SCREEN })
+    ).toStrictEqual({ x: 4 + (WIDE_SCREEN - 416) / 2, y: 406 });
+  });
+
+  it("should aim above the bottom sheet when the screen is narrow", () => {
+    expect(
+      rounded(
+        detailAnchor({ height: 800, left: 5, top: 10, width: WIDE_SCREEN - 1 })
+      )
+    ).toStrictEqual({ x: 388.5, y: 190 });
+  });
+});
+
+describe(focusView, () => {
+  it("should keep a readable scale when bringing the target to the anchor", () => {
+    expect(
+      focusView(
+        { scale: 2, x: 0, y: 0 },
+        { x: 10, y: 10 },
+        { x: 1000, y: 500 },
+        viewBox,
+        { height: 1000, left: 0, top: 0, width: 2000 }
+      )
+    ).toStrictEqual({ scale: 2, x: -20, y: -20 });
+  });
+
+  it("should zoom in to a readable scale when the view is too far out", () => {
+    expect(
+      rounded(
+        focusView(
+          { scale: 1, x: 3, y: 4 },
+          { x: 10, y: 20 },
+          { x: 0, y: 0 },
+          viewBox,
+          {
+            height: 500,
+            left: 0,
+            top: 0,
+            width: 1000,
+          }
+        )
+      )
+    ).toStrictEqual({ scale: 1.24, x: -1012.4, y: -524.8 });
+  });
+});
+
+describe(keyCommand, () => {
+  it.each([
+    ["ArrowUp", { delta: { x: 0, y: 80 }, kind: "pan" }],
+    ["ArrowDown", { delta: { x: 0, y: -80 }, kind: "pan" }],
+    ["ArrowLeft", { delta: { x: 80, y: 0 }, kind: "pan" }],
+    ["ArrowRight", { delta: { x: -80, y: 0 }, kind: "pan" }],
+    ["+", { factor: 1.25, kind: "zoom" }],
+    ["=", { factor: 1.25, kind: "zoom" }],
+    ["-", { factor: 0.8, kind: "zoom" }],
+    ["0", { kind: "fit" }],
+    ["a", { kind: "none" }],
+  ])("%s maps to its command", (key, command) => {
+    expect(keyCommand(key)).toStrictEqual(command);
+  });
+});
+
+describe(applyKeyCommand, () => {
+  const view = { scale: 2, x: 5, y: 5 };
+  const center = { x: 0, y: 0 };
+
+  const cases: readonly (readonly [string, KeyCommand, View])[] = [
+    [
+      "a pan moves the view",
+      { delta: { x: 1, y: 2 }, kind: "pan" },
+      { scale: 2, x: 6, y: 7 },
+    ],
+    [
+      "a zoom scales around the centre",
+      { factor: 2, kind: "zoom" },
+      { scale: 4, x: 10, y: 10 },
+    ],
+    ["fit returns to the whole graph", { kind: "fit" }, FIT_VIEW],
+    ["no command leaves the view alone", { kind: "none" }, view],
+  ];
+
+  it.each(cases)("%s", (_label, command, expected) => {
+    expect(applyKeyCommand(view, command, center)).toStrictEqual(expected);
+  });
+});
+
+describe(wheelFactor, () => {
+  it.each([
+    ["turned away zooms in", -400, Math.E],
+    ["turned back zooms out", 400, 1 / Math.E],
+  ])("%s", (_label, deltaY, factor) => {
+    expect(wheelFactor(deltaY)).toBeCloseTo(factor);
+  });
+});
+
+describe(pinchOf, () => {
+  it("should measure the centre and the distance when two fingers touch", () => {
+    expect(pinchOf({ x: 2, y: 4 }, { x: 8, y: 12 })).toStrictEqual({
+      center: { x: 5, y: 8 },
+      distance: 10,
+    });
+  });
+});
+
+describe(applyPinch, () => {
+  it("should zoom by the change in distance and follow the centre when two fingers move", () => {
+    expect(
+      applyPinch(
+        FIT_VIEW,
+        pinchOf({ x: 0, y: 2 }, { x: 10, y: 2 }),
+        pinchOf({ x: 0, y: 5 }, { x: 20, y: 5 })
+      )
+    ).toStrictEqual({ scale: 2, x: 0, y: 1 });
+  });
+
+  it("should not divide by zero when the fingers started on one spot", () => {
+    expect(
+      applyPinch(
+        FIT_VIEW,
+        pinchOf({ x: 0, y: 0 }, { x: 0, y: 0 }),
+        pinchOf({ x: 0, y: 0 }, { x: 2, y: 0 })
+      ).scale
+    ).toBe(2);
+  });
+});

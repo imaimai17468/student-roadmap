@@ -52,11 +52,10 @@ A test helper sits in a `testing/` directory beside the modules it serves, and `
 
 - `src/pages/_components/root-layout.tsx`: delete the `useShared` import and the `const { currentUser } = useShared();` line, and render `<Header />` without props. Nothing shares data any more, because `02.current-user.ts` was the middleware that called `c.set("shared", …)` and declared its type.
 - `src/pages/_components/header.tsx`: delete the `user` prop, the `UserWithEmail` and `AuthNavigation` imports, and the `<AuthNavigation user={user} />` element.
-- `src/features/home/home.content.ts` describes the stack in Japanese. Remove the rows for auth, data and file storage from `SPECS`, D1 and R2 from the Workers row's detail, and the Better Auth, Cloudflare D1 and Cloudflare R2 entries from `LINKS`. `home-page.tsx` beside it ends with a sentence pointing at `docs/DATABASE_SETUP.md`, which step 6 deletes: drop that clause.
 - `void.config.ts`'s `head.meta` description says the template wires Void's auth, D1 and R2. Rewrite it, and leave the rest of the file as it is.
 - `src/vite-env.d.ts` declares `VITE_GOOGLE_SIGN_IN` on `ImportMetaEnv`, which only `src/features/login/` reads. Delete it with its doc comment, and delete `ImportMetaEnv` with it where no member is left.
 
-The residual grep in step 8 misses the header's `user` prop, `void.config.ts`'s description and the Japanese rows of `SPECS`, because none of them holds one of its literals.
+The residual grep in step 8 misses the header's `user` prop, `void.config.ts`'s description, because none of them holds one of its literals.
 
 ## 3. Fix the config that names the deleted files
 

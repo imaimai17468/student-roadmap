@@ -1,0 +1,125 @@
+[data-map-canvas] {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+[data-map-canvas][data-dragging="true"] {
+  cursor: grabbing;
+}
+
+[data-map-edge] {
+  fill: none;
+  stroke: var(--map-line);
+  stroke-width: 2;
+  transition: opacity 160ms ease-out;
+}
+
+[data-map-edge="related"] {
+  stroke-dasharray: 6 7;
+  stroke-width: 1.5;
+}
+
+[data-map-edge][data-active="true"] {
+  stroke: var(--foreground);
+  stroke-width: 3;
+}
+
+[data-map-edge][data-dimmed="true"] {
+  opacity: 0.12;
+}
+
+[data-map-arrow] {
+  fill: var(--map-line);
+}
+
+[data-map-node] {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 160ms ease-out;
+}
+
+[data-map-node][data-dimmed="true"] {
+  opacity: 0.2;
+}
+
+[data-map-part="box"],
+[data-map-part="mark"] {
+  fill: var(--card);
+  stroke: var(--node-color);
+  stroke-width: 2;
+}
+
+[data-map-node][data-status="doing"] [data-map-part="box"] {
+  fill: color-mix(in oklch, var(--node-color) 12%, var(--card));
+}
+
+[data-map-node][data-status="done"] [data-map-part="box"] {
+  fill: color-mix(in oklch, var(--node-color) 30%, var(--card));
+}
+
+[data-map-node][data-selected="true"] [data-map-part="box"] {
+  stroke-width: 4.5;
+}
+
+[data-map-part="focus"] {
+  fill: none;
+  stroke: var(--ring);
+  stroke-width: 3;
+  opacity: 0;
+}
+
+[data-map-node]:focus-visible [data-map-part="focus"] {
+  opacity: 1;
+}
+
+[data-map-part="label"] {
+  fill: var(--card-foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+[data-map-node][data-category="start"] [data-map-part="box"] {
+  fill: var(--node-color);
+}
+
+[data-map-node][data-category="start"] [data-map-part="label"] {
+  fill: var(--map-surface);
+}
+
+[data-map-part="mark-fill"] {
+  fill: var(--node-color);
+}
+
+[data-map-part="check"] {
+  fill: none;
+  stroke: var(--card);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-map-node]:not([data-selected="true"]):hover [data-map-part="box"] {
+    stroke-width: 3.5;
+  }
+}
+
+[data-category="start"] {
+  --node-color: var(--category-start);
+}
+[data-category="tech"] {
+  --node-color: var(--category-tech);
+}
+[data-category="communication"] {
+  --node-color: var(--category-communication);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-map-edge],
+  [data-map-node] {
+    transition: none;
+  }
+}

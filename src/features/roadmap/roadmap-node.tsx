@@ -1,0 +1,102 @@
+import type { ReactNode } from "react";
+import type { PlacedNode } from "./graph.ts";
+import { labelLines } from "./graph.ts";
+import { NODE_SIZE } from "./map.tuning.ts";
+import type { Status } from "./progress.ts";
+import { STATUS_LABELS } from "./roadmap-ui.content.ts";
+
+const LABEL_CHARS = 10;
+
+const LINE_HEIGHT = 19;
+const MARK_X = -NODE_SIZE.width / 2 + 20;
+const LABEL_X = MARK_X + 18;
+
+/**
+ * The mark at a node's left edge, which tells the three statuses apart by
+ * shape as well as by fill: an empty ring, a half-filled ring, and a filled
+ * circle with a check.
+ */
+const STATUS_MARKS = {
+  doing: (
+    <>
+      <circle data-map-part="mark" r="8" />
+      <path data-map-part="mark-fill" d="M 0 -8 A 8 8 0 0 1 0 8 Z" />
+    </>
+  ),
+  done: (
+    <>
+      <circle data-map-part="mark-fill" r="9" />
+      <path data-map-part="check" d="M -4 0.5 L -1.2 3.4 L 4.2 -2.8" />
+    </>
+  ),
+  todo: <circle data-map-part="mark" r="8" />,
+} satisfies Record<Status, ReactNode>;
+
+export interface RoadmapNodeProps {
+  readonly isDimmed: boolean;
+  readonly isSelected: boolean;
+  readonly onSelect: (id: string) => void;
+  readonly placed: PlacedNode;
+  readonly status: Status;
+  readonly trackLabel: string;
+}
+
+export const RoadmapNode = ({
+  isDimmed,
+  isSelected,
+  onSelect,
+  placed,
+  status,
+  trackLabel,
+}: RoadmapNodeProps) => {
+  const { node } = placed;
+  const lines = labelLines(node.title, LABEL_CHARS);
+  return (
+    <a
+      aria-label={`${node.title}（${trackLabel}・${STATUS_LABELS[status]}）`}
+      aria-current={isSelected}
+      data-map-node=""
+      data-category={node.category}
+      data-dimmed={isDimmed}
+      data-node-id={node.id}
+      data-selected={isSelected}
+      data-status={status}
+      href={`#${node.id}`}
+      onClick={(event) => {
+        event.preventDefault();
+        onSelect(node.id);
+      }}
+    >
+      <g transform={`translate(${placed.x.toFixed(1)} ${placed.y.toFixed(1)})`}>
+        <rect
+          data-map-part="focus"
+          height={NODE_SIZE.height + 12}
+          rx="20"
+          width={NODE_SIZE.width + 12}
+          x={-NODE_SIZE.width / 2 - 6}
+          y={-NODE_SIZE.height / 2 - 6}
+        />
+        <rect
+          data-map-part="box"
+          height={NODE_SIZE.height}
+          rx="14"
+          width={NODE_SIZE.width}
+          x={-NODE_SIZE.width / 2}
+          y={-NODE_SIZE.height / 2}
+        />
+        <g transform={`translate(${MARK_X} 0)`}>{STATUS_MARKS[status]}</g>
+        <text data-map-part="label" x={LABEL_X}>
+          {lines.map((line, index) => (
+            <tspan
+              key={line}
+              x={LABEL_X}
+              y={(index - (lines.length - 1) / 2) * LINE_HEIGHT + 5}
+            >
+              {line}
+            </tspan>
+          ))}
+        </text>
+      </g>
+    </a>
+  );
+};

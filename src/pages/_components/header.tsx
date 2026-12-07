@@ -10,7 +10,7 @@ export const Header = ({ user }: { readonly user: UserWithEmail | null }) => (
         href="/"
         className="-mx-2 inline-flex min-h-11 min-w-0 items-center truncate rounded-md px-2 text-base font-medium tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:text-lg"
       >
-        imaimai-front-templete
+        学生生活ロードマップ
       </Link>
       <div className="flex shrink-0 items-center gap-3">
         <ModeToggle />

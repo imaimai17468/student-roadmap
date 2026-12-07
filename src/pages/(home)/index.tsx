@@ -1,1 +1,3 @@
-export { HomePage as default } from "@/features/home/home-page.tsx";
+export { RoadmapPage as default } from "@/features/roadmap/roadmap-page.tsx";
+
+export const layout = "fullscreen";

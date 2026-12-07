@@ -23,7 +23,7 @@ export const ROUTES: readonly Route[] = [
   {
     headers: EXPECTED_DOCUMENT_HEADERS,
     location: null,
-    marker: "docs/FORKING.md",
+    marker: "学生生活ロードマップの全体図",
     method: "GET",
     path: "/",
     status: 200,

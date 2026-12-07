@@ -651,12 +651,6 @@ export default defineConfig({
       rules: { "rules/prefer-non-unknown-decode": "off" },
     },
     {
-      files: ["src/features/home/code-block.tsx"],
-      rules: {
-        "jsx-a11y/no-noninteractive-tabindex": ["error", { tags: ["section"] }],
-      },
-    },
-    {
       files: ["**/*.{test,spec}.{ts,tsx,js,jsx}"],
       rules: {
         "vitest/max-expects": ["error", { max: 1 }],

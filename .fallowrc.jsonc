@@ -8,6 +8,7 @@
   "entry": [
     "src/pages/**/index.{tsx,server.ts}",
     "src/pages/**/layout.tsx",
+    "src/pages/**/_layouts/*.tsx",
     "src/pages/**/_not-found.tsx",
     "src/routes/**/*.ts",
     "src/middleware/*.ts",
