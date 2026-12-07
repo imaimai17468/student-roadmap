@@ -22,8 +22,9 @@ describe(mutationTargets, () => {
       "a test under .github",
       ".github/scripts/mutation-gate/mutation-gate.test.ts",
     ],
-    ["page copy", "src/features/home/home.content.ts"],
-    ["a component", "src/features/home/home-page.tsx"],
+    ["page copy", "src/features/roadmap/roadmap.content.ts"],
+    ["drawing numbers picked by eye", "src/features/roadmap/map.tuning.ts"],
+    ["a component", "src/features/roadmap/roadmap-page.tsx"],
     ["what the smoke run expects", "scripts/smoke/smoke.expected.ts"],
     ["the Worker's secret declarations", "src/env.ts"],
     ["a page's server file", "src/pages/profile/index.server.ts"],
@@ -45,6 +46,15 @@ describe(mutateCommand, () => {
     "src/shared/lib/utils.test.ts",
     "db/schema.ts",
   ];
+
+  it("should leave out a sibling directory sharing the name's prefix when the command names a directory", () => {
+    expect(
+      mutateCommand(
+        ["src/shared/lib"],
+        [...TRACKED, "src/shared/library/extra.ts"]
+      )
+    ).toStrictEqual({ args: ["run", "src/shared/lib/utils.ts"], kind: "run" });
+  });
 
   it("should mutate every mutated tracked file when the command names none", () => {
     expect(mutateCommand([], TRACKED)).toStrictEqual({
