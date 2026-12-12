@@ -69,7 +69,7 @@ const burst = (
 });
 
 describe(celebrationOf, () => {
-  it("should grow every line from the item and unlock only what nothing else still holds when a lesson finishes it", () => {
+  it("should grow every line from the item and unlock only what nothing else still holds when the item becomes done", () => {
     expect(celebrationOf(change(), graph)).toStrictEqual(
       burst("start", ["start->a", "start->b", "start->d"], ["a"])
     );
