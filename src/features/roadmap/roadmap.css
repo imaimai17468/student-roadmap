@@ -108,6 +108,55 @@
 }
 
 /*
+ * The detail panel slides in from the edge it sits on, the bottom on a
+ * narrow screen and the right from md up, and leaves the same way, faster
+ * than it came. Switching items keeps it open, so nothing replays. Under
+ * reduced motion it crossfades in place, and a keyboard opens and closes it
+ * at once. `visibility` turns off only once the exit has finished.
+ */
+[data-detail-panel] {
+  transition-property: transform, opacity, visibility;
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+[data-detail-panel="open"] {
+  transition-duration: 300ms, 300ms, 0s;
+}
+
+[data-detail-panel="closed"] {
+  visibility: hidden;
+  transform: translateY(100%);
+  transition-duration: 200ms, 200ms, 0s;
+  transition-delay: 0s, 0s, 200ms;
+}
+
+@media (min-width: 48rem) {
+  [data-detail-panel="closed"] {
+    transform: translateX(100%);
+  }
+}
+
+[data-detail-panel][data-motion="fade"] {
+  transform: none;
+  transition-duration: 200ms, 200ms, 0s;
+  transition-timing-function: ease;
+}
+
+[data-detail-panel="closed"][data-motion="fade"] {
+  opacity: 0;
+}
+
+[data-detail-panel][data-motion="instant"] {
+  transition: none;
+}
+
+/* A closed panel stays in the page, so it gives up the names a lesson takes. */
+[data-detail-panel="closed"] [data-lesson-surface],
+[data-detail-panel="closed"] [data-lesson-title] {
+  view-transition-name: none;
+}
+
+/*
  * Opening a lesson: the panel, cut down to its title, grows to fill the
  * screen, then the title moves to the top left, then the controls and the
  * guide's bubbles come in. Closing plays the same steps in reverse.
@@ -174,4 +223,20 @@
     opacity: 0;
     transform: translateY(8px);
   }
+}
+
+/*
+ * Under reduced motion the page crossfades from the panel to the lesson and
+ * back, so no part keeps a name that would move it.
+ */
+:root[data-lesson-motion="fade"] [data-lesson-surface],
+:root[data-lesson-motion="fade"] [data-lesson-title],
+:root[data-lesson-motion="fade"] [data-lesson-part] {
+  view-transition-name: none;
+}
+
+:root[data-lesson-motion="fade"]::view-transition-old(root),
+:root[data-lesson-motion="fade"]::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease;
 }

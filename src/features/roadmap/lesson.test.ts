@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { InputKind, LessonMotion, LessonStage } from "./lesson.ts";
+import type { LessonStage } from "./lesson.ts";
 import {
   SURFACE_OF_STAGE,
   hasUnsaid,
@@ -8,6 +8,7 @@ import {
   startPosition,
   statusOnLessonStart,
 } from "./lesson.ts";
+import type { InputKind, Motion } from "./motion.ts";
 import type { Status } from "./progress.ts";
 import type { Surface } from "./shortcuts.ts";
 
@@ -56,11 +57,12 @@ describe(statusOnLessonStart, () => {
 });
 
 describe(lessonMotionFor, () => {
-  it.each<readonly [LessonMotion, boolean, boolean, InputKind]>([
-    ["animate", true, false, "pointer"],
+  it.each<readonly [Motion, boolean, boolean, InputKind]>([
+    ["move", true, false, "pointer"],
     ["instant", true, false, "keyboard"],
-    ["instant", true, true, "pointer"],
+    ["fade", true, true, "pointer"],
     ["instant", false, false, "pointer"],
+    ["instant", false, true, "pointer"],
   ])(
     "should %s when view transitions are %s, reduced motion is %s and the input is %s",
     (motion, canTransition, reducesMotion, input) => {

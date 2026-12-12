@@ -1,4 +1,6 @@
 import { Array } from "effect";
+import type { InputKind, Motion } from "./motion.ts";
+import { motionFor } from "./motion.ts";
 import type { Status } from "./progress.ts";
 import type { Surface } from "./shortcuts.ts";
 
@@ -48,24 +50,17 @@ export const statusOnLessonStart = (status: Status): Status => {
   return status;
 };
 
-/** How the page moves between the panel and the lesson. */
-export type LessonMotion = "animate" | "instant";
-
-/** What the reader last used: a key, or a pointer such as a mouse or a finger. */
-export type InputKind = "keyboard" | "pointer";
-
 /**
- * The lesson animates only when a pointer started the move, the browser has
- * view transitions, and the reader has not asked for reduced motion. A move
- * started from the keyboard switches at once, as do the others.
+ * How the page moves between the panel and the lesson: as `motionFor` says
+ * where the browser has view transitions, and at once where it has none.
  */
 export const lessonMotionFor = (
   canTransition: boolean,
   reducesMotion: boolean,
   input: InputKind
-): LessonMotion => {
-  if (canTransition && !reducesMotion && input === "pointer") {
-    return "animate";
+): Motion => {
+  if (canTransition) {
+    return motionFor(reducesMotion, input);
   }
   return "instant";
 };
