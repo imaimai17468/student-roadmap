@@ -13,7 +13,6 @@
   fill: none;
   stroke: var(--map-line);
   stroke-width: 2;
-  transition: opacity 160ms ease-out;
 }
 
 [data-map-edge="related"] {
@@ -26,10 +25,6 @@
   stroke-width: 3;
 }
 
-[data-map-edge][data-dimmed="true"] {
-  opacity: 0.12;
-}
-
 [data-map-arrow] {
   fill: var(--map-line);
 }
@@ -37,11 +32,6 @@
 [data-map-node] {
   cursor: pointer;
   outline: none;
-  transition: opacity 160ms ease-out;
-}
-
-[data-map-node][data-dimmed="true"] {
-  opacity: 0.2;
 }
 
 [data-map-part="box"],
@@ -115,11 +105,4 @@
 }
 [data-category="communication"] {
   --node-color: var(--category-communication);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-map-edge],
-  [data-map-node] {
-    transition: none;
-  }
 }

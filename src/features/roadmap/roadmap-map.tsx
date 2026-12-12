@@ -24,7 +24,6 @@ import {
 import "./roadmap.css";
 
 export interface RoadmapMapProps {
-  readonly dimmed: ReadonlySet<string>;
   readonly layout: GraphLayout;
   readonly onSelect: (id: string) => void;
   readonly onViewChange: Dispatch<SetStateAction<View>>;
@@ -46,7 +45,6 @@ const clientPoint = (event: { clientX: number; clientY: number }): Point => ({
  * the wheel and the keyboard move the view inside it.
  */
 export const RoadmapMap = ({
-  dimmed,
   layout,
   onSelect,
   onViewChange,
@@ -137,9 +135,6 @@ export const RoadmapMap = ({
               data-active={
                 edge.sourceId === selectedId || edge.targetId === selectedId
               }
-              data-dimmed={
-                dimmed.has(edge.sourceId) || dimmed.has(edge.targetId)
-              }
               data-map-edge={edge.kind}
               key={edge.id}
             />
@@ -148,7 +143,6 @@ export const RoadmapMap = ({
         {layout.nodes.map((placed) => (
           <RoadmapNode
             trackLabel={trackLabels.get(placed.node.track) ?? ""}
-            isDimmed={dimmed.has(placed.node.id)}
             isSelected={placed.node.id === selectedId}
             key={placed.node.id}
             onSelect={selectUnlessDragged}

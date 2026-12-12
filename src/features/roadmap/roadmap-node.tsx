@@ -33,7 +33,6 @@ const STATUS_MARKS = {
 } satisfies Record<Status, ReactNode>;
 
 export interface RoadmapNodeProps {
-  readonly isDimmed: boolean;
   readonly isSelected: boolean;
   readonly onSelect: (id: string) => void;
   readonly placed: PlacedNode;
@@ -42,7 +41,6 @@ export interface RoadmapNodeProps {
 }
 
 export const RoadmapNode = ({
-  isDimmed,
   isSelected,
   onSelect,
   placed,
@@ -57,7 +55,6 @@ export const RoadmapNode = ({
       aria-current={isSelected}
       data-map-node=""
       data-category={node.category}
-      data-dimmed={isDimmed}
       data-node-id={node.id}
       data-selected={isSelected}
       data-status={status}

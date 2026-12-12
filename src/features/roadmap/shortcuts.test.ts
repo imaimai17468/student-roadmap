@@ -12,7 +12,6 @@ describe(shortcutFor, () => {
       { kind: "close" },
     ],
     ["another key is typed into a field", "0", true, false, { kind: "none" }],
-    ["slash is pressed", "/", false, false, { kind: "search" }],
     [
       "a map key is pressed",
       "0",

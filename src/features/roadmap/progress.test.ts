@@ -6,7 +6,6 @@ import {
   encodeProgress,
   STATUSES,
   statusOf,
-  summarizeProgress,
   withStatus,
 } from "./progress.ts";
 
@@ -71,19 +70,6 @@ describe(withStatus, () => {
     expect(withStatus(progressOf({ a: "done" }), "a", "todo")).toStrictEqual(
       EMPTY_PROGRESS
     );
-  });
-});
-
-describe(summarizeProgress, () => {
-  it("should count each status over the given items when some are started", () => {
-    expect(
-      summarizeProgress(progressOf({ a: "doing", b: "done", c: "done" }), [
-        "a",
-        "b",
-        "c",
-        "d",
-      ])
-    ).toStrictEqual({ doing: 1, done: 2, total: 4 });
   });
 });
 

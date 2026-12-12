@@ -12,19 +12,10 @@ import { NodeDetail } from "./node-detail.tsx";
 import type { ProgressStorage } from "./progress-store.ts";
 import { createProgressStore } from "./progress-store.ts";
 import type { Status } from "./progress.ts";
-import { EMPTY_PROGRESS, statusOf, summarizeProgress } from "./progress.ts";
+import { EMPTY_PROGRESS, statusOf } from "./progress.ts";
 import { RoadmapMap } from "./roadmap-map.tsx";
-import { RoadmapToolbar } from "./roadmap-toolbar.tsx";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
-import type { NodeFilter } from "./search.ts";
-import {
-  dimmedIds,
-  filterNodes,
-  isFiltering,
-  NO_FILTER,
-  toggleCategory,
-} from "./search.ts";
 import { shortcutFor } from "./shortcuts.ts";
 import type { View } from "./viewport.ts";
 import {
@@ -36,7 +27,6 @@ import {
 } from "./viewport.ts";
 
 const LAYOUT = layoutGraph(NODES, EDGES, TRACKS);
-const TAXONOMY = { categories: CATEGORIES, tracks: TRACKS };
 const ALL_IDS = NODES.map((node) => node.id);
 const NODE_BY_ID = new Map(NODES.map((node) => [node.id, node]));
 const POSITION_BY_ID = new Map(
@@ -46,9 +36,6 @@ const CATEGORY_LABELS = new Map(
   CATEGORIES.map((category) => [category.id, category.label])
 );
 const TRACK_LABELS = new Map(TRACKS.map((track) => [track.id, track.label]));
-const FILTER_CATEGORIES = CATEGORIES.filter(
-  (category) => category.id !== "start"
-);
 const VIEW_CENTER = {
   x: LAYOUT.bounds.x + LAYOUT.bounds.width / 2,
   y: LAYOUT.bounds.y + LAYOUT.bounds.height / 2,
@@ -76,11 +63,9 @@ const isTypingTarget = (target: EventTarget | null): boolean =>
 export const RoadmapPage = () => {
   const [view, setView] = useState<View>(FIT_VIEW);
   const [selectedId, setSelectedId] = useState("");
-  const [filter, setFilter] = useState<NodeFilter>(NO_FILTER);
   const [focusesDetail, setFocusesDetail] = useState(false);
   const lastInput = useRef<"keyboard" | "pointer">("pointer");
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const searchRef = useRef<HTMLInputElement | null>(null);
   const progress = useSyncExternalStore(
     progressStore.subscribe,
     progressStore.getSnapshot,
@@ -88,13 +73,6 @@ export const RoadmapPage = () => {
   );
 
   const selectedNode = NODE_BY_ID.get(selectedId);
-  const results = filterNodes(NODES, TAXONOMY, filter);
-  const dimmed = dimmedIds(
-    NODES,
-    [...results, ...NODES.filter((node) => node.id === selectedId)],
-    isFiltering(filter)
-  );
-
   const select = (id: string) => {
     setSelectedId(id);
     setFocusesDetail(lastInput.current === "keyboard");
@@ -126,9 +104,6 @@ export const RoadmapPage = () => {
     event.preventDefault();
     if (shortcut.kind === "close") {
       close();
-      searchRef.current?.blur();
-    } else if (shortcut.kind === "search") {
-      searchRef.current?.focus();
     } else {
       setView((current) =>
         applyKeyCommand(current, shortcut.command, VIEW_CENTER)
@@ -153,30 +128,10 @@ export const RoadmapPage = () => {
 
   return (
     <div className="relative isolate h-dvh w-full overflow-hidden bg-map-surface">
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex p-3 sm:p-4">
-        <RoadmapToolbar
-          activeCategories={filter.categories}
-          categories={FILTER_CATEGORIES}
-          onQueryChange={(query) => {
-            setFilter((current) => ({ ...current, query }));
-          }}
-          onSelect={select}
-          onToggleCategory={(category) => {
-            setFilter((current) => toggleCategory(current, category));
-          }}
-          query={filter.query}
-          results={results}
-          searchRef={searchRef}
-          showsResults={
-            filter.query.trim() !== "" && selectedNode === undefined
-          }
-          summary={summarizeProgress(progress, ALL_IDS)}
-        />
-      </div>
+      <h1 className="sr-only">{PAGE_COPY.title}</h1>
 
       <div className="absolute inset-0 -z-10">
         <RoadmapMap
-          dimmed={dimmed}
           layout={LAYOUT}
           onSelect={select}
           onViewChange={setView}
