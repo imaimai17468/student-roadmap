@@ -252,7 +252,7 @@
 :root[data-lesson-motion="move"]::view-transition-new(root) {
   animation-duration: 400ms;
   animation-delay: 150ms;
-  animation-timing-function: ease;
+  animation-timing-function: var(--motion-ease-in-out);
 }
 
 :root[data-lesson-transition="close"]::view-transition-group(lesson-title) {
