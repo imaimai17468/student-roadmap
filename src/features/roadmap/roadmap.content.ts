@@ -24,11 +24,6 @@ export const TRACKS: readonly Track[] = [
 
 export const NODES: readonly RoadmapNode[] = [
   {
-    actions: [
-      "このマップの進み方を読んだら、この項目を「完了」にする",
-      "技術とコミュニケーションのうち、今気になる方の最初の項目を開く",
-      "迷ったら「小さく作ってみる」か「隣の席の人に話しかける」から始める",
-    ],
     category: "start",
     id: "start",
     summary:
@@ -40,11 +35,6 @@ export const NODES: readonly RoadmapNode[] = [
   },
   // 技術・プログラミング
   {
-    actions: [
-      "週末の数時間で完成する小さなプログラムや作品をひとつ決める",
-      "完成度より「最後まで作り切る」ことを目標にする",
-      "動いた画面のスクリーンショットを残しておく",
-    ],
     category: "tech",
     id: "p-try",
     summary:
@@ -55,11 +45,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "programming",
   },
   {
-    actions: [
-      "使うプログラミング言語やツールを一つに絞る",
-      "公式のチュートリアルを最後まで通す",
-      "学んだことを使って、前に作ったものを作り直す",
-    ],
     category: "tech",
     id: "p-tool",
     summary:
@@ -70,11 +55,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "programming",
   },
   {
-    actions: [
-      "エラーメッセージを最後まで読み、どの行で止まったかを確かめる",
-      "メッセージをそのまま検索し、公式ドキュメントの説明と見比べる",
-      "解決した方法を自分用のメモに一行で残す",
-    ],
     category: "tech",
     id: "t-debug",
     summary:
@@ -85,11 +65,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "programming",
   },
   {
-    actions: [
-      "Git をインストールし、作りかけのフォルダで履歴を取り始める",
-      "区切りのよいところで、何を変えたかを一行で書いて記録する",
-      "ブランチを作って試し、うまくいかなければ元に戻してみる",
-    ],
     category: "tech",
     id: "t-git",
     summary:
@@ -101,11 +76,6 @@ export const NODES: readonly RoadmapNode[] = [
   },
   // 技術・作品づくり
   {
-    actions: [
-      "毎日少し面倒だと感じることを 5 つ書き出す",
-      "そのうち、自分や友達が実際に使いそうなものを一つ選ぶ",
-      "画面の手書きスケッチを一枚描いてから作り始める",
-    ],
     category: "tech",
     id: "t-idea",
     summary:
@@ -116,11 +86,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "making",
   },
   {
-    actions: [
-      "HTML と CSS で、自己紹介と作ったものを載せた 1 ページを作る",
-      "スマートフォンで開いて、文字の大きさや並びを確かめる",
-      "無料の公開サービスを使ってインターネットに置いてみる",
-    ],
     category: "tech",
     id: "t-web",
     summary:
@@ -131,11 +96,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "making",
   },
   {
-    actions: [
-      "友達に使ってもらい、迷った場面を横で見せてもらう",
-      "一番多かった困りごとから順に直す",
-      "使い方を 3 行で説明する文を用意する",
-    ],
     category: "tech",
     id: "t-app",
     summary:
@@ -147,11 +107,6 @@ export const NODES: readonly RoadmapNode[] = [
   },
   // 技術・公開と発信
   {
-    actions: [
-      "作品を公開できる場所を一つ選び、アカウントをつくる",
-      "作品に、作った理由と工夫した点を短く添える",
-      "もらった反応や感想を次の制作のメモに残す",
-    ],
     category: "tech",
     id: "p-share",
     summary:
@@ -162,11 +117,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "sharing",
   },
   {
-    actions: [
-      "授業や制作で学んだことを、月に一本記事にまとめる",
-      "読んだ人が再現できるよう、手順と参考にした資料を書く",
-      "書いた記事を見返して、自分の成長を確かめる",
-    ],
     category: "tech",
     id: "p-write",
     summary:
@@ -177,11 +127,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "sharing",
   },
   {
-    actions: [
-      "投稿する画面や写真に、個人情報やパスワードが写っていないか確認する",
-      "他人のコードや画像を使うときは、ライセンスや利用条件を確かめる",
-      "強い言葉を投稿する前に、一晩おいて読み直す",
-    ],
     category: "tech",
     id: "p-safe",
     summary:
@@ -192,11 +137,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "sharing",
   },
   {
-    actions: [
-      "学内外の勉強会で、5 分の発表枠（LT）に申し込む",
-      "伝えたいことを一つに絞り、スライドは 5 枚程度にする",
-      "発表後に、質問してくれた人と少し話してみる",
-    ],
     category: "tech",
     id: "t-lt",
     summary:
@@ -208,11 +148,6 @@ export const NODES: readonly RoadmapNode[] = [
   },
   // 技術・チーム開発
   {
-    actions: [
-      "興味のあるツールや授業の課題のコードを一つ選んで読む",
-      "分からない書き方に印をつけ、調べてメモする",
-      "読みやすいと感じた書き方を自分のコードにまねてみる",
-    ],
     category: "tech",
     id: "t-read",
     summary:
@@ -223,11 +158,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "team",
   },
   {
-    actions: [
-      "友達と互いのコードを見せ合い、良いところを一つずつ挙げる",
-      "直してほしい点は、理由と代わりの案をセットで伝える",
-      "もらった指摘は、まず意図を質問してから直す",
-    ],
     category: "tech",
     id: "t-review",
     summary:
@@ -238,11 +168,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "team",
   },
   {
-    actions: [
-      "学内外のハッカソンや共同制作の募集に参加する",
-      "最初に役割分担と締切を全員で確認する",
-      "終わったら、うまくいったことと次に変えたいことを話し合う",
-    ],
     category: "tech",
     id: "p-team",
     summary:
@@ -253,11 +178,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "team",
   },
   {
-    actions: [
-      "よく使うツールの Issue の中から、初心者向けの印がついたものを探す",
-      "直す前に、取り組みたいことをコメントで伝える",
-      "ドキュメントの誤字の修正など、小さな変更から送ってみる",
-    ],
     category: "tech",
     id: "t-oss",
     summary:
@@ -269,11 +189,6 @@ export const NODES: readonly RoadmapNode[] = [
   },
   // コミュニケーション・話す・伝える
   {
-    actions: [
-      "名前、所属、最近夢中なことを 30 秒で話せるようにまとめる",
-      "相手が質問しやすい話題を一つ入れておく",
-      "初対面の場で一度使い、反応を見て言い方を直す",
-    ],
     category: "communication",
     id: "co-intro",
     summary:
@@ -284,11 +199,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "talk",
   },
   {
-    actions: [
-      "質問する前に、自分で調べたことと分からない点を分けて書く",
-      "「何をしたら、何が起きて、何を期待していたか」の順で伝える",
-      "答えてもらったら、解決したかどうかを必ず返す",
-    ],
     category: "communication",
     id: "co-ask",
     summary:
@@ -299,11 +209,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "talk",
   },
   {
-    actions: [
-      "良かった点を、具体的な場面と一緒に伝える",
-      "気になった点は「自分はこう感じた」と主語を自分にして伝える",
-      "もらった感想には、まずお礼を言ってから考える",
-    ],
     category: "communication",
     id: "co-feedback",
     summary:
@@ -314,11 +219,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "talk",
   },
   {
-    actions: [
-      "伝えたいことを一文で書いてから、話の順番を組み立てる",
-      "友達の前で一度通して話し、時間を計る",
-      "本番では、会場の数人の顔を見ながら話す",
-    ],
     category: "communication",
     id: "co-present",
     summary:
@@ -330,11 +230,6 @@ export const NODES: readonly RoadmapNode[] = [
   },
   // コミュニケーション・友達づくり
   {
-    actions: [
-      "授業の前に、隣の人へ「この授業、課題多いですかね」と一言かける",
-      "名前を聞いたら、次に会ったときに名前で呼ぶ",
-      "連絡先は無理に聞かず、同じ授業に出続けることを優先する",
-    ],
     category: "communication",
     id: "f-hello",
     summary:
@@ -345,11 +240,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "friends",
   },
   {
-    actions: [
-      "授業のあとに「学食行きません？」と誘ってみる",
-      "相手の出身地や好きなものを一つ覚えて、次の話題にする",
-      "断られても気にせず、別の日にもう一度誘う",
-    ],
     category: "communication",
     id: "f-lunch",
     summary:
@@ -360,11 +250,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "friends",
   },
   {
-    actions: [
-      "最初の打ち合わせで、連絡手段と締切を全員で決める",
-      "自分から議事メモを取る役を引き受けてみる",
-      "終わったら「おつかれさま」とひとこと送る",
-    ],
     category: "communication",
     id: "f-group",
     summary:
@@ -375,11 +260,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "friends",
   },
   {
-    actions: [
-      "相手の話を途中でさえぎらず、最後まで聞いてから意見を言う",
-      "自分の小さな悩みも打ち明けて、相談し合える関係をつくる",
-      "困っている友達がいたら、大学の相談窓口も一緒に調べる",
-    ],
     category: "communication",
     id: "f-listen",
     summary:
@@ -390,11 +270,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "friends",
   },
   {
-    actions: [
-      "気が乗らない誘いは「今回はやめておくね」と短く断る",
-      "SNS の通知を切る時間を一日の中につくる",
-      "一人で過ごす時間を予定として手帳に書く",
-    ],
     category: "communication",
     id: "f-distance",
     summary:
@@ -406,11 +281,6 @@ export const NODES: readonly RoadmapNode[] = [
   },
   // コミュニケーション・サークル・学外
   {
-    actions: [
-      "新歓期間に、興味の違う団体の説明会を 3 つのぞく",
-      "活動頻度、費用、雰囲気をメモして比べる",
-      "上級生に「入ってよかったこと・大変なこと」を聞く",
-    ],
     category: "communication",
     id: "c-explore",
     summary:
@@ -421,11 +291,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "community",
   },
   {
-    actions: [
-      "気になった団体の活動に 2 回以上参加してから決める",
-      "兼サーや途中参加ができるかを確認する",
-      "合わなければ辞めてもよいと自分に許可しておく",
-    ],
     category: "communication",
     id: "c-join",
     summary:
@@ -436,11 +301,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "community",
   },
   {
-    actions: [
-      "大学のボランティアセンターや自治体の募集ページを見る",
-      "一日だけ参加できる活動に申し込む",
-      "参加後に、印象に残った出来事を 3 行で書き残す",
-    ],
     category: "communication",
     id: "c-volunteer",
     summary:
@@ -451,11 +311,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "community",
   },
   {
-    actions: [
-      "興味のある分野の勉強会やイベントを検索サイトで探す",
-      "参加したら、一人にだけでも話しかけて感想を交換する",
-      "主催者に一言お礼を伝え、次回の案内を受け取れるようにする",
-    ],
     category: "communication",
     id: "c-event",
     summary:
@@ -466,11 +321,6 @@ export const NODES: readonly RoadmapNode[] = [
     track: "community",
   },
   {
-    actions: [
-      "会計、広報、イベント係など小さな役割に手を挙げる",
-      "引き継ぎ資料を読み、わからない点を前任者に聞く",
-      "任期の終わりに、やったことと次への改善点を書き残す",
-    ],
     category: "communication",
     id: "c-role",
     summary:

@@ -1,4 +1,3 @@
-import type { LinkKind } from "./linked-items.ts";
 import type { NodeState } from "./lock.ts";
 import type { Status } from "./progress.ts";
 
@@ -12,11 +11,6 @@ export const NODE_STATE_LABELS = {
   ...STATUS_LABELS,
   locked: "ロック中",
 } satisfies Record<NodeState, string>;
-
-export const LINK_HEADINGS = {
-  next: "次の一歩",
-  previous: "この項目の前に",
-} satisfies Record<LinkKind, string>;
 
 export const PAGE_COPY = {
   keyboardHint:

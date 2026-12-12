@@ -41,7 +41,6 @@ export interface Track {
 export type Tier = 0 | 1 | 2 | 3 | 4;
 
 export interface RoadmapNode {
-  readonly actions: readonly string[];
   readonly category: CategoryId;
   readonly id: string;
   readonly summary: string;
@@ -183,28 +182,17 @@ export const layoutGraph = (
 export const edgePath = (edge: PlacedEdge): string =>
   `M ${edge.from.x.toFixed(1)} ${edge.from.y.toFixed(1)} L ${edge.to.x.toFixed(1)} ${edge.to.y.toFixed(1)}`;
 
-export interface Connections {
-  /** Items this one leads to, the suggested next steps. */
-  readonly next: readonly string[];
-  /** Items that lead to this one. */
-  readonly previous: readonly string[];
-}
-
-/** `end` in a list when the edge touches the item that way, else nothing. */
-const endWhere = (isTouching: boolean, end: string): readonly string[] => {
-  if (isTouching) {
-    return [end];
-  }
-  return [];
-};
-
-export const connectionsOf = (
+/** The items that lead to `id`, the steps before it. */
+export const previousOf = (
   id: string,
   edges: readonly RoadmapEdge[]
-): Connections => ({
-  next: edges.flatMap((edge) => endWhere(edge.from === id, edge.to)),
-  previous: edges.flatMap((edge) => endWhere(edge.to === id, edge.from)),
-});
+): readonly string[] =>
+  edges.flatMap((edge) => {
+    if (edge.to !== id) {
+      return [];
+    }
+    return [edge.from];
+  });
 
 const GRAPHEMES = new Intl.Segmenter("ja", { granularity: "grapheme" });
 
