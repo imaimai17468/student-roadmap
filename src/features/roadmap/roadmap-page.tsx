@@ -152,6 +152,8 @@ const useGlidingView = () => {
     }
   }, []);
 
+  useEffect(() => stopGlide, [stopGlide]);
+
   const changeView = useCallback(
     (update: ViewUpdate) => {
       stopGlide();
