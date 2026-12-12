@@ -62,7 +62,7 @@ export const LessonView = ({
           data-lesson-surface=""
         >
           <div
-            className="flex min-h-0 flex-1 flex-col rounded-2xl bg-border p-px"
+            className="flex min-h-0 flex-1 flex-col bg-border"
             data-lesson-card-surface=""
           >
             <div
