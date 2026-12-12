@@ -171,9 +171,9 @@
 
 /*
  * Opening a lesson: every part of the panel but the title fades out where it
- * stands, then the panel's box grows into the lesson card's box while the rest
- * of the lesson screen fades in around it, then the title moves into the
- * card's band, then the controls come in. Closing plays the same steps in
+ * stands, then the panel's box grows into the lesson card's box while the title
+ * moves into the card's band and the rest of the lesson screen fades in
+ * around it, then the controls come in. Closing plays the same steps in
  * reverse. The panel and the card share one name, and each part has a name of
  * its own, so the panel's snapshot holds only its box and the title keeps its
  * place while the parts fade.
@@ -222,8 +222,17 @@
   animation-delay: 150ms;
 }
 
+/*
+ * The title moves with the box and is drawn above it. Without the z-index the
+ * browser puts the title's group under the box's, and the title disappears
+ * once it moves over the box.
+ */
+::view-transition-group(lesson-title) {
+  z-index: 1;
+}
+
 :root[data-lesson-transition="open"]::view-transition-group(lesson-title) {
-  animation-delay: 550ms;
+  animation-delay: 150ms;
 }
 
 :root[data-lesson-transition="close"]::view-transition-group(lesson-surface) {
