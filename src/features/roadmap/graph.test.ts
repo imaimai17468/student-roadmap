@@ -11,6 +11,7 @@ const node = (
 ): RoadmapNode => ({
   category: "tech",
   id,
+  mode: { kind: "progress" },
   summary: "",
   tier,
   timing: "",

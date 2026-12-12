@@ -40,9 +40,22 @@ export interface Track {
  */
 export type Tier = 0 | 1 | 2 | 3 | 4;
 
+/** The lines of a lesson, which always has a first line to show. */
+export type LessonLines = Array.NonEmptyReadonlyArray<string>;
+
+/**
+ * How an item is worked through. The student marks a progress item's status
+ * themselves, and a dialog item is a short lesson whose lines the guide speaks
+ * one at a time.
+ */
+export type NodeMode =
+  | { readonly kind: "progress" }
+  | { readonly kind: "dialog"; readonly lines: LessonLines };
+
 export interface RoadmapNode {
   readonly category: CategoryId;
   readonly id: string;
+  readonly mode: NodeMode;
   readonly summary: string;
   readonly tier: Tier;
   readonly timing: string;

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   useEffect,
   useEffectEvent,
@@ -5,9 +6,20 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { flushSync } from "react-dom";
+import type { NodeMode, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
+import { LessonStart } from "./lesson-start.tsx";
+import { LessonView } from "./lesson-view.tsx";
+import type { InputKind, LessonStage } from "./lesson.ts";
+import {
+  lessonMotionFor,
+  statusOnLessonStart,
+  SURFACE_OF_STAGE,
+} from "./lesson.ts";
 import { blockerTitles, lockedIds, lockOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
+import type { DetailContent } from "./node-detail.tsx";
 import { NodeDetail } from "./node-detail.tsx";
 import type { ProgressStorage } from "./progress-store.ts";
 import { createProgressStore } from "./progress-store.ts";
@@ -17,6 +29,7 @@ import { RoadmapMap } from "./roadmap-map.tsx";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 import { shortcutFor } from "./shortcuts.ts";
+import { StatusPicker } from "./status-picker.tsx";
 import type { View } from "./viewport.ts";
 import {
   applyKeyCommand,
@@ -57,17 +70,89 @@ const progressStore = createProgressStore(browserStorage, new Set(ALL_IDS));
 
 const serverProgress = () => EMPTY_PROGRESS;
 
+/** The open item and how its panel shows. `selectedId` is empty while none is open. */
+interface Panel {
+  /**
+   * Held from when the panel opened, so setting the open item back to 未着手
+   * does not disable the picker before the user can undo it.
+   */
+  readonly blockers: readonly string[];
+  readonly focusesHeading: boolean;
+  readonly lessonStage: LessonStage;
+  readonly selectedId: string;
+}
+
+const CLOSED_PANEL: Panel = {
+  blockers: [],
+  focusesHeading: false,
+  lessonStage: "closed",
+  selectedId: "",
+};
+
+const DETAIL_CONTENT_OF_STAGE = {
+  closed: "full",
+  open: "title",
+  "panel-title": "title",
+} satisfies Record<LessonStage, DetailContent>;
+
+/** Holds the lesson transition still playing, which alone may clean up when it ends. */
+interface LessonTransitionSlot {
+  playing: ViewTransition | undefined;
+}
+
+const lessonTransition: LessonTransitionSlot = { playing: undefined };
+
+/**
+ * Runs `update`, which moves between the panel and a lesson, inside a view
+ * transition where `lessonMotionFor` animates it, and at once otherwise, and
+ * runs `settle` once the move has finished. `update` flushes its own state, so
+ * what it does after that, such as moving focus, sees the new page. `direction` is set on the root element as
+ * `data-lesson-transition` while the transition plays.
+ */
+const moveLesson = (
+  direction: "open" | "close",
+  input: InputKind,
+  steps: {
+    readonly settle?: () => void;
+    readonly update: () => void;
+  }
+) => {
+  const motion = lessonMotionFor(
+    "startViewTransition" in document,
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    input
+  );
+  if (motion === "instant") {
+    steps.update();
+    steps.settle?.();
+    return;
+  }
+  const root = document.documentElement;
+  root.dataset.lessonTransition = direction;
+  const transition = document.startViewTransition(() => {
+    steps.update();
+  });
+  lessonTransition.playing = transition;
+  void transition.finished.finally(() => {
+    if (lessonTransition.playing !== transition) {
+      return;
+    }
+    lessonTransition.playing = undefined;
+    delete root.dataset.lessonTransition;
+    steps.settle?.();
+  });
+};
+
 const isTypingTarget = (target: EventTarget | null): boolean =>
   target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
 
 export const RoadmapPage = () => {
   const [view, setView] = useState<View>(FIT_VIEW);
-  const [selectedId, setSelectedId] = useState("");
-  // Held from when the panel opened, so setting the open item back to 未着手
-  // does not disable the picker before the user can undo it.
-  const [openedBlockers, setOpenedBlockers] = useState<readonly string[]>([]);
-  const [focusesDetail, setFocusesDetail] = useState(false);
-  const lastInput = useRef<"keyboard" | "pointer">("pointer");
+  const [panel, setPanel] = useState<Panel>(CLOSED_PANEL);
+  const { blockers: openedBlockers, lessonStage, selectedId } = panel;
+  const startButtonRef = useRef<HTMLButtonElement | null>(null);
+  const nextButtonRef = useRef<HTMLButtonElement | null>(null);
+  const lastInput = useRef<InputKind>("pointer");
   const svgRef = useRef<SVGSVGElement | null>(null);
   const progress = useSyncExternalStore(
     progressStore.subscribe,
@@ -78,9 +163,12 @@ export const RoadmapPage = () => {
   const selectedNode = NODE_BY_ID.get(selectedId);
   const locked = lockedIds(ALL_IDS, EDGES, progress);
   const select = (id: string) => {
-    setSelectedId(id);
-    setOpenedBlockers(blockerTitles(lockOf(id, EDGES, progress), NODE_BY_ID));
-    setFocusesDetail(lastInput.current === "keyboard");
+    setPanel({
+      blockers: blockerTitles(lockOf(id, EDGES, progress), NODE_BY_ID),
+      focusesHeading: lastInput.current === "keyboard",
+      lessonStage: "closed",
+      selectedId: id,
+    });
     const element = svgRef.current;
     const target = POSITION_BY_ID.get(id);
     if (element === null || target === undefined) {
@@ -93,7 +181,75 @@ export const RoadmapPage = () => {
   };
 
   const close = () => {
-    setSelectedId("");
+    setPanel(CLOSED_PANEL);
+  };
+
+  const setLessonStage = (stage: LessonStage) => {
+    setPanel((current) => ({ ...current, lessonStage: stage }));
+  };
+
+  // Commits `stage` at once, so the page shows it before anything that
+  // follows reads the page.
+  const showLessonStage = (stage: LessonStage) => {
+    flushSync(() => {
+      setLessonStage(stage);
+    });
+  };
+
+  const startLesson = (id: string) => {
+    progressStore.setStatus(id, statusOnLessonStart(statusOf(progress, id)));
+    showLessonStage("panel-title");
+    moveLesson("open", lastInput.current, {
+      update: () => {
+        showLessonStage("open");
+        nextButtonRef.current?.focus();
+      },
+    });
+  };
+
+  const leaveLesson = () => {
+    moveLesson("close", lastInput.current, {
+      settle: () => {
+        showLessonStage("closed");
+        startButtonRef.current?.focus();
+      },
+      update: () => {
+        showLessonStage("panel-title");
+      },
+    });
+  };
+
+  const completeLesson = (id: string) => {
+    progressStore.setStatus(id, "done");
+    leaveLesson();
+  };
+
+  // Picked by the item's kind, so a new kind of item cannot be left without
+  // the control that marks it or starts it.
+  const actionFor = (node: RoadmapNode): ReactNode => {
+    const status = statusOf(progress, node.id);
+    const actions = {
+      dialog: (
+        <LessonStart
+          blockers={openedBlockers}
+          onStart={() => {
+            startLesson(node.id);
+          }}
+          startButtonRef={startButtonRef}
+          status={status}
+        />
+      ),
+      progress: (
+        <StatusPicker
+          blockers={openedBlockers}
+          onStatusChange={(next: Status) => {
+            progressStore.setStatus(node.id, next);
+          }}
+          status={status}
+        />
+      ),
+    } satisfies Record<NodeMode["kind"], ReactNode>;
+    return actions[node.mode.kind];
   };
 
   const onShortcut = useEffectEvent((event: KeyboardEvent) => {
@@ -101,7 +257,8 @@ export const RoadmapPage = () => {
     const shortcut = shortcutFor(
       event.key,
       isTypingTarget(event.target),
-      event.ctrlKey || event.metaKey || event.altKey
+      event.ctrlKey || event.metaKey || event.altKey,
+      SURFACE_OF_STAGE[lessonStage]
     );
     if (shortcut.kind === "none") {
       return;
@@ -109,6 +266,8 @@ export const RoadmapPage = () => {
     event.preventDefault();
     if (shortcut.kind === "close") {
       close();
+    } else if (shortcut.kind === "leaveLesson") {
+      leaveLesson();
     } else {
       setView((current) =>
         applyKeyCommand(current, shortcut.command, VIEW_CENTER)
@@ -129,13 +288,13 @@ export const RoadmapPage = () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("pointerdown", handlePointerDown);
     };
-  }, []);
+  }, [lastInput]);
 
   return (
     <div className="relative isolate h-dvh w-full overflow-hidden bg-map-surface">
       <h1 className="sr-only">{PAGE_COPY.title}</h1>
 
-      <div className="absolute inset-0 -z-10">
+      <div className="absolute inset-0 -z-10" inert={lessonStage === "open"}>
         <RoadmapMap
           layout={LAYOUT}
           locked={locked}
@@ -149,7 +308,10 @@ export const RoadmapPage = () => {
         />
       </div>
 
-      <div className="pointer-events-none absolute bottom-0 left-0 flex flex-col gap-2 p-3 sm:p-4">
+      <div
+        className="pointer-events-none absolute bottom-0 left-0 flex flex-col gap-2 p-3 sm:p-4"
+        inert={lessonStage === "open"}
+      >
         <MapControls
           onFit={() => {
             setView(FIT_VIEW);
@@ -164,22 +326,31 @@ export const RoadmapPage = () => {
         <p className="sr-only">{PAGE_COPY.keyboardHint}</p>
       </div>
 
-      {selectedNode !== undefined && (
+      {selectedNode !== undefined && lessonStage !== "open" && (
         <div className="pointer-events-none absolute inset-x-0 top-9/20 bottom-0 flex flex-col justify-end p-3 md:inset-y-0 md:right-0 md:left-auto md:w-104 md:justify-start md:p-4">
           <NodeDetail
-            blockers={openedBlockers}
-            focusesHeading={focusesDetail}
+            action={actionFor(selectedNode)}
+            content={DETAIL_CONTENT_OF_STAGE[lessonStage]}
+            focusesHeading={panel.focusesHeading}
             key={selectedNode.id}
             categoryLabel={CATEGORY_LABELS.get(selectedNode.category) ?? ""}
             trackLabel={TRACK_LABELS.get(selectedNode.track) ?? ""}
             node={selectedNode}
             onClose={close}
-            onStatusChange={(status: Status) => {
-              progressStore.setStatus(selectedNode.id, status);
-            }}
-            status={statusOf(progress, selectedNode.id)}
           />
         </div>
+      )}
+
+      {selectedNode?.mode.kind === "dialog" && lessonStage === "open" && (
+        <LessonView
+          lines={selectedNode.mode.lines}
+          nextButtonRef={nextButtonRef}
+          onComplete={() => {
+            completeLesson(selectedNode.id);
+          }}
+          onLeave={leaveLesson}
+          title={selectedNode.title}
+        />
       )}
     </div>
   );
