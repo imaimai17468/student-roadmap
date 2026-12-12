@@ -22,6 +22,21 @@ export interface NodeDetailProps {
   readonly trackLabel: string;
 }
 
+const focusOnAttach = (element: HTMLElement | null) => {
+  element?.focus();
+};
+
+// A ref with one identity runs only when the heading is attached, where an
+// inline one runs again on every render and pulls focus back from the
+// control the reader moved to.
+const HEADING_REF = {
+  false: undefined,
+  true: focusOnAttach,
+} satisfies Record<
+  `${boolean}`,
+  ((element: HTMLElement | null) => void) | undefined
+>;
+
 /**
  * The open item: what it is, and the `action` that marks it or starts its
  * lesson.
@@ -58,11 +73,7 @@ export const NodeDetail = ({
             className="w-fit text-lg leading-snug font-bold tracking-tight outline-none"
             data-lesson-title=""
             id="node-detail-title"
-            ref={(element) => {
-              if (focusesHeading) {
-                element?.focus();
-              }
-            }}
+            ref={HEADING_REF[`${focusesHeading}`]}
             tabIndex={-1}
           >
             {node.title}
