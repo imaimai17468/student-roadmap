@@ -14,6 +14,7 @@ import { edgePath } from "./graph.ts";
 import type { Progress } from "./progress.ts";
 import { statusOf } from "./progress.ts";
 import { RoadmapNode } from "./roadmap-node.tsx";
+import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import type { View, ViewUpdate } from "./viewport.ts";
 import {
   clientToViewBox,
@@ -123,7 +124,7 @@ export const RoadmapMap = ({
 
   return (
     <svg
-      aria-label="学生生活ロードマップの全体図"
+      aria-label={`${PAGE_COPY.title}の全体図`}
       className="size-full bg-map-surface"
       data-map-canvas=""
       preserveAspectRatio="xMidYMid meet"

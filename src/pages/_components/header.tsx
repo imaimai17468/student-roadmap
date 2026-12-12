@@ -1,5 +1,6 @@
 import { Link } from "@void/react";
 import type { UserWithEmail } from "@/domain/user";
+import { SITE_METADATA } from "@/features/site-metadata/site-metadata.content.ts";
 import { ModeToggle } from "@/features/theme-toggle/mode-toggle.tsx";
 import { AuthNavigation } from "@/features/user-menu/auth-navigation.tsx";
 
@@ -8,9 +9,15 @@ export const Header = ({ user }: { readonly user: UserWithEmail | null }) => (
     <div className="flex items-center justify-between gap-3 p-6">
       <Link
         href="/"
-        className="-mx-2 inline-flex min-h-11 min-w-0 items-center truncate rounded-md px-2 text-base font-medium tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:text-lg"
+        className="-mx-2 inline-flex min-h-11 min-w-0 items-center rounded-md px-2 text-base font-medium tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:text-lg"
       >
-        学生生活ロードマップ
+        <span>
+          {SITE_METADATA.titlePhrases.map((phrase) => (
+            <span key={phrase} className="inline-block">
+              {phrase}
+            </span>
+          ))}
+        </span>
       </Link>
       <div className="flex shrink-0 items-center gap-3">
         <ModeToggle />

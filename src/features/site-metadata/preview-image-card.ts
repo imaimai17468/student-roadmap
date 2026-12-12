@@ -18,7 +18,9 @@ export const previewImageCard = () =>
     </style>
     <main class="flex h-full flex-col justify-end gap-8 p-20">
       <h1 class="text-7xl font-semibold tracking-tight">
-        ${SITE_METADATA.title}
+        ${SITE_METADATA.titlePhrases.map(
+          (phrase) => html`<span class="inline-block">${phrase}</span>`
+        )}
       </h1>
       <p class="text-4xl leading-relaxed text-muted-foreground">
         ${SITE_METADATA.description}
