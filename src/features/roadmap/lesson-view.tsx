@@ -42,7 +42,8 @@ export const LessonView = ({
   return (
     <section
       aria-labelledby="lesson-title"
-      className="fixed inset-0 z-10 flex flex-col gap-4 overflow-y-auto bg-card p-4 text-card-foreground sm:p-6"
+      className="fixed inset-0 z-10 flex flex-col gap-4 overflow-y-auto bg-map-surface p-4 text-card-foreground sm:p-6"
+      data-dotted-surface=""
       data-lesson-surface=""
     >
       <Button
@@ -62,7 +63,7 @@ export const LessonView = ({
           data-lesson-part="card"
         >
           <div
-            className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-muted"
+            className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-map-card"
             data-lesson-card-surface=""
           >
             <div

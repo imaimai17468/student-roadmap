@@ -36,6 +36,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-map-surface: var(--map-surface);
+  --color-map-card: var(--map-card);
   --color-map-line: var(--map-line);
   --color-category-start: var(--category-start);
   --color-category-tech: var(--category-tech);
@@ -85,6 +86,7 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --map-surface: oklch(0.975 0.01 85);
+  --map-card: oklch(1 0 0);
   --map-line: oklch(0.72 0.012 85);
   --category-start: oklch(0.3 0.01 85);
   --category-tech: oklch(0.52 0.12 235);
@@ -125,6 +127,7 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   --map-surface: oklch(0.19 0.008 85);
+  --map-card: oklch(0.255 0.008 85);
   --map-line: oklch(0.5 0.01 85);
   --category-start: oklch(0.92 0.01 85);
   --category-tech: oklch(0.74 0.11 235);

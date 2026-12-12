@@ -126,6 +126,7 @@ export const RoadmapMap = ({
     <svg
       aria-label={`${PAGE_COPY.title}の全体図`}
       className="size-full bg-map-surface"
+      data-dotted-surface=""
       data-map-canvas=""
       preserveAspectRatio="xMidYMid meet"
       ref={attachSvg}

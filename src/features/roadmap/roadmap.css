@@ -397,3 +397,18 @@
 [data-lesson-line] {
   max-inline-size: 38em;
 }
+
+/*
+ * The map and the lesson share one dotted surface. The dots are pinned to the
+ * window, so they line up wherever each surface sits and stay in place while
+ * the map pans and zooms.
+ */
+[data-dotted-surface] {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--map-line) 45%, var(--map-surface)) 1px,
+    transparent 1.5px
+  );
+  background-attachment: fixed;
+  background-size: 1.5rem 1.5rem;
+}
