@@ -330,7 +330,9 @@
 [data-lesson-card] {
   --guide-size: 4rem;
   --notch-gap: 0.5rem;
-  --notch-radius: 0.75rem;
+  --notch-corner: 0.75rem;
+  --notch-radius: var(--notch-corner);
+  --notch-inner-radius: var(--notch-corner);
   --notch-width: calc(var(--guide-size) + var(--notch-gap));
   --notch-height: calc(var(--guide-size) + 1.25rem + var(--notch-gap));
   --band-height: 2.75rem;
@@ -360,8 +362,8 @@
     var(--corner),
     radial-gradient(
       circle at 0 0,
-      #0000 calc(var(--notch-radius) - 0.5px),
-      #000 var(--notch-radius)
+      #0000 calc(var(--notch-inner-radius) - 0.5px),
+      #000 var(--notch-inner-radius)
     );
   mask-position:
     100% 0,
@@ -370,8 +372,8 @@
     0 calc(var(--notch-height) + var(--notch-radius)),
     var(--notch-radius) var(--notch-height),
     0 var(--notch-height),
-    calc(var(--notch-width) - var(--notch-radius))
-      calc(var(--notch-height) - var(--notch-radius));
+    calc(var(--notch-width) - var(--notch-inner-radius))
+      calc(var(--notch-height) - var(--notch-inner-radius));
   mask-size:
     calc(100% - var(--notch-width) - var(--notch-radius)) 100%,
     var(--notch-radius) calc(100% - var(--notch-radius)),
@@ -379,7 +381,7 @@
     var(--notch-width) calc(100% - var(--notch-height) - var(--notch-radius)),
     calc(var(--notch-width) - var(--notch-radius)) var(--notch-radius),
     var(--notch-radius) var(--notch-radius),
-    var(--notch-radius) var(--notch-radius);
+    var(--notch-inner-radius) var(--notch-inner-radius);
   mask-repeat: no-repeat;
 }
 
@@ -388,7 +390,14 @@
   border-radius: var(--radius-2xl);
 }
 
+/*
+ * The fill's corners share their centres with the outer layer's, so the
+ * border keeps one width around them: the corners that bulge out shrink by
+ * the border's width, and the notch's own corner grows by it.
+ */
 [data-lesson-card-fill] {
+  --notch-radius: calc(var(--notch-corner) - var(--card-border-width));
+  --notch-inner-radius: calc(var(--notch-corner) + var(--card-border-width));
   border-radius: calc(var(--radius-2xl) - var(--card-border-width));
 }
 
