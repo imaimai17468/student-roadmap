@@ -187,7 +187,12 @@ export const previousOf = (
   id: string,
   edges: readonly RoadmapEdge[]
 ): readonly string[] =>
-  edges.filter((edge) => edge.to === id).map((edge) => edge.from);
+  edges.flatMap((edge) => {
+    if (edge.to !== id) {
+      return [];
+    }
+    return [edge.from];
+  });
 
 const GRAPHEMES = new Intl.Segmenter("ja", { granularity: "grapheme" });
 
