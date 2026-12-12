@@ -14,5 +14,8 @@ export const GROW_OVERLAP = 200;
 /** How many sparks fly out of a completed item. */
 export const SPARK_COUNT = 10;
 
+/** How far a spark's tips and the notches between them sit from its centre, in graph units. */
+export const SPARK_STAR = { inner: 2.4, outer: 6, points: 5 };
+
 /** How far past the box's edge the sparks come to rest, in graph units. */
 export const SPARK_REACH = 18;

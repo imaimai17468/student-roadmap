@@ -269,3 +269,24 @@ export const sparkPoints = (
       y: -Math.cos(angle) * (size.height / 2 + reach),
     };
   });
+
+/**
+ * The outline of a star with `count` points centred on the origin, its tips
+ * `outer` from the centre and the notches between them `inner`, the first tip
+ * straight above.
+ */
+export const starOutline = (
+  count: number,
+  outer: number,
+  inner: number
+): string => {
+  const corner = (step: number, radius: number): string => {
+    const angle = (step / (count * 2)) * 2 * Math.PI;
+    return `${(Math.sin(angle) * radius).toFixed(2)} ${(-Math.cos(angle) * radius).toFixed(2)}`;
+  };
+  const corners = Array.from({ length: count }, (_, point) => [
+    corner(point * 2, outer),
+    corner(point * 2 + 1, inner),
+  ]).flat();
+  return `M ${corners.join(" L ")} Z`;
+};

@@ -14,6 +14,7 @@ import {
   nodeCelebrationOf,
   playingCelebration,
   sparkPoints,
+  starOutline,
   CELEBRATION_TIMELINE,
   DROPPED_UPDATE,
   heldUpdate,
@@ -250,5 +251,13 @@ describe(sparkPoints, () => {
       { x: 0, y: 15 },
       { x: -25, y: 0 },
     ]);
+  });
+});
+
+describe(starOutline, () => {
+  it("should alternate tips and notches around the centre, the first tip straight above, when given a count", () => {
+    expect(starOutline(2, 10, 4)).toBe(
+      "M 0.00 -10.00 L 4.00 -0.00 L 0.00 10.00 L -4.00 0.00 Z"
+    );
   });
 });
