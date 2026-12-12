@@ -37,12 +37,11 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should give every node a first step and concrete actions when the nodes are listed", () => {
+  it("should give every node but the start a step before it when the nodes are listed", () => {
     expect(
       NODES.filter(
         (node) =>
-          node.actions.length < 3 ||
-          (node.id !== "start" && !EDGES.some((edge) => edge.to === node.id))
+          node.id !== "start" && !EDGES.some((edge) => edge.to === node.id)
       ).map((node) => node.id)
     ).toStrictEqual([]);
   });

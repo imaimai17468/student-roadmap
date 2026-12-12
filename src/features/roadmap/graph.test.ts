@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { Point, RoadmapEdge, RoadmapNode, Track } from "./graph.ts";
-import { connectionsOf, edgePath, labelLines, layoutGraph } from "./graph.ts";
+import { edgePath, labelLines, layoutGraph, previousOf } from "./graph.ts";
 import { NODE_SIZE, SEPARATION_BOX } from "./map.tuning.ts";
 import { EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
@@ -9,7 +9,6 @@ const node = (
   track: RoadmapNode["track"],
   tier: RoadmapNode["tier"]
 ): RoadmapNode => ({
-  actions: [],
   category: "tech",
   id,
   summary: "",
@@ -176,17 +175,14 @@ describe(edgePath, () => {
   });
 });
 
-describe(connectionsOf, () => {
-  it("should split the edges into next and previous when they touch the item", () => {
+describe(previousOf, () => {
+  it("should list the items leading to the item when edges touch it both ways", () => {
     const edges: readonly RoadmapEdge[] = [
       { from: "a", kind: "next", to: "b" },
       { from: "c", kind: "next", to: "a" },
       { from: "b", kind: "next", to: "c" },
     ];
-    expect(connectionsOf("a", edges)).toStrictEqual({
-      next: ["b"],
-      previous: ["c"],
-    });
+    expect(previousOf("a", edges)).toStrictEqual(["c"]);
   });
 });
 

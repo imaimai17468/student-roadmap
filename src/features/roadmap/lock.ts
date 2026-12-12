@@ -1,5 +1,5 @@
 import { Array, Option } from "effect";
-import { connectionsOf } from "./graph.ts";
+import { previousOf } from "./graph.ts";
 import type { RoadmapEdge } from "./graph.ts";
 import type { Progress, Status } from "./progress.ts";
 import { statusOf } from "./progress.ts";
@@ -27,7 +27,7 @@ export const lockOf = (
   if (statusOf(progress, id) !== "todo") {
     return OPEN;
   }
-  const blockers = connectionsOf(id, edges).previous.filter(
+  const blockers = previousOf(id, edges).filter(
     (previous) => statusOf(progress, previous) !== "done"
   );
   if (Array.isReadonlyArrayEmpty(blockers)) {

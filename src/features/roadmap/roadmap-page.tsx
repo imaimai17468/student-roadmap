@@ -5,9 +5,8 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { connectionsOf, layoutGraph } from "./graph.ts";
-import { linkedGroups } from "./linked-items.ts";
-import { blockerTitles, lockedIds, lockOf, nodeStateOf } from "./lock.ts";
+import { layoutGraph } from "./graph.ts";
+import { blockerTitles, lockedIds, lockOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
 import { NodeDetail } from "./node-detail.tsx";
 import type { ProgressStorage } from "./progress-store.ts";
@@ -173,17 +172,12 @@ export const RoadmapPage = () => {
             key={selectedNode.id}
             categoryLabel={CATEGORY_LABELS.get(selectedNode.category) ?? ""}
             trackLabel={TRACK_LABELS.get(selectedNode.track) ?? ""}
-            groups={linkedGroups(connectionsOf(selectedNode.id, EDGES), NODES)}
             node={selectedNode}
             onClose={close}
-            onSelect={select}
             onStatusChange={(status: Status) => {
               progressStore.setStatus(selectedNode.id, status);
             }}
             status={statusOf(progress, selectedNode.id)}
-            stateOf={(id) =>
-              nodeStateOf(statusOf(progress, id), locked.has(id))
-            }
           />
         </div>
       )}
