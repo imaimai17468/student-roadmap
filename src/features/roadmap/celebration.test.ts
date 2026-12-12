@@ -131,7 +131,7 @@ describe(nodeCelebrationOf, () => {
     ["burst", "playing", "start"],
     ["unlock", "playing", "a"],
     ["none", "playing", "b"],
-    ["none", "waiting", "start"],
+    ["awaitBurst", "waiting", "start"],
     ["awaitUnlock", "waiting", "a"],
     ["none", "waiting", "b"],
   ])(
@@ -211,14 +211,37 @@ describe(shownStatusOf, () => {
 });
 
 describe(heldUpdate, () => {
+  const playing = playingCelebration(burst("start", [], []));
+
   it("should show the celebration when it plays something", () => {
     const held = burst("start", [], []);
-    expect(heldUpdate(held)).toStrictEqual({ celebration: held, kind: "show" });
+    expect(heldUpdate(playing, "start", held)).toStrictEqual({
+      celebration: held,
+      kind: "show",
+    });
   });
 
-  it("should keep what the map shows when the change plays nothing", () => {
-    expect(heldUpdate(NO_CELEBRATION)).toStrictEqual({ kind: "keep" });
-  });
+  it.each<readonly [CelebrationPhase, Celebration]>([
+    ["playing", playing],
+    ["waiting", burst("start", [], [])],
+  ])(
+    "should take the celebration off the map when it is %s on the item that changed to something other than done",
+    (_, shown) => {
+      expect(heldUpdate(shown, "start", NO_CELEBRATION)).toBe(DROPPED_UPDATE);
+    }
+  );
+
+  it.each<readonly [string, Celebration, string]>([
+    ["another item changed", playing, "a"],
+    ["nothing plays", NO_CELEBRATION, "start"],
+  ])(
+    "should keep what the map shows when the change plays nothing and %s",
+    (_, shown, changedId) => {
+      expect(heldUpdate(shown, changedId, NO_CELEBRATION)).toStrictEqual({
+        kind: "keep",
+      });
+    }
+  );
 });
 
 describe(playedUpdate, () => {

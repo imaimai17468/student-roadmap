@@ -94,7 +94,7 @@ export const playingCelebration = (celebration: Celebration): Celebration => {
 /** What each role in a celebration shows in each phase. */
 const ROLE_IN_PHASE = {
   playing: { burst: "burst", grow: "grow", unlock: "unlock" },
-  waiting: { burst: "none", grow: "awaitGrow", unlock: "awaitUnlock" },
+  waiting: { burst: "awaitBurst", grow: "awaitGrow", unlock: "awaitUnlock" },
 } satisfies Record<
   CelebrationPhase,
   {
@@ -119,56 +119,13 @@ export const shownStatusOf = (
   return celebration.shownStatuses.get(id) ?? status;
 };
 
-/**
- * What the map does with a celebration: keeps the one it shows, shows a new
- * one, or plays a new one and clears it `clearsAfter` milliseconds later.
- */
-export type CelebrationUpdate =
-  | { readonly kind: "keep" }
-  | { readonly celebration: Celebration; readonly kind: "show" }
-  | {
-      readonly celebration: Celebration;
-      readonly clearsAfter: number;
-      readonly kind: "play";
-    };
-
-const KEEP: CelebrationUpdate = { kind: "keep" };
-
-/** Holding `next` shows it waiting, and a change that plays nothing keeps what the map shows. */
-export const heldUpdate = (next: Celebration): CelebrationUpdate => {
-  if (next.kind === "none") {
-    return KEEP;
-  }
-  return { celebration: next, kind: "show" };
-};
-
-/**
- * Playing `next` starts it while the map still holds it, and keeps what the
- * map shows once something else replaced it or dropped it.
- */
-export const playedUpdate = (
-  shown: Celebration,
-  next: Celebration,
-  timeline: CelebrationTimeline
-): CelebrationUpdate => {
-  if (next.kind === "none" || shown !== next) {
-    return KEEP;
-  }
-  return {
-    celebration: playingCelebration(next),
-    clearsAfter: timeline.end,
-    kind: "play",
-  };
-};
-
-/** Dropping takes any celebration off the map. */
-export const DROPPED_UPDATE: CelebrationUpdate = {
-  celebration: NO_CELEBRATION,
-  kind: "show",
-};
-
 /** The part an item plays in a celebration. */
-export type NodeCelebration = "burst" | "unlock" | "awaitUnlock" | "none";
+export type NodeCelebration =
+  | "burst"
+  | "unlock"
+  | "awaitBurst"
+  | "awaitUnlock"
+  | "none";
 
 export const nodeCelebrationOf = (
   celebration: Celebration,
@@ -198,6 +155,66 @@ export const edgeCelebrationOf = (
     return ROLE_IN_PHASE[celebration.phase].grow;
   }
   return "none";
+};
+
+/**
+ * What the map does with a celebration: keeps the one it shows, shows a new
+ * one, or plays a new one and clears it `clearsAfter` milliseconds later.
+ */
+export type CelebrationUpdate =
+  | { readonly kind: "keep" }
+  | { readonly celebration: Celebration; readonly kind: "show" }
+  | {
+      readonly celebration: Celebration;
+      readonly clearsAfter: number;
+      readonly kind: "play";
+    };
+
+const KEEP: CelebrationUpdate = { kind: "keep" };
+
+/** Dropping takes any celebration off the map. */
+export const DROPPED_UPDATE: CelebrationUpdate = {
+  celebration: NO_CELEBRATION,
+  kind: "show",
+};
+
+/**
+ * Holding `next` shows it waiting. A change to `changedId` that plays nothing
+ * takes off the map a celebration still waiting or playing on that item,
+ * which is no longer done, and keeps one on any other item.
+ */
+export const heldUpdate = (
+  shown: Celebration,
+  changedId: string,
+  next: Celebration
+): CelebrationUpdate => {
+  if (next.kind === "burst") {
+    return { celebration: next, kind: "show" };
+  }
+  const part = nodeCelebrationOf(shown, changedId);
+  if (part === "burst" || part === "awaitBurst") {
+    return DROPPED_UPDATE;
+  }
+  return KEEP;
+};
+
+/**
+ * Playing `next` starts it while the map still holds it, and keeps what the
+ * map shows once something else replaced it or dropped it.
+ */
+export const playedUpdate = (
+  shown: Celebration,
+  next: Celebration,
+  timeline: CelebrationTimeline
+): CelebrationUpdate => {
+  if (next.kind === "none" || shown !== next) {
+    return KEEP;
+  }
+  return {
+    celebration: playingCelebration(next),
+    clearsAfter: timeline.end,
+    kind: "play",
+  };
 };
 
 export interface CelebrationDurations {

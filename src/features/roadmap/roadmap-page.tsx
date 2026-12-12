@@ -177,8 +177,8 @@ const useCelebration = () => {
     drop: () => {
       apply(DROPPED_UPDATE);
     },
-    hold: (next: Celebration) => {
-      apply(heldUpdate(next));
+    hold: (changedId: string, next: Celebration) => {
+      apply(heldUpdate(shown.current, changedId, next));
     },
     play: (next: Celebration) => {
       apply(playedUpdate(shown.current, next, CELEBRATION_TIMELINE));
@@ -364,7 +364,7 @@ export const RoadmapPage = () => {
 
   const completeLesson = (id: string) => {
     const shown = changeStatus(id, "done");
-    holdCelebration(shown);
+    holdCelebration(id, shown);
     leaveLesson(() => {
       playCelebration(shown);
     });
@@ -391,7 +391,7 @@ export const RoadmapPage = () => {
           onStatusChange={(next: Status) => {
             const shown = changeStatus(node.id, next);
             bringIntoView(node.id, currentMotion());
-            holdCelebration(shown);
+            holdCelebration(node.id, shown);
             afterDrawnFrame(() => {
               playCelebration(shown);
             });
