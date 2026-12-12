@@ -76,9 +76,11 @@ marker shape, a dash pattern, or a direct label.
 
 ### Fonts
 
-`src/styles.css` does not override `--font-sans` or `--font-mono`, so Tailwind's
-system stacks apply. A project that picks its own defines the body family and
-the monospace family there together, matching stroke weight and proportions.
+`src/styles.css` sets `--font-sans` to M PLUS 3, self-hosted as the subsets in
+`src/shared/fonts/mplus3/`, with Japanese system faces behind it. `--font-mono`
+stays on Tailwind's system stack because no screen sets text in monospace yet;
+the first one that does picks a monospace family matching M PLUS 3's stroke
+weight and proportions and defines it there beside the body family.
 
 Where a project takes a display face, choose it for this product and self-host
 it, with one neutral family under it for body text. `system-ui` is a genuine
