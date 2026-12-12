@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ChevronRightIcon } from "lucide-react";
+import { ArrowLeftIcon, ChevronRightIcon, SquareCheckIcon } from "lucide-react";
 import type { Ref } from "react";
 import { useRef, useState } from "react";
 import { cn } from "@/shared/lib/utils";
@@ -156,17 +156,29 @@ export const LessonView = ({
         </div>
       </div>
 
-      <div
-        className="flex flex-col items-end gap-1.5 self-end"
+      <button
+        aria-describedby="lesson-complete-note"
+        aria-labelledby="lesson-complete-label"
+        className="grid w-58 shrink-0 self-end overflow-hidden rounded-lg border border-foreground"
+        data-lesson-finish=""
         data-lesson-part="finish"
+        onClick={onComplete}
+        type="button"
       >
-        <Button onClick={onComplete} size="lg">
-          {LESSON_COPY.complete}
-        </Button>
-        <p className="text-xs text-muted-foreground">
+        <span
+          className="flex items-center justify-center gap-2 bg-foreground font-semibold text-background"
+          data-lesson-finish-main=""
+        >
+          <SquareCheckIcon aria-hidden="true" className="size-4.5" />
+          <span id="lesson-complete-label">{LESSON_COPY.complete}</span>
+        </span>
+        <span
+          className="flex items-center justify-center bg-map-card text-xs whitespace-nowrap text-muted-foreground"
+          id="lesson-complete-note"
+        >
           {LESSON_COPY.completeNote}
-        </p>
-      </div>
+        </span>
+      </button>
     </section>
   );
 };

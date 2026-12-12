@@ -439,3 +439,31 @@
   background-attachment: fixed;
   background-size: 1.5rem 1.5rem;
 }
+
+/*
+ * 「完了」 is one button in two layers: the action on top and the note that
+ * describes it in a slim band below, 62px in all, the height the button and
+ * its note took when they were two elements.
+ */
+[data-lesson-finish] {
+  grid-template-rows: 2.4375rem 1.3125rem;
+}
+
+[data-lesson-finish-main] {
+  font-size: 0.9375rem;
+}
+
+[data-lesson-finish]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-lesson-finish]:hover [data-lesson-finish-main] {
+    background-color: color-mix(
+      in oklch,
+      var(--foreground) 88%,
+      var(--map-card)
+    );
+  }
+}
