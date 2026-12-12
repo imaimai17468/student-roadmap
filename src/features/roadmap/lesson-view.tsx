@@ -44,7 +44,6 @@ export const LessonView = ({
       aria-labelledby="lesson-title"
       className="fixed inset-0 z-10 flex flex-col gap-4 overflow-y-auto bg-map-surface p-4 text-card-foreground sm:p-6"
       data-dotted-surface=""
-      data-lesson-surface=""
     >
       <Button
         className="-ml-2 self-start"
@@ -60,7 +59,7 @@ export const LessonView = ({
         <div
           className="relative flex w-full flex-col"
           data-lesson-card=""
-          data-lesson-part="card"
+          data-lesson-surface=""
         >
           <div
             className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-map-card"
