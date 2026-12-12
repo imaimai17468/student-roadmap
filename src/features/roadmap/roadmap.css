@@ -176,8 +176,9 @@
  * then the guide, the line and the controls come in. Closing plays the same
  * steps in reverse. The panel and the card share one name, and each part has
  * a name of its own, so the snapshots of the box hold only the panel's box and
- * the card's shell and band, which stretch without distorting anything, and
- * the title keeps its place while the parts fade.
+ * the card's shell and band. Those stretch with the box, the band's circles
+ * a little out of round on the way, and the title keeps its place while the
+ * parts fade.
  */
 [data-lesson-surface] {
   view-transition-name: lesson-surface;
