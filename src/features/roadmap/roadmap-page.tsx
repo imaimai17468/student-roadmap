@@ -8,6 +8,19 @@ import {
   useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
+import type {
+  Celebration,
+  CelebrationUpdate,
+  CompletionSource,
+} from "./celebration.ts";
+import {
+  CELEBRATION_TIMELINE,
+  celebrationOf,
+  DROPPED_UPDATE,
+  heldUpdate,
+  NO_CELEBRATION,
+  playedUpdate,
+} from "./celebration.ts";
 import { glideFrame } from "./glide.ts";
 import type { NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
@@ -97,9 +110,14 @@ const lessonTransition: LessonTransitionSlot = { playing: undefined };
  * transition where `lessonMotionFor` moves or crossfades it, and at once
  * otherwise. `update` flushes its own state, so what it does after that, such
  * as moving focus, sees the new page. The motion is set on the root element
- * as `data-lesson-motion` while the transition plays.
+ * as `data-lesson-motion` while the transition plays. `afterMove`, where
+ * given, runs once the page has stopped moving.
  */
-const moveLesson = (input: InputKind, update: () => void) => {
+const moveLesson = (
+  input: InputKind,
+  update: () => void,
+  afterMove?: () => void
+) => {
   const motion = lessonMotionFor(
     "startViewTransition" in document,
     prefersReducedMotion(),
@@ -107,6 +125,7 @@ const moveLesson = (input: InputKind, update: () => void) => {
   );
   if (motion === "instant") {
     update();
+    afterMove?.();
     return;
   }
   const root = document.documentElement;
@@ -114,12 +133,61 @@ const moveLesson = (input: InputKind, update: () => void) => {
   const transition = document.startViewTransition(update);
   lessonTransition.playing = transition;
   void transition.finished.finally(() => {
-    if (lessonTransition.playing !== transition) {
+    if (lessonTransition.playing === transition) {
+      lessonTransition.playing = undefined;
+      delete root.dataset.lessonMotion;
+    }
+    afterMove?.();
+  });
+};
+
+/**
+ * The completion animation on the map. `hold` shows one waiting, `play`
+ * starts the one held and clears it once its last step has finished, and
+ * `drop` takes it off the map.
+ */
+const useCelebration = () => {
+  const [celebration, setCelebration] = useState<Celebration>(NO_CELEBRATION);
+  const shown = useRef<Celebration>(NO_CELEBRATION);
+  const clearTimer = useRef<number | undefined>(undefined);
+
+  const stop = useCallback(() => {
+    window.clearTimeout(clearTimer.current);
+    clearTimer.current = undefined;
+  }, []);
+
+  useEffect(() => stop, [stop]);
+
+  const show = (next: Celebration) => {
+    stop();
+    shown.current = next;
+    setCelebration(next);
+  };
+
+  const apply = (update: CelebrationUpdate) => {
+    if (update.kind === "keep") {
       return;
     }
-    lessonTransition.playing = undefined;
-    delete root.dataset.lessonMotion;
-  });
+    show(update.celebration);
+    if (update.kind === "play") {
+      clearTimer.current = window.setTimeout(() => {
+        show(NO_CELEBRATION);
+      }, update.clearsAfter);
+    }
+  };
+
+  return {
+    celebration,
+    drop: () => {
+      apply(DROPPED_UPDATE);
+    },
+    hold: (next: Celebration) => {
+      apply(heldUpdate(next));
+    },
+    play: (next: Celebration) => {
+      apply(playedUpdate(shown.current, next, CELEBRATION_TIMELINE));
+    },
+  };
 };
 
 /**
@@ -181,6 +249,12 @@ const isTypingTarget = (target: EventTarget | null): boolean =>
 
 export const RoadmapPage = () => {
   const { changeView, glideTo, view } = useGlidingView();
+  const {
+    celebration,
+    drop: dropCelebration,
+    hold: holdCelebration,
+    play: playCelebration,
+  } = useCelebration();
   const [panel, setPanel] = useState<Panel>(INITIAL_PANEL);
   const { blockers: openedBlockers, lessonStage } = panel;
   const selectedId = selectedIdOf(panel);
@@ -243,6 +317,7 @@ export const RoadmapPage = () => {
   };
 
   const startLesson = (id: string) => {
+    dropCelebration();
     progressStore.setStatus(id, statusOnLessonStart(statusOf(progress, id)));
     moveLesson(lastInput.current, () => {
       flushSync(() => {
@@ -252,16 +327,38 @@ export const RoadmapPage = () => {
     });
   };
 
-  const leaveLesson = () => {
-    moveLesson(lastInput.current, () => {
-      showLessonStage("closed");
-      startButtonRef.current?.focus();
-    });
+  const leaveLesson = (afterMove?: () => void) => {
+    moveLesson(
+      lastInput.current,
+      () => {
+        showLessonStage("closed");
+        startButtonRef.current?.focus();
+      },
+      afterMove
+    );
+  };
+
+  // Saves the status at once and returns the animation that shows it, which
+  // the caller plays when the page is ready for it.
+  const changeStatus = (
+    id: string,
+    status: Status,
+    source: CompletionSource
+  ): Celebration => {
+    const shown = celebrationOf(
+      { id, motion: currentMotion(), progress, source, status },
+      { edges: LAYOUT.edges, links: EDGES }
+    );
+    progressStore.setStatus(id, status);
+    return shown;
   };
 
   const completeLesson = (id: string) => {
-    progressStore.setStatus(id, "done");
-    leaveLesson();
+    const shown = changeStatus(id, "done", "lesson");
+    holdCelebration(shown);
+    leaveLesson(() => {
+      playCelebration(shown);
+    });
   };
 
   // Picked by the item's kind, so a new kind of item cannot be left without
@@ -283,7 +380,9 @@ export const RoadmapPage = () => {
         <StatusPicker
           blockers={openedBlockers}
           onStatusChange={(next: Status) => {
-            progressStore.setStatus(node.id, next);
+            const shown = changeStatus(node.id, next, "statusPicker");
+            holdCelebration(shown);
+            playCelebration(shown);
           }}
           status={status}
         />
@@ -336,6 +435,7 @@ export const RoadmapPage = () => {
 
       <div className="absolute inset-0 -z-10" inert={lessonStage === "open"}>
         <RoadmapMap
+          celebration={celebration}
           layout={LAYOUT}
           locked={locked}
           onSelect={select}
@@ -394,7 +494,9 @@ export const RoadmapPage = () => {
           onComplete={() => {
             completeLesson(shownNode.id);
           }}
-          onLeave={leaveLesson}
+          onLeave={() => {
+            leaveLesson();
+          }}
           title={shownNode.title}
         />
       )}

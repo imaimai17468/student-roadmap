@@ -56,7 +56,8 @@
   --locked-label: var(--muted-foreground);
 }
 
-[data-map-node][data-locked="true"] {
+/* An item a completion is about to open keeps its locked look until it plays. */
+[data-map-node]:is([data-locked="true"], [data-celebration="awaitUnlock"]) {
   --outline-color: var(--locked-stroke);
   --label-color: var(--locked-label);
 }
@@ -106,6 +107,150 @@
 @media (hover: hover) and (pointer: fine) {
   [data-map-node]:not([data-selected="true"]):hover [data-map-part="box"] {
     stroke-width: 3.5;
+  }
+}
+
+/*
+ * Finishing an item from its lesson plays three steps on the map, timed by
+ * the `--celebration-*` properties: the item pops and a ring and sparks spread
+ * from it while it takes the done colour, the lines from it grow toward the
+ * items after it, and each item the completion opened loses its locked look
+ * as its line arrives. While it waits, the lines stay undrawn. Under reduced
+ * motion the colours still change, the lines fade in, and nothing moves.
+ */
+[data-map-edge][data-celebration="awaitGrow"] {
+  opacity: 0;
+}
+
+[data-map-node][data-celebration="burst"]:not([data-category="start"])
+  [data-map-part="box"] {
+  animation: node-fill-done var(--celebration-burst-duration) ease
+    var(--celebration-burst-delay) backwards;
+}
+
+[data-map-edge][data-celebration="grow"] {
+  animation: edge-fade-in 200ms ease var(--celebration-grow-delay) backwards;
+}
+
+[data-map-node][data-celebration="unlock"]
+  :is([data-map-part="box"], [data-map-part="mark"]) {
+  animation: node-unlock-stroke var(--celebration-unlock-duration) ease
+    var(--celebration-unlock-delay) backwards;
+}
+
+[data-map-node][data-celebration="unlock"] [data-map-part="label"] {
+  animation: node-unlock-label var(--celebration-unlock-duration) ease
+    var(--celebration-unlock-delay) backwards;
+}
+
+[data-map-part="burst-ring"],
+[data-map-part="sparks"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-map-edge][data-celebration="awaitGrow"] {
+    opacity: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  [data-map-edge][data-celebration="grow"] {
+    stroke-dasharray: 1;
+    animation: edge-grow var(--celebration-grow-duration)
+      var(--motion-ease-in-out) var(--celebration-grow-delay) both;
+  }
+
+  [data-map-node][data-celebration="burst"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: node-pop var(--celebration-burst-duration) var(--motion-ease-out)
+      var(--celebration-burst-delay) both;
+  }
+
+  [data-map-part="burst-ring"] {
+    display: inline;
+    fill: none;
+    stroke: var(--node-color);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: burst-ring var(--celebration-burst-duration)
+      var(--motion-ease-out) var(--celebration-burst-delay) both;
+  }
+
+  [data-map-part="sparks"] {
+    display: inline;
+    fill: var(--node-color);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: burst-sparks var(--celebration-burst-duration)
+      var(--motion-ease-out) var(--celebration-burst-delay) both;
+  }
+}
+
+@keyframes node-pop {
+  35% {
+    transform: scale(1.08);
+  }
+  70% {
+    transform: scale(0.98);
+  }
+}
+
+@keyframes node-fill-done {
+  from {
+    fill: var(--doing-fill);
+  }
+}
+
+@keyframes burst-ring {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.15, 1.5);
+  }
+}
+
+@keyframes burst-sparks {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes edge-grow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes edge-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes node-unlock-stroke {
+  from {
+    stroke: var(--locked-stroke);
+  }
+}
+
+@keyframes node-unlock-label {
+  from {
+    fill: var(--locked-label);
   }
 }
 

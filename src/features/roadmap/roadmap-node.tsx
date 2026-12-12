@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { Burst } from "./burst.tsx";
+import { shownStatusOf } from "./celebration.ts";
+import type { NodeCelebration } from "./celebration.ts";
 import type { PlacedNode } from "./graph.ts";
 import { labelLines } from "./graph.ts";
 import { nodeStateOf } from "./lock.ts";
@@ -34,6 +37,8 @@ const STATUS_MARKS = {
 } satisfies Record<Status, ReactNode>;
 
 export interface RoadmapNodeProps {
+  /** The part the item plays in the completion animation now playing. */
+  readonly celebration: NodeCelebration;
   /** Drawn faded, because a step before it is not done yet. */
   readonly isLocked: boolean;
   readonly isSelected: boolean;
@@ -44,6 +49,7 @@ export interface RoadmapNodeProps {
 }
 
 export const RoadmapNode = ({
+  celebration,
   isLocked,
   isSelected,
   onSelect,
@@ -53,16 +59,18 @@ export const RoadmapNode = ({
 }: RoadmapNodeProps) => {
   const { node } = placed;
   const lines = labelLines(node.title, LABEL_CHARS);
+  const shownStatus = shownStatusOf(celebration, status);
   return (
     <a
       aria-label={`${node.title}（${trackLabel}・${NODE_STATE_LABELS[nodeStateOf(status, isLocked)]}）`}
       aria-current={isSelected}
       data-map-node=""
       data-category={node.category}
+      data-celebration={celebration}
       data-locked={isLocked}
       data-node-id={node.id}
       data-selected={isSelected}
-      data-status={status}
+      data-status={shownStatus}
       href={`#${node.id}`}
       onClick={(event) => {
         event.preventDefault();
@@ -79,7 +87,8 @@ export const RoadmapNode = ({
           y={-NODE_SIZE.height / 2 - 6}
         />
         <rect data-map-part="box" {...BOX_RECT} />
-        <g transform={`translate(${MARK_X} 0)`}>{STATUS_MARKS[status]}</g>
+        {celebration === "burst" && <Burst />}
+        <g transform={`translate(${MARK_X} 0)`}>{STATUS_MARKS[shownStatus]}</g>
         <text data-map-part="label" x={LABEL_X}>
           {lines.map((line, index) => (
             <tspan
