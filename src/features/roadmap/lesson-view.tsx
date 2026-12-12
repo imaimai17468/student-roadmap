@@ -73,12 +73,12 @@ export const LessonView = ({
               data-lesson-card-surface=""
             >
               <div
-                className="relative shrink-0 overflow-hidden pr-5 text-background"
+                className="relative shrink-0 overflow-hidden pr-5 text-on-strong"
                 data-lesson-card-band=""
               >
                 <svg
                   aria-hidden="true"
-                  className="absolute top-0 left-0 text-foreground"
+                  className="absolute top-0 left-0 text-strong"
                   height={BAND_HALFTONE.height}
                   viewBox={`0 0 ${BAND_HALFTONE.width} ${BAND_HALFTONE.height}`}
                   width={BAND_HALFTONE.width}
@@ -170,14 +170,14 @@ export const LessonView = ({
       <button
         aria-describedby="lesson-complete-note"
         aria-labelledby="lesson-complete-label"
-        className="grid w-58 shrink-0 self-end overflow-hidden rounded-lg border border-foreground"
+        className="grid w-58 shrink-0 self-end overflow-hidden rounded-lg border border-strong"
         data-lesson-finish=""
         data-lesson-part="finish"
         onClick={onComplete}
         type="button"
       >
         <span
-          className="flex items-center justify-center gap-2 bg-foreground font-semibold text-background"
+          className="flex items-center justify-center gap-2 bg-strong font-semibold text-on-strong"
           data-lesson-finish-main=""
         >
           <SquareCheckIcon aria-hidden="true" className="size-4.5" />
