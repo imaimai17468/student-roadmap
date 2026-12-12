@@ -21,7 +21,7 @@ export const StatusPicker = ({
 }: StatusPickerProps) => (
   <fieldset className="flex flex-col gap-2" disabled={blockers.length > 0}>
     <legend className="pb-2 text-xs font-semibold tracking-wider text-muted-foreground">
-      進み具合（この端末に保存）
+      進み具合
     </legend>
     <LockHint blockers={blockers} />
     <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1">
