@@ -5,13 +5,12 @@ import { keyCommand } from "./viewport.ts";
 export type Shortcut =
   | { readonly kind: "map"; readonly command: KeyCommand }
   | { readonly kind: "close" }
-  | { readonly kind: "search" }
   | { readonly kind: "none" };
 
 /**
  * The shortcut `key` stands for. A key typed into a field, or pressed with
  * Control, Meta or Alt held, is left to the field and the browser, so typing
- * a 0 into the search box or zooming the page with Command and + still works.
+ * a 0 into a text field or zooming the page with Command and + still works.
  */
 export const shortcutFor = (
   key: string,
@@ -26,9 +25,6 @@ export const shortcutFor = (
   }
   if (isTyping) {
     return { kind: "none" };
-  }
-  if (key === "/") {
-    return { kind: "search" };
   }
   const command = keyCommand(key);
   if (command.kind === "none") {

@@ -71,18 +71,3 @@ export const withStatus = (
   }
   return next;
 };
-
-export interface ProgressSummary {
-  readonly doing: number;
-  readonly done: number;
-  readonly total: number;
-}
-
-export const summarizeProgress = (
-  progress: Progress,
-  ids: readonly string[]
-): ProgressSummary => ({
-  doing: ids.filter((id) => statusOf(progress, id) === "doing").length,
-  done: ids.filter((id) => statusOf(progress, id) === "done").length,
-  total: ids.length,
-});
