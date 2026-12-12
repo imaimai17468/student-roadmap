@@ -152,14 +152,18 @@
 
 /* A closed panel stays in the page, so it gives up the names a lesson takes. */
 [data-detail-panel="closed"] [data-lesson-surface],
-[data-detail-panel="closed"] [data-lesson-title] {
+[data-detail-panel="closed"] [data-lesson-title],
+[data-detail-panel="closed"] [data-detail-part] {
   view-transition-name: none;
 }
 
 /*
- * Opening a lesson: the panel, cut down to its title, grows to fill the
- * screen, then the title moves to the top left, then the controls and the
- * guide's bubbles come in. Closing plays the same steps in reverse.
+ * Opening a lesson: every part of the panel but the title fades out where it
+ * stands, then the panel grows to fill the screen, then the title moves to
+ * the top left, then the controls and the guide's bubbles come in. Closing
+ * plays the same steps in reverse. Each part has a name of its own, so the
+ * panel's snapshot holds only its card and the title keeps its place while
+ * the parts fade.
  */
 [data-lesson-surface] {
   view-transition-name: lesson-surface;
@@ -177,6 +181,18 @@
   view-transition-name: lesson-talk;
 }
 
+[data-detail-part="meta"] {
+  view-transition-name: detail-meta;
+}
+
+[data-detail-part="close"] {
+  view-transition-name: detail-close;
+}
+
+[data-detail-part="body"] {
+  view-transition-name: detail-body;
+}
+
 ::view-transition-group(lesson-surface),
 ::view-transition-group(lesson-title) {
   animation-duration: 400ms;
@@ -189,8 +205,12 @@
   height: 100%;
 }
 
+:root[data-lesson-transition="open"]::view-transition-group(lesson-surface) {
+  animation-delay: 150ms;
+}
+
 :root[data-lesson-transition="open"]::view-transition-group(lesson-title) {
-  animation-delay: 400ms;
+  animation-delay: 550ms;
 }
 
 :root[data-lesson-transition="close"]::view-transition-group(lesson-surface) {
@@ -203,12 +223,36 @@
 
 ::view-transition-new(lesson-menu),
 ::view-transition-new(lesson-talk) {
-  animation: lesson-part-in 250ms cubic-bezier(0.23, 1, 0.32, 1) 700ms both;
+  animation: lesson-part-in 250ms cubic-bezier(0.23, 1, 0.32, 1) 850ms both;
 }
 
 ::view-transition-old(lesson-menu),
 ::view-transition-old(lesson-talk) {
   animation: lesson-part-out 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+::view-transition-old(detail-meta),
+::view-transition-old(detail-close),
+::view-transition-old(detail-body) {
+  animation: detail-part-out 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+::view-transition-new(detail-meta),
+::view-transition-new(detail-close),
+::view-transition-new(detail-body) {
+  animation: detail-part-in 200ms cubic-bezier(0.23, 1, 0.32, 1) 700ms both;
+}
+
+@keyframes detail-part-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes detail-part-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes lesson-part-in {
@@ -231,7 +275,8 @@
  */
 :root[data-lesson-motion="fade"] [data-lesson-surface],
 :root[data-lesson-motion="fade"] [data-lesson-title],
-:root[data-lesson-motion="fade"] [data-lesson-part] {
+:root[data-lesson-motion="fade"] [data-lesson-part],
+:root[data-lesson-motion="fade"] [data-detail-part] {
   view-transition-name: none;
 }
 

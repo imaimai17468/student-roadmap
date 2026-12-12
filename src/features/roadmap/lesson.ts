@@ -4,17 +4,13 @@ import { motionFor } from "./motion.ts";
 import type { Status } from "./progress.ts";
 import type { Surface } from "./shortcuts.ts";
 
-/**
- * Where a lesson stands on the page: not shown, the panel cut down to its
- * title while it grows into the lesson or shrinks back, or open.
- */
-export type LessonStage = "closed" | "panel-title" | "open";
+/** Where a lesson stands on the page: not shown, or open over the whole screen. */
+export type LessonStage = "closed" | "open";
 
-/** The surface keys act on in each stage, so Escape leaves a lesson that is still opening. */
+/** The surface keys act on in each stage. */
 export const SURFACE_OF_STAGE = {
   closed: "map",
   open: "lesson",
-  "panel-title": "lesson",
 } satisfies Record<LessonStage, Surface>;
 
 /** How far a lesson has got: the lines said so far, and the ones still to come. */

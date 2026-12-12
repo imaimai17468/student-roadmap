@@ -23,7 +23,6 @@ import { blockerTitles, lockedIds, lockOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
-import type { DetailContent } from "./node-detail.tsx";
 import { NodeDetail } from "./node-detail.tsx";
 import type { ProgressStorage } from "./progress-store.ts";
 import { createProgressStore } from "./progress-store.ts";
@@ -116,12 +115,6 @@ const INITIAL_PANEL: Panel = {
 const prefersReducedMotion = (): boolean =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const DETAIL_CONTENT_OF_STAGE = {
-  closed: "full",
-  open: "title",
-  "panel-title": "title",
-} satisfies Record<LessonStage, DetailContent>;
-
 /** Holds the lesson transition still playing, which alone may clean up when it ends. */
 interface LessonTransitionSlot {
   playing: ViewTransition | undefined;
@@ -130,24 +123,17 @@ interface LessonTransitionSlot {
 const lessonTransition: LessonTransitionSlot = { playing: undefined };
 
 /**
- * Moves between the panel and a lesson in the way `lessonMotionFor` picks.
- * A move runs `prepare`, then `update` inside a view transition, then
- * `settle` once it has finished. A crossfade runs `update` and `settle`
- * together inside the transition, so it fades once to the final page. An
- * instant change runs `update` and `settle` at once. `update` flushes its own
- * state, so what it does after that, such as moving focus, sees the new page.
- * `direction` and the motion are set on the root element as
- * `data-lesson-transition` and `data-lesson-motion` while the transition
- * plays.
+ * Runs `update`, which moves between the panel and a lesson, inside a view
+ * transition where `lessonMotionFor` moves or crossfades it, and at once
+ * otherwise. `update` flushes its own state, so what it does after that, such
+ * as moving focus, sees the new page. `direction` and the motion are set on
+ * the root element as `data-lesson-transition` and `data-lesson-motion` while
+ * the transition plays.
  */
 const moveLesson = (
   direction: "open" | "close",
   input: InputKind,
-  steps: {
-    readonly prepare?: () => void;
-    readonly settle?: () => void;
-    readonly update: () => void;
-  }
+  update: () => void
 ) => {
   const motion = lessonMotionFor(
     "startViewTransition" in document,
@@ -155,23 +141,13 @@ const moveLesson = (
     input
   );
   if (motion === "instant") {
-    steps.update();
-    steps.settle?.();
+    update();
     return;
   }
   const root = document.documentElement;
   root.dataset.lessonTransition = direction;
   root.dataset.lessonMotion = motion;
-  const settlesInside = motion === "fade";
-  if (!settlesInside) {
-    steps.prepare?.();
-  }
-  const transition = document.startViewTransition(() => {
-    steps.update();
-    if (settlesInside) {
-      steps.settle?.();
-    }
-  });
+  const transition = document.startViewTransition(update);
   lessonTransition.playing = transition;
   void transition.finished.finally(() => {
     if (lessonTransition.playing !== transition) {
@@ -180,9 +156,6 @@ const moveLesson = (
     lessonTransition.playing = undefined;
     delete root.dataset.lessonTransition;
     delete root.dataset.lessonMotion;
-    if (!settlesInside) {
-      steps.settle?.();
-    }
   });
 };
 
@@ -316,26 +289,16 @@ export const RoadmapPage = () => {
 
   const startLesson = (id: string) => {
     progressStore.setStatus(id, statusOnLessonStart(statusOf(progress, id)));
-    moveLesson("open", lastInput.current, {
-      prepare: () => {
-        showLessonStage("panel-title");
-      },
-      update: () => {
-        showLessonStage("open");
-        nextButtonRef.current?.focus();
-      },
+    moveLesson("open", lastInput.current, () => {
+      showLessonStage("open");
+      nextButtonRef.current?.focus();
     });
   };
 
   const leaveLesson = () => {
-    moveLesson("close", lastInput.current, {
-      settle: () => {
-        showLessonStage("closed");
-        startButtonRef.current?.focus();
-      },
-      update: () => {
-        showLessonStage("panel-title");
-      },
+    moveLesson("close", lastInput.current, () => {
+      showLessonStage("closed");
+      startButtonRef.current?.focus();
     });
   };
 
@@ -457,7 +420,6 @@ export const RoadmapPage = () => {
         {shownNode !== undefined && lessonStage !== "open" && (
           <NodeDetail
             action={actionFor(shownNode)}
-            content={DETAIL_CONTENT_OF_STAGE[lessonStage]}
             focusesHeading={panel.focusesHeading}
             key={panel.pickCount}
             categoryLabel={CATEGORY_LABELS.get(shownNode.category) ?? ""}

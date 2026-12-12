@@ -74,7 +74,6 @@ describe(lessonMotionFor, () => {
 describe("the surface of each lesson stage", () => {
   it.each<readonly [LessonStage, Surface]>([
     ["closed", "map"],
-    ["panel-title", "lesson"],
     ["open", "lesson"],
   ])("should pick the surface when the stage is %s", (stage, surface) => {
     expect(SURFACE_OF_STAGE[stage]).toBe(surface);
