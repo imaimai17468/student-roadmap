@@ -55,4 +55,16 @@ describe("the roadmap content", () => {
       ).map((edge) => `${edge.from} -> ${edge.to}`)
     ).toStrictEqual([]);
   });
+
+  it("should give every line of a lesson its own text when the dialog items are listed, so each bubble keeps its own key", () => {
+    expect(
+      NODES.flatMap((node) => {
+        if (node.mode.kind !== "dialog") {
+          return [];
+        }
+        const { lines } = node.mode;
+        return lines.filter((line, index) => lines.indexOf(line) !== index);
+      })
+    ).toStrictEqual([]);
+  });
 });

@@ -1,29 +1,72 @@
 import { describe, expect, it } from "vite-plus/test";
+import type { Shortcut, Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
 
 describe(shortcutFor, () => {
-  it.each([
-    ["a modifier is held", "0", false, true, { kind: "none" }],
+  it.each<readonly [string, string, boolean, boolean, Surface, Shortcut]>([
+    ["a modifier is held", "0", false, true, "map", { kind: "none" }],
     [
       "Escape is pressed while typing",
       "Escape",
       true,
       false,
+      "map",
       { kind: "close" },
     ],
-    ["another key is typed into a field", "0", true, false, { kind: "none" }],
+    [
+      "another key is typed into a field",
+      "0",
+      true,
+      false,
+      "map",
+      { kind: "none" },
+    ],
     [
       "a map key is pressed",
       "0",
       false,
       false,
+      "map",
       { command: { kind: "fit" }, kind: "map" },
     ],
-    ["a key with no meaning is pressed", "x", false, false, { kind: "none" }],
+    [
+      "a key with no meaning is pressed",
+      "x",
+      false,
+      false,
+      "map",
+      { kind: "none" },
+    ],
+    [
+      "Escape is pressed in a lesson",
+      "Escape",
+      false,
+      false,
+      "lesson",
+      { kind: "leaveLesson" },
+    ],
+    [
+      "Escape is pressed with a modifier in a lesson",
+      "Escape",
+      false,
+      true,
+      "lesson",
+      { kind: "none" },
+    ],
+    [
+      "a map key is pressed in a lesson",
+      "0",
+      false,
+      false,
+      "lesson",
+      { kind: "none" },
+    ],
   ])(
     "should pick the shortcut when %s",
-    (_label, key, isTyping, hasModifier, shortcut) => {
-      expect(shortcutFor(key, isTyping, hasModifier)).toStrictEqual(shortcut);
+    (_label, key, isTyping, hasModifier, surface, shortcut) => {
+      expect(shortcutFor(key, isTyping, hasModifier, surface)).toStrictEqual(
+        shortcut
+      );
     }
   );
 });

@@ -1,4 +1,13 @@
-import type { Category, RoadmapEdge, RoadmapNode, Track } from "./graph.ts";
+import type {
+  Category,
+  NodeMode,
+  RoadmapEdge,
+  RoadmapNode,
+  Track,
+} from "./graph.ts";
+import { START_LESSON_LINES } from "./start-lesson.content.ts";
+
+const PROGRESS: NodeMode = { kind: "progress" };
 
 export const CATEGORIES: readonly Category[] = [
   { id: "start", label: "スタート" },
@@ -26,8 +35,9 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "start",
     id: "start",
+    mode: { kind: "dialog", lines: START_LESSON_LINES },
     summary:
-      "項目は線でつながっていて、前の項目をすべて「完了」にすると次の項目に着手できる。まだ着手できない項目は薄く表示され、開いて中身を読むことはできる。この項目を「完了」にすると、外側の最初の項目に着手できるようになる。",
+      "案内役と話しながら、この地図の読み方を知る。項目は線でつながっていて、前の項目をすべて完了すると次の項目に着手できる。話し終えて「完了」を押すと、外側の最初の項目に着手できるようになる。",
     tier: 0,
     timing: "いつでも",
     title: "はじめに",
@@ -37,6 +47,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "p-try",
+    mode: PROGRESS,
     summary:
       "手を動かして何かを作ると、授業で聞いた知識が自分のものになる。最初は小さく、すぐ終わるものでいい。",
     tier: 1,
@@ -47,6 +58,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "p-tool",
+    mode: PROGRESS,
     summary:
       "あれこれ手を出すより、一つの道具を深く使えるようになると、作れるものの幅が一気に広がる。",
     tier: 2,
@@ -57,6 +69,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "t-debug",
+    mode: PROGRESS,
     summary:
       "エラーは失敗ではなく手がかり。自分で原因を絞り込めるようになると、詰まる時間がぐっと短くなる。",
     tier: 2,
@@ -67,6 +80,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "t-git",
+    mode: PROGRESS,
     summary:
       "変更の履歴を残しておけば、壊しても戻せるので思い切って試せる。チームで作るときの共通語にもなる。",
     tier: 3,
@@ -78,6 +92,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "t-idea",
+    mode: PROGRESS,
     summary:
       "題材が身近だと、作る理由がはっきりして最後まで続けやすい。使う人の顔が浮かぶものを選ぶ。",
     tier: 1,
@@ -88,6 +103,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "t-web",
+    mode: PROGRESS,
     summary:
       "自分の Web ページは、作品の置き場所であり、Web の仕組みを体で覚える教材にもなる。",
     tier: 2,
@@ -98,6 +114,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "t-app",
+    mode: PROGRESS,
     summary:
       "自分以外の人が使えるところまで仕上げると、作る力に加えて相手の立場で考える力が育つ。",
     tier: 3,
@@ -109,6 +126,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "p-share",
+    mode: PROGRESS,
     summary:
       "公開すると、見てくれた人からの反応が次の制作の力になる。完成品でなくても、途中経過を出してよい。",
     tier: 1,
@@ -119,6 +137,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "p-write",
+    mode: PROGRESS,
     summary:
       "学んだことを文章にすると、理解が整理され、同じことで困っている誰かの役にも立つ。",
     tier: 2,
@@ -129,6 +148,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "p-safe",
+    mode: PROGRESS,
     summary:
       "発信には、個人情報や著作権への配慮がつきもの。安全に続けるための基本を押さえておく。",
     tier: 2,
@@ -139,6 +159,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "t-lt",
+    mode: PROGRESS,
     summary:
       "短い技術発表は、学んだことを整理する機会であり、同じ分野の人とつながるきっかけにもなる。",
     tier: 3,
@@ -150,6 +171,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "t-read",
+    mode: PROGRESS,
     summary:
       "人の書いたコードを読むと、自分では思いつかない書き方や考え方に出会える。チームで作る準備にもなる。",
     tier: 1,
@@ -160,6 +182,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "t-review",
+    mode: PROGRESS,
     summary:
       "コードを読み合うと、書き方の癖に気づける。伝え方次第で、指摘は相手を助ける贈り物になる。",
     tier: 2,
@@ -170,6 +193,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "p-team",
+    mode: PROGRESS,
     summary:
       "人と一緒に作ると、一人では届かない規模のものに挑戦できる。役割を分けて進める経験は仕事にもつながる。",
     tier: 2,
@@ -180,6 +204,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "tech",
     id: "t-oss",
+    mode: PROGRESS,
     summary:
       "公開されているソフトウェアに貢献すると、世界中の開発者と同じ流れで作る経験ができる。",
     tier: 3,
@@ -191,6 +216,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "co-intro",
+    mode: PROGRESS,
     summary:
       "短い自己紹介を用意しておくと、新しい場で最初の一言に迷わずに済み、会話のきっかけを作りやすい。",
     tier: 1,
@@ -201,6 +227,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "co-ask",
+    mode: PROGRESS,
     summary:
       "質問の仕方を工夫すると、相手が答えやすくなり、助けてもらえる関係が続く。",
     tier: 2,
@@ -211,6 +238,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "co-feedback",
+    mode: PROGRESS,
     summary:
       "感想を具体的に伝え合えると、作品も関係も良くなる。受け取り方を練習しておくと、指摘が怖くなくなる。",
     tier: 2,
@@ -221,6 +249,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "co-present",
+    mode: PROGRESS,
     summary:
       "人前で話す力は、授業の発表から勉強会、面談まで幅広く役立つ。準備の型を持つと緊張が和らぐ。",
     tier: 3,
@@ -232,6 +261,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "f-hello",
+    mode: PROGRESS,
     summary:
       "友達づくりは大きなイベントより、同じ場所で何度も顔を合わせる小さな会話から始まることが多い。",
     tier: 1,
@@ -242,6 +272,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "f-lunch",
+    mode: PROGRESS,
     summary:
       "授業の外で一緒に過ごす時間が、顔見知りを友達に変える。昼ごはんは誘う側も誘われる側も気軽な入口になる。",
     tier: 2,
@@ -252,6 +283,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "f-group",
+    mode: PROGRESS,
     summary:
       "グループワークは、学科の知り合いを一気に増やせる機会。役割をひとつ持つと会話に入りやすくなる。",
     tier: 2,
@@ -262,6 +294,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "f-listen",
+    mode: PROGRESS,
     summary:
       "何でも話せる相手が一人いるだけで、学生生活の不安はずっと軽くなる。聞く姿勢が信頼を育てる。",
     tier: 3,
@@ -272,6 +305,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "f-distance",
+    mode: PROGRESS,
     summary:
       "人間関係は多ければよいわけではない。疲れたときに距離を調整できると、長く付き合える関係が残る。",
     tier: 3,
@@ -283,6 +317,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "c-explore",
+    mode: PROGRESS,
     summary:
       "サークルや部活は入ってみないとわからない。まずは複数の団体を見比べて、自分に合う雰囲気を探す。",
     tier: 1,
@@ -293,6 +328,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "c-join",
+    mode: PROGRESS,
     summary:
       "続けられる居場所がひとつあると、授業以外の友達や先輩とのつながりが生まれる。",
     tier: 2,
@@ -303,6 +339,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "c-volunteer",
+    mode: PROGRESS,
     summary:
       "地域活動やボランティアでは、年齢も立場も違う人と出会える。大学の外に視点を広げるきっかけになる。",
     tier: 2,
@@ -313,6 +350,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "c-event",
+    mode: PROGRESS,
     summary:
       "学外のイベントには、同じ興味を持つ他大学の学生や社会人が集まる。大学の中だけでは出会えない人とつながれる。",
     tier: 3,
@@ -323,6 +361,7 @@ export const NODES: readonly RoadmapNode[] = [
   {
     category: "communication",
     id: "c-role",
+    mode: PROGRESS,
     summary:
       "運営側に回ると、段取りや人に頼む力が身につく。人と一緒に何かを進める経験の土台になる。",
     tier: 3,

@@ -18,3 +18,13 @@ export const PAGE_COPY = {
   lockedHintEnding: "を完了すると着手できます。",
   title: "学生生活ロードマップ",
 };
+
+export const LESSON_COPY = {
+  avatarAlt: "案内役のアイコン",
+  backToMenu: "メニューに戻る",
+  complete: "完了",
+  completeNote: "全部聞かなくても完了できます",
+  log: "案内役の話",
+  next: "次へ",
+  start: "はじめる",
+};
