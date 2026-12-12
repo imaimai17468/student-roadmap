@@ -33,6 +33,6 @@ export const BAND_HALFTONE = {
     { phase: 1.3, wavelength: 37, weight: 0.14 },
     { phase: 0.4, wavelength: 15, weight: 0.08 },
   ],
-  /** The widest card the band is drawn for; a wider card shows the last column's edge. */
+  /** The widest card the band is drawn for; past this width the band is left undrawn. */
   width: 3840,
 } satisfies Halftone;
