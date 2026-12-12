@@ -111,7 +111,7 @@ describe(layoutGraph, () => {
     const edges: readonly RoadmapEdge[] = [
       { from: "a", kind: "next", to: "missing" },
       { from: "missing", kind: "next", to: "a" },
-      { from: "a", kind: "related", to: "b" },
+      { from: "a", kind: "next", to: "b" },
     ];
     expect(
       layoutGraph(
@@ -127,7 +127,7 @@ describe(layoutGraph, () => {
       {
         from: { x: 0, y: -300 },
         id: "a->b",
-        kind: "related",
+        kind: "next",
         sourceId: "a",
         targetId: "b",
         to: { x: 0, y: 300 },
@@ -174,27 +174,18 @@ describe(edgePath, () => {
   it("should draw a straight segment when the edge is a next step", () => {
     expect(edgePath({ ...base, kind: "next" })).toBe("M 10.0 20.0 L 30.0 40.0");
   });
-
-  it("should bow toward the centre when the edge is a relation", () => {
-    expect(edgePath({ ...base, kind: "related" })).toBe(
-      "M 10.0 20.0 Q 11.0 16.5 30.0 40.0"
-    );
-  });
 });
 
 describe(connectionsOf, () => {
-  it("should split the edges into next, previous and related when they touch the item", () => {
+  it("should split the edges into next and previous when they touch the item", () => {
     const edges: readonly RoadmapEdge[] = [
       { from: "a", kind: "next", to: "b" },
       { from: "c", kind: "next", to: "a" },
-      { from: "a", kind: "related", to: "d" },
-      { from: "e", kind: "related", to: "a" },
-      { from: "b", kind: "related", to: "c" },
+      { from: "b", kind: "next", to: "c" },
     ];
     expect(connectionsOf("a", edges)).toStrictEqual({
       next: ["b"],
       previous: ["c"],
-      related: ["d", "e"],
     });
   });
 });

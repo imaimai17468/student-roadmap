@@ -1,7 +1,7 @@
 import type { Category, RoadmapEdge, RoadmapNode, Track } from "./graph.ts";
 
 export const CATEGORIES: readonly Category[] = [
-  { id: "start", label: "はじめに" },
+  { id: "start", label: "スタート" },
   { id: "tech", label: "技術" },
   { id: "communication", label: "コミュニケーション" },
 ];
@@ -9,10 +9,10 @@ export const CATEGORIES: readonly Category[] = [
 /**
  * The paths inside each category, in the order the map lays them clockwise
  * from the top: the technical paths down the right, the communication paths
- * up the left, so the few links between the two meet where they touch.
+ * up the left.
  */
 export const TRACKS: readonly Track[] = [
-  { category: "start", id: "start", label: "はじめに" },
+  { category: "start", id: "start", label: "スタート" },
   { category: "tech", id: "team", label: "チーム開発" },
   { category: "tech", id: "programming", label: "プログラミング" },
   { category: "tech", id: "making", label: "作品づくり" },
@@ -35,7 +35,7 @@ export const NODES: readonly RoadmapNode[] = [
       "このマップは順番どおりに進む必修科目ではない。興味のある項目から選び、線をたどって次の一歩を見つけるための地図として使う。",
     tier: 0,
     timing: "いつでも",
-    title: "大学生活の地図を広げる",
+    title: "はじめに",
     track: "start",
   },
   // 技術・プログラミング
@@ -504,10 +504,6 @@ export const EDGES: readonly RoadmapEdge[] = [
   { from: "t-read", kind: "next", to: "p-team" },
   { from: "t-review", kind: "next", to: "t-oss" },
   { from: "p-team", kind: "next", to: "t-oss" },
-  { from: "p-tool", kind: "related", to: "t-web" },
-  { from: "t-app", kind: "related", to: "p-share" },
-  { from: "t-git", kind: "related", to: "p-team" },
-  { from: "t-debug", kind: "related", to: "t-read" },
   // コミュニケーション
   { from: "co-intro", kind: "next", to: "co-ask" },
   { from: "co-intro", kind: "next", to: "co-feedback" },
@@ -523,13 +519,4 @@ export const EDGES: readonly RoadmapEdge[] = [
   { from: "c-join", kind: "next", to: "c-role" },
   { from: "c-join", kind: "next", to: "c-event" },
   { from: "c-volunteer", kind: "next", to: "c-event" },
-  { from: "co-intro", kind: "related", to: "f-hello" },
-  { from: "f-listen", kind: "related", to: "co-ask" },
-  { from: "f-group", kind: "related", to: "co-feedback" },
-  { from: "c-join", kind: "related", to: "f-lunch" },
-  // 技術とコミュニケーションをまたぐ関係
-  { from: "p-team", kind: "related", to: "c-role" },
-  { from: "t-review", kind: "related", to: "co-feedback" },
-  { from: "t-lt", kind: "related", to: "co-present" },
-  { from: "c-event", kind: "related", to: "t-lt" },
 ];

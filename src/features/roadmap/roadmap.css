@@ -15,18 +15,9 @@
   stroke-width: 2;
 }
 
-[data-map-edge="related"] {
-  stroke-dasharray: 6 7;
-  stroke-width: 1.5;
-}
-
 [data-map-edge][data-active="true"] {
   stroke: var(--foreground);
   stroke-width: 3;
-}
-
-[data-map-arrow] {
-  fill: var(--map-line);
 }
 
 [data-map-node] {

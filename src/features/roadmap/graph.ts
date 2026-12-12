@@ -51,11 +51,8 @@ export interface RoadmapNode {
   readonly track: TrackId;
 }
 
-/**
- * `next` is a suggested order inside a path, drawn as a solid arrow, and
- * `related` joins two items that help each other, often across categories.
- */
-export type EdgeKind = "next" | "related";
+/** `next` is the order inside a path: an item leads on to the one it names. */
+export type EdgeKind = "next";
 
 export interface RoadmapEdge {
   readonly from: string;
@@ -182,30 +179,15 @@ export const layoutGraph = (
   return { bounds: boundsOf(placed), edges: placedEdges, nodes: placed };
 };
 
-/**
- * The SVG path of an edge. A `next` edge is a straight segment, and a
- * `related` edge bows toward the centre of the map so a link between two
- * categories stays clear of the branches it crosses.
- */
-export const edgePath = (edge: PlacedEdge): string => {
-  const start = `M ${edge.from.x.toFixed(1)} ${edge.from.y.toFixed(1)}`;
-  const end = `${edge.to.x.toFixed(1)} ${edge.to.y.toFixed(1)}`;
-  if (edge.kind === "next") {
-    return `${start} L ${end}`;
-  }
-  const pull = 0.55;
-  const controlX = ((edge.from.x + edge.to.x) / 2) * pull;
-  const controlY = ((edge.from.y + edge.to.y) / 2) * pull;
-  return `${start} Q ${controlX.toFixed(1)} ${controlY.toFixed(1)} ${end}`;
-};
+/** The SVG path of an edge, a straight segment between its two items. */
+export const edgePath = (edge: PlacedEdge): string =>
+  `M ${edge.from.x.toFixed(1)} ${edge.from.y.toFixed(1)} L ${edge.to.x.toFixed(1)} ${edge.to.y.toFixed(1)}`;
 
 export interface Connections {
   /** Items this one leads to, the suggested next steps. */
   readonly next: readonly string[];
   /** Items that lead to this one. */
   readonly previous: readonly string[];
-  /** Items joined by a `related` edge in either direction. */
-  readonly related: readonly string[];
 }
 
 /** `end` in a list when the edge touches the item that way, else nothing. */
@@ -219,18 +201,10 @@ const endWhere = (isTouching: boolean, end: string): readonly string[] => {
 export const connectionsOf = (
   id: string,
   edges: readonly RoadmapEdge[]
-): Connections => {
-  const steps = edges.filter((edge) => edge.kind === "next");
-  const links = edges.filter((edge) => edge.kind === "related");
-  return {
-    next: steps.flatMap((edge) => endWhere(edge.from === id, edge.to)),
-    previous: steps.flatMap((edge) => endWhere(edge.to === id, edge.from)),
-    related: links.flatMap((edge) => [
-      ...endWhere(edge.from === id, edge.to),
-      ...endWhere(edge.to === id, edge.from),
-    ]),
-  };
-};
+): Connections => ({
+  next: edges.flatMap((edge) => endWhere(edge.from === id, edge.to)),
+  previous: edges.flatMap((edge) => endWhere(edge.to === id, edge.from)),
+});
 
 const GRAPHEMES = new Intl.Segmenter("ja", { granularity: "grapheme" });
 

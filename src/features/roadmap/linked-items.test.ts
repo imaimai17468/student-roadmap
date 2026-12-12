@@ -17,18 +17,13 @@ const summary = (groups: ReturnType<typeof linkedGroups>) =>
   groups.map((group) => [group.kind, group.items.map((item) => item.id)]);
 
 describe(linkedGroups, () => {
-  it("should order the groups next, related, previous when every kind has an item", () => {
+  it("should order the groups next, then previous when every kind has an item", () => {
     expect(
       summary(
-        linkedGroups({ next: ["b"], previous: ["c"], related: ["d"] }, [
-          node("b"),
-          node("c"),
-          node("d"),
-        ])
+        linkedGroups({ next: ["b"], previous: ["c"] }, [node("b"), node("c")])
       )
     ).toStrictEqual([
       ["next", ["b"]],
-      ["related", ["d"]],
       ["previous", ["c"]],
     ]);
   });
@@ -36,10 +31,9 @@ describe(linkedGroups, () => {
   it("should skip an id and its empty group when the id names no node", () => {
     expect(
       summary(
-        linkedGroups(
-          { next: ["b", "missing"], previous: ["gone"], related: [] },
-          [node("b")]
-        )
+        linkedGroups({ next: ["b", "missing"], previous: ["gone"] }, [
+          node("b"),
+        ])
       )
     ).toStrictEqual([["next", ["b"]]]);
   });
