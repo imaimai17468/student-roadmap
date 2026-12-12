@@ -403,6 +403,11 @@
  * nearly solid row of circles, and wraps to at most two lines there; a narrow
  * screen sets it smaller so two lines still fit.
  */
+/* The circles' 2px squares keep hard edges at a zoom that splits a CSS pixel. */
+[data-lesson-card-band] path {
+  shape-rendering: crispEdges;
+}
+
 [data-lesson-band-title] {
   height: var(--band-dark-height);
 }
