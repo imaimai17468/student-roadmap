@@ -16,7 +16,7 @@ export const PAGE_COPY = {
   keyboardHint:
     "Tab で項目を移動し Enter で開く。矢印キーで移動、+ と - で拡大縮小、0 で全体表示。",
   lockedHintEnding: "を完了すると着手できます。",
-  title: "学生生活ロードマップ",
+  title: "いまいまいのエンジニアになるまで",
 };
 
 export const LESSON_COPY = {
