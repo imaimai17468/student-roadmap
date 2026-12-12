@@ -22,6 +22,15 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
+  it("should lead every step outward when the edges are listed, so no loop locks its items for good", () => {
+    const tierOf = new Map(NODES.map((node) => [node.id, node.tier]));
+    expect(
+      EDGES.filter(
+        (edge) => (tierOf.get(edge.from) ?? 0) >= (tierOf.get(edge.to) ?? 0)
+      ).map((edge) => `${edge.from} -> ${edge.to}`)
+    ).toStrictEqual([]);
+  });
+
   it("should join only nodes that exist when the edges are listed", () => {
     expect(
       EDGES.filter((edge) => !ids.has(edge.from) || !ids.has(edge.to))

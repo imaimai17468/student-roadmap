@@ -25,6 +25,7 @@ import "./roadmap.css";
 
 export interface RoadmapMapProps {
   readonly layout: GraphLayout;
+  readonly locked: ReadonlySet<string>;
   readonly onSelect: (id: string) => void;
   readonly onViewChange: Dispatch<SetStateAction<View>>;
   readonly progress: Progress;
@@ -46,6 +47,7 @@ const clientPoint = (event: { clientX: number; clientY: number }): Point => ({
  */
 export const RoadmapMap = ({
   layout,
+  locked,
   onSelect,
   onViewChange,
   progress,
@@ -143,6 +145,7 @@ export const RoadmapMap = ({
         {layout.nodes.map((placed) => (
           <RoadmapNode
             trackLabel={trackLabels.get(placed.node.track) ?? ""}
+            isLocked={locked.has(placed.node.id)}
             isSelected={placed.node.id === selectedId}
             key={placed.node.id}
             onSelect={selectUnlessDragged}

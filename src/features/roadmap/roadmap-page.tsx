@@ -7,6 +7,7 @@ import {
 } from "react";
 import { connectionsOf, layoutGraph } from "./graph.ts";
 import { linkedGroups } from "./linked-items.ts";
+import { blockerTitles, lockedIds, lockOf, nodeStateOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
 import { NodeDetail } from "./node-detail.tsx";
 import type { ProgressStorage } from "./progress-store.ts";
@@ -63,6 +64,9 @@ const isTypingTarget = (target: EventTarget | null): boolean =>
 export const RoadmapPage = () => {
   const [view, setView] = useState<View>(FIT_VIEW);
   const [selectedId, setSelectedId] = useState("");
+  // Held from when the panel opened, so setting the open item back to 未着手
+  // does not disable the picker before the user can undo it.
+  const [openedBlockers, setOpenedBlockers] = useState<readonly string[]>([]);
   const [focusesDetail, setFocusesDetail] = useState(false);
   const lastInput = useRef<"keyboard" | "pointer">("pointer");
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -73,8 +77,10 @@ export const RoadmapPage = () => {
   );
 
   const selectedNode = NODE_BY_ID.get(selectedId);
+  const locked = lockedIds(ALL_IDS, EDGES, progress);
   const select = (id: string) => {
     setSelectedId(id);
+    setOpenedBlockers(blockerTitles(lockOf(id, EDGES, progress), NODE_BY_ID));
     setFocusesDetail(lastInput.current === "keyboard");
     const element = svgRef.current;
     const target = POSITION_BY_ID.get(id);
@@ -133,6 +139,7 @@ export const RoadmapPage = () => {
       <div className="absolute inset-0 -z-10">
         <RoadmapMap
           layout={LAYOUT}
+          locked={locked}
           onSelect={select}
           onViewChange={setView}
           progress={progress}
@@ -161,6 +168,7 @@ export const RoadmapPage = () => {
       {selectedNode !== undefined && (
         <div className="pointer-events-none absolute inset-x-0 top-9/20 bottom-0 flex flex-col justify-end p-3 md:inset-y-0 md:right-0 md:left-auto md:w-104 md:justify-start md:p-4">
           <NodeDetail
+            blockers={openedBlockers}
             focusesHeading={focusesDetail}
             key={selectedNode.id}
             categoryLabel={CATEGORY_LABELS.get(selectedNode.category) ?? ""}
@@ -173,7 +181,9 @@ export const RoadmapPage = () => {
               progressStore.setStatus(selectedNode.id, status);
             }}
             status={statusOf(progress, selectedNode.id)}
-            statusOf={(id) => statusOf(progress, id)}
+            stateOf={(id) =>
+              nodeStateOf(statusOf(progress, id), locked.has(id))
+            }
           />
         </div>
       )}
