@@ -319,8 +319,10 @@
  * The mask keeps everything outside that notch: two rectangles to the right
  * of it, two below it, a rounded corner where the notch meets the top edge
  * and another where it meets the left edge, and the notch's own rounded inner
- * corner. The band starts where the notch ends, and the body clears the notch
- * by starting below it on a narrow screen and beside it from sm up.
+ * corner. The band runs the card's full width as tall as the notch, so the
+ * mask shapes its left end around the notch and its lower left corner follows
+ * the notch's inner corner. Its lower part fades out in circles, and its title
+ * sits centred on the dark part above them. The body starts below the band.
  *
  * The border is the gap between two masked layers: the outer one is filled
  * with the border colour, and the card's fill sits the border's width inside
@@ -328,26 +330,19 @@
  * outer edge.
  */
 [data-lesson-card] {
-  --guide-size: 4rem;
-  --notch-gap: 0.5rem;
-  --notch-corner: 0.75rem;
+  --notch-corner: 1rem;
   --notch-radius: var(--notch-corner);
   --notch-inner-radius: var(--notch-corner);
-  --notch-width: calc(var(--guide-size) + var(--notch-gap));
-  --notch-height: calc(var(--guide-size) + 1.25rem + var(--notch-gap));
-  --band-height: 2.75rem;
+  --notch-width: 7.25rem;
+  --notch-height: 7.25rem;
+  --band-height: var(--notch-height);
+  --band-dark-height: 5.125rem;
   --card-border-width: 1px;
   min-height: calc(var(--notch-height) + 6rem);
 }
 
-@media (min-width: 40rem) {
-  [data-lesson-card] {
-    --guide-size: 5rem;
-  }
-}
-
 [data-lesson-guide] {
-  width: var(--guide-size);
+  width: var(--notch-width);
 }
 
 [data-lesson-card-surface] {
@@ -402,21 +397,19 @@
 }
 
 [data-lesson-card-band] {
-  min-height: var(--band-height);
-  margin-left: var(--notch-width);
-  border-top-left-radius: var(--notch-radius);
+  height: var(--band-height);
+  padding-top: calc((var(--band-dark-height) - 2.25rem) / 2);
+  padding-left: calc(var(--notch-width) + 1.5rem);
 }
 
 [data-lesson-card-body] {
-  padding-top: calc(var(--notch-height) - var(--band-height) + 0.75rem);
+  padding-top: 1.5rem;
   padding-left: 1.25rem;
 }
 
 @media (min-width: 40rem) {
   [data-lesson-card-body] {
-    min-height: calc(var(--notch-height) - var(--band-height) + 2rem);
-    padding-top: 1rem;
-    padding-left: calc(var(--notch-width) + 1.25rem);
+    padding-left: calc(var(--notch-width) + 1.5rem);
   }
 }
 

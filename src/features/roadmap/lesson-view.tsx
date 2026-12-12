@@ -3,6 +3,8 @@ import type { Ref } from "react";
 import { useRef, useState } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+import { BAND_HALFTONE_PATH } from "./band-halftone.ts";
+import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
 import { hasUnsaid, sayNext, startPosition } from "./lesson.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
@@ -71,11 +73,20 @@ export const LessonView = ({
               data-lesson-card-surface=""
             >
               <div
-                className="flex shrink-0 items-center bg-foreground px-5 text-background"
+                className="relative shrink-0 overflow-hidden pr-5 text-background"
                 data-lesson-card-band=""
               >
+                <svg
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 text-foreground"
+                  height={BAND_HALFTONE.height}
+                  viewBox={`0 0 ${BAND_HALFTONE.width} ${BAND_HALFTONE.height}`}
+                  width={BAND_HALFTONE.width}
+                >
+                  <path d={BAND_HALFTONE_PATH} fill="currentColor" />
+                </svg>
                 <h2
-                  className="w-fit text-base leading-snug font-bold tracking-tight"
+                  className="relative w-fit text-2xl leading-9 font-bold tracking-tight"
                   data-lesson-title=""
                   id="lesson-title"
                 >
@@ -135,13 +146,13 @@ export const LessonView = ({
           </div>
 
           <div
-            className="absolute top-0 left-0 flex flex-col items-center gap-1"
+            className="absolute top-0 left-0 flex flex-col items-center gap-1 pt-2"
             data-lesson-guide=""
             data-lesson-part="guide"
           >
             <img
               alt={LESSON_COPY.guideName}
-              className="aspect-square w-full rounded-full border"
+              className="aspect-square w-20 rounded-full border"
               height={256}
               src="/guide-avatar.webp"
               width={256}
