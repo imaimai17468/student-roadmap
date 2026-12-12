@@ -217,6 +217,7 @@
 
 ::view-transition-group(lesson-surface),
 ::view-transition-group(lesson-title) {
+  animation-delay: 150ms;
   animation-duration: 400ms;
   animation-timing-function: var(--motion-ease-in-out);
   animation-fill-mode: both;
@@ -225,10 +226,6 @@
 ::view-transition-old(lesson-surface),
 ::view-transition-new(lesson-surface) {
   height: 100%;
-}
-
-:root[data-lesson-transition="open"]::view-transition-group(lesson-surface) {
-  animation-delay: 150ms;
 }
 
 /*
@@ -240,23 +237,11 @@
   z-index: 1;
 }
 
-:root[data-lesson-transition="open"]::view-transition-group(lesson-title) {
-  animation-delay: 150ms;
-}
-
-:root[data-lesson-transition="close"]::view-transition-group(lesson-surface) {
-  animation-delay: 150ms;
-}
-
 :root[data-lesson-motion="move"]::view-transition-old(root),
 :root[data-lesson-motion="move"]::view-transition-new(root) {
   animation-duration: 400ms;
   animation-delay: 150ms;
   animation-timing-function: var(--motion-ease-in-out);
-}
-
-:root[data-lesson-transition="close"]::view-transition-group(lesson-title) {
-  animation-delay: 150ms;
 }
 
 ::view-transition-new(lesson-menu),

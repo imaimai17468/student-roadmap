@@ -96,15 +96,10 @@ const lessonTransition: LessonTransitionSlot = { playing: undefined };
  * Runs `update`, which moves between the panel and a lesson, inside a view
  * transition where `lessonMotionFor` moves or crossfades it, and at once
  * otherwise. `update` flushes its own state, so what it does after that, such
- * as moving focus, sees the new page. `direction` and the motion are set on
- * the root element as `data-lesson-transition` and `data-lesson-motion` while
- * the transition plays.
+ * as moving focus, sees the new page. The motion is set on the root element
+ * as `data-lesson-motion` while the transition plays.
  */
-const moveLesson = (
-  direction: "open" | "close",
-  input: InputKind,
-  update: () => void
-) => {
+const moveLesson = (input: InputKind, update: () => void) => {
   const motion = lessonMotionFor(
     "startViewTransition" in document,
     prefersReducedMotion(),
@@ -115,7 +110,6 @@ const moveLesson = (
     return;
   }
   const root = document.documentElement;
-  root.dataset.lessonTransition = direction;
   root.dataset.lessonMotion = motion;
   const transition = document.startViewTransition(update);
   lessonTransition.playing = transition;
@@ -124,7 +118,6 @@ const moveLesson = (
       return;
     }
     lessonTransition.playing = undefined;
-    delete root.dataset.lessonTransition;
     delete root.dataset.lessonMotion;
   });
 };
@@ -251,7 +244,7 @@ export const RoadmapPage = () => {
 
   const startLesson = (id: string) => {
     progressStore.setStatus(id, statusOnLessonStart(statusOf(progress, id)));
-    moveLesson("open", lastInput.current, () => {
+    moveLesson(lastInput.current, () => {
       flushSync(() => {
         setPanel((current) => lessonOpenedPanel(current, id));
       });
@@ -260,7 +253,7 @@ export const RoadmapPage = () => {
   };
 
   const leaveLesson = () => {
-    moveLesson("close", lastInput.current, () => {
+    moveLesson(lastInput.current, () => {
       showLessonStage("closed");
       startButtonRef.current?.focus();
     });
