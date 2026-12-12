@@ -398,8 +398,16 @@
 
 [data-lesson-card-band] {
   height: var(--band-height);
-  padding-top: calc((var(--band-dark-height) - 2.25rem) / 2);
   padding-left: calc(var(--notch-width) + 1.5rem);
+}
+
+/*
+ * The title is centred on the band's dark part, the solid top and the first,
+ * nearly solid row of circles, and wraps to at most two lines there; a narrow
+ * screen sets it smaller so two lines still fit.
+ */
+[data-lesson-band-title] {
+  height: var(--band-dark-height);
 }
 
 [data-lesson-card-body] {

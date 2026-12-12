@@ -85,13 +85,18 @@ export const LessonView = ({
                 >
                   <path d={BAND_HALFTONE_PATH} fill="currentColor" />
                 </svg>
-                <h2
-                  className="relative w-fit text-2xl leading-9 font-bold tracking-tight"
-                  data-lesson-title=""
-                  id="lesson-title"
+                <div
+                  className="relative flex items-center"
+                  data-lesson-band-title=""
                 >
-                  {title}
-                </h2>
+                  <h2
+                    className="line-clamp-2 w-fit text-xl leading-7 font-bold tracking-tight sm:text-2xl sm:leading-9"
+                    data-lesson-title=""
+                    id="lesson-title"
+                  >
+                    {title}
+                  </h2>
+                </div>
               </div>
 
               <div
