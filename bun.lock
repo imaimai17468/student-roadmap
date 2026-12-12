@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "my-app",
+      "name": "student-roadmap",
       "dependencies": {
         "@void/react": "1.14.0",
         "better-auth": "1.7.30",

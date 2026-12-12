@@ -40,7 +40,7 @@ export class UserNames extends Context.Service<
       updatedAt: DateTime.Utc
     ) => Effect.Effect<number, UserPersistenceError>;
   }
->()("my-app/features/profile/update.server/UserNames") {
+>()("student-roadmap/features/profile/update.server/UserNames") {
   static readonly layer = Layer.succeed(
     UserNames,
     UserNames.of({
@@ -77,7 +77,7 @@ export class ProfileWriter extends Context.Service<
       | UserPersistenceError
     >;
   }
->()("my-app/features/profile/update.server/ProfileWriter") {
+>()("student-roadmap/features/profile/update.server/ProfileWriter") {
   static readonly layerNoDeps = Layer.effect(
     ProfileWriter,
     Effect.gen(function* () {

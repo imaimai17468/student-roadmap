@@ -104,7 +104,9 @@ export class CleanupSteps extends Context.Service<
       duration: Duration.Duration
     ) => Effect.Effect<void, AvatarCleanupStepFailed>;
   }
->()("my-app/features/profile/avatar-cleanup-workflow.server/CleanupSteps") {
+>()(
+  "student-roadmap/features/profile/avatar-cleanup-workflow.server/CleanupSteps"
+) {
   /**
    * The steps of the instance Cloudflare runs with `step`. Each attempt runs
    * with the services of the step that started it, and its failure rejects

@@ -19,7 +19,7 @@ export class CurrentSession extends Context.Service<
   CurrentSession,
   { readonly read: Effect.Effect<Option.Option<Caller>> }
 >()(
-  "my-app/shared/infrastructure/auth/session/current-session/CurrentSession"
+  "student-roadmap/shared/infrastructure/auth/session/current-session/CurrentSession"
 ) {
   static readonly layer = Layer.succeed(
     CurrentSession,
