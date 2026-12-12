@@ -108,9 +108,9 @@
 }
 
 /*
- * The detail panel slides in from the edge it sits on, the bottom on a
- * narrow screen and the right from md up, and leaves the same way, faster
- * than it came. Switching items keeps it open, so nothing replays. Under
+ * The detail panel slides and fades in from the edge it sits on, the bottom
+ * on a narrow screen and the right from md up, and leaves the same way,
+ * faster than it came. Switching items keeps it open, so nothing replays. Under
  * reduced motion it crossfades in place, and a keyboard opens and closes it
  * at once. `visibility` turns off only once the exit has finished.
  */
@@ -125,6 +125,7 @@
 
 [data-detail-panel="closed"] {
   visibility: hidden;
+  opacity: 0;
   transform: translateY(100%);
   transition-duration: 200ms, 200ms, 0s;
   transition-delay: 0s, 0s, 200ms;
@@ -137,13 +138,14 @@
 }
 
 [data-detail-panel][data-motion="fade"] {
-  transform: none;
-  transition-duration: 200ms, 200ms, 0s;
+  transition-property: opacity, visibility;
+  transition-duration: 200ms, 0s;
   transition-timing-function: ease;
 }
 
 [data-detail-panel="closed"][data-motion="fade"] {
-  opacity: 0;
+  transform: none;
+  transition-delay: 0s, 200ms;
 }
 
 [data-detail-panel][data-motion="instant"] {
