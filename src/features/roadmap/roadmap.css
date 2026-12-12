@@ -326,7 +326,7 @@
   --notch-width: calc(var(--guide-size) + var(--notch-gap));
   --notch-height: calc(var(--guide-size) + 1.25rem + var(--notch-gap));
   --band-height: 2.75rem;
-  max-width: calc(var(--notch-width) + 2.5rem + 38 * 1.125rem);
+  min-height: calc(var(--notch-height) + 6rem);
 }
 
 @media (min-width: 40rem) {
@@ -391,4 +391,9 @@
     padding-top: 1rem;
     padding-left: calc(var(--notch-width) + 1.25rem);
   }
+}
+
+/* The line keeps a reading measure of about 38 characters however wide the card is. */
+[data-lesson-line] {
+  max-inline-size: 38em;
 }

@@ -1,6 +1,7 @@
 import { ArrowLeftIcon, ChevronRightIcon } from "lucide-react";
 import type { Ref } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import type { LessonLines } from "./graph.ts";
 import { hasUnsaid, sayNext, startPosition } from "./lesson.ts";
@@ -28,7 +29,16 @@ export const LessonView = ({
   title,
 }: LessonViewProps) => {
   const [position, setPosition] = useState(() => startPosition(lines));
+  const lineScrollerRef = useRef<HTMLDivElement>(null);
   const currentLine = position.said.at(-1) ?? "";
+  const canSayNext = hasUnsaid(position);
+  const sayNextLine = () => {
+    if (!canSayNext) {
+      return;
+    }
+    lineScrollerRef.current?.scrollTo({ top: 0 });
+    setPosition(sayNext);
+  };
   return (
     <section
       aria-labelledby="lesson-title"
@@ -45,18 +55,18 @@ export const LessonView = ({
         {LESSON_COPY.backToMenu}
       </Button>
 
-      <div className="flex flex-1 items-center justify-center pb-16 sm:pb-24">
+      <div className="flex min-h-0 flex-1">
         <div
-          className="relative w-full"
+          className="relative flex w-full flex-col"
           data-lesson-card=""
           data-lesson-part="card"
         >
           <div
-            className="overflow-hidden rounded-2xl bg-muted"
+            className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-muted"
             data-lesson-card-surface=""
           >
             <div
-              className="flex items-center bg-foreground px-5 text-background"
+              className="flex shrink-0 items-center bg-foreground px-5 text-background"
               data-lesson-card-band=""
             >
               <h2
@@ -69,12 +79,32 @@ export const LessonView = ({
             </div>
 
             <div
-              className="relative flex flex-col gap-3 pr-5 pb-4"
+              className="relative flex min-h-0 flex-1 flex-col gap-3 pr-5 pb-4"
               data-lesson-card-body=""
             >
-              <div aria-atomic="true" aria-live="polite">
+              {/*
+               * The line sits above the click area of 「次へ」 below, so a
+               * wheel or a swipe over it scrolls it, and a click on it moves
+               * to the next line as the click area does. A press on it keeps
+               * focus on 「次へ」 and starts no text selection.
+               */}
+              <div
+                className={cn("relative z-10 min-h-0 flex-1 overflow-y-auto", {
+                  "cursor-default": !canSayNext,
+                  "cursor-pointer": canSayNext,
+                })}
+                onClick={sayNextLine}
+                onMouseDown={(event) => {
+                  event.preventDefault();
+                }}
+                ref={lineScrollerRef}
+                role="presentation"
+              >
                 <p
+                  aria-atomic="true"
+                  aria-live="polite"
                   className="text-lg leading-relaxed tracking-wide"
+                  data-lesson-line=""
                   id="lesson-line"
                 >
                   {currentLine}
@@ -82,11 +112,9 @@ export const LessonView = ({
               </div>
               <button
                 aria-describedby="lesson-line"
-                aria-disabled={!hasUnsaid(position)}
-                className="inline-flex h-8 items-center gap-1.5 self-end rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default [&_svg]:size-4"
-                onClick={() => {
-                  setPosition(sayNext);
-                }}
+                aria-disabled={!canSayNext}
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 self-end rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default [&_svg]:size-4"
+                onClick={sayNextLine}
                 ref={nextButtonRef}
                 type="button"
               >
