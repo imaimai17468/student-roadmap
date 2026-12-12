@@ -3,6 +3,15 @@ import type { Tier } from "./graph.ts";
 /** The size of a node's box in graph units, which the drawing and the layout share. */
 export const NODE_SIZE = { height: 60, width: 196 };
 
+/** A node's box as an SVG rect centred on the node, with its rounded corners. */
+export const BOX_RECT = {
+  height: NODE_SIZE.height,
+  rx: 14,
+  width: NODE_SIZE.width,
+  x: -NODE_SIZE.width / 2,
+  y: -NODE_SIZE.height / 2,
+};
+
 /**
  * The room a box takes when the layout pulls overlapping boxes apart: its own
  * size and the gap kept clear around it, in graph units.

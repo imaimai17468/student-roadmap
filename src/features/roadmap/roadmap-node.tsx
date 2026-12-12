@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { PlacedNode } from "./graph.ts";
 import { labelLines } from "./graph.ts";
 import { nodeStateOf } from "./lock.ts";
-import { NODE_SIZE } from "./map.tuning.ts";
+import { BOX_RECT, NODE_SIZE } from "./map.tuning.ts";
 import type { Status } from "./progress.ts";
 import { NODE_STATE_LABELS } from "./roadmap-ui.content.ts";
 
@@ -78,14 +78,7 @@ export const RoadmapNode = ({
           x={-NODE_SIZE.width / 2 - 6}
           y={-NODE_SIZE.height / 2 - 6}
         />
-        <rect
-          data-map-part="box"
-          height={NODE_SIZE.height}
-          rx="14"
-          width={NODE_SIZE.width}
-          x={-NODE_SIZE.width / 2}
-          y={-NODE_SIZE.height / 2}
-        />
+        <rect data-map-part="box" {...BOX_RECT} />
         <g transform={`translate(${MARK_X} 0)`}>{STATUS_MARKS[status]}</g>
         <text data-map-part="label" x={LABEL_X}>
           {lines.map((line, index) => (
