@@ -22,6 +22,9 @@ export interface View {
   readonly y: number;
 }
 
+/** A change to the view, computed from the view on screen when it applies. */
+export type ViewUpdate = (current: View) => View;
+
 export interface Size {
   readonly height: number;
   readonly width: number;

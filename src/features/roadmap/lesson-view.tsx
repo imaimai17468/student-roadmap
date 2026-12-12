@@ -16,9 +16,9 @@ export interface LessonViewProps {
 }
 
 /**
- * A dialog item's lesson over the whole screen: the guide at the bottom right
- * says `lines` one bubble at a time, and 「完了」 can be pressed from the first
- * line on.
+ * A dialog item's lesson over the whole screen: a card the guide speaks from,
+ * with the guide at its top left, the title in its top band, and only the
+ * line said last in its body. 「完了」 can be pressed from the first line on.
  */
 export const LessonView = ({
   lines,
@@ -28,88 +28,105 @@ export const LessonView = ({
   title,
 }: LessonViewProps) => {
   const [position, setPosition] = useState(() => startPosition(lines));
-  const latestLine = `lesson-line-${position.said.length - 1}`;
+  const currentLine = position.said.at(-1) ?? "";
   return (
     <section
       aria-labelledby="lesson-title"
-      className="fixed inset-0 z-10 flex flex-col gap-6 overflow-y-auto bg-card p-4 text-card-foreground sm:p-6"
+      className="fixed inset-0 z-10 flex flex-col gap-4 overflow-y-auto bg-card p-4 text-card-foreground sm:p-6"
       data-lesson-surface=""
     >
-      <div className="flex flex-col items-start gap-3">
-        <Button
-          className="-ml-2"
-          data-lesson-part="menu"
-          onClick={onLeave}
-          variant="ghost"
+      <Button
+        className="-ml-2 self-start"
+        data-lesson-part="menu"
+        onClick={onLeave}
+        variant="ghost"
+      >
+        <ArrowLeftIcon />
+        {LESSON_COPY.backToMenu}
+      </Button>
+
+      <div className="flex flex-1 items-center justify-center pb-16 sm:pb-24">
+        <div
+          className="relative w-full"
+          data-lesson-card=""
+          data-lesson-part="card"
         >
-          <ArrowLeftIcon />
-          {LESSON_COPY.backToMenu}
-        </Button>
-        <h2
-          className="w-fit text-xl leading-snug font-bold tracking-tight"
-          data-lesson-title=""
-          id="lesson-title"
-        >
-          {title}
-        </h2>
+          <div
+            className="overflow-hidden rounded-2xl bg-muted"
+            data-lesson-card-surface=""
+          >
+            <div
+              className="flex items-center bg-foreground px-5 text-background"
+              data-lesson-card-band=""
+            >
+              <h2
+                className="w-fit text-base leading-snug font-bold tracking-tight"
+                data-lesson-title=""
+                id="lesson-title"
+              >
+                {title}
+              </h2>
+            </div>
+
+            <div
+              className="relative flex flex-col gap-3 pr-5 pb-4"
+              data-lesson-card-body=""
+            >
+              <div aria-atomic="true" aria-live="polite">
+                <p
+                  className="text-lg leading-relaxed tracking-wide"
+                  id="lesson-line"
+                >
+                  {currentLine}
+                </p>
+              </div>
+              <button
+                aria-describedby="lesson-line"
+                aria-disabled={!hasUnsaid(position)}
+                className="inline-flex h-8 items-center gap-1.5 self-end rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default [&_svg]:size-4"
+                onClick={() => {
+                  setPosition(sayNext);
+                }}
+                ref={nextButtonRef}
+                type="button"
+              >
+                {LESSON_COPY.next}
+                <ChevronRightIcon aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            className="absolute top-0 left-0 flex flex-col items-center gap-1"
+            data-lesson-guide=""
+          >
+            <img
+              alt={LESSON_COPY.guideName}
+              className="aspect-square w-full rounded-full border"
+              height={256}
+              src="/guide-avatar.webp"
+              width={256}
+            />
+            <span
+              aria-hidden="true"
+              className="text-xs leading-4 whitespace-nowrap text-muted-foreground"
+            >
+              {LESSON_COPY.guideName}
+            </span>
+          </div>
+        </div>
       </div>
 
       <div
-        className="mt-auto flex w-full max-w-xl flex-col items-end gap-5 self-end"
-        data-lesson-part="talk"
+        className="flex flex-col items-end gap-1.5 self-end"
+        data-lesson-part="finish"
       >
-        <div className="relative flex w-full flex-col items-end gap-3">
-          <div
-            aria-label={LESSON_COPY.log}
-            aria-live="polite"
-            className="w-full"
-            role="log"
-          >
-            <ol className="flex w-full flex-col items-end gap-2">
-              {position.said.map((text, index) => (
-                <li
-                  className="max-w-full rounded-2xl rounded-br-sm bg-muted px-4 py-3 text-base leading-relaxed tracking-wide"
-                  data-lesson-bubble=""
-                  id={`lesson-line-${index}`}
-                  key={text}
-                >
-                  {text}
-                </li>
-              ))}
-            </ol>
-          </div>
-          <button
-            aria-describedby={latestLine}
-            aria-disabled={!hasUnsaid(position)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default [&_svg]:size-4"
-            onClick={() => {
-              setPosition(sayNext);
-            }}
-            ref={nextButtonRef}
-            type="button"
-          >
-            {LESSON_COPY.next}
-            <ChevronRightIcon aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="flex items-end gap-4">
-          <div className="flex flex-col items-end gap-1.5 pb-1">
-            <Button onClick={onComplete} size="lg">
-              {LESSON_COPY.complete}
-            </Button>
-            <p className="text-xs text-muted-foreground">
-              {LESSON_COPY.completeNote}
-            </p>
-          </div>
-          <img
-            alt={LESSON_COPY.avatarAlt}
-            className="size-20 shrink-0 rounded-full border sm:size-24"
-            height={256}
-            src="/guide-avatar.webp"
-            width={256}
-          />
-        </div>
+        <Button onClick={onComplete} size="lg">
+          {LESSON_COPY.complete}
+        </Button>
+        <p className="text-xs text-muted-foreground">
+          {LESSON_COPY.completeNote}
+        </p>
       </div>
     </section>
   );

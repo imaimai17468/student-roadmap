@@ -63,3 +63,6 @@ export const DETAIL_SHEET_SHARE = 0.55;
 
 /** Client pixels a pointer may move and still count as a tap. */
 export const TAP_SLOP = 6;
+
+/** How long the view takes to move to an item picked with a pointer, in milliseconds. */
+export const GLIDE_DURATION = 400;

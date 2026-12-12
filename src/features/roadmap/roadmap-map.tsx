@@ -1,10 +1,10 @@
-import type { Dispatch, RefObject, SetStateAction } from "react";
+import type { RefObject } from "react";
 import { useCallback, useRef } from "react";
 import type { Gesture } from "./gesture.ts";
 import {
-  followPointers,
   IDLE_GESTURE,
   isDragging,
+  pointerMoveOf,
   pressPointer,
   releasePointer,
   trackPointer,
@@ -14,7 +14,7 @@ import { edgePath } from "./graph.ts";
 import type { Progress } from "./progress.ts";
 import { statusOf } from "./progress.ts";
 import { RoadmapNode } from "./roadmap-node.tsx";
-import type { View } from "./viewport.ts";
+import type { View, ViewUpdate } from "./viewport.ts";
 import {
   clientToViewBox,
   initialView,
@@ -27,7 +27,7 @@ export interface RoadmapMapProps {
   readonly layout: GraphLayout;
   readonly locked: ReadonlySet<string>;
   readonly onSelect: (id: string) => void;
-  readonly onViewChange: Dispatch<SetStateAction<View>>;
+  readonly onViewChange: (update: ViewUpdate) => void;
   readonly progress: Progress;
   readonly selectedId: string;
   readonly svgRef: RefObject<SVGSVGElement | null>;
@@ -70,7 +70,7 @@ export const RoadmapMap = ({
       svgRef.current = element;
       const toViewBox = (client: Point): Point =>
         clientToViewBox(client, bounds, element.getBoundingClientRect());
-      onViewChange(
+      onViewChange(() =>
         initialView(bounds, element.getBoundingClientRect(), { x: 0, y: 0 })
       );
       const handleWheel = (event: WheelEvent) => {
@@ -91,9 +91,10 @@ export const RoadmapMap = ({
         const before = gesture.current;
         const after = trackPointer(before, event.pointerId, clientPoint(event));
         gesture.current = after;
-        onViewChange((current) =>
-          followPointers(current, before, after, toViewBox)
-        );
+        const move = pointerMoveOf(before, after, toViewBox);
+        if (move.kind === "move") {
+          onViewChange(move.update);
+        }
       };
       const handlePointerUp = (event: PointerEvent) => {
         gesture.current = releasePointer(gesture.current, event.pointerId);

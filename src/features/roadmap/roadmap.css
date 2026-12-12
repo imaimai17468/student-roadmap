@@ -1,3 +1,13 @@
+/*
+ * The curves the roadmap's motion takes: entering and leaving, moving on
+ * screen, and a sheet or side panel sliding from an edge.
+ */
+:root {
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 [data-map-canvas] {
   touch-action: none;
   user-select: none;
@@ -108,9 +118,64 @@
 }
 
 /*
- * Opening a lesson: the panel, cut down to its title, grows to fill the
- * screen, then the title moves to the top left, then the controls and the
- * guide's bubbles come in. Closing plays the same steps in reverse.
+ * The detail panel slides and fades in from the edge it sits on, the bottom
+ * on a narrow screen and the right from md up, and leaves the same way,
+ * faster than it came. Switching items keeps it open, so nothing replays. Under
+ * reduced motion it crossfades in place, and a keyboard opens and closes it
+ * at once. `visibility` turns off only once the exit has finished.
+ */
+[data-detail-panel] {
+  transition-property: transform, opacity, visibility;
+  transition-timing-function: var(--motion-ease-drawer);
+}
+
+[data-detail-panel="open"] {
+  transition-duration: 300ms, 300ms, 0s;
+}
+
+[data-detail-panel="closed"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(100%);
+  transition-duration: 200ms, 200ms, 0s;
+  transition-delay: 0s, 0s, 200ms;
+}
+
+@media (min-width: 48rem) {
+  [data-detail-panel="closed"] {
+    transform: translateX(100%);
+  }
+}
+
+[data-detail-panel][data-motion="fade"] {
+  transition-property: opacity, visibility;
+  transition-duration: 200ms, 0s;
+  transition-timing-function: ease;
+}
+
+[data-detail-panel="closed"][data-motion="fade"] {
+  transform: none;
+  transition-delay: 0s, 200ms;
+}
+
+[data-detail-panel][data-motion="instant"] {
+  transition: none;
+}
+
+/* A closed panel stays in the page, so it gives up the names a lesson takes. */
+[data-detail-panel="closed"] [data-lesson-surface],
+[data-detail-panel="closed"] [data-lesson-title],
+[data-detail-panel="closed"] [data-detail-part] {
+  view-transition-name: none;
+}
+
+/*
+ * Opening a lesson: every part of the panel but the title fades out where it
+ * stands, then the panel grows to fill the screen, then the card comes in
+ * while the title moves into its band, then the controls come in. Closing
+ * plays the same steps in reverse. Each part has a name of its own, so the
+ * panel's snapshot holds only its card and the title keeps its place while
+ * the parts fade.
  */
 [data-lesson-surface] {
   view-transition-name: lesson-surface;
@@ -124,14 +189,30 @@
   view-transition-name: lesson-menu;
 }
 
-[data-lesson-part="talk"] {
-  view-transition-name: lesson-talk;
+[data-lesson-part="card"] {
+  view-transition-name: lesson-card;
+}
+
+[data-lesson-part="finish"] {
+  view-transition-name: lesson-finish;
+}
+
+[data-detail-part="meta"] {
+  view-transition-name: detail-meta;
+}
+
+[data-detail-part="close"] {
+  view-transition-name: detail-close;
+}
+
+[data-detail-part="body"] {
+  view-transition-name: detail-body;
 }
 
 ::view-transition-group(lesson-surface),
 ::view-transition-group(lesson-title) {
   animation-duration: 400ms;
-  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  animation-timing-function: var(--motion-ease-in-out);
   animation-fill-mode: both;
 }
 
@@ -140,8 +221,12 @@
   height: 100%;
 }
 
+:root[data-lesson-transition="open"]::view-transition-group(lesson-surface) {
+  animation-delay: 150ms;
+}
+
 :root[data-lesson-transition="open"]::view-transition-group(lesson-title) {
-  animation-delay: 400ms;
+  animation-delay: 550ms;
 }
 
 :root[data-lesson-transition="close"]::view-transition-group(lesson-surface) {
@@ -152,14 +237,46 @@
   animation-delay: 150ms;
 }
 
+::view-transition-new(lesson-card) {
+  animation: lesson-part-in 250ms var(--motion-ease-out) 550ms both;
+}
+
 ::view-transition-new(lesson-menu),
-::view-transition-new(lesson-talk) {
-  animation: lesson-part-in 250ms cubic-bezier(0.23, 1, 0.32, 1) 700ms both;
+::view-transition-new(lesson-finish) {
+  animation: lesson-part-in 250ms var(--motion-ease-out) 850ms both;
 }
 
 ::view-transition-old(lesson-menu),
-::view-transition-old(lesson-talk) {
-  animation: lesson-part-out 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
+::view-transition-old(lesson-finish) {
+  animation: lesson-part-out 150ms var(--motion-ease-out) both;
+}
+
+::view-transition-old(lesson-card) {
+  animation: lesson-part-out 150ms var(--motion-ease-out) 150ms both;
+}
+
+::view-transition-old(detail-meta),
+::view-transition-old(detail-close),
+::view-transition-old(detail-body) {
+  animation: detail-part-out 150ms var(--motion-ease-out) both;
+}
+
+::view-transition-new(detail-meta),
+::view-transition-new(detail-close),
+::view-transition-new(detail-body) {
+  animation: detail-part-in 200ms var(--motion-ease-out) 700ms both;
+}
+
+@keyframes detail-part-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes detail-part-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes lesson-part-in {
@@ -173,5 +290,105 @@
   to {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+/*
+ * Under reduced motion the page crossfades from the panel to the lesson and
+ * back, so no part keeps a name that would move it.
+ */
+:root[data-lesson-motion="fade"] [data-lesson-surface],
+:root[data-lesson-motion="fade"] [data-lesson-title],
+:root[data-lesson-motion="fade"] [data-lesson-part],
+:root[data-lesson-motion="fade"] [data-detail-part] {
+  view-transition-name: none;
+}
+
+:root[data-lesson-motion="fade"]::view-transition-old(root),
+:root[data-lesson-motion="fade"]::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease;
+}
+
+/*
+ * The lesson card. The guide sits on its top left corner, and the card's
+ * corner is cut away around the guide's picture and name, leaving an even gap.
+ * The mask keeps everything outside that notch: two rectangles to the right
+ * of it, two below it, a rounded corner where the notch meets the top edge
+ * and another where it meets the left edge, and the notch's own rounded inner
+ * corner. The band starts where the notch ends, and the body clears the notch
+ * by starting below it on a narrow screen and beside it from sm up.
+ */
+[data-lesson-card] {
+  --guide-size: 4rem;
+  --notch-gap: 0.5rem;
+  --notch-radius: 0.75rem;
+  --notch-width: calc(var(--guide-size) + var(--notch-gap));
+  --notch-height: calc(var(--guide-size) + 1.25rem + var(--notch-gap));
+  --band-height: 2.75rem;
+  max-width: calc(var(--notch-width) + 2.5rem + 38 * 1.125rem);
+}
+
+@media (min-width: 40rem) {
+  [data-lesson-card] {
+    --guide-size: 5rem;
+  }
+}
+
+[data-lesson-guide] {
+  width: var(--guide-size);
+}
+
+[data-lesson-card-surface] {
+  --corner: radial-gradient(
+    circle at 100% 100%,
+    #000 calc(var(--notch-radius) - 0.5px),
+    #0000 var(--notch-radius)
+  );
+  --fill: linear-gradient(#000 0 0);
+  mask-image:
+    var(--fill), var(--fill), var(--corner), var(--fill), var(--fill),
+    var(--corner),
+    radial-gradient(
+      circle at 0 0,
+      #0000 calc(var(--notch-radius) - 0.5px),
+      #000 var(--notch-radius)
+    );
+  mask-position:
+    100% 0,
+    var(--notch-width) var(--notch-radius),
+    var(--notch-width) 0,
+    0 calc(var(--notch-height) + var(--notch-radius)),
+    var(--notch-radius) var(--notch-height),
+    0 var(--notch-height),
+    calc(var(--notch-width) - var(--notch-radius))
+      calc(var(--notch-height) - var(--notch-radius));
+  mask-size:
+    calc(100% - var(--notch-width) - var(--notch-radius)) 100%,
+    var(--notch-radius) calc(100% - var(--notch-radius)),
+    var(--notch-radius) var(--notch-radius),
+    var(--notch-width) calc(100% - var(--notch-height) - var(--notch-radius)),
+    calc(var(--notch-width) - var(--notch-radius)) var(--notch-radius),
+    var(--notch-radius) var(--notch-radius),
+    var(--notch-radius) var(--notch-radius);
+  mask-repeat: no-repeat;
+}
+
+[data-lesson-card-band] {
+  min-height: var(--band-height);
+  margin-left: var(--notch-width);
+  border-top-left-radius: var(--notch-radius);
+}
+
+[data-lesson-card-body] {
+  padding-top: calc(var(--notch-height) - var(--band-height) + 0.75rem);
+  padding-left: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  [data-lesson-card-body] {
+    min-height: calc(var(--notch-height) - var(--band-height) + 2rem);
+    padding-top: 1rem;
+    padding-left: calc(var(--notch-width) + 1.25rem);
   }
 }

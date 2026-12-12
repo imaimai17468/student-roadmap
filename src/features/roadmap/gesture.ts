@@ -1,7 +1,7 @@
 import { Array, Iterable, Option } from "effect";
 import type { Point } from "./graph.ts";
 import { TAP_SLOP } from "./map.tuning.ts";
-import type { View } from "./viewport.ts";
+import type { View, ViewUpdate } from "./viewport.ts";
 import { applyPinch, panBy, pinchOf } from "./viewport.ts";
 
 /**
@@ -97,4 +97,27 @@ export const followPointers = (
         pinchOf(firstAfter, secondAfter)
       ),
   });
+};
+
+/**
+ * What a pointer moving does to the view: nothing while no pointer is
+ * pressed, such as a mouse moving with no button down, and otherwise the
+ * change `followPointers` makes.
+ */
+export type PointerMove =
+  | { readonly kind: "none" }
+  | { readonly kind: "move"; readonly update: ViewUpdate };
+
+export const pointerMoveOf = (
+  before: Gesture,
+  after: Gesture,
+  toViewBox: (client: Point) => Point
+): PointerMove => {
+  if (Iterable.isEmpty(after.pointers)) {
+    return { kind: "none" };
+  }
+  return {
+    kind: "move",
+    update: (view) => followPointers(view, before, after, toViewBox),
+  };
 };

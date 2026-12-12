@@ -1,18 +1,16 @@
 import { Array } from "effect";
+import type { InputKind, Motion } from "./motion.ts";
+import { motionFor } from "./motion.ts";
 import type { Status } from "./progress.ts";
 import type { Surface } from "./shortcuts.ts";
 
-/**
- * Where a lesson stands on the page: not shown, the panel cut down to its
- * title while it grows into the lesson or shrinks back, or open.
- */
-export type LessonStage = "closed" | "panel-title" | "open";
+/** Where a lesson stands on the page: not shown, or open over the whole screen. */
+export type LessonStage = "closed" | "open";
 
-/** The surface keys act on in each stage, so Escape leaves a lesson that is still opening. */
+/** The surface keys act on in each stage. */
 export const SURFACE_OF_STAGE = {
   closed: "map",
   open: "lesson",
-  "panel-title": "lesson",
 } satisfies Record<LessonStage, Surface>;
 
 /** How far a lesson has got: the lines said so far, and the ones still to come. */
@@ -48,24 +46,17 @@ export const statusOnLessonStart = (status: Status): Status => {
   return status;
 };
 
-/** How the page moves between the panel and the lesson. */
-export type LessonMotion = "animate" | "instant";
-
-/** What the reader last used: a key, or a pointer such as a mouse or a finger. */
-export type InputKind = "keyboard" | "pointer";
-
 /**
- * The lesson animates only when a pointer started the move, the browser has
- * view transitions, and the reader has not asked for reduced motion. A move
- * started from the keyboard switches at once, as do the others.
+ * How the page moves between the panel and the lesson: as `motionFor` says
+ * where the browser has view transitions, and at once where it has none.
  */
 export const lessonMotionFor = (
   canTransition: boolean,
   reducesMotion: boolean,
   input: InputKind
-): LessonMotion => {
-  if (canTransition && !reducesMotion && input === "pointer") {
-    return "animate";
+): Motion => {
+  if (canTransition) {
+    return motionFor(reducesMotion, input);
   }
   return "instant";
 };
