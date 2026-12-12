@@ -16,6 +16,8 @@ export type CelebrationPhase = "waiting" | "playing";
  * The completion animation the map plays: `nodeId` bursts, the lines in
  * `growingEdgeIds` grow from it, and the items in `unlockedIds`, which the
  * completion opened, lose their locked look as their line arrives.
+ * `shownStatuses` holds the status an item is drawn with in place of its
+ * saved one, which keeps `nodeId` looking as it did until it bursts.
  */
 export type Celebration =
   | { readonly kind: "none" }
@@ -24,6 +26,7 @@ export type Celebration =
       readonly kind: "burst";
       readonly nodeId: string;
       readonly phase: CelebrationPhase;
+      readonly shownStatuses: ReadonlyMap<string, Status>;
       readonly unlockedIds: ReadonlySet<string>;
     };
 
@@ -46,20 +49,17 @@ export interface CelebrationGraph {
 
 /**
  * The animation a change of status plays, held until `playingCelebration`
- * starts it. Only an item newly done plays one, whether a lesson's finish or
- * the status picker did it, and a change made from the keyboard changes the
- * map at once.
+ * starts it. Every change to done plays one, whether a lesson's finish or
+ * the status picker made it and whether the item was done already, so
+ * completing an item again plays it again. A change made from the keyboard
+ * changes the map at once.
  */
 export const celebrationOf = (
   change: StatusChange,
   graph: CelebrationGraph
 ): Celebration => {
   const { id, motion, progress, status } = change;
-  if (
-    status !== "done" ||
-    statusOf(progress, id) === "done" ||
-    motion === "instant"
-  ) {
+  if (status !== "done" || motion === "instant") {
     return NO_CELEBRATION;
   }
   const growing = graph.edges.filter((edge) => edge.sourceId === id);
@@ -78,6 +78,7 @@ export const celebrationOf = (
     kind: "burst",
     nodeId: id,
     phase: "waiting",
+    shownStatuses: new Map([[id, statusOf(progress, id)]]),
     unlockedIds: new Set(unlockedIds),
   };
 };
@@ -87,13 +88,13 @@ export const playingCelebration = (celebration: Celebration): Celebration => {
   if (celebration.kind === "none") {
     return celebration;
   }
-  return { ...celebration, phase: "playing" };
+  return { ...celebration, phase: "playing", shownStatuses: new Map() };
 };
 
 /** What each role in a celebration shows in each phase. */
 const ROLE_IN_PHASE = {
   playing: { burst: "burst", grow: "grow", unlock: "unlock" },
-  waiting: { burst: "awaitBurst", grow: "awaitGrow", unlock: "awaitUnlock" },
+  waiting: { burst: "none", grow: "awaitGrow", unlock: "awaitUnlock" },
 } satisfies Record<
   CelebrationPhase,
   {
@@ -104,18 +105,18 @@ const ROLE_IN_PHASE = {
 >;
 
 /**
- * The status an item is drawn with. While its own celebration waits it keeps
- * the in-progress look, the status a lesson gives an item when it starts, so
- * it takes the done look only when it bursts.
+ * The status an item is drawn with: the one `celebration` holds for it, or
+ * its saved `status`.
  */
 export const shownStatusOf = (
-  part: NodeCelebration,
+  celebration: Celebration,
+  id: string,
   status: Status
 ): Status => {
-  if (part === "awaitBurst") {
-    return "doing";
+  if (celebration.kind === "none") {
+    return status;
   }
-  return status;
+  return celebration.shownStatuses.get(id) ?? status;
 };
 
 /**
@@ -167,12 +168,7 @@ export const DROPPED_UPDATE: CelebrationUpdate = {
 };
 
 /** The part an item plays in a celebration. */
-export type NodeCelebration =
-  | "burst"
-  | "unlock"
-  | "awaitBurst"
-  | "awaitUnlock"
-  | "none";
+export type NodeCelebration = "burst" | "unlock" | "awaitUnlock" | "none";
 
 export const nodeCelebrationOf = (
   celebration: Celebration,

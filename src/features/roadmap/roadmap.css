@@ -123,10 +123,9 @@
   opacity: 0;
 }
 
-[data-map-node][data-celebration="burst"]:not([data-category="start"])
-  [data-map-part="box"] {
-  animation: node-fill-done var(--celebration-burst-duration) ease
-    var(--celebration-burst-delay) backwards;
+[data-map-node][data-celebration="burst"] [data-map-part="box"] {
+  transition: fill var(--celebration-burst-duration) ease
+    var(--celebration-burst-delay);
 }
 
 [data-map-edge][data-celebration="grow"] {
@@ -196,12 +195,6 @@
   }
   70% {
     transform: scale(0.98);
-  }
-}
-
-@keyframes node-fill-done {
-  from {
-    fill: var(--doing-fill);
   }
 }
 

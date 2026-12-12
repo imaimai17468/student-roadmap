@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Burst } from "./burst.tsx";
-import { shownStatusOf } from "./celebration.ts";
 import type { NodeCelebration } from "./celebration.ts";
 import type { PlacedNode } from "./graph.ts";
 import { labelLines } from "./graph.ts";
@@ -44,6 +43,8 @@ export interface RoadmapNodeProps {
   readonly isSelected: boolean;
   readonly onSelect: (id: string) => void;
   readonly placed: PlacedNode;
+  /** The status the item is drawn with, which lags `status` while a celebration waits. */
+  readonly shownStatus: Status;
   readonly status: Status;
   readonly trackLabel: string;
 }
@@ -54,12 +55,12 @@ export const RoadmapNode = ({
   isSelected,
   onSelect,
   placed,
+  shownStatus,
   status,
   trackLabel,
 }: RoadmapNodeProps) => {
   const { node } = placed;
   const lines = labelLines(node.title, LABEL_CHARS);
-  const shownStatus = shownStatusOf(celebration, status);
   return (
     <a
       aria-label={`${node.title}（${trackLabel}・${NODE_STATE_LABELS[nodeStateOf(status, isLocked)]}）`}

@@ -2,7 +2,6 @@ import { describe, expect, it } from "vite-plus/test";
 import type {
   Celebration,
   CelebrationPhase,
-  NodeCelebration,
   CelebrationGraph,
   StatusChange,
 } from "./celebration.ts";
@@ -22,7 +21,7 @@ import {
   shownStatusOf,
 } from "./celebration.ts";
 import type { PlacedEdge, RoadmapEdge } from "./graph.ts";
-import type { Progress } from "./progress.ts";
+import type { Progress, Status } from "./progress.ts";
 
 const links: readonly RoadmapEdge[] = [
   { from: "start", kind: "next", to: "a" },
@@ -58,12 +57,14 @@ const burst = (
   nodeId: string,
   growing: readonly string[],
   unlocked: readonly string[],
-  phase: CelebrationPhase = "waiting"
+  phase: CelebrationPhase = "waiting",
+  shown?: Readonly<Record<string, Status>>
 ): Celebration => ({
   growingEdgeIds: new Set(growing),
   kind: "burst",
   nodeId,
   phase,
+  shownStatuses: new Map(Object.entries(shown ?? { [nodeId]: "doing" })),
   unlockedIds: new Set(unlocked),
 });
 
@@ -80,14 +81,26 @@ describe(celebrationOf, () => {
         change({ id: "c", progress: progressOf({ a: "done" }) }),
         graph
       )
-    ).toStrictEqual(burst("c", [], []));
+    ).toStrictEqual(burst("c", [], [], "waiting", { c: "todo" }));
   });
 
-  it.each<readonly [string, Partial<StatusChange>]>([
-    ["the new status is not done", { status: "doing" }],
-    ["the item was already done", { progress: progressOf({ start: "done" }) }],
-  ])("should play nothing when %s", (_, overrides) => {
-    expect(celebrationOf(change(overrides), graph)).toBe(NO_CELEBRATION);
+  it("should play nothing when the new status is not done", () => {
+    expect(celebrationOf(change({ status: "doing" }), graph)).toBe(
+      NO_CELEBRATION
+    );
+  });
+
+  it("should play again, unlocking nothing new and keeping the done look until it bursts, when the item was already done", () => {
+    expect(
+      celebrationOf(
+        change({ progress: progressOf({ a: "done", start: "done" }) }),
+        graph
+      )
+    ).toStrictEqual(
+      burst("start", ["start->a", "start->b", "start->d"], [], "waiting", {
+        start: "done",
+      })
+    );
   });
 
   it("should play nothing when the change came from the keyboard", () => {
@@ -105,7 +118,7 @@ describe(playingCelebration, () => {
   it("should start a held celebration when it plays something", () => {
     expect(
       playingCelebration(burst("start", ["start->a"], ["a"]))
-    ).toStrictEqual(burst("start", ["start->a"], ["a"], "playing"));
+    ).toStrictEqual(burst("start", ["start->a"], ["a"], "playing", {}));
   });
 
   it("should play nothing when given nothing", () => {
@@ -118,7 +131,7 @@ describe(nodeCelebrationOf, () => {
     ["burst", "playing", "start"],
     ["unlock", "playing", "a"],
     ["none", "playing", "b"],
-    ["awaitBurst", "waiting", "start"],
+    ["none", "waiting", "start"],
     ["awaitUnlock", "waiting", "a"],
     ["none", "waiting", "b"],
   ])(
@@ -182,14 +195,17 @@ describe(celebrationTimeline, () => {
 });
 
 describe(shownStatusOf, () => {
-  it("should keep the in-progress look when the item's celebration waits", () => {
-    expect(shownStatusOf("awaitBurst", "done")).toBe("doing");
-  });
+  const waiting = burst("start", [], [], "waiting", { start: "doing" });
 
-  it.each<NodeCelebration>(["burst", "none"])(
-    "should show the saved status when the item's part is %s",
-    (part) => {
-      expect(shownStatusOf(part, "done")).toBe("done");
+  it.each<readonly [Status, string, Celebration]>([
+    ["doing", "start", waiting],
+    ["done", "a", waiting],
+    ["done", "start", playingCelebration(waiting)],
+    ["done", "start", NO_CELEBRATION],
+  ])(
+    "should draw the item as %s when the item is %s and the celebration is %o",
+    (shown, id, celebration) => {
+      expect(shownStatusOf(celebration, id, "done")).toBe(shown);
     }
   );
 });
@@ -210,7 +226,7 @@ describe(playedUpdate, () => {
 
   it("should play the held celebration and clear it at the timeline's end when the map still holds it", () => {
     expect(playedUpdate(held, held, CELEBRATION_TIMELINE)).toStrictEqual({
-      celebration: burst("start", [], [], "playing"),
+      celebration: burst("start", [], [], "playing", {}),
       clearsAfter: CELEBRATION_TIMELINE.end,
       kind: "play",
     });

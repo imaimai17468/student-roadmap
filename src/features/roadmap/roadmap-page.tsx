@@ -240,6 +240,17 @@ const useGlidingView = () => {
   return { changeView, glideTo, view };
 };
 
+/**
+ * Runs `step` once the page has drawn a frame of what it shows now, so a
+ * celebration held just before starts its animations afresh even where the
+ * same items were still playing the last one.
+ */
+const afterDrawnFrame = (step: () => void) => {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(step);
+  });
+};
+
 const isTypingTarget = (target: EventTarget | null): boolean =>
   target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
 
@@ -381,7 +392,9 @@ export const RoadmapPage = () => {
             const shown = changeStatus(node.id, next);
             bringIntoView(node.id, currentMotion());
             holdCelebration(shown);
-            playCelebration(shown);
+            afterDrawnFrame(() => {
+              playCelebration(shown);
+            });
           }}
           status={status}
         />

@@ -5,6 +5,7 @@ import {
   CELEBRATION_TIMELINE,
   edgeCelebrationOf,
   nodeCelebrationOf,
+  shownStatusOf,
 } from "./celebration.ts";
 import type { Gesture } from "./gesture.ts";
 import {
@@ -177,6 +178,11 @@ export const RoadmapMap = ({
             key={placed.node.id}
             onSelect={selectUnlessDragged}
             placed={placed}
+            shownStatus={shownStatusOf(
+              celebration,
+              placed.node.id,
+              statusOf(progress, placed.node.id)
+            )}
             status={statusOf(progress, placed.node.id)}
           />
         ))}
