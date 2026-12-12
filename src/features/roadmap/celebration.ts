@@ -5,15 +5,6 @@ import type { Motion } from "./motion.ts";
 import type { Progress, Status } from "./progress.ts";
 import { statusOf, withStatus } from "./progress.ts";
 
-/** Where a change of status came from: a lesson's finish, or the status picker. */
-export type CompletionSource = "lesson" | "statusPicker";
-
-/**
- * The sources whose completion plays the animation. Finishing an item from
- * any other source changes the map at once.
- */
-const CELEBRATING_SOURCES: ReadonlySet<CompletionSource> = new Set(["lesson"]);
-
 /**
  * Whether a celebration is held back while something else still moves, such
  * as the lesson closing, or is playing. A held one keeps its lines undrawn and
@@ -43,7 +34,6 @@ export interface StatusChange {
   readonly motion: Motion;
   /** The progress before the change. */
   readonly progress: Progress;
-  readonly source: CompletionSource;
   readonly status: Status;
 }
 
@@ -56,18 +46,18 @@ export interface CelebrationGraph {
 
 /**
  * The animation a change of status plays, held until `playingCelebration`
- * starts it. Only an item newly done, from a source that celebrates, plays
- * one, and a change made from the keyboard changes the map at once.
+ * starts it. Only an item newly done plays one, whether a lesson's finish or
+ * the status picker did it, and a change made from the keyboard changes the
+ * map at once.
  */
 export const celebrationOf = (
   change: StatusChange,
   graph: CelebrationGraph
 ): Celebration => {
-  const { id, motion, progress, source, status } = change;
+  const { id, motion, progress, status } = change;
   if (
     status !== "done" ||
     statusOf(progress, id) === "done" ||
-    !CELEBRATING_SOURCES.has(source) ||
     motion === "instant"
   ) {
     return NO_CELEBRATION;

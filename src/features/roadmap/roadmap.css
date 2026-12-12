@@ -111,12 +111,13 @@
 }
 
 /*
- * Finishing an item from its lesson plays three steps on the map, timed by
- * the `--celebration-*` properties: the item pops and a ring and sparks spread
- * from it while it takes the done colour, the lines from it grow toward the
- * items after it, and each item the completion opened loses its locked look
- * as its line arrives. While it waits, the lines stay undrawn. Under reduced
- * motion the colours still change, the lines fade in, and nothing moves.
+ * Finishing an item, from its lesson or the status picker, plays three steps
+ * on the map, timed by the `--celebration-*` properties: the item pops and a
+ * ring and small stars spread from it while it takes the done colour, the
+ * lines from it grow toward the items after it, and each item the completion
+ * opened loses its locked look as its line arrives. While it waits, the lines
+ * stay undrawn. Under reduced motion the colours still change, the lines fade
+ * in, and nothing moves.
  */
 [data-map-edge][data-celebration="awaitGrow"] {
   opacity: 0;

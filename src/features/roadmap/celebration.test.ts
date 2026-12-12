@@ -50,7 +50,6 @@ const change = (overrides: Partial<StatusChange> = {}): StatusChange => ({
   id: "start",
   motion: "move",
   progress: progressOf({ d: "doing", start: "doing" }),
-  source: "lesson",
   status: "done",
   ...overrides,
 });
@@ -87,7 +86,6 @@ describe(celebrationOf, () => {
   it.each<readonly [string, Partial<StatusChange>]>([
     ["the new status is not done", { status: "doing" }],
     ["the item was already done", { progress: progressOf({ start: "done" }) }],
-    ["the status picker made the change", { source: "statusPicker" }],
   ])("should play nothing when %s", (_, overrides) => {
     expect(celebrationOf(change(overrides), graph)).toBe(NO_CELEBRATION);
   });

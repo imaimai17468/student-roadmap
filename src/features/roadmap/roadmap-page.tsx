@@ -8,11 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
-import type {
-  Celebration,
-  CelebrationUpdate,
-  CompletionSource,
-} from "./celebration.ts";
+import type { Celebration, CelebrationUpdate } from "./celebration.ts";
 import {
   CELEBRATION_TIMELINE,
   celebrationOf,
@@ -34,7 +30,7 @@ import {
 } from "./lesson.ts";
 import { blockerTitles, lockedIds, lockOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
-import type { InputKind } from "./motion.ts";
+import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import { NodeDetail } from "./node-detail.tsx";
 import type { Panel } from "./panel.ts";
@@ -273,16 +269,9 @@ export const RoadmapPage = () => {
   const currentMotion = () =>
     motionFor(prefersReducedMotion(), lastInput.current);
 
-  const select = (id: string) => {
-    const motion = currentMotion();
-    setPanel((current) =>
-      pickedPanel(current, {
-        blockers: blockerTitles(lockOf(id, EDGES, progress), NODE_BY_ID),
-        focusesHeading: lastInput.current === "keyboard",
-        motion,
-        nodeId: id,
-      })
-    );
+  // Moves the view so the item sits beside the detail panel, gliding where the
+  // motion moves and jumping otherwise.
+  const bringIntoView = (id: string, motion: Motion) => {
     const element = svgRef.current;
     const target = POSITION_BY_ID.get(id);
     if (element === null || target === undefined) {
@@ -297,6 +286,19 @@ export const RoadmapPage = () => {
     } else {
       changeView(focus);
     }
+  };
+
+  const select = (id: string) => {
+    const motion = currentMotion();
+    setPanel((current) =>
+      pickedPanel(current, {
+        blockers: blockerTitles(lockOf(id, EDGES, progress), NODE_BY_ID),
+        focusesHeading: lastInput.current === "keyboard",
+        motion,
+        nodeId: id,
+      })
+    );
+    bringIntoView(id, motion);
   };
 
   const close = () => {
@@ -340,13 +342,9 @@ export const RoadmapPage = () => {
 
   // Saves the status at once and returns the animation that shows it, which
   // the caller plays when the page is ready for it.
-  const changeStatus = (
-    id: string,
-    status: Status,
-    source: CompletionSource
-  ): Celebration => {
+  const changeStatus = (id: string, status: Status): Celebration => {
     const shown = celebrationOf(
-      { id, motion: currentMotion(), progress, source, status },
+      { id, motion: currentMotion(), progress, status },
       { edges: LAYOUT.edges, links: EDGES }
     );
     progressStore.setStatus(id, status);
@@ -354,7 +352,7 @@ export const RoadmapPage = () => {
   };
 
   const completeLesson = (id: string) => {
-    const shown = changeStatus(id, "done", "lesson");
+    const shown = changeStatus(id, "done");
     holdCelebration(shown);
     leaveLesson(() => {
       playCelebration(shown);
@@ -380,7 +378,8 @@ export const RoadmapPage = () => {
         <StatusPicker
           blockers={openedBlockers}
           onStatusChange={(next: Status) => {
-            const shown = changeStatus(node.id, next, "statusPicker");
+            const shown = changeStatus(node.id, next);
+            bringIntoView(node.id, currentMotion());
             holdCelebration(shown);
             playCelebration(shown);
           }}
