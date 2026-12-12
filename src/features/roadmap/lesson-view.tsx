@@ -62,65 +62,74 @@ export const LessonView = ({
           data-lesson-surface=""
         >
           <div
-            className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-map-card"
+            className="flex min-h-0 flex-1 flex-col rounded-2xl bg-border p-px"
             data-lesson-card-surface=""
           >
             <div
-              className="flex shrink-0 items-center bg-foreground px-5 text-background"
-              data-lesson-card-band=""
+              className="flex min-h-0 flex-1 flex-col overflow-hidden bg-map-card"
+              data-lesson-card-fill=""
+              data-lesson-card-surface=""
             >
-              <h2
-                className="w-fit text-base leading-snug font-bold tracking-tight"
-                data-lesson-title=""
-                id="lesson-title"
-              >
-                {title}
-              </h2>
-            </div>
-
-            <div
-              className="relative flex min-h-0 flex-1 flex-col gap-3 pr-5 pb-4"
-              data-lesson-card-body=""
-            >
-              {/*
-               * The line sits above the click area of 「次へ」 below, so a
-               * wheel or a swipe over it scrolls it, and a click on it moves
-               * to the next line as the click area does. A press on it keeps
-               * focus on 「次へ」 and starts no text selection.
-               */}
               <div
-                className={cn("relative z-10 min-h-0 flex-1 overflow-y-auto", {
-                  "cursor-default": !canSayNext,
-                  "cursor-pointer": canSayNext,
-                })}
-                onClick={sayNextLine}
-                onMouseDown={(event) => {
-                  event.preventDefault();
-                }}
-                ref={lineScrollerRef}
-                role="presentation"
+                className="flex shrink-0 items-center bg-foreground px-5 text-background"
+                data-lesson-card-band=""
               >
-                <p
-                  aria-atomic="true"
-                  aria-live="polite"
-                  className="text-lg leading-relaxed tracking-wide"
-                  data-lesson-line=""
-                  id="lesson-line"
+                <h2
+                  className="w-fit text-base leading-snug font-bold tracking-tight"
+                  data-lesson-title=""
+                  id="lesson-title"
                 >
-                  {currentLine}
-                </p>
+                  {title}
+                </h2>
               </div>
-              <button
-                aria-describedby="lesson-line"
-                aria-disabled={!canSayNext}
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 self-end rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default [&_svg]:size-4"
-                onClick={sayNextLine}
-                ref={nextButtonRef}
-                type="button"
+
+              <div
+                className="relative flex min-h-0 flex-1 flex-col gap-3 pr-5 pb-4"
+                data-lesson-card-body=""
               >
-                {LESSON_COPY.next}
-                <ChevronRightIcon aria-hidden="true" />
-              </button>
+                {/*
+                 * The line sits above the click area of 「次へ」 below, so a
+                 * wheel or a swipe over it scrolls it, and a click on it moves
+                 * to the next line as the click area does. A press on it keeps
+                 * focus on 「次へ」 and starts no text selection.
+                 */}
+                <div
+                  className={cn(
+                    "relative z-10 min-h-0 flex-1 overflow-y-auto",
+                    {
+                      "cursor-default": !canSayNext,
+                      "cursor-pointer": canSayNext,
+                    }
+                  )}
+                  onClick={sayNextLine}
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                  }}
+                  ref={lineScrollerRef}
+                  role="presentation"
+                >
+                  <p
+                    aria-atomic="true"
+                    aria-live="polite"
+                    className="text-lg leading-relaxed tracking-wide"
+                    data-lesson-line=""
+                    id="lesson-line"
+                  >
+                    {currentLine}
+                  </p>
+                </div>
+                <button
+                  aria-describedby="lesson-line"
+                  aria-disabled={!canSayNext}
+                  className="inline-flex h-8 shrink-0 items-center gap-1.5 self-end rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default [&_svg]:size-4"
+                  onClick={sayNextLine}
+                  ref={nextButtonRef}
+                  type="button"
+                >
+                  {LESSON_COPY.next}
+                  <ChevronRightIcon aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
 

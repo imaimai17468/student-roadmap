@@ -323,6 +323,10 @@
  * and another where it meets the left edge, and the notch's own rounded inner
  * corner. The band starts where the notch ends, and the body clears the notch
  * by starting below it on a narrow screen and beside it from sm up.
+ *
+ * The border is the gap between two masked layers: the outer one is filled
+ * with the border colour, and the card's fill sits 1px inside it under the
+ * same mask, so the border runs along the notch as well as the outer edge.
  */
 [data-lesson-card] {
   --guide-size: 4rem;
@@ -377,6 +381,10 @@
     var(--notch-radius) var(--notch-radius),
     var(--notch-radius) var(--notch-radius);
   mask-repeat: no-repeat;
+}
+
+[data-lesson-card-fill] {
+  border-radius: calc(var(--radius-2xl) - 1px);
 }
 
 [data-lesson-card-band] {
