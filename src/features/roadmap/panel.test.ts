@@ -3,6 +3,7 @@ import type { Panel, Pick } from "./panel.ts";
 import {
   closedPanel,
   INITIAL_PANEL,
+  lessonOpenedPanel,
   pickedPanel,
   selectedIdOf,
 } from "./panel.ts";
@@ -69,6 +70,27 @@ describe(selectedIdOf, () => {
     "should select %j when the panel is in the given state",
     (selectedId, panel) => {
       expect(selectedIdOf(panel)).toBe(selectedId);
+    }
+  );
+});
+
+describe(lessonOpenedPanel, () => {
+  const panel: Panel = { ...openPanel, lessonStage: "closed" };
+
+  it("should open the lesson when the panel is still open on the item that asked for it", () => {
+    expect(lessonOpenedPanel(panel, "start")).toStrictEqual({
+      ...panel,
+      lessonStage: "open",
+    });
+  });
+
+  it.each<readonly [string, Panel]>([
+    ["closed", { ...panel, state: "closed" }],
+    ["moved to another item", { ...panel, nodeId: "p-try" }],
+  ])(
+    "should leave the panel as it is when it was %s before the lesson opened",
+    (_situation, current) => {
+      expect(lessonOpenedPanel(current, "start")).toBe(current);
     }
   );
 });

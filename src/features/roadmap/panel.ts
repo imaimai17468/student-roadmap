@@ -66,3 +66,15 @@ export const closedPanel = (current: Panel, motion: Motion): Panel => ({
 /** The item the map marks as selected: the open item, or none while the panel is put away. */
 export const selectedIdOf = (panel: Panel): string =>
   ({ closed: "", open: panel.nodeId })[panel.state];
+
+/**
+ * The panel with `nodeId`'s lesson open. The panel stays as it is where it
+ * was closed or moved to another item after the lesson was asked for, so a
+ * lesson opens only over the item that asked for it.
+ */
+export const lessonOpenedPanel = (current: Panel, nodeId: string): Panel => {
+  if (current.state === "open" && current.nodeId === nodeId) {
+    return { ...current, lessonStage: "open" };
+  }
+  return current;
+};

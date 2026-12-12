@@ -28,6 +28,7 @@ import type { Panel } from "./panel.ts";
 import {
   closedPanel,
   INITIAL_PANEL,
+  lessonOpenedPanel,
   pickedPanel,
   selectedIdOf,
 } from "./panel.ts";
@@ -256,7 +257,9 @@ export const RoadmapPage = () => {
   const startLesson = (id: string) => {
     progressStore.setStatus(id, statusOnLessonStart(statusOf(progress, id)));
     moveLesson("open", lastInput.current, () => {
-      showLessonStage("open");
+      flushSync(() => {
+        setPanel((current) => lessonOpenedPanel(current, id));
+      });
       nextButtonRef.current?.focus();
     });
   };
