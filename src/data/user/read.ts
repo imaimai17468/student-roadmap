@@ -56,7 +56,7 @@ export class UserProfiles extends Context.Service<
       userId: string
     ) => Effect.Effect<Option.Option<ProfileRow>, UserPersistenceError>;
   }
->()("my-app/data/user/read/UserProfiles") {
+>()("student-roadmap/data/user/read/UserProfiles") {
   static readonly layer = Layer.succeed(
     UserProfiles,
     UserProfiles.of({
@@ -85,7 +85,7 @@ export class CurrentUserReader extends Context.Service<
       UserPersistenceError
     >;
   }
->()("my-app/data/user/read/CurrentUserReader") {
+>()("student-roadmap/data/user/read/CurrentUserReader") {
   static readonly layerNoDeps = Layer.effect(
     CurrentUserReader,
     Effect.gen(function* () {

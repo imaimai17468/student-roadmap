@@ -71,7 +71,7 @@ export class LocalBindings extends Context.Service<
       effect: Effect.Effect<A, E, R>
     ) => Effect.Effect<A, E, R>;
   }
->()("my-app/shared/testing/local-bindings/LocalBindings") {
+>()("student-roadmap/shared/testing/local-bindings/LocalBindings") {
   static readonly layer = Layer.effect(
     LocalBindings,
     Effect.gen(function* () {

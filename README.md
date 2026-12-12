@@ -11,7 +11,7 @@ Void Pages で作り、Cloudflare Workers で動きます。
 ```bash
 mise install    # Node / Bun などを mise.toml の版で入れる
 bun run setup   # 依存、git hooks、生成ファイル、.env を用意する
-bun run dev     # http://my-app.localhost:1355 で開く
+bun run dev     # http://student-roadmap.localhost:1355 で開く
 ```
 
 `.env` には `scripts/setup/placeholders.dotenv` にある Google OAuth の仮の値が入ります。Google ログインを試す前に、本物の値に書き換えてください。`BETTER_AUTH_SECRET` は開発中は要りません（Void が開発用の固定値で署名します）。`bun run dev` は Worker と D1・R2 をローカルで動かすので、Cloudflare のアカウントは要りません。
@@ -85,7 +85,7 @@ src/
 - `bun run dev` を起動していない間にページや API ルート（`src/pages/`・`src/routes/` のファイル）を足したり消したりしたときは、`bun run check` の前に `bun run generate-void` を実行してください。`.void/` にある URL の型を作り直します。
 - portless を通さずに起動するときは `PORTLESS=0 bun run dev` を使います。`http://localhost:5173` で開きます。
 - HTTPS で開くときは `bun run dev:https` を使います（443 番を使うので管理者権限が要ります）。HTTP と HTTPS を切り替える前に `bunx portless proxy stop` を実行してください。
-- worktree では URL にブランチ名の末尾が付きます（ブランチ `fix-ui` なら `http://fix-ui.my-app.localhost:1355`）。
+- worktree では URL にブランチ名の末尾が付きます（ブランチ `fix-ui` なら `http://fix-ui.student-roadmap.localhost:1355`）。
 - mise を使わないときは、`package.json` の `engines.node` を満たす Node と、`mise.toml` の版の Bun を入れてください。
 
 ## 技術スタック

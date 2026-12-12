@@ -163,7 +163,7 @@ export class AvatarCleanup extends Context.Service<
       job: AvatarCleanupJob
     ) => Effect.Effect<void, AvatarCleanupNotStarted>;
   }
->()("my-app/features/profile/avatar-cleanup.server/AvatarCleanup") {
+>()("student-roadmap/features/profile/avatar-cleanup.server/AvatarCleanup") {
   static readonly layer = Layer.succeed(
     AvatarCleanup,
     AvatarCleanup.of({

@@ -47,7 +47,7 @@ export class AvatarReader extends Context.Service<
       AvatarInvalidKey | AvatarNotFound | AvatarReadFailed | AvatarUnauthorized
     >;
   }
->()("my-app/data/user/avatar/read/AvatarReader") {
+>()("student-roadmap/data/user/avatar/read/AvatarReader") {
   static readonly layerNoDeps = Layer.effect(
     AvatarReader,
     Effect.gen(function* () {
