@@ -21,9 +21,16 @@ import {
 } from "./lesson.ts";
 import { blockerTitles, lockedIds, lockOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
-import type { InputKind, Motion } from "./motion.ts";
+import type { InputKind } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import { NodeDetail } from "./node-detail.tsx";
+import type { Panel } from "./panel.ts";
+import {
+  closedPanel,
+  INITIAL_PANEL,
+  pickedPanel,
+  selectedIdOf,
+} from "./panel.ts";
 import type { ProgressStorage } from "./progress-store.ts";
 import { createProgressStore } from "./progress-store.ts";
 import type { Status } from "./progress.ts";
@@ -73,44 +80,6 @@ const browserStorage: ProgressStorage = {
 const progressStore = createProgressStore(browserStorage, new Set(ALL_IDS));
 
 const serverProgress = () => EMPTY_PROGRESS;
-
-/** Whether the detail panel is on screen or put away. */
-type PanelState = "open" | "closed";
-
-/**
- * The item the panel shows and how it shows it. `nodeId` stays on the last
- * item after the panel closes, so the panel keeps its content while it leaves,
- * and is empty only before any item has been opened.
- */
-interface Panel {
-  /**
-   * Held from when the panel opened, so setting the open item back to 未着手
-   * does not disable the picker before the user can undo it.
-   */
-  readonly blockers: readonly string[];
-  readonly focusesHeading: boolean;
-  readonly lessonStage: LessonStage;
-  /** How the panel's last opening or closing plays. */
-  readonly motion: Motion;
-  readonly nodeId: string;
-  /**
-   * How many times an item has been picked, which keys the panel's content so
-   * each pick mounts it afresh and a pick from the keyboard focuses its
-   * heading even when the same item was open before.
-   */
-  readonly pickCount: number;
-  readonly state: PanelState;
-}
-
-const INITIAL_PANEL: Panel = {
-  blockers: [],
-  focusesHeading: false,
-  lessonStage: "closed",
-  motion: "instant",
-  nodeId: "",
-  pickCount: 0,
-  state: "closed",
-};
 
 const prefersReducedMotion = (): boolean =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -225,7 +194,7 @@ export const RoadmapPage = () => {
   const { changeView, glideTo, view } = useGlidingView();
   const [panel, setPanel] = useState<Panel>(INITIAL_PANEL);
   const { blockers: openedBlockers, lessonStage } = panel;
-  const selectedId = { closed: "", open: panel.nodeId }[panel.state];
+  const selectedId = selectedIdOf(panel);
   const startButtonRef = useRef<HTMLButtonElement | null>(null);
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastInput = useRef<InputKind>("pointer");
@@ -238,17 +207,19 @@ export const RoadmapPage = () => {
 
   const shownNode = NODE_BY_ID.get(panel.nodeId);
   const locked = lockedIds(ALL_IDS, EDGES, progress);
+  const currentMotion = () =>
+    motionFor(prefersReducedMotion(), lastInput.current);
+
   const select = (id: string) => {
-    const motion = motionFor(prefersReducedMotion(), lastInput.current);
-    setPanel((current) => ({
-      blockers: blockerTitles(lockOf(id, EDGES, progress), NODE_BY_ID),
-      focusesHeading: lastInput.current === "keyboard",
-      lessonStage: "closed",
-      motion,
-      nodeId: id,
-      pickCount: current.pickCount + 1,
-      state: "open",
-    }));
+    const motion = currentMotion();
+    setPanel((current) =>
+      pickedPanel(current, {
+        blockers: blockerTitles(lockOf(id, EDGES, progress), NODE_BY_ID),
+        focusesHeading: lastInput.current === "keyboard",
+        motion,
+        nodeId: id,
+      })
+    );
     const element = svgRef.current;
     const target = POSITION_BY_ID.get(id);
     if (element === null || target === undefined) {
@@ -266,13 +237,8 @@ export const RoadmapPage = () => {
   };
 
   const close = () => {
-    const motion = motionFor(prefersReducedMotion(), lastInput.current);
-    setPanel((current) => ({
-      ...current,
-      lessonStage: "closed",
-      motion,
-      state: "closed",
-    }));
+    const motion = currentMotion();
+    setPanel((current) => closedPanel(current, motion));
   };
 
   const setLessonStage = (stage: LessonStage) => {
