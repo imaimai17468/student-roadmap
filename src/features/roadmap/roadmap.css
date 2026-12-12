@@ -181,7 +181,10 @@
 
   [data-map-part="sparks"] {
     display: inline;
-    fill: var(--node-color);
+    fill: var(--celebration-star);
+    stroke: var(--foreground);
+    stroke-width: 1;
+    stroke-linejoin: round;
     transform-box: fill-box;
     transform-origin: center;
     animation: burst-sparks var(--celebration-burst-duration)
