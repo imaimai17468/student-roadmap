@@ -1,5 +1,5 @@
 import { ArrowLeftIcon, ChevronRightIcon, SquareCheckIcon } from "lucide-react";
-import type { Ref } from "react";
+import type { CSSProperties, Ref } from "react";
 import { useRef, useState } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
@@ -8,6 +8,17 @@ import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
 import { hasUnsaid, sayNext, startPosition } from "./lesson.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
+
+/**
+ * The notch and the band take their size from the halftone the band is drawn
+ * with, so the circles end where the notch's inner corner does at any root
+ * font size. The notch is square, as tall as the band.
+ */
+const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
+  "--band-dark-height": `${BAND_HALFTONE.solidHeight + BAND_HALFTONE.cell}px`,
+  "--notch-height": `${BAND_HALFTONE.height}px`,
+  "--notch-width": `${BAND_HALFTONE.height}px`,
+};
 
 export interface LessonViewProps {
   readonly lines: LessonLines;
@@ -61,6 +72,7 @@ export const LessonView = ({
         <div
           className="relative flex w-full flex-col"
           data-lesson-card=""
+          style={CARD_GEOMETRY}
           data-lesson-surface=""
         >
           <div

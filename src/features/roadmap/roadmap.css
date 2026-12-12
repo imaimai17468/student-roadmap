@@ -333,10 +333,7 @@
   --notch-corner: 1rem;
   --notch-radius: var(--notch-corner);
   --notch-inner-radius: var(--notch-corner);
-  --notch-width: 7.25rem;
-  --notch-height: 7.25rem;
   --band-height: var(--notch-height);
-  --band-dark-height: 5.125rem;
   --card-border-width: 1px;
   min-height: calc(var(--notch-height) + 6rem);
 }
