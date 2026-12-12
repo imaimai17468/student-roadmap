@@ -1,6 +1,13 @@
+/**
+ * The site's name split where a line may break, so a narrow header or the
+ * social preview image wraps it between phrases rather than inside a word.
+ */
+const TITLE_PHRASES = ["いまいまいの", "エンジニアになるまで"];
+
 /** The site's name and summary, which the document head and the social preview image both show. */
 export const SITE_METADATA = {
   description:
     "技術とコミュニケーションの 2 分野で、大学生活でやってみたいことをつながりの地図からたどって選べるロードマップ。",
-  title: "いまいまいのエンジニアになるまで",
+  title: TITLE_PHRASES.join(""),
+  titlePhrases: TITLE_PHRASES,
 };
