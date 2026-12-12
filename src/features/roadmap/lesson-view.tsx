@@ -1,10 +1,24 @@
-import { ArrowLeftIcon, ChevronRightIcon } from "lucide-react";
-import type { Ref } from "react";
-import { useState } from "react";
+import { ArrowLeftIcon, ChevronRightIcon, SquareCheckIcon } from "lucide-react";
+import type { CSSProperties, Ref } from "react";
+import { useRef, useState } from "react";
+import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+import { BAND_HALFTONE_PATH } from "./band-halftone.ts";
+import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
 import { hasUnsaid, sayNext, startPosition } from "./lesson.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
+
+/**
+ * The notch and the band take their size from the halftone the band is drawn
+ * with, so the circles end where the notch's inner corner does at any root
+ * font size. The notch is square, as tall as the band.
+ */
+const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
+  "--band-dark-height": `${BAND_HALFTONE.solidHeight + BAND_HALFTONE.cell}px`,
+  "--notch-height": `${BAND_HALFTONE.height}px`,
+  "--notch-width": `${BAND_HALFTONE.height}px`,
+};
 
 export interface LessonViewProps {
   readonly lines: LessonLines;
@@ -28,12 +42,21 @@ export const LessonView = ({
   title,
 }: LessonViewProps) => {
   const [position, setPosition] = useState(() => startPosition(lines));
+  const lineScrollerRef = useRef<HTMLDivElement>(null);
   const currentLine = position.said.at(-1) ?? "";
+  const canSayNext = hasUnsaid(position);
+  const sayNextLine = () => {
+    if (!canSayNext) {
+      return;
+    }
+    lineScrollerRef.current?.scrollTo({ top: 0 });
+    setPosition(sayNext);
+  };
   return (
     <section
       aria-labelledby="lesson-title"
-      className="fixed inset-0 z-10 flex flex-col gap-4 overflow-y-auto bg-card p-4 text-card-foreground sm:p-6"
-      data-lesson-surface=""
+      className="fixed inset-0 z-10 flex flex-col gap-4 overflow-y-auto bg-map-surface p-4 text-card-foreground sm:p-6"
+      data-dotted-surface=""
     >
       <Button
         className="-ml-2 self-start"
@@ -45,64 +68,108 @@ export const LessonView = ({
         {LESSON_COPY.backToMenu}
       </Button>
 
-      <div className="flex flex-1 items-center justify-center pb-16 sm:pb-24">
+      <div className="flex min-h-0 flex-1">
         <div
-          className="relative w-full"
+          className="relative flex w-full flex-col"
           data-lesson-card=""
-          data-lesson-part="card"
+          style={CARD_GEOMETRY}
+          data-lesson-surface=""
         >
           <div
-            className="overflow-hidden rounded-2xl bg-muted"
+            className="flex min-h-0 flex-1 flex-col bg-border"
             data-lesson-card-surface=""
           >
             <div
-              className="flex items-center bg-foreground px-5 text-background"
-              data-lesson-card-band=""
+              className="flex min-h-0 flex-1 flex-col overflow-hidden bg-map-card"
+              data-lesson-card-fill=""
+              data-lesson-card-surface=""
             >
-              <h2
-                className="w-fit text-base leading-snug font-bold tracking-tight"
-                data-lesson-title=""
-                id="lesson-title"
+              <div
+                className="relative shrink-0 overflow-hidden pr-5 text-on-strong"
+                data-lesson-card-band=""
               >
-                {title}
-              </h2>
-            </div>
-
-            <div
-              className="relative flex flex-col gap-3 pr-5 pb-4"
-              data-lesson-card-body=""
-            >
-              <div aria-atomic="true" aria-live="polite">
-                <p
-                  className="text-lg leading-relaxed tracking-wide"
-                  id="lesson-line"
+                <svg
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 text-strong"
+                  height={BAND_HALFTONE.height}
+                  viewBox={`0 0 ${BAND_HALFTONE.width} ${BAND_HALFTONE.height}`}
+                  width={BAND_HALFTONE.width}
                 >
-                  {currentLine}
-                </p>
+                  <path d={BAND_HALFTONE_PATH} fill="currentColor" />
+                </svg>
+                <div
+                  className="relative flex items-center"
+                  data-lesson-band-title=""
+                >
+                  <h2
+                    className="line-clamp-2 w-fit text-xl leading-7 font-bold tracking-tight sm:text-2xl sm:leading-9"
+                    data-lesson-title=""
+                    id="lesson-title"
+                  >
+                    {title}
+                  </h2>
+                </div>
               </div>
-              <button
-                aria-describedby="lesson-line"
-                aria-disabled={!hasUnsaid(position)}
-                className="inline-flex h-8 items-center gap-1.5 self-end rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default [&_svg]:size-4"
-                onClick={() => {
-                  setPosition(sayNext);
-                }}
-                ref={nextButtonRef}
-                type="button"
+
+              <div
+                className="relative flex min-h-0 flex-1 flex-col gap-3 pr-5 pb-4"
+                data-lesson-card-body=""
+                data-lesson-part="body"
               >
-                {LESSON_COPY.next}
-                <ChevronRightIcon aria-hidden="true" />
-              </button>
+                {/*
+                 * The line sits above the click area of 「次へ」 below, so a
+                 * wheel or a swipe over it scrolls it, and a click on it moves
+                 * to the next line as the click area does. A press on it keeps
+                 * focus on 「次へ」 and starts no text selection.
+                 */}
+                <div
+                  className={cn(
+                    "relative z-10 min-h-0 flex-1 overflow-y-auto",
+                    {
+                      "cursor-default": !canSayNext,
+                      "cursor-pointer": canSayNext,
+                    }
+                  )}
+                  onClick={sayNextLine}
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                  }}
+                  ref={lineScrollerRef}
+                  role="presentation"
+                >
+                  <p
+                    aria-atomic="true"
+                    aria-live="polite"
+                    className="text-lg leading-relaxed tracking-wide"
+                    data-lesson-line=""
+                    id="lesson-line"
+                  >
+                    {currentLine}
+                  </p>
+                </div>
+                <button
+                  aria-describedby="lesson-line"
+                  aria-disabled={!canSayNext}
+                  className="inline-flex h-8 shrink-0 items-center gap-1.5 self-end rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default [&_svg]:size-4"
+                  onClick={sayNextLine}
+                  ref={nextButtonRef}
+                  type="button"
+                >
+                  {LESSON_COPY.next}
+                  <ChevronRightIcon aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
 
           <div
-            className="absolute top-0 left-0 flex flex-col items-center gap-1"
+            className="absolute top-0 left-0 flex flex-col items-center gap-1 pt-2"
             data-lesson-guide=""
+            data-lesson-part="guide"
           >
             <img
               alt={LESSON_COPY.guideName}
-              className="aspect-square w-full rounded-full border"
+              className="aspect-square w-20 rounded-full border"
               height={256}
               src="/guide-avatar.webp"
               width={256}
@@ -117,17 +184,29 @@ export const LessonView = ({
         </div>
       </div>
 
-      <div
-        className="flex flex-col items-end gap-1.5 self-end"
+      <button
+        aria-describedby="lesson-complete-note"
+        aria-labelledby="lesson-complete-label"
+        className="grid w-58 shrink-0 self-end overflow-hidden rounded-lg border border-strong"
+        data-lesson-finish=""
         data-lesson-part="finish"
+        onClick={onComplete}
+        type="button"
       >
-        <Button onClick={onComplete} size="lg">
-          {LESSON_COPY.complete}
-        </Button>
-        <p className="text-xs text-muted-foreground">
+        <span
+          className="flex items-center justify-center gap-2 bg-strong font-semibold text-on-strong"
+          data-lesson-finish-main=""
+        >
+          <SquareCheckIcon aria-hidden="true" className="size-4.5" />
+          <span id="lesson-complete-label">{LESSON_COPY.complete}</span>
+        </span>
+        <span
+          className="flex items-center justify-center bg-map-card text-xs whitespace-nowrap text-muted-foreground"
+          id="lesson-complete-note"
+        >
           {LESSON_COPY.completeNote}
-        </p>
-      </div>
+        </span>
+      </button>
     </section>
   );
 };

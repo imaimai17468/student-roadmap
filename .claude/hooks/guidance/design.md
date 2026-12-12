@@ -7,9 +7,11 @@ paths: src/**/*.css, src/**/*.tsx
 
 ## Tokens and scope
 
-Token values are defined in `src/styles.css`: shadcn/ui's neutral base, kept
-achromatic for every surface and text role, with a hue only on `destructive`
-and the chart series, and a radius scale derived from `--radius`.
+Token values are defined in `src/styles.css`: shadcn/ui's base, with the
+surfaces kept as they are and the text and structural roles (foreground,
+muted text, border, ring) warmed to the map's hue 70, one strong colour of that
+hue, the category hues and `destructive`, and a radius scale derived from
+`--radius`.
 That base is a starting point rather than an identity, so a project that wants a
 palette, a typeface, or a corner treatment of its own replaces the values there
 and leaves the rules below alone.
@@ -21,7 +23,9 @@ defaults.
 
 ### Semantic Roles
 
-- **primary**: Main actions. Never as a background fill.
+- **strong / on-strong**: The one strong colour and the text set on it. It
+  fills the main action (the default Button, 「完了」) and the lesson card's
+  band, and draws the start item; `primary` points at it.
 - **secondary**: De-emphasized actions.
 - **muted / muted-foreground**: Helper text, placeholders, disabled states.
 - **accent**: See Accent Color below.

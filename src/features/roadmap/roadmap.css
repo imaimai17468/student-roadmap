@@ -171,11 +171,14 @@
 
 /*
  * Opening a lesson: every part of the panel but the title fades out where it
- * stands, then the panel grows to fill the screen, then the card comes in
- * while the title moves into its band, then the controls come in. Closing
- * plays the same steps in reverse. Each part has a name of its own, so the
- * panel's snapshot holds only its card and the title keeps its place while
- * the parts fade.
+ * stands, then the panel's box grows into the lesson card's box while the title
+ * moves into the card's band and the dotted background fades in around it,
+ * then the guide, the line and the controls come in. Closing plays the same
+ * steps in reverse. The panel and the card share one name, and each part has
+ * a name of its own, so the snapshots of the box hold only the panel's box and
+ * the card's shell and band. Those stretch with the box, the band's circles
+ * a little out of round on the way, and the title keeps its place while the
+ * parts fade.
  */
 [data-lesson-surface] {
   view-transition-name: lesson-surface;
@@ -189,12 +192,16 @@
   view-transition-name: lesson-menu;
 }
 
-[data-lesson-part="card"] {
-  view-transition-name: lesson-card;
-}
-
 [data-lesson-part="finish"] {
   view-transition-name: lesson-finish;
+}
+
+[data-lesson-part="guide"] {
+  view-transition-name: lesson-guide;
+}
+
+[data-lesson-part="body"] {
+  view-transition-name: lesson-body;
 }
 
 [data-detail-part="meta"] {
@@ -211,6 +218,7 @@
 
 ::view-transition-group(lesson-surface),
 ::view-transition-group(lesson-title) {
+  animation-delay: 150ms;
   animation-duration: 400ms;
   animation-timing-function: var(--motion-ease-in-out);
   animation-fill-mode: both;
@@ -221,38 +229,34 @@
   height: 100%;
 }
 
-:root[data-lesson-transition="open"]::view-transition-group(lesson-surface) {
+/*
+ * The title moves with the box and is drawn above it. Without the z-index the
+ * browser puts the title's group under the box's, and the title disappears
+ * once it moves over the box.
+ */
+::view-transition-group(lesson-title) {
+  z-index: 1;
+}
+
+:root[data-lesson-motion="move"]::view-transition-old(root),
+:root[data-lesson-motion="move"]::view-transition-new(root) {
+  animation-duration: 400ms;
   animation-delay: 150ms;
-}
-
-:root[data-lesson-transition="open"]::view-transition-group(lesson-title) {
-  animation-delay: 550ms;
-}
-
-:root[data-lesson-transition="close"]::view-transition-group(lesson-surface) {
-  animation-delay: 300ms;
-}
-
-:root[data-lesson-transition="close"]::view-transition-group(lesson-title) {
-  animation-delay: 150ms;
-}
-
-::view-transition-new(lesson-card) {
-  animation: lesson-part-in 250ms var(--motion-ease-out) 550ms both;
+  animation-timing-function: var(--motion-ease-in-out);
 }
 
 ::view-transition-new(lesson-menu),
-::view-transition-new(lesson-finish) {
-  animation: lesson-part-in 250ms var(--motion-ease-out) 850ms both;
+::view-transition-new(lesson-finish),
+::view-transition-new(lesson-guide),
+::view-transition-new(lesson-body) {
+  animation: lesson-part-in 250ms var(--motion-ease-out) 550ms both;
 }
 
 ::view-transition-old(lesson-menu),
-::view-transition-old(lesson-finish) {
+::view-transition-old(lesson-finish),
+::view-transition-old(lesson-guide),
+::view-transition-old(lesson-body) {
   animation: lesson-part-out 150ms var(--motion-ease-out) both;
-}
-
-::view-transition-old(lesson-card) {
-  animation: lesson-part-out 150ms var(--motion-ease-out) 150ms both;
 }
 
 ::view-transition-old(detail-meta),
@@ -264,7 +268,7 @@
 ::view-transition-new(detail-meta),
 ::view-transition-new(detail-close),
 ::view-transition-new(detail-body) {
-  animation: detail-part-in 200ms var(--motion-ease-out) 700ms both;
+  animation: detail-part-in 200ms var(--motion-ease-out) 550ms both;
 }
 
 @keyframes detail-part-out {
@@ -316,27 +320,27 @@
  * The mask keeps everything outside that notch: two rectangles to the right
  * of it, two below it, a rounded corner where the notch meets the top edge
  * and another where it meets the left edge, and the notch's own rounded inner
- * corner. The band starts where the notch ends, and the body clears the notch
- * by starting below it on a narrow screen and beside it from sm up.
+ * corner. The band runs the card's full width as tall as the notch, so the
+ * mask shapes its left end around the notch and its lower left corner follows
+ * the notch's inner corner. Its lower part fades out in circles, and its title
+ * sits centred on the dark part above them. The body starts below the band.
+ *
+ * The border is the gap between two masked layers: the outer one is filled
+ * with the border colour, and the card's fill sits the border's width inside
+ * it under the same mask, so the border runs along the notch as well as the
+ * outer edge.
  */
 [data-lesson-card] {
-  --guide-size: 4rem;
-  --notch-gap: 0.5rem;
-  --notch-radius: 0.75rem;
-  --notch-width: calc(var(--guide-size) + var(--notch-gap));
-  --notch-height: calc(var(--guide-size) + 1.25rem + var(--notch-gap));
-  --band-height: 2.75rem;
-  max-width: calc(var(--notch-width) + 2.5rem + 38 * 1.125rem);
-}
-
-@media (min-width: 40rem) {
-  [data-lesson-card] {
-    --guide-size: 5rem;
-  }
+  --notch-corner: 1rem;
+  --notch-radius: var(--notch-corner);
+  --notch-inner-radius: var(--notch-corner);
+  --band-height: var(--notch-height);
+  --card-border-width: 1px;
+  min-height: calc(var(--notch-height) + 6rem);
 }
 
 [data-lesson-guide] {
-  width: var(--guide-size);
+  width: var(--notch-width);
 }
 
 [data-lesson-card-surface] {
@@ -351,8 +355,8 @@
     var(--corner),
     radial-gradient(
       circle at 0 0,
-      #0000 calc(var(--notch-radius) - 0.5px),
-      #000 var(--notch-radius)
+      #0000 calc(var(--notch-inner-radius) - 0.5px),
+      #000 var(--notch-inner-radius)
     );
   mask-position:
     100% 0,
@@ -361,8 +365,8 @@
     0 calc(var(--notch-height) + var(--notch-radius)),
     var(--notch-radius) var(--notch-height),
     0 var(--notch-height),
-    calc(var(--notch-width) - var(--notch-radius))
-      calc(var(--notch-height) - var(--notch-radius));
+    calc(var(--notch-width) - var(--notch-inner-radius))
+      calc(var(--notch-height) - var(--notch-inner-radius));
   mask-size:
     calc(100% - var(--notch-width) - var(--notch-radius)) 100%,
     var(--notch-radius) calc(100% - var(--notch-radius)),
@@ -370,25 +374,96 @@
     var(--notch-width) calc(100% - var(--notch-height) - var(--notch-radius)),
     calc(var(--notch-width) - var(--notch-radius)) var(--notch-radius),
     var(--notch-radius) var(--notch-radius),
-    var(--notch-radius) var(--notch-radius);
+    var(--notch-inner-radius) var(--notch-inner-radius);
   mask-repeat: no-repeat;
 }
 
+[data-lesson-card] > [data-lesson-card-surface] {
+  padding: var(--card-border-width);
+  border-radius: var(--radius-2xl);
+}
+
+/*
+ * The fill's corners share their centres with the outer layer's, so the
+ * border keeps one width around them: the corners that bulge out shrink by
+ * the border's width, and the notch's own corner grows by it.
+ */
+[data-lesson-card-fill] {
+  --notch-radius: calc(var(--notch-corner) - var(--card-border-width));
+  --notch-inner-radius: calc(var(--notch-corner) + var(--card-border-width));
+  border-radius: calc(var(--radius-2xl) - var(--card-border-width));
+}
+
 [data-lesson-card-band] {
-  min-height: var(--band-height);
-  margin-left: var(--notch-width);
-  border-top-left-radius: var(--notch-radius);
+  height: var(--band-height);
+  padding-left: calc(var(--notch-width) + 1.5rem);
+}
+
+/*
+ * The title is centred on the band's dark part, the solid top and the first,
+ * nearly solid row of circles, and wraps to at most two lines there; a narrow
+ * screen sets it smaller so two lines still fit.
+ */
+/* The circles' 2px squares keep hard edges at a zoom that splits a CSS pixel. */
+[data-lesson-card-band] path {
+  shape-rendering: crispEdges;
+}
+
+[data-lesson-band-title] {
+  height: var(--band-dark-height);
 }
 
 [data-lesson-card-body] {
-  padding-top: calc(var(--notch-height) - var(--band-height) + 0.75rem);
+  padding-top: 1.5rem;
   padding-left: 1.25rem;
 }
 
 @media (min-width: 40rem) {
   [data-lesson-card-body] {
-    min-height: calc(var(--notch-height) - var(--band-height) + 2rem);
-    padding-top: 1rem;
-    padding-left: calc(var(--notch-width) + 1.25rem);
+    padding-left: calc(var(--notch-width) + 1.5rem);
+  }
+}
+
+/* The line keeps a reading measure of about 38 characters however wide the card is. */
+[data-lesson-line] {
+  max-inline-size: 38em;
+}
+
+/*
+ * The map and the lesson share one dotted surface. The dots are pinned to the
+ * window, so they line up wherever each surface sits and stay in place while
+ * the map pans and zooms.
+ */
+[data-dotted-surface] {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--map-line) 45%, var(--map-surface)) 1px,
+    transparent 1.5px
+  );
+  background-attachment: fixed;
+  background-size: 1.5rem 1.5rem;
+}
+
+/*
+ * 「完了」 is one button in two layers: the action on top and the note that
+ * describes it in a slim band below, 62px in all, the height the button and
+ * its note took when they were two elements.
+ */
+[data-lesson-finish] {
+  grid-template-rows: 2.4375rem 1.3125rem;
+}
+
+[data-lesson-finish-main] {
+  font-size: 0.9375rem;
+}
+
+[data-lesson-finish]:focus-visible {
+  outline: 2px solid var(--strong);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-lesson-finish]:hover [data-lesson-finish-main] {
+    background-color: color-mix(in oklch, var(--strong) 88%, var(--map-card));
   }
 }
