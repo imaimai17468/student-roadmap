@@ -86,6 +86,7 @@ export const LessonView = ({
               <div
                 className="relative flex min-h-0 flex-1 flex-col gap-3 pr-5 pb-4"
                 data-lesson-card-body=""
+                data-lesson-part="body"
               >
                 {/*
                  * The line sits above the click area of 「次へ」 below, so a
@@ -136,6 +137,7 @@ export const LessonView = ({
           <div
             className="absolute top-0 left-0 flex flex-col items-center gap-1"
             data-lesson-guide=""
+            data-lesson-part="guide"
           >
             <img
               alt={LESSON_COPY.guideName}

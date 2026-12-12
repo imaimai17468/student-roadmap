@@ -172,11 +172,12 @@
 /*
  * Opening a lesson: every part of the panel but the title fades out where it
  * stands, then the panel's box grows into the lesson card's box while the title
- * moves into the card's band and the rest of the lesson screen fades in
- * around it, then the controls come in. Closing plays the same steps in
- * reverse. The panel and the card share one name, and each part has a name of
- * its own, so the panel's snapshot holds only its box and the title keeps its
- * place while the parts fade.
+ * moves into the card's band and the dotted background fades in around it,
+ * then the guide, the line and the controls come in. Closing plays the same
+ * steps in reverse. The panel and the card share one name, and each part has
+ * a name of its own, so the snapshots of the box hold only the panel's box and
+ * the card's shell and band, which stretch without distorting anything, and
+ * the title keeps its place while the parts fade.
  */
 [data-lesson-surface] {
   view-transition-name: lesson-surface;
@@ -192,6 +193,14 @@
 
 [data-lesson-part="finish"] {
   view-transition-name: lesson-finish;
+}
+
+[data-lesson-part="guide"] {
+  view-transition-name: lesson-guide;
+}
+
+[data-lesson-part="body"] {
+  view-transition-name: lesson-body;
 }
 
 [data-detail-part="meta"] {
@@ -251,12 +260,16 @@
 }
 
 ::view-transition-new(lesson-menu),
-::view-transition-new(lesson-finish) {
+::view-transition-new(lesson-finish),
+::view-transition-new(lesson-guide),
+::view-transition-new(lesson-body) {
   animation: lesson-part-in 250ms var(--motion-ease-out) 550ms both;
 }
 
 ::view-transition-old(lesson-menu),
-::view-transition-old(lesson-finish) {
+::view-transition-old(lesson-finish),
+::view-transition-old(lesson-guide),
+::view-transition-old(lesson-body) {
   animation: lesson-part-out 150ms var(--motion-ease-out) both;
 }
 
