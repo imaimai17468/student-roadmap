@@ -1,4 +1,5 @@
 import type { HeadConfig } from "void";
+import kanaFontPath from "@/shared/fonts/mplus3/mplus3-119.woff2?url";
 import { PREVIEW_IMAGE } from "./preview-image.ts";
 import { SITE_METADATA } from "./site-metadata.content.ts";
 
@@ -13,8 +14,22 @@ const LEADING_SLASHES = /[/\\]+/u;
  * and the Open Graph and X card tags that point a shared link at the preview
  * image. The URLs stay paths on this site, which Void makes absolute against
  * the request's origin, so the tags name whichever host served the page.
+ *
+ * It also preloads the M PLUS 3 subset holding the kana and the Japanese
+ * punctuation, which every page's text reaches, so that subset downloads
+ * beside the stylesheet rather than after it. The kanji subsets a page needs
+ * vary with its text and are left to the stylesheet's `unicode-range`.
  */
 export const siteHead = (path: string): HeadConfig => ({
+  link: [
+    {
+      as: "font",
+      crossorigin: "anonymous",
+      href: kanaFontPath,
+      rel: "preload",
+      type: "font/woff2",
+    },
+  ],
   meta: [
     { content: SITE_METADATA.description, name: "description" },
     { content: "website", property: "og:type" },
