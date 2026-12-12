@@ -101,6 +101,7 @@
   --category-tech: oklch(0.52 0.12 235);
   --category-communication: oklch(0.6 0.14 35);
   --celebration-star: oklch(0.56 0.13 90);
+  --celebration-star-outline: oklch(0.3 0.015 70);
 }
 
 .dark {
@@ -145,6 +146,7 @@
   --category-tech: oklch(0.74 0.11 235);
   --category-communication: oklch(0.76 0.12 35);
   --celebration-star: oklch(0.75 0.115 90);
+  --celebration-star-outline: oklch(0.3 0.015 70);
 }
 
 @layer base {

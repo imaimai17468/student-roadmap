@@ -182,7 +182,7 @@
   [data-map-part="sparks"] {
     display: inline;
     fill: var(--celebration-star);
-    stroke: var(--foreground);
+    stroke: var(--celebration-star-outline);
     stroke-width: 1;
     stroke-linejoin: round;
     transform-box: fill-box;
