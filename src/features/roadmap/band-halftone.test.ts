@@ -6,6 +6,7 @@ import {
   circleRadius,
   circleRuns,
   fadeDepth,
+  joinTouchingRuns,
 } from "./band-halftone.ts";
 import { BAND_HALFTONE } from "./band.tuning.ts";
 
@@ -99,8 +100,8 @@ describe(bandHalftonePath, () => {
 
   it("should draw a column for the cell the edge cuts when the width ends inside a cell", () => {
     expect(bandHalftonePath({ ...flat, radiusScale: 1.1, width: 13 })).toBe(
-      `M0 0H13V70H0z${smallCircle}` +
-        "M16 72h4v2h-4zM14 74h8v2h-8zM14 76h8v2h-8zM16 78h4v2h-4z"
+      "M0 0H13V70H0zM4 72h4v2h-4zM16 72h4v2h-4zM2 74h8v2h-8zM14 74h8v2h-8z" +
+        "M2 76h8v2h-8zM14 76h8v2h-8zM4 78h4v2h-4zM16 78h4v2h-4z"
     );
   });
 
@@ -114,6 +115,15 @@ describe(bandHalftonePath, () => {
 
     expect(bandHalftonePath(twoRowsDeep)).toBe(
       "M0 0H12V70H0zM4 74h4v2h-4zM4 76h4v2h-4zM4 86h4v2h-4zM4 88h4v2h-4z"
+    );
+  });
+
+  it("should draw one run across neighbouring circles when their pixels touch", () => {
+    const touching = { ...flat, radiusScale: 3, width: 24 };
+
+    expect(bandHalftonePath(touching)).toBe(
+      "M0 0H24V70H0zM0 70h24v2h-24zM0 72h24v2h-24zM0 74h24v2h-24z" +
+        "M0 76h24v2h-24zM0 78h24v2h-24zM0 80h24v2h-24z"
     );
   });
 
@@ -135,9 +145,58 @@ describe(bandHalftonePath, () => {
     };
 
     expect(bandHalftonePath(deeperSecondColumn)).toBe(
-      `M0 0H24V70H0z${smallCircle}` +
-        "M14 72h8v2h-8zM14 74h8v2h-8zM14 76h8v2h-8zM14 78h8v2h-8z"
+      "M0 0H24V70H0zM4 72h4v2h-4zM14 72h8v2h-8zM2 74h8v2h-8zM14 74h8v2h-8z" +
+        "M2 76h8v2h-8zM14 76h8v2h-8zM4 78h4v2h-4zM14 78h8v2h-8z"
     );
+  });
+});
+
+describe(joinTouchingRuns, () => {
+  it("should join a run onto the one before it when it starts where that one ends on the same row", () => {
+    expect(
+      joinTouchingRuns([
+        { width: 4, x: 0, y: 2 },
+        { width: 6, x: 4, y: 2 },
+      ])
+    ).toStrictEqual([{ width: 10, x: 0, y: 2 }]);
+  });
+
+  it("should keep runs apart when a gap lies between them on the same row", () => {
+    expect(
+      joinTouchingRuns([
+        { width: 4, x: 0, y: 2 },
+        { width: 6, x: 6, y: 2 },
+      ])
+    ).toStrictEqual([
+      { width: 4, x: 0, y: 2 },
+      { width: 6, x: 6, y: 2 },
+    ]);
+  });
+
+  it("should keep runs apart when they lie on different rows", () => {
+    expect(
+      joinTouchingRuns([
+        { width: 4, x: 0, y: 2 },
+        { width: 6, x: 4, y: 4 },
+      ])
+    ).toStrictEqual([
+      { width: 4, x: 0, y: 2 },
+      { width: 6, x: 4, y: 4 },
+    ]);
+  });
+
+  it("should order runs from the top and then from the left when they arrive out of order", () => {
+    expect(
+      joinTouchingRuns([
+        { width: 2, x: 8, y: 4 },
+        { width: 2, x: 0, y: 4 },
+        { width: 2, x: 4, y: 0 },
+      ])
+    ).toStrictEqual([
+      { width: 2, x: 4, y: 0 },
+      { width: 2, x: 0, y: 4 },
+      { width: 2, x: 8, y: 4 },
+    ]);
   });
 });
 

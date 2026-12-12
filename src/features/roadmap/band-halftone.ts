@@ -86,9 +86,44 @@ const rowTops = (halftone: Halftone): readonly number[] =>
     (index) => halftone.solidHeight + index * halftone.cell
   );
 
+/** A horizontal strip of pixels on the band, in CSS pixels from its top left. */
+export interface BandRun {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+}
+
+/**
+ * `runs` ordered from the top, then from the left, with each run that starts
+ * where the one before it on the same row ends joined onto it.
+ */
+export const joinTouchingRuns = (
+  runs: readonly BandRun[]
+): readonly BandRun[] => {
+  const ordered = runs.toSorted((a, b) => a.y - b.y || a.x - b.x);
+  if (!Array.isReadonlyArrayNonEmpty(ordered)) {
+    return [];
+  }
+  const gaps = Array.zip(ordered, Array.tailNonEmpty(ordered)).filter(
+    ([previous, run]) =>
+      previous.y !== run.y || previous.x + previous.width !== run.x
+  );
+  const starts = [Array.headNonEmpty(ordered), ...gaps.map(([, run]) => run)];
+  const ends = [
+    ...gaps.map(([previous]) => previous),
+    Array.lastNonEmpty(ordered),
+  ];
+  return Array.zipWith(starts, ends, (start, end) => ({
+    width: end.x + end.width - start.x,
+    x: start.x,
+    y: start.y,
+  }));
+};
+
 /**
  * The band as one SVG path, drawn from the card's left edge: the solid part
- * and, below it, every circle whose radius is above the smallest drawn.
+ * and, below it, every circle whose radius is above the smallest drawn, with
+ * the pixel runs of neighbouring circles that touch drawn as one.
  */
 export const bandHalftonePath = (halftone: Halftone): string => {
   const solid = `M0 0H${halftone.width}V${halftone.solidHeight}H0z`;
@@ -102,13 +137,17 @@ export const bandHalftonePath = (halftone: Halftone): string => {
       .map((top) => ({ radius: circleRadius(top, depth, halftone), top }))
       .filter(({ radius }) => radius > halftone.minRadius)
       .flatMap(({ radius, top }) =>
-        circleRuns(radius, halftone).map(
-          ({ length, row, start }) =>
-            `M${left + start * halftone.pixel} ${top + row * halftone.pixel}h${length * halftone.pixel}v${halftone.pixel}h-${length * halftone.pixel}z`
-        )
+        circleRuns(radius, halftone).map(({ length, row, start }) => ({
+          width: length * halftone.pixel,
+          x: left + start * halftone.pixel,
+          y: top + row * halftone.pixel,
+        }))
       );
   });
-  return [solid, ...circles].join("");
+  const runs = joinTouchingRuns(circles).map(
+    ({ width, x, y }) => `M${x} ${y}h${width}v${halftone.pixel}h-${width}z`
+  );
+  return [solid, ...runs].join("");
 };
 
 /** The lesson card's band as the card draws it. */
