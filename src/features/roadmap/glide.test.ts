@@ -15,8 +15,8 @@ const rounded = (value: View | Point) =>
   );
 
 const anchor = { x: 100, y: 50 };
-const from: View = { scale: 1, x: 0, y: 0 };
-const to: View = { scale: 4, x: -300, y: 200 };
+const from: View = { scale: 2, x: 10, y: 20 };
+const to: View = { scale: 8, x: -500, y: 200 };
 
 describe(easeInOut, () => {
   it.each([
@@ -47,7 +47,7 @@ describe(viewBetween, () => {
   });
 
   it("should zoom by the same ratio on each half when halfway", () => {
-    expect(viewBetween(from, to, anchor, 0.5).scale).toBeCloseTo(2, 10);
+    expect(viewBetween(from, to, anchor, 0.5).scale).toBeCloseTo(4, 10);
   });
 
   it("should move the graph point under the anchor in a straight line when halfway", () => {

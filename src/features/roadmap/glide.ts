@@ -55,13 +55,11 @@ export type GlideFrame =
  * from `GLIDE_DURATION` on the glide has arrived at `to` exactly.
  */
 export const glideFrame = (glide: Glide, now: number): GlideFrame => {
-  const progress = Math.min(
-    1,
-    Math.max(0, (now - glide.startedAt) / GLIDE_DURATION)
-  );
-  if (progress === 1) {
+  const elapsed = now - glide.startedAt;
+  if (elapsed >= GLIDE_DURATION) {
     return { kind: "arrived", view: glide.to };
   }
+  const progress = Math.max(0, elapsed / GLIDE_DURATION);
   return {
     kind: "moving",
     view: viewBetween(glide.from, glide.to, glide.anchor, easeInOut(progress)),
