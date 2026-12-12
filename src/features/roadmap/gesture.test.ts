@@ -3,6 +3,7 @@ import {
   followPointers,
   IDLE_GESTURE,
   isDragging,
+  pointerMoveOf,
   pressPointer,
   releasePointer,
   trackPointer,
@@ -101,5 +102,25 @@ describe(followPointers, () => {
     expect(followPointers(FIT_VIEW, IDLE_GESTURE, IDLE_GESTURE, identity)).toBe(
       FIT_VIEW
     );
+  });
+});
+
+describe(pointerMoveOf, () => {
+  it("should leave the view to anything else moving it when no pointer is pressed", () => {
+    expect(pointerMoveOf(IDLE_GESTURE, IDLE_GESTURE, identity)).toStrictEqual({
+      kind: "none",
+    });
+  });
+
+  it("should follow the pointers when a pressed pointer moves", () => {
+    const before = pressPointer(IDLE_GESTURE, 1, { x: 3, y: 5 });
+    const after = trackPointer(before, 1, { x: 13, y: 9 });
+    const move = pointerMoveOf(before, after, double);
+
+    expect(move.kind === "move" && move.update(FIT_VIEW)).toStrictEqual({
+      scale: 1,
+      x: 20,
+      y: 8,
+    });
   });
 });

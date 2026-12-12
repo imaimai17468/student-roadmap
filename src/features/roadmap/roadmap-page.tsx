@@ -132,10 +132,8 @@ const moveLesson = (
 /**
  * The map's view, which the reader's own input moves at once and picking an
  * item can move over several frames. `changeView` applies an input and stops a
- * glide still playing, so a drag or the wheel takes over from it; an input
- * that leaves the view as it is, such as a mouse moving with no button down,
- * lets the glide go on. `glideTo` moves from the view on screen now to the
- * view `target` computes from it.
+ * glide still playing, so a drag or the wheel takes over from it. `glideTo`
+ * moves from the view on screen now to the view `target` computes from it.
  */
 const useGlidingView = () => {
   const [view, setView] = useState<View>(FIT_VIEW);
@@ -156,13 +154,8 @@ const useGlidingView = () => {
 
   const changeView = useCallback(
     (update: ViewUpdate) => {
-      const { current } = shownView;
-      const next = update(current);
-      if (next === current) {
-        return;
-      }
       stopGlide();
-      show(next);
+      show(update(shownView.current));
     },
     [show, stopGlide]
   );

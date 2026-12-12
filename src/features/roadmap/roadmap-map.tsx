@@ -2,9 +2,9 @@ import type { RefObject } from "react";
 import { useCallback, useRef } from "react";
 import type { Gesture } from "./gesture.ts";
 import {
-  followPointers,
   IDLE_GESTURE,
   isDragging,
+  pointerMoveOf,
   pressPointer,
   releasePointer,
   trackPointer,
@@ -91,9 +91,10 @@ export const RoadmapMap = ({
         const before = gesture.current;
         const after = trackPointer(before, event.pointerId, clientPoint(event));
         gesture.current = after;
-        onViewChange((current) =>
-          followPointers(current, before, after, toViewBox)
-        );
+        const move = pointerMoveOf(before, after, toViewBox);
+        if (move.kind === "move") {
+          onViewChange(move.update);
+        }
       };
       const handlePointerUp = (event: PointerEvent) => {
         gesture.current = releasePointer(gesture.current, event.pointerId);
