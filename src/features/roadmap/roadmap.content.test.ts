@@ -38,18 +38,13 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should cross between technology and communication only through related links when an edge joins the two", () => {
+  it("should keep each step inside one category when an edge leaves anywhere but the start", () => {
     expect(
       EDGES.filter(
         (edge) =>
           categoryOfNode.get(edge.from) !== "start" &&
           categoryOfNode.get(edge.from) !== categoryOfNode.get(edge.to)
-      ).map((edge) => `${edge.from} ${edge.kind} ${edge.to}`)
-    ).toStrictEqual([
-      "p-team related c-role",
-      "t-review related co-feedback",
-      "t-lt related co-present",
-      "c-event related t-lt",
-    ]);
+      ).map((edge) => `${edge.from} -> ${edge.to}`)
+    ).toStrictEqual([]);
   });
 });

@@ -10,7 +10,6 @@ export const STATUS_LABELS = {
 export const LINK_HEADINGS = {
   next: "次の一歩",
   previous: "この項目の前に",
-  related: "関連する項目",
 } satisfies Record<LinkKind, string>;
 
 export const PAGE_COPY = {

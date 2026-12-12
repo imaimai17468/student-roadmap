@@ -9,11 +9,11 @@ export interface LinkedGroup {
   readonly kind: LinkKind;
 }
 
-const LINK_ORDER: readonly LinkKind[] = ["next", "related", "previous"];
+const LINK_ORDER: readonly LinkKind[] = ["next", "previous"];
 
 /**
- * The items linked to the open one, grouped next steps first, then related
- * items, then the steps that lead here. A group with no item is left out, and
+ * The items linked to the open one, grouped next steps first, then the steps
+ * that lead here. A group with no item is left out, and
  * an id naming no node in `nodes` is skipped.
  */
 export const linkedGroups = (
