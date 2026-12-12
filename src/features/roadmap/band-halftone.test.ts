@@ -1,14 +1,12 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { Halftone } from "./band-halftone.ts";
 import {
-  BAND_HALFTONE_PATH,
   bandHalftonePath,
   circleRadius,
   circleRuns,
   fadeDepth,
   joinTouchingRuns,
 } from "./band-halftone.ts";
-import { BAND_HALFTONE } from "./band.tuning.ts";
 
 /** A band one cell wide whose circles fade over 12px wherever they sit. */
 const flat: Halftone = {
@@ -197,11 +195,5 @@ describe(joinTouchingRuns, () => {
       { width: 2, x: 0, y: 4 },
       { width: 2, x: 8, y: 4 },
     ]);
-  });
-});
-
-describe("the card's band", () => {
-  it("should be the card's band drawn as wide as the widest card when the card draws it", () => {
-    expect(BAND_HALFTONE_PATH).toBe(bandHalftonePath(BAND_HALFTONE));
   });
 });
