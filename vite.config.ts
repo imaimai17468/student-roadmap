@@ -51,6 +51,12 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  build: {
+    // The stylesheet every page loads declares each font subset, so a subset
+    // inlined into it is downloaded on pages whose text never needs it.
+    assetsInlineLimit: (filePath) =>
+      filePath.endsWith(".woff2") ? false : undefined,
+  },
   environments: {
     client: {
       build: {
