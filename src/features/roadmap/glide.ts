@@ -17,10 +17,7 @@ export interface Glide {
   readonly to: View;
 }
 
-/**
- * The quartic ease-in-out that `cubic-bezier(0.77, 0, 0.175, 1)` in the
- * stylesheet approximates: slow, fast, slow, through 0.5 at the midpoint.
- */
+/** A quartic ease-in-out: slow, fast, slow, through 0.5 at the midpoint. */
 export const easeInOut = (progress: number): number => {
   const offset = 2 * progress - 1;
   return 0.5 + 0.5 * Math.sign(offset) * (1 - (1 - Math.abs(offset)) ** 4);
