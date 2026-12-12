@@ -23,8 +23,8 @@ export interface NodeDetailProps {
 }
 
 /**
- * The open item: what it is, and a status picker that saves on this device
- * and stays disabled while a step before the item is not done.
+ * The open item: what it is, and a status picker that stays disabled while
+ * `blockers` names a step.
  */
 export const NodeDetail = ({
   blockers,
