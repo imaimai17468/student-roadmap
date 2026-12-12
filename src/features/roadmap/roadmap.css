@@ -40,6 +40,15 @@
   fill: color-mix(in oklch, var(--node-color) 30%, var(--card));
 }
 
+[data-map-node][data-locked="true"] [data-map-part="box"],
+[data-map-node][data-locked="true"] [data-map-part="mark"] {
+  stroke: color-mix(in oklch, var(--node-color) 35%, var(--card));
+}
+
+[data-map-node][data-locked="true"] [data-map-part="label"] {
+  fill: var(--muted-foreground);
+}
+
 [data-map-node][data-selected="true"] [data-map-part="box"] {
   stroke-width: 4.5;
 }

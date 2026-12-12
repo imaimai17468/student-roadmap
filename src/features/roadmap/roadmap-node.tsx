@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import type { PlacedNode } from "./graph.ts";
 import { labelLines } from "./graph.ts";
+import { nodeStateOf } from "./lock.ts";
 import { NODE_SIZE } from "./map.tuning.ts";
 import type { Status } from "./progress.ts";
-import { STATUS_LABELS } from "./roadmap-ui.content.ts";
+import { NODE_STATE_LABELS } from "./roadmap-ui.content.ts";
 
 const LABEL_CHARS = 10;
 
@@ -33,6 +34,8 @@ const STATUS_MARKS = {
 } satisfies Record<Status, ReactNode>;
 
 export interface RoadmapNodeProps {
+  /** Drawn faded, because a step before it is not done yet. */
+  readonly isLocked: boolean;
   readonly isSelected: boolean;
   readonly onSelect: (id: string) => void;
   readonly placed: PlacedNode;
@@ -41,6 +44,7 @@ export interface RoadmapNodeProps {
 }
 
 export const RoadmapNode = ({
+  isLocked,
   isSelected,
   onSelect,
   placed,
@@ -51,10 +55,11 @@ export const RoadmapNode = ({
   const lines = labelLines(node.title, LABEL_CHARS);
   return (
     <a
-      aria-label={`${node.title}（${trackLabel}・${STATUS_LABELS[status]}）`}
+      aria-label={`${node.title}（${trackLabel}・${NODE_STATE_LABELS[nodeStateOf(status, isLocked)]}）`}
       aria-current={isSelected}
       data-map-node=""
       data-category={node.category}
+      data-locked={isLocked}
       data-node-id={node.id}
       data-selected={isSelected}
       data-status={status}
