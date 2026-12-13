@@ -642,6 +642,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   [data-lesson-finish]:hover [data-lesson-finish-main] {
-    background-color: color-mix(in oklch, var(--strong) 88%, var(--map-card));
+    background-color: color-mix(in oklab, var(--strong) 88%, var(--map-card));
   }
 }

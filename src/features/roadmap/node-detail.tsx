@@ -2,6 +2,7 @@ import { XIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/shared/ui/button";
 import { CategoryDot } from "./category-dot.tsx";
+import { formatPlaceLabel } from "./detail-meta.ts";
 import type { RoadmapNode } from "./graph.ts";
 
 export interface NodeDetailProps {
@@ -54,9 +55,7 @@ export const NodeDetail = ({
           data-detail-part="meta"
         >
           <CategoryDot category={node.category} />
-          <span>
-            {categoryLabel} / {trackLabel}
-          </span>
+          <span>{formatPlaceLabel(categoryLabel, trackLabel)}</span>
           <span aria-hidden="true">·</span>
           <span>目安：{node.timing}</span>
         </p>

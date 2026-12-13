@@ -62,7 +62,7 @@ export const LessonView = ({
         className="-ml-2 self-start"
         data-lesson-part="menu"
         onClick={onLeave}
-        variant="ghost"
+        variant="quiet"
       >
         <ArrowLeftIcon />
         {LESSON_COPY.backToMenu}
