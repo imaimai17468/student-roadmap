@@ -67,7 +67,10 @@
     "minTokens": 20,
     // shadcn writes the files directly in src/shared/ui/, so a clone removed
     // there comes back with the next `shadcn add`.
-    "ignore": ["src/shared/ui/*.{ts,tsx}"],
+    // The font stylesheet repeats one `@font-face` rule per subset, differing
+    // only in the file and its `unicode-range`, and CSS gives those rules no
+    // way to share the declarations they have in common.
+    "ignore": ["src/shared/ui/*.{ts,tsx}", "src/shared/fonts/**/*.css"],
     // src/ reports no clone group at all, so this rejects the first one that
     // appears: the smallest group `minLines` allows still covers a larger share
     // of src/ than this. It is not 0 because 0 turns the ceiling off, and

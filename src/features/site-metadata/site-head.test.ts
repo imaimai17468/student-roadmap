@@ -46,6 +46,23 @@ describe(siteHead, () => {
     ]).toStrictEqual([true, true]);
   });
 
+  it("should preload the font subset holding the kana when any page loads", () => {
+    expect(
+      siteHead("/").link?.map(({ href, ...attributes }) => ({
+        ...attributes,
+        file: href.split("/").at(-1),
+      }))
+    ).toStrictEqual([
+      {
+        as: "font",
+        crossorigin: "anonymous",
+        file: "mplus3-119.woff2",
+        rel: "preload",
+        type: "font/woff2",
+      },
+    ]);
+  });
+
   it.each([
     ["//evil.example/x"],
     [String.raw`/\evil.example/x`],
