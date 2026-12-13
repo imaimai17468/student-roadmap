@@ -1,5 +1,5 @@
 import type { CSSProperties, RefObject } from "react";
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useId, useMemo, useRef } from "react";
 import type { Celebration } from "./celebration.ts";
 import {
   CELEBRATION_TIMELINE,
@@ -7,6 +7,7 @@ import {
   nodeCelebrationOf,
   shownStatusOf,
 } from "./celebration.ts";
+import { EdgeBleedFilter } from "./edge-bleed-filter.tsx";
 import type { Gesture } from "./gesture.ts";
 import {
   IDLE_GESTURE,
@@ -80,6 +81,7 @@ export const RoadmapMap = ({
 }: RoadmapMapProps) => {
   const gesture = useRef<Gesture>(IDLE_GESTURE);
   const { bounds } = layout;
+  const edgeFilterId = useId();
   // The view changes on every pointer move while the layout does not, so the
   // lines are drawn once per layout.
   const edgePaths = useMemo(
@@ -160,8 +162,11 @@ export const RoadmapMap = ({
       style={TIMELINE_STYLE}
       viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`}
     >
+      <defs>
+        <EdgeBleedFilter id={edgeFilterId} />
+      </defs>
       <g transform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
-        <g aria-hidden="true">
+        <g aria-hidden="true" filter={`url(#${edgeFilterId})`}>
           {layout.edges.map((edge) => (
             <path
               d={edgePaths.get(edge.id)}

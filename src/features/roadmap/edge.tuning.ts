@@ -21,3 +21,22 @@ export const EDGE_WAVE = {
     { spread: 1.2, start: 2.2, weight: 0.3 },
   ],
 } satisfies LineWave;
+
+/**
+ * The ink bleed on the map's lines, in graph units: a noise that roughens the
+ * stroke's edge, and a blurred copy of the roughened stroke laid under it.
+ */
+export const EDGE_BLEED = {
+  /** How fine the roughening noise is, in cycles per graph unit. */
+  baseFrequency: 0.09,
+  /** How far a little of the blur spreads past the stroke. */
+  blurDeviation: 1.8,
+  /** How strong the blurred copy is, as its alpha. */
+  blurOpacity: 0.45,
+  /** How far the noise pushes the stroke's edge. */
+  displacement: 3.5,
+  /** The noise's detail layers. */
+  octaves: 2,
+  /** The noise's seed, fixed so the edges look the same on every load. */
+  seed: 3,
+};

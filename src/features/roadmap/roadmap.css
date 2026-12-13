@@ -19,14 +19,18 @@
   cursor: grabbing;
 }
 
+/*
+ * The lines between items are drawn in the strong colour, as if inked by hand.
+ * The lines touching the selected item stand out by width alone.
+ */
 [data-map-edge] {
   fill: none;
-  stroke: var(--map-line);
+  stroke: var(--strong);
   stroke-width: 2;
+  stroke-linecap: round;
 }
 
 [data-map-edge][data-active="true"] {
-  stroke: var(--foreground);
   stroke-width: 3;
 }
 
