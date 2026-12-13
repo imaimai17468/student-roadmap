@@ -1,5 +1,5 @@
 import type { CSSProperties, RefObject } from "react";
-import { useCallback, useRef } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import type { Celebration } from "./celebration.ts";
 import {
   CELEBRATION_TIMELINE,
@@ -80,6 +80,12 @@ export const RoadmapMap = ({
 }: RoadmapMapProps) => {
   const gesture = useRef<Gesture>(IDLE_GESTURE);
   const { bounds } = layout;
+  // The view changes on every pointer move while the layout does not, so the
+  // lines are drawn once per layout.
+  const edgePaths = useMemo(
+    () => new Map(layout.edges.map((edge) => [edge.id, edgePath(edge)])),
+    [layout]
+  );
 
   const selectUnlessDragged = (id: string) => {
     if (!isDragging(gesture.current)) {
@@ -158,7 +164,7 @@ export const RoadmapMap = ({
         <g aria-hidden="true">
           {layout.edges.map((edge) => (
             <path
-              d={edgePath(edge)}
+              d={edgePaths.get(edge.id)}
               data-active={
                 edge.sourceId === selectedId || edge.targetId === selectedId
               }

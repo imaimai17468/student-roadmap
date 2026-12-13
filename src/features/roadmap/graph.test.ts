@@ -163,16 +163,19 @@ describe(layoutGraph, () => {
 });
 
 describe(edgePath, () => {
-  const base = {
-    from: { x: 10, y: 20 },
-    id: "a->b",
-    sourceId: "a",
-    targetId: "b",
-    to: { x: 30, y: 40 },
-  };
-
-  it("should draw a straight segment when the edge is a next step", () => {
-    expect(edgePath({ ...base, kind: "next" })).toBe("M 10.0 20.0 L 30.0 40.0");
+  it("should run from the first item's centre to the second's when the edge joins two items", () => {
+    const path = edgePath({
+      from: { x: 10, y: 20 },
+      id: "a->b",
+      kind: "next",
+      sourceId: "a",
+      targetId: "b",
+      to: { x: 310, y: -80 },
+    });
+    expect([
+      path.startsWith("M 10.0 20.0 "),
+      path.endsWith(" 310.0 -80.0"),
+    ]).toStrictEqual([true, true]);
   });
 });
 

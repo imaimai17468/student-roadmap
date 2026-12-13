@@ -1,4 +1,5 @@
 import { Array, Option } from "effect";
+import { drawHandLine } from "./hand-line.shape.ts";
 import {
   BOUNDS_PADDING,
   NODE_SIZE,
@@ -191,9 +192,12 @@ export const layoutGraph = (
   return { bounds: boundsOf(placed), edges: placedEdges, nodes: placed };
 };
 
-/** The SVG path of an edge, a straight segment between its two items. */
+/**
+ * The SVG path of an edge: a line drawn by hand from its first item's centre
+ * to the second's, the same for the same edge every time.
+ */
 export const edgePath = (edge: PlacedEdge): string =>
-  `M ${edge.from.x.toFixed(1)} ${edge.from.y.toFixed(1)} L ${edge.to.x.toFixed(1)} ${edge.to.y.toFixed(1)}`;
+  drawHandLine(edge.from, edge.to, edge.id);
 
 /** The items that lead to `id`, the steps before it. */
 export const previousOf = (
