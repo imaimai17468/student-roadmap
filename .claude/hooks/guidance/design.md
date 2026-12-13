@@ -25,7 +25,7 @@ defaults.
 
 - **strong / on-strong**: The one strong colour and the text set on it. It
   fills the main action (the default Button, 「完了」) and the lesson card's
-  band, and draws the start item; `primary` points at it.
+  band, and draws the start item and the map's lines; `primary` points at it.
 - **secondary**: De-emphasized actions.
 - **muted / muted-foreground**: Helper text, placeholders, disabled states.
 - **accent**: See Accent Color below.

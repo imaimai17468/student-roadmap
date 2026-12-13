@@ -1,12 +1,14 @@
 import type { CSSProperties, RefObject } from "react";
-import { useCallback, useRef } from "react";
+import { useCallback, useId, useMemo, useRef } from "react";
 import type { Celebration } from "./celebration.ts";
 import {
   CELEBRATION_TIMELINE,
-  edgeCelebrationOf,
   nodeCelebrationOf,
   shownStatusOf,
 } from "./celebration.ts";
+import { EdgeBleedFilter } from "./edge-bleed-filter.tsx";
+import { edgeStrokesOf } from "./edge-stroke.ts";
+import { EDGE_LOCKED } from "./edge.tuning.ts";
 import type { Gesture } from "./gesture.ts";
 import {
   IDLE_GESTURE,
@@ -46,14 +48,16 @@ export interface RoadmapMapProps {
 
 const { burst, grow, unlock } = CELEBRATION_TIMELINE;
 
-/** The celebration's timeline, which the map's stylesheet reads. */
-const TIMELINE_STYLE: CSSProperties & Record<`--${string}`, string> = {
+/** The celebration's timeline and the locked lines' look, which the map's stylesheet reads. */
+const MAP_STYLE: CSSProperties & Record<`--${string}`, string> = {
   "--celebration-burst-delay": `${burst.delay}ms`,
   "--celebration-burst-duration": `${burst.duration}ms`,
   "--celebration-grow-delay": `${grow.delay}ms`,
   "--celebration-grow-duration": `${grow.duration}ms`,
   "--celebration-unlock-delay": `${unlock.delay}ms`,
   "--celebration-unlock-duration": `${unlock.duration}ms`,
+  "--edge-locked-dash": `${EDGE_LOCKED.dash} ${EDGE_LOCKED.gap}`,
+  "--edge-locked-opacity": `${EDGE_LOCKED.opacity}`,
 };
 
 const clientPoint = (event: { clientX: number; clientY: number }): Point => ({
@@ -80,6 +84,13 @@ export const RoadmapMap = ({
 }: RoadmapMapProps) => {
   const gesture = useRef<Gesture>(IDLE_GESTURE);
   const { bounds } = layout;
+  const edgeFilterId = useId();
+  // The view changes on every pointer move while the layout does not, so the
+  // lines are drawn once per layout.
+  const edgePaths = useMemo(
+    () => new Map(layout.edges.map((edge) => [edge.id, edgePath(edge)])),
+    [layout]
+  );
 
   const selectUnlessDragged = (id: string) => {
     if (!isDragging(gesture.current)) {
@@ -151,23 +162,27 @@ export const RoadmapMap = ({
       data-map-canvas=""
       preserveAspectRatio="xMidYMid meet"
       ref={attachSvg}
-      style={TIMELINE_STYLE}
+      style={MAP_STYLE}
       viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`}
     >
+      <defs>
+        <EdgeBleedFilter id={edgeFilterId} />
+      </defs>
       <g transform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
-        <g aria-hidden="true">
-          {layout.edges.map((edge) => (
-            <path
-              d={edgePath(edge)}
-              data-active={
-                edge.sourceId === selectedId || edge.targetId === selectedId
-              }
-              data-celebration={edgeCelebrationOf(celebration, edge.id)}
-              data-map-edge={edge.kind}
-              key={edge.id}
-              pathLength={1}
-            />
-          ))}
+        <g aria-hidden="true" filter={`url(#${edgeFilterId})`}>
+          {layout.edges.flatMap((edge) =>
+            edgeStrokesOf(edge, celebration, locked).map((stroke) => (
+              <path
+                d={edgePaths.get(edge.id)}
+                data-active={
+                  edge.sourceId === selectedId || edge.targetId === selectedId
+                }
+                data-map-edge={edge.kind}
+                key={stroke.key}
+                {...stroke.attributes}
+              />
+            ))
+          )}
         </g>
         {layout.nodes.map((placed) => (
           <RoadmapNode

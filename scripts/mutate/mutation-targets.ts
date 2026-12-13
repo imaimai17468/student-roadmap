@@ -23,6 +23,11 @@ const NOT_MUTATED = [
   // drawn or how far it moves (a box's size, a gap, a zoom step), so a mutant
   // changes how the screen looks rather than what the code decides.
   "src/**/*.tuning.ts",
+  // A `*.shape.ts` module draws a decorative shape from a seeded generator and
+  // sines (a line that wavers as if drawn by hand), so a mutant changes which
+  // shape comes out rather than what the code decides. Its tests state the
+  // bounds the shape keeps: where it starts and ends, how far it may stray.
+  "src/**/*.shape.ts",
   // A `*.expected.ts` module holds the answers the smoke run compares a live
   // dev server against, which no unit test reads.
   "scripts/**/*.expected.ts",

@@ -69,9 +69,9 @@ const burst = (
 });
 
 describe(celebrationOf, () => {
-  it("should grow every line from the item and unlock only what nothing else still holds when the item becomes done", () => {
+  it("should grow the lines to the items it leaves open and unlock only what nothing else still holds when the item becomes done", () => {
     expect(celebrationOf(change(), graph)).toStrictEqual(
-      burst("start", ["start->a", "start->b", "start->d"], ["a"])
+      burst("start", ["start->a", "start->d"], ["a"])
     );
   });
 
@@ -97,7 +97,7 @@ describe(celebrationOf, () => {
         graph
       )
     ).toStrictEqual(
-      burst("start", ["start->a", "start->b", "start->d"], [], "waiting", {
+      burst("start", ["start->a", "start->d"], [], "waiting", {
         start: "done",
       })
     );
