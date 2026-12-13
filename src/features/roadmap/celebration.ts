@@ -1,5 +1,5 @@
 import { CELEBRATION_DURATIONS, GROW_OVERLAP } from "./celebration.tuning.ts";
-import type { PlacedEdge, Point, RoadmapEdge } from "./graph.ts";
+import type { PlacedEdge, RoadmapEdge } from "./graph.ts";
 import { lockOf } from "./lock.ts";
 import type { Motion } from "./motion.ts";
 import type { Progress, Status } from "./progress.ts";
@@ -257,23 +257,6 @@ export const CELEBRATION_TIMELINE = celebrationTimeline(
 );
 
 /**
- * Where `count` sparks come to rest, evenly spaced on an ellipse `reach` past
- * a box of `size` centred on the origin, starting straight above it.
- */
-export const sparkPoints = (
-  count: number,
-  size: { readonly height: number; readonly width: number },
-  reach: number
-): readonly Point[] =>
-  Array.from({ length: count }, (_, index) => {
-    const angle = (index / count) * 2 * Math.PI;
-    return {
-      x: Math.sin(angle) * (size.width / 2 + reach),
-      y: -Math.cos(angle) * (size.height / 2 + reach),
-    };
-  });
-
-/**
  * The outline of a star with `count` points centred on the origin, its tips
  * `outer` from the centre and the notches between them `inner`, the first tip
  * straight above.
@@ -293,3 +276,38 @@ export const starOutline = (
   ]).flat();
   return `M ${corners.join(" L ")} Z`;
 };
+
+/** The star a spark is drawn as at a scale of 1. */
+export interface SparkStar {
+  readonly inner: number;
+  readonly outer: number;
+  readonly points: number;
+}
+
+/** Where a spark comes to rest and the outline of its star around that point. */
+export interface Spark {
+  readonly outline: string;
+  readonly x: number;
+  readonly y: number;
+}
+
+/**
+ * One spark for each of `scales`, evenly spaced on an ellipse `reach` past a
+ * box of `size` centred on the origin, starting straight above it, each drawn
+ * as `star` grown by its scale. The scale goes into the outline rather than a
+ * transform, so the outline's stroke keeps one width on every star.
+ */
+export const sparksAround = (
+  scales: readonly number[],
+  size: { readonly height: number; readonly width: number },
+  reach: number,
+  star: SparkStar
+): readonly Spark[] =>
+  scales.map((scale, index) => {
+    const angle = (index / scales.length) * 2 * Math.PI;
+    return {
+      outline: starOutline(star.points, star.outer * scale, star.inner * scale),
+      x: Math.sin(angle) * (size.width / 2 + reach),
+      y: -Math.cos(angle) * (size.height / 2 + reach),
+    };
+  });

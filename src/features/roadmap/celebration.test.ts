@@ -12,7 +12,7 @@ import {
   NO_CELEBRATION,
   nodeCelebrationOf,
   playingCelebration,
-  sparkPoints,
+  sparksAround,
   starOutline,
   CELEBRATION_TIMELINE,
   DROPPED_UPDATE,
@@ -277,17 +277,33 @@ describe("dropping a celebration", () => {
   });
 });
 
-describe(sparkPoints, () => {
-  it("should space the sparks evenly on an ellipse past the box, the first straight above it, when given a count", () => {
-    const rounded = sparkPoints(4, { height: 20, width: 40 }, 5).map(
-      (point) => ({ x: Math.round(point.x) + 0, y: Math.round(point.y) + 0 })
-    );
+describe(sparksAround, () => {
+  const star = { inner: 1, outer: 2, points: 2 };
+
+  it("should space the sparks evenly on an ellipse past the box, the first straight above it, when given scales", () => {
+    const rounded = sparksAround(
+      [1, 1, 1, 1],
+      { height: 20, width: 40 },
+      5,
+      star
+    ).map((spark) => ({
+      x: Math.round(spark.x) + 0,
+      y: Math.round(spark.y) + 0,
+    }));
     expect(rounded).toStrictEqual([
       { x: 0, y: -15 },
       { x: 25, y: 0 },
       { x: 0, y: 15 },
       { x: -25, y: 0 },
     ]);
+  });
+
+  it("should grow each spark's star by its own scale, tips and notches alike, when the scales differ", () => {
+    expect(
+      sparksAround([0.5, 2], { height: 0, width: 0 }, 0, star).map(
+        (spark) => spark.outline
+      )
+    ).toStrictEqual([starOutline(2, 1, 0.5), starOutline(2, 4, 2)]);
   });
 });
 
