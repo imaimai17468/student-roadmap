@@ -40,3 +40,16 @@ export const EDGE_BLEED = {
   /** The noise's seed, fixed so the edges look the same on every load. */
   seed: 3,
 };
+
+/**
+ * How a line to an item that cannot be started yet is drawn: dashed, in graph
+ * units, and faded.
+ */
+export const EDGE_LOCKED = {
+  /** The length of a dash. */
+  dash: 9,
+  /** The gap between dashes. */
+  gap: 7,
+  /** The line's opacity. */
+  opacity: 0.55,
+};

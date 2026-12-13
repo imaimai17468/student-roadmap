@@ -7,15 +7,17 @@ import { statusOf, withStatus } from "./progress.ts";
 
 /**
  * Whether a celebration is held back while something else still moves, such
- * as the lesson closing, or is playing. A held one keeps its lines undrawn and
- * the items it opens looking locked, so nothing shows before it plays.
+ * as the lesson closing, or is playing. A held one keeps the lines it grows
+ * undrawn and the items it opens looking locked, so nothing shows before it
+ * plays.
  */
 export type CelebrationPhase = "waiting" | "playing";
 
 /**
  * The completion animation the map plays: `nodeId` bursts, the lines in
- * `growingEdgeIds` grow from it, and the items in `unlockedIds`, which the
- * completion opened, lose their locked look as their line arrives.
+ * `growingEdgeIds` grow from it towards the items it leaves open, and the
+ * items in `unlockedIds`, which the completion opened, lose their locked look
+ * as their line arrives.
  * `shownStatuses` holds the status an item is drawn with in place of its
  * saved one, which keeps `nodeId` looking as it did until it bursts.
  */
@@ -64,17 +66,17 @@ export const celebrationOf = (
   }
   const growing = graph.edges.filter((edge) => edge.sourceId === id);
   const after = withStatus(progress, id, status);
-  const unlockedIds = growing.flatMap(({ targetId }) => {
-    if (
-      lockOf(targetId, graph.links, progress).kind === "open" ||
-      lockOf(targetId, graph.links, after).kind === "locked"
-    ) {
+  const leftOpen = growing.filter(
+    ({ targetId }) => lockOf(targetId, graph.links, after).kind === "open"
+  );
+  const unlockedIds = leftOpen.flatMap(({ targetId }) => {
+    if (lockOf(targetId, graph.links, progress).kind === "open") {
       return [];
     }
     return [targetId];
   });
   return {
-    growingEdgeIds: new Set(growing.map((edge) => edge.id)),
+    growingEdgeIds: new Set(leftOpen.map((edge) => edge.id)),
     kind: "burst",
     nodeId: id,
     phase: "waiting",
@@ -145,7 +147,12 @@ export const nodeCelebrationOf = (
 };
 
 /** The part a line plays in a celebration. */
-export type EdgeCelebration = "grow" | "awaitGrow" | "none";
+export type EdgeCelebration =
+  | "grow"
+  | "awaitGrow"
+  | "unlock"
+  | "awaitUnlock"
+  | "none";
 
 export const edgeCelebrationOf = (
   celebration: Celebration,

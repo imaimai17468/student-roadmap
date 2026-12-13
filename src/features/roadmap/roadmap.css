@@ -34,6 +34,17 @@
   stroke-width: 3;
 }
 
+/*
+ * A line to an item that cannot be started yet is dashed and faded, as the
+ * item's outline and label are. A completion that opens the item draws the
+ * solid line growing over it.
+ */
+[data-map-edge][data-look="locked"] {
+  stroke-dasharray: var(--edge-locked-dash);
+  stroke-linecap: butt;
+  opacity: var(--edge-locked-opacity);
+}
+
 [data-map-node] {
   cursor: pointer;
   outline: none;
@@ -123,9 +134,11 @@
  * on the map, timed by the `--celebration-*` properties: the item pops and a
  * ring and small stars spread from it while it takes the done colour, the
  * lines from it grow toward the items after it, and each item the completion
- * opened loses its locked look as its line arrives. While it waits, the lines
- * stay undrawn. Under reduced motion the colours still change, the lines fade
- * in, and nothing moves.
+ * opened loses its locked look as its line arrives. While it waits, a line
+ * about to grow is not drawn yet, and a line into an item it opens stays
+ * dashed beneath it. A line into that item from an item done earlier turns
+ * solid as the item loses its locked look. Under reduced motion the colours
+ * still change, the lines fade in, and nothing moves.
  */
 [data-map-edge][data-celebration="awaitGrow"] {
   opacity: 0;
@@ -140,15 +153,28 @@
   animation: edge-fade-in 200ms ease var(--celebration-grow-delay) backwards;
 }
 
+[data-map-edge][data-celebration="awaitUnlock"] {
+  opacity: 0;
+}
+
+[data-map-edge][data-celebration="unlock"],
 [data-map-node][data-celebration="unlock"]
-  :is([data-map-part="box"], [data-map-part="mark"]) {
-  animation: node-unlock-stroke var(--celebration-unlock-duration) ease
+  :is([data-map-part="box"], [data-map-part="mark"], [data-map-part="label"]) {
+  animation: var(--celebration-unlock-duration) ease
     var(--celebration-unlock-delay) backwards;
 }
 
+[data-map-edge][data-celebration="unlock"] {
+  animation-name: edge-fade-in;
+}
+
+[data-map-node][data-celebration="unlock"]
+  :is([data-map-part="box"], [data-map-part="mark"]) {
+  animation-name: node-unlock-stroke;
+}
+
 [data-map-node][data-celebration="unlock"] [data-map-part="label"] {
-  animation: node-unlock-label var(--celebration-unlock-duration) ease
-    var(--celebration-unlock-delay) backwards;
+  animation-name: node-unlock-label;
 }
 
 [data-map-part="burst-ring"],
