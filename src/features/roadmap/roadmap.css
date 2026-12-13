@@ -46,6 +46,10 @@
   fill: var(--doing-fill);
 }
 
+/*
+ * The category tints mix in oklab, which keeps the category's hue against the
+ * achromatic card; oklch would turn the hue towards the card's written 0.
+ */
 [data-map-node][data-status="done"] [data-map-part="box"] {
   fill: color-mix(in oklab, var(--node-color) 30%, var(--card));
 }
