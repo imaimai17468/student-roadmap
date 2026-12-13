@@ -24,6 +24,7 @@ describe(mutationTargets, () => {
     ],
     ["page copy", "src/features/roadmap/roadmap.content.ts"],
     ["drawing numbers picked by eye", "src/features/roadmap/map.tuning.ts"],
+    ["a decorative shape", "src/features/roadmap/hand-line.shape.ts"],
     ["a component", "src/features/roadmap/roadmap-page.tsx"],
     ["what the smoke run expects", "scripts/smoke/smoke.expected.ts"],
     ["the Worker's secret declarations", "src/env.ts"],
