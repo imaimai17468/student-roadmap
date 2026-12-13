@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import { Burst } from "./burst.tsx";
+import type { NodeCelebration } from "./celebration.ts";
 import type { PlacedNode } from "./graph.ts";
 import { labelLines } from "./graph.ts";
 import { nodeStateOf } from "./lock.ts";
-import { NODE_SIZE } from "./map.tuning.ts";
+import { BOX_RECT, NODE_SIZE } from "./map.tuning.ts";
 import type { Status } from "./progress.ts";
 import { NODE_STATE_LABELS } from "./roadmap-ui.content.ts";
 
@@ -34,20 +36,26 @@ const STATUS_MARKS = {
 } satisfies Record<Status, ReactNode>;
 
 export interface RoadmapNodeProps {
+  /** The part the item plays in the completion animation now playing. */
+  readonly celebration: NodeCelebration;
   /** Drawn faded, because a step before it is not done yet. */
   readonly isLocked: boolean;
   readonly isSelected: boolean;
   readonly onSelect: (id: string) => void;
   readonly placed: PlacedNode;
+  /** The status the item is drawn with, which lags `status` while a celebration waits. */
+  readonly shownStatus: Status;
   readonly status: Status;
   readonly trackLabel: string;
 }
 
 export const RoadmapNode = ({
+  celebration,
   isLocked,
   isSelected,
   onSelect,
   placed,
+  shownStatus,
   status,
   trackLabel,
 }: RoadmapNodeProps) => {
@@ -59,10 +67,11 @@ export const RoadmapNode = ({
       aria-current={isSelected}
       data-map-node=""
       data-category={node.category}
+      data-celebration={celebration}
       data-locked={isLocked}
       data-node-id={node.id}
       data-selected={isSelected}
-      data-status={status}
+      data-status={shownStatus}
       href={`#${node.id}`}
       onClick={(event) => {
         event.preventDefault();
@@ -78,15 +87,9 @@ export const RoadmapNode = ({
           x={-NODE_SIZE.width / 2 - 6}
           y={-NODE_SIZE.height / 2 - 6}
         />
-        <rect
-          data-map-part="box"
-          height={NODE_SIZE.height}
-          rx="14"
-          width={NODE_SIZE.width}
-          x={-NODE_SIZE.width / 2}
-          y={-NODE_SIZE.height / 2}
-        />
-        <g transform={`translate(${MARK_X} 0)`}>{STATUS_MARKS[status]}</g>
+        <rect data-map-part="box" {...BOX_RECT} />
+        {celebration === "burst" && <Burst />}
+        <g transform={`translate(${MARK_X} 0)`}>{STATUS_MARKS[shownStatus]}</g>
         <text data-map-part="label" x={LABEL_X}>
           {lines.map((line, index) => (
             <tspan

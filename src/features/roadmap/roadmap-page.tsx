@@ -8,6 +8,15 @@ import {
   useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
+import type { Celebration, CelebrationUpdate } from "./celebration.ts";
+import {
+  CELEBRATION_TIMELINE,
+  celebrationOf,
+  DROPPED_UPDATE,
+  heldUpdate,
+  NO_CELEBRATION,
+  playedUpdate,
+} from "./celebration.ts";
 import { glideFrame } from "./glide.ts";
 import type { NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
@@ -21,7 +30,7 @@ import {
 } from "./lesson.ts";
 import { blockerTitles, lockedIds, lockOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
-import type { InputKind } from "./motion.ts";
+import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import { NodeDetail } from "./node-detail.tsx";
 import type { Panel } from "./panel.ts";
@@ -97,9 +106,14 @@ const lessonTransition: LessonTransitionSlot = { playing: undefined };
  * transition where `lessonMotionFor` moves or crossfades it, and at once
  * otherwise. `update` flushes its own state, so what it does after that, such
  * as moving focus, sees the new page. The motion is set on the root element
- * as `data-lesson-motion` while the transition plays.
+ * as `data-lesson-motion` while the transition plays. `afterMove`, where
+ * given, runs once the page has stopped moving.
  */
-const moveLesson = (input: InputKind, update: () => void) => {
+const moveLesson = (
+  input: InputKind,
+  update: () => void,
+  afterMove?: () => void
+) => {
   const motion = lessonMotionFor(
     "startViewTransition" in document,
     prefersReducedMotion(),
@@ -107,6 +121,7 @@ const moveLesson = (input: InputKind, update: () => void) => {
   );
   if (motion === "instant") {
     update();
+    afterMove?.();
     return;
   }
   const root = document.documentElement;
@@ -114,12 +129,61 @@ const moveLesson = (input: InputKind, update: () => void) => {
   const transition = document.startViewTransition(update);
   lessonTransition.playing = transition;
   void transition.finished.finally(() => {
-    if (lessonTransition.playing !== transition) {
+    if (lessonTransition.playing === transition) {
+      lessonTransition.playing = undefined;
+      delete root.dataset.lessonMotion;
+    }
+    afterMove?.();
+  });
+};
+
+/**
+ * The completion animation on the map. `hold` shows one waiting, `play`
+ * starts the one held and clears it once its last step has finished, and
+ * `drop` takes it off the map.
+ */
+const useCelebration = () => {
+  const [celebration, setCelebration] = useState<Celebration>(NO_CELEBRATION);
+  const shown = useRef<Celebration>(NO_CELEBRATION);
+  const clearTimer = useRef<number | undefined>(undefined);
+
+  const stop = useCallback(() => {
+    window.clearTimeout(clearTimer.current);
+    clearTimer.current = undefined;
+  }, []);
+
+  useEffect(() => stop, [stop]);
+
+  const show = (next: Celebration) => {
+    stop();
+    shown.current = next;
+    setCelebration(next);
+  };
+
+  const apply = (update: CelebrationUpdate) => {
+    if (update.kind === "keep") {
       return;
     }
-    lessonTransition.playing = undefined;
-    delete root.dataset.lessonMotion;
-  });
+    show(update.celebration);
+    if (update.kind === "play") {
+      clearTimer.current = window.setTimeout(() => {
+        show(NO_CELEBRATION);
+      }, update.clearsAfter);
+    }
+  };
+
+  return {
+    celebration,
+    drop: () => {
+      apply(DROPPED_UPDATE);
+    },
+    hold: (changedId: string, next: Celebration) => {
+      apply(heldUpdate(shown.current, changedId, next));
+    },
+    play: (next: Celebration) => {
+      apply(playedUpdate(shown.current, next, CELEBRATION_TIMELINE));
+    },
+  };
 };
 
 /**
@@ -176,11 +240,28 @@ const useGlidingView = () => {
   return { changeView, glideTo, view };
 };
 
+/**
+ * Runs `step` once the page has drawn a frame of what it shows now, so a
+ * celebration held just before starts its animations afresh even where the
+ * same items were still playing the last one.
+ */
+const afterDrawnFrame = (step: () => void) => {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(step);
+  });
+};
+
 const isTypingTarget = (target: EventTarget | null): boolean =>
   target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
 
 export const RoadmapPage = () => {
   const { changeView, glideTo, view } = useGlidingView();
+  const {
+    celebration,
+    drop: dropCelebration,
+    hold: holdCelebration,
+    play: playCelebration,
+  } = useCelebration();
   const [panel, setPanel] = useState<Panel>(INITIAL_PANEL);
   const { blockers: openedBlockers, lessonStage } = panel;
   const selectedId = selectedIdOf(panel);
@@ -199,16 +280,9 @@ export const RoadmapPage = () => {
   const currentMotion = () =>
     motionFor(prefersReducedMotion(), lastInput.current);
 
-  const select = (id: string) => {
-    const motion = currentMotion();
-    setPanel((current) =>
-      pickedPanel(current, {
-        blockers: blockerTitles(lockOf(id, EDGES, progress), NODE_BY_ID),
-        focusesHeading: lastInput.current === "keyboard",
-        motion,
-        nodeId: id,
-      })
-    );
+  // Moves the view so the item sits beside the detail panel, gliding where the
+  // motion moves and jumping otherwise.
+  const bringIntoView = (id: string, motion: Motion) => {
     const element = svgRef.current;
     const target = POSITION_BY_ID.get(id);
     if (element === null || target === undefined) {
@@ -223,6 +297,19 @@ export const RoadmapPage = () => {
     } else {
       changeView(focus);
     }
+  };
+
+  const select = (id: string) => {
+    const motion = currentMotion();
+    setPanel((current) =>
+      pickedPanel(current, {
+        blockers: blockerTitles(lockOf(id, EDGES, progress), NODE_BY_ID),
+        focusesHeading: lastInput.current === "keyboard",
+        motion,
+        nodeId: id,
+      })
+    );
+    bringIntoView(id, motion);
   };
 
   const close = () => {
@@ -243,6 +330,7 @@ export const RoadmapPage = () => {
   };
 
   const startLesson = (id: string) => {
+    dropCelebration();
     progressStore.setStatus(id, statusOnLessonStart(statusOf(progress, id)));
     moveLesson(lastInput.current, () => {
       flushSync(() => {
@@ -252,16 +340,34 @@ export const RoadmapPage = () => {
     });
   };
 
-  const leaveLesson = () => {
-    moveLesson(lastInput.current, () => {
-      showLessonStage("closed");
-      startButtonRef.current?.focus();
-    });
+  const leaveLesson = (afterMove?: () => void) => {
+    moveLesson(
+      lastInput.current,
+      () => {
+        showLessonStage("closed");
+        startButtonRef.current?.focus();
+      },
+      afterMove
+    );
+  };
+
+  // Saves the status at once and returns the animation that shows it, which
+  // the caller plays when the page is ready for it.
+  const changeStatus = (id: string, status: Status): Celebration => {
+    const shown = celebrationOf(
+      { id, motion: currentMotion(), progress, status },
+      { edges: LAYOUT.edges, links: EDGES }
+    );
+    progressStore.setStatus(id, status);
+    return shown;
   };
 
   const completeLesson = (id: string) => {
-    progressStore.setStatus(id, "done");
-    leaveLesson();
+    const shown = changeStatus(id, "done");
+    holdCelebration(id, shown);
+    leaveLesson(() => {
+      playCelebration(shown);
+    });
   };
 
   // Picked by the item's kind, so a new kind of item cannot be left without
@@ -283,7 +389,12 @@ export const RoadmapPage = () => {
         <StatusPicker
           blockers={openedBlockers}
           onStatusChange={(next: Status) => {
-            progressStore.setStatus(node.id, next);
+            const shown = changeStatus(node.id, next);
+            bringIntoView(node.id, currentMotion());
+            holdCelebration(node.id, shown);
+            afterDrawnFrame(() => {
+              playCelebration(shown);
+            });
           }}
           status={status}
         />
@@ -336,6 +447,7 @@ export const RoadmapPage = () => {
 
       <div className="absolute inset-0 -z-10" inert={lessonStage === "open"}>
         <RoadmapMap
+          celebration={celebration}
           layout={LAYOUT}
           locked={locked}
           onSelect={select}
@@ -394,7 +506,9 @@ export const RoadmapPage = () => {
           onComplete={() => {
             completeLesson(shownNode.id);
           }}
-          onLeave={leaveLesson}
+          onLeave={() => {
+            leaveLesson();
+          }}
           title={shownNode.title}
         />
       )}

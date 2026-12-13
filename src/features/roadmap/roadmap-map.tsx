@@ -1,5 +1,12 @@
-import type { RefObject } from "react";
+import type { CSSProperties, RefObject } from "react";
 import { useCallback, useRef } from "react";
+import type { Celebration } from "./celebration.ts";
+import {
+  CELEBRATION_TIMELINE,
+  edgeCelebrationOf,
+  nodeCelebrationOf,
+  shownStatusOf,
+} from "./celebration.ts";
 import type { Gesture } from "./gesture.ts";
 import {
   IDLE_GESTURE,
@@ -25,6 +32,7 @@ import {
 import "./roadmap.css";
 
 export interface RoadmapMapProps {
+  readonly celebration: Celebration;
   readonly layout: GraphLayout;
   readonly locked: ReadonlySet<string>;
   readonly onSelect: (id: string) => void;
@@ -35,6 +43,18 @@ export interface RoadmapMapProps {
   readonly trackLabels: ReadonlyMap<TrackId, string>;
   readonly view: View;
 }
+
+const { burst, grow, unlock } = CELEBRATION_TIMELINE;
+
+/** The celebration's timeline, which the map's stylesheet reads. */
+const TIMELINE_STYLE: CSSProperties & Record<`--${string}`, string> = {
+  "--celebration-burst-delay": `${burst.delay}ms`,
+  "--celebration-burst-duration": `${burst.duration}ms`,
+  "--celebration-grow-delay": `${grow.delay}ms`,
+  "--celebration-grow-duration": `${grow.duration}ms`,
+  "--celebration-unlock-delay": `${unlock.delay}ms`,
+  "--celebration-unlock-duration": `${unlock.duration}ms`,
+};
 
 const clientPoint = (event: { clientX: number; clientY: number }): Point => ({
   x: event.clientX,
@@ -47,6 +67,7 @@ const clientPoint = (event: { clientX: number; clientY: number }): Point => ({
  * the wheel and the keyboard move the view inside it.
  */
 export const RoadmapMap = ({
+  celebration,
   layout,
   locked,
   onSelect,
@@ -130,6 +151,7 @@ export const RoadmapMap = ({
       data-map-canvas=""
       preserveAspectRatio="xMidYMid meet"
       ref={attachSvg}
+      style={TIMELINE_STYLE}
       viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`}
     >
       <g transform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
@@ -140,19 +162,27 @@ export const RoadmapMap = ({
               data-active={
                 edge.sourceId === selectedId || edge.targetId === selectedId
               }
+              data-celebration={edgeCelebrationOf(celebration, edge.id)}
               data-map-edge={edge.kind}
               key={edge.id}
+              pathLength={1}
             />
           ))}
         </g>
         {layout.nodes.map((placed) => (
           <RoadmapNode
+            celebration={nodeCelebrationOf(celebration, placed.node.id)}
             trackLabel={trackLabels.get(placed.node.track) ?? ""}
             isLocked={locked.has(placed.node.id)}
             isSelected={placed.node.id === selectedId}
             key={placed.node.id}
             onSelect={selectUnlessDragged}
             placed={placed}
+            shownStatus={shownStatusOf(
+              celebration,
+              placed.node.id,
+              statusOf(progress, placed.node.id)
+            )}
             status={statusOf(progress, placed.node.id)}
           />
         ))}
