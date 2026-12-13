@@ -47,12 +47,12 @@
 }
 
 [data-map-node][data-status="done"] [data-map-part="box"] {
-  fill: color-mix(in oklch, var(--node-color) 30%, var(--card));
+  fill: color-mix(in oklab, var(--node-color) 30%, var(--card));
 }
 
 [data-map-node] {
-  --doing-fill: color-mix(in oklch, var(--node-color) 12%, var(--card));
-  --locked-stroke: color-mix(in oklch, var(--node-color) 35%, var(--card));
+  --doing-fill: color-mix(in oklab, var(--node-color) 12%, var(--card));
+  --locked-stroke: color-mix(in oklab, var(--node-color) 35%, var(--card));
   --locked-label: var(--muted-foreground);
 }
 
