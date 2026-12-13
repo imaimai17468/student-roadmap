@@ -355,18 +355,22 @@ export const RoadmapPage = () => {
   // the caller plays when the page is ready for it.
   const changeStatus = (id: string, status: Status): Celebration => {
     const shown = celebrationOf(
-      { id, motion: currentMotion(), progress, status },
+      { id, progress, status },
       { edges: LAYOUT.edges, links: EDGES }
     );
     progressStore.setStatus(id, status);
     return shown;
   };
 
+  // Plays the animation a drawn frame after the lesson has closed, so it
+  // starts afresh even where a lesson left from the keyboard closed at once.
   const completeLesson = (id: string) => {
     const shown = changeStatus(id, "done");
     holdCelebration(id, shown);
     leaveLesson(() => {
-      playCelebration(shown);
+      afterDrawnFrame(() => {
+        playCelebration(shown);
+      });
     });
   };
 

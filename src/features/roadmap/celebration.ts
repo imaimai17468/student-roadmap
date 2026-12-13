@@ -1,7 +1,6 @@
 import { CELEBRATION_DURATIONS, GROW_OVERLAP } from "./celebration.tuning.ts";
 import type { PlacedEdge, RoadmapEdge } from "./graph.ts";
 import { lockOf } from "./lock.ts";
-import type { Motion } from "./motion.ts";
 import type { Progress, Status } from "./progress.ts";
 import { statusOf, withStatus } from "./progress.ts";
 
@@ -36,7 +35,6 @@ export const NO_CELEBRATION: Celebration = { kind: "none" };
 
 export interface StatusChange {
   readonly id: string;
-  readonly motion: Motion;
   /** The progress before the change. */
   readonly progress: Progress;
   readonly status: Status;
@@ -53,15 +51,15 @@ export interface CelebrationGraph {
  * The animation a change of status plays, held until `playingCelebration`
  * starts it. Every change to done plays one, whether a lesson's finish or
  * the status picker made it and whether the item was done already, so
- * completing an item again plays it again. A change made from the keyboard
- * changes the map at once.
+ * completing an item again plays it again, and whether a key or a pointer
+ * made it, so every way of completing an item shows the same result.
  */
 export const celebrationOf = (
   change: StatusChange,
   graph: CelebrationGraph
 ): Celebration => {
-  const { id, motion, progress, status } = change;
-  if (status !== "done" || motion === "instant") {
+  const { id, progress, status } = change;
+  if (status !== "done") {
     return NO_CELEBRATION;
   }
   const growing = graph.edges.filter((edge) => edge.sourceId === id);

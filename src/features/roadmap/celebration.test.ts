@@ -47,7 +47,6 @@ const progressOf = (entries: Record<string, "doing" | "done">): Progress =>
 
 const change = (overrides: Partial<StatusChange> = {}): StatusChange => ({
   id: "start",
-  motion: "move",
   progress: progressOf({ d: "doing", start: "doing" }),
   status: "done",
   ...overrides,
@@ -101,16 +100,6 @@ describe(celebrationOf, () => {
         start: "done",
       })
     );
-  });
-
-  it("should play nothing when the change came from the keyboard", () => {
-    expect(celebrationOf(change({ motion: "instant" }), graph)).toBe(
-      NO_CELEBRATION
-    );
-  });
-
-  it("should still celebrate when reduced motion asks for a crossfade", () => {
-    expect(celebrationOf(change({ motion: "fade" }), graph).kind).toBe("burst");
   });
 });
 
