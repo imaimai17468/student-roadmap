@@ -51,7 +51,8 @@
 }
 
 [data-map-part="box"],
-[data-map-part="mark"] {
+[data-map-part="mark"],
+[data-map-part="doing-ring"] {
   fill: var(--card);
   stroke: var(--outline-color, var(--node-color));
   stroke-width: 2;
@@ -112,24 +113,34 @@
 }
 
 /*
- * The lesson that opens a track is filled with its category's colour and
- * lettered in the surface's, as the hub is in the strong colour, so it reads
- * as the head of its track. Its darker outline keeps the selected width
- * visible on the fill. Its status mark is drawn in the lettering's colour, and
- * while it is locked it takes a pale tint of the colour, as a locked step
- * takes a pale outline.
+ * The lesson that opens a track is filled with its category's colour, taken a
+ * step towards the text colour so the surface-coloured lettering on it keeps
+ * WCAG AA contrast, as the hub is filled in the strong colour, so it reads as
+ * the head of its track. Its outline is mixed further towards the text colour,
+ * which keeps the selected width visible against the map. Each state differs by more than its mark: while
+ * locked it is a card with faint lettering and outline, as a locked step is;
+ * in progress it keeps the fill and gains a ring around it; done, it takes the
+ * pale tint and dark lettering a done step takes.
  */
 [data-map-node][data-role="head"] {
   --head-ink: var(--map-surface);
-  --head-fill: var(--node-color);
+  --head-fill: color-mix(in oklab, var(--node-color) 85%, var(--foreground));
   --head-mark-fill: var(--head-fill);
   --head-mark-stroke: var(--head-ink);
-  --head-locked-fill: color-mix(in oklab, var(--node-color) 16%, var(--card));
+  --head-mark-solid: var(--head-ink);
+  --head-locked-fill: var(--card);
   --outline-color: color-mix(
     in oklab,
     var(--node-color) 60%,
     var(--foreground)
   );
+}
+
+[data-map-node][data-role="head"][data-status="done"] {
+  --head-ink: var(--card-foreground);
+  --head-fill: color-mix(in oklab, var(--node-color) 30%, var(--card));
+  --head-mark-solid: var(--node-color);
+  --outline-color: var(--node-color);
 }
 
 [data-map-node][data-role="head"]:is(
@@ -158,11 +169,17 @@
 }
 
 [data-map-node][data-role="head"] [data-map-part="mark-fill"] {
-  fill: var(--head-ink);
+  fill: var(--head-mark-solid);
 }
 
-[data-map-node][data-role="head"] [data-map-part="check"] {
-  stroke: var(--node-color);
+[data-map-part="doing-ring"] {
+  display: none;
+  fill: none;
+}
+
+[data-map-node][data-role="head"][data-status="doing"]
+  [data-map-part="doing-ring"] {
+  display: inline;
 }
 
 /*
@@ -210,8 +227,8 @@
 /*
  * Finishing an item, from its lesson or the status picker, plays three steps
  * on the map, timed by the `--celebration-*` properties: the item pops and a
- * ring and small stars spread from it while a step takes the done colour (the
- * hub and a track's head keep their fill and change only their mark), the
+ * ring and small stars spread from it while it takes the done colour (the hub
+ * keeps its fill and changes only its mark), the
  * lines from it grow toward the items after it, and each item the completion
  * opened loses its locked look as its line arrives. While it waits, a line
  * about to grow is not drawn yet, and a line into an item it opens stays
@@ -226,6 +243,17 @@
 [data-map-node][data-celebration="burst"] [data-map-part="box"] {
   transition: fill var(--celebration-burst-duration) ease
     var(--celebration-burst-delay);
+}
+
+/*
+ * A track's head turns from light lettering on its full colour to dark
+ * lettering on the pale tint, so its lettering switches halfway through the
+ * fill's change, when the fill is between the two, rather than at the start.
+ */
+[data-map-node][data-role="head"][data-celebration="burst"]
+  [data-map-part="label"] {
+  transition: fill 0s linear
+    calc(var(--celebration-burst-delay) + var(--celebration-burst-duration) / 2);
 }
 
 [data-map-edge][data-celebration="grow"] {

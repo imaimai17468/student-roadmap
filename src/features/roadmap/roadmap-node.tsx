@@ -86,6 +86,14 @@ export const RoadmapNode = ({
     >
       <g transform={`translate(${placed.x.toFixed(1)} ${placed.y.toFixed(1)})`}>
         <rect
+          data-map-part="doing-ring"
+          height={NODE_SIZE.height + 20}
+          rx="24"
+          width={NODE_SIZE.width + 20}
+          x={-NODE_SIZE.width / 2 - 10}
+          y={-NODE_SIZE.height / 2 - 10}
+        />
+        <rect
           data-map-part="focus"
           height={NODE_SIZE.height + 12}
           rx="20"
