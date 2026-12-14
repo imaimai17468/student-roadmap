@@ -1,4 +1,4 @@
-import { Array, Option } from "effect";
+import { Array } from "effect";
 import { previousOf } from "./graph.ts";
 import type { RoadmapEdge } from "./graph.ts";
 import type { Progress, Status } from "./progress.ts";
@@ -43,21 +43,6 @@ export const lockedIds = (
   progress: Progress
 ): ReadonlySet<string> =>
   new Set(ids.filter((id) => lockOf(id, edges, progress).kind === "locked"));
-
-/** The titles of a lock's blockers, skipping an id `nodes` does not hold. */
-export const blockerTitles = (
-  lock: Lock,
-  nodes: ReadonlyMap<string, { readonly title: string }>
-): readonly string[] => {
-  if (lock.kind === "open") {
-    return [];
-  }
-  return lock.blockers.flatMap((id) =>
-    Option.toArray(
-      Option.map(Option.fromNullishOr(nodes.get(id)), (node) => node.title)
-    )
-  );
-};
 
 /** What the map says an item is at: its status, or locked in its place. */
 export type NodeState = Status | "locked";

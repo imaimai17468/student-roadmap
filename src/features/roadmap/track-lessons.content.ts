@@ -1,5 +1,8 @@
 import type { LessonLines, TrackId } from "./graph.ts";
 
+/** What a track's opening lesson is called where its title alone would name the whole track. */
+export const TRACK_INTRO_NAME = "はじめに";
+
 const OPENS_FIRST_ITEM =
   "右下の「完了」を押すと、この道の最初の項目に着手できるようになるよ。";
 
