@@ -9,7 +9,7 @@ const node = (
   track: RoadmapNode["track"],
   tier: RoadmapNode["tier"]
 ): RoadmapNode => ({
-  category: "tech",
+  category: "ability",
   id,
   mode: { kind: "progress" },
   summary: "",
@@ -21,8 +21,8 @@ const node = (
 
 const tracks: readonly Track[] = [
   { category: "start", id: "start", label: "はじめに" },
-  { category: "communication", id: "friends", label: "友達づくり" },
-  { category: "tech", id: "programming", label: "プログラミング" },
+  { category: "society", id: "network", label: "人脈・社会的資産" },
+  { category: "ability", id: "expertise", label: "技術・専門性" },
 ];
 
 /** Whether two boxes come closer than the gap the layout keeps, allowing for rounding. */
@@ -47,7 +47,7 @@ const overlappingPairs = (points: readonly Point[]) =>
 describe(layoutGraph, () => {
   it("should place the hub at the origin and the first category straight up when both are laid out", () => {
     expect(
-      positions([node("hub", "start", 0), node("a", "friends", 1)])
+      positions([node("hub", "start", 0), node("a", "network", 1)])
     ).toStrictEqual([
       { x: 0, y: 0 },
       { x: 0, y: -300 },
@@ -56,7 +56,7 @@ describe(layoutGraph, () => {
 
   it("should send the second track the opposite way when there are two tracks", () => {
     expect(
-      positions([node("a", "friends", 1), node("b", "programming", 1)])
+      positions([node("a", "network", 1), node("b", "expertise", 1)])
     ).toStrictEqual([
       { x: 0, y: -300 },
       { x: 0, y: 300 },
@@ -65,7 +65,7 @@ describe(layoutGraph, () => {
 
   it("should place a node further out when its tier is later", () => {
     expect(
-      positions([node("a", "friends", 1), node("b", "friends", 3)])
+      positions([node("a", "network", 1), node("b", "network", 3)])
     ).toStrictEqual([
       { x: 0, y: -300 },
       { x: 0, y: -800 },
@@ -81,9 +81,9 @@ describe(layoutGraph, () => {
   it("should spread siblings along their ring when a tier holds three", () => {
     expect(
       positions([
-        node("a", "programming", 2),
-        node("b", "programming", 2),
-        node("c", "programming", 2),
+        node("a", "expertise", 2),
+        node("b", "expertise", 2),
+        node("c", "expertise", 2),
       ])
     ).toStrictEqual([
       { x: 223, y: 503 },
@@ -100,7 +100,7 @@ describe(layoutGraph, () => {
 
   it("should part two boxes when their places overlap", () => {
     expect(
-      positions([node("a", "making", 1), node("b", "sharing", 1)])
+      positions([node("a", "intellect", 1), node("b", "career", 1)])
     ).toStrictEqual([
       { x: 0, y: 258 },
       { x: 0, y: 342 },
@@ -115,7 +115,7 @@ describe(layoutGraph, () => {
     ];
     expect(
       layoutGraph(
-        [node("a", "friends", 1), node("b", "programming", 1)],
+        [node("a", "network", 1), node("b", "expertise", 1)],
         edges,
         tracks
       ).edges.map((edge) => ({
@@ -138,10 +138,10 @@ describe(layoutGraph, () => {
   it("should give bounds that hold every box with room around it when boxes spread both ways", () => {
     const { bounds } = layoutGraph(
       [
-        node("a", "friends", 1),
-        node("b", "programming", 2),
-        node("c", "programming", 2),
-        node("d", "programming", 2),
+        node("a", "network", 1),
+        node("b", "expertise", 2),
+        node("c", "expertise", 2),
+        node("d", "expertise", 2),
       ],
       [],
       tracks

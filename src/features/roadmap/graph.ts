@@ -10,8 +10,8 @@ import {
 } from "./map.tuning.ts";
 import { separateBoxes } from "./separation.ts";
 
-/** The two fields the map covers, and the hub they both start from. */
-export type CategoryId = "start" | "tech" | "communication";
+/** The three fields the map covers, and the hub they all start from. */
+export type CategoryId = "start" | "ability" | "society" | "self";
 
 export interface Category {
   readonly id: CategoryId;
@@ -21,13 +21,13 @@ export interface Category {
 /** A path inside one category, which the map draws as one branch. */
 export type TrackId =
   | "start"
-  | "programming"
-  | "making"
-  | "sharing"
-  | "team"
-  | "talk"
-  | "friends"
-  | "community";
+  | "expertise"
+  | "collaboration"
+  | "intellect"
+  | "career"
+  | "network"
+  | "experience"
+  | "values";
 
 export interface Track {
   readonly category: CategoryId;

@@ -8,11 +8,12 @@ const categoryOfTrack = new Map(
 const categoryOfNode = new Map(NODES.map((node) => [node.id, node.category]));
 
 describe("the roadmap content", () => {
-  it("should split the map into technology and communication when the categories are listed", () => {
+  it("should split the map into ability, society and self when the categories are listed", () => {
     expect(CATEGORIES.map((category) => category.id)).toStrictEqual([
       "start",
-      "tech",
-      "communication",
+      "ability",
+      "society",
+      "self",
     ]);
   });
 

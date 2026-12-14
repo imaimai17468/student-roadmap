@@ -1,9 +1,10 @@
 import type { CategoryId } from "./graph.ts";
 
 const DOT_COLORS = {
-  communication: "bg-category-communication",
+  ability: "bg-category-ability",
+  self: "bg-category-self",
+  society: "bg-category-society",
   start: "bg-category-start",
-  tech: "bg-category-tech",
 } satisfies Record<CategoryId, string>;
 
 /** The category's color as a small dot, the same color its nodes are drawn in. */

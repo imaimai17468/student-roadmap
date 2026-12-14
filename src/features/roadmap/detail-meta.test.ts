@@ -7,8 +7,8 @@ describe(formatPlaceLabel, () => {
   });
 
   it("should name the category and then the track when they differ", () => {
-    expect(formatPlaceLabel("技術", "プログラミング")).toBe(
-      "技術 / プログラミング"
+    expect(formatPlaceLabel("能力形成", "技術・専門性")).toBe(
+      "能力形成 / 技術・専門性"
     );
   });
 });

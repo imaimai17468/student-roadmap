@@ -288,11 +288,14 @@
 [data-category="start"] {
   --node-color: var(--category-start);
 }
-[data-category="tech"] {
-  --node-color: var(--category-tech);
+[data-category="ability"] {
+  --node-color: var(--category-ability);
 }
-[data-category="communication"] {
-  --node-color: var(--category-communication);
+[data-category="society"] {
+  --node-color: var(--category-society);
+}
+[data-category="self"] {
+  --node-color: var(--category-self);
 }
 
 /*
