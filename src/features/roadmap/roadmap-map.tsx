@@ -19,7 +19,8 @@ import {
   trackPointer,
 } from "./gesture.ts";
 import type { GraphLayout, Point, TrackId } from "./graph.ts";
-import { edgePath } from "./graph.ts";
+import { edgePath, sectorPath } from "./graph.ts";
+import { CATEGORY_LABEL } from "./map.tuning.ts";
 import type { Progress } from "./progress.ts";
 import { statusOf } from "./progress.ts";
 import { RoadmapNode } from "./roadmap-node.tsx";
@@ -169,6 +170,22 @@ export const RoadmapMap = ({
         <EdgeBleedFilter id={edgeFilterId} />
       </defs>
       <g transform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
+        <g aria-hidden="true" data-map-part="sectors">
+          {layout.sectors.map((sector) => (
+            <g data-category={sector.category} key={sector.category}>
+              <path d={sectorPath(sector)} data-map-part="sector" />
+              <text
+                data-map-part="category-label"
+                fontSize={CATEGORY_LABEL.fontSize}
+                letterSpacing={`${CATEGORY_LABEL.letterSpacing}em`}
+                x={sector.labelAt.x.toFixed(1)}
+                y={sector.labelAt.y.toFixed(1)}
+              >
+                {sector.label}
+              </text>
+            </g>
+          ))}
+        </g>
         <g aria-hidden="true" filter={`url(#${edgeFilterId})`}>
           {layout.edges.flatMap((edge) =>
             edgeStrokesOf(edge, celebration, locked).map((stroke) => (

@@ -2,8 +2,12 @@ import { Array, Option } from "effect";
 import { drawHandLine } from "./hand-line.shape.ts";
 import {
   BOUNDS_PADDING,
+  ARC_SAMPLES,
+  CATEGORY_GAP,
+  CATEGORY_LABEL,
   NODE_SIZE,
   RING_RADII,
+  SECTOR_RADII,
   SEPARATION_BOX,
   SEPARATION_ROUNDS,
   SIBLING_GAP,
@@ -115,11 +119,68 @@ export interface Bounds {
   readonly y: number;
 }
 
+/**
+ * The ring segment behind one category's tracks, from `inner` to `outer` and
+ * clockwise from the angle `from` to `to` in radians, with the category's
+ * name written at `labelAt`, outside it at its middle angle.
+ */
+export interface CategorySector {
+  readonly category: CategoryId;
+  readonly from: number;
+  readonly inner: number;
+  readonly label: string;
+  readonly labelAt: Point;
+  readonly outer: number;
+  readonly to: number;
+}
+
 export interface GraphLayout {
   readonly bounds: Bounds;
   readonly edges: readonly PlacedEdge[];
   readonly nodes: readonly PlacedNode[];
+  readonly sectors: readonly CategorySector[];
 }
+
+/** The angle a track takes around the hub, clockwise from `from` to `to`. */
+interface TrackSpan {
+  readonly from: number;
+  readonly to: number;
+  readonly track: Track;
+}
+
+const pointAt = (radius: number, angle: number): Point => ({
+  x: radius * Math.cos(angle),
+  y: radius * Math.sin(angle),
+});
+
+const sumOf = (values: readonly number[]): number =>
+  values.reduce((sum, value) => sum + value, 0);
+
+/**
+ * Gives every track but the hub's an equal angle, clockwise from the top in
+ * the order `tracks` lists them, with a gap of `CATEGORY_GAP` wherever one
+ * category's tracks end and the next one's begin, so each category holds one
+ * sector of its own. The gap at the top is split across it.
+ */
+const trackSpansOf = (tracks: readonly Track[]): readonly TrackSpan[] => {
+  const branches = tracks.filter((track) => track.id !== "start");
+  const gapsBefore = Array.zipWith(
+    branches,
+    Array.rotate(branches, 1),
+    (track, before) => Number(track.category !== before.category) * CATEGORY_GAP
+  );
+  const share = (2 * Math.PI - sumOf(gapsBefore)) / branches.length;
+  const gapAtTop = sumOf(gapsBefore.slice(0, 1));
+  const [, spans] = Array.mapAccum(
+    Array.zip(branches, gapsBefore),
+    -Math.PI / 2 - gapAtTop / 2,
+    (cursor, [track, gapBefore]): readonly [number, TrackSpan] => {
+      const from = cursor + gapBefore;
+      return [from + share, { from, to: from + share, track }];
+    }
+  );
+  return spans;
+};
 
 const placeOnRing = (
   direction: number,
@@ -129,24 +190,25 @@ const placeOnRing = (
 ): Point => {
   const radius = RING_RADII[tier];
   const sideways = (index - (count - 1) / 2) * SIBLING_GAP;
-  const angle = direction + sideways / radius;
-  return { x: radius * Math.cos(angle), y: radius * Math.sin(angle) };
+  return pointAt(radius, direction + sideways / radius);
 };
 
 /**
- * Places the hub on the centre and gives every other track a direction of its
- * own, clockwise from the top in the order `tracks` lists them, so a track
- * reads as one branch growing outward ring by ring. Nodes that share a track
- * and a tier spread sideways along their ring in the order `nodes` lists them.
+ * Places the hub on the centre and every other node along the middle of its
+ * track's span, so a track reads as one branch growing outward ring by ring.
+ * Nodes that share a track and a tier spread sideways along their ring in the
+ * order `nodes` lists them.
  */
 const placeNodes = (
   nodes: readonly RoadmapNode[],
-  tracks: readonly Track[]
-): readonly PlacedNode[] => {
-  const branches = tracks.filter((track) => track.id !== "start");
-  return nodes.map((node) => {
-    const branch = branches.findIndex((track) => track.id === node.track);
-    const direction = -Math.PI / 2 + (branch * 2 * Math.PI) / branches.length;
+  spans: readonly TrackSpan[]
+): readonly PlacedNode[] =>
+  nodes.map((node) => {
+    const span = spans.find((entry) => entry.track.id === node.track);
+    const direction = Option.match(Option.fromNullishOr(span), {
+      onNone: () => -Math.PI / 2,
+      onSome: ({ from, to }) => (from + to) / 2,
+    });
     const ring = nodes.filter(
       (other) => other.track === node.track && other.tier === node.tier
     );
@@ -155,37 +217,112 @@ const placeNodes = (
       ...placeOnRing(direction, node.tier, ring.indexOf(node), ring.length),
     };
   });
-};
 
-const boundsOf = (points: readonly Point[]): Bounds => {
-  const xs = points.map((point) => point.x);
-  const ys = points.map((point) => point.y);
-  const halfWidth = NODE_SIZE.width / 2 + BOUNDS_PADDING;
-  const halfHeight = NODE_SIZE.height / 2 + BOUNDS_PADDING;
-  const x = Math.min(...xs) - halfWidth;
-  const y = Math.min(...ys) - halfHeight;
+/** Half the box a category's name takes, judged from its length. */
+const labelHalfSize = (label: string) => ({
+  height: CATEGORY_LABEL.fontSize / 2,
+  width:
+    (label.length *
+      CATEGORY_LABEL.fontSize *
+      (1 + CATEGORY_LABEL.letterSpacing)) /
+    2,
+});
+
+/**
+ * One sector per category that has a node on the map, covering its tracks'
+ * spans from near the hub to past its outermost ring.
+ */
+const sectorsOf = (
+  spans: readonly TrackSpan[],
+  nodes: readonly RoadmapNode[],
+  categories: readonly Category[]
+): readonly CategorySector[] =>
+  categories.flatMap((category) => {
+    const own = spans.filter((span) => span.track.category === category.id);
+    const tiers = nodes
+      .filter((node) => own.some((span) => span.track.id === node.track))
+      .map((node) => node.tier);
+    return Option.toArray(
+      Option.all({
+        first: Array.head(own),
+        last: Array.last(own),
+        tier: Array.head(tiers.toSorted((left, right) => right - left)),
+      })
+    ).map(({ first, last, tier }): CategorySector => {
+      const outer = RING_RADII[tier] + SECTOR_RADII.beyondOutermost;
+      const middle = (first.from + last.to) / 2;
+      const half = labelHalfSize(category.label);
+      // How far the label's box reaches back towards the hub from its centre.
+      const reach =
+        half.width * Math.abs(Math.cos(middle)) +
+        half.height * Math.abs(Math.sin(middle));
+      return {
+        category: category.id,
+        from: first.from,
+        inner: SECTOR_RADII.inner,
+        label: category.label,
+        labelAt: pointAt(outer + CATEGORY_LABEL.offset + reach, middle),
+        outer,
+        to: last.to,
+      };
+    });
+  });
+
+/** A rectangle the bounds must hold, centred on `x`, `y`. */
+interface Extent extends Point {
+  readonly halfHeight: number;
+  readonly halfWidth: number;
+}
+
+/** The extents a sector adds: points along its outer arc, and its label's box. */
+const sectorExtents = (sector: CategorySector): readonly Extent[] => [
+  ...Array.makeBy(ARC_SAMPLES + 1, (step) => ({
+    halfHeight: 0,
+    halfWidth: 0,
+    ...pointAt(
+      sector.outer,
+      sector.from + ((sector.to - sector.from) * step) / ARC_SAMPLES
+    ),
+  })),
+  {
+    halfHeight: labelHalfSize(sector.label).height,
+    halfWidth: labelHalfSize(sector.label).width,
+    ...sector.labelAt,
+  },
+];
+
+const boundsOf = (extents: readonly Extent[]): Bounds => {
+  const x = Math.min(...extents.map((e) => e.x - e.halfWidth)) - BOUNDS_PADDING;
+  const y =
+    Math.min(...extents.map((e) => e.y - e.halfHeight)) - BOUNDS_PADDING;
   return {
-    height: Math.max(...ys) + halfHeight - y,
-    width: Math.max(...xs) + halfWidth - x,
+    height:
+      Math.max(...extents.map((e) => e.y + e.halfHeight)) + BOUNDS_PADDING - y,
+    width:
+      Math.max(...extents.map((e) => e.x + e.halfWidth)) + BOUNDS_PADDING - x,
     x,
     y,
   };
 };
 
 /**
- * Lays the roadmap out as a radial map. An edge naming a node `nodes` does not
- * hold is left out rather than drawn to nowhere.
+ * Lays the roadmap out as a radial map, with a sector behind each category's
+ * tracks. An edge naming a node `nodes` does not hold is left out rather than
+ * drawn to nowhere.
  */
 export const layoutGraph = (
   nodes: readonly RoadmapNode[],
   edges: readonly RoadmapEdge[],
-  tracks: readonly Track[]
+  tracks: readonly Track[],
+  categories: readonly Category[]
 ): GraphLayout => {
+  const spans = trackSpansOf(tracks);
   const placed = separateBoxes(
-    placeNodes(nodes, tracks),
+    placeNodes(nodes, spans),
     SEPARATION_BOX,
     SEPARATION_ROUNDS
   );
+  const sectors = sectorsOf(spans, nodes, categories);
 
   const byId = new Map(placed.map((entry) => [entry.node.id, entry]));
   const placeOf = (id: string): Option.Option<PlacedNode> =>
@@ -206,7 +343,44 @@ export const layoutGraph = (
       )
     )
   );
-  return { bounds: boundsOf(placed), edges: placedEdges, nodes: placed };
+  const nodeExtents = placed.map(({ x, y }): Extent => ({
+    halfHeight: NODE_SIZE.height / 2,
+    halfWidth: NODE_SIZE.width / 2,
+    x,
+    y,
+  }));
+  return {
+    bounds: boundsOf([...nodeExtents, ...sectors.flatMap(sectorExtents)]),
+    edges: placedEdges,
+    nodes: placed,
+    sectors,
+  };
+};
+
+const formatPoint = ({ x, y }: Point): string =>
+  `${x.toFixed(1)} ${y.toFixed(1)}`;
+
+/**
+ * The SVG path of a sector: its outer arc clockwise, then its inner arc back.
+ * Each arc is drawn in two halves split at the middle angle, so no half turns
+ * further than half a ring, and a sector taking the whole ring, whose ends
+ * meet, still draws.
+ */
+export const sectorPath = (sector: CategorySector): string => {
+  const { from, inner, outer, to } = sector;
+  const middle = (from + to) / 2;
+  // The sweep flag 1 turns clockwise on screen, and 0 turns back.
+  const arcTo = (radius: number, angle: number, sweep: 0 | 1) =>
+    `A ${radius} ${radius} 0 0 ${sweep} ${formatPoint(pointAt(radius, angle))}`;
+  return [
+    `M ${formatPoint(pointAt(outer, from))}`,
+    arcTo(outer, middle, 1),
+    arcTo(outer, to, 1),
+    `L ${formatPoint(pointAt(inner, to))}`,
+    arcTo(inner, middle, 0),
+    arcTo(inner, from, 0),
+    "Z",
+  ].join(" ");
 };
 
 /**

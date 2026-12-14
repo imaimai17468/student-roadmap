@@ -165,14 +165,6 @@
   stroke: var(--node-color);
 }
 
-[data-map-part="mark-fill"] {
-  fill: var(--head-ink);
-}
-
-[data-map-node][data-role="head"] [data-map-part="check"] {
-  stroke: var(--node-color);
-}
-
 /*
  * Behind each category's tracks, a faint sector of its colour, and its name in
  * the colour outside it. Both belong to the drawing alone, so a pointer passes

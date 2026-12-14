@@ -60,7 +60,7 @@ import {
   zoomAt,
 } from "./viewport.ts";
 
-const LAYOUT = layoutGraph(NODES, EDGES, TRACKS);
+const LAYOUT = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
 const ALL_IDS = NODES.map((node) => node.id);
 const NODE_BY_ID = new Map(NODES.map((node) => [node.id, node]));
 const POSITION_BY_ID = new Map(
