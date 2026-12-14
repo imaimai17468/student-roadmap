@@ -12,7 +12,7 @@ const pick: Pick = {
   blockers: ["はじめに"],
   focusesHeading: true,
   motion: "move",
-  nodeId: "p-try",
+  nodeId: "ex-dig",
 };
 
 const openPanel: Panel = {
@@ -86,7 +86,7 @@ describe(lessonOpenedPanel, () => {
 
   it.each<readonly [string, Panel]>([
     ["closed", { ...panel, state: "closed" }],
-    ["moved to another item", { ...panel, nodeId: "p-try" }],
+    ["moved to another item", { ...panel, nodeId: "ex-dig" }],
   ])(
     "should leave the panel as it is when it was %s before the lesson opened",
     (_situation, current) => {

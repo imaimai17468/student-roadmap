@@ -28,11 +28,33 @@ export const SEPARATION_BOX = {
  */
 export const RING_RADII = {
   0: Number.EPSILON,
-  1: 300,
-  2: 550,
-  3: 800,
-  4: 1050,
+  1: 270,
+  2: 500,
+  3: 730,
+  4: 960,
 } satisfies Record<Tier, number>;
+
+/**
+ * The angle, in radians, left empty between one category's tracks and the
+ * next one's, which keeps the categories' sectors apart.
+ */
+export const CATEGORY_GAP = (8 * Math.PI) / 180;
+
+/**
+ * Where a category's sector starts from the hub, and how far past the ring of
+ * its outermost node it ends, in graph units.
+ */
+export const SECTOR_RADII = { beyondOutermost: 120, inner: 160 };
+
+/**
+ * The category's name outside its sector: its size, the space added after each
+ * character as a share of the size, and the room left between the sector's
+ * outer edge and the nearest side of the name, in graph units.
+ */
+export const CATEGORY_LABEL = { fontSize: 64, letterSpacing: 0.04, offset: 28 };
+
+/** How many steps along a sector's outer arc the map's bounds are measured at. */
+export const ARC_SAMPLES = 24;
 
 /** How far apart siblings on one ring start, measured along the ring. */
 export const SIBLING_GAP = 230;

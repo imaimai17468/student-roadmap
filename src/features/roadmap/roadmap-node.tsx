@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { Burst } from "./burst.tsx";
 import type { NodeCelebration } from "./celebration.ts";
 import type { PlacedNode } from "./graph.ts";
-import { labelLines } from "./graph.ts";
+import { labelLines, nodeRoleOf } from "./graph.ts";
 import { nodeStateOf } from "./lock.ts";
 import { BOX_RECT, NODE_SIZE } from "./map.tuning.ts";
+import { nodeAriaLabel } from "./node-aria-label.ts";
 import type { Status } from "./progress.ts";
 import { NODE_STATE_LABELS } from "./roadmap-ui.content.ts";
 
@@ -63,13 +64,18 @@ export const RoadmapNode = ({
   const lines = labelLines(node.title, LABEL_CHARS);
   return (
     <a
-      aria-label={`${node.title}（${trackLabel}・${NODE_STATE_LABELS[nodeStateOf(status, isLocked)]}）`}
+      aria-label={nodeAriaLabel(
+        node.title,
+        trackLabel,
+        NODE_STATE_LABELS[nodeStateOf(status, isLocked)]
+      )}
       aria-current={isSelected}
       data-map-node=""
       data-category={node.category}
       data-celebration={celebration}
       data-locked={isLocked}
       data-node-id={node.id}
+      data-role={nodeRoleOf(node.tier)}
       data-selected={isSelected}
       data-status={shownStatus}
       href={`#${node.id}`}
@@ -79,6 +85,14 @@ export const RoadmapNode = ({
       }}
     >
       <g transform={`translate(${placed.x.toFixed(1)} ${placed.y.toFixed(1)})`}>
+        <rect
+          data-map-part="doing-ring"
+          height={NODE_SIZE.height + 20}
+          rx="24"
+          width={NODE_SIZE.width + 20}
+          x={-NODE_SIZE.width / 2 - 10}
+          y={-NODE_SIZE.height / 2 - 10}
+        />
         <rect
           data-map-part="focus"
           height={NODE_SIZE.height + 12}

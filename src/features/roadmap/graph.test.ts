@@ -1,15 +1,39 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { Point, RoadmapEdge, RoadmapNode, Track } from "./graph.ts";
-import { edgePath, labelLines, layoutGraph, previousOf } from "./graph.ts";
-import { NODE_SIZE, SEPARATION_BOX } from "./map.tuning.ts";
-import { EDGES, NODES, TRACKS } from "./roadmap.content.ts";
+import type {
+  Category,
+  CategorySector,
+  NodeRole,
+  Point,
+  RoadmapEdge,
+  RoadmapNode,
+  Tier,
+  Track,
+} from "./graph.ts";
+import {
+  edgePath,
+  labelLines,
+  layoutGraph,
+  nodeRoleOf,
+  previousOf,
+  sectorPath,
+} from "./graph.ts";
+import {
+  CATEGORY_GAP,
+  CATEGORY_LABEL,
+  NODE_SIZE,
+  RING_RADII,
+  SECTOR_RADII,
+  SEPARATION_BOX,
+  SIBLING_GAP,
+} from "./map.tuning.ts";
+import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
 const node = (
   id: string,
   track: RoadmapNode["track"],
   tier: RoadmapNode["tier"]
 ): RoadmapNode => ({
-  category: "tech",
+  category: "ability",
   id,
   mode: { kind: "progress" },
   summary: "",
@@ -21,9 +45,20 @@ const node = (
 
 const tracks: readonly Track[] = [
   { category: "start", id: "start", label: "はじめに" },
-  { category: "communication", id: "friends", label: "友達づくり" },
-  { category: "tech", id: "programming", label: "プログラミング" },
+  { category: "society", id: "network", label: "人脈・社会的資産" },
+  { category: "ability", id: "expertise", label: "技術・専門性" },
 ];
+
+const categories: readonly Category[] = [
+  { id: "start", label: "スタート" },
+  { id: "ability", label: "能力形成" },
+  { id: "society", label: "社会接続" },
+];
+
+/** Where a sibling one step along tier 2 lands, across and aside from its track's direction. */
+const siblingAngle = SIBLING_GAP / RING_RADII[2];
+const siblingAcross = Math.round(RING_RADII[2] * Math.cos(siblingAngle));
+const siblingAside = Math.round(RING_RADII[2] * Math.sin(siblingAngle));
 
 /** Whether two boxes come closer than the gap the layout keeps, allowing for rounding. */
 const overlaps = (left: Point, right: Point): boolean =>
@@ -31,7 +66,7 @@ const overlaps = (left: Point, right: Point): boolean =>
   Math.abs(left.y - right.y) < SEPARATION_BOX.height - 0.5;
 
 const positions = (nodes: readonly RoadmapNode[]): readonly Point[] =>
-  layoutGraph(nodes, [], tracks).nodes.map(({ x, y }) => ({
+  layoutGraph(nodes, [], tracks, categories).nodes.map(({ x, y }) => ({
     x: Math.round(x) + 0,
     y: Math.round(y) + 0,
   }));
@@ -45,50 +80,50 @@ const overlappingPairs = (points: readonly Point[]) =>
   );
 
 describe(layoutGraph, () => {
-  it("should place the hub at the origin and the first category straight up when both are laid out", () => {
+  it("should place the hub at the origin and the first track in the half clockwise of the top when both are laid out", () => {
     expect(
-      positions([node("hub", "start", 0), node("a", "friends", 1)])
+      positions([node("hub", "start", 0), node("a", "network", 1)])
     ).toStrictEqual([
       { x: 0, y: 0 },
-      { x: 0, y: -300 },
+      { x: RING_RADII[1], y: 0 },
     ]);
   });
 
   it("should send the second track the opposite way when there are two tracks", () => {
     expect(
-      positions([node("a", "friends", 1), node("b", "programming", 1)])
+      positions([node("a", "network", 1), node("b", "expertise", 1)])
     ).toStrictEqual([
-      { x: 0, y: -300 },
-      { x: 0, y: 300 },
+      { x: RING_RADII[1], y: 0 },
+      { x: -RING_RADII[1], y: 0 },
     ]);
   });
 
   it("should place a node further out when its tier is later", () => {
     expect(
-      positions([node("a", "friends", 1), node("b", "friends", 3)])
+      positions([node("a", "network", 1), node("b", "network", 3)])
     ).toStrictEqual([
-      { x: 0, y: -300 },
-      { x: 0, y: -800 },
+      { x: RING_RADII[1], y: 0 },
+      { x: RING_RADII[3], y: 0 },
     ]);
   });
 
   it("should leave no two boxes overlapping when the real roadmap is laid out", () => {
     expect(
-      overlappingPairs(layoutGraph(NODES, EDGES, TRACKS).nodes)
+      overlappingPairs(layoutGraph(NODES, EDGES, TRACKS, CATEGORIES).nodes)
     ).toStrictEqual([]);
   });
 
   it("should spread siblings along their ring when a tier holds three", () => {
     expect(
       positions([
-        node("a", "programming", 2),
-        node("b", "programming", 2),
-        node("c", "programming", 2),
+        node("a", "expertise", 2),
+        node("b", "expertise", 2),
+        node("c", "expertise", 2),
       ])
     ).toStrictEqual([
-      { x: 223, y: 503 },
-      { x: 0, y: 550 },
-      { x: -223, y: 503 },
+      { x: -siblingAcross, y: siblingAside },
+      { x: -RING_RADII[2], y: 0 },
+      { x: -siblingAcross, y: -siblingAside },
     ]);
   });
 
@@ -100,10 +135,10 @@ describe(layoutGraph, () => {
 
   it("should part two boxes when their places overlap", () => {
     expect(
-      positions([node("a", "making", 1), node("b", "sharing", 1)])
+      positions([node("a", "intellect", 1), node("b", "career", 1)])
     ).toStrictEqual([
-      { x: 0, y: 258 },
-      { x: 0, y: 342 },
+      { x: 0, y: -RING_RADII[1] - 42 },
+      { x: 0, y: -RING_RADII[1] + 42 },
     ]);
   });
 
@@ -115,36 +150,38 @@ describe(layoutGraph, () => {
     ];
     expect(
       layoutGraph(
-        [node("a", "friends", 1), node("b", "programming", 1)],
+        [node("a", "network", 1), node("b", "expertise", 1)],
         edges,
-        tracks
+        tracks,
+        categories
       ).edges.map((edge) => ({
         ...edge,
-        from: { x: Math.round(edge.from.x), y: Math.round(edge.from.y) },
-        to: { x: Math.round(edge.to.x), y: Math.round(edge.to.y) },
+        from: { x: Math.round(edge.from.x), y: Math.round(edge.from.y) + 0 },
+        to: { x: Math.round(edge.to.x), y: Math.round(edge.to.y) + 0 },
       }))
     ).toStrictEqual([
       {
-        from: { x: 0, y: -300 },
+        from: { x: RING_RADII[1], y: 0 },
         id: "a->b",
         kind: "next",
         sourceId: "a",
         targetId: "b",
-        to: { x: 0, y: 300 },
+        to: { x: -RING_RADII[1], y: 0 },
       },
     ]);
   });
 
-  it("should give bounds that hold every box with room around it when boxes spread both ways", () => {
+  it("should give bounds that hold every box with room around it when no category draws a sector", () => {
     const { bounds } = layoutGraph(
       [
-        node("a", "friends", 1),
-        node("b", "programming", 2),
-        node("c", "programming", 2),
-        node("d", "programming", 2),
+        node("a", "network", 1),
+        node("b", "expertise", 2),
+        node("c", "expertise", 2),
+        node("d", "expertise", 2),
       ],
       [],
-      tracks
+      tracks,
+      []
     );
     const halfWidth = NODE_SIZE.width / 2 + 40;
     const halfHeight = NODE_SIZE.height / 2 + 40;
@@ -154,12 +191,216 @@ describe(layoutGraph, () => {
       x: Math.round(bounds.x),
       y: Math.round(bounds.y),
     }).toStrictEqual({
-      height: 300 + 550 + 2 * halfHeight,
-      width: Math.round(2 * 223.4 + 2 * halfWidth),
-      x: Math.round(-223.4 - halfWidth),
-      y: -300 - halfHeight,
+      height: 2 * siblingAside + 2 * halfHeight,
+      width: RING_RADII[1] + RING_RADII[2] + 2 * halfWidth,
+      x: -RING_RADII[2] - halfWidth,
+      y: -siblingAside - halfHeight,
     });
   });
+
+  it("should set a category's name clear of its sector and inside the bounds when the sector is drawn", () => {
+    const { bounds, sectors } = layoutGraph(
+      [node("a", "network", 1), node("b", "network", 3)],
+      [],
+      tracks,
+      categories
+    );
+    const outer = RING_RADII[3] + SECTOR_RADII.beyondOutermost;
+    const halfWidth =
+      2 * CATEGORY_LABEL.fontSize * (1 + CATEGORY_LABEL.letterSpacing);
+    expect({
+      labelAt: sectors.map(({ labelAt }) => ({
+        x: Math.round(labelAt.x),
+        y: Math.round(labelAt.y) + 0,
+      })),
+      right: Math.round(bounds.x + bounds.width),
+    }).toStrictEqual({
+      labelAt: [
+        { x: Math.round(outer + CATEGORY_LABEL.offset + halfWidth), y: 0 },
+      ],
+      right: Math.round(outer + CATEGORY_LABEL.offset + 2 * halfWidth + 40),
+    });
+  });
+
+  it("should give each category a sector of its own tracks, parted from the next by the gap, when its tracks hold nodes", () => {
+    const { sectors } = layoutGraph(
+      [node("a", "network", 3), node("b", "expertise", 2)],
+      [],
+      tracks,
+      categories
+    );
+    const quarter = Math.PI / 2;
+    expect(
+      sectors.map(({ category, from, inner, label, outer, to }) => ({
+        category,
+        from: from.toFixed(6),
+        inner,
+        label,
+        outer,
+        to: to.toFixed(6),
+      }))
+    ).toStrictEqual([
+      {
+        category: "ability",
+        from: (quarter + CATEGORY_GAP / 2).toFixed(6),
+        inner: SECTOR_RADII.inner,
+        label: "能力形成",
+        outer: RING_RADII[2] + SECTOR_RADII.beyondOutermost,
+        to: (3 * quarter - CATEGORY_GAP / 2).toFixed(6),
+      },
+      {
+        category: "society",
+        from: (-quarter + CATEGORY_GAP / 2).toFixed(6),
+        inner: SECTOR_RADII.inner,
+        label: "社会接続",
+        outer: RING_RADII[3] + SECTOR_RADII.beyondOutermost,
+        to: (quarter - CATEGORY_GAP / 2).toFixed(6),
+      },
+    ]);
+  });
+
+  it("should draw no sector for a category when none of its tracks holds a node", () => {
+    expect(
+      layoutGraph(
+        [node("a", "network", 1)],
+        [],
+        tracks,
+        categories
+      ).sectors.map((sector) => sector.category)
+    ).toStrictEqual(["society"]);
+  });
+
+  it("should share the whole ring among the tracks with no gap when they all belong to one category", () => {
+    expect(
+      layoutGraph(
+        [node("a", "network", 1), node("b", "expertise", 1)],
+        [],
+        [
+          { category: "society", id: "network", label: "人脈・社会的資産" },
+          { category: "society", id: "expertise", label: "技術・専門性" },
+        ],
+        categories
+      ).nodes.map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) + 0 }))
+    ).toStrictEqual([
+      { x: RING_RADII[1], y: 0 },
+      { x: -RING_RADII[1], y: 0 },
+    ]);
+  });
+});
+
+describe("layoutGraph's sectors", () => {
+  const twoInOne: readonly Track[] = [
+    { category: "start", id: "start", label: "はじめに" },
+    { category: "society", id: "network", label: "人脈・社会的資産" },
+    { category: "society", id: "career", label: "キャリア・社会理解" },
+    { category: "ability", id: "expertise", label: "技術・専門性" },
+  ];
+
+  it("should leave no gap between two tracks of one category and size the sector by the outermost of them when they sit side by side", () => {
+    const society = layoutGraph(
+      [
+        node("a", "network", 1),
+        node("b", "career", 3),
+        node("c", "expertise", 1),
+      ],
+      [],
+      twoInOne,
+      categories
+    ).sectors.find((sector) => sector.category === "society");
+    const share = (2 * Math.PI - 2 * CATEGORY_GAP) / 3;
+    expect({
+      from: society?.from.toFixed(6),
+      outer: society?.outer,
+      to: society?.to.toFixed(6),
+    }).toStrictEqual({
+      from: (-Math.PI / 2 + CATEGORY_GAP / 2).toFixed(6),
+      outer: RING_RADII[3] + SECTOR_RADII.beyondOutermost,
+      to: (-Math.PI / 2 + CATEGORY_GAP / 2 + 2 * share).toFixed(6),
+    });
+  });
+
+  it("should reach the bounds to the ends of the sector's outer arc when the arc is the outermost part", () => {
+    const { bounds } = layoutGraph(
+      [node("a", "network", 3)],
+      [],
+      tracks,
+      categories
+    );
+    const outer = RING_RADII[3] + SECTOR_RADII.beyondOutermost;
+    const end = Math.cos(CATEGORY_GAP / 2) * outer;
+    expect({
+      height: Math.round(bounds.height),
+      x: Math.round(bounds.x),
+      y: Math.round(bounds.y),
+    }).toStrictEqual({
+      height: Math.round(2 * end + 80),
+      x: Math.round(Math.sin(CATEGORY_GAP / 2) * outer - 40),
+      y: Math.round(-end - 40),
+    });
+  });
+
+  it("should set the name below a sector centred on the bottom and hold it in the bounds when one category takes the whole ring", () => {
+    const { bounds, sectors } = layoutGraph(
+      [node("a", "network", 1)],
+      [],
+      [
+        { category: "start", id: "start", label: "はじめに" },
+        { category: "society", id: "network", label: "人脈・社会的資産" },
+      ],
+      categories
+    );
+    const outer = RING_RADII[1] + SECTOR_RADII.beyondOutermost;
+    const labelY = outer + CATEGORY_LABEL.offset + CATEGORY_LABEL.fontSize / 2;
+    expect({
+      bottom: Math.round(bounds.y + bounds.height),
+      labelAt: sectors.map(({ labelAt }) => ({
+        x: Math.round(labelAt.x) + 0,
+        y: Math.round(labelAt.y),
+      })),
+    }).toStrictEqual({
+      bottom: Math.round(labelY + CATEGORY_LABEL.fontSize / 2 + 40),
+      labelAt: [{ x: 0, y: Math.round(labelY) }],
+    });
+  });
+});
+
+describe(sectorPath, () => {
+  const sector = {
+    category: "ability",
+    from: 0,
+    inner: 100,
+    label: "能力形成",
+    labelAt: { x: 0, y: 0 },
+    outer: 200,
+    to: Math.PI / 2,
+  } satisfies CategorySector;
+
+  it("should run clockwise along the outer arc and back along the inner one, each in two halves, when the sector is a quarter turn", () => {
+    expect(sectorPath(sector)).toBe(
+      "M 200.0 0.0 A 200 200 0 0 1 141.4 141.4 A 200 200 0 0 1 0.0 200.0 L 0.0 100.0 A 100 100 0 0 0 70.7 70.7 A 100 100 0 0 0 100.0 0.0 Z"
+    );
+  });
+
+  it("should turn through the far side of the ring so the path still closes on itself when the sector takes the whole ring", () => {
+    expect(sectorPath({ ...sector, to: 2 * Math.PI })).toBe(
+      "M 200.0 0.0 A 200 200 0 0 1 -200.0 0.0 A 200 200 0 0 1 200.0 -0.0 L 100.0 -0.0 A 100 100 0 0 0 -100.0 0.0 A 100 100 0 0 0 100.0 0.0 Z"
+    );
+  });
+});
+
+describe(nodeRoleOf, () => {
+  it.each([
+    [0, "hub"],
+    [1, "head"],
+    [2, "step"],
+    [3, "step"],
+    [4, "step"],
+  ] satisfies readonly (readonly [Tier, NodeRole])[])(
+    "should call a node of tier %i a %s when its role is read",
+    (tier, role) => {
+      expect(nodeRoleOf(tier)).toBe(role);
+    }
+  );
 });
 
 describe(edgePath, () => {

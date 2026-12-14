@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { RoadmapEdge } from "./graph.ts";
 import type { Lock } from "./lock.ts";
-import { blockerTitles, lockedIds, lockOf, nodeStateOf } from "./lock.ts";
+import { lockedIds, lockOf, nodeStateOf } from "./lock.ts";
 import type { Progress } from "./progress.ts";
 
 const edges: readonly RoadmapEdge[] = [
@@ -70,23 +70,6 @@ describe(lockedIds, () => {
         progressOf({ start: "done" })
       ),
     ]).toStrictEqual(["c"]);
-  });
-});
-
-describe(blockerTitles, () => {
-  const titles = new Map([
-    ["a", { title: "小さく作る" }],
-    ["b", { title: "話しかける" }],
-  ]);
-
-  it("should name nothing when the item is open", () => {
-    expect(blockerTitles({ kind: "open" }, titles)).toStrictEqual([]);
-  });
-
-  it("should name each blocker and skip an unknown id when the item is locked", () => {
-    expect(
-      blockerTitles({ blockers: ["a", "gone", "b"], kind: "locked" }, titles)
-    ).toStrictEqual(["小さく作る", "話しかける"]);
   });
 });
 

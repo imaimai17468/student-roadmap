@@ -46,8 +46,9 @@
   --color-map-card: var(--map-card);
   --color-map-line: var(--map-line);
   --color-category-start: var(--category-start);
-  --color-category-tech: var(--category-tech);
-  --color-category-communication: var(--category-communication);
+  --color-category-ability: var(--category-ability);
+  --color-category-society: var(--category-society);
+  --color-category-self: var(--category-self);
   --radius-xs: calc(var(--radius) * 0.4);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -98,8 +99,10 @@
   --map-card: oklch(1 0 0);
   --map-line: oklch(0.72 0.012 85);
   --category-start: var(--strong);
-  --category-tech: oklch(0.52 0.12 235);
-  --category-communication: oklch(0.6 0.14 35);
+  --category-ability: oklch(0.52 0.12 235);
+  --category-society: oklch(0.6 0.14 35);
+  --category-self: oklch(0.55 0.12 150);
+  --map-sector-strength: 9%;
   --celebration-star: oklch(0.85 0.13 90);
   --celebration-star-outline: oklch(0.3 0.015 70);
 }
@@ -143,8 +146,10 @@
   --map-card: oklch(0.255 0.008 85);
   --map-line: oklch(0.5 0.01 85);
   --category-start: var(--strong);
-  --category-tech: oklch(0.74 0.11 235);
-  --category-communication: oklch(0.76 0.12 35);
+  --category-ability: oklch(0.74 0.11 235);
+  --category-society: oklch(0.76 0.12 35);
+  --category-self: oklch(0.76 0.12 150);
+  --map-sector-strength: 10%;
   --celebration-star: oklch(0.85 0.13 90);
   --celebration-star-outline: oklch(0.3 0.015 70);
 }

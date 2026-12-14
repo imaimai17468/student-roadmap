@@ -51,7 +51,8 @@
 }
 
 [data-map-part="box"],
-[data-map-part="mark"] {
+[data-map-part="mark"],
+[data-map-part="doing-ring"] {
   fill: var(--card);
   stroke: var(--outline-color, var(--node-color));
   stroke-width: 2;
@@ -103,12 +104,106 @@
   letter-spacing: 0.01em;
 }
 
-[data-map-node][data-category="start"] [data-map-part="box"] {
+[data-map-node][data-role="hub"] [data-map-part="box"] {
   fill: var(--node-color);
 }
 
-[data-map-node][data-category="start"] [data-map-part="label"] {
+[data-map-node][data-role="hub"] [data-map-part="label"] {
   fill: var(--map-surface);
+}
+
+/*
+ * The lesson that opens a track is filled with its category's colour, taken a
+ * step towards the text colour so the surface-coloured lettering on it keeps
+ * WCAG AA contrast, as the hub is filled in the strong colour, so it reads as
+ * the head of its track. Its outline is mixed further towards the text colour,
+ * which keeps the selected width visible against the map. Each state differs by more than its mark: while
+ * locked it is a card with faint lettering and outline, as a locked step is;
+ * in progress it keeps the fill and gains a ring around it; done, it takes the
+ * pale tint and dark lettering a done step takes.
+ */
+[data-map-node][data-role="head"] {
+  --head-ink: var(--map-surface);
+  --head-fill: color-mix(in oklab, var(--node-color) 85%, var(--foreground));
+  --head-mark-fill: var(--head-fill);
+  --head-mark-stroke: var(--head-ink);
+  --head-mark-solid: var(--head-ink);
+  --head-locked-fill: var(--card);
+  --outline-color: color-mix(
+    in oklab,
+    var(--node-color) 60%,
+    var(--foreground)
+  );
+}
+
+[data-map-node][data-role="head"][data-status="done"] {
+  --head-ink: var(--card-foreground);
+  --head-fill: color-mix(in oklab, var(--node-color) 30%, var(--card));
+  --head-mark-solid: var(--node-color);
+  --outline-color: var(--node-color);
+}
+
+[data-map-node][data-role="head"]:is(
+    [data-locked="true"],
+    [data-celebration="awaitUnlock"]
+  ) {
+  --head-ink: var(--locked-label);
+  --head-fill: var(--head-locked-fill);
+  --head-mark-fill: var(--card);
+  --head-mark-stroke: var(--locked-stroke);
+  --outline-color: var(--locked-stroke);
+}
+
+[data-map-node][data-role="head"] [data-map-part="box"] {
+  fill: var(--head-fill);
+}
+
+[data-map-node][data-role="head"] [data-map-part="label"] {
+  fill: var(--head-ink);
+  font-weight: 700;
+}
+
+[data-map-node][data-role="head"] [data-map-part="mark"] {
+  fill: var(--head-mark-fill);
+  stroke: var(--head-mark-stroke);
+}
+
+[data-map-node][data-role="head"] [data-map-part="mark-fill"] {
+  fill: var(--head-mark-solid);
+}
+
+[data-map-part="doing-ring"] {
+  display: none;
+  fill: none;
+}
+
+[data-map-node][data-role="head"][data-status="doing"]
+  [data-map-part="doing-ring"] {
+  display: inline;
+}
+
+/*
+ * Behind each category's tracks, a faint sector of its colour, and its name in
+ * the colour outside it. Both belong to the drawing alone, so a pointer passes
+ * through them to the map.
+ */
+[data-map-part="sectors"] {
+  pointer-events: none;
+}
+
+[data-map-part="sector"] {
+  fill: color-mix(
+    in oklab,
+    var(--node-color) var(--map-sector-strength),
+    transparent
+  );
+}
+
+[data-map-part="category-label"] {
+  fill: var(--node-color);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
 }
 
 [data-map-part="mark-fill"] {
@@ -132,7 +227,8 @@
 /*
  * Finishing an item, from its lesson or the status picker, plays three steps
  * on the map, timed by the `--celebration-*` properties: the item pops and a
- * ring and small stars spread from it while it takes the done colour, the
+ * ring and small stars spread from it while it takes the done colour (the hub
+ * keeps its fill and changes only its mark), the
  * lines from it grow toward the items after it, and each item the completion
  * opened loses its locked look as its line arrives. While it waits, a line
  * about to grow is not drawn yet, and a line into an item it opens stays
@@ -147,6 +243,17 @@
 [data-map-node][data-celebration="burst"] [data-map-part="box"] {
   transition: fill var(--celebration-burst-duration) ease
     var(--celebration-burst-delay);
+}
+
+/*
+ * A track's head turns from light lettering on its full colour to dark
+ * lettering on the pale tint, so its lettering switches halfway through the
+ * fill's change, when the fill is between the two, rather than at the start.
+ */
+[data-map-node][data-role="head"][data-celebration="burst"]
+  [data-map-part="label"] {
+  transition: fill 0s linear
+    calc(var(--celebration-burst-delay) + var(--celebration-burst-duration) / 2);
 }
 
 [data-map-edge][data-celebration="grow"] {
@@ -175,6 +282,16 @@
 
 [data-map-node][data-celebration="unlock"] [data-map-part="label"] {
   animation-name: node-unlock-label;
+}
+
+[data-map-node][data-role="head"][data-celebration="unlock"]
+  [data-map-part="box"] {
+  animation-name: node-unlock-head;
+}
+
+[data-map-node][data-role="head"][data-celebration="unlock"]
+  [data-map-part="mark"] {
+  animation-name: node-unlock-head-mark;
 }
 
 [data-map-part="burst-ring"],
@@ -285,14 +402,31 @@
   }
 }
 
+@keyframes node-unlock-head {
+  from {
+    fill: var(--head-locked-fill);
+    stroke: var(--locked-stroke);
+  }
+}
+
+@keyframes node-unlock-head-mark {
+  from {
+    fill: var(--card);
+    stroke: var(--locked-stroke);
+  }
+}
+
 [data-category="start"] {
   --node-color: var(--category-start);
 }
-[data-category="tech"] {
-  --node-color: var(--category-tech);
+[data-category="ability"] {
+  --node-color: var(--category-ability);
 }
-[data-category="communication"] {
-  --node-color: var(--category-communication);
+[data-category="society"] {
+  --node-color: var(--category-society);
+}
+[data-category="self"] {
+  --node-color: var(--category-self);
 }
 
 /*

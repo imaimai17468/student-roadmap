@@ -28,7 +28,8 @@ import {
   statusOnLessonStart,
   SURFACE_OF_STAGE,
 } from "./lesson.ts";
-import { blockerTitles, lockedIds, lockOf } from "./lock.ts";
+import { blockerPhrases } from "./lock-hint-phrases.ts";
+import { lockedIds, lockOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
@@ -60,7 +61,7 @@ import {
   zoomAt,
 } from "./viewport.ts";
 
-const LAYOUT = layoutGraph(NODES, EDGES, TRACKS);
+const LAYOUT = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
 const ALL_IDS = NODES.map((node) => node.id);
 const NODE_BY_ID = new Map(NODES.map((node) => [node.id, node]));
 const POSITION_BY_ID = new Map(
@@ -303,7 +304,7 @@ export const RoadmapPage = () => {
     const motion = currentMotion();
     setPanel((current) =>
       pickedPanel(current, {
-        blockers: blockerTitles(lockOf(id, EDGES, progress), NODE_BY_ID),
+        blockers: blockerPhrases(lockOf(id, EDGES, progress), NODE_BY_ID),
         focusesHeading: lastInput.current === "keyboard",
         motion,
         nodeId: id,

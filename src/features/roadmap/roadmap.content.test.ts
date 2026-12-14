@@ -8,12 +8,51 @@ const categoryOfTrack = new Map(
 const categoryOfNode = new Map(NODES.map((node) => [node.id, node.category]));
 
 describe("the roadmap content", () => {
-  it("should split the map into technology and communication when the categories are listed", () => {
+  it("should split the map into ability, society and self when the categories are listed", () => {
     expect(CATEGORIES.map((category) => category.id)).toStrictEqual([
       "start",
-      "tech",
-      "communication",
+      "ability",
+      "society",
+      "self",
     ]);
+  });
+
+  it("should open every track with one lesson titled after the track when the heads are listed", () => {
+    expect(
+      TRACKS.filter((track) => track.id !== "start").map((track) =>
+        NODES.filter((node) => node.track === track.id && node.tier === 1).map(
+          (node) =>
+            `${node.mode.kind} ${node.title} ${node.summary.includes(`「${track.label}」`)}`
+        )
+      )
+    ).toStrictEqual(
+      TRACKS.filter((track) => track.id !== "start").map((track) => [
+        `dialog ${track.label} true`,
+      ])
+    );
+  });
+
+  it("should lead from the start to each track's head once, in the tracks' order, when the edges are listed", () => {
+    const nodeById = new Map(NODES.map((node) => [node.id, node]));
+    expect(
+      EDGES.filter((edge) => edge.from === "start").map((edge) => {
+        const target = nodeById.get(edge.to);
+        return `${target?.track} ${target?.tier}`;
+      })
+    ).toStrictEqual(
+      TRACKS.filter((track) => track.id !== "start").map(
+        (track) => `${track.id} 1`
+      )
+    );
+  });
+
+  it("should list each category's tracks side by side when the tracks are listed, so each category's sector holds only its own", () => {
+    const order = TRACKS.filter((track) => track.id !== "start").map(
+      (track) => track.category
+    );
+    expect(
+      order.filter((category, index) => category !== order[index - 1])
+    ).toStrictEqual([...new Set(order)]);
   });
 
   it("should give every node its track's category when the nodes are listed", () => {
