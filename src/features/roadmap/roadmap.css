@@ -103,12 +103,98 @@
   letter-spacing: 0.01em;
 }
 
-[data-map-node][data-category="start"] [data-map-part="box"] {
+[data-map-node][data-role="hub"] [data-map-part="box"] {
   fill: var(--node-color);
 }
 
-[data-map-node][data-category="start"] [data-map-part="label"] {
+[data-map-node][data-role="hub"] [data-map-part="label"] {
   fill: var(--map-surface);
+}
+
+/*
+ * The lesson that opens a track is filled with its category's colour and
+ * lettered in the surface's, as the hub is in the strong colour, so it reads
+ * as the head of its track. Its darker outline keeps the selected width
+ * visible on the fill. Its status mark is drawn in the lettering's colour, and
+ * while it is locked it takes a pale tint of the colour, as a locked step
+ * takes a pale outline.
+ */
+[data-map-node][data-role="head"] {
+  --head-ink: var(--map-surface);
+  --head-fill: var(--node-color);
+  --head-mark-fill: var(--head-fill);
+  --head-mark-stroke: var(--head-ink);
+  --head-locked-fill: color-mix(in oklab, var(--node-color) 16%, var(--card));
+  --outline-color: color-mix(
+    in oklab,
+    var(--node-color) 60%,
+    var(--foreground)
+  );
+}
+
+[data-map-node][data-role="head"]:is(
+    [data-locked="true"],
+    [data-celebration="awaitUnlock"]
+  ) {
+  --head-ink: var(--locked-label);
+  --head-fill: var(--head-locked-fill);
+  --head-mark-fill: var(--card);
+  --head-mark-stroke: var(--locked-stroke);
+  --outline-color: var(--locked-stroke);
+}
+
+[data-map-node][data-role="head"] [data-map-part="box"] {
+  fill: var(--head-fill);
+}
+
+[data-map-node][data-role="head"] [data-map-part="label"] {
+  fill: var(--head-ink);
+  font-weight: 700;
+}
+
+[data-map-node][data-role="head"] [data-map-part="mark"] {
+  fill: var(--head-mark-fill);
+  stroke: var(--head-mark-stroke);
+}
+
+[data-map-node][data-role="head"] [data-map-part="mark-fill"] {
+  fill: var(--head-ink);
+}
+
+[data-map-node][data-role="head"] [data-map-part="check"] {
+  stroke: var(--node-color);
+}
+
+[data-map-part="mark-fill"] {
+  fill: var(--head-ink);
+}
+
+[data-map-node][data-role="head"] [data-map-part="check"] {
+  stroke: var(--node-color);
+}
+
+/*
+ * Behind each category's tracks, a faint sector of its colour, and its name in
+ * the colour outside it. Both belong to the drawing alone, so a pointer passes
+ * through them to the map.
+ */
+[data-map-part="sectors"] {
+  pointer-events: none;
+}
+
+[data-map-part="sector"] {
+  fill: color-mix(
+    in oklab,
+    var(--node-color) var(--map-sector-strength),
+    transparent
+  );
+}
+
+[data-map-part="category-label"] {
+  fill: var(--node-color);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
 }
 
 [data-map-part="mark-fill"] {
@@ -132,7 +218,8 @@
 /*
  * Finishing an item, from its lesson or the status picker, plays three steps
  * on the map, timed by the `--celebration-*` properties: the item pops and a
- * ring and small stars spread from it while it takes the done colour, the
+ * ring and small stars spread from it while a step takes the done colour (the
+ * hub and a track's head keep their fill and change only their mark), the
  * lines from it grow toward the items after it, and each item the completion
  * opened loses its locked look as its line arrives. While it waits, a line
  * about to grow is not drawn yet, and a line into an item it opens stays
@@ -175,6 +262,16 @@
 
 [data-map-node][data-celebration="unlock"] [data-map-part="label"] {
   animation-name: node-unlock-label;
+}
+
+[data-map-node][data-role="head"][data-celebration="unlock"]
+  [data-map-part="box"] {
+  animation-name: node-unlock-head;
+}
+
+[data-map-node][data-role="head"][data-celebration="unlock"]
+  [data-map-part="mark"] {
+  animation-name: node-unlock-head-mark;
 }
 
 [data-map-part="burst-ring"],
@@ -282,6 +379,20 @@
 @keyframes node-unlock-label {
   from {
     fill: var(--locked-label);
+  }
+}
+
+@keyframes node-unlock-head {
+  from {
+    fill: var(--head-locked-fill);
+    stroke: var(--locked-stroke);
+  }
+}
+
+@keyframes node-unlock-head-mark {
+  from {
+    fill: var(--card);
+    stroke: var(--locked-stroke);
   }
 }
 

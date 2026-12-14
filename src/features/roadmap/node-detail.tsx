@@ -55,7 +55,7 @@ export const NodeDetail = ({
           data-detail-part="meta"
         >
           <CategoryDot category={node.category} />
-          <span>{formatPlaceLabel(categoryLabel, trackLabel)}</span>
+          <span>{formatPlaceLabel(categoryLabel, trackLabel, node.title)}</span>
           <span aria-hidden="true">·</span>
           <span>目安：{node.timing}</span>
         </p>

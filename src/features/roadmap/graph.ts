@@ -37,9 +37,26 @@ export interface Track {
 
 /**
  * How far from the centre a node sits, counted in rings: 0 is the hub every
- * category starts from, and a larger tier is a step further along.
+ * category starts from, 1 the lesson that opens each track, and a larger tier
+ * is a step further along.
  */
 export type Tier = 0 | 1 | 2 | 3 | 4;
+
+/**
+ * The part a node plays on the map, which its tier decides: the hub, the
+ * head that opens a track, or a step along the track.
+ */
+export type NodeRole = "hub" | "head" | "step";
+
+const ROLE_OF_TIER = {
+  0: "hub",
+  1: "head",
+  2: "step",
+  3: "step",
+  4: "step",
+} satisfies Record<Tier, NodeRole>;
+
+export const nodeRoleOf = (tier: Tier): NodeRole => ROLE_OF_TIER[tier];
 
 /** The lines of a lesson, which always has a first line to show. */
 export type LessonLines = Array.NonEmptyReadonlyArray<string>;

@@ -1,6 +1,19 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { Point, RoadmapEdge, RoadmapNode, Track } from "./graph.ts";
-import { edgePath, labelLines, layoutGraph, previousOf } from "./graph.ts";
+import type {
+  NodeRole,
+  Point,
+  RoadmapEdge,
+  RoadmapNode,
+  Tier,
+  Track,
+} from "./graph.ts";
+import {
+  edgePath,
+  labelLines,
+  layoutGraph,
+  nodeRoleOf,
+  previousOf,
+} from "./graph.ts";
 import { NODE_SIZE, SEPARATION_BOX } from "./map.tuning.ts";
 import { EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
@@ -160,6 +173,21 @@ describe(layoutGraph, () => {
       y: -300 - halfHeight,
     });
   });
+});
+
+describe(nodeRoleOf, () => {
+  it.each([
+    [0, "hub"],
+    [1, "head"],
+    [2, "step"],
+    [3, "step"],
+    [4, "step"],
+  ] satisfies readonly (readonly [Tier, NodeRole])[])(
+    "should call a node of tier %i a %s when its role is read",
+    (tier, role) => {
+      expect(nodeRoleOf(tier)).toBe(role);
+    }
+  );
 });
 
 describe(edgePath, () => {
