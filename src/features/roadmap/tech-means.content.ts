@@ -1,0 +1,1354 @@
+import type { OutlineEntry } from "./outline.ts";
+import { TECH_LESSON_LINES } from "./tech-lessons.content.ts";
+
+/** The ending every lesson's summary shares: what finishing it opens. */
+const OPENS_BELOW =
+  "話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。";
+
+/**
+ * The fields under 手段駆動, each with the items listed under it. An item
+ * listed under several parents is written once, under one of them, and
+ * referenced by its id under the others.
+ */
+export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
+  {
+    id: "tm-frontend",
+    lines: TECH_LESSON_LINES["tm-frontend"],
+    summary: `ブラウザで動き、利用者が直接操作する部分を作る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "フロントエンド",
+    under: [
+      {
+        id: "tm-fe-html",
+        summary:
+          "ページの内容と構造を HTML で書いてみる。見出しやリストなど、意味に合った要素を選ぶと、読み上げや検索にも伝わる。",
+        timing: "いつでも",
+        title: "HTML",
+      },
+      {
+        id: "tm-fe-css",
+        summary:
+          "CSS で色や配置、文字の大きさを整える。画面の幅が変わっても崩れないレイアウトの組み方を学ぶ。",
+        timing: "HTML を書いたら",
+        title: "CSS",
+      },
+      {
+        id: "tm-fe-js",
+        summary:
+          "JavaScript で、ボタンを押したときの動きや、画面の書き換えを作ってみる。ブラウザで動くプログラムの基本が分かる。",
+        timing: "HTML を書いたら",
+        title: "JavaScript",
+      },
+      { also: "tm-fe-ts" },
+      {
+        id: "tm-fe-browser",
+        summary:
+          "ブラウザがページを受け取ってから画面に表示するまでに何をしているのかを調べる。開発者ツールで実際の動きを確かめてみる。",
+        timing: "いつでも",
+        title: "ブラウザの仕組み",
+      },
+      {
+        id: "tm-fe-ui",
+        lines: TECH_LESSON_LINES["tm-fe-ui"],
+        summary: `画面を部品に分けて組み立てるための道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "JavaScript に慣れたら",
+        title: "UIライブラリ・フレームワーク",
+        under: [
+          {
+            id: "tm-fe-react",
+            summary:
+              "React で、画面を部品に分けて組み立ててみる。状態が変わると表示がどう更新されるのかを確かめる。",
+            timing: "いつでも",
+            title: "React",
+          },
+          {
+            id: "tm-fe-vue",
+            summary:
+              "Vue で、画面を部品に分けて組み立ててみる。テンプレートとデータのつながり方を確かめる。",
+            timing: "いつでも",
+            title: "Vue",
+          },
+          {
+            id: "tm-fe-svelte",
+            summary:
+              "Svelte で、画面を部品に分けて組み立ててみる。ほかの道具と書き方や考え方がどう違うのかを比べてみる。",
+            timing: "いつでも",
+            title: "Svelte",
+          },
+          {
+            id: "tm-fe-angular",
+            summary:
+              "Angular で、画面を部品に分けて組み立ててみる。画面の部品だけでなく、通信や画面遷移の道具まで一式そろっていることを確かめる。",
+            timing: "いつでも",
+            title: "Angular",
+          },
+        ],
+      },
+      {
+        id: "tm-fe-a11y",
+        summary:
+          "キーボードだけで操作したり、読み上げで聞いたりしても使える画面にする方法を学ぶ。自分の作った画面を実際にその方法で試してみる。",
+        timing: "いつでも",
+        title: "Webアクセシビリティ",
+      },
+      {
+        id: "tm-fe-perf",
+        summary:
+          "ページが表示されるまでの時間や、操作への反応の速さを測る。何が遅くしているのかを調べ、改善してみる。",
+        timing: "画面を作れるようになったら",
+        title: "Webパフォーマンス",
+      },
+      {
+        id: "tm-fe-security",
+        summary:
+          "入力欄から悪意のあるスクリプトを埋め込まれるなど、Webの画面で起こりやすい攻撃を知る。自分の画面で防げているかを確かめる。",
+        timing: "画面を作れるようになったら",
+        title: "Webセキュリティ",
+      },
+      {
+        id: "tm-fe-wasm",
+        summary:
+          "C や Rust などで書いたプログラムを、ブラウザの中で動かす WebAssembly を試す。JavaScript だけでは重い処理をどう速くできるのかを確かめる。",
+        timing: "JavaScript に慣れたら",
+        title: "WebAssembly",
+      },
+      {
+        id: "tm-fe-test",
+        summary:
+          "画面の部品や操作の流れを、自動で確かめるテストを書いてみる。変更したときに、前と同じように動くかをすぐに確かめられるようになる。",
+        timing: "画面を作れるようになったら",
+        title: "フロントエンドテスト",
+      },
+    ],
+  },
+  {
+    id: "tm-backend",
+    lines: TECH_LESSON_LINES["tm-backend"],
+    summary: `データを保存し、リクエストに応じて処理する部分を作る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "バックエンド",
+    under: [
+      {
+        id: "tm-be-lang",
+        lines: TECH_LESSON_LINES["tm-be-lang"],
+        summary: `バックエンドで使われるさまざまな言語のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "プログラミング言語",
+        under: [
+          {
+            id: "tm-be-go",
+            summary:
+              "Go で小さなサーバーを書いてみる。標準の機能だけでも多くのことができる言語だと分かる。",
+            timing: "いつでも",
+            title: "Go",
+          },
+          { also: "tm-be-rust" },
+          {
+            id: "tm-be-python",
+            summary:
+              "Python で小さなプログラムを書いてみる。短いコードで動くものを作りやすく、Web からデータ分析、機械学習まで使われている言語だと分かる。",
+            timing: "いつでも",
+            title: "Python",
+          },
+          {
+            id: "tm-be-java",
+            summary:
+              "Java で小さなプログラムを書いてみる。大きなシステムで長く使われてきた言語の書き方に触れられる。",
+            timing: "いつでも",
+            title: "Java",
+          },
+          { also: "tm-be-kotlin" },
+          { also: "tm-be-csharp" },
+          {
+            id: "tm-be-ruby",
+            summary:
+              "Ruby で小さなプログラムを書いてみる。読みやすさを大切にした書き方と、Web アプリケーションを素早く作るための道具に触れられる。",
+            timing: "いつでも",
+            title: "Ruby",
+          },
+          {
+            id: "tm-be-php",
+            summary:
+              "PHP で小さな Web ページを動かしてみる。多くの Web サイトを支えてきた言語の書き方に触れられる。",
+            timing: "いつでも",
+            title: "PHP",
+          },
+          {
+            id: "tm-fe-ts",
+            summary:
+              "JavaScript に型を足した TypeScript で書いてみる。値の種類の取り違えを動かす前に見つけられ、ブラウザでもサーバーでも同じ言語で書けることが分かる。",
+            timing: "JavaScript に慣れたら",
+            title: "TypeScript",
+          },
+        ],
+      },
+      {
+        id: "tm-be-http",
+        summary:
+          "ブラウザとサーバーがやり取りする HTTP の仕組みを学ぶ。リクエストとレスポンスの中身を実際に見てみる。",
+        timing: "いつでも",
+        title: "HTTP",
+      },
+      {
+        id: "tm-be-api",
+        summary:
+          "ほかのプログラムから使える API を設計して作ってみる。使う側にとって分かりやすい形を考える。",
+        timing: "HTTP を学んだら",
+        title: "API設計",
+      },
+      {
+        id: "tm-be-db",
+        lines: TECH_LESSON_LINES["tm-be-db"],
+        summary: `データを保存して取り出すための仕組みのことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "データベース",
+        under: [
+          {
+            id: "tm-be-sql",
+            summary:
+              "SQL で、表からデータを取り出したり、集計したりしてみる。欲しいデータを、どう書けば正しく取り出せるのかを確かめる。",
+            timing: "いつでも",
+            title: "SQL",
+          },
+          {
+            id: "tm-be-rdbms",
+            summary:
+              "PostgreSQL や MySQL などのデータベースを手元で動かしてみる。データを表に分けて保存し、表同士をつないで扱う仕組みを学ぶ。",
+            timing: "SQL を書いたら",
+            title: "RDBMS",
+          },
+          {
+            id: "tm-be-nosql",
+            summary:
+              "表の形を使わずにデータを保存するデータベースを試す。どんなデータや使い方のときに選ばれるのかを、表を使うものと比べる。",
+            timing: "RDBMS に慣れたら",
+            title: "NoSQL",
+          },
+        ],
+      },
+      {
+        id: "tm-be-auth",
+        summary:
+          "利用者が誰かを確かめる認証と、何をしてよいかを決める認可の仕組みを学ぶ。安全に作るために気をつける点を知る。",
+        timing: "API を作れるようになったら",
+        title: "認証・認可",
+      },
+      {
+        id: "tm-be-modeling",
+        summary:
+          "扱う物事と、その関係をデータの形に書き表してみる。最初に決めた形が、あとで変えにくいことや、取り出しやすさを左右することが分かる。",
+        timing: "データベースを使ったら",
+        title: "データモデリング",
+      },
+      {
+        id: "tm-be-cache",
+        summary:
+          "一度計算した結果や取り出したデータを、手元に置いて使い回す仕組みを学ぶ。速くなる代わりに、古いデータを返してしまう場面があることを知る。",
+        timing: "API を作れるようになったら",
+        title: "キャッシュ",
+      },
+      {
+        id: "tm-be-async",
+        summary:
+          "時間のかかる処理を待たずに進める非同期処理の書き方を学ぶ。複数の処理を同時に扱うときの注意点を知る。",
+        timing: "API を作れるようになったら",
+        title: "非同期処理",
+      },
+      {
+        id: "tm-be-distributed",
+        summary:
+          "複数のコンピュータが協力して一つのサービスを動かす仕組みを学ぶ。通信が途切れたり、一部が止まったりしたときに何が起こるのかを考える。",
+        timing: "サーバーを動かしたら",
+        title: "分散システム",
+      },
+      {
+        id: "tm-be-architecture",
+        summary:
+          "プログラムをどんな単位に分け、どうつなぐかという全体の構成を学ぶ。変更しやすさや、分担のしやすさが構成で変わることを知る。",
+        timing: "ある程度の大きさのものを作ったら",
+        title: "ソフトウェアアーキテクチャ",
+      },
+      {
+        id: "tm-be-test",
+        summary:
+          "API やデータベースの処理を、自動で確かめるテストを書いてみる。異常な入力や失敗したときの動きも確かめる。",
+        timing: "API を作れるようになったら",
+        title: "バックエンドテスト",
+      },
+    ],
+  },
+  {
+    id: "tm-infra",
+    lines: TECH_LESSON_LINES["tm-infra"],
+    summary: `アプリケーションを動かすためのサーバーやネットワークのことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "インフラ・クラウド",
+    under: [
+      {
+        id: "tm-in-linux",
+        summary:
+          "Linux のコマンドで、ファイルの操作やプログラムの実行をしてみる。多くのサーバーで使われている環境に慣れる。",
+        timing: "いつでも",
+        title: "Linux",
+      },
+      {
+        id: "tm-in-shell",
+        summary:
+          "何度も手で打っているコマンドを、シェルスクリプトにまとめて動かしてみる。決まった作業を毎回同じ手順で行えるようになる。",
+        timing: "Linux に慣れたら",
+        title: "シェルスクリプト",
+      },
+      {
+        id: "tm-in-network",
+        summary:
+          "IP アドレスやルーティングなど、コンピュータ同士がつながる仕組みを学ぶ。ページが届くまでの道筋を調べてみる。",
+        timing: "いつでも",
+        title: "ネットワーク",
+      },
+      {
+        id: "tm-in-dns",
+        summary:
+          "ドメイン名から接続先の IP アドレスを調べる DNS の仕組みを学ぶ。自分でドメインを設定し、名前で接続できることを確かめる。",
+        timing: "ネットワークを学んだら",
+        title: "DNS",
+      },
+      {
+        id: "tm-in-tls",
+        summary:
+          "HTTPS の通信を暗号化する TLS と、接続先が本物であることを示す証明書の仕組みを学ぶ。自分のサイトに証明書を設定してみる。",
+        timing: "ネットワークを学んだら",
+        title: "TLS・証明書",
+      },
+      {
+        id: "tm-in-virtualization",
+        summary:
+          "一台のコンピュータの上で、複数のコンピュータを動かす仮想化の仕組みを学ぶ。仮想マシンを作って動かしてみる。",
+        timing: "Linux に慣れたら",
+        title: "仮想化",
+      },
+      {
+        id: "tm-in-docker",
+        summary:
+          "Docker で、アプリケーションと動く環境をまとめて動かしてみる。どこでも同じように動かせる理由が分かる。",
+        timing: "Linux に慣れたら",
+        title: "Docker",
+      },
+      {
+        id: "tm-in-k8s",
+        summary:
+          "Kubernetes で、たくさんのコンテナをまとめて動かす仕組みを学ぶ。止まったときに自動で立て直す動きを確かめる。",
+        timing: "Docker に慣れたら",
+        title: "Kubernetes",
+      },
+      {
+        id: "tm-in-cloud",
+        lines: TECH_LESSON_LINES["tm-in-cloud"],
+        summary: `サーバーなどをインターネット経由で借りて使うサービスのことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "クラウドサービス",
+        under: [
+          {
+            id: "tm-in-aws",
+            summary:
+              "AWS で、サーバーやストレージを用意して動かしてみる。無料で使える範囲と料金の仕組みを先に確かめる。",
+            timing: "いつでも",
+            title: "AWS",
+          },
+          {
+            id: "tm-in-gcp",
+            summary:
+              "Google Cloud で、サーバーやストレージを用意して動かしてみる。無料で使える範囲と料金の仕組みを先に確かめる。",
+            timing: "いつでも",
+            title: "Google Cloud",
+          },
+          {
+            id: "tm-in-azure",
+            summary:
+              "Azure で、サーバーやストレージを用意して動かしてみる。無料で使える範囲と料金の仕組みを先に確かめる。",
+            timing: "いつでも",
+            title: "Azure",
+          },
+          {
+            id: "tm-in-cloudflare",
+            summary:
+              "Cloudflare で、小さなプログラムや Web サイトを公開してみる。利用者に近い場所で処理を動かす仕組みに触れられる。無料で使える範囲を先に確かめる。",
+            timing: "いつでも",
+            title: "Cloudflare",
+          },
+        ],
+      },
+      {
+        id: "tm-in-serverless",
+        summary:
+          "サーバーを自分で用意せず、呼ばれたときだけプログラムを動かすサーバーレスを試す。向いている処理と向いていない処理を比べる。",
+        timing: "クラウドに慣れたら",
+        title: "サーバーレス",
+      },
+      {
+        id: "tm-in-cicd",
+        summary:
+          "コードを変えるたびに、テストや公開が自動で走る仕組みを作る。手作業での確認漏れが減ることを確かめる。",
+        timing: "コードを公開したら",
+        title: "CI/CD",
+      },
+      {
+        id: "tm-in-iac",
+        summary:
+          "サーバーやネットワークの構成をコードで書いて用意する。同じ環境を何度でも作り直せるようになる。",
+        timing: "クラウドに慣れたら",
+        title: "Infrastructure as Code",
+      },
+      {
+        id: "tm-in-o11y",
+        summary:
+          "ログや指標を集めて、動いているシステムの状態を外から確かめられるようにする。問題が起きたときに原因を探しやすくなる。",
+        timing: "公開したものがあれば",
+        title: "オブザーバビリティ",
+      },
+      {
+        id: "tm-in-security",
+        summary:
+          "クラウドで、誰に何の操作を許すのかを設定する方法を学ぶ。公開してはいけないデータが外から見えていないかを確かめる。",
+        timing: "クラウドに慣れたら",
+        title: "クラウドセキュリティ",
+      },
+      {
+        id: "tm-in-incident",
+        summary:
+          "サービスが止まったときに、影響の確認、復旧、原因の調査をどう進めるのかを学ぶ。公開されている障害報告を読んでみる。",
+        timing: "公開したものがあれば",
+        title: "インシデント対応",
+      },
+      {
+        id: "tm-in-sre",
+        summary:
+          "サービスをどこまで止めずに動かすのかを目標として決め、その目標を守るための運用を考える SRE の考え方を学ぶ。",
+        timing: "公開したものがあれば",
+        title: "SRE",
+      },
+    ],
+  },
+  {
+    id: "tm-ai",
+    lines: TECH_LESSON_LINES["tm-ai"],
+    summary: `データから規則性を学び、予測や分類、生成を行う技術の分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "AI・機械学習",
+    under: [
+      {
+        id: "tm-ai-math",
+        lines: TECH_LESSON_LINES["tm-ai-math"],
+        summary: `機械学習の仕組みを理解するために使う数学のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "数学的基礎",
+        under: [
+          {
+            id: "tm-ai-linear",
+            summary:
+              "ベクトルと行列の計算を学ぶ。たくさんの数値をまとめて扱う機械学習の計算が、行列で書けることを確かめる。",
+            timing: "いつでも",
+            title: "線形代数",
+          },
+          {
+            id: "tm-ai-calculus",
+            summary:
+              "微分を使って、値を少し変えたときに結果がどれだけ変わるのかを求める。モデルが誤差を小さくする方向を、どう見つけているのかが分かる。",
+            timing: "いつでも",
+            title: "微分積分",
+          },
+          {
+            id: "tm-ai-stats",
+            summary:
+              "平均やばらつき、確率の考え方を学ぶ。データからどこまでのことが言えるのかを判断する手がかりになる。",
+            timing: "いつでも",
+            title: "確率・統計",
+          },
+          {
+            id: "tm-ai-optimization",
+            summary:
+              "条件を満たす中で、一番よい値を探す方法を学ぶ。モデルの学習が、誤差を最も小さくする値を探す問題として書けることを確かめる。",
+            timing: "微分積分を学んだら",
+            title: "最適化",
+          },
+        ],
+      },
+      { also: "tm-be-python" },
+      {
+        id: "tm-ai-data",
+        summary:
+          "表のデータを読み込み、欠けた値や形式の違いを整えて、グラフにしてみる。データの癖を知ることが、学習の結果を左右することが分かる。",
+        timing: "Python に慣れたら",
+        title: "データ分析・前処理",
+      },
+      {
+        id: "tm-ai-ml",
+        summary:
+          "用意されたデータで、分類や予測をするモデルを学習させてみる。学習に使っていないデータでの正しさを確かめる。",
+        timing: "データを扱えるようになったら",
+        title: "機械学習",
+      },
+      {
+        id: "tm-ai-dl",
+        summary:
+          "ニューラルネットワークを作って、画像や文章を学習させてみる。層を重ねたモデルが、何を学習しているのかを調べる。",
+        timing: "機械学習を試したら",
+        title: "深層学習",
+      },
+      {
+        id: "tm-ai-framework",
+        lines: TECH_LESSON_LINES["tm-ai-framework"],
+        summary: `モデルを作って学習させるための道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "深層学習を試したら",
+        title: "学習フレームワーク",
+        under: [
+          {
+            id: "tm-ai-pytorch",
+            summary:
+              "PyTorch で、小さなニューラルネットワークを作って学習させてみる。計算を一行ずつ確かめながら書ける作りに触れられる。",
+            timing: "いつでも",
+            title: "PyTorch",
+          },
+          {
+            id: "tm-ai-tensorflow",
+            summary:
+              "TensorFlow で、小さなニューラルネットワークを作って学習させてみる。学習したモデルを、スマートフォンやブラウザで動かす道具もそろっていることを確かめる。",
+            timing: "いつでも",
+            title: "TensorFlow",
+          },
+          {
+            id: "tm-ai-jax",
+            summary:
+              "JAX で、関数の微分や計算の高速化を試してみる。数式に近い書き方で、学習の仕組みを自分で組み立てられることが分かる。",
+            timing: "いつでも",
+            title: "JAX",
+          },
+        ],
+      },
+      {
+        id: "tm-ai-applied",
+        lines: TECH_LESSON_LINES["tm-ai-applied"],
+        summary: `機械学習が使われているさまざまな分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "機械学習を試したら",
+        title: "応用領域",
+        under: [
+          {
+            id: "tm-ai-vision",
+            summary:
+              "画像に写っている物を見分けたり、位置を見つけたりするモデルを動かしてみる。写り方が変わると結果がどう変わるのかを確かめる。",
+            timing: "いつでも",
+            title: "コンピュータビジョン",
+          },
+          {
+            id: "tm-ai-nlp",
+            summary:
+              "文章を分類したり、要約したりするモデルを動かしてみる。コンピュータが言葉をどのように数値として扱っているのかを調べる。",
+            timing: "いつでも",
+            title: "自然言語処理",
+          },
+          {
+            id: "tm-ai-speech",
+            summary:
+              "音声を文字に起こすモデルと、文字から音声を作るモデルを動かしてみる。雑音や話し方の違いで結果がどう変わるのかを確かめる。",
+            timing: "いつでも",
+            title: "音声認識・音声合成",
+          },
+          {
+            id: "tm-ai-recommend",
+            summary:
+              "利用者の行動の記録から、好みに合いそうな商品や記事を選ぶ仕組みを作ってみる。普段使っているサービスのおすすめが、どう決まっているのかを考える。",
+            timing: "いつでも",
+            title: "推薦システム",
+          },
+          {
+            id: "tm-ai-rl",
+            summary:
+              "試行錯誤の結果から、よい行動を学ぶ強化学習を、簡単なゲームで試してみる。報酬の決め方で、学ぶ行動が変わることを確かめる。",
+            timing: "いつでも",
+            title: "強化学習",
+          },
+        ],
+      },
+      {
+        id: "tm-ai-genai",
+        lines: TECH_LESSON_LINES["tm-ai-genai"],
+        summary: `文章や画像を生成するモデルと、それを使う技術のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "生成AI",
+        under: [
+          {
+            id: "tm-ai-transformer",
+            summary:
+              "多くの生成AIの土台になっている Transformer の仕組みを学ぶ。文章のどの部分に注目して次の言葉を決めているのかを調べる。",
+            timing: "深層学習を試したら",
+            title: "Transformer",
+          },
+          {
+            id: "tm-ai-llm",
+            summary:
+              "大規模言語モデルを API や手元の環境で動かしてみる。指示の書き方によって、答えがどう変わるのかを確かめる。",
+            timing: "いつでも",
+            title: "大規模言語モデル",
+          },
+          {
+            id: "tm-ai-image",
+            summary:
+              "文章から画像を作るモデルを動かしてみる。ノイズから少しずつ画像を作り出す仕組みを学ぶ。",
+            timing: "いつでも",
+            title: "画像生成モデル",
+          },
+          {
+            id: "tm-ai-rag",
+            summary:
+              "手元の文書から関係する部分を探し、言語モデルに渡して答えさせる RAG を作ってみる。根拠のある答えを返させる工夫を知る。",
+            timing: "大規模言語モデルを使ったら",
+            title: "RAG",
+          },
+          {
+            id: "tm-ai-finetune",
+            summary:
+              "学習済みのモデルに、自分で用意したデータを追加で学習させてみる。少ないデータでも、目的に合った答え方に変えられることを確かめる。",
+            timing: "大規模言語モデルを使ったら",
+            title: "ファインチューニング",
+          },
+          {
+            id: "tm-ai-agent",
+            summary:
+              "言語モデルに道具を使わせ、調べものや作業を何段階も進めさせる仕組みを作ってみる。どこで失敗しやすいのかを確かめる。",
+            timing: "大規模言語モデルを使ったら",
+            title: "AIエージェント",
+          },
+        ],
+      },
+      {
+        id: "tm-ai-eval",
+        summary:
+          "モデルの正しさを、どんなデータと指標で測るのかを学ぶ。測り方によって、同じモデルの評価が変わることを確かめる。",
+        timing: "機械学習を試したら",
+        title: "モデルの評価",
+      },
+      {
+        id: "tm-ai-inference",
+        summary:
+          "学習したモデルを、少ない計算量やメモリで速く動かす方法を学ぶ。速さと正しさの釣り合いを確かめる。",
+        timing: "モデルを動かしたら",
+        title: "推論の最適化",
+      },
+      {
+        id: "tm-ai-safety",
+        summary:
+          "AI の判断に含まれる偏りや、誤った答え、悪用のされ方を知る。作る側が何に気をつけるべきかを考える。",
+        timing: "いつでも",
+        title: "AIの安全性・倫理",
+      },
+      {
+        id: "tm-ai-mlops",
+        summary:
+          "モデルの学習から公開、運用までを、繰り返し行える仕組みにする方法を学ぶ。データが変わって正しさが落ちたことに気づく方法を知る。",
+        timing: "モデルを公開したら",
+        title: "MLOps",
+      },
+    ],
+  },
+  {
+    id: "tm-mobile",
+    lines: TECH_LESSON_LINES["tm-mobile"],
+    summary: `スマートフォンやパソコンの上で動くアプリケーションを作る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "モバイル・デスクトップ",
+    under: [
+      {
+        id: "tm-mo-ios",
+        lines: TECH_LESSON_LINES["tm-mo-ios"],
+        summary: `iPhone や iPad で動くアプリを作るための道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "iOS",
+        under: [
+          {
+            id: "tm-mo-swift",
+            summary:
+              "Swift で小さなプログラムを書いてみる。値がないかもしれない場合を、書き方で区別する考え方に触れられる。",
+            timing: "いつでも",
+            title: "Swift",
+          },
+          {
+            id: "tm-mo-swiftui",
+            summary:
+              "SwiftUI で、画面を一つ作ってシミュレータで動かしてみる。データが変わると画面がどう更新されるのかを確かめる。",
+            timing: "Swift に慣れたら",
+            title: "SwiftUI",
+          },
+        ],
+      },
+      {
+        id: "tm-mo-android",
+        lines: TECH_LESSON_LINES["tm-mo-android"],
+        summary: `Android の端末で動くアプリを作るための道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "Android",
+        under: [
+          {
+            id: "tm-be-kotlin",
+            summary:
+              "Kotlin で小さなプログラムを書いてみる。Java と同じ環境で動き、Android アプリの開発でも使われる言語だと分かる。",
+            timing: "いつでも",
+            title: "Kotlin",
+          },
+          {
+            id: "tm-mo-compose",
+            summary:
+              "Jetpack Compose で、画面を一つ作ってエミュレータで動かしてみる。データが変わると画面がどう更新されるのかを確かめる。",
+            timing: "Kotlin に慣れたら",
+            title: "Jetpack Compose",
+          },
+        ],
+      },
+      {
+        id: "tm-mo-cross",
+        lines: TECH_LESSON_LINES["tm-mo-cross"],
+        summary: `一つのコードから複数の OS 向けのアプリを作る道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "クロスプラットフォーム",
+        under: [
+          {
+            id: "tm-mo-flutter",
+            summary:
+              "Flutter で、一つのコードから iOS と Android の両方で動くアプリを作ってみる。OS ごとの見た目や動きの違いをどう扱っているのかを確かめる。",
+            timing: "いつでも",
+            title: "Flutter",
+          },
+          {
+            id: "tm-mo-rn",
+            summary:
+              "React Native で、React の書き方のままスマートフォンのアプリを作ってみる。Web の画面づくりとどこが同じで、どこが違うのかを比べる。",
+            timing: "React に慣れたら",
+            title: "React Native",
+          },
+        ],
+      },
+      {
+        id: "tm-mo-desktop",
+        lines: TECH_LESSON_LINES["tm-mo-desktop"],
+        summary: `パソコンで動くアプリケーションを作るための道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "デスクトップ",
+        under: [
+          {
+            id: "tm-mo-electron",
+            summary:
+              "Electron で、HTML と JavaScript を使ってパソコンのアプリを作ってみる。Web の技術でファイルや OS の機能を扱う方法を知る。",
+            timing: "JavaScript に慣れたら",
+            title: "Electron",
+          },
+          {
+            id: "tm-mo-tauri",
+            summary:
+              "Tauri で、Web の技術を使った小さなパソコンのアプリを作ってみる。Electron と比べて、アプリの大きさやメモリの使い方がどう違うのかを確かめる。",
+            timing: "JavaScript に慣れたら",
+            title: "Tauri",
+          },
+          {
+            id: "tm-mo-qt",
+            summary:
+              "Qt で、Windows、macOS、Linux で動くアプリを作ってみる。C++ や Python から画面を組み立てる方法に触れられる。",
+            timing: "いつでも",
+            title: "Qt",
+          },
+          {
+            id: "tm-mo-dotnet",
+            summary:
+              ".NET で、C# を使ったパソコンのアプリを作ってみる。Windows の機能と連携するアプリの作り方に触れられる。",
+            timing: "C# に慣れたら",
+            title: ".NET",
+          },
+        ],
+      },
+      {
+        id: "tm-mo-device",
+        summary:
+          "カメラや位置情報、センサーなど、端末の機能をアプリから使ってみる。利用者に許可を求める仕組みも確かめる。",
+        timing: "アプリを一つ作ったら",
+        title: "デバイスAPI",
+      },
+      {
+        id: "tm-mo-offline",
+        summary:
+          "通信がつながらないときにもアプリが使えるよう、データを端末に保存して後でサーバーとそろえる方法を学ぶ。",
+        timing: "アプリを一つ作ったら",
+        title: "オフライン処理",
+      },
+      {
+        id: "tm-mo-distribution",
+        summary:
+          "作ったアプリをストアで公開したり、更新を届けたりする手順を調べる。公開までに求められる審査や署名の仕組みを知る。",
+        timing: "アプリを一つ作ったら",
+        title: "アプリケーション配信",
+      },
+    ],
+  },
+  {
+    id: "tm-game",
+    lines: TECH_LESSON_LINES["tm-game"],
+    summary: `ゲームや、コンピュータ上の映像と仮想的な世界を作る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "ゲーム・グラフィックス",
+    under: [
+      {
+        id: "tm-ga-lang",
+        lines: TECH_LESSON_LINES["tm-ga-lang"],
+        summary: `ゲームや描画のプログラムで使われる言語のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "プログラミング言語",
+        under: [
+          {
+            id: "tm-ga-cpp",
+            summary:
+              "C++ で小さなプログラムを書いてみる。メモリを自分で管理しながら、速く動くプログラムを書く方法に触れられる。",
+            timing: "いつでも",
+            title: "C++",
+          },
+          {
+            id: "tm-be-csharp",
+            summary:
+              "C# で小さなプログラムを書いてみる。業務システムからゲームまで、使われる場面の広い言語だと分かる。",
+            timing: "いつでも",
+            title: "C#",
+          },
+          {
+            id: "tm-be-rust",
+            summary:
+              "Rust で小さなプログラムを書いてみる。メモリの扱いをコンパイラがどう確かめているのかに触れられる。",
+            timing: "いつでも",
+            title: "Rust",
+          },
+        ],
+      },
+      {
+        id: "tm-ga-engine",
+        lines: TECH_LESSON_LINES["tm-ga-engine"],
+        summary: `ゲームを作るための機能をまとめた道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "ゲームエンジン",
+        under: [
+          {
+            id: "tm-ga-unity",
+            summary:
+              "Unity で、キャラクターを動かせる小さなゲームを作ってみる。C# のスクリプトで動きを付ける方法を学ぶ。",
+            timing: "いつでも",
+            title: "Unity",
+          },
+          {
+            id: "tm-ga-unreal",
+            summary:
+              "Unreal Engine で、小さな3Dの場面を作って動かしてみる。ノードをつないで動きを組み立てる仕組みにも触れられる。",
+            timing: "いつでも",
+            title: "Unreal Engine",
+          },
+          {
+            id: "tm-ga-godot",
+            summary:
+              "Godot で、小さな2Dのゲームを作ってみる。ソースコードが公開されたエンジンで、中の仕組みを読むこともできる。",
+            timing: "いつでも",
+            title: "Godot",
+          },
+        ],
+      },
+      {
+        id: "tm-ga-loop",
+        summary:
+          "入力を受け取り、状態を更新し、画面を描く処理を、一秒間に何十回も繰り返すゲームループを書いてみる。処理が遅れたときに動きがどう変わるのかを確かめる。",
+        timing: "ゲームを一つ作ったら",
+        title: "ゲームループ",
+      },
+      {
+        id: "tm-ga-ai",
+        summary:
+          "敵や仲間のキャラクターが、状況に応じて動きを選ぶ仕組みを作ってみる。経路の探し方や、行動の切り替え方を学ぶ。",
+        timing: "ゲームを一つ作ったら",
+        title: "ゲームAI",
+      },
+      {
+        id: "tm-ga-network",
+        summary:
+          "離れた場所にいる複数の人が、同じゲームを同時に遊べる仕組みを学ぶ。通信の遅れを、画面の上でどう目立たなくしているのかを調べる。",
+        timing: "ゲームを一つ作ったら",
+        title: "リアルタイム通信",
+      },
+      {
+        id: "tm-ga-cg",
+        lines: TECH_LESSON_LINES["tm-ga-cg"],
+        summary: `コンピュータで画像や映像を作り出す技術のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "コンピュータグラフィックス",
+        under: [
+          {
+            id: "tm-ga-math",
+            summary:
+              "ベクトルや行列を使って、3D空間で物体を動かしたり回したりする計算を学ぶ。カメラから見た画面の位置を求めてみる。",
+            timing: "いつでも",
+            title: "3D数学",
+          },
+          {
+            id: "tm-ga-pipeline",
+            summary:
+              "3Dの形のデータが、画面の点の色になるまでに通る処理の順番を学ぶ。それぞれの段階で何が計算されているのかを知る。",
+            timing: "3D数学を学んだら",
+            title: "レンダリングパイプライン",
+          },
+          {
+            id: "tm-ga-shader",
+            summary:
+              "画面の点の色や物体の形を決める小さなプログラム、シェーダーを書いてみる。少しの式の違いで見た目が大きく変わることを確かめる。",
+            timing: "レンダリングパイプラインを学んだら",
+            title: "シェーダー",
+          },
+          {
+            id: "tm-ga-lighting",
+            summary:
+              "光が物体に当たって反射する様子を、計算で表す方法を学ぶ。光の向きや材質を変えて、見え方の違いを確かめる。",
+            timing: "シェーダーを書いたら",
+            title: "ライティング",
+          },
+          {
+            id: "tm-ga-raytracing",
+            summary:
+              "光の道筋を一本ずつたどって画像を作るレイトレーシングを、小さなプログラムで書いてみる。影や映り込みが自然に表れることを確かめる。",
+            timing: "3D数学を学んだら",
+            title: "レイトレーシング",
+          },
+        ],
+      },
+      {
+        id: "tm-ga-api",
+        lines: TECH_LESSON_LINES["tm-ga-api"],
+        summary: `プログラムから GPU に描画を頼むための仕組みのことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "コンピュータグラフィックスを学んだら",
+        title: "グラフィックスAPI",
+        under: [
+          {
+            id: "tm-ga-opengl",
+            summary:
+              "OpenGL で、三角形を一つ画面に描いてみる。多くの環境で動き、資料も多い描画の仕組みに触れられる。",
+            timing: "いつでも",
+            title: "OpenGL",
+          },
+          {
+            id: "tm-ga-vulkan",
+            summary:
+              "Vulkan で、三角形を一つ画面に描いてみる。GPU に何をさせるかを細かく指定する代わりに、書く量が多くなることを確かめる。",
+            timing: "OpenGL に慣れたら",
+            title: "Vulkan",
+          },
+          {
+            id: "tm-ga-directx",
+            summary:
+              "DirectX で、三角形を一つ画面に描いてみる。Windows やゲーム機で使われている描画の仕組みに触れられる。",
+            timing: "いつでも",
+            title: "DirectX",
+          },
+          {
+            id: "tm-ga-webgpu",
+            summary:
+              "WebGPU で、ブラウザの中で三角形を描いてみる。インストールなしで、GPU を使った描画や計算を試せることが分かる。",
+            timing: "JavaScript に慣れたら",
+            title: "WebGPU",
+          },
+        ],
+      },
+      {
+        id: "tm-ga-physics",
+        summary:
+          "物体の落下や衝突を、計算で再現する方法を学ぶ。計算を簡単にすると、すり抜けや揺れが起きることを確かめる。",
+        timing: "ゲームを一つ作ったら",
+        title: "物理シミュレーション",
+      },
+      {
+        id: "tm-ga-modeling",
+        summary:
+          "Blender などの道具で、簡単な物体の3Dモデルを作ってみる。形のデータが、点と面の集まりでできていることを確かめる。",
+        timing: "いつでも",
+        title: "3Dモデリング",
+      },
+      {
+        id: "tm-ga-xr",
+        summary:
+          "VR や AR の機器、またはスマートフォンで、仮想の物体を現実の空間に重ねる体験を作ってみる。頭や手の動きをどう読み取っているのかを調べる。",
+        timing: "ゲームエンジンに慣れたら",
+        title: "XR（VR・AR・MR）",
+      },
+    ],
+  },
+  {
+    id: "tm-embedded",
+    lines: TECH_LESSON_LINES["tm-embedded"],
+    summary: `ソフトウェアと電子回路や機械を組み合わせて、現実世界に働きかける分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "組み込み・ハードウェア",
+    under: [
+      {
+        id: "tm-em-lang",
+        lines: TECH_LESSON_LINES["tm-em-lang"],
+        summary: `機器の中で動くプログラムに使われる言語のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "プログラミング言語",
+        under: [
+          {
+            id: "tm-em-c",
+            summary:
+              "C で小さなプログラムを書いてみる。メモリの番地を直接扱う書き方と、機器の中で動くプログラムの多くが C で書かれている理由を知る。",
+            timing: "いつでも",
+            title: "C",
+          },
+          { also: "tm-ga-cpp" },
+          { also: "tm-be-rust" },
+        ],
+      },
+      {
+        id: "tm-em-circuit",
+        summary:
+          "電圧、電流、抵抗の関係を学び、ブレッドボードで LED を光らせる回路を組んでみる。部品の値を変えて、明るさがどう変わるのかを確かめる。",
+        timing: "いつでも",
+        title: "電子回路",
+      },
+      {
+        id: "tm-em-digital",
+        summary:
+          "0 と 1 の信号を組み合わせて計算や記憶をする、論理回路の仕組みを学ぶ。コンピュータの中で足し算がどう行われているのかが分かる。",
+        timing: "いつでも",
+        title: "デジタル回路",
+      },
+      {
+        id: "tm-em-mcu",
+        lines: TECH_LESSON_LINES["tm-em-mcu"],
+        summary: `電子部品を動かすための小さなコンピュータのことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "マイクロコントローラ",
+        under: [
+          {
+            id: "tm-em-arduino",
+            summary:
+              "Arduino で、LED を点滅させたり、センサーの値を読んだりしてみる。資料が多く、初めての電子工作でも始めやすい。",
+            timing: "いつでも",
+            title: "Arduino",
+          },
+          {
+            id: "tm-em-esp32",
+            summary:
+              "ESP32 で、Wi-Fi につないでセンサーの値を送ってみる。通信の機能を持つ小さなコンピュータでできることを確かめる。",
+            timing: "いつでも",
+            title: "ESP32",
+          },
+          {
+            id: "tm-em-pico",
+            summary:
+              "Raspberry Pi Pico で、ボタンや LED を動かすプログラムを書いてみる。C や MicroPython など、書き方を選べることを確かめる。",
+            timing: "いつでも",
+            title: "Raspberry Pi Pico",
+          },
+        ],
+      },
+      {
+        id: "tm-em-firmware",
+        summary:
+          "機器の電源が入ってから動き続ける、ファームウェアを書いてみる。限られたメモリと処理能力の中で、どう作るのかを学ぶ。",
+        timing: "マイクロコントローラを動かしたら",
+        title: "ファームウェア",
+      },
+      {
+        id: "tm-em-protocol",
+        summary:
+          "I2C や SPI、UART など、部品同士がデータをやり取りする決まりを学ぶ。センサーとマイクロコントローラをつないで、値を読み取ってみる。",
+        timing: "マイクロコントローラを動かしたら",
+        title: "通信プロトコル",
+      },
+      {
+        id: "tm-em-rtos",
+        summary:
+          "決められた時間までに処理を終えることを守るリアルタイムOSを試す。複数の処理を切り替えながら動かす仕組みを確かめる。",
+        timing: "ファームウェアを書いたら",
+        title: "リアルタイムOS",
+      },
+      {
+        id: "tm-em-fpga",
+        summary:
+          "回路の構成を後から書き換えられる FPGA で、簡単な回路を作ってみる。ハードウェアの動きを、プログラムのような言葉で書く方法を知る。",
+        timing: "デジタル回路を学んだら",
+        title: "FPGA",
+      },
+      {
+        id: "tm-em-pcb",
+        summary:
+          "ブレッドボードで組んだ回路を、プリント基板の設計に起こしてみる。部品の配置や配線の引き方で、動きやすさが変わることを知る。",
+        timing: "電子回路を組んだら",
+        title: "PCB設計",
+      },
+      {
+        id: "tm-em-iot",
+        summary:
+          "センサーの値をインターネット経由で集め、離れた場所から確かめられる仕組みを作ってみる。電池の持ちや通信の安全性も考える。",
+        timing: "マイクロコントローラを動かしたら",
+        title: "IoT",
+      },
+      {
+        id: "tm-em-control",
+        summary:
+          "センサーで測った値をもとに、モーターなどの動きを目標に近づける制御の方法を学ぶ。設定する値によって、行き過ぎや揺れが起きることを確かめる。",
+        timing: "マイクロコントローラを動かしたら",
+        title: "制御工学",
+      },
+      {
+        id: "tm-em-robotics",
+        summary:
+          "センサーとモーターを組み合わせて、周りの様子に応じて動くロボットを作ってみる。機械、電子回路、ソフトウェアのどこで問題が起きているのかを切り分ける。",
+        timing: "制御工学を学んだら",
+        title: "ロボティクス",
+      },
+    ],
+  },
+  {
+    id: "tm-cs",
+    lines: TECH_LESSON_LINES["tm-cs"],
+    summary: `計算や処理の理論と仕組みを扱う分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "コンピュータサイエンス",
+    under: [
+      {
+        id: "tm-cs-discrete",
+        summary:
+          "集合、論理、グラフなど、とびとびの値を扱う数学を学ぶ。アルゴリズムやデータベースを説明するときの言葉になる。",
+        timing: "いつでも",
+        title: "離散数学",
+      },
+      {
+        id: "tm-cs-algo",
+        summary:
+          "探索や並べ替えなどの手順を学び、自分で書いてみる。同じ結果でも、手順の選び方で処理の速さが大きく変わることが分かる。",
+        timing: "プログラムを書けるようになったら",
+        title: "アルゴリズム",
+      },
+      {
+        id: "tm-cs-ds",
+        summary:
+          "配列、リスト、木、ハッシュ表など、データのしまい方を学ぶ。しまい方によって、探す速さや追加する速さが変わることを確かめる。",
+        timing: "プログラムを書けるようになったら",
+        title: "データ構造",
+      },
+      {
+        id: "tm-cs-complexity",
+        summary:
+          "問題を解くのに必要な時間や記憶の量が、入力の大きさに応じてどう増えるのかを学ぶ。効率よく解く方法が知られていない問題があることを知る。",
+        timing: "アルゴリズムを学んだら",
+        title: "計算量理論",
+      },
+      {
+        id: "tm-cs-computability",
+        summary:
+          "どんなプログラムでも解けない問題があることを、計算のモデルを使って学ぶ。プログラムが止まるかどうかを判定できない理由を追ってみる。",
+        timing: "離散数学を学んだら",
+        title: "計算可能性理論",
+      },
+      {
+        id: "tm-cs-arch",
+        summary:
+          "CPU やメモリがどのように命令を実行しているのかを学ぶ。書いたプログラムが実際にどう動くのかの見通しが立つ。",
+        timing: "いつでも",
+        title: "コンピュータアーキテクチャ",
+      },
+      {
+        id: "tm-cs-os",
+        summary:
+          "プロセスやメモリ、ファイルを OS がどう管理しているのかを学ぶ。複数のプログラムが同時に動ける理由が分かる。",
+        timing: "コンピュータアーキテクチャを学んだら",
+        title: "オペレーティングシステム",
+      },
+      {
+        id: "tm-cs-network",
+        summary:
+          "データを小さな単位に分けて送り、届いたかを確かめる通信の仕組みを、層に分けて学ぶ。通信が失われたり遅れたりしても届く理由が分かる。",
+        timing: "いつでも",
+        title: "コンピュータネットワーク",
+      },
+      {
+        id: "tm-cs-plt",
+        summary:
+          "型や評価の仕組みなど、プログラミング言語がどう作られているのかを学ぶ。言語ごとの違いを説明できるようになる。",
+        timing: "二つ以上の言語を書いたら",
+        title: "プログラミング言語理論",
+      },
+      {
+        id: "tm-cs-compiler",
+        summary:
+          "書いたプログラムを読み取り、実行できる形に変える仕組みを学ぶ。小さな計算式を読んで計算するプログラムを作ってみる。",
+        timing: "データ構造を学んだら",
+        title: "コンパイラ・インタプリタ",
+      },
+      {
+        id: "tm-cs-types",
+        summary:
+          "型を使って、プログラムが実行前に誤りを含まないことを確かめる理論を学ぶ。型の付け方の規則を、自分の手で追ってみる。",
+        timing: "プログラミング言語理論を学んだら",
+        title: "型理論",
+      },
+      {
+        id: "tm-cs-information",
+        summary:
+          "情報の量を数値で測る考え方を学ぶ。データをどこまで小さく圧縮できるのか、雑音の中でどう正しく伝えるのかが分かる。",
+        timing: "確率を学んだら",
+        title: "情報理論",
+      },
+      {
+        id: "tm-cs-crypto",
+        summary:
+          "暗号の安全性を、数学を使ってどう示すのかを学ぶ。鍵を知らない人には、内容を現実的な時間で読めないと言える理由を追ってみる。",
+        timing: "離散数学を学んだら",
+        title: "暗号理論",
+      },
+      {
+        id: "tm-cs-concurrency",
+        summary:
+          "複数の処理を同時に進めるときに起こる問題と、その防ぎ方を学ぶ。同じデータを同時に書き換えると何が起こるのかを確かめる。",
+        timing: "オペレーティングシステムを学んだら",
+        title: "並行・並列計算",
+      },
+      {
+        id: "tm-cs-formal",
+        summary:
+          "プログラムや設計が仕様どおりに動くことを、数学的に確かめる方法を学ぶ。小さな仕様を書いて、検証の道具で確かめてみる。",
+        timing: "論理を学んだら",
+        title: "形式手法・形式検証",
+      },
+    ],
+  },
+  {
+    id: "tm-security",
+    lines: TECH_LESSON_LINES["tm-security"],
+    summary: `情報やシステムを脅威から守る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "セキュリティ",
+    under: [
+      {
+        id: "tm-se-basics",
+        summary:
+          "情報を守るとはどういうことか、守るべきものと脅威、対策の考え方を学ぶ。身近なサービスで、何が守られているのかを考えてみる。",
+        timing: "いつでも",
+        title: "セキュリティの基礎",
+      },
+      {
+        id: "tm-se-web",
+        summary:
+          "Web アプリケーションで起こりやすい脆弱性の種類と、その原因を学ぶ。練習用に作られたアプリケーションで、実際に確かめてみる。",
+        timing: "Web アプリケーションを作ったら",
+        title: "Webアプリケーションセキュリティ",
+      },
+      {
+        id: "tm-se-network",
+        summary:
+          "通信の盗み見や、なりすまし、不正な接続を防ぐ方法を学ぶ。自分の手元の通信を観察して、何が見えているのかを確かめる。",
+        timing: "ネットワークを学んだら",
+        title: "ネットワークセキュリティ",
+      },
+      {
+        id: "tm-se-crypto",
+        summary:
+          "暗号化、署名、ハッシュなどを、目的に応じて正しく使う方法を学ぶ。使い方を誤ると、強い暗号でも守れなくなることを知る。",
+        timing: "いつでも",
+        title: "暗号技術",
+      },
+      {
+        id: "tm-se-assessment",
+        summary:
+          "システムに脆弱性がないかを、決められた手順で調べる方法を学ぶ。許可を得たものだけを調べるという決まりも知る。",
+        timing: "Webアプリケーションセキュリティを学んだら",
+        title: "脆弱性診断",
+      },
+      { also: "ctf" },
+      {
+        id: "tm-se-coding",
+        summary:
+          "入力の確かめ方や、秘密の情報の扱い方など、脆弱性を作り込まないための書き方を学ぶ。自分の書いたコードを見直してみる。",
+        timing: "プログラムを書けるようになったら",
+        title: "セキュアコーディング",
+      },
+      {
+        id: "tm-se-supply",
+        summary:
+          "自分のソフトウェアが使っているライブラリや道具が、攻撃の入り口になる仕組みを学ぶ。使っているライブラリに知られた脆弱性がないかを調べてみる。",
+        timing: "ライブラリを使ったら",
+        title: "ソフトウェアサプライチェーン",
+      },
+      {
+        id: "tm-se-forensics",
+        summary:
+          "攻撃を受けた機器に残った記録から、何が起きたのかを調べる方法を学ぶ。練習用のデータで、記録をたどってみる。",
+        timing: "セキュリティの基礎を学んだら",
+        title: "デジタルフォレンジック",
+      },
+    ],
+  },
+  {
+    id: "tm-data",
+    lines: TECH_LESSON_LINES["tm-data"],
+    summary: `データを集めて整え、使える状態にする分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "データエンジニアリング",
+    under: [
+      { also: "tm-be-sql" },
+      { also: "tm-be-modeling" },
+      {
+        id: "tm-de-pipeline",
+        summary:
+          "データを集め、加工し、保存するまでの流れを、自動で繰り返し動く仕組みにする。途中で失敗したときに、どこからやり直すのかを考える。",
+        timing: "SQL を書いたら",
+        title: "データパイプライン",
+      },
+      {
+        id: "tm-de-etl",
+        summary:
+          "データを加工してから保存する ETL と、保存してから加工する ELT の違いを学ぶ。それぞれが向いている場面を比べる。",
+        timing: "データパイプラインを作ったら",
+        title: "ETL・ELT",
+      },
+      {
+        id: "tm-de-warehouse",
+        summary:
+          "分析のために、さまざまなデータを一か所に整えて集めるデータウェアハウスを使ってみる。大量のデータを速く集計できる仕組みを知る。",
+        timing: "SQL を書いたら",
+        title: "データウェアハウス",
+      },
+      {
+        id: "tm-de-lake",
+        summary:
+          "形式の違うデータを、元の形のまま大量にためておくデータレイクの仕組みを学ぶ。データウェアハウスとの使い分けを考える。",
+        timing: "データウェアハウスを使ったら",
+        title: "データレイク",
+      },
+      {
+        id: "tm-de-stream",
+        summary:
+          "次々に届くデータを、届いた順にその場で処理する仕組みを学ぶ。まとめて処理する方法と、結果が出るまでの時間を比べる。",
+        timing: "データパイプラインを作ったら",
+        title: "ストリーム処理",
+      },
+      {
+        id: "tm-de-distributed",
+        summary:
+          "一台では扱いきれない量のデータを、複数のコンピュータで分けて処理する方法を学ぶ。分け方によって速さが変わることを確かめる。",
+        timing: "データパイプラインを作ったら",
+        title: "分散データ処理",
+      },
+      {
+        id: "tm-de-viz",
+        summary:
+          "集計した結果を、グラフやダッシュボードにして見せてみる。同じデータでも、見せ方で受け取られ方が変わることを確かめる。",
+        timing: "SQL を書いたら",
+        title: "データ可視化",
+      },
+      {
+        id: "tm-de-governance",
+        summary:
+          "データの意味、持ち主、使ってよい範囲を決めて管理する方法を学ぶ。個人に関するデータを扱うときの決まりも知る。",
+        timing: "データを扱う仕組みを作ったら",
+        title: "データガバナンス",
+      },
+    ],
+  },
+];
