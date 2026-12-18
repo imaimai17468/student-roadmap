@@ -25,7 +25,7 @@ export const CATEGORIES: readonly Category[] = [
  */
 export const TRACKS: readonly Track[] = [
   { category: "start", id: "start", label: "スタート" },
-  { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 3 },
+  { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 5 },
   { category: "ability", id: "collaboration", label: "対人・協働能力" },
   { category: "ability", id: "intellect", label: "教養・知的能力" },
   { category: "society", id: "career", label: "キャリア・社会理解" },

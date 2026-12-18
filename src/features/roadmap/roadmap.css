@@ -312,6 +312,22 @@
       var(--motion-ease-in-out) var(--celebration-grow-delay) both;
   }
 
+  /*
+   * A comb grows as one branch: its trunk first, then the branches off it,
+   * which start halfway through the line step, as the trunk nears its end,
+   * and finish with the line step.
+   */
+  [data-map-edge][data-edge-part="trunk"][data-celebration="grow"] {
+    animation-duration: calc(var(--celebration-grow-duration) * 0.6);
+  }
+
+  [data-map-edge][data-edge-part="branch"][data-celebration="grow"] {
+    animation-duration: calc(var(--celebration-grow-duration) * 0.5);
+    animation-delay: calc(
+      var(--celebration-grow-delay) + var(--celebration-grow-duration) * 0.5
+    );
+  }
+
   [data-map-node][data-celebration="burst"] {
     transform-box: fill-box;
     transform-origin: center;

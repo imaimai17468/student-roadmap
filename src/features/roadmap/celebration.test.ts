@@ -35,8 +35,9 @@ const placed = (link: RoadmapEdge): PlacedEdge => ({
   from: { x: 0, y: 0 },
   id: `${link.from}->${link.to}`,
   kind: link.kind,
+  part: "line",
   sourceId: link.from,
-  targetId: link.to,
+  targetIds: [link.to],
   to: { x: 1, y: 1 },
 });
 
@@ -71,6 +72,30 @@ describe(celebrationOf, () => {
   it("should grow the lines to the items it leaves open and unlock only what nothing else still holds when the item becomes done", () => {
     expect(celebrationOf(change(), graph)).toStrictEqual(
       burst("start", ["start->a", "start->d"], ["a"])
+    );
+  });
+
+  it("should grow a trunk and unlock the items hung on it that it opens when one of them is still held by another item", () => {
+    const trunk: PlacedEdge = {
+      ...placed({ from: "start", kind: "next", to: "b" }),
+      id: "start->trunk",
+      part: "trunk",
+      targetIds: ["b", "a"],
+    };
+    expect(celebrationOf(change(), { edges: [trunk], links })).toStrictEqual(
+      burst("start", ["start->trunk"], ["a"])
+    );
+  });
+
+  it("should leave a trunk still when every item hung on it stays locked", () => {
+    const trunk: PlacedEdge = {
+      ...placed({ from: "start", kind: "next", to: "b" }),
+      id: "start->trunk",
+      part: "trunk",
+      targetIds: ["b"],
+    };
+    expect(celebrationOf(change(), { edges: [trunk], links })).toStrictEqual(
+      burst("start", [], [])
     );
   });
 

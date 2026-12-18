@@ -8,7 +8,7 @@ import { NO_CELEBRATION } from "./celebration.ts";
 import type { EdgeStroke } from "./edge-stroke.ts";
 import { edgeStrokesOf } from "./edge-stroke.ts";
 
-const EDGE = { id: "start->a", targetId: "a" };
+const EDGE = { id: "start->a", targetIds: ["a"] };
 
 const LOCKED: EdgeStroke = {
   attributes: { "data-celebration": "none", "data-look": "locked" },
@@ -48,6 +48,36 @@ describe(edgeStrokesOf, () => {
     expect(edgeStrokesOf(EDGE, NO_CELEBRATION, new Set(["a"]))).toStrictEqual([
       LOCKED,
     ]);
+  });
+
+  it("should draw an open stroke when a trunk leads to one open item among locked ones", () => {
+    expect(
+      edgeStrokesOf(
+        { id: "start->a", targetIds: ["a", "b"] },
+        NO_CELEBRATION,
+        new Set(["a"])
+      )
+    ).toStrictEqual([open("start->a", "none")]);
+  });
+
+  it("should draw one locked stroke when every item a trunk leads to is locked", () => {
+    expect(
+      edgeStrokesOf(
+        { id: "start->a", targetIds: ["a", "b"] },
+        NO_CELEBRATION,
+        new Set(["a", "b"])
+      )
+    ).toStrictEqual([LOCKED]);
+  });
+
+  it("should draw the open stroke over the locked one when the completion unlocks an item a trunk leads to that is not its first", () => {
+    expect(
+      edgeStrokesOf(
+        { id: "start->a", targetIds: ["a", "b"] },
+        burst(["start->a"], ["b"], "playing"),
+        new Set()
+      )
+    ).toStrictEqual([LOCKED, open("start->a:growth", "grow")]);
   });
 
   it("should keep the locked stroke when an item the completion unlocks is locked again while it plays", () => {

@@ -21,14 +21,16 @@ export const SEPARATION_BOX = {
   width: NODE_SIZE.width + 24,
 };
 
+/** Half of `SEPARATION_BOX` each way, the room a box keeps round its centre. */
+export const SEPARATION_HALF = {
+  height: SEPARATION_BOX.height / 2,
+  width: SEPARATION_BOX.width / 2,
+};
+
 /**
  * How far each tier sits from the hub, in graph units. The hub is tier 0, so
- * it sits on the centre, a hair off zero so the sideways step along a ring
- * still divides by its radius.
+ * it sits on the centre, a hair off zero.
  */
-/** How far apart the rings past the first lie, in graph units. */
-export const RING_GAP = 230;
-
 export const RING_RADII = {
   0: Number.EPSILON,
   1: 270,
@@ -36,9 +38,6 @@ export const RING_RADII = {
   3: 730,
   4: 960,
   5: 1190,
-  6: 1420,
-  7: 1650,
-  8: 1880,
 } satisfies Record<Tier, number>;
 
 /**
@@ -118,6 +117,19 @@ export const TOUR_GEOMETRY = {
   roomShare: 0.4,
   screenMargin: 12,
 };
+
+/**
+ * How far a comb must face off the horizontal, as a sine, to hang straight
+ * up or down rather than across.
+ */
+export const COMB_UPRIGHT = 0.4;
+
+/**
+ * How many times deeper two combs may overlap across than up and down and
+ * still part sideways, so combs hanging up beside each other move apart
+ * along the ring rather than one above the other.
+ */
+export const BLOCK_SIDEWAYS = 3;
 
 /** How much of a Japanese character's width a Latin letter, a digit or a space takes in a node's label. */
 export const LABEL_HALF_WIDTH = 0.55;

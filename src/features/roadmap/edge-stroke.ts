@@ -26,7 +26,7 @@ export interface EdgeStroke {
 
 export interface StrokedEdge {
   readonly id: string;
-  readonly targetId: string;
+  readonly targetIds: readonly string[];
 }
 
 const lockedStroke = (edge: StrokedEdge): EdgeStroke => ({
@@ -68,12 +68,12 @@ export const edgeStrokesOf = (
   locked: ReadonlySet<string>
 ): readonly EdgeStroke[] => {
   const growth = edgeCelebrationOf(celebration, edge.id);
-  if (locked.has(edge.targetId)) {
+  if (edge.targetIds.every((id) => locked.has(id))) {
     return [lockedStroke(edge)];
   }
   if (
     celebration.kind === "burst" &&
-    celebration.unlockedIds.has(edge.targetId)
+    edge.targetIds.some((id) => celebration.unlockedIds.has(id))
   ) {
     const overlayKey = `${edge.id}:growth`;
     if (growth === "none") {

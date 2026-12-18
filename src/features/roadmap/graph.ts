@@ -1,16 +1,21 @@
 import { Array, Option } from "effect";
+import type { Block } from "./blocks.ts";
+import { partBlocks } from "./blocks.ts";
+import type { Comb, CombItem } from "./comb.ts";
+import { COMB_COLUMNS, combOf } from "./comb.ts";
 import { drawHandLine } from "./hand-line.shape.ts";
 import {
   BOUNDS_PADDING,
   ARC_SAMPLES,
   CATEGORY_GAP,
   CATEGORY_LABEL,
+  COMB_UPRIGHT,
   LABEL_HALF_WIDTH,
   NODE_SIZE,
-  RING_GAP,
   RING_RADII,
   SECTOR_RADII,
   SEPARATION_BOX,
+  SEPARATION_HALF,
   SEPARATION_ROUNDS,
 } from "./map.tuning.ts";
 import { separateBoxes } from "./separation.ts";
@@ -46,18 +51,28 @@ export interface Track {
 }
 
 /**
- * How far from the centre a node sits, counted in rings: 0 is the hub every
- * category starts from, 1 the lesson that opens each track, and a larger tier
- * a ring further out. Items that do not lead to one another may still sit on
- * different rings, where one ring has no room for all of them.
+ * How deep a node sits in its track: 0 is the hub every category starts
+ * from, 1 the lesson that opens each track, and a larger tier one step
+ * further in. A node no comb holds sits on the ring its tier names, and a
+ * node a comb holds sits where the comb puts it.
  */
-export type Tier = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type Tier = 0 | 1 | 2 | 3 | 4 | 5;
 
 /**
  * The part a node plays on the map: the hub, a lesson the guide speaks, or a
  * step whose status the student marks.
  */
 export type NodeRole = "hub" | "lesson" | "step";
+
+/** Only the hub sits on tier 0, at the centre. */
+const IS_HUB_TIER = {
+  0: true,
+  1: false,
+  2: false,
+  3: false,
+  4: false,
+  5: false,
+} satisfies Record<Tier, boolean>;
 
 const ROLE_OF_MODE = {
   dialog: "lesson",
@@ -68,12 +83,11 @@ export const nodeRoleOf = (node: {
   readonly mode: NodeMode;
   readonly tier: Tier;
 }): NodeRole => {
-  if (node.tier === 0) {
+  if (IS_HUB_TIER[node.tier]) {
     return "hub";
   }
   return ROLE_OF_MODE[node.mode.kind];
 };
-
 /** The lines of a lesson, which always has a first line to show. */
 export type LessonLines = Array.NonEmptyReadonlyArray<string>;
 
@@ -86,7 +100,15 @@ export type NodeMode =
   | { readonly kind: "progress" }
   | { readonly kind: "dialog"; readonly lines: LessonLines };
 
+/**
+ * How a node lays out the items it leads to: on the next ring out, sharing
+ * its angle around the hub, or hung on a comb just outside its own box.
+ */
+export type Branches = "ring" | "comb";
+
 export interface RoadmapNode {
+  /** How the items this node leads to are laid out; on the next ring where left out. */
+  readonly branches?: Branches;
   readonly category: CategoryId;
   readonly id: string;
   readonly mode: NodeMode;
@@ -120,9 +142,22 @@ export interface PlacedEdge {
   readonly id: string;
   readonly kind: EdgeKind;
   readonly sourceId: string;
-  readonly targetId: string;
+  /**
+   * The items the line leads to: the one it reaches, or, for a trunk, every
+   * item hung on its comb.
+   */
+  readonly targetIds: Array.NonEmptyReadonlyArray<string>;
   readonly to: Point;
+  /** Which stroke the line is drawn as; one running along a trunk is not drawn on its own. */
+  readonly part: EdgePart;
 }
+
+/**
+ * How a line is drawn: on its own between two items, as the trunk a comb's
+ * branches leave from, as one branch off a trunk, or along a trunk, which
+ * draws it already.
+ */
+export type EdgePart = "line" | "trunk" | "branch" | "along";
 
 export interface Bounds {
   readonly height: number;
@@ -146,7 +181,7 @@ export interface CategorySector {
   readonly outer: number;
   /**
    * The outer edge track by track, clockwise from `from` to `to`, each
-   * reaching past the outermost ring its own track uses, so a track that
+   * reaching past its own track's node furthest from the hub, so a track that
    * reaches far out does not widen the others' part of the sector.
    */
   readonly steps: Array.NonEmptyReadonlyArray<SectorStep>;
@@ -186,10 +221,10 @@ const sumOf = (values: readonly number[]): number =>
 
 /**
  * Gives every track but the hub's an angle in proportion to its weight,
- * clockwise from the top in the order `tracks` lists them, with a gap of
- * `CATEGORY_GAP` wherever one category's tracks end and the next one's begin,
- * so each category holds one sector of its own. The gap at the top is split
- * across it.
+ * clockwise in the order `tracks` lists them from the first, which is
+ * centred on the top, with a gap of `CATEGORY_GAP` wherever one category's
+ * tracks end and the next one's begin, so each category holds one sector of
+ * its own.
  */
 const trackSpansOf = (tracks: readonly Track[]): readonly TrackSpan[] => {
   const branches = tracks.filter((track) => track.id !== "start");
@@ -198,12 +233,14 @@ const trackSpansOf = (tracks: readonly Track[]): readonly TrackSpan[] => {
     Array.rotate(branches, 1),
     (track, before) => Number(track.category !== before.category) * CATEGORY_GAP
   );
-  const weights = branches.map((track) => track.weight ?? 1);
+  const weights = branches.map((track) =>
+    Option.getOrElse(Option.fromNullishOr(track.weight), () => 1)
+  );
   const share = (2 * Math.PI - sumOf(gapsBefore)) / sumOf(weights);
   const gapAtTop = sumOf(gapsBefore.slice(0, 1));
   const [, spans] = Array.mapAccum(
     Array.zip(branches, Array.zip(gapsBefore, weights)),
-    -Math.PI / 2 - gapAtTop / 2,
+    -Math.PI / 2 - gapAtTop - (share * sumOf(weights.slice(0, 1))) / 2,
     (cursor, [track, [gapBefore, weight]]): readonly [number, TrackSpan] => {
       const from = cursor + gapBefore;
       const to = from + share * weight;
@@ -227,127 +264,251 @@ export const previousOf = (
 
 const HUB_SPAN: Span = { from: -Math.PI / 2, to: -Math.PI / 2 };
 
-/** Where a node sits around the hub: the ring it is on and the angle it takes. */
-interface NodePlace {
-  readonly ring: number;
-  readonly span: Span;
+/**
+ * How a node hangs from `parent`, whose comb holds it: on a branch off the
+ * trunk at `bend`, or, with no bend, on the trunk itself, which runs on
+ * into it.
+ */
+interface Hang {
+  readonly bend: Option.Option<Point>;
+  readonly parent: string;
 }
 
-/** How far out the ring `ring` lies, the hub's a hair off the centre. */
-export const ringRadius = (ring: number): number =>
-  Math.max(Number.EPSILON, RING_RADII[1] + (ring - 1) * RING_GAP);
-
 /**
- * How many rings siblings at the angles `centres` take turns over, starting
- * from `firstRing`: the fewest that leave each one's box clear of the next
- * one on its own ring.
+ * Where a node sits, the angle around the hub its branches share, and the
+ * direction a comb hung from it faces. A node on a comb also carries how it
+ * hangs there, and a node with a comb of its own where that comb's trunk
+ * ends. `root` is the node whose comb it hangs from at any depth, or the
+ * node itself.
  */
-const ringTurnsOf = (centres: readonly number[], firstRing: number): number =>
-  Option.getOrElse(
-    Array.findFirst(
-      Array.makeBy(centres.length, (turn) => turn + 1),
-      (turns) =>
-        centres
-          .slice(turns)
-          .every(
-            (centre, index) =>
-              (centre - (centres[index] ?? centre)) *
-                ringRadius(firstRing + (index % turns)) >=
-              SEPARATION_BOX.width
-          )
-    ),
-    () => centres.length
-  );
+interface NodePlace {
+  readonly at: Point;
+  readonly facing: number;
+  readonly hang: Option.Option<Hang>;
+  readonly root: string;
+  readonly span: Span;
+  readonly trunkEnd: Option.Option<Point>;
+}
+
+const CENTRE: Point = { x: 0, y: 0 };
+
+/** Whether `left` and `right` hold the same ids, in any order. */
+const isSameSet = (
+  left: readonly string[],
+  right: readonly string[]
+): boolean =>
+  left.every((id) => right.includes(id)) &&
+  right.every((id) => left.includes(id));
 
 /**
- * Places nodes ring by ring from the centre. A node takes its track's span
- * where nothing before it in the track leads to it, else the angle its
- * predecessors in the track cover together. Nodes that share those
- * predecessors split that angle in the order `nodes` lists them, each in
- * proportion to the items it leads to in the end, and sit on the ring past
- * their predecessors'. Where that ring has no room for them side by side,
- * they take turns over as few rings as give each the room, so a line to an
- * outer one passes between the inner ones.
+ * Places nodes from the centre outward, in the order of their tiers. A node
+ * takes its track's span where nothing before it in the track leads to it,
+ * else the angle its predecessors in the track cover together. Nodes that
+ * share those predecessors split that angle in the order `nodes` lists them,
+ * each in proportion to the room its branches take, and sit on their tier's
+ * ring in the middle of their share. Where a predecessor hangs its branches
+ * on a comb, they sit on that comb instead, facing away from the hub.
  */
 const placesOf = (
   nodes: readonly RoadmapNode[],
   edges: readonly RoadmapEdge[],
   spans: readonly TrackSpan[]
 ): ReadonlyMap<string, NodePlace> => {
-  const trackOf = new Map(nodes.map((node) => [node.id, node.track]));
-  const inTrack = (node: RoadmapNode, ids: readonly string[]) =>
-    ids.filter((id) => trackOf.get(id) === node.track);
-  const predecessorsOf = (node: RoadmapNode): readonly string[] =>
+  const byId = new Map(
+    nodes.map((node): readonly [string, RoadmapNode] => [node.id, node])
+  );
+  const inTrack = (
+    node: RoadmapNode,
+    ids: readonly string[]
+  ): readonly RoadmapNode[] =>
+    ids.flatMap((id) =>
+      Option.toArray(
+        Option.filter(
+          Option.fromNullishOr(byId.get(id)),
+          (other) => other.track === node.track
+        )
+      )
+    );
+  const predecessorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
     inTrack(node, previousOf(node.id, edges));
-  const byId = new Map(nodes.map((node) => [node.id, node]));
   const successorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
     inTrack(
       node,
       edges.filter((edge) => edge.from === node.id).map((edge) => edge.to)
-    ).flatMap((id) => Option.toArray(Option.fromNullishOr(byId.get(id))));
+    );
   const weightOf = (node: RoadmapNode): number =>
     Array.match(successorsOf(node), {
       onEmpty: () => 1,
-      onNonEmpty: (next) => sumOf(next.map(weightOf)),
+      onNonEmpty: (next) => {
+        if (node.branches === "comb") {
+          return Math.min(COMB_COLUMNS, next.length);
+        }
+        return sumOf(next.map(weightOf));
+      },
     });
-  const siblingKey = (node: RoadmapNode): string =>
-    [node.track, ...predecessorsOf(node).toSorted()].join(" ");
+  const combFor = (node: RoadmapNode, centre: Point, facing: number): Comb =>
+    combOf(
+      centre,
+      facing,
+      successorsOf(node).map((next): CombItem => ({
+        ownReach: Option.map(
+          Option.liftPredicate(
+            next,
+            (owner) =>
+              owner.branches === "comb" &&
+              Array.isReadonlyArrayNonEmpty(successorsOf(owner))
+          ),
+          (owner) => combFor(owner, CENTRE, facing).reach
+        ),
+      })),
+      SEPARATION_BOX,
+      COMB_UPRIGHT
+    );
+  const trunkEndOf = (node: RoadmapNode, at: Point, facing: number) =>
+    Option.map(
+      Option.liftPredicate(node, (owner) => owner.branches === "comb"),
+      (owner) => combFor(owner, at, facing).trunkEnd
+    );
+  const ids = (list: readonly RoadmapNode[]) => list.map((entry) => entry.id);
   return Array.reduce(
     nodes.toSorted((left, right) => left.tier - right.tier),
     new Map<string, NodePlace>(),
     (placed, node) => {
-      const parents = predecessorsOf(node).flatMap((id) =>
-        Option.toArray(Option.fromNullishOr(placed.get(id)))
+      const parentNodes = predecessorsOf(node);
+      const parents = parentNodes.flatMap((parent) =>
+        Option.toArray(Option.fromNullishOr(placed.get(parent.id)))
       );
-      const room = Array.match(parents, {
-        onEmpty: () =>
-          Option.getOrElse(
-            Option.fromNullishOr(
-              spans.find((entry) => entry.track.id === node.track)
-            ),
-            () => HUB_SPAN
-          ),
-        onNonEmpty: (found): Span => ({
-          from: Math.min(...found.map((place) => place.span.from)),
-          to: Math.max(...found.map((place) => place.span.to)),
-        }),
-      });
-      const firstRing = Array.match(parents, {
-        onEmpty: () => node.tier,
-        onNonEmpty: (found) =>
-          Math.max(node.tier, ...found.map((place) => place.ring + 1)),
-      });
-      const key = siblingKey(node);
-      const siblings = nodes.filter((other) => siblingKey(other) === key);
-      const weights = siblings.map(weightOf);
-      const unit = (room.to - room.from) / sumOf(weights);
-      const centres = weights.map(
-        (weight, index) =>
-          room.from + unit * (sumOf(weights.slice(0, index)) + weight / 2)
+      const onComb = Option.flatMap(
+        Array.findFirst(parentNodes, (parent) => parent.branches === "comb"),
+        (parent) =>
+          Option.flatMap(Option.fromNullishOr(placed.get(parent.id)), (place) =>
+            Option.map(
+              Array.findFirst(
+                Array.zip(
+                  successorsOf(parent),
+                  combFor(parent, place.at, place.facing).places
+                ),
+                ([next]) => next === node
+              ),
+              ([, spot]): NodePlace => ({
+                at: spot.at,
+                facing: place.facing,
+                hang: Option.some({ bend: spot.bend, parent: parent.id }),
+                root: place.root,
+                span: place.span,
+                trunkEnd: trunkEndOf(node, spot.at, place.facing),
+              })
+            )
+          )
       );
-      const turns = ringTurnsOf(centres, firstRing);
-      const index = siblings.indexOf(node);
-      const from = room.from + unit * sumOf(weights.slice(0, index));
-      return placed.set(node.id, {
-        ring: firstRing + (index % turns),
-        span: { from, to: from + unit * weightOf(node) },
-      });
+      return placed.set(
+        node.id,
+        Option.getOrElse(onComb, (): NodePlace => {
+          const room = Array.match(parents, {
+            onEmpty: () =>
+              Option.getOrElse(
+                Option.fromNullishOr(
+                  spans.find((entry) => entry.track.id === node.track)
+                ),
+                () => HUB_SPAN
+              ),
+            onNonEmpty: (found): Span => ({
+              from: Math.min(...found.map((place) => place.span.from)),
+              to: Math.max(...found.map((place) => place.span.to)),
+            }),
+          });
+          const siblings = nodes.filter(
+            (other) =>
+              other.track === node.track &&
+              isSameSet(ids(predecessorsOf(other)), ids(parentNodes))
+          );
+          const weights = siblings.map(weightOf);
+          const unit = (room.to - room.from) / sumOf(weights);
+          const index = siblings.indexOf(node);
+          const from = room.from + unit * sumOf(weights.slice(0, index));
+          const span = { from, to: from + unit * weightOf(node) };
+          const angle = (span.from + span.to) / 2;
+          const at = pointAt(RING_RADII[node.tier], angle);
+          return {
+            at,
+            facing: angle,
+            hang: Option.none(),
+            root: node.id,
+            span,
+            trunkEnd: trunkEndOf(node, at, angle),
+          };
+        })
+      );
     }
   );
 };
 
-/**
- * Where a node sits: the hub on the centre and every other node on its tier's
- * ring, in the middle of the angle `span` gives it, so a track reads as one
- * branch growing outward ring by ring.
- */
-const placeNode = (
-  node: RoadmapNode,
-  { ring, span: { from, to } }: NodePlace
-): PlacedNode => ({
-  node,
-  ...pointAt(ringRadius(ring), (from + to) / 2),
+const shift = (point: Point, by: Point): Point => ({
+  x: point.x + by.x,
+  y: point.y + by.y,
 });
+
+/** Where a node sits once its comb has moved, and how it hangs and ends its own comb there. */
+interface PartedPlace {
+  readonly at: Point;
+  readonly hang: Option.Option<Hang>;
+  readonly trunkEnd: Option.Option<Point>;
+}
+
+/**
+ * Moves each comb, with everything hung on it, as one block until no block
+ * overlaps another, so two neighbouring combs stand side by side.
+ */
+const partedPlaces = (
+  places: ReadonlyMap<string, NodePlace>
+): ReadonlyMap<string, PartedPlace> => {
+  const combs = Object.entries(
+    Array.groupBy([...places.values()], (place) => place.root)
+  ).flatMap(([root, members]) =>
+    Option.toArray(
+      Option.map(
+        Option.filter(Option.fromNullishOr(places.get(root)), (place) =>
+          Option.isSome(place.trunkEnd)
+        ),
+        ({ span }) => ({ members, root, span })
+      )
+    )
+  );
+  const blocks = combs.map(({ members, span }): Block => ({
+    bottom: Math.max(...members.map(({ at }) => at.y)) + SEPARATION_HALF.height,
+    left: Math.min(...members.map(({ at }) => at.x)) - SEPARATION_HALF.width,
+    order: Math.cos(span.from),
+    right: Math.max(...members.map(({ at }) => at.x)) + SEPARATION_HALF.width,
+    top: Math.min(...members.map(({ at }) => at.y)) - SEPARATION_HALF.height,
+  }));
+  const offsetOf = new Map(
+    Array.zip(
+      combs.map(({ root }) => root),
+      partBlocks(blocks, SEPARATION_ROUNDS)
+    )
+  );
+  return new Map(
+    [...places].map(([id, place]): readonly [string, PartedPlace] => {
+      const by = Option.getOrElse(
+        Option.fromNullishOr(offsetOf.get(place.root)),
+        () => CENTRE
+      );
+      return [
+        id,
+        {
+          at: shift(place.at, by),
+          hang: place.hang.pipe(
+            Option.map((hang): Hang => ({
+              ...hang,
+              bend: hang.bend.pipe(Option.map((bend) => shift(bend, by))),
+            }))
+          ),
+          trunkEnd: place.trunkEnd.pipe(Option.map((end) => shift(end, by))),
+        },
+      ];
+    })
+  );
+};
 
 /** Half the box a category's name takes, judged from its length. */
 const labelHalfSize = (label: string) => ({
@@ -359,25 +520,29 @@ const labelHalfSize = (label: string) => ({
     2,
 });
 
-/** The outermost ring any node of `tracks` sits on, where they hold one. */
-const outermostTierOf = (
-  nodes: readonly RoadmapNode[],
+/**
+ * How far out a sector reaches over `tracks`: past the node furthest from the
+ * hub among those in them, where they hold one.
+ */
+const reachOver = (
+  placed: readonly PlacedNode[],
   tracks: readonly TrackSpan[]
-): Option.Option<Tier> =>
-  Array.head(
-    nodes
-      .filter((node) => tracks.some((span) => span.track.id === node.track))
-      .map((node) => node.tier)
-      .toSorted((left, right) => right - left)
+): Option.Option<number> =>
+  Option.map(
+    Array.head(
+      placed
+        .filter(({ node }) =>
+          tracks.some((span) => span.track.id === node.track)
+        )
+        .map(({ x, y }) => Math.hypot(x, y))
+        .toSorted((left, right) => right - left)
+    ),
+    (furthest) => furthest + SECTOR_RADII.beyondOutermost
   );
-
-/** How far a sector reaches out past the ring `tier`. */
-const reachOf = (tier: Tier): number =>
-  RING_RADII[tier] + SECTOR_RADII.beyondOutermost;
 
 const sectorsOf = (
   spans: readonly TrackSpan[],
-  nodes: readonly RoadmapNode[],
+  placed: readonly PlacedNode[],
   categories: readonly Category[]
 ): readonly CategorySector[] =>
   categories.flatMap((category) => {
@@ -386,10 +551,9 @@ const sectorsOf = (
       Option.all({
         first: Array.head(own),
         last: Array.last(own),
-        tier: outermostTierOf(nodes, own),
+        outer: reachOver(placed, own),
       })
-    ).map(({ first, last, tier }): CategorySector => {
-      const outer = reachOf(tier);
+    ).map(({ first, last, outer }): CategorySector => {
       const middle = (first.from + last.to) / 2;
       const half = labelHalfSize(category.label);
       // How far the label's box reaches back towards the hub from its centre.
@@ -398,10 +562,7 @@ const sectorsOf = (
         half.height * Math.abs(Math.sin(middle));
       const stepOf = (span: TrackSpan): SectorStep => ({
         from: span.from,
-        outer: Option.match(outermostTierOf(nodes, [span]), {
-          onNone: () => outer,
-          onSome: reachOf,
-        }),
+        outer: Option.getOrElse(reachOver(placed, [span]), () => outer),
         to: span.to,
       });
       return {
@@ -457,6 +618,62 @@ const boundsOf = (extents: readonly Extent[]): Bounds => {
 };
 
 /**
+ * How the line `edge` is drawn from the item it leaves at `from`: as a
+ * branch from where it leaves the trunk, along the trunk where the item it
+ * reaches sits on that trunk, and on its own otherwise.
+ */
+const strokeOf = (
+  edge: RoadmapEdge,
+  from: Point,
+  hang: Option.Option<Hang>
+): { readonly from: Point; readonly part: EdgePart } =>
+  Option.match(hang.pipe(Option.filter((hung) => hung.parent === edge.from)), {
+    onNone: () => ({ from, part: "line" }),
+    onSome: (hung) =>
+      Option.match(hung.bend, {
+        onNone: () => ({ from, part: "along" }),
+        onSome: (bend) => ({ from: bend, part: "branch" }),
+      }),
+  });
+
+/**
+ * The trunk of each comb: one stroke from its node to where its last branch
+ * leaves or its last item on the trunk sits, leading to every item hung on
+ * the comb.
+ */
+const trunksOf = (
+  edges: readonly RoadmapEdge[],
+  places: ReadonlyMap<string, PartedPlace>
+): readonly PlacedEdge[] =>
+  [...places].flatMap(([id, place]) => {
+    const hung = edges.filter(
+      (edge) =>
+        edge.from === id &&
+        Option.exists(
+          Option.flatMap(
+            Option.fromNullishOr(places.get(edge.to)),
+            ({ hang }) => hang
+          ),
+          (hang) => hang.parent === id
+        )
+    );
+    return Option.toArray(
+      Option.all({
+        end: place.trunkEnd,
+        first: Array.head(hung),
+      })
+    ).map(({ end, first }): PlacedEdge => ({
+      from: place.at,
+      id: `${id}->trunk`,
+      kind: first.kind,
+      part: "trunk",
+      sourceId: id,
+      targetIds: [first.to, ...hung.slice(1).map((edge) => edge.to)],
+      to: end,
+    }));
+  });
+
+/**
  * Lays the roadmap out as a radial map, with a sector behind each category's
  * tracks. An edge naming a node `nodes` does not hold is left out rather than
  * drawn to nowhere.
@@ -468,19 +685,17 @@ export const layoutGraph = (
   categories: readonly Category[]
 ): GraphLayout => {
   const spans = trackSpansOf(tracks);
-  const places = placesOf(nodes, edges, spans);
-  const placed = separateBoxes(
-    nodes.flatMap((node) =>
-      Option.toArray(
-        Option.map(Option.fromNullishOr(places.get(node.id)), (place) =>
-          placeNode(node, place)
-        )
+  const places = partedPlaces(placesOf(nodes, edges, spans));
+  const unseparated = nodes.flatMap((node) =>
+    Option.toArray(
+      Option.map(
+        Option.fromNullishOr(places.get(node.id)),
+        ({ at }): PlacedNode => ({ node, ...at })
       )
-    ),
-    SEPARATION_BOX,
-    SEPARATION_ROUNDS
+    )
   );
-  const sectors = sectorsOf(spans, nodes, categories);
+  const placed = separateBoxes(unseparated, SEPARATION_BOX, SEPARATION_ROUNDS);
+  const sectors = sectorsOf(spans, unseparated, categories);
 
   const byId = new Map(placed.map((entry) => [entry.node.id, entry]));
   const placeOf = (id: string): Option.Option<PlacedNode> =>
@@ -491,11 +706,18 @@ export const layoutGraph = (
         placeOf(edge.from),
         placeOf(edge.to),
         (from, to): PlacedEdge => ({
-          from: { x: from.x, y: from.y },
+          ...strokeOf(
+            edge,
+            { x: from.x, y: from.y },
+            Option.flatMap(
+              Option.fromNullishOr(places.get(edge.to)),
+              (place) => place.hang
+            )
+          ),
           id: `${edge.from}->${edge.to}`,
           kind: edge.kind,
           sourceId: edge.from,
-          targetId: edge.to,
+          targetIds: [edge.to],
           to: { x: to.x, y: to.y },
         })
       )
@@ -509,7 +731,7 @@ export const layoutGraph = (
   }));
   return {
     bounds: boundsOf([...nodeExtents, ...sectors.flatMap(sectorExtents)]),
-    edges: placedEdges,
+    edges: [...trunksOf(edges, places), ...placedEdges],
     nodes: placed,
     sectors,
   };
@@ -547,6 +769,18 @@ export const sectorPath = (sector: CategorySector): string => {
     "Z",
   ].join(" ");
 };
+
+/** The lines the map draws: every one but those a trunk already draws. */
+export const drawnEdgesOf = (
+  edges: readonly PlacedEdge[]
+): readonly PlacedEdge[] => edges.filter((edge) => edge.part !== "along");
+
+/**
+ * Whether `edge` touches the item `id`: it leaves from it or leads to it, so
+ * a trunk touches every item hung on it.
+ */
+export const touchesItem = (edge: PlacedEdge, id: string): boolean =>
+  edge.sourceId === id || edge.targetIds.includes(id);
 
 /**
  * The SVG path of an edge: a line drawn by hand from its first item's centre

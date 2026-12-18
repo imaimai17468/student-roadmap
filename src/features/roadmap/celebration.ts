@@ -64,15 +64,18 @@ export const celebrationOf = (
   }
   const growing = graph.edges.filter((edge) => edge.sourceId === id);
   const after = withStatus(progress, id, status);
-  const leftOpen = growing.filter(
-    ({ targetId }) => lockOf(targetId, graph.links, after).kind === "open"
+  const isOpenAfter = (targetId: string) =>
+    lockOf(targetId, graph.links, after).kind === "open";
+  const leftOpen = growing.filter(({ targetIds }) =>
+    targetIds.some(isOpenAfter)
   );
-  const unlockedIds = leftOpen.flatMap(({ targetId }) => {
-    if (lockOf(targetId, graph.links, progress).kind === "open") {
-      return [];
-    }
-    return [targetId];
-  });
+  const unlockedIds = leftOpen.flatMap(({ targetIds }) =>
+    targetIds.filter(
+      (targetId) =>
+        isOpenAfter(targetId) &&
+        lockOf(targetId, graph.links, progress).kind !== "open"
+    )
+  );
   return {
     growingEdgeIds: new Set(leftOpen.map((edge) => edge.id)),
     kind: "burst",

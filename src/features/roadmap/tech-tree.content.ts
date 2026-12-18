@@ -13,6 +13,7 @@ const PROGRESS: NodeMode = { kind: "progress" };
  */
 export const TECH_NODES: readonly RoadmapNode[] = [
   {
+    branches: "comb",
     category: "ability",
     id: "tech-purpose",
     mode: { kind: "dialog", lines: DRIVER_LESSON_LINES.purpose },
@@ -24,6 +25,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tp-product",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tp-product"] },
@@ -68,6 +70,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tp-hackathon",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tp-hackathon"] },
@@ -90,6 +93,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tp-oss",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tp-oss"] },
@@ -112,6 +116,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tp-research",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tp-research"] },
@@ -145,6 +150,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tm-frontend",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tm-frontend"] },
@@ -211,6 +217,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tm-fe-ui",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tm-fe-ui"] },
@@ -277,6 +284,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tm-backend",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tm-backend"] },
@@ -288,6 +296,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tm-be-lang",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tm-be-lang"] },
@@ -409,6 +418,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tm-infra",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tm-infra"] },
@@ -464,6 +474,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tm-in-cloud",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tm-in-cloud"] },
@@ -541,6 +552,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tm-cs",
     mode: { kind: "dialog", lines: TECH_LESSON_LINES["tm-cs"] },
@@ -596,6 +608,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    branches: "comb",
     category: "ability",
     id: "tech-explore",
     mode: { kind: "dialog", lines: DRIVER_LESSON_LINES.explore },
