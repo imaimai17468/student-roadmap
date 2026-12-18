@@ -209,6 +209,31 @@ describe(layoutGraph, () => {
     );
   });
 
+  it("should give a branch on a wide comb the room of two items a side when it shares its parent's angle", () => {
+    const placed = layoutGraph(
+      [
+        node("a", "network", 1),
+        { ...node("b", "network", 2), branches: "wide-comb" },
+        node("c", "network", 2),
+        ...["d", "e", "f", "g", "h"].map((id) => node(id, "network", 3)),
+      ],
+      [
+        lead("a", "b"),
+        lead("a", "c"),
+        ...["d", "e", "f", "g", "h"].map((id) => lead("b", id)),
+      ],
+      tracks,
+      categories
+    ).nodes.filter(({ node: laid }) => laid.id === "b" || laid.id === "c");
+    const width = Math.PI - CATEGORY_GAP;
+    const from = -Math.PI / 2 - width / 2;
+    expect(
+      placed.map(({ x, y }) => roundedAngle(Math.atan2(y, x)))
+    ).toStrictEqual(
+      [from + (2 / 5) * width, from + (9 / 10) * width].map(roundedAngle)
+    );
+  });
+
   it("should split a node's angle among its branches in proportion to the branches each leads on to when they branch unevenly", () => {
     const angles = layoutGraph(
       [
@@ -1480,7 +1505,7 @@ describe("layoutGraph's comb blocks", () => {
       { category: "society", id: "network", label: "人脈" },
       { category: "society", id: "career", label: "キャリア" },
       { category: "ability", id: "expertise", label: "技術" },
-      { category: "ability", id: "values", label: "価値観" },
+      { category: "ability", id: "intellect", label: "教養" },
     ];
     const { edges, nodes } = crowded("career");
     const { at, bends } = layoutOf(nodes, edges, fourTracks);

@@ -11,6 +11,7 @@ import type {
   Track,
 } from "./graph.ts";
 import { INTELLECT_EDGES, INTELLECT_NODES } from "./intellect-tree.ts";
+import { LIFE_EDGES, LIFE_NODES } from "./life-tree.ts";
 import { withSharedEdges } from "./outline.ts";
 import { START_LESSON_LINES } from "./start-lesson.content.ts";
 import { TECH_EDGES, TECH_NODES } from "./tech-tree.ts";
@@ -32,28 +33,17 @@ export const CATEGORIES: readonly Category[] = [
  */
 export const TRACKS: readonly Track[] = [
   { category: "start", id: "start", label: "スタート" },
-  { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 10 },
+  { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 9 },
   {
     category: "ability",
     id: "collaboration",
     label: "対人・協働能力",
-    weight: 4,
+    weight: 5,
   },
-  {
-    category: "ability",
-    id: "intellect",
-    label: "教養・知的能力",
-    weight: 7,
-  },
-  {
-    category: "society",
-    id: "career",
-    label: "キャリア・社会理解",
-    weight: 9,
-  },
+  { category: "ability", id: "intellect", label: "教養・知的能力", weight: 8 },
+  { category: "society", id: "career", label: "キャリア・社会理解", weight: 9 },
   { category: "society", id: "network", label: "人脈・社会的資産" },
-  { category: "self", id: "experience", label: "人生経験" },
-  { category: "self", id: "values", label: "価値観・自己理解" },
+  { category: "self", id: "life", label: "人生経験・自己形成" },
 ];
 
 export const NODES: readonly RoadmapNode[] = [
@@ -143,107 +133,8 @@ export const NODES: readonly RoadmapNode[] = [
     title: "学外のコミュニティに参加する",
     track: "network",
   },
-  // 自己形成・人生経験
-  {
-    category: "self",
-    id: "experience-intro",
-    mode: { kind: "dialog", lines: TRACK_LESSON_LINES.experience },
-    summary:
-      "案内役と話しながら、「人生経験」の道で何をするのかを知る。話し終えて「完了」を押すと、この道の最初の項目に着手できるようになる。",
-    tier: 1,
-    timing: "いつでも",
-    title: "人生経験",
-    track: "experience",
-  },
-  {
-    category: "self",
-    id: "li-solo",
-    mode: PROGRESS,
-    summary:
-      "行ったことのない町に一人で出かけ、行き方や泊まる場所を自分で決めてみる。予定どおりにいかないことに一人で対応すると、自分で判断する経験が積める。",
-    tier: 2,
-    timing: "長期休みが狙い目",
-    title: "一人で知らない場所に行く",
-    track: "experience",
-  },
-  {
-    category: "self",
-    id: "li-challenge",
-    mode: PROGRESS,
-    summary:
-      "夏休みや春休みには、授業期間には取れないまとまった時間がある。短期の講座、旅、作品づくりなど、休みの始めに一つ決めて取り組む。",
-    tier: 3,
-    timing: "長期休みに",
-    title: "長期休みに一つ挑戦する",
-    track: "experience",
-  },
-  {
-    category: "self",
-    id: "li-volunteer",
-    mode: PROGRESS,
-    summary:
-      "ボランティアでは、年齢も立場も違う人と一緒に活動できる。大学のボランティアセンターや自治体の募集から、短い時間で参加できるものを探すとよい。",
-    tier: 3,
-    timing: "いつでも",
-    title: "ボランティアに参加する",
-    track: "experience",
-  },
-  {
-    category: "self",
-    id: "li-abroad",
-    mode: PROGRESS,
-    summary:
-      "留学や海外研修では、言葉も習慣も違う場所で暮らしながら学ぶ。大学の国際交流の窓口で、期間や費用、奨学金の情報を早めに集めておく。",
-    tier: 4,
-    timing: "2年以降",
-    title: "留学や海外に出る",
-    track: "experience",
-  },
-  // 自己形成・価値観・自己理解
-  {
-    category: "self",
-    id: "values-intro",
-    mode: { kind: "dialog", lines: TRACK_LESSON_LINES.values },
-    summary:
-      "案内役と話しながら、「価値観・自己理解」の道で何をするのかを知る。話し終えて「完了」を押すと、この道の最初の項目に着手できるようになる。",
-    tier: 1,
-    timing: "いつでも",
-    title: "価値観・自己理解",
-    track: "values",
-  },
-  {
-    category: "self",
-    id: "va-journal",
-    mode: PROGRESS,
-    summary:
-      "一日や一週間の終わりに、やったことと感じたことを数行書いておく。あとで読み返すと、自分が何に時間を使い、何をうれしく感じたのかが分かる。",
-    tier: 2,
-    timing: "いつでも",
-    title: "振り返りを書く習慣をつける",
-    track: "values",
-  },
-  {
-    category: "self",
-    id: "va-strength",
-    mode: PROGRESS,
-    summary:
-      "たまった振り返りを読み返し、うまくいったことと苦労したことを書き出す。得意と苦手が言葉になっていると、授業や活動を選ぶときの手がかりになる。",
-    tier: 3,
-    timing: "振り返りがたまったら",
-    title: "得意と苦手を書き出す",
-    track: "values",
-  },
-  {
-    category: "self",
-    id: "va-priority",
-    mode: PROGRESS,
-    summary:
-      "これまでの経験から、自分が何を大事にして選んできたのかを短い言葉にまとめる。言葉にしておくと、進路や働き方を選ぶときに比べる基準になる。",
-    tier: 4,
-    timing: "進路を考える前に",
-    title: "大事にしたいことを言葉にする",
-    track: "values",
-  },
+  // 自己形成・人生経験・自己形成
+  ...LIFE_NODES,
 ];
 
 export const EDGES: readonly RoadmapEdge[] = withSharedEdges([
@@ -252,8 +143,7 @@ export const EDGES: readonly RoadmapEdge[] = withSharedEdges([
   { from: "start", kind: "next", to: "intellect-intro" },
   { from: "start", kind: "next", to: "career-intro" },
   { from: "start", kind: "next", to: "network-intro" },
-  { from: "start", kind: "next", to: "experience-intro" },
-  { from: "start", kind: "next", to: "values-intro" },
+  { from: "start", kind: "next", to: "life-intro" },
   // 能力形成・技術を学ぶ: a driver leads to each of its items at once, with no
   // 能力形成・技術を学ぶ
   ...TECH_EDGES,
@@ -269,14 +159,6 @@ export const EDGES: readonly RoadmapEdge[] = withSharedEdges([
   { from: "ne-club", kind: "next", to: "ne-teacher" },
   { from: "ne-senior", kind: "next", to: "ne-outside" },
   { from: "ne-teacher", kind: "next", to: "ne-outside" },
-  // 自己形成・人生経験
-  { from: "experience-intro", kind: "next", to: "li-solo" },
-  { from: "li-solo", kind: "next", to: "li-challenge" },
-  { from: "li-solo", kind: "next", to: "li-volunteer" },
-  { from: "li-challenge", kind: "next", to: "li-abroad" },
-  { from: "li-volunteer", kind: "next", to: "li-abroad" },
-  // 自己形成・価値観・自己理解
-  { from: "values-intro", kind: "next", to: "va-journal" },
-  { from: "va-journal", kind: "next", to: "va-strength" },
-  { from: "va-strength", kind: "next", to: "va-priority" },
+  // 自己形成・人生経験・自己形成
+  ...LIFE_EDGES,
 ]);

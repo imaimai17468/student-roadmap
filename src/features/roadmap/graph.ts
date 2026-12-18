@@ -37,8 +37,7 @@ export type TrackId =
   | "intellect"
   | "career"
   | "network"
-  | "experience"
-  | "values";
+  | "life";
 
 export interface Track {
   readonly category: CategoryId;
