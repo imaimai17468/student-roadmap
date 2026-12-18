@@ -3,10 +3,9 @@ import { describe, expect, it } from "vite-plus/test";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
 const ids = new Set(NODES.map((node) => node.id));
-const childrenOf = (id: string) =>
-  EDGES.filter((edge) => edge.from === id)
-    .map((edge) => edge.to)
-    .join(" ");
+const below = (id: string) =>
+  EDGES.filter((edge) => edge.from === id).map((edge) => edge.to);
+const childrenOf = (id: string) => below(id).join(" ");
 const kindsInto = (id: string) =>
   EDGES.filter((edge) => edge.to === id).map((edge) => edge.kind);
 const categoryOfTrack = new Map(
@@ -124,6 +123,96 @@ describe("the roadmap content", () => {
         )
       )
     ).toStrictEqual([]);
+  });
+
+  it("should open the seven groups of 対人・協働能力 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {
+    const titleOf = new Map(NODES.map((node) => [node.id, node.title]));
+    const modeOf = new Map(NODES.map((node) => [node.id, node.mode.kind]));
+    expect(
+      below("collaboration-intro").map((group) => ({
+        group: `${titleOf.get(group)} ${modeOf.get(group)}`,
+        steps: below(group).map(
+          (step) => `${titleOf.get(step)} ${modeOf.get(step)}`
+        ),
+      }))
+    ).toStrictEqual(
+      (
+        [
+          [
+            "相互理解",
+            [
+              "傾聴する",
+              "相手に質問する",
+              "相手の立場や背景を理解する",
+              "自分と異なる価値観に触れる",
+            ],
+          ],
+          [
+            "言語化・伝達",
+            [
+              "自分の考えを言語化する",
+              "技術的な内容を説明する",
+              "相手の専門性に応じて説明する",
+              "文章で情報を伝える",
+              "人前で発表する",
+            ],
+          ],
+          [
+            "協働・チームワーク",
+            [
+              "共通の目的を理解する",
+              "役割と責任を理解する",
+              "他者に助けを求める",
+              "他者の活動を支援する",
+              "異なる専門性を持つ人と協働する",
+            ],
+          ],
+          [
+            "議論・合意形成",
+            [
+              "自分の意見と根拠を示す",
+              "事実と意見を区別する",
+              "異なる意見を比較する",
+              "意見の対立を経験する",
+              "合意形成・意思決定を行う",
+            ],
+          ],
+          [
+            "フィードバック",
+            [
+              "他者から評価を受ける",
+              "他者にフィードバックを行う",
+              "指摘の妥当性を考える",
+              "フィードバックをもとに改善する",
+            ],
+          ],
+          [
+            "リーダーシップ・フォロワーシップ",
+            [
+              "自ら提案する",
+              "他者を巻き込む",
+              "意思決定に責任を持つ",
+              "他者に仕事を任せる",
+              "他者の意思決定を支援する",
+              "チームの成長を支援する",
+            ],
+          ],
+          [
+            "信頼・責任",
+            [
+              "自分の能力と限界を伝える",
+              "期待値を調整する",
+              "問題や失敗を共有する",
+              "約束や責任と向き合う",
+              "自身の行動を振り返る",
+            ],
+          ],
+        ] satisfies readonly (readonly [string, readonly string[]])[]
+      ).map(([group, steps]) => ({
+        group: `${group} dialog`,
+        steps: steps.map((step) => `${step} progress`),
+      }))
+    );
   });
 
   it("should lead into an item listed under several parents by either edges alone, at least two of them, when the edges are listed", () => {

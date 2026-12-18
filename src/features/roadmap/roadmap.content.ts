@@ -1,3 +1,7 @@
+import {
+  COLLABORATION_EDGES,
+  COLLABORATION_NODES,
+} from "./collaboration-tree.ts";
 import type {
   Category,
   NodeMode,
@@ -26,7 +30,12 @@ export const CATEGORIES: readonly Category[] = [
 export const TRACKS: readonly Track[] = [
   { category: "start", id: "start", label: "スタート" },
   { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 6 },
-  { category: "ability", id: "collaboration", label: "対人・協働能力" },
+  {
+    category: "ability",
+    id: "collaboration",
+    label: "対人・協働能力",
+    weight: 3,
+  },
   { category: "ability", id: "intellect", label: "教養・知的能力" },
   { category: "society", id: "career", label: "キャリア・社会理解" },
   { category: "society", id: "network", label: "人脈・社会的資産" },
@@ -60,61 +69,7 @@ export const NODES: readonly RoadmapNode[] = [
   },
   ...TECH_NODES,
   // 能力形成・対人・協働能力
-  {
-    category: "ability",
-    id: "collaboration-intro",
-    mode: { kind: "dialog", lines: TRACK_LESSON_LINES.collaboration },
-    summary:
-      "案内役と話しながら、「対人・協働能力」の道で何をするのかを知る。話し終えて「完了」を押すと、この道の最初の項目に着手できるようになる。",
-    tier: 1,
-    timing: "いつでも",
-    title: "対人・協働能力",
-    track: "collaboration",
-  },
-  {
-    category: "ability",
-    id: "co-question",
-    mode: PROGRESS,
-    summary:
-      "分からないところを早めに人に聞くと、一人で悩む時間が短くなる。どこまで分かっていて、どこから分からないのかを添えると、相手も答えやすい。",
-    tier: 2,
-    timing: "いつでも",
-    title: "分からないことを人に聞く",
-    track: "collaboration",
-  },
-  {
-    category: "ability",
-    id: "co-role",
-    mode: PROGRESS,
-    summary:
-      "司会、記録、発表など、グループの中で役割を一つ引き受けると、話し合いに加わりやすくなる。役割ごとに求められることを知っておくと、次のグループでも動きやすい。",
-    tier: 3,
-    timing: "授業で機会があるとき",
-    title: "グループワークで役割を持つ",
-    track: "collaboration",
-  },
-  {
-    category: "ability",
-    id: "co-differ",
-    mode: PROGRESS,
-    summary:
-      "自分と違う意見を聞いたら、すぐに言い返さず、相手がそう考える理由をまず尋ねてみる。理由が分かると、どこが同じでどこが違うのかを整理して話し合える。",
-    tier: 3,
-    timing: "いつでも",
-    title: "意見の違う人と話し合う",
-    track: "collaboration",
-  },
-  {
-    category: "ability",
-    id: "co-finish",
-    mode: PROGRESS,
-    summary:
-      "発表や作品をチームで最後まで仕上げるには、作業の分担と締め切りの管理が必要になる。途中の行き違いをどう解決したかは、就職活動で話せる経験にもなる。",
-    tier: 4,
-    timing: "2年以降",
-    title: "チームで一つのものを仕上げる",
-    track: "collaboration",
-  },
+  ...COLLABORATION_NODES,
   // 能力形成・教養・知的能力
   {
     category: "ability",
@@ -398,11 +353,7 @@ export const EDGES: readonly RoadmapEdge[] = [
   // 能力形成・技術を学ぶ
   ...TECH_EDGES,
   // 能力形成・対人・協働能力
-  { from: "collaboration-intro", kind: "next", to: "co-question" },
-  { from: "co-question", kind: "next", to: "co-role" },
-  { from: "co-question", kind: "next", to: "co-differ" },
-  { from: "co-role", kind: "next", to: "co-finish" },
-  { from: "co-differ", kind: "next", to: "co-finish" },
+  ...COLLABORATION_EDGES,
   // 能力形成・教養・知的能力
   { from: "intellect-intro", kind: "next", to: "in-outside" },
   { from: "in-outside", kind: "next", to: "in-book" },
