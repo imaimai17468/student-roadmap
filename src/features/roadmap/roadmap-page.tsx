@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
+import { boxTracksOf } from "./box-tracks.ts";
 import type { Celebration, CelebrationUpdate } from "./celebration.ts";
 import {
   CELEBRATION_TIMELINE,
@@ -87,6 +88,8 @@ const CATEGORY_LABELS = new Map(
   CATEGORIES.map((category) => [category.id, category.label])
 );
 const TRACK_LABELS = new Map(TRACKS.map((track) => [track.id, track.label]));
+
+const BOX_TRACKS = boxTracksOf(LAYOUT.nodes);
 const VIEW_CENTER = {
   x: LAYOUT.bounds.x + LAYOUT.bounds.width / 2,
   y: LAYOUT.bounds.y + LAYOUT.bounds.height / 2,
@@ -640,6 +643,7 @@ export const RoadmapPage = () => {
           selectedId={selectedId}
           selectedKey={selectedKeyOf(panel)}
           svgRef={svgRef}
+          boxTracks={BOX_TRACKS}
           trackLabels={TRACK_LABELS}
           view={view}
         />
@@ -679,7 +683,11 @@ export const RoadmapPage = () => {
             focusesHeading={panel.focusesHeading}
             key={panel.pickCount}
             categoryLabel={CATEGORY_LABELS.get(shownNode.category) ?? ""}
-            trackLabel={TRACK_LABELS.get(shownNode.track) ?? ""}
+            trackLabel={
+              TRACK_LABELS.get(
+                BOX_TRACKS.get(panel.boxKey) ?? shownNode.track
+              ) ?? ""
+            }
             node={shownNode}
             onClose={close}
             onShowPlace={showOtherPlace}

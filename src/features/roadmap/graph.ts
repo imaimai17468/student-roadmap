@@ -334,9 +334,10 @@ const isSameSet = (
 /**
  * Places the boxes of nodes from the centre outward, in the order of their
  * tiers, keyed by the node's id for its first box and by
- * `${id}@${parent box key}` for each further one. A node whose predecessors in the track hang
- * their branches on combs gets a box on the comb of every box of every such
- * predecessor, facing away from the hub, so an item listed under several
+ * `${id}@${parent box key}` for each further one. A node whose predecessors
+ * hang their branches on combs, in its track or, where they list it as a
+ * shared item, in another, gets a box on the comb of every box of every
+ * such predecessor, facing away from the hub, so an item listed under several
  * parents appears under each of them. Any other node gets one box: it takes
  * its track's span where nothing before it in the track leads to it, else
  * the angle its predecessors' boxes cover together. Nodes that share those
@@ -352,25 +353,24 @@ const placesOf = (
   const byId = new Map(
     nodes.map((node): readonly [string, RoadmapNode] => [node.id, node])
   );
-  const inTrack = (
-    node: RoadmapNode,
-    ids: readonly string[]
-  ): readonly RoadmapNode[] =>
-    ids.flatMap((id) =>
-      Option.toArray(
-        Option.filter(
-          Option.fromNullishOr(byId.get(id)),
-          (other) => other.track === node.track
-        )
-      )
-    );
+  const nodesOf = (ids: readonly string[]): readonly RoadmapNode[] =>
+    ids.flatMap((id) => Option.toArray(Option.fromNullishOr(byId.get(id))));
+  const sharedListings = new Set(
+    edges
+      .filter((edge) => edge.kind === "either")
+      .map((edge) => `${edge.from}->${edge.to}`)
+  );
+  /** Whether `to` is laid out from `from`: in the same track, or as an item `from` lists as shared. */
+  const laysOut = (from: RoadmapNode, to: RoadmapNode): boolean =>
+    from.track === to.track || sharedListings.has(`${from.id}->${to.id}`);
   const predecessorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
-    inTrack(node, previousOf(node.id, edges));
-  const successorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
-    inTrack(
-      node,
-      edges.filter((edge) => edge.from === node.id).map((edge) => edge.to)
+    nodesOf(previousOf(node.id, edges)).filter((parent) =>
+      laysOut(parent, node)
     );
+  const successorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
+    nodesOf(
+      edges.filter((edge) => edge.from === node.id).map((edge) => edge.to)
+    ).filter((next) => laysOut(node, next));
   const weightOf = (node: RoadmapNode): number =>
     Array.match(successorsOf(node), {
       onEmpty: () => 1,

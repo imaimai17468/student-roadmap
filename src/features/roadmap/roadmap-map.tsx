@@ -50,6 +50,8 @@ export interface RoadmapMapProps {
   /** What a screen reader hears after a box's state, by box key. */
   readonly boxNotes: ReadonlyMap<string, readonly string[]>;
   readonly svgRef: RefObject<SVGSVGElement | null>;
+  /** The track each box sits in, by its key. */
+  readonly boxTracks: ReadonlyMap<string, TrackId>;
   readonly trackLabels: ReadonlyMap<TrackId, string>;
   readonly view: View;
 }
@@ -90,6 +92,7 @@ export const RoadmapMap = ({
   selectedId,
   selectedKey,
   svgRef,
+  boxTracks,
   trackLabels,
   view,
 }: RoadmapMapProps) => {
@@ -215,7 +218,10 @@ export const RoadmapMap = ({
         {layout.nodes.map((placed) => (
           <RoadmapNode
             celebration={nodeCelebrationOf(celebration, placed.node.id)}
-            trackLabel={trackLabels.get(placed.node.track) ?? ""}
+            trackLabel={
+              trackLabels.get(boxTracks.get(placed.key) ?? placed.node.track) ??
+              ""
+            }
             isLocked={locked.has(placed.node.id)}
             isCurrent={placed.key === selectedKey}
             isSelected={placed.node.id === selectedId}

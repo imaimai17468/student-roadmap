@@ -1335,6 +1335,15 @@ describe("layoutGraph's shared items", () => {
   });
 });
 
+/** Where each box of a track 人脈 item sits, by key, as `layoutGraph` lays out `nodes`. */
+const networkPlaces = (
+  nodes: readonly RoadmapNode[],
+  edges: readonly RoadmapEdge[]
+) =>
+  layoutGraph(nodes, edges, tracks, categories)
+    .nodes.filter(({ node: placed }) => placed.track === "network")
+    .map(({ key, x, y }) => [key, Math.round(x), Math.round(y)]);
+
 describe("layoutGraph's lines across tracks", () => {
   it("should draw a line on its own from an item that hangs a comb when the item it leads to lies in another track", () => {
     const { edges } = layoutGraph(
@@ -1348,6 +1357,52 @@ describe("layoutGraph's lines across tracks", () => {
         .filter((edge) => edge.targetIds.includes("c"))
         .map(({ id, part }) => `${id} ${part}`)
     ).toStrictEqual(["p->c line"]);
+  });
+
+  it("should keep no place on a comb for an item in another track it leads to when that item is not shared", () => {
+    expect(
+      networkPlaces(
+        [
+          comb("p", 1),
+          node("a", "network", 2),
+          node("b", "network", 2),
+          node("c", "expertise", 2),
+        ],
+        [lead("p", "c"), lead("p", "a"), lead("p", "b")]
+      )
+    ).toStrictEqual(
+      networkPlaces(
+        [comb("p", 1), node("a", "network", 2), node("b", "network", 2)],
+        [lead("p", "a"), lead("p", "b")]
+      )
+    );
+  });
+
+  it("should give an item shared with another track a box on the comb that lists it there, next to its box in its own track, when combs in both tracks list it", () => {
+    expect(
+      layoutGraph(
+        [
+          node("r", "network", 1),
+          comb("p", 2),
+          node("s", "expertise", 1),
+          comb("q", 2, "expertise"),
+          node("c", "network", 3),
+        ],
+        [
+          lead("r", "p"),
+          lead("s", "q"),
+          { from: "p", kind: "either", to: "c" },
+          { from: "q", kind: "either", to: "c" },
+        ],
+        tracks,
+        categories
+      )
+        .nodes.filter(({ node: placed }) => placed.id === "c")
+        .map(({ key, parentId }) => [key, parentId])
+    ).toStrictEqual([
+      ["c", Option.some("p")],
+      ["c@q", Option.some("q")],
+    ]);
   });
 });
 
