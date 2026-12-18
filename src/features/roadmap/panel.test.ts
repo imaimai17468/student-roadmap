@@ -5,11 +5,14 @@ import {
   INITIAL_PANEL,
   lessonOpenedPanel,
   pickedPanel,
+  placeShownPanel,
   selectedIdOf,
+  selectedKeyOf,
 } from "./panel.ts";
 
 const pick: Pick = {
   blockers: ["はじめに"],
+  boxKey: "ex-dig",
   focusesHeading: true,
   motion: "move",
   nodeId: "ex-dig",
@@ -17,6 +20,7 @@ const pick: Pick = {
 
 const openPanel: Panel = {
   blockers: [],
+  boxKey: "start",
   focusesHeading: false,
   lessonStage: "open",
   motion: "fade",
@@ -29,6 +33,7 @@ describe("the panel a page opens with", () => {
   it("should be put away on no item, with no lesson, no blockers, no pick counted and nothing to animate when the page loads", () => {
     expect(INITIAL_PANEL).toStrictEqual({
       blockers: [],
+      boxKey: "",
       focusesHeading: false,
       lessonStage: "closed",
       motion: "instant",
@@ -50,6 +55,17 @@ describe(pickedPanel, () => {
   });
 });
 
+describe(placeShownPanel, () => {
+  it("should follow the other box, count a new pick and take the focus choice when the reader moves to the item's other place", () => {
+    expect(placeShownPanel(openPanel, "start@other", true)).toStrictEqual({
+      ...openPanel,
+      boxKey: "start@other",
+      focusesHeading: true,
+      pickCount: 4,
+    });
+  });
+});
+
 describe(closedPanel, () => {
   it("should keep the item and put the panel and its lesson away when the panel closes", () => {
     expect(closedPanel(openPanel, "instant")).toStrictEqual({
@@ -58,6 +74,15 @@ describe(closedPanel, () => {
       motion: "instant",
       state: "closed",
     });
+  });
+});
+
+describe(selectedKeyOf, () => {
+  it("should mark the followed box while open and none when the panel is put away", () => {
+    expect([
+      selectedKeyOf(openPanel),
+      selectedKeyOf({ ...openPanel, state: "closed" }),
+    ]).toStrictEqual(["start", ""]);
   });
 });
 

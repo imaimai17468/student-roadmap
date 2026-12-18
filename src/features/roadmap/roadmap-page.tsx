@@ -31,13 +31,16 @@ import { MapTour } from "./map-tour.tsx";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import { NodeDetail } from "./node-detail.tsx";
+import { boxNotesOf, otherPlacesOf } from "./other-places.ts";
 import type { Panel } from "./panel.ts";
 import {
   closedPanel,
   INITIAL_PANEL,
   lessonOpenedPanel,
   pickedPanel,
+  placeShownPanel,
   selectedIdOf,
+  selectedKeyOf,
 } from "./panel.ts";
 import type { ProgressStorage } from "./progress-store.ts";
 import { createProgressStore } from "./progress-store.ts";
@@ -77,9 +80,9 @@ import {
 const LAYOUT = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
 const ALL_IDS = NODES.map((node) => node.id);
 const NODE_BY_ID = new Map(NODES.map((node) => [node.id, node]));
-const POSITION_BY_ID = new Map(
-  LAYOUT.nodes.map((placed) => [placed.node.id, placed])
-);
+const BOX_BY_KEY = new Map(LAYOUT.nodes.map((placed) => [placed.key, placed]));
+const TITLE_BY_ID = new Map(NODES.map((node) => [node.id, node.title]));
+const BOX_NOTES = boxNotesOf(LAYOUT.nodes, TITLE_BY_ID, EDGES);
 const CATEGORY_LABELS = new Map(
   CATEGORIES.map((category) => [category.id, category.label])
 );
@@ -450,10 +453,10 @@ export const RoadmapPage = () => {
     }
   };
 
-  // Moves the view so the item sits beside the detail panel.
-  const bringIntoView = (id: string, motion: Motion) => {
+  // Moves the view so the box sits beside the detail panel.
+  const bringIntoView = (key: string, motion: Motion) => {
     const element = svgRef.current;
-    const target = POSITION_BY_ID.get(id);
+    const target = BOX_BY_KEY.get(key);
     if (element === null || target === undefined) {
       return;
     }
@@ -464,21 +467,38 @@ export const RoadmapPage = () => {
     moveView(focus, clientToViewBox(anchor, LAYOUT.bounds, rect), motion);
   };
 
-  const select = (id: string) => {
+  const select = (key: string) => {
+    const box = BOX_BY_KEY.get(key);
+    if (box === undefined) {
+      return;
+    }
+    const {
+      node: { id },
+    } = box;
     const motion = currentMotion();
     setPanel((current) =>
       pickedPanel(current, {
         blockers: blockerPhrases(
           lockOf(id, EDGES, progress),
           NODE_BY_ID,
-          TRACK_LABELS
+          TRACK_LABELS,
+          EDGES
         ),
+        boxKey: key,
         focusesHeading: lastInput.current === "keyboard",
         motion,
         nodeId: id,
       })
     );
-    bringIntoView(id, motion);
+    bringIntoView(key, motion);
+  };
+
+  // Moves the view to the open item's box under another parent.
+  const showOtherPlace = (key: string) => {
+    setPanel((current) =>
+      placeShownPanel(current, key, lastInput.current === "keyboard")
+    );
+    bringIntoView(key, currentMotion());
   };
 
   const close = () => {
@@ -563,7 +583,7 @@ export const RoadmapPage = () => {
           blockers={openedBlockers}
           onStatusChange={(next: Status) => {
             const shown = changeStatus(node.id, next);
-            bringIntoView(node.id, currentMotion());
+            bringIntoView(panel.boxKey, currentMotion());
             holdCelebration(node.id, shown);
             afterDrawnFrame(() => {
               playCelebration(shown);
@@ -601,6 +621,7 @@ export const RoadmapPage = () => {
 
       <div className="absolute inset-0 -z-10" inert={lessonStage === "open"}>
         <RoadmapMap
+          boxNotes={BOX_NOTES}
           celebration={celebration}
           layout={LAYOUT}
           locked={locked}
@@ -617,6 +638,7 @@ export const RoadmapPage = () => {
           }
           progress={progress}
           selectedId={selectedId}
+          selectedKey={selectedKeyOf(panel)}
           svgRef={svgRef}
           trackLabels={TRACK_LABELS}
           view={view}
@@ -660,6 +682,13 @@ export const RoadmapPage = () => {
             trackLabel={TRACK_LABELS.get(shownNode.track) ?? ""}
             node={shownNode}
             onClose={close}
+            onShowPlace={showOtherPlace}
+            otherPlaces={otherPlacesOf(
+              panel.boxKey,
+              LAYOUT.nodes,
+              TITLE_BY_ID,
+              EDGES
+            )}
           />
         )}
       </div>

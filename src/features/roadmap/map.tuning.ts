@@ -69,7 +69,7 @@ export const SEPARATION_ROUNDS = 80;
 export const BOUNDS_PADDING = 40;
 
 export const MIN_SCALE = 0.6;
-export const MAX_SCALE = 6;
+export const MAX_SCALE = 24;
 
 /**
  * How many CSS pixels a graph unit should take at least for a node's label to
@@ -133,3 +133,10 @@ export const BLOCK_SIDEWAYS = 3;
 
 /** How much of a Japanese character's width a Latin letter, a digit or a space takes in a node's label. */
 export const LABEL_HALF_WIDTH = 0.55;
+
+/**
+ * The room, in graph units, an item with a comb of its own keeps clear past
+ * each side and past its far end, so the items of two neighbouring groups
+ * read as two groups.
+ */
+export const COMB_GROUP_GAP = 56;

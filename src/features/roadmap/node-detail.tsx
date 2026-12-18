@@ -4,6 +4,8 @@ import { Button } from "@/shared/ui/button";
 import { CategoryDot } from "./category-dot.tsx";
 import { formatPlaceLabel } from "./detail-meta.ts";
 import type { RoadmapNode } from "./graph.ts";
+import type { OtherPlace } from "./other-places.ts";
+import { PAGE_COPY } from "./roadmap-ui.content.ts";
 
 export interface NodeDetailProps {
   /** The control that marks the item or starts its lesson, under the summary. */
@@ -13,6 +15,10 @@ export interface NodeDetailProps {
   readonly focusesHeading: boolean;
   readonly node: RoadmapNode;
   readonly onClose: () => void;
+  /** Moves the view to the box keyed by its argument. */
+  readonly onShowPlace: (key: string) => void;
+  /** The item's other boxes, under other parents. */
+  readonly otherPlaces: readonly OtherPlace[];
   readonly trackLabel: string;
 }
 
@@ -32,8 +38,8 @@ const HEADING_REF = {
 >;
 
 /**
- * The open item: what it is, and the `action` that marks it or starts its
- * lesson.
+ * The open item: what it is, where else on the map it stands, and the
+ * `action` that marks it or starts its lesson.
  */
 export const NodeDetail = ({
   action,
@@ -41,6 +47,8 @@ export const NodeDetail = ({
   focusesHeading,
   node,
   onClose,
+  onShowPlace,
+  otherPlaces,
   trackLabel,
 }: NodeDetailProps) => (
   <aside
@@ -85,6 +93,24 @@ export const NodeDetail = ({
       data-detail-part="body"
     >
       <p className="text-sm leading-relaxed">{node.summary}</p>
+      {otherPlaces.length > 0 && (
+        <ul className="flex flex-col gap-1" data-detail-part="elsewhere">
+          {otherPlaces.map((place) => (
+            <li key={place.key}>
+              <Button
+                className="h-auto text-left whitespace-normal"
+                onClick={() => {
+                  onShowPlace(place.key);
+                }}
+                variant="link"
+              >
+                {place.parentName}
+                {PAGE_COPY.alsoUnderEnding}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
       {action}
     </div>
   </aside>

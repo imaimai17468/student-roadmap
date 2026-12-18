@@ -1,14 +1,15 @@
 import { Array, Option } from "effect";
 import type { Block } from "./blocks.ts";
 import { partBlocks } from "./blocks.ts";
-import type { Comb, CombItem } from "./comb.ts";
-import { COMB_COLUMNS, combOf } from "./comb.ts";
+import type { Comb, CombItem, CombRows } from "./comb.ts";
+import { combOf } from "./comb.ts";
 import { drawHandLine } from "./hand-line.shape.ts";
 import {
   BOUNDS_PADDING,
   ARC_SAMPLES,
   CATEGORY_GAP,
   CATEGORY_LABEL,
+  COMB_GROUP_GAP,
   COMB_UPRIGHT,
   LABEL_HALF_WIDTH,
   NODE_SIZE,
@@ -102,9 +103,21 @@ export type NodeMode =
 
 /**
  * How a node lays out the items it leads to: on the next ring out, sharing
- * its angle around the hub, or hung on a comb just outside its own box.
+ * its angle around the hub, or hung on a comb just outside its own box, one
+ * item a side in each row or, on a wide comb, two.
  */
-export type Branches = "ring" | "comb";
+export type Branches = "ring" | "comb" | "wide-comb";
+
+/** How the rows of a comb stand, for each kind of branches that hangs one. */
+const COMB_ROWS = {
+  comb: Option.some({ branchesFrom: "trunk", perSide: 1 }),
+  ring: Option.none(),
+  "wide-comb": Option.some({ branchesFrom: "bus", perSide: 2 }),
+} satisfies Record<Branches, Option.Option<CombRows>>;
+
+const combRowsOf = ({
+  branches = "ring",
+}: RoadmapNode): Option.Option<CombRows> => COMB_ROWS[branches];
 
 export interface RoadmapNode {
   /** How the items this node leads to are laid out; on the next ring where left out. */
@@ -119,8 +132,13 @@ export interface RoadmapNode {
   readonly track: TrackId;
 }
 
-/** `next` is the order inside a path: an item leads on to the one it names. */
-export type EdgeKind = "next";
+/**
+ * How an edge holds back the item it leads to. `next` is the order inside a
+ * path: the item it names waits until this one is done. `either` is one of
+ * several ways into an item listed under more than one parent: the item
+ * waits until any one of its `either` edges' items is done.
+ */
+export type EdgeKind = "next" | "either";
 
 export interface RoadmapEdge {
   readonly from: string;
@@ -133,8 +151,15 @@ export interface Point {
   readonly y: number;
 }
 
+/**
+ * One box of a node on the map. A node listed under several parents has a
+ * box under each, told apart by `key`; `parentId` names the node whose comb
+ * holds the box, where one does.
+ */
 export interface PlacedNode extends Point {
+  readonly key: string;
   readonly node: RoadmapNode;
+  readonly parentId: Option.Option<string>;
 }
 
 export interface PlacedEdge {
@@ -148,16 +173,15 @@ export interface PlacedEdge {
    */
   readonly targetIds: Array.NonEmptyReadonlyArray<string>;
   readonly to: Point;
-  /** Which stroke the line is drawn as; one running along a trunk is not drawn on its own. */
+  /** Which stroke the line is drawn as. */
   readonly part: EdgePart;
 }
 
 /**
- * How a line is drawn: on its own between two items, as the trunk a comb's
- * branches leave from, as one branch off a trunk, or along a trunk, which
- * draws it already.
+ * How a line is drawn: on its own between two items, as the trunk or a bus
+ * a comb's branches leave from, or as one branch off a trunk or a bus.
  */
-export type EdgePart = "line" | "trunk" | "branch" | "along";
+export type EdgePart = "line" | "trunk" | "branch";
 
 export interface Bounds {
   readonly height: number;
@@ -264,30 +288,37 @@ export const previousOf = (
 
 const HUB_SPAN: Span = { from: -Math.PI / 2, to: -Math.PI / 2 };
 
-/**
- * How a node hangs from `parent`, whose comb holds it: on a branch off the
- * trunk at `bend`, or, with no bend, on the trunk itself, which runs on
- * into it.
- */
+/** How a box hangs from the box keyed `parent`, whose comb holds it: on a branch that leaves the trunk or a bus at `bend`. */
 interface Hang {
-  readonly bend: Option.Option<Point>;
+  readonly bend: Point;
   readonly parent: string;
+  /** The id of the node whose box `parent` is. */
+  readonly parentId: string;
 }
 
 /**
- * Where a node sits, the angle around the hub its branches share, and the
- * direction a comb hung from it faces. A node on a comb also carries how it
- * hangs there, and a node with a comb of its own where that comb's trunk
- * ends. `root` is the node whose comb it hangs from at any depth, or the
- * node itself.
+ * Where one box of a node sits, the angle around the hub its branches
+ * share, and the direction a comb hung from it faces. A box on a comb also
+ * carries how it hangs there, and a box with a comb of its own where that
+ * comb's trunk ends and the buses across its rows. `root` is the box whose
+ * comb it hangs from at any depth, or the box itself.
  */
 interface NodePlace {
   readonly at: Point;
+  readonly buses: readonly PlacedBus[];
   readonly facing: number;
   readonly hang: Option.Option<Hang>;
+  readonly id: string;
   readonly root: string;
   readonly span: Span;
   readonly trunkEnd: Option.Option<Point>;
+}
+
+/** A bus across a comb's row, and the items hung on it. */
+interface PlacedBus {
+  readonly from: Point;
+  readonly targetIds: readonly string[];
+  readonly to: Point;
 }
 
 const CENTRE: Point = { x: 0, y: 0 };
@@ -301,13 +332,17 @@ const isSameSet = (
   right.every((id) => left.includes(id));
 
 /**
- * Places nodes from the centre outward, in the order of their tiers. A node
- * takes its track's span where nothing before it in the track leads to it,
- * else the angle its predecessors in the track cover together. Nodes that
- * share those predecessors split that angle in the order `nodes` lists them,
- * each in proportion to the room its branches take, and sit on their tier's
- * ring in the middle of their share. Where a predecessor hangs its branches
- * on a comb, they sit on that comb instead, facing away from the hub.
+ * Places the boxes of nodes from the centre outward, in the order of their
+ * tiers, keyed by the node's id for its first box and by
+ * `${id}@${parent box key}` for each further one. A node whose predecessors in the track hang
+ * their branches on combs gets a box on the comb of every box of every such
+ * predecessor, facing away from the hub, so an item listed under several
+ * parents appears under each of them. Any other node gets one box: it takes
+ * its track's span where nothing before it in the track leads to it, else
+ * the angle its predecessors' boxes cover together. Nodes that share those
+ * predecessors split that angle in the order `nodes` lists them, each in
+ * proportion to the room its branches take, and sit on their tier's ring in
+ * the middle of their share.
  */
 const placesOf = (
   nodes: readonly RoadmapNode[],
@@ -339,35 +374,37 @@ const placesOf = (
   const weightOf = (node: RoadmapNode): number =>
     Array.match(successorsOf(node), {
       onEmpty: () => 1,
-      onNonEmpty: (next) => {
-        if (node.branches === "comb") {
-          return Math.min(COMB_COLUMNS, next.length);
-        }
-        return sumOf(next.map(weightOf));
-      },
+      onNonEmpty: (next) =>
+        Option.match(combRowsOf(node), {
+          onNone: () => sumOf(next.map(weightOf)),
+          onSome: (rows) => Math.min(2 * rows.perSide, next.length),
+        }),
     });
-  const combFor = (node: RoadmapNode, centre: Point, facing: number): Comb =>
+  const combFor = (
+    node: RoadmapNode,
+    rows: CombRows,
+    centre: Point,
+    facing: number
+  ): Comb =>
     combOf(
       centre,
       facing,
       successorsOf(node).map((next): CombItem => ({
-        ownReach: Option.map(
-          Option.liftPredicate(
-            next,
-            (owner) =>
-              owner.branches === "comb" &&
-              Array.isReadonlyArrayNonEmpty(successorsOf(owner))
-          ),
-          (owner) => combFor(owner, CENTRE, facing).reach
+        ownReach: combRowsOf(next).pipe(
+          Option.flatMap((own) =>
+            Option.liftPredicate(
+              successorsOf(next),
+              Array.isReadonlyArrayNonEmpty
+            ).pipe(Option.map(() => combFor(next, own, CENTRE, facing).reach))
+          )
         ),
       })),
-      SEPARATION_BOX,
-      COMB_UPRIGHT
-    );
-  const trunkEndOf = (node: RoadmapNode, at: Point, facing: number) =>
-    Option.map(
-      Option.liftPredicate(node, (owner) => owner.branches === "comb"),
-      (owner) => combFor(owner, at, facing).trunkEnd
+      {
+        box: SEPARATION_BOX,
+        groupGap: COMB_GROUP_GAP,
+        rows,
+        upright: COMB_UPRIGHT,
+      }
     );
   const ids = (list: readonly RoadmapNode[]) => list.map((entry) => entry.id);
   return Array.reduce(
@@ -375,68 +412,123 @@ const placesOf = (
     new Map<string, NodePlace>(),
     (placed, node) => {
       const parentNodes = predecessorsOf(node);
-      const parents = parentNodes.flatMap((parent) =>
-        Option.toArray(Option.fromNullishOr(placed.get(parent.id)))
-      );
-      const onComb = Option.flatMap(
-        Array.findFirst(parentNodes, (parent) => parent.branches === "comb"),
-        (parent) =>
-          Option.flatMap(Option.fromNullishOr(placed.get(parent.id)), (place) =>
-            Option.map(
-              Array.findFirst(
-                Array.zip(
-                  successorsOf(parent),
-                  combFor(parent, place.at, place.facing).places
+      const boxesOf = (parent: RoadmapNode) =>
+        [...placed].filter(([, place]) => place.id === parent.id);
+      const placeAt = (
+        at: Point,
+        facing: number,
+        rest: Pick<NodePlace, "hang" | "root" | "span">
+      ): NodePlace => {
+        const own = Option.map(combRowsOf(node), (rows) =>
+          combFor(node, rows, at, facing)
+        );
+        const successors = successorsOf(node);
+        return {
+          ...rest,
+          at,
+          buses: own.pipe(
+            Option.map((comb) =>
+              comb.buses.map((bus): PlacedBus => ({
+                from: bus.from,
+                targetIds: bus.items.flatMap((item) =>
+                  Option.toArray(
+                    Array.get(successors, item).pipe(
+                      Option.map((next) => next.id)
+                    )
+                  )
                 ),
-                ([next]) => next === node
-              ),
-              ([, spot]): NodePlace => ({
-                at: spot.at,
-                facing: place.facing,
-                hang: Option.some({ bend: spot.bend, parent: parent.id }),
-                root: place.root,
-                span: place.span,
-                trunkEnd: trunkEndOf(node, spot.at, place.facing),
-              })
+                to: bus.to,
+              }))
+            ),
+            Option.getOrElse((): readonly PlacedBus[] => [])
+          ),
+          facing,
+          id: node.id,
+          trunkEnd: own.pipe(Option.map((comb) => comb.trunkEnd)),
+        };
+      };
+      const onCombs = parentNodes.flatMap((parent) =>
+        boxesOf(parent).flatMap(([parentKey, place]) =>
+          Option.toArray(
+            Option.flatMap(combRowsOf(parent), (rows) =>
+              Option.map(
+                Array.findFirst(
+                  Array.zip(
+                    successorsOf(parent),
+                    combFor(parent, rows, place.at, place.facing).places
+                  ),
+                  ([next]) => next === node
+                ),
+                ([, spot]) => ({ parent: parent.id, parentKey, place, spot })
+              )
             )
           )
+        )
       );
+      if (Array.isReadonlyArrayNonEmpty(onCombs)) {
+        // The first box takes the node's id, and each further one adds the
+        // key of the box it hangs from.
+        const [first, ...rest] = onCombs;
+        const entryOf = (
+          key: string,
+          spot: typeof first
+        ): readonly [string, typeof first] => [key, spot];
+        return Array.reduce(
+          [
+            entryOf(node.id, first),
+            ...rest.map((spot) =>
+              entryOf(`${node.id}@${spot.parentKey}`, spot)
+            ),
+          ],
+          placed,
+          (into, [key, { parent, parentKey, place, spot }]) =>
+            into.set(
+              key,
+              placeAt(spot.at, place.facing, {
+                hang: Option.some({
+                  bend: spot.bend,
+                  parent: parentKey,
+                  parentId: parent,
+                }),
+                root: place.root,
+                span: place.span,
+              })
+            )
+        );
+      }
+      const parents = parentNodes.flatMap((parent) =>
+        boxesOf(parent).map(([, place]) => place)
+      );
+      const room = Array.match(parents, {
+        onEmpty: () =>
+          Option.getOrElse(
+            Option.fromNullishOr(
+              spans.find((entry) => entry.track.id === node.track)
+            ),
+            () => HUB_SPAN
+          ),
+        onNonEmpty: (found): Span => ({
+          from: Math.min(...found.map((place) => place.span.from)),
+          to: Math.max(...found.map((place) => place.span.to)),
+        }),
+      });
+      const siblings = nodes.filter(
+        (other) =>
+          other.track === node.track &&
+          isSameSet(ids(predecessorsOf(other)), ids(parentNodes))
+      );
+      const weights = siblings.map(weightOf);
+      const unit = (room.to - room.from) / sumOf(weights);
+      const index = siblings.indexOf(node);
+      const from = room.from + unit * sumOf(weights.slice(0, index));
+      const span = { from, to: from + unit * weightOf(node) };
+      const angle = (span.from + span.to) / 2;
       return placed.set(
         node.id,
-        Option.getOrElse(onComb, (): NodePlace => {
-          const room = Array.match(parents, {
-            onEmpty: () =>
-              Option.getOrElse(
-                Option.fromNullishOr(
-                  spans.find((entry) => entry.track.id === node.track)
-                ),
-                () => HUB_SPAN
-              ),
-            onNonEmpty: (found): Span => ({
-              from: Math.min(...found.map((place) => place.span.from)),
-              to: Math.max(...found.map((place) => place.span.to)),
-            }),
-          });
-          const siblings = nodes.filter(
-            (other) =>
-              other.track === node.track &&
-              isSameSet(ids(predecessorsOf(other)), ids(parentNodes))
-          );
-          const weights = siblings.map(weightOf);
-          const unit = (room.to - room.from) / sumOf(weights);
-          const index = siblings.indexOf(node);
-          const from = room.from + unit * sumOf(weights.slice(0, index));
-          const span = { from, to: from + unit * weightOf(node) };
-          const angle = (span.from + span.to) / 2;
-          const at = pointAt(RING_RADII[node.tier], angle);
-          return {
-            at,
-            facing: angle,
-            hang: Option.none(),
-            root: node.id,
-            span,
-            trunkEnd: trunkEndOf(node, at, angle),
-          };
+        placeAt(pointAt(RING_RADII[node.tier], angle), angle, {
+          hang: Option.none(),
+          root: node.id,
+          span,
         })
       );
     }
@@ -448,10 +540,12 @@ const shift = (point: Point, by: Point): Point => ({
   y: point.y + by.y,
 });
 
-/** Where a node sits once its comb has moved, and how it hangs and ends its own comb there. */
+/** Where a box sits once its comb has moved, and how it hangs and ends its own comb there. */
 interface PartedPlace {
   readonly at: Point;
+  readonly buses: readonly PlacedBus[];
   readonly hang: Option.Option<Hang>;
+  readonly id: string;
   readonly trunkEnd: Option.Option<Point>;
 }
 
@@ -462,7 +556,7 @@ interface PartedPlace {
 const partedPlaces = (
   places: ReadonlyMap<string, NodePlace>
 ): ReadonlyMap<string, PartedPlace> => {
-  const combs = Object.entries(
+  const blockRoots = Object.entries(
     Array.groupBy([...places.values()], (place) => place.root)
   ).flatMap(([root, members]) =>
     Option.toArray(
@@ -474,7 +568,7 @@ const partedPlaces = (
       )
     )
   );
-  const blocks = combs.map(({ members, span }): Block => ({
+  const blocks = blockRoots.map(({ members, span }): Block => ({
     bottom: Math.max(...members.map(({ at }) => at.y)) + SEPARATION_HALF.height,
     left: Math.min(...members.map(({ at }) => at.x)) - SEPARATION_HALF.width,
     order: Math.cos(span.from),
@@ -483,26 +577,32 @@ const partedPlaces = (
   }));
   const offsetOf = new Map(
     Array.zip(
-      combs.map(({ root }) => root),
+      blockRoots.map(({ root }) => root),
       partBlocks(blocks, SEPARATION_ROUNDS)
     )
   );
   return new Map(
-    [...places].map(([id, place]): readonly [string, PartedPlace] => {
+    [...places].map(([key, place]): readonly [string, PartedPlace] => {
       const by = Option.getOrElse(
         Option.fromNullishOr(offsetOf.get(place.root)),
         () => CENTRE
       );
       return [
-        id,
+        key,
         {
           at: shift(place.at, by),
+          buses: place.buses.map((bus): PlacedBus => ({
+            ...bus,
+            from: shift(bus.from, by),
+            to: shift(bus.to, by),
+          })),
           hang: place.hang.pipe(
             Option.map((hang): Hang => ({
               ...hang,
-              bend: hang.bend.pipe(Option.map((bend) => shift(bend, by))),
+              bend: shift(hang.bend, by),
             }))
           ),
+          id: place.id,
           trunkEnd: place.trunkEnd.pipe(Option.map((end) => shift(end, by))),
         },
       ];
@@ -618,65 +718,52 @@ const boundsOf = (extents: readonly Extent[]): Bounds => {
 };
 
 /**
- * How the line `edge` is drawn from the item it leaves at `from`: as a
- * branch from where it leaves the trunk, along the trunk where the item it
- * reaches sits on that trunk, and on its own otherwise.
- */
-const strokeOf = (
-  edge: RoadmapEdge,
-  from: Point,
-  hang: Option.Option<Hang>
-): { readonly from: Point; readonly part: EdgePart } =>
-  Option.match(hang.pipe(Option.filter((hung) => hung.parent === edge.from)), {
-    onNone: () => ({ from, part: "line" }),
-    onSome: (hung) =>
-      Option.match(hung.bend, {
-        onNone: () => ({ from, part: "along" }),
-        onSome: (bend) => ({ from: bend, part: "branch" }),
-      }),
-  });
-
-/**
- * The trunk of each comb: one stroke from its node to where its last branch
- * leaves or its last item on the trunk sits, leading to every item hung on
- * the comb.
+ * The trunk of each box's comb, one stroke from the box to where its last
+ * row hangs, and each bus across a row, each leading to every item hung on
+ * it.
  */
 const trunksOf = (
-  edges: readonly RoadmapEdge[],
   places: ReadonlyMap<string, PartedPlace>
 ): readonly PlacedEdge[] =>
-  [...places].flatMap(([id, place]) => {
-    const hung = edges.filter(
-      (edge) =>
-        edge.from === id &&
-        Option.exists(
-          Option.flatMap(
-            Option.fromNullishOr(places.get(edge.to)),
-            ({ hang }) => hang
-          ),
-          (hang) => hang.parent === id
-        )
+  [...places].flatMap(([key, place]) => {
+    const hung = [...places.values()].filter((other) =>
+      Option.exists(other.hang, (hang) => hang.parent === key)
     );
-    return Option.toArray(
-      Option.all({
-        end: place.trunkEnd,
-        first: Array.head(hung),
-      })
-    ).map(({ end, first }): PlacedEdge => ({
-      from: place.at,
-      id: `${id}->trunk`,
-      kind: first.kind,
-      part: "trunk",
-      sourceId: id,
-      targetIds: [first.to, ...hung.slice(1).map((edge) => edge.to)],
-      to: end,
-    }));
+    const strokeTo = (
+      id: string,
+      from: Point,
+      to: Point,
+      targetIds: readonly string[]
+    ): readonly PlacedEdge[] =>
+      Option.toArray(
+        Option.liftPredicate(targetIds, Array.isReadonlyArrayNonEmpty)
+      ).map((targets): PlacedEdge => ({
+        from,
+        id,
+        kind: "next",
+        part: "trunk",
+        sourceId: place.id,
+        targetIds: targets,
+        to,
+      }));
+    return Option.toArray(place.trunkEnd).flatMap((end) => [
+      ...strokeTo(
+        `${key}->trunk`,
+        place.at,
+        end,
+        hung.map((other) => other.id)
+      ),
+      ...place.buses.flatMap((bus, index) =>
+        strokeTo(`${key}->bus-${index}`, bus.from, bus.to, bus.targetIds)
+      ),
+    ]);
   });
 
 /**
  * Lays the roadmap out as a radial map, with a sector behind each category's
  * tracks. An edge naming a node `nodes` does not hold is left out rather than
- * drawn to nowhere.
+ * drawn to nowhere. An item listed under several parents gets a box under
+ * each, and each parent's line leads to the box under it.
  */
 export const layoutGraph = (
   nodes: readonly RoadmapNode[],
@@ -687,41 +774,65 @@ export const layoutGraph = (
   const spans = trackSpansOf(tracks);
   const places = partedPlaces(placesOf(nodes, edges, spans));
   const unseparated = nodes.flatMap((node) =>
-    Option.toArray(
-      Option.map(
-        Option.fromNullishOr(places.get(node.id)),
-        ({ at }): PlacedNode => ({ node, ...at })
-      )
-    )
+    [...places]
+      .filter(([, place]) => place.id === node.id)
+      .map(([key, { at, hang }]): PlacedNode => ({
+        key,
+        node,
+        parentId: hang.pipe(Option.map((hung) => hung.parentId)),
+        ...at,
+      }))
   );
   const placed = separateBoxes(unseparated, SEPARATION_BOX, SEPARATION_ROUNDS);
   const sectors = sectorsOf(spans, unseparated, categories);
-
-  const byId = new Map(placed.map((entry) => [entry.node.id, entry]));
-  const placeOf = (id: string): Option.Option<PlacedNode> =>
-    Option.fromNullishOr(byId.get(id));
+  const boxesOf = (id: string) => placed.filter((box) => box.node.id === id);
   const placedEdges = edges.flatMap((edge) =>
-    Option.toArray(
-      Option.zipWith(
-        placeOf(edge.from),
-        placeOf(edge.to),
-        (from, to): PlacedEdge => ({
-          ...strokeOf(
-            edge,
-            { x: from.x, y: from.y },
-            Option.flatMap(
-              Option.fromNullishOr(places.get(edge.to)),
-              (place) => place.hang
+    boxesOf(edge.to).flatMap((target): readonly PlacedEdge[] => {
+      const line = (from: Point, id: string, part: EdgePart): PlacedEdge => ({
+        from,
+        id,
+        kind: edge.kind,
+        part,
+        sourceId: edge.from,
+        targetIds: [edge.to],
+        to: { x: target.x, y: target.y },
+      });
+      // A line on its own from each box of the item that holds no box of the
+      // target on a comb of its own; one that does leads to that box instead.
+      const holdsTarget = (sourceKey: string) =>
+        [...places.values()].some(
+          (place) =>
+            place.id === edge.to &&
+            Option.exists(place.hang, (hang) => hang.parent === sourceKey)
+        );
+      const fromEachBox = (): readonly PlacedEdge[] =>
+        boxesOf(edge.from)
+          .filter((source) => !holdsTarget(source.key))
+          .map((source) =>
+            line(
+              { x: source.x, y: source.y },
+              `${source.key}->${target.key}`,
+              "line"
             )
-          ),
-          id: `${edge.from}->${edge.to}`,
-          kind: edge.kind,
-          sourceId: edge.from,
-          targetIds: [edge.to],
-          to: { x: to.x, y: to.y },
-        })
-      )
-    )
+          );
+      return Option.match(
+        Option.flatMap(
+          Option.fromNullishOr(places.get(target.key)),
+          (place) => place.hang
+        ),
+        {
+          onNone: fromEachBox,
+          onSome: (hang) => {
+            if (hang.parentId === edge.from) {
+              return [
+                line(hang.bend, `${hang.parent}->${target.key}`, "branch"),
+              ];
+            }
+            return fromEachBox();
+          },
+        }
+      );
+    })
   );
   const nodeExtents = placed.map(({ x, y }): Extent => ({
     halfHeight: NODE_SIZE.height / 2,
@@ -731,7 +842,7 @@ export const layoutGraph = (
   }));
   return {
     bounds: boundsOf([...nodeExtents, ...sectors.flatMap(sectorExtents)]),
-    edges: [...trunksOf(edges, places), ...placedEdges],
+    edges: [...trunksOf(places), ...placedEdges],
     nodes: placed,
     sectors,
   };
@@ -770,10 +881,20 @@ export const sectorPath = (sector: CategorySector): string => {
   ].join(" ");
 };
 
-/** The lines the map draws: every one but those a trunk already draws. */
-export const drawnEdgesOf = (
-  edges: readonly PlacedEdge[]
-): readonly PlacedEdge[] => edges.filter((edge) => edge.part !== "along");
+/** The ids of the items that have more than one box, under more than one parent. */
+export const sharedIdsOf = (
+  nodes: readonly PlacedNode[]
+): ReadonlySet<string> =>
+  new Set(
+    Object.entries(
+      Array.groupBy(
+        nodes.map((placed) => placed.node.id),
+        (id) => id
+      )
+    )
+      .filter(([, boxes]) => Array.isReadonlyArrayNonEmpty(boxes.slice(1)))
+      .map(([id]) => id)
+  );
 
 /**
  * Whether `edge` touches the item `id`: it leaves from it or leads to it, so

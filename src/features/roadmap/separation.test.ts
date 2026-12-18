@@ -114,4 +114,20 @@ describe(separateBoxes, () => {
       separateBoxes([{ id: "a", x: 0, y: 0 }], box, 1).map((item) => item.id)
     ).toStrictEqual(["a"]);
   });
+
+  it("should hand back the very boxes it was given when each would move by just under a sixty-fourth of a unit", () => {
+    const points = [
+      { x: 0, y: 0 },
+      { x: 100 - 127 / 4096, y: 0 },
+    ];
+    expect(separateBoxes(points, box, 3)).toBe(points);
+  });
+
+  it("should keep nudging when two boxes overlap by exactly two sixty-fourths, which pushes each a sixty-fourth", () => {
+    const points = [
+      { x: 0, y: 0 },
+      { x: 100 - 2 / 64, y: 0 },
+    ];
+    expect(separateBoxes(points, box, 1)).not.toBe(points);
+  });
 });

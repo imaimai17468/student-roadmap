@@ -15,6 +15,8 @@ export interface Panel {
    * does not disable the picker before the user can undo it.
    */
   readonly blockers: readonly string[];
+  /** The key of the item's box the view follows, which of its boxes on the map it was opened from or moved to. */
+  readonly boxKey: string;
   readonly focusesHeading: boolean;
   readonly lessonStage: LessonStage;
   /** How the panel's last opening or closing plays. */
@@ -31,6 +33,7 @@ export interface Panel {
 
 export const INITIAL_PANEL: Panel = {
   blockers: [],
+  boxKey: "",
   focusesHeading: false,
   lessonStage: "closed",
   motion: "instant",
@@ -42,6 +45,7 @@ export const INITIAL_PANEL: Panel = {
 /** What picking an item decides about the panel, besides the item itself. */
 export interface Pick {
   readonly blockers: readonly string[];
+  readonly boxKey: string;
   readonly focusesHeading: boolean;
   readonly motion: Motion;
   readonly nodeId: string;
@@ -55,6 +59,23 @@ export const pickedPanel = (current: Panel, pick: Pick): Panel => ({
   state: "open",
 });
 
+/**
+ * The panel on the same item, following its box keyed `boxKey` under another
+ * parent. The pick is counted as a new one, so the panel's content mounts
+ * afresh and a keyboard user's focus goes to its heading rather than off the
+ * link that was pressed.
+ */
+export const placeShownPanel = (
+  current: Panel,
+  boxKey: string,
+  focusesHeading: boolean
+): Panel => ({
+  ...current,
+  boxKey,
+  focusesHeading,
+  pickCount: current.pickCount + 1,
+});
+
 /** The panel put away, keeping its item so it can leave with its content. */
 export const closedPanel = (current: Panel, motion: Motion): Panel => ({
   ...current,
@@ -66,6 +87,10 @@ export const closedPanel = (current: Panel, motion: Motion): Panel => ({
 /** The item the map marks as selected: the open item, or none while the panel is put away. */
 export const selectedIdOf = (panel: Panel): string =>
   ({ closed: "", open: panel.nodeId })[panel.state];
+
+/** The box the map marks as the current one: the open item's followed box, or none while the panel is put away. */
+export const selectedKeyOf = (panel: Panel): string =>
+  ({ closed: "", open: panel.boxKey })[panel.state];
 
 /**
  * The panel with `nodeId`'s lesson open. The panel stays as it is where it
