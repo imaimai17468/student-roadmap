@@ -81,7 +81,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-world",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-world"] },
     summary:
-      "技術がどんな場所で、どんな人によって使われているのかを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "エンジニアの専門領域や関わる産業がどれだけ広く、それぞれが何を実現しようとしているのかを知る意味を、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "いつでも",
     title: "技術の世界を知る",
@@ -393,7 +393,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-beyond",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-beyond"] },
     summary:
-      "技術以外の分野に関心を持つことが、技術を学ぶうえで役に立つ理由を、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "異なる学問や産業、文化、価値観に触れて、自分の専門性や価値観を捉え直す意味を、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "いつでも",
     title: "技術以外の世界に触れる",
@@ -493,7 +493,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-interest-area",
     mode: PROGRESS,
     summary:
-      "振り返ったことをもとに、もっと学んでみたい領域を一つ決める。決めた領域は、手段駆動や目的駆動の項目で深めていける。",
+      "振り返ったことをもとに、今もっと学んでみたい領域を見つける。興味は変わってよく、見つけた領域は手段駆動や目的駆動の項目で深めていける。",
     tier: 4,
     timing: "振り返ったあと",
     title: "興味のある領域を見つける",

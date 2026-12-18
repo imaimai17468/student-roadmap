@@ -1,7 +1,14 @@
+import { String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
 const ids = new Set(NODES.map((node) => node.id));
+const childrenOf = (id: string) =>
+  EDGES.filter((edge) => edge.from === id)
+    .map((edge) => edge.to)
+    .join(" ");
+const kindsInto = (id: string) =>
+  EDGES.filter((edge) => edge.to === id).map((edge) => edge.kind);
 const categoryOfTrack = new Map(
   TRACKS.map((track) => [track.id, track.category])
 );
@@ -101,6 +108,31 @@ describe("the roadmap content", () => {
         const { lines } = node.mode;
         return lines.filter((line, index) => lines.indexOf(line) !== index);
       })
+    ).toStrictEqual([]);
+  });
+
+  it("should write each title once in 技術を学ぶ, but for groups whose items differ, when the track is listed", () => {
+    const expertise = NODES.filter((node) => node.track === "expertise");
+    expect(
+      expertise.filter((node) =>
+        expertise.some(
+          (other) =>
+            other !== node &&
+            other.title === node.title &&
+            (String.isEmpty(childrenOf(other.id)) ||
+              childrenOf(other.id) === childrenOf(node.id))
+        )
+      )
+    ).toStrictEqual([]);
+  });
+
+  it("should lead into an item listed under several parents by either edges alone, at least two of them, when the edges are listed", () => {
+    expect(
+      NODES.map((node) => kindsInto(node.id)).filter(
+        (kinds) =>
+          kinds.includes("either") &&
+          (kinds.length < 2 || kinds.some((kind) => kind !== "either"))
+      )
     ).toStrictEqual([]);
   });
 });

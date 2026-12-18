@@ -1,4 +1,5 @@
 import type { Array } from "effect";
+import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { PlacedNode, RoadmapNode } from "./graph.ts";
 import { NODE_SIZE, TOUR_GEOMETRY } from "./map.tuning.ts";
@@ -31,7 +32,9 @@ const node = (id: string): RoadmapNode => ({
 });
 
 const placed = (id: string, x: number, y: number): PlacedNode => ({
+  key: id,
   node: node(id),
+  parentId: Option.none(),
   x,
   y,
 });

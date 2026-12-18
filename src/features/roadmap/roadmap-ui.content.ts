@@ -13,10 +13,13 @@ export const NODE_STATE_LABELS = {
 } satisfies Record<NodeState, string>;
 
 export const PAGE_COPY = {
+  alsoUnderEnding: "にもあります",
+  elsewhereNote: "ほかの場所にもあります",
   keyboardHint:
     "Tab で項目を移動し Enter で開く。矢印キーで移動、+ と - で拡大縮小、0 で全体表示。",
   lockedHintEnding: "を完了すると着手できます。",
   title: "いまいまいのエンジニアになるまで",
+  underEnding: "の下",
 };
 
 export const LESSON_COPY = {

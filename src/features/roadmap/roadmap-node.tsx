@@ -11,6 +11,9 @@ import { NODE_STATE_LABELS } from "./roadmap-ui.content.ts";
 
 const LABEL_CHARS = 10;
 
+/** How far, in graph units, the second box of a shared item sits below and right of its own. */
+const STACK_OFFSET = 6;
+
 const LINE_HEIGHT = 19;
 const MARK_X = -NODE_SIZE.width / 2 + 20;
 const LABEL_X = MARK_X + 18;
@@ -39,10 +42,17 @@ const STATUS_MARKS = {
 export interface RoadmapNodeProps {
   /** The part the item plays in the completion animation now playing. */
   readonly celebration: NodeCelebration;
+  /** Whether this box is the one the open item was picked from or moved to. */
+  readonly isCurrent: boolean;
   /** Drawn faded, because a step before it is not done yet. */
   readonly isLocked: boolean;
   readonly isSelected: boolean;
-  readonly onSelect: (id: string) => void;
+  /** Drawn with a second box behind it, because the item has a box under another parent too. */
+  readonly isShared: boolean;
+  /** What a screen reader hears after the state. */
+  readonly notes: readonly string[];
+  /** Called with the key of the box picked. */
+  readonly onSelect: (key: string) => void;
   readonly placed: PlacedNode;
   /** The status the item is drawn with, which lags `status` while a celebration waits. */
   readonly shownStatus: Status;
@@ -52,8 +62,11 @@ export interface RoadmapNodeProps {
 
 export const RoadmapNode = ({
   celebration,
+  isCurrent,
   isLocked,
   isSelected,
+  isShared,
+  notes,
   onSelect,
   placed,
   shownStatus,
@@ -67,9 +80,10 @@ export const RoadmapNode = ({
       aria-label={nodeAriaLabel(
         node.title,
         trackLabel,
-        NODE_STATE_LABELS[nodeStateOf(status, isLocked)]
+        NODE_STATE_LABELS[nodeStateOf(status, isLocked)],
+        notes
       )}
-      aria-current={isSelected}
+      aria-current={isCurrent}
       data-map-node=""
       data-category={node.category}
       data-celebration={celebration}
@@ -77,11 +91,12 @@ export const RoadmapNode = ({
       data-node-id={node.id}
       data-role={nodeRoleOf(node)}
       data-selected={isSelected}
+      data-shared={isShared}
       data-status={shownStatus}
       href={`#${node.id}`}
       onClick={(event) => {
         event.preventDefault();
-        onSelect(node.id);
+        onSelect(placed.key);
       }}
     >
       <g transform={`translate(${placed.x.toFixed(1)} ${placed.y.toFixed(1)})`}>
@@ -101,6 +116,14 @@ export const RoadmapNode = ({
           x={-NODE_SIZE.width / 2 - 6}
           y={-NODE_SIZE.height / 2 - 6}
         />
+        {isShared && (
+          <rect
+            data-map-part="stack"
+            {...BOX_RECT}
+            x={BOX_RECT.x + STACK_OFFSET}
+            y={BOX_RECT.y + STACK_OFFSET}
+          />
+        )}
         <rect data-map-part="box" {...BOX_RECT} />
         {celebration === "burst" && <Burst />}
         <g transform={`translate(${MARK_X} 0)`}>{STATUS_MARKS[shownStatus]}</g>

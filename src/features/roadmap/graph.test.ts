@@ -1,3 +1,4 @@
+import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type {
   Category,
@@ -5,6 +6,7 @@ import type {
   NodeMode,
   NodeRole,
   PlacedEdge,
+  PlacedNode,
   Point,
   RoadmapEdge,
   RoadmapNode,
@@ -12,18 +14,19 @@ import type {
   Track,
 } from "./graph.ts";
 import {
-  drawnEdgesOf,
   edgePath,
   labelLines,
   layoutGraph,
   nodeRoleOf,
   previousOf,
   sectorPath,
+  sharedIdsOf,
   touchesItem,
 } from "./graph.ts";
 import {
   CATEGORY_GAP,
   CATEGORY_LABEL,
+  COMB_GROUP_GAP,
   NODE_SIZE,
   RING_RADII,
   SECTOR_RADII,
@@ -273,14 +276,15 @@ describe(layoutGraph, () => {
     ]);
   });
 
-  it("should draw every branch straight and start every trunk at its item's centre when the real roadmap is laid out", () => {
+  it("should draw every branch and bus straight and start every trunk at its box's centre when the real roadmap is laid out", () => {
     const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
     const centreOf = new Map(
-      layout.nodes.map(({ node: placed, x, y }) => [placed.id, { x, y }])
+      layout.nodes.map(({ key, x, y }) => [key, { x, y }])
     );
+    const trunkEnding = "->trunk";
     expect({
       bent: layout.edges
-        .filter((edge) => edge.part === "branch")
+        .filter((edge) => edge.part === "branch" || edge.id.includes("->bus-"))
         .filter(
           (edge) =>
             Math.min(
@@ -290,14 +294,16 @@ describe(layoutGraph, () => {
         )
         .map((edge) => edge.id),
       offCentre: layout.edges
-        .filter((edge) => edge.part === "trunk")
-        .filter(
-          (edge) =>
+        .filter((edge) => edge.id.endsWith(trunkEnding))
+        .filter((edge) => {
+          const centre = centreOf.get(edge.id.slice(0, -trunkEnding.length));
+          return (
             Math.hypot(
-              edge.from.x - (centreOf.get(edge.sourceId)?.x ?? Number.NaN),
-              edge.from.y - (centreOf.get(edge.sourceId)?.y ?? Number.NaN)
+              edge.from.x - (centre?.x ?? Number.NaN),
+              edge.from.y - (centre?.y ?? Number.NaN)
             ) >= 0.01
-        )
+          );
+        })
         .map((edge) => edge.id),
     }).toStrictEqual({ bent: [], offCentre: [] });
   });
@@ -305,7 +311,7 @@ describe(layoutGraph, () => {
   it("should run no line across a box it does not join when the real roadmap is laid out", () => {
     const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
     expect(
-      drawnEdgesOf(layout.edges).flatMap((edge) =>
+      layout.edges.flatMap((edge) =>
         layout.nodes
           .filter(
             ({ node: crossed }) =>
@@ -869,23 +875,26 @@ describe("layoutGraph's combs", () => {
   const across = SEPARATION_BOX.width / 2;
   const top = -RING_RADII[1];
 
-  it("should hang a comb's items beside its trunk and carry the trunk on through an item with a comb of its own when a node hangs its items on a comb", () => {
+  const group = across + COMB_GROUP_GAP;
+
+  it("should hang a comb's leaves beside its trunk and an item with a comb of its own on the next row, clear of the trunk by its reach, when a node hangs its items on a comb", () => {
     expect(
-      layout.nodes.map(({ node: placed, x, y }) => ({
+      layout.nodes.map(({ key, node: placed, x, y }) => ({
         id: placed.id,
+        key,
         x: Math.round(x) + 0,
         y: Math.round(y),
       }))
     ).toStrictEqual([
-      { id: "p", x: 0, y: top },
-      { id: "a", x: -across, y: top - row },
-      { id: "b", x: across, y: top - row },
-      { id: "g", x: 0, y: top - 2 * row },
-      { id: "l", x: -across, y: top - 3 * row },
+      { id: "p", key: "p", x: 0, y: top },
+      { id: "a", key: "a", x: -across, y: top - row },
+      { id: "b", key: "b", x: across, y: top - row },
+      { id: "g", key: "g", x: -group, y: top - 2 * row },
+      { id: "l", key: "l", x: -group - across, y: top - 3 * row },
     ]);
   });
 
-  it("should draw one trunk per comb and a branch to each item beside it, leaving the line along the trunk undrawn, when a node hangs its items on a comb", () => {
+  it("should draw one trunk per comb and a branch to each item on it when a node hangs its items on a comb", () => {
     expect(
       layout.edges.map(({ from, id, kind, part, targetIds, to }) => ({
         from: { x: Math.round(from.x) + 0, y: Math.round(from.y) },
@@ -905,12 +914,12 @@ describe("layoutGraph's combs", () => {
         to: { x: 0, y: top - 2 * row },
       },
       {
-        from: { x: 0, y: top - 2 * row },
+        from: { x: -group, y: top - 2 * row },
         id: "g->trunk",
         kind: "next",
         part: "trunk",
         targetIds: ["l"],
-        to: { x: 0, y: top - 3 * row },
+        to: { x: -group, y: top - 3 * row },
       },
       {
         from: { x: 0, y: top - row },
@@ -929,31 +938,21 @@ describe("layoutGraph's combs", () => {
         to: { x: across, y: top - row },
       },
       {
-        from: { x: 0, y: top },
+        from: { x: 0, y: top - 2 * row },
         id: "p->g",
         kind: "next",
-        part: "along",
+        part: "branch",
         targetIds: ["g"],
-        to: { x: 0, y: top - 2 * row },
+        to: { x: -group, y: top - 2 * row },
       },
       {
-        from: { x: 0, y: top - 3 * row },
+        from: { x: -group, y: top - 3 * row },
         id: "g->l",
         kind: "next",
         part: "branch",
         targetIds: ["l"],
-        to: { x: -across, y: top - 3 * row },
+        to: { x: -group - across, y: top - 3 * row },
       },
-    ]);
-  });
-
-  it("should leave out of the drawing only the lines a trunk already draws when the lines are drawn", () => {
-    expect(drawnEdgesOf(layout.edges).map((edge) => edge.id)).toStrictEqual([
-      "p->trunk",
-      "g->trunk",
-      "p->a",
-      "p->b",
-      "g->l",
     ]);
   });
 });
@@ -1174,7 +1173,7 @@ describe("layoutGraph's combs within combs", () => {
     ]);
   });
 
-  it("should set each item with a comb of its own past the comb of the one before it when two follow each other on a trunk", () => {
+  it("should hang two items with combs of their own either side of the trunk, each clear of it by its reach, when they share a row", () => {
     const at = positionsOf(
       [
         comb("p", 1),
@@ -1186,8 +1185,8 @@ describe("layoutGraph's combs within combs", () => {
       [lead("p", "g"), lead("p", "h"), lead("g", "g1"), lead("h", "h1")]
     );
     expect([at.get("g"), at.get("h")]).toStrictEqual([
-      { x: 0, y: top - row },
-      { x: 0, y: top - 2 * row - (row + row / 2) },
+      { x: -(across + COMB_GROUP_GAP), y: top - row },
+      { x: 2 * across + COMB_GROUP_GAP, y: top - row },
     ]);
   });
 
@@ -1211,34 +1210,160 @@ describe("layoutGraph's combs within combs", () => {
   });
 });
 
-describe("layoutGraph's trunks", () => {
-  it("should lead each trunk only to the items its own comb holds when an item two combs lead to hangs on the first", () => {
+describe("layoutGraph's wide combs", () => {
+  const row = SEPARATION_BOX.height;
+  const across = SEPARATION_BOX.width / 2;
+  const top = -RING_RADII[1];
+  const { edges } = layoutGraph(
+    [
+      { ...node("p", "network", 1), branches: "wide-comb" },
+      node("a", "network", 2),
+      node("b", "network", 2),
+      node("c", "network", 2),
+    ],
+    [lead("p", "a"), lead("p", "b"), lead("p", "c")],
+    tracks,
+    categories
+  );
+
+  it("should run a bus across each side of a row and rise a branch from it to each item when a node hangs a wide comb", () => {
+    const busAt = top - (3 * row) / 4;
+    expect(
+      edges.map(({ from, id, kind, part, targetIds, to }) => ({
+        from: { x: Math.round(from.x) + 0, y: Math.round(from.y) },
+        id,
+        kind,
+        part,
+        targetIds,
+        to: { x: Math.round(to.x) + 0, y: Math.round(to.y) },
+      }))
+    ).toStrictEqual([
+      {
+        from: { x: 0, y: top },
+        id: "p->trunk",
+        kind: "next",
+        part: "trunk",
+        targetIds: ["a", "b", "c"],
+        to: { x: 0, y: busAt },
+      },
+      {
+        from: { x: 0, y: busAt },
+        id: "p->bus-0",
+        kind: "next",
+        part: "trunk",
+        targetIds: ["a", "b"],
+        to: { x: -3 * across, y: busAt },
+      },
+      {
+        from: { x: 0, y: busAt },
+        id: "p->bus-1",
+        kind: "next",
+        part: "trunk",
+        targetIds: ["c"],
+        to: { x: across, y: busAt },
+      },
+      {
+        from: { x: -3 * across, y: busAt },
+        id: "p->a",
+        kind: "next",
+        part: "branch",
+        targetIds: ["a"],
+        to: { x: -3 * across, y: top - (3 * row) / 2 },
+      },
+      {
+        from: { x: -across, y: busAt },
+        id: "p->b",
+        kind: "next",
+        part: "branch",
+        targetIds: ["b"],
+        to: { x: -across, y: top - (3 * row) / 2 },
+      },
+      {
+        from: { x: across, y: busAt },
+        id: "p->c",
+        kind: "next",
+        part: "branch",
+        targetIds: ["c"],
+        to: { x: across, y: top - (3 * row) / 2 },
+      },
+    ]);
+  });
+});
+
+describe("layoutGraph's shared items", () => {
+  const { edges, nodes } = layoutGraph(
+    [
+      node("r", "network", 1),
+      comb("p", 2),
+      comb("q", 2),
+      node("c", "network", 3),
+      node("d", "network", 3),
+    ],
+    [
+      lead("r", "p"),
+      lead("r", "q"),
+      { from: "p", kind: "either", to: "c" },
+      { from: "q", kind: "either", to: "c" },
+      lead("q", "d"),
+    ],
+    tracks,
+    categories
+  );
+
+  it("should give an item two combs lead to a box on each, the second keyed with the box it hangs from, when it is listed twice", () => {
+    expect(
+      nodes
+        .filter(({ node: placed }) => placed.id === "c")
+        .map(({ key, parentId }) => [key, parentId])
+    ).toStrictEqual([
+      ["c", Option.some("p")],
+      ["c@q", Option.some("q")],
+    ]);
+  });
+
+  it("should lead each trunk to the items on its own comb and branch from each comb to its own box when an item is listed twice", () => {
+    expect(
+      edges
+        .filter((edge) => edge.targetIds.includes("c"))
+        .map(({ id, part, targetIds }) => [id, part, targetIds])
+    ).toStrictEqual([
+      ["p->trunk", "trunk", ["c"]],
+      ["q->trunk", "trunk", ["c", "d"]],
+      ["p->c", "branch", ["c"]],
+      ["q->c@q", "branch", ["c"]],
+    ]);
+  });
+});
+
+describe("layoutGraph's lines across tracks", () => {
+  it("should draw a line on its own from an item that hangs a comb when the item it leads to lies in another track", () => {
     const { edges } = layoutGraph(
-      [
-        node("r", "network", 1),
-        comb("p", 2),
-        comb("q", 2),
-        node("c", "network", 3),
-        node("d", "network", 3),
-      ],
-      [
-        lead("r", "p"),
-        lead("r", "q"),
-        lead("p", "c"),
-        lead("q", "c"),
-        lead("q", "d"),
-      ],
+      [comb("p", 1), node("a", "network", 2), node("c", "expertise", 2)],
+      [lead("p", "a"), lead("p", "c")],
       tracks,
       categories
     );
     expect(
       edges
-        .filter((edge) => edge.part === "trunk")
-        .map(({ id, targetIds }) => [id, targetIds])
-    ).toStrictEqual([
-      ["p->trunk", ["c"]],
-      ["q->trunk", ["d"]],
-    ]);
+        .filter((edge) => edge.targetIds.includes("c"))
+        .map(({ id, part }) => `${id} ${part}`)
+    ).toStrictEqual(["p->c line"]);
+  });
+});
+
+const box = (key: string, id: string): PlacedNode => ({
+  key,
+  node: node(id, "network", 2),
+  parentId: Option.none(),
+  x: 0,
+  y: 0,
+});
+
+describe(sharedIdsOf, () => {
+  it("should list only the items that have more than one box when some items are listed twice", () => {
+    expect([
+      ...sharedIdsOf([box("a", "a"), box("b", "b"), box("b@x", "b")]),
+    ]).toStrictEqual(["b"]);
   });
 });
 

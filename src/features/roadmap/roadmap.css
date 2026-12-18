@@ -51,6 +51,7 @@
 }
 
 [data-map-part="box"],
+[data-map-part="stack"],
 [data-map-part="mark"],
 [data-map-part="doing-ring"] {
   fill: var(--card);

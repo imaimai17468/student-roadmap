@@ -8,6 +8,10 @@ const edges: readonly RoadmapEdge[] = [
   { from: "start", kind: "next", to: "a" },
   { from: "a", kind: "next", to: "c" },
   { from: "b", kind: "next", to: "c" },
+  { from: "a", kind: "either", to: "shared" },
+  { from: "b", kind: "either", to: "shared" },
+  { from: "start", kind: "next", to: "mixed" },
+  { from: "a", kind: "either", to: "mixed" },
 ];
 
 const progressOf = (entries: Entries): Progress =>
@@ -22,19 +26,19 @@ const cases: readonly (readonly [string, string, Entries, Lock])[] = [
     "the step before it is only in progress",
     "a",
     { start: "doing" },
-    { blockers: ["start"], kind: "locked" },
+    { blockers: ["start"], kind: "locked", needs: "every" },
   ],
   [
     "one of two steps before it is done",
     "c",
     { b: "done" },
-    { blockers: ["a"], kind: "locked" },
+    { blockers: ["a"], kind: "locked", needs: "every" },
   ],
   [
     "neither step before it is done",
     "c",
     {},
-    { blockers: ["a", "b"], kind: "locked" },
+    { blockers: ["a", "b"], kind: "locked", needs: "every" },
   ],
   [
     "every step before it is done",
@@ -43,6 +47,30 @@ const cases: readonly (readonly [string, string, Entries, Lock])[] = [
     {
       kind: "open",
     },
+  ],
+  [
+    "none of the parents it is listed under is done",
+    "shared",
+    { a: "doing" },
+    { blockers: ["a", "b"], kind: "locked", needs: "one" },
+  ],
+  [
+    "one of the parents it is listed under is done",
+    "shared",
+    { b: "done" },
+    { kind: "open" },
+  ],
+  [
+    "an either step is done though a next step is not",
+    "mixed",
+    { a: "done" },
+    { kind: "open" },
+  ],
+  [
+    "its next step is done but no either step is",
+    "mixed",
+    { start: "done" },
+    { blockers: ["a"], kind: "locked", needs: "one" },
   ],
   [
     "it was started before a step before it went back",

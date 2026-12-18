@@ -1,4 +1,4 @@
-import { Number } from "effect";
+import { Array, Number } from "effect";
 import type { Point } from "./graph.ts";
 
 export interface BoxSize {
@@ -31,9 +31,17 @@ const pushAway = (
 };
 
 /**
- * Nudges overlapping boxes apart, `rounds` times. Each round moves every box
- * by the sum of the pushes all the others give it, so `box` is the size a box
- * takes including the gap to keep around it.
+ * How far, in graph units, a push may move a box and still count as none,
+ * a sixty-fourth of a unit, so rounding left over from adding up positions
+ * stops the nudging.
+ */
+const SETTLED = 1 / 64;
+
+/**
+ * Nudges overlapping boxes apart, `rounds` times or until no box overlaps
+ * another. Each round moves every box by the sum of the pushes all the
+ * others give it, so `box` is the size a box takes including the gap to keep
+ * around it.
  */
 export const separateBoxes = <T extends Point>(
   points: readonly T[],
@@ -43,15 +51,20 @@ export const separateBoxes = <T extends Point>(
   if (rounds < 1) {
     return points;
   }
-  const moved = points.map((point, index) => {
-    const pushes = points.map((other, otherIndex) =>
+  const pushes = points.map((point, index) =>
+    points.map((other, otherIndex) =>
       pushAway(point, other, box, Math.sign(index - otherIndex))
-    );
-    return {
-      ...point,
-      x: point.x + Number.sumAll(pushes.map((push) => push.x)),
-      y: point.y + Number.sumAll(pushes.map((push) => push.y)),
-    };
-  });
+    )
+  );
+  if (
+    pushes.flat().every((push) => Math.abs(push.x) + Math.abs(push.y) < SETTLED)
+  ) {
+    return points;
+  }
+  const moved = Array.zipWith(points, pushes, (point, own) => ({
+    ...point,
+    x: point.x + Number.sumAll(own.map((push) => push.x)),
+    y: point.y + Number.sumAll(own.map((push) => push.y)),
+  }));
   return separateBoxes(moved, box, rounds - 1);
 };
