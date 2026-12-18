@@ -1,3 +1,4 @@
+import { CAREER_EDGES, CAREER_NODES } from "./career-tree.ts";
 import {
   COLLABORATION_EDGES,
   COLLABORATION_NODES,
@@ -31,7 +32,7 @@ export const CATEGORIES: readonly Category[] = [
  */
 export const TRACKS: readonly Track[] = [
   { category: "start", id: "start", label: "スタート" },
-  { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 7 },
+  { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 10 },
   {
     category: "ability",
     id: "collaboration",
@@ -44,7 +45,12 @@ export const TRACKS: readonly Track[] = [
     label: "教養・知的能力",
     weight: 7,
   },
-  { category: "society", id: "career", label: "キャリア・社会理解" },
+  {
+    category: "society",
+    id: "career",
+    label: "キャリア・社会理解",
+    weight: 9,
+  },
   { category: "society", id: "network", label: "人脈・社会的資産" },
   { category: "self", id: "experience", label: "人生経験" },
   { category: "self", id: "values", label: "価値観・自己理解" },
@@ -80,61 +86,7 @@ export const NODES: readonly RoadmapNode[] = [
   // 能力形成・教養・知的能力
   ...INTELLECT_NODES,
   // 社会接続・キャリア・社会理解
-  {
-    category: "society",
-    id: "career-intro",
-    mode: { kind: "dialog", lines: TRACK_LESSON_LINES.career },
-    summary:
-      "案内役と話しながら、「キャリア・社会理解」の道で何をするのかを知る。話し終えて「完了」を押すと、この道の最初の項目に着手できるようになる。",
-    tier: 1,
-    timing: "いつでも",
-    title: "キャリア・社会理解",
-    track: "career",
-  },
-  {
-    category: "society",
-    id: "ca-job",
-    mode: PROGRESS,
-    summary:
-      "アルバイトでは、お金を稼ぐことに加えて、職場のきまりや年齢の違う人との働き方を実際に経験できる。授業と無理なく両立できる時間帯から探す。",
-    tier: 2,
-    timing: "1年の夏までに",
-    title: "アルバイトをしてみる",
-    track: "career",
-  },
-  {
-    category: "society",
-    id: "ca-basics",
-    mode: PROGRESS,
-    summary:
-      "収入が一定の額を超えると、所得税がかかったり、親の税金や健康保険の扶養から外れたりする。雇用契約書や給与明細の読み方を知っておくと、働く条件で困ったときに自分で確かめられる。",
-    tier: 3,
-    timing: "アルバイトを始めたら",
-    title: "税金・保険・契約の基本を知る",
-    track: "career",
-  },
-  {
-    category: "society",
-    id: "ca-listen",
-    mode: PROGRESS,
-    summary:
-      "家族や先輩、大学の説明会に来る社会人に、仕事の中身や一日の流れを聞いてみる。求人情報には書かれていない仕事の様子を知ると、進路を考える材料が増える。",
-    tier: 3,
-    timing: "1〜2年",
-    title: "働く人の話を聞く",
-    track: "career",
-  },
-  {
-    category: "society",
-    id: "ca-intern",
-    mode: PROGRESS,
-    summary:
-      "インターンシップでは、企業や団体の中で実際の仕事を一定期間体験できる。興味のある業界が自分に合うかどうかを、就職活動の前に確かめられる。",
-    tier: 4,
-    timing: "2〜3年の長期休み",
-    title: "インターンシップに参加する",
-    track: "career",
-  },
+  ...CAREER_NODES,
   // 社会接続・人脈・社会的資産
   {
     category: "society",
@@ -310,11 +262,7 @@ export const EDGES: readonly RoadmapEdge[] = withSharedEdges([
   // 能力形成・教養・知的能力
   ...INTELLECT_EDGES,
   // 社会接続・キャリア・社会理解
-  { from: "career-intro", kind: "next", to: "ca-job" },
-  { from: "ca-job", kind: "next", to: "ca-basics" },
-  { from: "ca-job", kind: "next", to: "ca-listen" },
-  { from: "ca-basics", kind: "next", to: "ca-intern" },
-  { from: "ca-listen", kind: "next", to: "ca-intern" },
+  ...CAREER_EDGES,
   // 社会接続・人脈・社会的資産
   { from: "network-intro", kind: "next", to: "ne-club" },
   { from: "ne-club", kind: "next", to: "ne-senior" },
