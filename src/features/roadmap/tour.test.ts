@@ -172,6 +172,13 @@ describe(cardPlacement, () => {
     ).toStrictEqual({ x: 550, y: top + 100 + cardGap });
   });
 
+  it("should place the card above the hole when it would run into the bottom margin below", () => {
+    const top = screen.height - screenMargin - card.height - cardGap - 100 + 1;
+    expect(
+      cardPlacement({ height: 100, left: 600, top, width: 200 }, card, screen)
+    ).toStrictEqual({ x: 550, y: top - cardGap - card.height });
+  });
+
   it("should place the card above the hole when it does not fit below", () => {
     expect(
       cardPlacement(

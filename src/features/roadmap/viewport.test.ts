@@ -6,7 +6,7 @@ import {
   READABLE_PIXELS_PER_UNIT,
   WIDE_SCREEN,
 } from "./map.tuning.ts";
-import type { KeyCommand, View } from "./viewport.ts";
+import type { KeyCommand, Size, View } from "./viewport.ts";
 import {
   applyKeyCommand,
   applyPinch,
@@ -331,5 +331,24 @@ describe(frameView, () => {
         rect
       ).scale
     ).toBe(MIN_SCALE);
+  });
+
+  it("should measure the readable scale and the room against the map's size on screen when the map is drawn smaller than its viewBox", () => {
+    const half = { height: 500, left: 0, top: 0, width: 1000 };
+    const centre = { x: 500, y: 250 };
+    const frame = (box: { height: number; width: number }, room: Size) =>
+      frameView(
+        { scale: 0.6, x: 0, y: 0 },
+        { ...box, x: 0, y: 0 },
+        centre,
+        room,
+        viewBox,
+        half
+      ).scale;
+    expect([
+      frame({ height: 100, width: 100 }, { height: 1000, width: 1000 }),
+      frame({ height: 10, width: 1000 }, { height: 1000, width: 400 }),
+      frame({ height: 1000, width: 10 }, { height: 400, width: 1000 }),
+    ]).toStrictEqual([READABLE_PIXELS_PER_UNIT * 2, 0.8, 0.8]);
   });
 });
