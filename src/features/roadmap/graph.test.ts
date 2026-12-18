@@ -1480,7 +1480,7 @@ describe("layoutGraph's comb blocks", () => {
       { category: "society", id: "network", label: "人脈" },
       { category: "society", id: "career", label: "キャリア" },
       { category: "ability", id: "expertise", label: "技術" },
-      { category: "ability", id: "values", label: "価値観" },
+      { category: "ability", id: "intellect", label: "教養" },
     ];
     const { edges, nodes } = crowded("career");
     const { at, bends } = layoutOf(nodes, edges, fourTracks);
