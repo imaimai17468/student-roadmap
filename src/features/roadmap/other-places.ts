@@ -10,6 +10,16 @@ export interface OtherPlace {
   readonly parentName: string;
 }
 
+/** The item `box` hangs under, named as `quotedNameOf` names it. */
+const parentNameOf = (
+  box: PlacedNode,
+  titles: ReadonlyMap<string, string>,
+  edges: readonly RoadmapEdge[]
+): Option.Option<string> =>
+  box.parentId.pipe(
+    Option.flatMap((parentId) => quotedNameOf(parentId, titles, edges))
+  );
+
 /**
  * The other boxes of the item whose box is `key`, each named by the item it
  * hangs under as `quotedNameOf` names it.
@@ -29,17 +39,10 @@ export const otherPlacesOf = (
           .filter((box) => box.node.id === own.node.id && box.key !== own.key)
           .flatMap((box) =>
             Option.toArray(
-              Option.map(
-                box.parentId.pipe(
-                  Option.flatMap((parentId) =>
-                    quotedNameOf(parentId, titles, edges)
-                  )
-                ),
-                (parentName) => ({
-                  key: box.key,
-                  parentName,
-                })
-              )
+              Option.map(parentNameOf(box, titles, edges), (parentName) => ({
+                key: box.key,
+                parentName,
+              }))
             )
           ),
     }
@@ -64,10 +67,7 @@ export const boxNotesOf = (
         box.key,
         [
           ...Option.toArray(
-            box.parentId.pipe(
-              Option.flatMap((parentId) =>
-                quotedNameOf(parentId, titles, edges)
-              ),
+            parentNameOf(box, titles, edges).pipe(
               Option.map((name) => `${name}${PAGE_COPY.underEnding}`)
             )
           ),
