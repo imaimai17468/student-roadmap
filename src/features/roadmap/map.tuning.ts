@@ -97,3 +97,20 @@ export const TAP_SLOP = 6;
 
 /** How long the view takes to move to an item picked with a pointer, in milliseconds. */
 export const GLIDE_DURATION = 400;
+
+/**
+ * The map tour's geometry. `holePadding` is the room left around the items a
+ * step lights up, in graph units, and `holeRadius` the hole's corner radius.
+ * The lit items are brought to `anchorShare` of the screen's height, inside a
+ * box `roomShare` of its height tall, which leaves the space below them for
+ * the explanation. `cardGap` and `screenMargin`, in CSS pixels, keep the
+ * explanation off the hole and off the screen's edges.
+ */
+export const TOUR_GEOMETRY = {
+  anchorShare: 0.32,
+  cardGap: 16,
+  holePadding: 18,
+  holeRadius: 22,
+  roomShare: 0.4,
+  screenMargin: 12,
+};

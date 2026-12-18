@@ -1,4 +1,4 @@
-import type { CSSProperties, RefObject } from "react";
+import type { CSSProperties, ReactNode, RefObject } from "react";
 import { useCallback, useId, useMemo, useRef } from "react";
 import type { Celebration } from "./celebration.ts";
 import {
@@ -40,6 +40,8 @@ export interface RoadmapMapProps {
   readonly locked: ReadonlySet<string>;
   readonly onSelect: (id: string) => void;
   readonly onViewChange: (update: ViewUpdate) => void;
+  /** Drawn over the items, inside the map's pan and zoom. */
+  readonly overlay?: ReactNode;
   readonly progress: Progress;
   readonly selectedId: string;
   readonly svgRef: RefObject<SVGSVGElement | null>;
@@ -77,6 +79,7 @@ export const RoadmapMap = ({
   locked,
   onSelect,
   onViewChange,
+  overlay,
   progress,
   selectedId,
   svgRef,
@@ -218,6 +221,7 @@ export const RoadmapMap = ({
             status={statusOf(progress, placed.node.id)}
           />
         ))}
+        {overlay}
       </g>
     </svg>
   );

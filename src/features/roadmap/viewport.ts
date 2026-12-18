@@ -212,6 +212,32 @@ export const focusView = (
   return centerOn(scale, target, clientToViewBox(anchor, viewBox, rect));
 };
 
+/**
+ * Brings the graph box `box` to the client point `anchor`, at the scale
+ * `focusView` would pick, zoomed out where that leaves the box larger than
+ * `room`, in CSS pixels.
+ */
+export const frameView = (
+  view: View,
+  box: Bounds,
+  anchor: Point,
+  room: Size,
+  viewBox: Bounds,
+  rect: Rect
+): View => {
+  const ratio = pixelsPerUnit(viewBox, rect);
+  const readable = Math.max(view.scale, READABLE_PIXELS_PER_UNIT / ratio);
+  const fitting = Math.min(
+    room.width / (box.width * ratio),
+    room.height / (box.height * ratio)
+  );
+  return centerOn(
+    clampScale(Math.min(readable, fitting)),
+    { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+    clientToViewBox(anchor, viewBox, rect)
+  );
+};
+
 /** The view after `command`, zooming around `center` in viewBox units. */
 export const applyKeyCommand = (
   view: View,

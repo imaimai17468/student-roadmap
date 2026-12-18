@@ -779,3 +779,61 @@
     background-color: color-mix(in oklab, var(--strong) 88%, var(--map-card));
   }
 }
+
+/*
+ * The map tour dims the map but for the items a step lights up, and outlines
+ * them. The dim fades in when the tour opens; the explanation is a modal
+ * dialog the page places beside the outline, and each step's text fades in
+ * where it stands, rising a little where motion is allowed.
+ */
+[data-map-part="tour-dim"] {
+  fill: var(--tour-dim);
+  transition: opacity 200ms var(--motion-ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+[data-map-part="tour-hole"] {
+  fill: none;
+  stroke: var(--strong);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The map's own controls do nothing while the tour is open, so they step aside. */
+[data-map-tour-open="true"] [data-map-controls] {
+  visibility: hidden;
+}
+
+[data-map-tour] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: min(24rem, 100vw - 1.5rem);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+
+[data-map-tour]::backdrop {
+  background: transparent;
+}
+
+[data-map-tour-step] {
+  transition: opacity 200ms var(--motion-ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-map-tour-step] {
+    transition-property: opacity, transform;
+
+    @starting-style {
+      transform: translateY(4px);
+    }
+  }
+}

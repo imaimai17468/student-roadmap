@@ -15,6 +15,7 @@ import {
   detailAnchor,
   FIT_VIEW,
   focusView,
+  frameView,
   initialView,
   keyCommand,
   panBy,
@@ -260,5 +261,75 @@ describe(applyPinch, () => {
         pinchOf({ x: 0, y: 0 }, { x: 2, y: 0 })
       ).scale
     ).toBe(2);
+  });
+});
+
+describe(frameView, () => {
+  const rect = { height: 1000, left: 0, top: 0, width: 2000 };
+  const anchor = { x: 1000, y: 500 };
+
+  it("should keep the view's scale when the box already fits the room", () => {
+    expect(
+      frameView(
+        { scale: 2, x: 0, y: 0 },
+        { height: 100, width: 100, x: 0, y: 0 },
+        anchor,
+        { height: 1000, width: 1000 },
+        viewBox,
+        rect
+      )
+    ).toStrictEqual({ scale: 2, x: -100, y: -100 });
+  });
+
+  it("should zoom in to a readable scale when the view is too far out", () => {
+    expect(
+      frameView(
+        { scale: 0.6, x: 0, y: 0 },
+        { height: 100, width: 100, x: 0, y: 0 },
+        anchor,
+        { height: 1000, width: 1000 },
+        viewBox,
+        rect
+      )
+    ).toStrictEqual({ scale: READABLE_PIXELS_PER_UNIT, x: -31, y: -31 });
+  });
+
+  it("should zoom out until the box fits the room's width when it is too wide", () => {
+    expect(
+      frameView(
+        { scale: 2, x: 0, y: 0 },
+        { height: 200, width: 1000, x: 0, y: 0 },
+        anchor,
+        { height: 1000, width: 1500 },
+        viewBox,
+        rect
+      )
+    ).toStrictEqual({ scale: 1.5, x: -750, y: -150 });
+  });
+
+  it("should zoom out until the box fits the room's height when it is too tall", () => {
+    expect(
+      frameView(
+        { scale: 2, x: 0, y: 0 },
+        { height: 1000, width: 100, x: 0, y: 0 },
+        anchor,
+        { height: 800, width: 1000 },
+        viewBox,
+        rect
+      )
+    ).toStrictEqual({ scale: 0.8, x: -40, y: -400 });
+  });
+
+  it("should stop at the smallest scale when the box is far larger than the room", () => {
+    expect(
+      frameView(
+        { scale: 2, x: 0, y: 0 },
+        { height: 1000, width: 100, x: 0, y: 0 },
+        anchor,
+        { height: 100, width: 1000 },
+        viewBox,
+        rect
+      ).scale
+    ).toBe(MIN_SCALE);
   });
 });

@@ -1,0 +1,30 @@
+import type { Array } from "effect";
+import type { TourStep } from "./tour.ts";
+
+/** The map tour's steps, in the order they are shown, each naming the items it lights up. */
+export const TOUR_STEPS: Array.NonEmptyReadonlyArray<TourStep> = [
+  {
+    targets: ["expertise-intro", "ex-dig"],
+    text: "項目は線でつながっていて、手前の項目をすべて完了すると次に着手できます。まだ着手できない項目も、開いて読めます。",
+  },
+  {
+    targets: ["expertise-intro"],
+    text: "「はじめに」と各道の最初の項目は、案内役と話しながら進める項目です。",
+  },
+  {
+    targets: ["ex-dig"],
+    text: "そのほかの項目は、開いて自分で「進行中」「完了」をつけます。進み具合はこの端末に保存されます。",
+  },
+  {
+    targets: ["start"],
+    text: "項目を開いた先にある「完了」を押すと、線の先の項目に着手できるようになります。まずは「はじめに」を開いてみてください。",
+  },
+];
+
+export const TOUR_COPY = {
+  finish: "閉じる",
+  next: "次へ",
+  replay: "使い方",
+  skip: "スキップ",
+  title: "地図の使い方",
+};
