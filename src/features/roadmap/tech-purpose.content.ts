@@ -81,7 +81,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-product",
     mode: { kind: "dialog", lines: PURPOSE_LESSON_LINES["tp-product"] },
     summary:
-      "自分が作りたいものを、アイデアから公開、運用まで自分の手で進めることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "自分が欲しいもの、誰かに使ってもらうもの、技術を試すためのものなど、目的を自分で決めて進める個人開発のことを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "自分で何か作ってみたいとき",
     title: "個人開発・プロダクト開発",
@@ -125,7 +125,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-product-build",
     mode: PROGRESS,
     summary:
-      "一番使いたい機能だけを持つ試作品を作り、自分で使ってみる。思っていた使い方と違うところが見えてくる。",
+      "作るものの中心になる機能を、まず動く形にして試してみる。考えていた作り方や使い方が合っているかを、早いうちに確かめられる。",
     tier: 4,
     timing: "技術を選んだら",
     title: "プロトタイプを作る",
@@ -170,7 +170,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-solve",
     mode: { kind: "dialog", lines: PURPOSE_LESSON_LINES["tp-solve"] },
     summary:
-      "身の回りの手間や困りごとを見つけ、技術で減らすことを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "日常の不便や繰り返している作業を出発点に、課題の背景を調べて解決の方法を考え、使ってもらって変化を確かめることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "身の回りの手間を減らしたいとき",
     title: "課題解決・業務効率化",
@@ -236,7 +236,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-team",
     mode: { kind: "dialog", lines: PURPOSE_LESSON_LINES["tp-team"] },
     summary:
-      "複数人で役割を分け、一つのソフトウェアを作ることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "複数人で一つのソフトウェアを作るときに、一人で作るときと何が違うのかを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "ほかの人と一緒に作ってみたいとき",
     title: "チーム開発",
@@ -314,7 +314,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-hackathon",
     mode: { kind: "dialog", lines: PURPOSE_LESSON_LINES["tp-hackathon"] },
     summary:
-      "限られた期間にチームで作品を作り、発表するイベントのことを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "限られた時間や条件の中でアイデアを形にし、成果を競い合うハッカソンのことを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "ハッカソンに出てみたいとき",
     title: "ハッカソン",
@@ -325,7 +325,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-hackathon-find",
     mode: PROGRESS,
     summary:
-      "イベントの告知サイトや大学の掲示、SNS で、学生や初心者も参加できるハッカソンを探す。",
+      "開催の目的や審査の基準を確かめながら、自分が経験したいことに合うハッカソンを探す。",
     tier: 4,
     timing: "いつでも",
     title: "ハッカソンを探す",
@@ -336,7 +336,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-hackathon-join",
     mode: PROGRESS,
     summary:
-      "申し込んで当日に参加し、チームを組んで作るものを決める。一人で申し込めるものも多い。",
+      "申し込んで参加し、作るものを決める。普段は選ばない技術に挑戦する機会にもできる。",
     tier: 4,
     timing: "開催を見つけたら",
     title: "ハッカソンに参加する",
@@ -347,7 +347,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-hackathon-build",
     mode: PROGRESS,
     summary:
-      "発表までに動かせる機能を選び、チームで分担して作る。何を作らないかを決めることも作業に含まれる。",
+      "限られた時間の中で、何をどこまで作るかを考えて作る。直面した技術的な課題と、その解き方も書き留めておく。",
     tier: 4,
     timing: "ハッカソンに参加したら",
     title: "限られた時間で成果物を作る",
@@ -358,7 +358,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-hackathon-present",
     mode: PROGRESS,
     summary:
-      "作ったものと、それが誰のどんな困りごとを解決するのかを、決められた時間で説明し、実際に動かして見せる。",
+      "作ったものの意義と技術的な工夫を、専門の異なる人にも伝わるように、決められた時間で説明する。",
     tier: 4,
     timing: "成果物ができたら",
     title: "成果物を発表する",
@@ -370,7 +370,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-contest",
     mode: { kind: "dialog", lines: PURPOSE_LESSON_LINES["tp-contest"] },
     summary:
-      "決められた課題やルールのもとで、技術を使って成績や作品を競う大会のことを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "明確なルールや制約の中で、技術を使って競い合う競技やコンテストのことを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "腕試しをしたいとき",
     title: "技術競技・コンテスト",
@@ -437,7 +437,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-oss",
     mode: { kind: "dialog", lines: PURPOSE_LESSON_LINES["tp-oss"] },
     summary:
-      "ソースコードが公開されたソフトウェアを読み、直し、自分でも公開することを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "普段使っているソフトウェアを支える OSS に、不具合の報告やドキュメントの改善、コードの修正などで関わることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "いつでも",
     title: "OSS開発・貢献",
@@ -515,7 +515,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-research",
     mode: { kind: "dialog", lines: PURPOSE_LESSON_LINES["tp-research"] },
     summary:
-      "技術や手法を自分で試し、どう動くのかを確かめることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "技術に対する疑問から仮説を立てて確かめ、その結果から何が言えるのかを考えることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "確かめたいことがあるとき",
     title: "研究・技術検証",
