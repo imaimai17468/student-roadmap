@@ -6,6 +6,23 @@ const ids = new Set(NODES.map((node) => node.id));
 const below = (id: string) =>
   EDGES.filter((edge) => edge.from === id).map((edge) => edge.to);
 const childrenOf = (id: string) => below(id).join(" ");
+const titleOf = new Map(NODES.map((node) => [node.id, node.title]));
+const modeOf = new Map(NODES.map((node) => [node.id, node.mode.kind]));
+const labelOf = (id: string) => `${titleOf.get(id)} ${modeOf.get(id)}`;
+/** Each item below `id` as its title and mode, with the items below it the same way. */
+const groupsBelow = (id: string) =>
+  below(id).map((group) => ({
+    group: labelOf(group),
+    steps: below(group).map(labelOf),
+  }));
+/** What `groupsBelow` gives for groups that are lessons over steps to mark progress on. */
+const asLessonGroups = (
+  groups: readonly (readonly [string, readonly string[]])[]
+) =>
+  groups.map(([group, steps]) => ({
+    group: `${group} dialog`,
+    steps: steps.map((step) => `${step} progress`),
+  }));
 const kindsInto = (id: string) =>
   EDGES.filter((edge) => edge.to === id).map((edge) => edge.kind);
 const categoryOfTrack = new Map(
@@ -126,92 +143,170 @@ describe("the roadmap content", () => {
   });
 
   it("should open the seven groups of 対人・協働能力 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {
-    const titleOf = new Map(NODES.map((node) => [node.id, node.title]));
-    const modeOf = new Map(NODES.map((node) => [node.id, node.mode.kind]));
-    expect(
-      below("collaboration-intro").map((group) => ({
-        group: `${titleOf.get(group)} ${modeOf.get(group)}`,
-        steps: below(group).map(
-          (step) => `${titleOf.get(step)} ${modeOf.get(step)}`
-        ),
-      }))
-    ).toStrictEqual(
-      (
+    expect(groupsBelow("collaboration-intro")).toStrictEqual(
+      asLessonGroups([
         [
+          "相互理解",
           [
-            "相互理解",
-            [
-              "傾聴する",
-              "相手に質問する",
-              "相手の立場や背景を理解する",
-              "自分と異なる価値観に触れる",
-            ],
+            "傾聴する",
+            "相手に質問する",
+            "相手の立場や背景を理解する",
+            "自分と異なる価値観に触れる",
           ],
+        ],
+        [
+          "言語化・伝達",
           [
-            "言語化・伝達",
-            [
-              "自分の考えを言語化する",
-              "技術的な内容を説明する",
-              "相手の専門性に応じて説明する",
-              "文章で情報を伝える",
-              "人前で発表する",
-            ],
+            "自分の考えを言語化する",
+            "技術的な内容を説明する",
+            "相手の専門性に応じて説明する",
+            "文章で情報を伝える",
+            "人前で発表する",
           ],
+        ],
+        [
+          "協働・チームワーク",
           [
-            "協働・チームワーク",
-            [
-              "共通の目的を理解する",
-              "役割と責任を理解する",
-              "他者に助けを求める",
-              "他者の活動を支援する",
-              "異なる専門性を持つ人と協働する",
-            ],
+            "共通の目的を理解する",
+            "役割と責任を理解する",
+            "他者に助けを求める",
+            "他者の活動を支援する",
+            "異なる専門性を持つ人と協働する",
           ],
+        ],
+        [
+          "議論・合意形成",
           [
-            "議論・合意形成",
-            [
-              "自分の意見と根拠を示す",
-              "事実と意見を区別する",
-              "異なる意見を比較する",
-              "意見の対立を経験する",
-              "合意形成・意思決定を行う",
-            ],
+            "自分の意見と根拠を示す",
+            "事実と意見を区別する",
+            "異なる意見を比較する",
+            "意見の対立を経験する",
+            "合意形成・意思決定を行う",
           ],
+        ],
+        [
+          "フィードバック",
           [
-            "フィードバック",
-            [
-              "他者から評価を受ける",
-              "他者にフィードバックを行う",
-              "指摘の妥当性を考える",
-              "フィードバックをもとに改善する",
-            ],
+            "他者から評価を受ける",
+            "他者にフィードバックを行う",
+            "指摘の妥当性を考える",
+            "フィードバックをもとに改善する",
           ],
+        ],
+        [
+          "リーダーシップ・フォロワーシップ",
           [
-            "リーダーシップ・フォロワーシップ",
-            [
-              "自ら提案する",
-              "他者を巻き込む",
-              "意思決定に責任を持つ",
-              "他者に仕事を任せる",
-              "他者の意思決定を支援する",
-              "チームの成長を支援する",
-            ],
+            "自ら提案する",
+            "他者を巻き込む",
+            "意思決定に責任を持つ",
+            "他者に仕事を任せる",
+            "他者の意思決定を支援する",
+            "チームの成長を支援する",
           ],
+        ],
+        [
+          "信頼・責任",
           [
-            "信頼・責任",
-            [
-              "自分の能力と限界を伝える",
-              "期待値を調整する",
-              "問題や失敗を共有する",
-              "約束や責任と向き合う",
-              "自身の行動を振り返る",
-            ],
+            "自分の能力と限界を伝える",
+            "期待値を調整する",
+            "問題や失敗を共有する",
+            "約束や責任と向き合う",
+            "自身の行動を振り返る",
           ],
-        ] satisfies readonly (readonly [string, readonly string[]])[]
-      ).map(([group, steps]) => ({
-        group: `${group} dialog`,
-        steps: steps.map((step) => `${step} progress`),
-      }))
+        ],
+      ])
+    );
+  });
+
+  it("should open the nine groups of 教養・知的能力 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {
+    expect(groupsBelow("intellect-intro")).toStrictEqual(
+      asLessonGroups([
+        [
+          "論理的思考・推論",
+          [
+            "演繹法・帰納法・アブダクション",
+            "因果関係と相関関係",
+            "論理的誤謬",
+            "抽象化・具体化",
+            "システム思考",
+          ],
+        ],
+        [
+          "問い・探究",
+          [
+            "当たり前に疑問を持つ",
+            "問題を構造化する",
+            "仮説を立てる",
+            "異なる視点から考える",
+            "自分の前提を疑う",
+          ],
+        ],
+        [
+          "情報リテラシー",
+          [
+            "一次情報に触れる",
+            "情報源の信頼性を評価する",
+            "認知バイアス",
+            "メディアリテラシー",
+            "論文・研究成果を読む",
+            "AIが生成した情報を検証する",
+          ],
+        ],
+        [
+          "定量的思考",
+          [
+            "数学的思考",
+            "確率・統計",
+            "データの解釈",
+            "フェルミ推定",
+            "不確実性を考慮した判断",
+          ],
+        ],
+        [
+          "言語・読解",
+          [
+            "読書",
+            "文章の論旨を理解する",
+            "自分の考えを文章にする",
+            "知識を体系化する",
+            "英語で情報を得る",
+          ],
+        ],
+        [
+          "人文科学・社会科学",
+          [
+            "哲学",
+            "歴史学",
+            "経済学",
+            "社会学",
+            "心理学",
+            "政治学",
+            "法学",
+            "文化人類学",
+          ],
+        ],
+        ["自然科学", ["科学的方法", "物理学", "化学", "生物学", "地球科学"]],
+        [
+          "芸術・文化",
+          [
+            "美術・デザイン",
+            "文学",
+            "音楽",
+            "映画・映像",
+            "異なる文化に触れる",
+          ],
+        ],
+        [
+          "倫理・価値判断",
+          [
+            "倫理学",
+            "技術倫理",
+            "公平性・公正性",
+            "異なる価値観の対立を考える",
+            "自分自身の価値判断を振り返る",
+          ],
+        ],
+      ])
     );
   });
 
