@@ -18,7 +18,14 @@ const box = (
   key: string,
   id: string,
   parentId: Option.Option<string>
-): PlacedNode => ({ key, node: item(id), parentId, x: 0, y: 0 });
+): PlacedNode => ({
+  key,
+  node: item(id),
+  parentId,
+  track: "expertise",
+  x: 0,
+  y: 0,
+});
 
 const titles = new Map([
   ["backend", "バックエンド"],

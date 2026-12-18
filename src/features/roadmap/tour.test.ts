@@ -35,6 +35,7 @@ const placed = (id: string, x: number, y: number): PlacedNode => ({
   key: id,
   node: node(id),
   parentId: Option.none(),
+  track: "expertise",
   x,
   y,
 });
