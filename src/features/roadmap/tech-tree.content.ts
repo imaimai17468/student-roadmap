@@ -1,3 +1,4 @@
+import { EXPLORE_EDGES, EXPLORE_NODES } from "./explore-tree.content.ts";
 import type { NodeMode, RoadmapEdge, RoadmapNode } from "./graph.ts";
 import {
   DRIVER_LESSON_LINES,
@@ -510,72 +511,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     title: "探索駆動",
     track: "expertise",
   },
-  {
-    category: "ability",
-    id: "te-start",
-    mode: { kind: "dialog", lines: TECH_LESSON_LINES["te-start"] },
-    summary:
-      "技術の勉強を何から、どう始めればよいかを、案内役と話しながら知る。",
-    tier: 3,
-    timing: "いつでも",
-    title: "勉強の始め方",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "te-fields",
-    mode: { kind: "dialog", lines: TECH_LESSON_LINES["te-fields"] },
-    summary:
-      "技術にどんな領域があり、それぞれで何が作られているのかを、案内役と話しながら知る。",
-    tier: 3,
-    timing: "いつでも",
-    title: "技術領域を知る",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "te-code",
-    mode: PROGRESS,
-    summary:
-      "入門の教材や学習サイトで、実際にコードを書いて動かしてみる。思った通りに動いたときと動かないときの両方を経験する。",
-    tier: 3,
-    timing: "いつでも",
-    title: "プログラミングを体験する",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "te-small",
-    mode: PROGRESS,
-    summary:
-      "計算の道具や簡単なゲームなど、数時間で作れるものを一つ完成させる。小さくても最後まで作ると、次に何を学べばよいかが分かる。",
-    tier: 3,
-    timing: "コードを書いてみたら",
-    title: "小さなものを作ってみる",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "te-others",
-    mode: PROGRESS,
-    summary:
-      "公開されている作品やソースコード、開発の記事を読んで、実際に使ってみる。ほかの人が何をどう作っているのかを知ると、やってみたいことが見つかりやすい。",
-    tier: 3,
-    timing: "いつでも",
-    title: "他人の成果物に触れる",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "te-events",
-    mode: PROGRESS,
-    summary:
-      "勉強会やカンファレンスに参加して、発表を聞いたり参加者と話したりする。大学の外で技術に関わっている人の話を直接聞ける。",
-    tier: 3,
-    timing: "気になるイベントがあれば",
-    title: "技術イベントに参加する",
-    track: "expertise",
-  },
+  ...EXPLORE_NODES,
 ];
 
 export const TECH_EDGES: readonly RoadmapEdge[] = [
@@ -624,10 +560,5 @@ export const TECH_EDGES: readonly RoadmapEdge[] = [
   { from: "tm-cs", kind: "next", to: "tm-cs-os" },
   { from: "tm-cs", kind: "next", to: "tm-cs-plt" },
   { from: "expertise-intro", kind: "next", to: "tech-explore" },
-  { from: "tech-explore", kind: "next", to: "te-start" },
-  { from: "tech-explore", kind: "next", to: "te-fields" },
-  { from: "tech-explore", kind: "next", to: "te-code" },
-  { from: "tech-explore", kind: "next", to: "te-small" },
-  { from: "tech-explore", kind: "next", to: "te-others" },
-  { from: "tech-explore", kind: "next", to: "te-events" },
+  ...EXPLORE_EDGES,
 ];
