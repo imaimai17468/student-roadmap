@@ -5,6 +5,7 @@ import {
   ARC_SAMPLES,
   CATEGORY_GAP,
   CATEGORY_LABEL,
+  LABEL_HALF_WIDTH,
   NODE_SIZE,
   RING_GAP,
   RING_RADII,
@@ -556,33 +557,72 @@ export const edgePath = (edge: PlacedEdge): string =>
 
 const GRAPHEMES = new Intl.Segmenter("ja", { granularity: "grapheme" });
 
+const WORDS = new Intl.Segmenter("ja", { granularity: "word" });
+
 const BREAK_AFTER = new Set(["を", "に", "で", "や", "・", "、", "の"]);
 
+/** Characters a line does not start with: the long vowel mark and small kana. */
+const NO_LINE_START = new Set("ーァィゥェォッャュョヮぁぃぅぇぉっゃゅょゎ");
+
+/** A printable ASCII character, which takes about half a Japanese character's width. */
+const HALF_WIDTH = /[ -~]/u;
+
+const widthOf = (char: string): number => {
+  if (HALF_WIDTH.test(char)) {
+    return LABEL_HALF_WIDTH;
+  }
+  return 1;
+};
+
 /**
- * Splits a title into at most two lines of `maxChars` characters for a node's
- * box. The break goes after a particle or a separator, picking the one that
- * leaves the longer line shortest, so a word is not cut in half; a title with
- * no such place is cut in the middle.
+ * Splits a title into at most two lines no wider than `maxChars` Japanese
+ * characters for a node's box, counting a Latin letter, a digit or a space
+ * as `LABEL_HALF_WIDTH` of one. The break goes after a particle or a
+ * separator that also ends a word, picking the one that leaves the longer
+ * line shortest, so a word is not cut in half; where none fits, it goes
+ * between two words, a space among them; a title with neither is cut in the
+ * middle, one character earlier where the second line would start with a long
+ * vowel mark or a small kana.
  */
 export const labelLines = (
   title: string,
   maxChars: number
 ): readonly string[] => {
   const chars = [...GRAPHEMES.segment(title)].map((segment) => segment.segment);
-  if (chars.length <= maxChars) {
+  const widths = chars.map(widthOf);
+  const total = sumOf(widths);
+  if (total <= maxChars) {
     return [title];
   }
-  const longerLine = (cut: number): number => Math.max(cut, chars.length - cut);
-  const isBreak = chars.map((char) => BREAK_AFTER.has(char));
-  const cuts = Array.makeBy(chars.length, (position) => position + 1)
-    .filter(
-      (cut) => isBreak.at(cut - 1) === true && longerLine(cut) <= maxChars
-    )
-    .toSorted(
-      (left, right) => longerLine(left) - longerLine(right) || right - left
+  const widthBefore = (cut: number): number => sumOf(widths.slice(0, cut));
+  const longerLine = (cut: number): number =>
+    Math.max(widthBefore(cut), total - widthBefore(cut));
+  const best = (cuts: readonly number[]) =>
+    Array.head(
+      cuts
+        .filter((cut) => longerLine(cut) <= maxChars)
+        .toSorted(
+          (left, right) => longerLine(left) - longerLine(right) || right - left
+        )
     );
-  const cut = Option.getOrElse(Array.head(cuts), () =>
-    Math.ceil(chars.length / 2)
+  const wordEnds = [...WORDS.segment(title)].map(
+    ({ index, segment }) =>
+      [...GRAPHEMES.segment(title.slice(0, index + segment.length))].length
+  );
+  const afterBreaks = wordEnds.filter((cut) =>
+    Option.exists(Array.get(chars, cut - 1), (char) => BREAK_AFTER.has(char))
+  );
+  const half = widths.filter(
+    (_, index) => widthBefore(index) < total / 2
+  ).length;
+  const middle =
+    half -
+    Number(
+      Option.exists(Array.get(chars, half), (char) => NO_LINE_START.has(char))
+    );
+  const cut = Option.getOrElse(
+    Option.orElse(best(afterBreaks), () => best(wordEnds)),
+    () => middle
   );
   return [
     chars.slice(0, cut).join("").trimEnd(),

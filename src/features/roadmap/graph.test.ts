@@ -642,9 +642,9 @@ describe(labelLines, () => {
     ],
     [
       "a break after に splits the title early",
-      "あにいうえお",
+      "山にいうえお",
       5,
-      ["あに", "いうえお"],
+      ["山に", "いうえお"],
     ],
     [
       "a break after で splits the title early",
@@ -724,6 +724,42 @@ describe(labelLines, () => {
       "あをいうえおかきく",
       5,
       ["あをいうえ", "おかきく"],
+    ],
+    [
+      "a break after a space splits a Latin title, its letters counted at about half width",
+      "Infrastructure as Code",
+      10,
+      ["Infrastructure", "as Code"],
+    ],
+    [
+      "a Latin title within the limit at half width keeps one line",
+      "abcdefghijklmnop",
+      10,
+      ["abcdefghijklmnop"],
+    ],
+    [
+      "a word with no break is cut where half its width lies before the cut",
+      "オペレーティングシステム",
+      10,
+      ["オペレーティ", "ングシステム"],
+    ],
+    [
+      "a title with no particle breaks between two words",
+      "プログラミング言語理論",
+      10,
+      ["プログラミング", "言語理論"],
+    ],
+    [
+      "a word with no break is cut one character earlier where its second line would start with a long vowel mark",
+      "コンピュータアーキテクチャ",
+      10,
+      ["コンピュータ", "アーキテクチャ"],
+    ],
+    [
+      "a particle inside a longer word is not broken after",
+      "GitHub Actionsによる自動化",
+      10,
+      ["GitHub Actions", "による自動化"],
     ],
     [
       "an odd-length title without a break is cut past the middle",

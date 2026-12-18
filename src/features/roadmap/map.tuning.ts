@@ -118,3 +118,6 @@ export const TOUR_GEOMETRY = {
   roomShare: 0.4,
   screenMargin: 12,
 };
+
+/** How much of a Japanese character's width a Latin letter, a digit or a space takes in a node's label. */
+export const LABEL_HALF_WIDTH = 0.55;
