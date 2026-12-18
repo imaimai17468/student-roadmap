@@ -65,7 +65,7 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-company",
     lines: CAREER_LESSON_LINES["cr-company"],
-    summary: `企業ごとに組織や働き方、評価や育成のしかたがどう違うのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `個人の能力が事業の価値になり、その価値が分配される仕組みと、AIによってそれがどう変わりうるのかを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "企業・組織理解",
     under: [
@@ -109,7 +109,7 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-market",
     lines: CAREER_LESSON_LINES["cr-market"],
-    summary: `企業がなぜ、どのような方法で人を採用するのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `仕事をAIができることと雇用が減ることの違いや、どんな条件で人材が必要とされるのかを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "労働市場・採用の仕組み",
     under: [
@@ -160,7 +160,7 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-choice",
     lines: CAREER_LESSON_LINES["cr-choice"],
-    summary: `自分の能力や大切にしたいことと、企業が求めるものを照らし合わせて進路を選ぶ考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `職業の将来性だけでなく、それぞれの環境で自分が生み出せる価値や自分の価値観から進路を選ぶ考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "キャリア選択",
     under: [
@@ -357,7 +357,7 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-work-society",
     lines: CAREER_LESSON_LINES["cr-work-society"],
-    summary: `働くときの契約やお金の制度と、仕事を生活の中でどう位置づけるのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `アーツ・アンド・クラフツ運動とAIを例に、ものづくりへのこだわりの価値と、それで生活できる人の数を分けて考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "働くことと社会",
     under: [
