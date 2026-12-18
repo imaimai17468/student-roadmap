@@ -121,7 +121,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-backend",
     lines: TECH_LESSON_LINES["tm-backend"],
-    summary: `データを保存し、リクエストに応じて処理する部分を作る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `利用者から見えない部分で、現実のルールを扱い、異常が起きても正しく処理できる仕組みを作る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "バックエンド",
     under: [

@@ -14,7 +14,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-start",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-start"] },
     summary:
-      "技術の勉強を何から、どう始めればよいかを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "自分に合った学び方は最初から決めなくてよく、いろいろな方法を試して見つけていけばよいことを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "いつでも",
     title: "勉強の始め方",
@@ -248,7 +248,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-works",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-works"] },
     summary:
-      "ほかの人が作ったものや書いたものから学ぶ進め方を、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "ほかの人の成果に触れたときに、自分と比べるだけでなく、その人が成果に至った背景にも目を向けることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
     tier: 3,
     timing: "いつでも",
     title: "他者の成果に触れる",

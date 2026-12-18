@@ -21,7 +21,7 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-understand",
     lines: COLLABORATION_LESSON_LINES["cw-understand"],
-    summary: `相手の考えや求めていることを理解するための聞き方と考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `自分とは異なる経験や価値観を持つ相手の考えを、賛同するかどうかとは別に理解しようとすることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "相互理解",
     under: [
@@ -227,7 +227,7 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-lead",
     lines: COLLABORATION_LESSON_LINES["cw-lead"],
-    summary: `チームの方針を提案して決める役と、その決定を支える役の両方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `役職に関係なく提案や判断をするリーダーシップと、それを支えるフォロワーシップを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "チームで活動するようになったら",
     title: "リーダーシップ・フォロワーシップ",
     under: [

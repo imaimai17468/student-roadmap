@@ -65,7 +65,7 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-inquiry",
     lines: INTELLECT_LESSON_LINES["il-inquiry"],
-    summary: `自分で問いを持ち、それを確かめられる形にしていく考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `与えられた問いに答えるのとは別に、まだ問題として認識されていないことに気づき、自分で問いを持つことを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "問い・探究",
     under: [
@@ -154,7 +154,7 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-quant",
     lines: INTELLECT_LESSON_LINES["il-quant"],
-    summary: `物事を数や量で捉え、不確かなことも見込みを立てて判断する考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `物事を数値で捉えることと、その数値が何を表し、何を表していないのかを理解することを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "定量的思考",
     under: [
@@ -192,7 +192,7 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-language",
     lines: INTELLECT_LESSON_LINES["il-language"],
-    summary: `文章を読んで書き手の主張を捉え、自分の考えを文章にすることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `文章から書き手が結論に至るまでの考えをたどることと、書くことで自分の考えを整理することを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "言語・読解",
     under: [
@@ -345,7 +345,7 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-arts",
     lines: INTELLECT_LESSON_LINES["il-arts"],
-    summary: `芸術作品や自分と異なる文化に触れ、何を感じたのかを言葉にすることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `芸術や文化には機能や効率では説明できない価値があることと、自分が何に魅力を感じるのかを大切にすることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "芸術・文化",
     under: [
