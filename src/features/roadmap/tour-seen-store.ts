@@ -28,7 +28,7 @@ export const createTourSeenStore = (
   const write = Option.liftThrowable(() => {
     storage.setItem(TOUR_SEEN_STORAGE_KEY, "seen");
   });
-  const changes = createChangeListeners();
+  const changes = createChangeListeners(TOUR_SEEN_STORAGE_KEY);
   const state = { seenThisVisit: false };
 
   const getSnapshot = (): boolean =>

@@ -4,19 +4,20 @@ export interface ChangeListeners {
   readonly subscribe: (listener: () => void) => () => void;
 }
 
-const CHANGED = "change";
-
-/** Listeners for `useSyncExternalStore`, each told once per `notify` until it unsubscribes. */
-export const createChangeListeners = (): ChangeListeners => {
+/**
+ * Listeners for `useSyncExternalStore`, each told once per `notify` until it
+ * unsubscribes, through an event named `name`.
+ */
+export const createChangeListeners = (name: string): ChangeListeners => {
   const changes = new EventTarget();
   return {
     notify: () => {
-      changes.dispatchEvent(new Event(CHANGED));
+      changes.dispatchEvent(new Event(name));
     },
     subscribe: (listener) => {
-      changes.addEventListener(CHANGED, listener);
+      changes.addEventListener(name, listener);
       return () => {
-        changes.removeEventListener(CHANGED, listener);
+        changes.removeEventListener(name, listener);
       };
     },
   };
