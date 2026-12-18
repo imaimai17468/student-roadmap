@@ -3,6 +3,10 @@ import {
   DRIVER_LESSON_LINES,
   TECH_LESSON_LINES,
 } from "./tech-lessons.content.ts";
+import {
+  TECH_PURPOSE_EDGES,
+  TECH_PURPOSE_NODES,
+} from "./tech-purpose.content.ts";
 
 const PROGRESS: NodeMode = { kind: "progress" };
 
@@ -24,120 +28,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
     title: "目的駆動",
     track: "expertise",
   },
-  {
-    branches: "comb",
-    category: "ability",
-    id: "tp-product",
-    mode: { kind: "dialog", lines: TECH_LESSON_LINES["tp-product"] },
-    summary:
-      "自分が作りたいものを、企画から公開、運用まで自分の手で進めることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
-    tier: 3,
-    timing: "作りたいものが決まったら",
-    title: "個人開発・プロダクト開発",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "tp-product-build",
-    mode: PROGRESS,
-    summary:
-      "作りたいものを一つ決めて、動くところまで作る。最初は機能を絞り、使える形にすることを優先する。",
-    tier: 4,
-    timing: "作りたいものが決まったら",
-    title: "プロダクトを開発する",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "tp-product-release",
-    mode: PROGRESS,
-    summary:
-      "作ったものを、ほかの人が使える場所に公開する。公開すると、使った人からの反応で直すところが見えてくる。",
-    tier: 4,
-    timing: "動くものができたら",
-    title: "プロダクトを公開する",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "tp-product-operate",
-    mode: PROGRESS,
-    summary:
-      "公開したものを動かし続け、不具合を直したり、使う人の声をもとに改善したりする。作ったあとの手入れも開発の一部だと分かる。",
-    tier: 4,
-    timing: "公開したあと",
-    title: "プロダクトを運用する",
-    track: "expertise",
-  },
-  {
-    branches: "comb",
-    category: "ability",
-    id: "tp-hackathon",
-    mode: { kind: "dialog", lines: TECH_LESSON_LINES["tp-hackathon"] },
-    summary:
-      "限られた期間でチームで作品を作って発表するイベントのことを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
-    tier: 3,
-    timing: "開催を見つけたら",
-    title: "ハッカソン",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "tp-hackathon-join",
-    mode: PROGRESS,
-    summary:
-      "ハッカソンに参加して、チームで一つの作品を作り、発表する。短い時間で何を作り何を作らないかを決める経験ができる。",
-    tier: 4,
-    timing: "開催を見つけたら",
-    title: "ハッカソンに参加する",
-    track: "expertise",
-  },
-  {
-    branches: "comb",
-    category: "ability",
-    id: "tp-oss",
-    mode: { kind: "dialog", lines: TECH_LESSON_LINES["tp-oss"] },
-    summary:
-      "ソースコードが公開されたソフトウェアに関わることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
-    tier: 3,
-    timing: "いつでも",
-    title: "OSSへの貢献",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "tp-oss-contribute",
-    mode: PROGRESS,
-    summary:
-      "普段使っている OSS に、不具合の報告や説明文の修正から関わってみる。ほかの人のコードを読み、レビューを受ける経験ができる。",
-    tier: 4,
-    timing: "使っているOSSがあれば",
-    title: "OSSにコントリビュートする",
-    track: "expertise",
-  },
-  {
-    branches: "comb",
-    category: "ability",
-    id: "tp-research",
-    mode: { kind: "dialog", lines: TECH_LESSON_LINES["tp-research"] },
-    summary:
-      "技術や手法を自分で試して確かめることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
-    tier: 3,
-    timing: "確かめたいことがあるとき",
-    title: "研究・技術検証",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "tp-research-verify",
-    mode: PROGRESS,
-    summary:
-      "気になる技術や手法を、条件をそろえて試し、結果を記録して比べる。資料を読むだけでは分からない向き不向きが見えてくる。",
-    tier: 4,
-    timing: "確かめたいことがあるとき",
-    title: "技術検証を行う",
-    track: "expertise",
-  },
+  ...TECH_PURPOSE_NODES,
   {
     category: "ability",
     id: "tech-means",
@@ -689,16 +580,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
 
 export const TECH_EDGES: readonly RoadmapEdge[] = [
   { from: "expertise-intro", kind: "next", to: "tech-purpose" },
-  { from: "tech-purpose", kind: "next", to: "tp-product" },
-  { from: "tp-product", kind: "next", to: "tp-product-build" },
-  { from: "tp-product", kind: "next", to: "tp-product-release" },
-  { from: "tp-product", kind: "next", to: "tp-product-operate" },
-  { from: "tech-purpose", kind: "next", to: "tp-hackathon" },
-  { from: "tp-hackathon", kind: "next", to: "tp-hackathon-join" },
-  { from: "tech-purpose", kind: "next", to: "tp-oss" },
-  { from: "tp-oss", kind: "next", to: "tp-oss-contribute" },
-  { from: "tech-purpose", kind: "next", to: "tp-research" },
-  { from: "tp-research", kind: "next", to: "tp-research-verify" },
+  ...TECH_PURPOSE_EDGES,
   { from: "expertise-intro", kind: "next", to: "tech-means" },
   { from: "tech-means", kind: "next", to: "tm-frontend" },
   { from: "tm-frontend", kind: "next", to: "tm-fe-html" },
