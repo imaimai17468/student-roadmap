@@ -60,22 +60,14 @@ describe(shownTourOf, () => {
 
 describe(nextTourChange, () => {
   it("should show the next step when one is left", () => {
-    expect(nextTourChange(startedTour(steps), steps)).toStrictEqual({
+    expect(nextTourChange(0, steps)).toStrictEqual({
       kind: "show",
       tour: { index: 1, kind: "open", step: second },
     });
   });
 
   it("should finish the tour when the last step is on screen", () => {
-    expect(
-      nextTourChange({ index: 1, kind: "open", step: second }, steps)
-    ).toStrictEqual({ kind: "finish" });
-  });
-
-  it("should finish the tour when it is closed", () => {
-    expect(nextTourChange(CLOSED_TOUR, steps)).toStrictEqual({
-      kind: "finish",
-    });
+    expect(nextTourChange(1, steps)).toStrictEqual({ kind: "finish" });
   });
 });
 

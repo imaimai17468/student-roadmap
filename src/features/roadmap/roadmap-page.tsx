@@ -323,8 +323,8 @@ const useMapTour = (
 
   return {
     finish,
-    next: () => {
-      const change = nextTourChange(shown, TOUR_STEPS);
+    next: (shownIndex: number) => {
+      const change = nextTourChange(shownIndex, TOUR_STEPS);
       if (change.kind === "finish") {
         finish();
       } else {
@@ -683,7 +683,9 @@ export const RoadmapPage = () => {
           holeRef={tourHoleRef}
           index={shownTour.index}
           isLast={shownTour.index === TOUR_STEPS.length - 1}
-          onNext={showNextTourStep}
+          onNext={() => {
+            showNextTourStep(shownTour.index);
+          }}
           onSkip={finishTour}
           stepCount={TOUR_STEPS.length}
           text={shownTour.step.text}

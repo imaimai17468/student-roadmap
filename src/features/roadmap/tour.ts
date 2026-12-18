@@ -68,14 +68,12 @@ export type TourChange =
 
 const FINISH: TourChange = { kind: "finish" };
 
+/** What moving past the step at `shownIndex` does. */
 export const nextTourChange = (
-  tour: Tour,
+  shownIndex: number,
   steps: readonly TourStep[]
 ): TourChange => {
-  if (tour.kind === "closed") {
-    return FINISH;
-  }
-  const index = tour.index + 1;
+  const index = shownIndex + 1;
   return Option.match(Array.get(steps, index), {
     onNone: () => FINISH,
     onSome: (step) => ({ kind: "show", tour: { index, kind: "open", step } }),
