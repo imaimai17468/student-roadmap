@@ -39,7 +39,7 @@ export const NODES: readonly RoadmapNode[] = [
     id: "start",
     mode: { kind: "dialog", lines: START_LESSON_LINES },
     summary:
-      "案内役と話しながら、この地図の読み方を知る。項目は線でつながっていて、前の項目をすべて完了すると次の項目に着手できる。話し終えて「完了」を押すと、外側の最初の項目に着手できるようになる。",
+      "案内役の話を聞いて、このロードマップをどんな心構えで進めてほしいかを知る。話し終えて「完了」を押すと、外側の最初の項目に着手できるようになる。",
     tier: 0,
     timing: "いつでも",
     title: "はじめに",
