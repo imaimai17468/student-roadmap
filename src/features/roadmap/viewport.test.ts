@@ -6,7 +6,7 @@ import {
   READABLE_PIXELS_PER_UNIT,
   WIDE_SCREEN,
 } from "./map.tuning.ts";
-import type { KeyCommand, View } from "./viewport.ts";
+import type { KeyCommand, Size, View } from "./viewport.ts";
 import {
   applyKeyCommand,
   applyPinch,
@@ -15,6 +15,7 @@ import {
   detailAnchor,
   FIT_VIEW,
   focusView,
+  frameView,
   initialView,
   keyCommand,
   panBy,
@@ -260,5 +261,94 @@ describe(applyPinch, () => {
         pinchOf({ x: 0, y: 0 }, { x: 2, y: 0 })
       ).scale
     ).toBe(2);
+  });
+});
+
+describe(frameView, () => {
+  const rect = { height: 1000, left: 0, top: 0, width: 2000 };
+  const anchor = { x: 1000, y: 500 };
+
+  it("should keep the view's scale when the box already fits the room", () => {
+    expect(
+      frameView(
+        { scale: 2, x: 0, y: 0 },
+        { height: 100, width: 100, x: 0, y: 0 },
+        anchor,
+        { height: 1000, width: 1000 },
+        viewBox,
+        rect
+      )
+    ).toStrictEqual({ scale: 2, x: -100, y: -100 });
+  });
+
+  it("should zoom in to a readable scale when the view is too far out", () => {
+    expect(
+      frameView(
+        { scale: 0.6, x: 0, y: 0 },
+        { height: 100, width: 100, x: 0, y: 0 },
+        anchor,
+        { height: 1000, width: 1000 },
+        viewBox,
+        rect
+      )
+    ).toStrictEqual({ scale: READABLE_PIXELS_PER_UNIT, x: -31, y: -31 });
+  });
+
+  it("should zoom out until the box fits the room's width when it is too wide", () => {
+    expect(
+      frameView(
+        { scale: 2, x: 0, y: 0 },
+        { height: 200, width: 1000, x: 0, y: 0 },
+        anchor,
+        { height: 1000, width: 1500 },
+        viewBox,
+        rect
+      )
+    ).toStrictEqual({ scale: 1.5, x: -750, y: -150 });
+  });
+
+  it("should zoom out until the box fits the room's height when it is too tall", () => {
+    expect(
+      frameView(
+        { scale: 2, x: 0, y: 0 },
+        { height: 1000, width: 100, x: 0, y: 0 },
+        anchor,
+        { height: 800, width: 1000 },
+        viewBox,
+        rect
+      )
+    ).toStrictEqual({ scale: 0.8, x: -40, y: -400 });
+  });
+
+  it("should stop at the smallest scale when the box is far larger than the room", () => {
+    expect(
+      frameView(
+        { scale: 2, x: 0, y: 0 },
+        { height: 1000, width: 100, x: 0, y: 0 },
+        anchor,
+        { height: 100, width: 1000 },
+        viewBox,
+        rect
+      ).scale
+    ).toBe(MIN_SCALE);
+  });
+
+  it("should measure the readable scale and the room against the map's size on screen when the map is drawn smaller than its viewBox", () => {
+    const half = { height: 500, left: 0, top: 0, width: 1000 };
+    const centre = { x: 500, y: 250 };
+    const frame = (box: { height: number; width: number }, room: Size) =>
+      frameView(
+        { scale: 0.6, x: 0, y: 0 },
+        { ...box, x: 0, y: 0 },
+        centre,
+        room,
+        viewBox,
+        half
+      ).scale;
+    expect([
+      frame({ height: 100, width: 100 }, { height: 1000, width: 1000 }),
+      frame({ height: 10, width: 1000 }, { height: 1000, width: 400 }),
+      frame({ height: 1000, width: 10 }, { height: 400, width: 1000 }),
+    ]).toStrictEqual([READABLE_PIXELS_PER_UNIT * 2, 0.8, 0.8]);
   });
 });

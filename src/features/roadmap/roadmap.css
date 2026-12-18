@@ -113,22 +113,22 @@
 }
 
 /*
- * The lesson that opens a track is filled with its category's colour, taken a
- * step towards the text colour so the surface-coloured lettering on it keeps
- * WCAG AA contrast, as the hub is filled in the strong colour, so it reads as
- * the head of its track. Its outline is mixed further towards the text colour,
+ * A lesson, such as the one that opens a track, is filled with its category's
+ * colour, taken a step towards the text colour so the surface-coloured
+ * lettering on it keeps WCAG AA contrast, as the hub is filled in the strong
+ * colour, so it reads apart from the steps the student marks. Its outline is mixed further towards the text colour,
  * which keeps the selected width visible against the map. Each state differs by more than its mark: while
  * locked it is a card with faint lettering and outline, as a locked step is;
  * in progress it keeps the fill and gains a ring around it; done, it takes the
  * pale tint and dark lettering a done step takes.
  */
-[data-map-node][data-role="head"] {
-  --head-ink: var(--map-surface);
-  --head-fill: color-mix(in oklab, var(--node-color) 85%, var(--foreground));
-  --head-mark-fill: var(--head-fill);
-  --head-mark-stroke: var(--head-ink);
-  --head-mark-solid: var(--head-ink);
-  --head-locked-fill: var(--card);
+[data-map-node][data-role="lesson"] {
+  --lesson-ink: var(--map-surface);
+  --lesson-fill: color-mix(in oklab, var(--node-color) 85%, var(--foreground));
+  --lesson-mark-fill: var(--lesson-fill);
+  --lesson-mark-stroke: var(--lesson-ink);
+  --lesson-mark-solid: var(--lesson-ink);
+  --lesson-locked-fill: var(--card);
   --outline-color: color-mix(
     in oklab,
     var(--node-color) 60%,
@@ -136,40 +136,40 @@
   );
 }
 
-[data-map-node][data-role="head"][data-status="done"] {
-  --head-ink: var(--card-foreground);
-  --head-fill: color-mix(in oklab, var(--node-color) 30%, var(--card));
-  --head-mark-solid: var(--node-color);
+[data-map-node][data-role="lesson"][data-status="done"] {
+  --lesson-ink: var(--card-foreground);
+  --lesson-fill: color-mix(in oklab, var(--node-color) 30%, var(--card));
+  --lesson-mark-solid: var(--node-color);
   --outline-color: var(--node-color);
 }
 
-[data-map-node][data-role="head"]:is(
+[data-map-node][data-role="lesson"]:is(
     [data-locked="true"],
     [data-celebration="awaitUnlock"]
   ) {
-  --head-ink: var(--locked-label);
-  --head-fill: var(--head-locked-fill);
-  --head-mark-fill: var(--card);
-  --head-mark-stroke: var(--locked-stroke);
+  --lesson-ink: var(--locked-label);
+  --lesson-fill: var(--lesson-locked-fill);
+  --lesson-mark-fill: var(--card);
+  --lesson-mark-stroke: var(--locked-stroke);
   --outline-color: var(--locked-stroke);
 }
 
-[data-map-node][data-role="head"] [data-map-part="box"] {
-  fill: var(--head-fill);
+[data-map-node][data-role="lesson"] [data-map-part="box"] {
+  fill: var(--lesson-fill);
 }
 
-[data-map-node][data-role="head"] [data-map-part="label"] {
-  fill: var(--head-ink);
+[data-map-node][data-role="lesson"] [data-map-part="label"] {
+  fill: var(--lesson-ink);
   font-weight: 700;
 }
 
-[data-map-node][data-role="head"] [data-map-part="mark"] {
-  fill: var(--head-mark-fill);
-  stroke: var(--head-mark-stroke);
+[data-map-node][data-role="lesson"] [data-map-part="mark"] {
+  fill: var(--lesson-mark-fill);
+  stroke: var(--lesson-mark-stroke);
 }
 
-[data-map-node][data-role="head"] [data-map-part="mark-fill"] {
-  fill: var(--head-mark-solid);
+[data-map-node][data-role="lesson"] [data-map-part="mark-fill"] {
+  fill: var(--lesson-mark-solid);
 }
 
 [data-map-part="doing-ring"] {
@@ -177,7 +177,7 @@
   fill: none;
 }
 
-[data-map-node][data-role="head"][data-status="doing"]
+[data-map-node][data-role="lesson"][data-status="doing"]
   [data-map-part="doing-ring"] {
   display: inline;
 }
@@ -246,11 +246,11 @@
 }
 
 /*
- * A track's head turns from light lettering on its full colour to dark
+ * A lesson turns from light lettering on its full colour to dark
  * lettering on the pale tint, so its lettering switches halfway through the
  * fill's change, when the fill is between the two, rather than at the start.
  */
-[data-map-node][data-role="head"][data-celebration="burst"]
+[data-map-node][data-role="lesson"][data-celebration="burst"]
   [data-map-part="label"] {
   transition: fill 0s linear
     calc(var(--celebration-burst-delay) + var(--celebration-burst-duration) / 2);
@@ -284,14 +284,14 @@
   animation-name: node-unlock-label;
 }
 
-[data-map-node][data-role="head"][data-celebration="unlock"]
+[data-map-node][data-role="lesson"][data-celebration="unlock"]
   [data-map-part="box"] {
-  animation-name: node-unlock-head;
+  animation-name: node-unlock-lesson;
 }
 
-[data-map-node][data-role="head"][data-celebration="unlock"]
+[data-map-node][data-role="lesson"][data-celebration="unlock"]
   [data-map-part="mark"] {
-  animation-name: node-unlock-head-mark;
+  animation-name: node-unlock-lesson-mark;
 }
 
 [data-map-part="burst-ring"],
@@ -310,6 +310,22 @@
     stroke-dasharray: 1;
     animation: edge-grow var(--celebration-grow-duration)
       var(--motion-ease-in-out) var(--celebration-grow-delay) both;
+  }
+
+  /*
+   * A comb grows as one branch: its trunk first, then the branches off it,
+   * which start halfway through the line step, as the trunk nears its end,
+   * and finish with the line step.
+   */
+  [data-map-edge][data-edge-part="trunk"][data-celebration="grow"] {
+    animation-duration: calc(var(--celebration-grow-duration) * 0.6);
+  }
+
+  [data-map-edge][data-edge-part="branch"][data-celebration="grow"] {
+    animation-duration: calc(var(--celebration-grow-duration) * 0.5);
+    animation-delay: calc(
+      var(--celebration-grow-delay) + var(--celebration-grow-duration) * 0.5
+    );
   }
 
   [data-map-node][data-celebration="burst"] {
@@ -402,14 +418,14 @@
   }
 }
 
-@keyframes node-unlock-head {
+@keyframes node-unlock-lesson {
   from {
-    fill: var(--head-locked-fill);
+    fill: var(--lesson-locked-fill);
     stroke: var(--locked-stroke);
   }
 }
 
-@keyframes node-unlock-head-mark {
+@keyframes node-unlock-lesson-mark {
   from {
     fill: var(--card);
     stroke: var(--locked-stroke);
@@ -777,5 +793,63 @@
 @media (hover: hover) and (pointer: fine) {
   [data-lesson-finish]:hover [data-lesson-finish-main] {
     background-color: color-mix(in oklab, var(--strong) 88%, var(--map-card));
+  }
+}
+
+/*
+ * The map tour dims the map but for the items a step lights up, and outlines
+ * them. The dim fades in when the tour opens; the explanation is a modal
+ * dialog the page places beside the outline, and each step's text fades in
+ * where it stands, rising a little where motion is allowed.
+ */
+[data-map-part="tour-dim"] {
+  fill: var(--tour-dim);
+  transition: opacity 200ms var(--motion-ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+[data-map-part="tour-hole"] {
+  fill: none;
+  stroke: var(--strong);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The map's own controls do nothing while the tour is open, so they step aside. */
+[data-map-tour-open="true"] [data-map-controls] {
+  visibility: hidden;
+}
+
+[data-map-tour] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: min(24rem, 100vw - 1.5rem);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+
+[data-map-tour]::backdrop {
+  background: transparent;
+}
+
+[data-map-tour-step] {
+  transition: opacity 200ms var(--motion-ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-map-tour-step] {
+    transition-property: opacity, transform;
+
+    @starting-style {
+      transform: translateY(4px);
+    }
   }
 }

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import {
   useCallback,
   useEffect,
@@ -23,14 +23,11 @@ import { layoutGraph } from "./graph.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
 import type { LessonStage } from "./lesson.ts";
-import {
-  lessonMotionFor,
-  statusOnLessonStart,
-  SURFACE_OF_STAGE,
-} from "./lesson.ts";
+import { lessonMotionFor, statusOnLessonStart } from "./lesson.ts";
 import { blockerPhrases } from "./lock-hint-phrases.ts";
 import { lockedIds, lockOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
+import { MapTour } from "./map-tour.tsx";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import { NodeDetail } from "./node-detail.tsx";
@@ -49,8 +46,23 @@ import { EMPTY_PROGRESS, statusOf } from "./progress.ts";
 import { RoadmapMap } from "./roadmap-map.tsx";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
+import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
 import { StatusPicker } from "./status-picker.tsx";
+import { createTourSeenStore } from "./tour-seen-store.ts";
+import { TourSpotlight } from "./tour-spotlight.tsx";
+import { TOUR_STEPS } from "./tour.content.ts";
+import type { Tour } from "./tour.ts";
+import {
+  CLOSED_TOUR,
+  nextTourChange,
+  shownTourOf,
+  startedTour,
+  surfaceOf,
+  tourBoxOf,
+  tourFrame,
+  tourTargetsOf,
+} from "./tour.ts";
 import type { View, ViewUpdate } from "./viewport.ts";
 import {
   applyKeyCommand,
@@ -58,6 +70,7 @@ import {
   detailAnchor,
   FIT_VIEW,
   focusView,
+  frameView,
   zoomAt,
 } from "./viewport.ts";
 
@@ -76,6 +89,13 @@ const VIEW_CENTER = {
   y: LAYOUT.bounds.y + LAYOUT.bounds.height / 2,
 };
 const ZOOM_STEP = 1.4;
+const DIM_REACH = 4 * Math.max(LAYOUT.bounds.width, LAYOUT.bounds.height);
+const TOUR_DIMMED = {
+  height: LAYOUT.bounds.height + DIM_REACH * 2,
+  width: LAYOUT.bounds.width + DIM_REACH * 2,
+  x: LAYOUT.bounds.x - DIM_REACH,
+  y: LAYOUT.bounds.y - DIM_REACH,
+};
 
 /**
  * Reads `localStorage` only when the store calls it, so a browser that refuses
@@ -91,6 +111,12 @@ const browserStorage: ProgressStorage = {
 const progressStore = createProgressStore(browserStorage, new Set(ALL_IDS));
 
 const serverProgress = () => EMPTY_PROGRESS;
+
+const tourSeenStore = createTourSeenStore(browserStorage);
+
+// The server cannot tell whether this device has seen the tour, so its page
+// leaves the tour out and the browser opens it after hydration.
+const serverTourSeen = () => true;
 
 const prefersReducedMotion = (): boolean =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -242,6 +268,78 @@ const useGlidingView = () => {
 };
 
 /**
+ * The map tour, which opens by itself on a device that has not seen it and
+ * again from the replay button. Whenever a step is shown it moves the view
+ * through `moveView` so the step's items sit above the explanation, and
+ * `beforeReplay` clears the map before it opens again.
+ */
+const useMapTour = (
+  svgRef: RefObject<SVGSVGElement | null>,
+  moveView: (update: ViewUpdate, anchor: Point) => void,
+  beforeReplay: () => void
+) => {
+  const [tour, setTour] = useState<Tour>(CLOSED_TOUR);
+  const hasSeen = useSyncExternalStore(
+    tourSeenStore.subscribe,
+    tourSeenStore.getSnapshot,
+    serverTourSeen
+  );
+  const shown = shownTourOf(tour, hasSeen, TOUR_STEPS);
+  const targets = tourTargetsOf(shown);
+
+  const onStepShown = useEffectEvent((shownTargets: readonly string[]) => {
+    const element = svgRef.current;
+    if (element === null) {
+      return;
+    }
+    const rect = element.getBoundingClientRect();
+    const { anchor, room } = tourFrame(rect);
+    const box = tourBoxOf(LAYOUT.nodes, shownTargets);
+    moveView(
+      (current) => frameView(current, box, anchor, room, LAYOUT.bounds, rect),
+      clientToViewBox(anchor, LAYOUT.bounds, rect)
+    );
+  });
+
+  // Frames the step when it is shown and again when the window resizes, which
+  // moves the map's box on screen.
+  useEffect(() => {
+    const frame = () => {
+      if (targets.length > 0) {
+        onStepShown(targets);
+      }
+    };
+    frame();
+    window.addEventListener("resize", frame);
+    return () => {
+      window.removeEventListener("resize", frame);
+    };
+  }, [targets]);
+
+  const finish = () => {
+    tourSeenStore.markSeen();
+    setTour(CLOSED_TOUR);
+  };
+
+  return {
+    finish,
+    next: (shownIndex: number) => {
+      const change = nextTourChange(shownIndex, TOUR_STEPS);
+      if (change.kind === "finish") {
+        finish();
+      } else {
+        setTour(change.tour);
+      }
+    },
+    replay: () => {
+      beforeReplay();
+      setTour(startedTour(TOUR_STEPS));
+    },
+    shown,
+  };
+};
+
+/**
  * Runs `step` once the page has drawn a frame of what it shows now, so a
  * celebration held just before starts its animations afresh even where the
  * same items were still playing the last one.
@@ -254,6 +352,62 @@ const afterDrawnFrame = (step: () => void) => {
 
 const isTypingTarget = (target: EventTarget | null): boolean =>
   target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+
+/**
+ * Acts on the keys pressed anywhere on the page as `shortcutFor` reads them on
+ * `surface`, and tells `onInput` whether a key or a pointer was used last.
+ */
+const usePageKeys = (
+  onInput: (input: InputKind) => void,
+  surface: Surface,
+  actions: {
+    readonly changeView: (update: ViewUpdate) => void;
+    readonly close: () => void;
+    readonly leaveLesson: () => void;
+  }
+) => {
+  const onPointerDown = useEffectEvent(() => {
+    onInput("pointer");
+  });
+
+  const onShortcut = useEffectEvent((event: KeyboardEvent) => {
+    onInput("keyboard");
+    const shortcut = shortcutFor(
+      event.key,
+      isTypingTarget(event.target),
+      event.ctrlKey || event.metaKey || event.altKey,
+      surface
+    );
+    if (shortcut.kind === "none") {
+      return;
+    }
+    event.preventDefault();
+    if (shortcut.kind === "close") {
+      actions.close();
+    } else if (shortcut.kind === "leaveLesson") {
+      actions.leaveLesson();
+    } else {
+      actions.changeView((current) =>
+        applyKeyCommand(current, shortcut.command, VIEW_CENTER)
+      );
+    }
+  });
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      onShortcut(event);
+    };
+    const handlePointerDown = () => {
+      onPointerDown();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, []);
+};
 
 export const RoadmapPage = () => {
   const { changeView, glideTo, view } = useGlidingView();
@@ -270,6 +424,7 @@ export const RoadmapPage = () => {
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastInput = useRef<InputKind>("pointer");
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const tourHoleRef = useRef<SVGRectElement | null>(null);
   const progress = useSyncExternalStore(
     progressStore.subscribe,
     progressStore.getSnapshot,
@@ -281,8 +436,21 @@ export const RoadmapPage = () => {
   const currentMotion = () =>
     motionFor(prefersReducedMotion(), lastInput.current);
 
-  // Moves the view so the item sits beside the detail panel, gliding where the
-  // motion moves and jumping otherwise.
+  // Moves the view by `update`, gliding round `anchor`, in viewBox units,
+  // where the motion moves and jumping otherwise.
+  const moveView = (
+    update: ViewUpdate,
+    anchor: Point,
+    motion: Motion = currentMotion()
+  ) => {
+    if (motion === "move") {
+      glideTo(update, anchor);
+    } else {
+      changeView(update);
+    }
+  };
+
+  // Moves the view so the item sits beside the detail panel.
   const bringIntoView = (id: string, motion: Motion) => {
     const element = svgRef.current;
     const target = POSITION_BY_ID.get(id);
@@ -293,18 +461,18 @@ export const RoadmapPage = () => {
     const anchor = detailAnchor(rect);
     const focus = (current: View) =>
       focusView(current, target, anchor, LAYOUT.bounds, rect);
-    if (motion === "move") {
-      glideTo(focus, clientToViewBox(anchor, LAYOUT.bounds, rect));
-    } else {
-      changeView(focus);
-    }
+    moveView(focus, clientToViewBox(anchor, LAYOUT.bounds, rect), motion);
   };
 
   const select = (id: string) => {
     const motion = currentMotion();
     setPanel((current) =>
       pickedPanel(current, {
-        blockers: blockerPhrases(lockOf(id, EDGES, progress), NODE_BY_ID),
+        blockers: blockerPhrases(
+          lockOf(id, EDGES, progress),
+          NODE_BY_ID,
+          TRACK_LABELS
+        ),
         focusesHeading: lastInput.current === "keyboard",
         motion,
         nodeId: id,
@@ -408,46 +576,27 @@ export const RoadmapPage = () => {
     return actions[node.mode.kind];
   };
 
-  const onShortcut = useEffectEvent((event: KeyboardEvent) => {
-    lastInput.current = "keyboard";
-    const shortcut = shortcutFor(
-      event.key,
-      isTypingTarget(event.target),
-      event.ctrlKey || event.metaKey || event.altKey,
-      SURFACE_OF_STAGE[lessonStage]
-    );
-    if (shortcut.kind === "none") {
-      return;
-    }
-    event.preventDefault();
-    if (shortcut.kind === "close") {
-      close();
-    } else if (shortcut.kind === "leaveLesson") {
-      leaveLesson();
-    } else {
-      changeView((current) =>
-        applyKeyCommand(current, shortcut.command, VIEW_CENTER)
-      );
-    }
+  const {
+    finish: finishTour,
+    next: showNextTourStep,
+    replay: replayTour,
+    shown: shownTour,
+  } = useMapTour(svgRef, moveView, close);
+
+  const recordInput = (input: InputKind) => {
+    lastInput.current = input;
+  };
+  usePageKeys(recordInput, surfaceOf(shownTour, lessonStage), {
+    changeView,
+    close,
+    leaveLesson,
   });
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      onShortcut(event);
-    };
-    const handlePointerDown = () => {
-      lastInput.current = "pointer";
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("pointerdown", handlePointerDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("pointerdown", handlePointerDown);
-    };
-  }, [lastInput]);
-
   return (
-    <div className="relative isolate h-dvh w-full overflow-hidden bg-map-surface">
+    <div
+      className="relative isolate h-dvh w-full overflow-hidden bg-map-surface"
+      data-map-tour-open={shownTour.kind === "open"}
+    >
       <h1 className="sr-only">{PAGE_COPY.title}</h1>
 
       <div className="absolute inset-0 -z-10" inert={lessonStage === "open"}>
@@ -457,6 +606,15 @@ export const RoadmapPage = () => {
           locked={locked}
           onSelect={select}
           onViewChange={changeView}
+          overlay={
+            shownTour.kind === "open" && (
+              <TourSpotlight
+                box={tourBoxOf(LAYOUT.nodes, shownTour.step.targets)}
+                dimmed={TOUR_DIMMED}
+                holeRef={tourHoleRef}
+              />
+            )
+          }
           progress={progress}
           selectedId={selectedId}
           svgRef={svgRef}
@@ -467,6 +625,7 @@ export const RoadmapPage = () => {
 
       <div
         className="pointer-events-none absolute bottom-0 left-0 flex flex-col gap-2 p-3 sm:p-4"
+        data-map-controls=""
         inert={lessonStage === "open"}
       >
         <MapControls
@@ -481,6 +640,7 @@ export const RoadmapPage = () => {
               zoomAt(current, 1 / ZOOM_STEP, VIEW_CENTER)
             );
           }}
+          onReplayTour={replayTour}
         />
         <p className="sr-only">{PAGE_COPY.keyboardHint}</p>
       </div>
@@ -515,6 +675,20 @@ export const RoadmapPage = () => {
             leaveLesson();
           }}
           title={shownNode.title}
+        />
+      )}
+
+      {shownTour.kind === "open" && (
+        <MapTour
+          holeRef={tourHoleRef}
+          index={shownTour.index}
+          isLast={shownTour.index === TOUR_STEPS.length - 1}
+          onNext={() => {
+            showNextTourStep(shownTour.index);
+          }}
+          onSkip={finishTour}
+          stepCount={TOUR_STEPS.length}
+          text={shownTour.step.text}
         />
       )}
     </div>

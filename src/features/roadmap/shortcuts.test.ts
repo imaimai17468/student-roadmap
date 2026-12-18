@@ -6,6 +6,22 @@ describe(shortcutFor, () => {
   it.each<readonly [string, string, boolean, boolean, Surface, Shortcut]>([
     ["a modifier is held", "0", false, true, "map", { kind: "none" }],
     [
+      "Escape is pressed while the tour is open",
+      "Escape",
+      false,
+      false,
+      "tour",
+      { kind: "none" },
+    ],
+    [
+      "a map key is pressed while the tour is open",
+      "0",
+      false,
+      false,
+      "tour",
+      { kind: "none" },
+    ],
+    [
       "Escape is pressed while typing",
       "Escape",
       true,

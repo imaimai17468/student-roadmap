@@ -17,18 +17,15 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should open every track with one lesson titled after the track when the heads are listed", () => {
+  it("should open every track with one lesson when the heads are listed", () => {
     expect(
       TRACKS.filter((track) => track.id !== "start").map((track) =>
         NODES.filter((node) => node.track === track.id && node.tier === 1).map(
-          (node) =>
-            `${node.mode.kind} ${node.title} ${node.summary.includes(`「${track.label}」`)}`
+          (node) => node.mode.kind
         )
       )
     ).toStrictEqual(
-      TRACKS.filter((track) => track.id !== "start").map((track) => [
-        `dialog ${track.label} true`,
-      ])
+      TRACKS.filter((track) => track.id !== "start").map(() => ["dialog"])
     );
   });
 

@@ -1,4 +1,5 @@
 import { Option } from "effect";
+import { createChangeListeners } from "./change-listeners.ts";
 import type { Progress, Status } from "./progress.ts";
 import {
   decodeProgress,
@@ -46,7 +47,7 @@ export const createProgressStore = (
   const write = Option.liftThrowable((text: string) => {
     storage.setItem(PROGRESS_STORAGE_KEY, text);
   });
-  const changes = new EventTarget();
+  const changes = createChangeListeners(PROGRESS_STORAGE_KEY);
   const state: StoreState = {
     current: EMPTY_PROGRESS,
     saved: Option.none(),
@@ -65,15 +66,8 @@ export const createProgressStore = (
   const setStatus = (id: string, status: Status): void => {
     state.current = withStatus(getSnapshot(), id, status);
     write(encodeProgress(state.current));
-    changes.dispatchEvent(new Event(PROGRESS_STORAGE_KEY));
+    changes.notify();
   };
 
-  const subscribe = (listener: () => void): (() => void) => {
-    changes.addEventListener(PROGRESS_STORAGE_KEY, listener);
-    return () => {
-      changes.removeEventListener(PROGRESS_STORAGE_KEY, listener);
-    };
-  };
-
-  return { getSnapshot, setStatus, subscribe };
+  return { getSnapshot, setStatus, subscribe: changes.subscribe };
 };

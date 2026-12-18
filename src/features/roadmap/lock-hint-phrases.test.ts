@@ -1,31 +1,50 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { Tier } from "./graph.ts";
+import type { TrackId } from "./graph.ts";
 import { blockerPhrases } from "./lock-hint-phrases.ts";
 
 describe(blockerPhrases, () => {
   const nodes = new Map([
-    ["start", { tier: 0, title: "はじめに" }],
-    ["a", { tier: 2, title: "小さく作る" }],
-    ["b", { tier: 3, title: "話しかける" }],
-    ["head", { tier: 1, title: "技術・専門性" }],
-  ] satisfies [string, { tier: Tier; title: string }][]);
+    ["start", { title: "はじめに", track: "start" }],
+    ["a", { title: "小さく作る", track: "expertise" }],
+    ["b", { title: "話しかける", track: "collaboration" }],
+    ["head", { title: "対人・協働能力", track: "collaboration" }],
+    ["named", { title: "志向の見方", track: "expertise" }],
+  ] satisfies [string, { title: string; track: TrackId }][]);
+  const trackLabels = new Map<TrackId, string>([
+    ["start", "スタート"],
+    ["expertise", "技術・専門性"],
+    ["collaboration", "対人・協働能力"],
+  ]);
 
   it("should name nothing when the item is open", () => {
-    expect(blockerPhrases({ kind: "open" }, nodes)).toStrictEqual([]);
+    expect(blockerPhrases({ kind: "open" }, nodes, trackLabels)).toStrictEqual(
+      []
+    );
   });
 
   it("should name each blocker in brackets and skip an unknown id when the item is locked", () => {
     expect(
       blockerPhrases(
         { blockers: ["start", "a", "gone", "b"], kind: "locked" },
-        nodes
+        nodes,
+        trackLabels
       )
     ).toStrictEqual(["「はじめに」", "「小さく作る」", "「話しかける」"]);
   });
 
-  it("should name a track's head as that track's 「はじめに」 when the head blocks the item", () => {
+  it("should name an item titled after its track as that track's 「はじめに」 when it blocks the item", () => {
     expect(
-      blockerPhrases({ blockers: ["head"], kind: "locked" }, nodes)
-    ).toStrictEqual(["「技術・専門性」の「はじめに」"]);
+      blockerPhrases({ blockers: ["head"], kind: "locked" }, nodes, trackLabels)
+    ).toStrictEqual(["「対人・協働能力」の「はじめに」"]);
+  });
+
+  it("should name a track's opening lesson by its own title when that title is not the track's name", () => {
+    expect(
+      blockerPhrases(
+        { blockers: ["named"], kind: "locked" },
+        nodes,
+        trackLabels
+      )
+    ).toStrictEqual(["「志向の見方」"]);
   });
 });

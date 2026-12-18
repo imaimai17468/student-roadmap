@@ -2,7 +2,9 @@ import { describe, expect, it } from "vite-plus/test";
 import type {
   Category,
   CategorySector,
+  NodeMode,
   NodeRole,
+  PlacedEdge,
   Point,
   RoadmapEdge,
   RoadmapNode,
@@ -10,12 +12,14 @@ import type {
   Track,
 } from "./graph.ts";
 import {
+  drawnEdgesOf,
   edgePath,
   labelLines,
   layoutGraph,
   nodeRoleOf,
   previousOf,
   sectorPath,
+  touchesItem,
 } from "./graph.ts";
 import {
   CATEGORY_GAP,
@@ -24,7 +28,6 @@ import {
   RING_RADII,
   SECTOR_RADII,
   SEPARATION_BOX,
-  SIBLING_GAP,
 } from "./map.tuning.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
@@ -55,8 +58,12 @@ const categories: readonly Category[] = [
   { id: "society", label: "社会接続" },
 ];
 
-/** Where a sibling one step along tier 2 lands, across and aside from its track's direction. */
-const siblingAngle = SIBLING_GAP / RING_RADII[2];
+/**
+ * Where the first of three siblings on tier 2 with nothing before them lands,
+ * across and aside from its track's direction: each takes a third of the
+ * track's half of the ring, less the gaps between the two categories.
+ */
+const siblingAngle = (Math.PI - CATEGORY_GAP) / 3;
 const siblingAcross = Math.round(RING_RADII[2] * Math.cos(siblingAngle));
 const siblingAside = Math.round(RING_RADII[2] * Math.sin(siblingAngle));
 
@@ -65,11 +72,84 @@ const overlaps = (left: Point, right: Point): boolean =>
   Math.abs(left.x - right.x) < SEPARATION_BOX.width - 0.5 &&
   Math.abs(left.y - right.y) < SEPARATION_BOX.height - 0.5;
 
-const positions = (nodes: readonly RoadmapNode[]): readonly Point[] =>
-  layoutGraph(nodes, [], tracks, categories).nodes.map(({ x, y }) => ({
+const positions = (
+  nodes: readonly RoadmapNode[],
+  edges: readonly RoadmapEdge[] = []
+): readonly Point[] =>
+  layoutGraph(nodes, edges, tracks, categories).nodes.map(({ x, y }) => ({
     x: Math.round(x) + 0,
     y: Math.round(y) + 0,
   }));
+
+/**
+ * The part of a line, as fractions of its length from 0 to 1, whose position
+ * along one axis lies between `min` and `max`.
+ */
+const axisRange = (
+  start: number,
+  delta: number,
+  min: number,
+  max: number
+): readonly [number, number] => {
+  if (delta === 0) {
+    if (start < min || start > max) {
+      return [1, 0];
+    }
+    return [0, 1];
+  }
+  const first = (min - start) / delta;
+  const second = (max - start) / delta;
+  return [Math.min(first, second), Math.max(first, second)];
+};
+
+/**
+ * Whether the straight line from `from` to `to` passes through the box of a
+ * node at `center`: some part of it lies inside the box on both axes at once.
+ */
+const crossesBox = (from: Point, to: Point, center: Point): boolean => {
+  const halfWidth = NODE_SIZE.width / 2;
+  const halfHeight = NODE_SIZE.height / 2;
+  const [xLow, xHigh] = axisRange(
+    from.x,
+    to.x - from.x,
+    center.x - halfWidth,
+    center.x + halfWidth
+  );
+  const [yLow, yHigh] = axisRange(
+    from.y,
+    to.y - from.y,
+    center.y - halfHeight,
+    center.y + halfHeight
+  );
+  return Math.max(0, xLow, yLow) <= Math.min(1, xHigh, yHigh);
+};
+
+/** An angle to six places, with a negative zero read as zero. */
+const roundedAngle = (angle: number): number =>
+  Math.round(angle * 1e6) / 1e6 + 0;
+
+const lead = (start: string, end: string): RoadmapEdge => ({
+  from: start,
+  kind: "next",
+  to: end,
+});
+
+const comb = (
+  id: string,
+  tier: RoadmapNode["tier"],
+  track: RoadmapNode["track"] = "network"
+): RoadmapNode => ({ ...node(id, track, tier), branches: "comb" });
+
+/** The angle of each node around the hub, by id, as `layoutGraph` lays them out on `tracks`. */
+const anglesOf = (
+  nodes: readonly RoadmapNode[],
+  edges: readonly RoadmapEdge[]
+) =>
+  new Map(
+    layoutGraph(nodes, edges, tracks, categories).nodes.map(
+      ({ node: placed, x, y }) => [placed.id, roundedAngle(Math.atan2(y, x))]
+    )
+  );
 
 const overlappingPairs = (points: readonly Point[]) =>
   points.flatMap((left, index) =>
@@ -80,12 +160,12 @@ const overlappingPairs = (points: readonly Point[]) =>
   );
 
 describe(layoutGraph, () => {
-  it("should place the hub at the origin and the first track in the half clockwise of the top when both are laid out", () => {
+  it("should place the hub at the origin and centre the first track on the top when both are laid out", () => {
     expect(
       positions([node("hub", "start", 0), node("a", "network", 1)])
     ).toStrictEqual([
       { x: 0, y: 0 },
-      { x: RING_RADII[1], y: 0 },
+      { x: 0, y: -RING_RADII[1] },
     ]);
   });
 
@@ -93,18 +173,149 @@ describe(layoutGraph, () => {
     expect(
       positions([node("a", "network", 1), node("b", "expertise", 1)])
     ).toStrictEqual([
-      { x: RING_RADII[1], y: 0 },
-      { x: -RING_RADII[1], y: 0 },
+      { x: 0, y: -RING_RADII[1] },
+      { x: 0, y: RING_RADII[1] },
     ]);
   });
 
   it("should place a node further out when its tier is later", () => {
     expect(
-      positions([node("a", "network", 1), node("b", "network", 3)])
+      positions(
+        [node("a", "network", 1), node("b", "network", 3)],
+        [{ from: "a", kind: "next", to: "b" }]
+      )
     ).toStrictEqual([
-      { x: RING_RADII[1], y: 0 },
-      { x: RING_RADII[3], y: 0 },
+      { x: 0, y: -RING_RADII[1] },
+      { x: 0, y: -RING_RADII[3] },
     ]);
+  });
+
+  it("should give a track a share of the ring in proportion to its weight when one weighs more", () => {
+    const [heavy, light] = layoutGraph(
+      [node("a", "network", 1), node("b", "expertise", 1)],
+      [],
+      [
+        { category: "society", id: "network", label: "人脈", weight: 3 },
+        { category: "ability", id: "expertise", label: "技術" },
+      ],
+      categories
+    ).nodes.map(({ x, y }) => roundedAngle(Math.atan2(y, x)));
+    const share = (2 * Math.PI - 2 * CATEGORY_GAP) / 4;
+    expect([heavy, light]).toStrictEqual(
+      [-Math.PI / 2, -Math.PI / 2 + 2 * share + CATEGORY_GAP].map(roundedAngle)
+    );
+  });
+
+  it("should split a node's angle among its branches in proportion to the branches each leads on to when they branch unevenly", () => {
+    const angles = layoutGraph(
+      [
+        node("a", "network", 1),
+        node("b", "network", 2),
+        node("c", "network", 2),
+        node("d", "network", 3),
+        node("e", "network", 4),
+        node("f", "network", 3),
+        node("g", "network", 4),
+      ],
+      [
+        { from: "a", kind: "next", to: "b" },
+        { from: "a", kind: "next", to: "c" },
+        { from: "b", kind: "next", to: "d" },
+        { from: "b", kind: "next", to: "e" },
+        { from: "b", kind: "next", to: "f" },
+        { from: "c", kind: "next", to: "g" },
+      ],
+      tracks,
+      categories
+    ).nodes.map(({ x, y }) => roundedAngle(Math.atan2(y, x)));
+    const width = Math.PI - CATEGORY_GAP;
+    const from = -Math.PI / 2 - width / 2;
+    expect(angles).toStrictEqual(
+      [
+        -Math.PI / 2,
+        from + (3 / 8) * width,
+        from + (7 / 8) * width,
+        ...[1, 3, 5].map((eighth) => from + (eighth / 8) * width),
+        from + (7 / 8) * width,
+      ].map(roundedAngle)
+    );
+  });
+
+  it("should place a node that two branches lead to between them when the branches meet again", () => {
+    expect(
+      positions(
+        [
+          node("a", "network", 1),
+          node("b", "network", 2),
+          node("c", "network", 2),
+          node("d", "network", 3),
+        ],
+        [
+          { from: "a", kind: "next", to: "b" },
+          { from: "a", kind: "next", to: "c" },
+          { from: "b", kind: "next", to: "d" },
+          { from: "c", kind: "next", to: "d" },
+        ]
+      ).at(-1)
+    ).toStrictEqual({ x: 0, y: -RING_RADII[3] });
+  });
+
+  it("should give a comb that leads nowhere the room of a lone item when it is laid out", () => {
+    const { nodes } = layoutGraph(
+      [node("r", "network", 1), comb("c", 2)],
+      [lead("r", "c")],
+      tracks,
+      categories
+    );
+    expect(nodes.map(({ x, y }) => Number.isFinite(x + y))).toStrictEqual([
+      true,
+      true,
+    ]);
+  });
+
+  it("should draw every branch straight and start every trunk at its item's centre when the real roadmap is laid out", () => {
+    const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
+    const centreOf = new Map(
+      layout.nodes.map(({ node: placed, x, y }) => [placed.id, { x, y }])
+    );
+    expect({
+      bent: layout.edges
+        .filter((edge) => edge.part === "branch")
+        .filter(
+          (edge) =>
+            Math.min(
+              Math.abs(edge.to.x - edge.from.x),
+              Math.abs(edge.to.y - edge.from.y)
+            ) >= 0.01
+        )
+        .map((edge) => edge.id),
+      offCentre: layout.edges
+        .filter((edge) => edge.part === "trunk")
+        .filter(
+          (edge) =>
+            Math.hypot(
+              edge.from.x - (centreOf.get(edge.sourceId)?.x ?? Number.NaN),
+              edge.from.y - (centreOf.get(edge.sourceId)?.y ?? Number.NaN)
+            ) >= 0.01
+        )
+        .map((edge) => edge.id),
+    }).toStrictEqual({ bent: [], offCentre: [] });
+  });
+
+  it("should run no line across a box it does not join when the real roadmap is laid out", () => {
+    const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
+    expect(
+      drawnEdgesOf(layout.edges).flatMap((edge) =>
+        layout.nodes
+          .filter(
+            ({ node: crossed }) =>
+              // A trunk runs on into the items hung on it, which it joins.
+              ![edge.sourceId, ...edge.targetIds].includes(crossed.id)
+          )
+          .filter((box) => crossesBox(edge.from, edge.to, box))
+          .map(({ node: crossed }) => `${edge.id} ${crossed.id}`)
+      )
+    ).toStrictEqual([]);
   });
 
   it("should leave no two boxes overlapping when the real roadmap is laid out", () => {
@@ -121,9 +332,9 @@ describe(layoutGraph, () => {
         node("c", "expertise", 2),
       ])
     ).toStrictEqual([
-      { x: -siblingAcross, y: siblingAside },
-      { x: -RING_RADII[2], y: 0 },
-      { x: -siblingAcross, y: -siblingAside },
+      { x: siblingAside, y: siblingAcross },
+      { x: 0, y: RING_RADII[2] },
+      { x: -siblingAside, y: siblingAcross },
     ]);
   });
 
@@ -161,12 +372,13 @@ describe(layoutGraph, () => {
       }))
     ).toStrictEqual([
       {
-        from: { x: RING_RADII[1], y: 0 },
+        from: { x: 0, y: -RING_RADII[1] },
         id: "a->b",
         kind: "next",
+        part: "line",
         sourceId: "a",
-        targetId: "b",
-        to: { x: -RING_RADII[1], y: 0 },
+        targetIds: ["b"],
+        to: { x: 0, y: RING_RADII[1] },
       },
     ]);
   });
@@ -191,10 +403,10 @@ describe(layoutGraph, () => {
       x: Math.round(bounds.x),
       y: Math.round(bounds.y),
     }).toStrictEqual({
-      height: 2 * siblingAside + 2 * halfHeight,
-      width: RING_RADII[1] + RING_RADII[2] + 2 * halfWidth,
-      x: -RING_RADII[2] - halfWidth,
-      y: -siblingAside - halfHeight,
+      height: RING_RADII[1] + RING_RADII[2] + 2 * halfHeight,
+      width: 2 * siblingAside + 2 * halfWidth,
+      x: -siblingAside - halfWidth,
+      y: -RING_RADII[1] - halfHeight,
     });
   });
 
@@ -206,19 +418,18 @@ describe(layoutGraph, () => {
       categories
     );
     const outer = RING_RADII[3] + SECTOR_RADII.beyondOutermost;
-    const halfWidth =
-      2 * CATEGORY_LABEL.fontSize * (1 + CATEGORY_LABEL.letterSpacing);
+    const halfHeight = CATEGORY_LABEL.fontSize / 2;
     expect({
       labelAt: sectors.map(({ labelAt }) => ({
-        x: Math.round(labelAt.x),
-        y: Math.round(labelAt.y) + 0,
+        x: Math.round(labelAt.x) + 0,
+        y: Math.round(labelAt.y),
       })),
-      right: Math.round(bounds.x + bounds.width),
+      top: Math.round(bounds.y),
     }).toStrictEqual({
       labelAt: [
-        { x: Math.round(outer + CATEGORY_LABEL.offset + halfWidth), y: 0 },
+        { x: 0, y: Math.round(-(outer + CATEGORY_LABEL.offset + halfHeight)) },
       ],
-      right: Math.round(outer + CATEGORY_LABEL.offset + 2 * halfWidth + 40),
+      top: Math.round(-(outer + CATEGORY_LABEL.offset + 2 * halfHeight + 40)),
     });
   });
 
@@ -242,19 +453,19 @@ describe(layoutGraph, () => {
     ).toStrictEqual([
       {
         category: "ability",
-        from: (quarter + CATEGORY_GAP / 2).toFixed(6),
+        from: (CATEGORY_GAP / 2).toFixed(6),
         inner: SECTOR_RADII.inner,
         label: "能力形成",
         outer: RING_RADII[2] + SECTOR_RADII.beyondOutermost,
-        to: (3 * quarter - CATEGORY_GAP / 2).toFixed(6),
+        to: (2 * quarter - CATEGORY_GAP / 2).toFixed(6),
       },
       {
         category: "society",
-        from: (-quarter + CATEGORY_GAP / 2).toFixed(6),
+        from: (-2 * quarter + CATEGORY_GAP / 2).toFixed(6),
         inner: SECTOR_RADII.inner,
         label: "社会接続",
         outer: RING_RADII[3] + SECTOR_RADII.beyondOutermost,
-        to: (quarter - CATEGORY_GAP / 2).toFixed(6),
+        to: (-CATEGORY_GAP / 2).toFixed(6),
       },
     ]);
   });
@@ -280,10 +491,10 @@ describe(layoutGraph, () => {
           { category: "society", id: "expertise", label: "技術・専門性" },
         ],
         categories
-      ).nodes.map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) + 0 }))
+      ).nodes.map(({ x, y }) => ({ x: Math.round(x) + 0, y: Math.round(y) }))
     ).toStrictEqual([
-      { x: RING_RADII[1], y: 0 },
-      { x: -RING_RADII[1], y: 0 },
+      { x: 0, y: -RING_RADII[1] },
+      { x: 0, y: RING_RADII[1] },
     ]);
   });
 });
@@ -313,10 +524,36 @@ describe("layoutGraph's sectors", () => {
       outer: society?.outer,
       to: society?.to.toFixed(6),
     }).toStrictEqual({
-      from: (-Math.PI / 2 + CATEGORY_GAP / 2).toFixed(6),
+      from: (-Math.PI / 2 - share / 2).toFixed(6),
       outer: RING_RADII[3] + SECTOR_RADII.beyondOutermost,
-      to: (-Math.PI / 2 + CATEGORY_GAP / 2 + 2 * share).toFixed(6),
+      to: (-Math.PI / 2 + (3 * share) / 2).toFixed(6),
     });
+  });
+
+  it("should step each track's part of the outer edge out past its own outermost ring when the tracks reach out differently", () => {
+    const society = layoutGraph(
+      [node("a", "network", 1), node("b", "career", 3)],
+      [],
+      twoInOne,
+      categories
+    ).sectors.find((sector) => sector.category === "society");
+    expect(society?.steps.map((step) => step.outer)).toStrictEqual([
+      RING_RADII[1] + SECTOR_RADII.beyondOutermost,
+      RING_RADII[3] + SECTOR_RADII.beyondOutermost,
+    ]);
+  });
+
+  it("should reach a track with no node out as far as the sector's outermost one when its category holds nodes elsewhere", () => {
+    const society = layoutGraph(
+      [node("b", "career", 3)],
+      [],
+      twoInOne,
+      categories
+    ).sectors.find((sector) => sector.category === "society");
+    expect(society?.steps.map((step) => step.outer)).toStrictEqual([
+      RING_RADII[3] + SECTOR_RADII.beyondOutermost,
+      RING_RADII[3] + SECTOR_RADII.beyondOutermost,
+    ]);
   });
 
   it("should reach the bounds to the ends of the sector's outer arc when the arc is the outermost part", () => {
@@ -329,17 +566,17 @@ describe("layoutGraph's sectors", () => {
     const outer = RING_RADII[3] + SECTOR_RADII.beyondOutermost;
     const end = Math.cos(CATEGORY_GAP / 2) * outer;
     expect({
-      height: Math.round(bounds.height),
+      bottom: Math.round(bounds.y + bounds.height),
+      width: Math.round(bounds.width),
       x: Math.round(bounds.x),
-      y: Math.round(bounds.y),
     }).toStrictEqual({
-      height: Math.round(2 * end + 80),
-      x: Math.round(Math.sin(CATEGORY_GAP / 2) * outer - 40),
-      y: Math.round(-end - 40),
+      bottom: Math.round(-Math.sin(CATEGORY_GAP / 2) * outer + 40),
+      width: Math.round(2 * end + 80),
+      x: Math.round(-end - 40),
     });
   });
 
-  it("should set the name below a sector centred on the bottom and hold it in the bounds when one category takes the whole ring", () => {
+  it("should set the name above a sector centred on the top and hold it in the bounds when one category takes the whole ring", () => {
     const { bounds, sectors } = layoutGraph(
       [node("a", "network", 1)],
       [],
@@ -350,16 +587,20 @@ describe("layoutGraph's sectors", () => {
       categories
     );
     const outer = RING_RADII[1] + SECTOR_RADII.beyondOutermost;
-    const labelY = outer + CATEGORY_LABEL.offset + CATEGORY_LABEL.fontSize / 2;
+    const labelY = -(
+      outer +
+      CATEGORY_LABEL.offset +
+      CATEGORY_LABEL.fontSize / 2
+    );
     expect({
-      bottom: Math.round(bounds.y + bounds.height),
       labelAt: sectors.map(({ labelAt }) => ({
         x: Math.round(labelAt.x) + 0,
         y: Math.round(labelAt.y),
       })),
+      top: Math.round(bounds.y),
     }).toStrictEqual({
-      bottom: Math.round(labelY + CATEGORY_LABEL.fontSize / 2 + 40),
       labelAt: [{ x: 0, y: Math.round(labelY) }],
+      top: Math.round(labelY - CATEGORY_LABEL.fontSize / 2 - 40),
     });
   });
 });
@@ -372,6 +613,7 @@ describe(sectorPath, () => {
     label: "能力形成",
     labelAt: { x: 0, y: 0 },
     outer: 200,
+    steps: [{ from: 0, outer: 200, to: Math.PI / 2 }],
     to: Math.PI / 2,
   } satisfies CategorySector;
 
@@ -382,23 +624,49 @@ describe(sectorPath, () => {
   });
 
   it("should turn through the far side of the ring so the path still closes on itself when the sector takes the whole ring", () => {
-    expect(sectorPath({ ...sector, to: 2 * Math.PI })).toBe(
+    expect(
+      sectorPath({
+        ...sector,
+        steps: [{ from: 0, outer: 200, to: 2 * Math.PI }],
+        to: 2 * Math.PI,
+      })
+    ).toBe(
       "M 200.0 0.0 A 200 200 0 0 1 -200.0 0.0 A 200 200 0 0 1 200.0 -0.0 L 100.0 -0.0 A 100 100 0 0 0 -100.0 0.0 A 100 100 0 0 0 100.0 0.0 Z"
+    );
+  });
+
+  it("should step out along a straight line to the next track's edge when two tracks reach out differently", () => {
+    expect(
+      sectorPath({
+        ...sector,
+        steps: [
+          { from: 0, outer: 200, to: Math.PI / 4 },
+          { from: Math.PI / 4, outer: 300, to: Math.PI / 2 },
+        ],
+      })
+    ).toBe(
+      "M 200.0 0.0 A 200 200 0 0 1 184.8 76.5 A 200 200 0 0 1 141.4 141.4 L 212.1 212.1 A 300 300 0 0 1 114.8 277.2 A 300 300 0 0 1 0.0 300.0 L 0.0 100.0 A 100 100 0 0 0 70.7 70.7 A 100 100 0 0 0 100.0 0.0 Z"
     );
   });
 });
 
 describe(nodeRoleOf, () => {
+  const lesson = { kind: "dialog", lines: ["一言"] } satisfies NodeMode;
+  const progress = { kind: "progress" } satisfies NodeMode;
+
   it.each([
-    [0, "hub"],
-    [1, "head"],
-    [2, "step"],
-    [3, "step"],
-    [4, "step"],
-  ] satisfies readonly (readonly [Tier, NodeRole])[])(
-    "should call a node of tier %i a %s when its role is read",
-    (tier, role) => {
-      expect(nodeRoleOf(tier)).toBe(role);
+    [0, lesson, "hub"],
+    [1, lesson, "lesson"],
+    [2, lesson, "lesson"],
+    [3, lesson, "lesson"],
+    [4, lesson, "lesson"],
+    [5, lesson, "lesson"],
+    [2, progress, "step"],
+    [5, progress, "step"],
+  ] satisfies readonly (readonly [Tier, NodeMode, NodeRole])[])(
+    "should call a node of tier %i that is a %o a %s when its role is read",
+    (tier, mode, role) => {
+      expect(nodeRoleOf({ mode, tier })).toBe(role);
     }
   );
 });
@@ -409,8 +677,9 @@ describe(edgePath, () => {
       from: { x: 10, y: 20 },
       id: "a->b",
       kind: "next",
+      part: "line",
       sourceId: "a",
-      targetId: "b",
+      targetIds: ["b"],
       to: { x: 310, y: -80 },
     });
     expect([
@@ -448,9 +717,9 @@ describe(labelLines, () => {
     ],
     [
       "a break after に splits the title early",
-      "あにいうえお",
+      "山にいうえお",
       5,
-      ["あに", "いうえお"],
+      ["山に", "いうえお"],
     ],
     [
       "a break after で splits the title early",
@@ -532,6 +801,42 @@ describe(labelLines, () => {
       ["あをいうえ", "おかきく"],
     ],
     [
+      "a break after a space splits a Latin title, its letters counted at about half width",
+      "Infrastructure as Code",
+      10,
+      ["Infrastructure", "as Code"],
+    ],
+    [
+      "a Latin title within the limit at half width keeps one line",
+      "abcdefghijklmnop",
+      10,
+      ["abcdefghijklmnop"],
+    ],
+    [
+      "a word with no break is cut where half its width lies before the cut",
+      "オペレーティングシステム",
+      10,
+      ["オペレーティ", "ングシステム"],
+    ],
+    [
+      "a title with no particle breaks between two words",
+      "プログラミング言語理論",
+      10,
+      ["プログラミング", "言語理論"],
+    ],
+    [
+      "a word with no break is cut one character earlier where its second line would start with a long vowel mark",
+      "コンピュータアーキテクチャ",
+      10,
+      ["コンピュータ", "アーキテクチャ"],
+    ],
+    [
+      "a particle inside a longer word is not broken after",
+      "GitHub Actionsによる自動化",
+      10,
+      ["GitHub Actions", "による自動化"],
+    ],
+    [
       "an odd-length title without a break is cut past the middle",
       "あいうえおかき",
       5,
@@ -539,5 +844,511 @@ describe(labelLines, () => {
     ],
   ])("%s", (_label, title, maxChars, lines) => {
     expect(labelLines(title, maxChars)).toStrictEqual(lines);
+  });
+});
+
+describe("layoutGraph's combs", () => {
+  const layout = layoutGraph(
+    [
+      comb("p", 1),
+      node("a", "network", 2),
+      node("b", "network", 2),
+      comb("g", 2),
+      node("l", "network", 3),
+    ],
+    [
+      { from: "p", kind: "next", to: "a" },
+      { from: "p", kind: "next", to: "b" },
+      { from: "p", kind: "next", to: "g" },
+      { from: "g", kind: "next", to: "l" },
+    ],
+    tracks,
+    categories
+  );
+  const row = SEPARATION_BOX.height;
+  const across = SEPARATION_BOX.width / 2;
+  const top = -RING_RADII[1];
+
+  it("should hang a comb's items beside its trunk and carry the trunk on through an item with a comb of its own when a node hangs its items on a comb", () => {
+    expect(
+      layout.nodes.map(({ node: placed, x, y }) => ({
+        id: placed.id,
+        x: Math.round(x) + 0,
+        y: Math.round(y),
+      }))
+    ).toStrictEqual([
+      { id: "p", x: 0, y: top },
+      { id: "a", x: -across, y: top - row },
+      { id: "b", x: across, y: top - row },
+      { id: "g", x: 0, y: top - 2 * row },
+      { id: "l", x: -across, y: top - 3 * row },
+    ]);
+  });
+
+  it("should draw one trunk per comb and a branch to each item beside it, leaving the line along the trunk undrawn, when a node hangs its items on a comb", () => {
+    expect(
+      layout.edges.map(({ from, id, kind, part, targetIds, to }) => ({
+        from: { x: Math.round(from.x) + 0, y: Math.round(from.y) },
+        id,
+        kind,
+        part,
+        targetIds,
+        to: { x: Math.round(to.x) + 0, y: Math.round(to.y) },
+      }))
+    ).toStrictEqual([
+      {
+        from: { x: 0, y: top },
+        id: "p->trunk",
+        kind: "next",
+        part: "trunk",
+        targetIds: ["a", "b", "g"],
+        to: { x: 0, y: top - 2 * row },
+      },
+      {
+        from: { x: 0, y: top - 2 * row },
+        id: "g->trunk",
+        kind: "next",
+        part: "trunk",
+        targetIds: ["l"],
+        to: { x: 0, y: top - 3 * row },
+      },
+      {
+        from: { x: 0, y: top - row },
+        id: "p->a",
+        kind: "next",
+        part: "branch",
+        targetIds: ["a"],
+        to: { x: -across, y: top - row },
+      },
+      {
+        from: { x: 0, y: top - row },
+        id: "p->b",
+        kind: "next",
+        part: "branch",
+        targetIds: ["b"],
+        to: { x: across, y: top - row },
+      },
+      {
+        from: { x: 0, y: top },
+        id: "p->g",
+        kind: "next",
+        part: "along",
+        targetIds: ["g"],
+        to: { x: 0, y: top - 2 * row },
+      },
+      {
+        from: { x: 0, y: top - 3 * row },
+        id: "g->l",
+        kind: "next",
+        part: "branch",
+        targetIds: ["l"],
+        to: { x: -across, y: top - 3 * row },
+      },
+    ]);
+  });
+
+  it("should leave out of the drawing only the lines a trunk already draws when the lines are drawn", () => {
+    expect(drawnEdgesOf(layout.edges).map((edge) => edge.id)).toStrictEqual([
+      "p->trunk",
+      "g->trunk",
+      "p->a",
+      "p->b",
+      "g->l",
+    ]);
+  });
+});
+
+describe(touchesItem, () => {
+  const line: PlacedEdge = {
+    from: { x: 0, y: 0 },
+    id: "a->b",
+    kind: "next",
+    part: "line",
+    sourceId: "a",
+    targetIds: ["b"],
+    to: { x: 1, y: 1 },
+  };
+
+  it.each([
+    ["a line touches the item it leaves", line, "a", true],
+    ["a line touches the item it reaches", line, "b", true],
+    ["a line does not touch another item", line, "c", false],
+    [
+      "a trunk touches the item it leaves",
+      { ...line, part: "trunk" },
+      "a",
+      true,
+    ],
+    [
+      "a trunk touches every item hung on it",
+      { ...line, part: "trunk", targetIds: ["b", "c"] },
+      "c",
+      true,
+    ],
+  ] satisfies readonly (readonly [string, PlacedEdge, string, boolean])[])(
+    "should find that %s when an item is selected",
+    (_label, edge, id, touches) => {
+      expect(touchesItem(edge, id)).toBe(touches);
+    }
+  );
+});
+
+describe("layoutGraph's shares and siblings", () => {
+  const width = Math.PI - CATEGORY_GAP;
+  const from = -Math.PI / 2 - width / 2;
+
+  it("should give a comb only as much room around the hub as its two columns take when it sits beside a single item", () => {
+    const angles = anglesOf(
+      [
+        node("r", "network", 1),
+        { ...node("p", "network", 2), branches: "comb" },
+        node("q", "network", 2),
+        node("x", "network", 3),
+        node("y", "network", 3),
+        node("z", "network", 3),
+      ],
+      [
+        lead("r", "p"),
+        lead("r", "q"),
+        lead("p", "x"),
+        lead("p", "y"),
+        lead("p", "z"),
+      ]
+    );
+    expect([angles.get("p"), angles.get("q")]).toStrictEqual(
+      [from + width / 3, from + (5 * width) / 6].map(roundedAngle)
+    );
+  });
+
+  it("should treat items listed in any order with the same items before them as one group of siblings when their lines are listed differently", () => {
+    const angles = anglesOf(
+      [
+        node("a", "network", 1),
+        node("b", "network", 2),
+        node("c", "network", 2),
+        node("d", "network", 3),
+        node("e", "network", 3),
+      ],
+      [
+        lead("a", "b"),
+        lead("a", "c"),
+        lead("b", "d"),
+        lead("c", "d"),
+        lead("c", "e"),
+        lead("b", "e"),
+      ]
+    );
+    expect([angles.get("d"), angles.get("e")]).toStrictEqual(
+      [from + width / 4, from + (3 * width) / 4].map(roundedAngle)
+    );
+  });
+
+  it("should keep an item reached from fewer items apart from one reached from more when one set holds the other", () => {
+    const angles = anglesOf(
+      [
+        node("r", "network", 1),
+        node("a", "network", 2),
+        node("b", "network", 2),
+        node("x", "network", 3),
+        node("y", "network", 3),
+      ],
+      [
+        lead("r", "a"),
+        lead("r", "b"),
+        lead("a", "y"),
+        lead("a", "x"),
+        lead("b", "x"),
+      ]
+    );
+    expect([angles.get("y"), angles.get("x")]).toStrictEqual(
+      [from + width / 3, from + width / 2].map(roundedAngle)
+    );
+  });
+
+  it("should place an item within the angle of the item before it when the items are listed outermost first", () => {
+    const angles = anglesOf(
+      [
+        node("d", "network", 3),
+        node("c", "network", 2),
+        node("b", "network", 2),
+        node("a", "network", 1),
+      ],
+      [lead("a", "b"), lead("a", "c"), lead("b", "d")]
+    );
+    expect(angles.get("d")).toBe(angles.get("b"));
+  });
+});
+
+const positionsOf = (
+  nodes: readonly RoadmapNode[],
+  edges: readonly RoadmapEdge[]
+) =>
+  new Map(
+    layoutGraph(nodes, edges, tracks, categories).nodes.map(
+      ({ node: placed, x, y }) => [
+        placed.id,
+        { x: Math.round(x) + 0, y: Math.round(y) },
+      ]
+    )
+  );
+
+const fillers = (owner: string) =>
+  Array.from({ length: 5 }, (_, index) => `${owner}${index}`);
+
+// Two combs between two items that each lead to five, which squeeze the
+// combs into a narrow share of the track's angle at its middle.
+const crowded = (track: RoadmapNode["track"]) => {
+  const spread = (owner: string) =>
+    fillers(owner).map((filler) => lead(owner, filler));
+  return {
+    edges: [
+      lead("r", "s"),
+      lead("r", "p"),
+      lead("r", "q"),
+      lead("r", "t"),
+      lead("p", "p1"),
+      lead("p", "p2"),
+      lead("q", "q1"),
+      lead("q", "q2"),
+      ...spread("s"),
+      ...spread("t"),
+    ],
+    nodes: [
+      node("r", track, 1),
+      node("s", track, 2),
+      comb("p", 2, track),
+      comb("q", 2, track),
+      node("t", track, 2),
+      ...["p1", "p2", "q1", "q2"].map((item) => node(item, track, 3)),
+      ...[...fillers("s"), ...fillers("t")].map((filler) =>
+        node(filler, track, 3)
+      ),
+    ],
+  };
+};
+
+const layoutOf = (
+  nodes: readonly RoadmapNode[],
+  edges: readonly RoadmapEdge[],
+  on: readonly Track[]
+) => {
+  const layout = layoutGraph(nodes, edges, on, categories);
+  const at = new Map(
+    layout.nodes.map(({ node: placed, x, y }) => [placed.id, { x, y }])
+  );
+  // Where each branch off `owner`'s trunk leaves it, from where the trunk
+  // starts, so a comb moved as one keeps its branches on its trunk.
+  const bends = (owner: string) =>
+    layout.edges
+      .filter((edge) => edge.sourceId === owner && edge.part === "branch")
+      .flatMap(({ from }) =>
+        layout.edges
+          .filter((edge) => edge.sourceId === owner && edge.part === "trunk")
+          .map((trunk) => ({
+            x: Math.round(from.x - trunk.from.x) + 0,
+            y: Math.round(from.y - trunk.from.y) + 0,
+          }))
+      );
+  return { at, bends };
+};
+
+describe("layoutGraph's combs within combs", () => {
+  const row = SEPARATION_BOX.height;
+  const across = SEPARATION_BOX.width / 2;
+  const top = -RING_RADII[1];
+
+  it("should hang an item beside the trunk when it would hang a comb of its own but leads to nothing, or leads on without one", () => {
+    const at = positionsOf(
+      [
+        comb("p", 1),
+        comb("e", 2),
+        node("f", "network", 2),
+        node("g", "network", 3),
+      ],
+      [lead("p", "e"), lead("p", "f"), lead("f", "g")]
+    );
+    expect([at.get("e"), at.get("f"), at.get("g")]).toStrictEqual([
+      { x: -across, y: top - row },
+      { x: across, y: top - row },
+      { x: 0, y: -RING_RADII[3] },
+    ]);
+  });
+
+  it("should set each item with a comb of its own past the comb of the one before it when two follow each other on a trunk", () => {
+    const at = positionsOf(
+      [
+        comb("p", 1),
+        comb("g", 2),
+        comb("h", 2),
+        node("g1", "network", 3),
+        node("h1", "network", 3),
+      ],
+      [lead("p", "g"), lead("p", "h"), lead("g", "g1"), lead("h", "h1")]
+    );
+    expect([at.get("g"), at.get("h")]).toStrictEqual([
+      { x: 0, y: top - row },
+      { x: 0, y: top - 2 * row - (row + row / 2) },
+    ]);
+  });
+
+  it("should draw a line on its own into an item hung on a comb when it comes from another item", () => {
+    const { edges } = layoutGraph(
+      [
+        node("r", "network", 1),
+        comb("p", 2),
+        node("q", "network", 2),
+        node("c", "network", 3),
+      ],
+      [lead("r", "p"), lead("r", "q"), lead("p", "c"), lead("q", "c")],
+      tracks,
+      categories
+    );
+    expect(
+      edges
+        .filter((edge) => edge.targetIds.includes("c"))
+        .map(({ id, part }) => `${id} ${part}`)
+    ).toStrictEqual(["p->trunk trunk", "p->c branch", "q->c line"]);
+  });
+});
+
+describe("layoutGraph's trunks", () => {
+  it("should lead each trunk only to the items its own comb holds when an item two combs lead to hangs on the first", () => {
+    const { edges } = layoutGraph(
+      [
+        node("r", "network", 1),
+        comb("p", 2),
+        comb("q", 2),
+        node("c", "network", 3),
+        node("d", "network", 3),
+      ],
+      [
+        lead("r", "p"),
+        lead("r", "q"),
+        lead("p", "c"),
+        lead("q", "c"),
+        lead("q", "d"),
+      ],
+      tracks,
+      categories
+    );
+    expect(
+      edges
+        .filter((edge) => edge.part === "trunk")
+        .map(({ id, targetIds }) => [id, targetIds])
+    ).toStrictEqual([
+      ["p->trunk", ["c"]],
+      ["q->trunk", ["d"]],
+    ]);
+  });
+});
+
+describe("layoutGraph's comb blocks", () => {
+  it("should move two combs that stand up side by side apart sideways, each with its items, when their blocks overlap", () => {
+    const { edges, nodes } = crowded("network");
+    const { at, bends } = layoutOf(nodes, edges, tracks);
+    const row = { x: 0, y: -SEPARATION_BOX.height };
+    expect({
+      apart: Math.round((at.get("q")?.x ?? 0) - (at.get("p")?.x ?? 0)),
+      p: bends("p"),
+      q: bends("q"),
+    }).toStrictEqual({
+      apart: 2 * SEPARATION_BOX.width,
+      p: [row, row],
+      q: [row, row],
+    });
+  });
+
+  it("should keep two combs in their left-to-right order when they part sideways below the hub", () => {
+    const { edges, nodes } = crowded("expertise");
+    const { at } = layoutOf(nodes, edges, tracks);
+    expect(Math.sign((at.get("p")?.x ?? 0) - (at.get("q")?.x ?? 0))).toBe(1);
+  });
+
+  it("should move two combs that lie across one above the other apart up and down, each with its items, when their blocks overlap", () => {
+    const fourTracks: readonly Track[] = [
+      { category: "start", id: "start", label: "はじめに" },
+      { category: "society", id: "network", label: "人脈" },
+      { category: "society", id: "career", label: "キャリア" },
+      { category: "ability", id: "expertise", label: "技術" },
+      { category: "ability", id: "values", label: "価値観" },
+    ];
+    const { edges, nodes } = crowded("career");
+    const { at, bends } = layoutOf(nodes, edges, fourTracks);
+    const row = { x: SEPARATION_BOX.width, y: 0 };
+    expect({
+      apart: Math.round((at.get("q")?.y ?? 0) - (at.get("p")?.y ?? 0)),
+      p: bends("p"),
+      q: bends("q"),
+    }).toStrictEqual({
+      apart: 2 * SEPARATION_BOX.height,
+      p: [row, row],
+      q: [row, row],
+    });
+  });
+});
+
+describe("layoutGraph's category names", () => {
+  it("should set a category's name beside a sector centred on the right, clear of it by the name's own width, when one category takes the whole ring", () => {
+    const { sectors } = layoutGraph(
+      [node("a", "network", 1)],
+      [],
+      [
+        { category: "start", id: "start", label: "はじめに" },
+        { category: "society", id: "network", label: "人脈・社会的資産" },
+        { category: "society", id: "career", label: "キャリア・社会理解" },
+      ],
+      categories
+    );
+    const outer = RING_RADII[1] + SECTOR_RADII.beyondOutermost;
+    const halfWidth =
+      (4 * CATEGORY_LABEL.fontSize * (1 + CATEGORY_LABEL.letterSpacing)) / 2;
+    expect(
+      sectors.map(({ labelAt }) => ({
+        x: Math.round(labelAt.x),
+        y: Math.round(labelAt.y) + 0,
+      }))
+    ).toStrictEqual([
+      { x: Math.round(outer + CATEGORY_LABEL.offset + halfWidth), y: 0 },
+    ]);
+  });
+});
+
+const leaves = (owner: string, count: number) =>
+  Array.from({ length: count }, (_, index) => `${owner}${index}`);
+
+describe("layoutGraph's comb order", () => {
+  it("should part two overlapping combs side by side in their order around the hub when the one further round sits on an inner ring", () => {
+    const nodes = [
+      node("r", "network", 1),
+      node("s", "network", 2),
+      node("x", "network", 2),
+      comb("b", 2),
+      node("t", "network", 2),
+      comb("a", 3),
+      ...[...leaves("s", 5), ...leaves("t", 5), ...leaves("a", 2)].map((leaf) =>
+        node(leaf, "network", 4)
+      ),
+      ...leaves("b", 6).map((leaf) => node(leaf, "network", 3)),
+    ];
+    const edges = [
+      lead("r", "s"),
+      lead("r", "x"),
+      lead("r", "b"),
+      lead("r", "t"),
+      lead("x", "a"),
+      ...leaves("s", 5).map((leaf) => lead("s", leaf)),
+      ...leaves("t", 5).map((leaf) => lead("t", leaf)),
+      ...leaves("a", 2).map((leaf) => lead("a", leaf)),
+      ...leaves("b", 6).map((leaf) => lead("b", leaf)),
+    ];
+    const at = new Map(
+      layoutGraph(nodes, edges, tracks, categories).nodes.map(
+        ({ node: placed, x }) => [placed.id, x]
+      )
+    );
+    // a's right column stands clear to the left of b's left column.
+    expect(
+      Math.round((at.get("b0") ?? 0) - (at.get("a1") ?? 0))
+    ).toBeGreaterThanOrEqual(SEPARATION_BOX.width);
   });
 });

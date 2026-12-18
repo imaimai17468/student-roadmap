@@ -21,10 +21,15 @@ export const SEPARATION_BOX = {
   width: NODE_SIZE.width + 24,
 };
 
+/** Half of `SEPARATION_BOX` each way, the room a box keeps round its centre. */
+export const SEPARATION_HALF = {
+  height: SEPARATION_BOX.height / 2,
+  width: SEPARATION_BOX.width / 2,
+};
+
 /**
  * How far each tier sits from the hub, in graph units. The hub is tier 0, so
- * it sits on the centre, a hair off zero so the sideways step along a ring
- * still divides by its radius.
+ * it sits on the centre, a hair off zero.
  */
 export const RING_RADII = {
   0: Number.EPSILON,
@@ -32,6 +37,7 @@ export const RING_RADII = {
   2: 500,
   3: 730,
   4: 960,
+  5: 1190,
 } satisfies Record<Tier, number>;
 
 /**
@@ -55,9 +61,6 @@ export const CATEGORY_LABEL = { fontSize: 64, letterSpacing: 0.04, offset: 28 };
 
 /** How many steps along a sector's outer arc the map's bounds are measured at. */
 export const ARC_SAMPLES = 24;
-
-/** How far apart siblings on one ring start, measured along the ring. */
-export const SIBLING_GAP = 230;
 
 /** How many rounds of nudging the layout spends pulling overlapping boxes apart. */
 export const SEPARATION_ROUNDS = 80;
@@ -97,3 +100,36 @@ export const TAP_SLOP = 6;
 
 /** How long the view takes to move to an item picked with a pointer, in milliseconds. */
 export const GLIDE_DURATION = 400;
+
+/**
+ * The map tour's geometry. `holePadding` is the room left around the items a
+ * step lights up, in graph units, and `holeRadius` the hole's corner radius.
+ * The lit items are brought to `anchorShare` of the screen's height, inside a
+ * box `roomShare` of its height tall, which leaves the space below them for
+ * the explanation. `cardGap` and `screenMargin`, in CSS pixels, keep the
+ * explanation off the hole and off the screen's edges.
+ */
+export const TOUR_GEOMETRY = {
+  anchorShare: 0.32,
+  cardGap: 16,
+  holePadding: 18,
+  holeRadius: 22,
+  roomShare: 0.4,
+  screenMargin: 12,
+};
+
+/**
+ * How far a comb must face off the horizontal, as a sine, to hang straight
+ * up or down rather than across.
+ */
+export const COMB_UPRIGHT = 0.4;
+
+/**
+ * How many times deeper two combs may overlap across than up and down and
+ * still part sideways, so combs hanging up beside each other move apart
+ * along the ring rather than one above the other.
+ */
+export const BLOCK_SIDEWAYS = 3;
+
+/** How much of a Japanese character's width a Latin letter, a digit or a space takes in a node's label. */
+export const LABEL_HALF_WIDTH = 0.55;
