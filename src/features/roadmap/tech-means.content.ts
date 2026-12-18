@@ -1,9 +1,6 @@
 import type { OutlineEntry } from "./outline.ts";
 import { TECH_LESSON_LINES } from "./tech-lessons.content.ts";
-
-/** The ending every lesson's summary shares: what finishing it opens. */
-const OPENS_BELOW =
-  "話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。";
+import { OPENS_BELOW } from "./track-lessons.content.ts";
 
 /**
  * The fields under 手段駆動, each with the items listed under it. An item
