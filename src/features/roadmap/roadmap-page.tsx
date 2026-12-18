@@ -679,7 +679,11 @@ export const RoadmapPage = () => {
             focusesHeading={panel.focusesHeading}
             key={panel.pickCount}
             categoryLabel={CATEGORY_LABELS.get(shownNode.category) ?? ""}
-            trackLabel={TRACK_LABELS.get(shownNode.track) ?? ""}
+            trackLabel={
+              TRACK_LABELS.get(
+                BOX_BY_KEY.get(panel.boxKey)?.track ?? shownNode.track
+              ) ?? ""
+            }
             node={shownNode}
             onClose={close}
             onShowPlace={showOtherPlace}

@@ -215,7 +215,7 @@ export const RoadmapMap = ({
         {layout.nodes.map((placed) => (
           <RoadmapNode
             celebration={nodeCelebrationOf(celebration, placed.node.id)}
-            trackLabel={trackLabels.get(placed.node.track) ?? ""}
+            trackLabel={trackLabels.get(placed.track) ?? ""}
             isLocked={locked.has(placed.node.id)}
             isCurrent={placed.key === selectedKey}
             isSelected={placed.node.id === selectedId}

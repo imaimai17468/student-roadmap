@@ -1,9 +1,6 @@
 import type { OutlineEntry } from "./outline.ts";
 import { TECH_LESSON_LINES } from "./tech-lessons.content.ts";
-
-/** The ending every lesson's summary shares: what finishing it opens. */
-const OPENS_BELOW =
-  "話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。";
+import { OPENS_BELOW } from "./track-lessons.content.ts";
 
 /**
  * The fields under 手段駆動, each with the items listed under it. An item
@@ -459,7 +456,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-ai-stats",
             summary:
-              "平均やばらつき、確率の考え方を学ぶ。データからどこまでのことが言えるのかを判断する手がかりになる。",
+              "平均やばらつき、確率分布、一部のデータから全体を推し量る考え方のような、確率と統計の基本を、入門書や講義で学ぶ。機械学習では、最尤推定やベイズ推定、統計モデルとして使われる。調査結果やデータを読むときには、サンプルサイズや偏り、統計的に有意な差が実際に意味のある差なのかを確かめ、不確かさを踏まえて判断する手がかりになる。",
             timing: "いつでも",
             title: "確率・統計",
           },

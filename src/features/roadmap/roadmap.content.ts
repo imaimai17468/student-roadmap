@@ -9,6 +9,8 @@ import type {
   RoadmapNode,
   Track,
 } from "./graph.ts";
+import { INTELLECT_EDGES, INTELLECT_NODES } from "./intellect-tree.ts";
+import { withSharedEdges } from "./outline.ts";
 import { START_LESSON_LINES } from "./start-lesson.content.ts";
 import { TECH_EDGES, TECH_NODES } from "./tech-tree.ts";
 import { TRACK_LESSON_LINES } from "./track-lessons.content.ts";
@@ -29,14 +31,19 @@ export const CATEGORIES: readonly Category[] = [
  */
 export const TRACKS: readonly Track[] = [
   { category: "start", id: "start", label: "スタート" },
-  { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 6 },
+  { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 7 },
   {
     category: "ability",
     id: "collaboration",
     label: "対人・協働能力",
-    weight: 3,
+    weight: 4,
   },
-  { category: "ability", id: "intellect", label: "教養・知的能力" },
+  {
+    category: "ability",
+    id: "intellect",
+    label: "教養・知的能力",
+    weight: 7,
+  },
   { category: "society", id: "career", label: "キャリア・社会理解" },
   { category: "society", id: "network", label: "人脈・社会的資産" },
   { category: "self", id: "experience", label: "人生経験" },
@@ -71,61 +78,7 @@ export const NODES: readonly RoadmapNode[] = [
   // 能力形成・対人・協働能力
   ...COLLABORATION_NODES,
   // 能力形成・教養・知的能力
-  {
-    category: "ability",
-    id: "intellect-intro",
-    mode: { kind: "dialog", lines: TRACK_LESSON_LINES.intellect },
-    summary:
-      "案内役と話しながら、「教養・知的能力」の道で何をするのかを知る。話し終えて「完了」を押すと、この道の最初の項目に着手できるようになる。",
-    tier: 1,
-    timing: "いつでも",
-    title: "教養・知的能力",
-    track: "intellect",
-  },
-  {
-    category: "ability",
-    id: "in-outside",
-    mode: PROGRESS,
-    summary:
-      "専門と関係のない授業を一つ取ると、ふだん使わない考え方や調べ方に触れられる。専門の授業が増える前の、1年のうちに取っておく。",
-    tier: 2,
-    timing: "1年前期",
-    title: "専門外の授業を一つ取る",
-    track: "intellect",
-  },
-  {
-    category: "ability",
-    id: "in-book",
-    mode: PROGRESS,
-    summary:
-      "月に 1 冊と決めておくと、忙しい時期でも読む習慣が途切れにくい。読み終えたら印象に残ったところを一言メモしておくと、内容を思い出しやすい。",
-    tier: 3,
-    timing: "いつでも",
-    title: "月に 1 冊、本を読む",
-    track: "intellect",
-  },
-  {
-    category: "ability",
-    id: "in-news",
-    mode: PROGRESS,
-    summary:
-      "気になったニュースを一つ選び、賛成か反対かとその理由を短く書いてみる。書こうとすると、記事のどこが事実でどこが書き手の意見なのかを読み分けるようになる。",
-    tier: 3,
-    timing: "いつでも",
-    title: "ニュースを読んで自分の意見を書く",
-    track: "intellect",
-  },
-  {
-    category: "ability",
-    id: "in-report",
-    mode: PROGRESS,
-    summary:
-      "調べたことを並べるだけでなく、「なぜ〜なのか」という問いを一つ立て、根拠を挙げて答えるレポートを書く。問いを立てて論じる力は、卒業論文でもそのまま使う。",
-    tier: 4,
-    timing: "レポート課題が出たら",
-    title: "レポートで問いを立てて論じる",
-    track: "intellect",
-  },
+  ...INTELLECT_NODES,
   // 社会接続・キャリア・社会理解
   {
     category: "society",
@@ -341,7 +294,7 @@ export const NODES: readonly RoadmapNode[] = [
   },
 ];
 
-export const EDGES: readonly RoadmapEdge[] = [
+export const EDGES: readonly RoadmapEdge[] = withSharedEdges([
   { from: "start", kind: "next", to: "expertise-intro" },
   { from: "start", kind: "next", to: "collaboration-intro" },
   { from: "start", kind: "next", to: "intellect-intro" },
@@ -355,11 +308,7 @@ export const EDGES: readonly RoadmapEdge[] = [
   // 能力形成・対人・協働能力
   ...COLLABORATION_EDGES,
   // 能力形成・教養・知的能力
-  { from: "intellect-intro", kind: "next", to: "in-outside" },
-  { from: "in-outside", kind: "next", to: "in-book" },
-  { from: "in-outside", kind: "next", to: "in-news" },
-  { from: "in-book", kind: "next", to: "in-report" },
-  { from: "in-news", kind: "next", to: "in-report" },
+  ...INTELLECT_EDGES,
   // 社会接続・キャリア・社会理解
   { from: "career-intro", kind: "next", to: "ca-job" },
   { from: "ca-job", kind: "next", to: "ca-basics" },
@@ -382,4 +331,4 @@ export const EDGES: readonly RoadmapEdge[] = [
   { from: "values-intro", kind: "next", to: "va-journal" },
   { from: "va-journal", kind: "next", to: "va-strength" },
   { from: "va-strength", kind: "next", to: "va-priority" },
-];
+]);

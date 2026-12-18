@@ -1,11 +1,7 @@
 import { COLLABORATION_LESSON_LINES } from "./collaboration-lessons.content.ts";
 import type { RoadmapNode } from "./graph.ts";
 import type { OutlineEntry } from "./outline.ts";
-import { TRACK_LESSON_LINES } from "./track-lessons.content.ts";
-
-/** The ending every lesson's summary on this track shares: what finishing it opens. */
-const OPENS_BELOW =
-  "話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。";
+import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
 
 /** The lesson that opens 「対人・協働能力」, whose groups hang on a wide comb below it. */
 export const COLLABORATION_INTRO = {

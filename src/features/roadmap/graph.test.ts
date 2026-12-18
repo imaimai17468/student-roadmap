@@ -1335,8 +1335,17 @@ describe("layoutGraph's shared items", () => {
   });
 });
 
+/** Where each box of a track 人脈 item sits, by key, as `layoutGraph` lays out `nodes`. */
+const networkPlaces = (
+  nodes: readonly RoadmapNode[],
+  edges: readonly RoadmapEdge[]
+) =>
+  layoutGraph(nodes, edges, tracks, categories)
+    .nodes.filter(({ node: placed }) => placed.track === "network")
+    .map(({ key, x, y }) => [key, Math.round(x), Math.round(y)]);
+
 describe("layoutGraph's lines across tracks", () => {
-  it("should draw a line on its own from an item that hangs a comb when the item it leads to lies in another track", () => {
+  it("should draw a line on its own from an item that hangs a comb when the item it leads to lies in another track and no either edge joins them", () => {
     const { edges } = layoutGraph(
       [comb("p", 1), node("a", "network", 2), node("c", "expertise", 2)],
       [lead("p", "a"), lead("p", "c")],
@@ -1349,12 +1358,88 @@ describe("layoutGraph's lines across tracks", () => {
         .map(({ id, part }) => `${id} ${part}`)
     ).toStrictEqual(["p->c line"]);
   });
+
+  it("should keep no place on a comb for an item in another track it leads to when that item is not shared", () => {
+    expect(
+      networkPlaces(
+        [
+          comb("p", 1),
+          node("a", "network", 2),
+          node("b", "network", 2),
+          node("c", "expertise", 2),
+        ],
+        [lead("p", "c"), lead("p", "a"), lead("p", "b")]
+      )
+    ).toStrictEqual(
+      networkPlaces(
+        [comb("p", 1), node("a", "network", 2), node("b", "network", 2)],
+        [lead("p", "a"), lead("p", "b")]
+      )
+    );
+  });
+
+  it("should give an item shared with another track, and each item under it, a box in that track on the comb that lists it there, next to its boxes in its own track, when combs in both tracks list it", () => {
+    expect(
+      layoutGraph(
+        [
+          node("r", "network", 1),
+          comb("p", 2),
+          node("s", "expertise", 1),
+          comb("q", 2, "expertise"),
+          comb("c", 3),
+          node("d", "network", 4),
+        ],
+        [
+          lead("r", "p"),
+          lead("s", "q"),
+          { from: "p", kind: "either", to: "c" },
+          { from: "q", kind: "either", to: "c" },
+          lead("c", "d"),
+        ],
+        tracks,
+        categories
+      )
+        .nodes.filter(({ node: placed }) => ["c", "d"].includes(placed.id))
+        .map(({ key, parentId, track }) => [key, parentId, track])
+    ).toStrictEqual([
+      ["c", Option.some("p"), "network"],
+      ["c@q", Option.some("q"), "expertise"],
+      ["d", Option.some("c"), "network"],
+      ["d@c@q", Option.some("c"), "expertise"],
+    ]);
+  });
+
+  it("should keep an item in its own track's span when a parent in another track that hangs no comb lists it as shared", () => {
+    expect(
+      networkPlaces(
+        [
+          node("r", "network", 1),
+          node("c", "network", 2),
+          node("s", "expertise", 1),
+        ],
+        [
+          { from: "r", kind: "either", to: "c" },
+          { from: "s", kind: "either", to: "c" },
+        ]
+      )
+    ).toStrictEqual(
+      networkPlaces(
+        [
+          node("r", "network", 1),
+          node("c", "network", 2),
+          node("s", "expertise", 1),
+        ],
+        [{ from: "r", kind: "either", to: "c" }]
+      )
+    );
+  });
 });
 
 const box = (key: string, id: string): PlacedNode => ({
   key,
   node: node(id, "network", 2),
   parentId: Option.none(),
+  track: "network",
   x: 0,
   y: 0,
 });

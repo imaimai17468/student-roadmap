@@ -160,6 +160,12 @@ export interface PlacedNode extends Point {
   readonly key: string;
   readonly node: RoadmapNode;
   readonly parentId: Option.Option<string>;
+  /**
+   * The track the box sits in: that of the comb it hangs on, which is
+   * another track's where the item is shared with it, or its own item's
+   * where it hangs on no comb.
+   */
+  readonly track: TrackId;
 }
 
 export interface PlacedEdge {
@@ -311,6 +317,8 @@ interface NodePlace {
   readonly id: string;
   readonly root: string;
   readonly span: Span;
+  /** The track whose comb the box hangs on, or its own item's where it hangs on none. */
+  readonly track: TrackId;
   readonly trunkEnd: Option.Option<Point>;
 }
 
@@ -334,9 +342,10 @@ const isSameSet = (
 /**
  * Places the boxes of nodes from the centre outward, in the order of their
  * tiers, keyed by the node's id for its first box and by
- * `${id}@${parent box key}` for each further one. A node whose predecessors in the track hang
- * their branches on combs gets a box on the comb of every box of every such
- * predecessor, facing away from the hub, so an item listed under several
+ * `${id}@${parent box key}` for each further one. A node whose predecessors
+ * hang their branches on combs, in its track or, where an `either` edge
+ * joins them, in another, gets a box on the comb of every box of every
+ * such predecessor, facing away from the hub, so an item listed under several
  * parents appears under each of them. Any other node gets one box: it takes
  * its track's span where nothing before it in the track leads to it, else
  * the angle its predecessors' boxes cover together. Nodes that share those
@@ -352,25 +361,30 @@ const placesOf = (
   const byId = new Map(
     nodes.map((node): readonly [string, RoadmapNode] => [node.id, node])
   );
-  const inTrack = (
-    node: RoadmapNode,
-    ids: readonly string[]
-  ): readonly RoadmapNode[] =>
-    ids.flatMap((id) =>
-      Option.toArray(
-        Option.filter(
-          Option.fromNullishOr(byId.get(id)),
-          (other) => other.track === node.track
-        )
-      )
-    );
+  const nodesOf = (ids: readonly string[]): readonly RoadmapNode[] =>
+    ids.flatMap((id) => Option.toArray(Option.fromNullishOr(byId.get(id))));
+  const sharedListings = new Set(
+    edges
+      .filter((edge) => edge.kind === "either")
+      .map((edge) => `${edge.from}->${edge.to}`)
+  );
+  /**
+   * Whether `to` is laid out from `from`: in the same track, or on a comb
+   * `from` hangs in another, where an `either` edge joins them, as it joins
+   * every parent of an item listed under several.
+   */
+  const laysOut = (from: RoadmapNode, to: RoadmapNode): boolean =>
+    from.track === to.track ||
+    (Option.isSome(combRowsOf(from)) &&
+      sharedListings.has(`${from.id}->${to.id}`));
   const predecessorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
-    inTrack(node, previousOf(node.id, edges));
-  const successorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
-    inTrack(
-      node,
-      edges.filter((edge) => edge.from === node.id).map((edge) => edge.to)
+    nodesOf(previousOf(node.id, edges)).filter((parent) =>
+      laysOut(parent, node)
     );
+  const successorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
+    nodesOf(
+      edges.filter((edge) => edge.from === node.id).map((edge) => edge.to)
+    ).filter((next) => laysOut(node, next));
   const weightOf = (node: RoadmapNode): number =>
     Array.match(successorsOf(node), {
       onEmpty: () => 1,
@@ -417,7 +431,7 @@ const placesOf = (
       const placeAt = (
         at: Point,
         facing: number,
-        rest: Pick<NodePlace, "hang" | "root" | "span">
+        rest: Pick<NodePlace, "hang" | "root" | "span" | "track">
       ): NodePlace => {
         const own = Option.map(combRowsOf(node), (rows) =>
           combFor(node, rows, at, facing)
@@ -492,6 +506,7 @@ const placesOf = (
                 }),
                 root: place.root,
                 span: place.span,
+                track: place.track,
               })
             )
         );
@@ -529,6 +544,7 @@ const placesOf = (
           hang: Option.none(),
           root: node.id,
           span,
+          track: node.track,
         })
       );
     }
@@ -546,6 +562,7 @@ interface PartedPlace {
   readonly buses: readonly PlacedBus[];
   readonly hang: Option.Option<Hang>;
   readonly id: string;
+  readonly track: TrackId;
   readonly trunkEnd: Option.Option<Point>;
 }
 
@@ -603,6 +620,7 @@ const partedPlaces = (
             }))
           ),
           id: place.id,
+          track: place.track,
           trunkEnd: place.trunkEnd.pipe(Option.map((end) => shift(end, by))),
         },
       ];
@@ -631,9 +649,7 @@ const reachOver = (
   Option.map(
     Array.head(
       placed
-        .filter(({ node }) =>
-          tracks.some((span) => span.track.id === node.track)
-        )
+        .filter(({ track }) => tracks.some((span) => span.track.id === track))
         .map(({ x, y }) => Math.hypot(x, y))
         .toSorted((left, right) => right - left)
     ),
@@ -776,10 +792,11 @@ export const layoutGraph = (
   const unseparated = nodes.flatMap((node) =>
     [...places]
       .filter(([, place]) => place.id === node.id)
-      .map(([key, { at, hang }]): PlacedNode => ({
+      .map(([key, { at, hang, track }]): PlacedNode => ({
         key,
         node,
         parentId: hang.pipe(Option.map((hung) => hung.parentId)),
+        track,
         ...at,
       }))
   );

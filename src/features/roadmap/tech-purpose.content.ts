@@ -537,9 +537,9 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-research-hypothesis",
     mode: PROGRESS,
     summary:
-      "調べたことをもとに、何を確かめたいのかと、どんな結果になると予想するのかを書き出す。",
+      "答えが分からない問いについて、調べたことや今ある情報をもとに、何を確かめたいのかと、どんな結果になると予想するのかを書き出す。確かめた結果をもとに、仮説を直していく。",
     tier: 4,
-    timing: "調査をしたら",
+    timing: "何かを調べたら",
     title: "仮説を立てる",
     track: "expertise",
   },
