@@ -468,7 +468,11 @@ export const RoadmapPage = () => {
     const motion = currentMotion();
     setPanel((current) =>
       pickedPanel(current, {
-        blockers: blockerPhrases(lockOf(id, EDGES, progress), NODE_BY_ID),
+        blockers: blockerPhrases(
+          lockOf(id, EDGES, progress),
+          NODE_BY_ID,
+          TRACK_LABELS
+        ),
         focusesHeading: lastInput.current === "keyboard",
         motion,
         nodeId: id,

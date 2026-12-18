@@ -6,11 +6,11 @@ import {
   CATEGORY_GAP,
   CATEGORY_LABEL,
   NODE_SIZE,
+  RING_GAP,
   RING_RADII,
   SECTOR_RADII,
   SEPARATION_BOX,
   SEPARATION_ROUNDS,
-  SIBLING_GAP,
 } from "./map.tuning.ts";
 import { separateBoxes } from "./separation.ts";
 
@@ -37,30 +37,41 @@ export interface Track {
   readonly category: CategoryId;
   readonly id: TrackId;
   readonly label: string;
+  /**
+   * How much of the ring the track takes beside the others, which take 1
+   * each, so a track that branches wide gets the room its branches need.
+   */
+  readonly weight?: number;
 }
 
 /**
  * How far from the centre a node sits, counted in rings: 0 is the hub every
  * category starts from, 1 the lesson that opens each track, and a larger tier
- * is a step further along.
+ * a ring further out. Items that do not lead to one another may still sit on
+ * different rings, where one ring has no room for all of them.
  */
-export type Tier = 0 | 1 | 2 | 3 | 4;
+export type Tier = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 /**
- * The part a node plays on the map, which its tier decides: the hub, the
- * head that opens a track, or a step along the track.
+ * The part a node plays on the map: the hub, a lesson the guide speaks, or a
+ * step whose status the student marks.
  */
-export type NodeRole = "hub" | "head" | "step";
+export type NodeRole = "hub" | "lesson" | "step";
 
-const ROLE_OF_TIER = {
-  0: "hub",
-  1: "head",
-  2: "step",
-  3: "step",
-  4: "step",
-} satisfies Record<Tier, NodeRole>;
+const ROLE_OF_MODE = {
+  dialog: "lesson",
+  progress: "step",
+} satisfies Record<NodeMode["kind"], NodeRole>;
 
-export const nodeRoleOf = (tier: Tier): NodeRole => ROLE_OF_TIER[tier];
+export const nodeRoleOf = (node: {
+  readonly mode: NodeMode;
+  readonly tier: Tier;
+}): NodeRole => {
+  if (node.tier === 0) {
+    return "hub";
+  }
+  return ROLE_OF_MODE[node.mode.kind];
+};
 
 /** The lines of a lesson, which always has a first line to show. */
 export type LessonLines = Array.NonEmptyReadonlyArray<string>;
@@ -130,8 +141,20 @@ export interface CategorySector {
   readonly inner: number;
   readonly label: string;
   readonly labelAt: Point;
+  /** The outer edge of the furthest of `steps`, which the name sits beyond. */
   readonly outer: number;
+  /**
+   * The outer edge track by track, clockwise from `from` to `to`, each
+   * reaching past the outermost ring its own track uses, so a track that
+   * reaches far out does not widen the others' part of the sector.
+   */
+  readonly steps: Array.NonEmptyReadonlyArray<SectorStep>;
   readonly to: number;
+}
+
+/** One track's part of a sector's outer edge. */
+export interface SectorStep extends Span {
+  readonly outer: number;
 }
 
 export interface GraphLayout {
@@ -141,10 +164,14 @@ export interface GraphLayout {
   readonly sectors: readonly CategorySector[];
 }
 
-/** The angle a track takes around the hub, clockwise from `from` to `to`. */
-interface TrackSpan {
+/** An angle around the hub, clockwise from `from` to `to`. */
+export interface Span {
   readonly from: number;
   readonly to: number;
+}
+
+/** The angle a track takes around the hub. */
+interface TrackSpan extends Span {
   readonly track: Track;
 }
 
@@ -157,10 +184,11 @@ const sumOf = (values: readonly number[]): number =>
   values.reduce((sum, value) => sum + value, 0);
 
 /**
- * Gives every track but the hub's an equal angle, clockwise from the top in
- * the order `tracks` lists them, with a gap of `CATEGORY_GAP` wherever one
- * category's tracks end and the next one's begin, so each category holds one
- * sector of its own. The gap at the top is split across it.
+ * Gives every track but the hub's an angle in proportion to its weight,
+ * clockwise from the top in the order `tracks` lists them, with a gap of
+ * `CATEGORY_GAP` wherever one category's tracks end and the next one's begin,
+ * so each category holds one sector of its own. The gap at the top is split
+ * across it.
  */
 const trackSpansOf = (tracks: readonly Track[]): readonly TrackSpan[] => {
   const branches = tracks.filter((track) => track.id !== "start");
@@ -169,54 +197,156 @@ const trackSpansOf = (tracks: readonly Track[]): readonly TrackSpan[] => {
     Array.rotate(branches, 1),
     (track, before) => Number(track.category !== before.category) * CATEGORY_GAP
   );
-  const share = (2 * Math.PI - sumOf(gapsBefore)) / branches.length;
+  const weights = branches.map((track) => track.weight ?? 1);
+  const share = (2 * Math.PI - sumOf(gapsBefore)) / sumOf(weights);
   const gapAtTop = sumOf(gapsBefore.slice(0, 1));
   const [, spans] = Array.mapAccum(
-    Array.zip(branches, gapsBefore),
+    Array.zip(branches, Array.zip(gapsBefore, weights)),
     -Math.PI / 2 - gapAtTop / 2,
-    (cursor, [track, gapBefore]): readonly [number, TrackSpan] => {
+    (cursor, [track, [gapBefore, weight]]): readonly [number, TrackSpan] => {
       const from = cursor + gapBefore;
-      return [from + share, { from, to: from + share, track }];
+      const to = from + share * weight;
+      return [to, { from, to, track }];
     }
   );
   return spans;
 };
 
-const placeOnRing = (
-  direction: number,
-  tier: Tier,
-  index: number,
-  count: number
-): Point => {
-  const radius = RING_RADII[tier];
-  const sideways = (index - (count - 1) / 2) * SIBLING_GAP;
-  return pointAt(radius, direction + sideways / radius);
+/** The items that lead to `id`, the steps before it. */
+export const previousOf = (
+  id: string,
+  edges: readonly RoadmapEdge[]
+): readonly string[] =>
+  edges.flatMap((edge) => {
+    if (edge.to !== id) {
+      return [];
+    }
+    return [edge.from];
+  });
+
+const HUB_SPAN: Span = { from: -Math.PI / 2, to: -Math.PI / 2 };
+
+/** Where a node sits around the hub: the ring it is on and the angle it takes. */
+interface NodePlace {
+  readonly ring: number;
+  readonly span: Span;
+}
+
+/** How far out the ring `ring` lies, the hub's a hair off the centre. */
+export const ringRadius = (ring: number): number =>
+  Math.max(Number.EPSILON, RING_RADII[1] + (ring - 1) * RING_GAP);
+
+/**
+ * How many rings siblings at the angles `centres` take turns over, starting
+ * from `firstRing`: the fewest that leave each one's box clear of the next
+ * one on its own ring.
+ */
+const ringTurnsOf = (centres: readonly number[], firstRing: number): number =>
+  Option.getOrElse(
+    Array.findFirst(
+      Array.makeBy(centres.length, (turn) => turn + 1),
+      (turns) =>
+        centres
+          .slice(turns)
+          .every(
+            (centre, index) =>
+              (centre - (centres[index] ?? centre)) *
+                ringRadius(firstRing + (index % turns)) >=
+              SEPARATION_BOX.width
+          )
+    ),
+    () => centres.length
+  );
+
+/**
+ * Places nodes ring by ring from the centre. A node takes its track's span
+ * where nothing before it in the track leads to it, else the angle its
+ * predecessors in the track cover together. Nodes that share those
+ * predecessors split that angle in the order `nodes` lists them, each in
+ * proportion to the items it leads to in the end, and sit on the ring past
+ * their predecessors'. Where that ring has no room for them side by side,
+ * they take turns over as few rings as give each the room, so a line to an
+ * outer one passes between the inner ones.
+ */
+const placesOf = (
+  nodes: readonly RoadmapNode[],
+  edges: readonly RoadmapEdge[],
+  spans: readonly TrackSpan[]
+): ReadonlyMap<string, NodePlace> => {
+  const trackOf = new Map(nodes.map((node) => [node.id, node.track]));
+  const inTrack = (node: RoadmapNode, ids: readonly string[]) =>
+    ids.filter((id) => trackOf.get(id) === node.track);
+  const predecessorsOf = (node: RoadmapNode): readonly string[] =>
+    inTrack(node, previousOf(node.id, edges));
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  const successorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
+    inTrack(
+      node,
+      edges.filter((edge) => edge.from === node.id).map((edge) => edge.to)
+    ).flatMap((id) => Option.toArray(Option.fromNullishOr(byId.get(id))));
+  const weightOf = (node: RoadmapNode): number =>
+    Array.match(successorsOf(node), {
+      onEmpty: () => 1,
+      onNonEmpty: (next) => sumOf(next.map(weightOf)),
+    });
+  const siblingKey = (node: RoadmapNode): string =>
+    [node.track, ...predecessorsOf(node).toSorted()].join(" ");
+  return Array.reduce(
+    nodes.toSorted((left, right) => left.tier - right.tier),
+    new Map<string, NodePlace>(),
+    (placed, node) => {
+      const parents = predecessorsOf(node).flatMap((id) =>
+        Option.toArray(Option.fromNullishOr(placed.get(id)))
+      );
+      const room = Array.match(parents, {
+        onEmpty: () =>
+          Option.getOrElse(
+            Option.fromNullishOr(
+              spans.find((entry) => entry.track.id === node.track)
+            ),
+            () => HUB_SPAN
+          ),
+        onNonEmpty: (found): Span => ({
+          from: Math.min(...found.map((place) => place.span.from)),
+          to: Math.max(...found.map((place) => place.span.to)),
+        }),
+      });
+      const firstRing = Array.match(parents, {
+        onEmpty: () => node.tier,
+        onNonEmpty: (found) =>
+          Math.max(node.tier, ...found.map((place) => place.ring + 1)),
+      });
+      const key = siblingKey(node);
+      const siblings = nodes.filter((other) => siblingKey(other) === key);
+      const weights = siblings.map(weightOf);
+      const unit = (room.to - room.from) / sumOf(weights);
+      const centres = weights.map(
+        (weight, index) =>
+          room.from + unit * (sumOf(weights.slice(0, index)) + weight / 2)
+      );
+      const turns = ringTurnsOf(centres, firstRing);
+      const index = siblings.indexOf(node);
+      const from = room.from + unit * sumOf(weights.slice(0, index));
+      return placed.set(node.id, {
+        ring: firstRing + (index % turns),
+        span: { from, to: from + unit * weightOf(node) },
+      });
+    }
+  );
 };
 
 /**
- * Places the hub on the centre and every other node along the middle of its
- * track's span, so a track reads as one branch growing outward ring by ring.
- * Nodes that share a track and a tier spread sideways along their ring in the
- * order `nodes` lists them.
+ * Where a node sits: the hub on the centre and every other node on its tier's
+ * ring, in the middle of the angle `span` gives it, so a track reads as one
+ * branch growing outward ring by ring.
  */
-const placeNodes = (
-  nodes: readonly RoadmapNode[],
-  spans: readonly TrackSpan[]
-): readonly PlacedNode[] =>
-  nodes.map((node) => {
-    const span = spans.find((entry) => entry.track.id === node.track);
-    const direction = Option.match(Option.fromNullishOr(span), {
-      onNone: () => -Math.PI / 2,
-      onSome: ({ from, to }) => (from + to) / 2,
-    });
-    const ring = nodes.filter(
-      (other) => other.track === node.track && other.tier === node.tier
-    );
-    return {
-      node,
-      ...placeOnRing(direction, node.tier, ring.indexOf(node), ring.length),
-    };
-  });
+const placeNode = (
+  node: RoadmapNode,
+  { ring, span: { from, to } }: NodePlace
+): PlacedNode => ({
+  node,
+  ...pointAt(ringRadius(ring), (from + to) / 2),
+});
 
 /** Half the box a category's name takes, judged from its length. */
 const labelHalfSize = (label: string) => ({
@@ -228,10 +358,22 @@ const labelHalfSize = (label: string) => ({
     2,
 });
 
-/**
- * One sector per category that has a node on the map, covering its tracks'
- * spans from near the hub to past its outermost ring.
- */
+/** The outermost ring any node of `tracks` sits on, where they hold one. */
+const outermostTierOf = (
+  nodes: readonly RoadmapNode[],
+  tracks: readonly TrackSpan[]
+): Option.Option<Tier> =>
+  Array.head(
+    nodes
+      .filter((node) => tracks.some((span) => span.track.id === node.track))
+      .map((node) => node.tier)
+      .toSorted((left, right) => right - left)
+  );
+
+/** How far a sector reaches out past the ring `tier`. */
+const reachOf = (tier: Tier): number =>
+  RING_RADII[tier] + SECTOR_RADII.beyondOutermost;
+
 const sectorsOf = (
   spans: readonly TrackSpan[],
   nodes: readonly RoadmapNode[],
@@ -239,23 +381,28 @@ const sectorsOf = (
 ): readonly CategorySector[] =>
   categories.flatMap((category) => {
     const own = spans.filter((span) => span.track.category === category.id);
-    const tiers = nodes
-      .filter((node) => own.some((span) => span.track.id === node.track))
-      .map((node) => node.tier);
     return Option.toArray(
       Option.all({
         first: Array.head(own),
         last: Array.last(own),
-        tier: Array.head(tiers.toSorted((left, right) => right - left)),
+        tier: outermostTierOf(nodes, own),
       })
     ).map(({ first, last, tier }): CategorySector => {
-      const outer = RING_RADII[tier] + SECTOR_RADII.beyondOutermost;
+      const outer = reachOf(tier);
       const middle = (first.from + last.to) / 2;
       const half = labelHalfSize(category.label);
       // How far the label's box reaches back towards the hub from its centre.
       const reach =
         half.width * Math.abs(Math.cos(middle)) +
         half.height * Math.abs(Math.sin(middle));
+      const stepOf = (span: TrackSpan): SectorStep => ({
+        from: span.from,
+        outer: Option.match(outermostTierOf(nodes, [span]), {
+          onNone: () => outer,
+          onSome: reachOf,
+        }),
+        to: span.to,
+      });
       return {
         category: category.id,
         from: first.from,
@@ -263,6 +410,7 @@ const sectorsOf = (
         label: category.label,
         labelAt: pointAt(outer + CATEGORY_LABEL.offset + reach, middle),
         outer,
+        steps: [stepOf(first), ...own.slice(1).map(stepOf)],
         to: last.to,
       };
     });
@@ -276,14 +424,16 @@ interface Extent extends Point {
 
 /** The extents a sector adds: points along its outer arc, and its label's box. */
 const sectorExtents = (sector: CategorySector): readonly Extent[] => [
-  ...Array.makeBy(ARC_SAMPLES + 1, (step) => ({
-    halfHeight: 0,
-    halfWidth: 0,
-    ...pointAt(
-      sector.outer,
-      sector.from + ((sector.to - sector.from) * step) / ARC_SAMPLES
-    ),
-  })),
+  ...sector.steps.flatMap((part) =>
+    Array.makeBy(ARC_SAMPLES + 1, (step) => ({
+      halfHeight: 0,
+      halfWidth: 0,
+      ...pointAt(
+        part.outer,
+        part.from + ((part.to - part.from) * step) / ARC_SAMPLES
+      ),
+    }))
+  ),
   {
     halfHeight: labelHalfSize(sector.label).height,
     halfWidth: labelHalfSize(sector.label).width,
@@ -317,8 +467,15 @@ export const layoutGraph = (
   categories: readonly Category[]
 ): GraphLayout => {
   const spans = trackSpansOf(tracks);
+  const places = placesOf(nodes, edges, spans);
   const placed = separateBoxes(
-    placeNodes(nodes, spans),
+    nodes.flatMap((node) =>
+      Option.toArray(
+        Option.map(Option.fromNullishOr(places.get(node.id)), (place) =>
+          placeNode(node, place)
+        )
+      )
+    ),
     SEPARATION_BOX,
     SEPARATION_ROUNDS
   );
@@ -361,23 +518,30 @@ const formatPoint = ({ x, y }: Point): string =>
   `${x.toFixed(1)} ${y.toFixed(1)}`;
 
 /**
- * The SVG path of a sector: its outer arc clockwise, then its inner arc back.
- * Each arc is drawn in two halves split at the middle angle, so no half turns
- * further than half a ring, and a sector taking the whole ring, whose ends
- * meet, still draws.
+ * The SVG path of a sector: its outer edge clockwise, step by step with a
+ * straight line between two steps that reach out differently, then its inner
+ * arc back. Each arc is drawn in two halves split at its middle angle, so no
+ * half turns further than half a ring, and a sector taking the whole ring,
+ * whose ends meet, still draws.
  */
 export const sectorPath = (sector: CategorySector): string => {
-  const { from, inner, outer, to } = sector;
-  const middle = (from + to) / 2;
+  const { from, inner, steps, to } = sector;
   // The sweep flag 1 turns clockwise on screen, and 0 turns back.
   const arcTo = (radius: number, angle: number, sweep: 0 | 1) =>
     `A ${radius} ${radius} 0 0 ${sweep} ${formatPoint(pointAt(radius, angle))}`;
+  const [first] = steps;
   return [
-    `M ${formatPoint(pointAt(outer, from))}`,
-    arcTo(outer, middle, 1),
-    arcTo(outer, to, 1),
+    `M ${formatPoint(pointAt(first.outer, first.from))}`,
+    ...steps.flatMap((step, index) => [
+      ...Array.take(
+        [`L ${formatPoint(pointAt(step.outer, step.from))}`],
+        index
+      ),
+      arcTo(step.outer, (step.from + step.to) / 2, 1),
+      arcTo(step.outer, step.to, 1),
+    ]),
     `L ${formatPoint(pointAt(inner, to))}`,
-    arcTo(inner, middle, 0),
+    arcTo(inner, (from + to) / 2, 0),
     arcTo(inner, from, 0),
     "Z",
   ].join(" ");
@@ -389,18 +553,6 @@ export const sectorPath = (sector: CategorySector): string => {
  */
 export const edgePath = (edge: PlacedEdge): string =>
   drawHandLine(edge.from, edge.to, edge.id);
-
-/** The items that lead to `id`, the steps before it. */
-export const previousOf = (
-  id: string,
-  edges: readonly RoadmapEdge[]
-): readonly string[] =>
-  edges.flatMap((edge) => {
-    if (edge.to !== id) {
-      return [];
-    }
-    return [edge.from];
-  });
 
 const GRAPHEMES = new Intl.Segmenter("ja", { granularity: "grapheme" });
 

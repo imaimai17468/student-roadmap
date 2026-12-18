@@ -26,12 +26,19 @@ export const SEPARATION_BOX = {
  * it sits on the centre, a hair off zero so the sideways step along a ring
  * still divides by its radius.
  */
+/** How far apart the rings past the first lie, in graph units. */
+export const RING_GAP = 230;
+
 export const RING_RADII = {
   0: Number.EPSILON,
   1: 270,
   2: 500,
   3: 730,
   4: 960,
+  5: 1190,
+  6: 1420,
+  7: 1650,
+  8: 1880,
 } satisfies Record<Tier, number>;
 
 /**
@@ -55,9 +62,6 @@ export const CATEGORY_LABEL = { fontSize: 64, letterSpacing: 0.04, offset: 28 };
 
 /** How many steps along a sector's outer arc the map's bounds are measured at. */
 export const ARC_SAMPLES = 24;
-
-/** How far apart siblings on one ring start, measured along the ring. */
-export const SIBLING_GAP = 230;
 
 /** How many rounds of nudging the layout spends pulling overlapping boxes apart. */
 export const SEPARATION_ROUNDS = 80;

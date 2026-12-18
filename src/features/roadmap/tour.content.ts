@@ -4,15 +4,15 @@ import type { TourStep } from "./tour.ts";
 /** The map tour's steps, in the order they are shown, each naming the items it lights up. */
 export const TOUR_STEPS: Array.NonEmptyReadonlyArray<TourStep> = [
   {
-    targets: ["expertise-intro", "ex-dig"],
+    targets: ["expertise-intro", "tech-means"],
     text: "項目は線でつながっていて、手前の項目をすべて完了すると次に着手できます。まだ着手できない項目も、開いて読めます。",
   },
   {
     targets: ["expertise-intro"],
-    text: "「はじめに」と各道の最初の項目は、案内役と話しながら進める項目です。",
+    text: "「はじめに」や各道の最初の項目のように、案内役と話しながら進める項目があります。",
   },
   {
-    targets: ["ex-dig"],
+    targets: ["tm-frontend"],
     text: "そのほかの項目は、開いて自分で「進行中」「完了」をつけます。進み具合はこの端末に保存されます。",
   },
   {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type {
   Category,
   CategorySector,
+  NodeMode,
   NodeRole,
   Point,
   RoadmapEdge,
@@ -24,7 +25,6 @@ import {
   RING_RADII,
   SECTOR_RADII,
   SEPARATION_BOX,
-  SIBLING_GAP,
 } from "./map.tuning.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
@@ -55,8 +55,12 @@ const categories: readonly Category[] = [
   { id: "society", label: "社会接続" },
 ];
 
-/** Where a sibling one step along tier 2 lands, across and aside from its track's direction. */
-const siblingAngle = SIBLING_GAP / RING_RADII[2];
+/**
+ * Where the first of three siblings on tier 2 with nothing before them lands,
+ * across and aside from its track's direction: each takes a third of the
+ * track's half of the ring, less the gaps between the two categories.
+ */
+const siblingAngle = (Math.PI - CATEGORY_GAP) / 3;
 const siblingAcross = Math.round(RING_RADII[2] * Math.cos(siblingAngle));
 const siblingAside = Math.round(RING_RADII[2] * Math.sin(siblingAngle));
 
@@ -65,11 +69,61 @@ const overlaps = (left: Point, right: Point): boolean =>
   Math.abs(left.x - right.x) < SEPARATION_BOX.width - 0.5 &&
   Math.abs(left.y - right.y) < SEPARATION_BOX.height - 0.5;
 
-const positions = (nodes: readonly RoadmapNode[]): readonly Point[] =>
-  layoutGraph(nodes, [], tracks, categories).nodes.map(({ x, y }) => ({
+const positions = (
+  nodes: readonly RoadmapNode[],
+  edges: readonly RoadmapEdge[] = []
+): readonly Point[] =>
+  layoutGraph(nodes, edges, tracks, categories).nodes.map(({ x, y }) => ({
     x: Math.round(x) + 0,
     y: Math.round(y) + 0,
   }));
+
+/**
+ * The part of a line, as fractions of its length from 0 to 1, whose position
+ * along one axis lies between `min` and `max`.
+ */
+const axisRange = (
+  start: number,
+  delta: number,
+  min: number,
+  max: number
+): readonly [number, number] => {
+  if (delta === 0) {
+    if (start < min || start > max) {
+      return [1, 0];
+    }
+    return [0, 1];
+  }
+  const first = (min - start) / delta;
+  const second = (max - start) / delta;
+  return [Math.min(first, second), Math.max(first, second)];
+};
+
+/**
+ * Whether the straight line from `from` to `to` passes through the box of a
+ * node at `center`: some part of it lies inside the box on both axes at once.
+ */
+const crossesBox = (from: Point, to: Point, center: Point): boolean => {
+  const halfWidth = NODE_SIZE.width / 2;
+  const halfHeight = NODE_SIZE.height / 2;
+  const [xLow, xHigh] = axisRange(
+    from.x,
+    to.x - from.x,
+    center.x - halfWidth,
+    center.x + halfWidth
+  );
+  const [yLow, yHigh] = axisRange(
+    from.y,
+    to.y - from.y,
+    center.y - halfHeight,
+    center.y + halfHeight
+  );
+  return Math.max(0, xLow, yLow) <= Math.min(1, xHigh, yHigh);
+};
+
+/** An angle to six places, with a negative zero read as zero. */
+const roundedAngle = (angle: number): number =>
+  Math.round(angle * 1e6) / 1e6 + 0;
 
 const overlappingPairs = (points: readonly Point[]) =>
   points.flatMap((left, index) =>
@@ -100,11 +154,101 @@ describe(layoutGraph, () => {
 
   it("should place a node further out when its tier is later", () => {
     expect(
-      positions([node("a", "network", 1), node("b", "network", 3)])
+      positions(
+        [node("a", "network", 1), node("b", "network", 3)],
+        [{ from: "a", kind: "next", to: "b" }]
+      )
     ).toStrictEqual([
       { x: RING_RADII[1], y: 0 },
       { x: RING_RADII[3], y: 0 },
     ]);
+  });
+
+  it("should give a track a share of the ring in proportion to its weight when one weighs more", () => {
+    const [heavy, light] = layoutGraph(
+      [node("a", "network", 1), node("b", "expertise", 1)],
+      [],
+      [
+        { category: "society", id: "network", label: "人脈", weight: 3 },
+        { category: "ability", id: "expertise", label: "技術" },
+      ],
+      categories
+    ).nodes.map(({ x, y }) => Math.atan2(y, x).toFixed(6));
+    const share = (2 * Math.PI - 2 * CATEGORY_GAP) / 4;
+    const start = -Math.PI / 2 + CATEGORY_GAP / 2;
+    expect([heavy, light]).toStrictEqual([
+      (start + 1.5 * share).toFixed(6),
+      (start + 3 * share + CATEGORY_GAP + share / 2 - 2 * Math.PI).toFixed(6),
+    ]);
+  });
+
+  it("should split a node's angle among its branches in proportion to the branches each leads on to when they branch unevenly", () => {
+    const angles = layoutGraph(
+      [
+        node("a", "network", 1),
+        node("b", "network", 2),
+        node("c", "network", 2),
+        node("d", "network", 3),
+        node("e", "network", 4),
+        node("f", "network", 3),
+        node("g", "network", 4),
+      ],
+      [
+        { from: "a", kind: "next", to: "b" },
+        { from: "a", kind: "next", to: "c" },
+        { from: "b", kind: "next", to: "d" },
+        { from: "b", kind: "next", to: "e" },
+        { from: "b", kind: "next", to: "f" },
+        { from: "c", kind: "next", to: "g" },
+      ],
+      tracks,
+      categories
+    ).nodes.map(({ x, y }) => roundedAngle(Math.atan2(y, x)));
+    const width = Math.PI - CATEGORY_GAP;
+    const from = -width / 2;
+    expect(angles).toStrictEqual(
+      [
+        0,
+        from + (3 / 8) * width,
+        from + (7 / 8) * width,
+        ...[1, 3, 5].map((eighth) => from + (eighth / 8) * width),
+        from + (7 / 8) * width,
+      ].map(roundedAngle)
+    );
+  });
+
+  it("should place a node that two branches lead to between them when the branches meet again", () => {
+    expect(
+      positions(
+        [
+          node("a", "network", 1),
+          node("b", "network", 2),
+          node("c", "network", 2),
+          node("d", "network", 3),
+        ],
+        [
+          { from: "a", kind: "next", to: "b" },
+          { from: "a", kind: "next", to: "c" },
+          { from: "b", kind: "next", to: "d" },
+          { from: "c", kind: "next", to: "d" },
+        ]
+      ).at(-1)
+    ).toStrictEqual({ x: RING_RADII[3], y: 0 });
+  });
+
+  it("should run no line across a box it does not join when the real roadmap is laid out", () => {
+    const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
+    expect(
+      layout.edges.flatMap((edge) =>
+        layout.nodes
+          .filter(
+            ({ node: crossed }) =>
+              crossed.id !== edge.sourceId && crossed.id !== edge.targetId
+          )
+          .filter((box) => crossesBox(edge.from, edge.to, box))
+          .map(({ node: crossed }) => `${edge.id} ${crossed.id}`)
+      )
+    ).toStrictEqual([]);
   });
 
   it("should leave no two boxes overlapping when the real roadmap is laid out", () => {
@@ -319,6 +463,32 @@ describe("layoutGraph's sectors", () => {
     });
   });
 
+  it("should step each track's part of the outer edge out past its own outermost ring when the tracks reach out differently", () => {
+    const society = layoutGraph(
+      [node("a", "network", 1), node("b", "career", 3)],
+      [],
+      twoInOne,
+      categories
+    ).sectors.find((sector) => sector.category === "society");
+    expect(society?.steps.map((step) => step.outer)).toStrictEqual([
+      RING_RADII[1] + SECTOR_RADII.beyondOutermost,
+      RING_RADII[3] + SECTOR_RADII.beyondOutermost,
+    ]);
+  });
+
+  it("should reach a track with no node out as far as the sector's outermost one when its category holds nodes elsewhere", () => {
+    const society = layoutGraph(
+      [node("b", "career", 3)],
+      [],
+      twoInOne,
+      categories
+    ).sectors.find((sector) => sector.category === "society");
+    expect(society?.steps.map((step) => step.outer)).toStrictEqual([
+      RING_RADII[3] + SECTOR_RADII.beyondOutermost,
+      RING_RADII[3] + SECTOR_RADII.beyondOutermost,
+    ]);
+  });
+
   it("should reach the bounds to the ends of the sector's outer arc when the arc is the outermost part", () => {
     const { bounds } = layoutGraph(
       [node("a", "network", 3)],
@@ -372,6 +542,7 @@ describe(sectorPath, () => {
     label: "能力形成",
     labelAt: { x: 0, y: 0 },
     outer: 200,
+    steps: [{ from: 0, outer: 200, to: Math.PI / 2 }],
     to: Math.PI / 2,
   } satisfies CategorySector;
 
@@ -382,23 +553,46 @@ describe(sectorPath, () => {
   });
 
   it("should turn through the far side of the ring so the path still closes on itself when the sector takes the whole ring", () => {
-    expect(sectorPath({ ...sector, to: 2 * Math.PI })).toBe(
+    expect(
+      sectorPath({
+        ...sector,
+        steps: [{ from: 0, outer: 200, to: 2 * Math.PI }],
+        to: 2 * Math.PI,
+      })
+    ).toBe(
       "M 200.0 0.0 A 200 200 0 0 1 -200.0 0.0 A 200 200 0 0 1 200.0 -0.0 L 100.0 -0.0 A 100 100 0 0 0 -100.0 0.0 A 100 100 0 0 0 100.0 0.0 Z"
+    );
+  });
+
+  it("should step out along a straight line to the next track's edge when two tracks reach out differently", () => {
+    expect(
+      sectorPath({
+        ...sector,
+        steps: [
+          { from: 0, outer: 200, to: Math.PI / 4 },
+          { from: Math.PI / 4, outer: 300, to: Math.PI / 2 },
+        ],
+      })
+    ).toBe(
+      "M 200.0 0.0 A 200 200 0 0 1 184.8 76.5 A 200 200 0 0 1 141.4 141.4 L 212.1 212.1 A 300 300 0 0 1 114.8 277.2 A 300 300 0 0 1 0.0 300.0 L 0.0 100.0 A 100 100 0 0 0 70.7 70.7 A 100 100 0 0 0 100.0 0.0 Z"
     );
   });
 });
 
 describe(nodeRoleOf, () => {
+  const lesson = { kind: "dialog", lines: ["一言"] } satisfies NodeMode;
+  const progress = { kind: "progress" } satisfies NodeMode;
+
   it.each([
-    [0, "hub"],
-    [1, "head"],
-    [2, "step"],
-    [3, "step"],
-    [4, "step"],
-  ] satisfies readonly (readonly [Tier, NodeRole])[])(
-    "should call a node of tier %i a %s when its role is read",
-    (tier, role) => {
-      expect(nodeRoleOf(tier)).toBe(role);
+    [0, lesson, "hub"],
+    [1, lesson, "lesson"],
+    [2, lesson, "lesson"],
+    [2, progress, "step"],
+    [5, progress, "step"],
+  ] satisfies readonly (readonly [Tier, NodeMode, NodeRole])[])(
+    "should call a node of tier %i that is a %o a %s when its role is read",
+    (tier, mode, role) => {
+      expect(nodeRoleOf({ mode, tier })).toBe(role);
     }
   );
 });

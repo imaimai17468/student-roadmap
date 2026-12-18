@@ -6,6 +6,7 @@ import type {
   Track,
 } from "./graph.ts";
 import { START_LESSON_LINES } from "./start-lesson.content.ts";
+import { TECH_EDGES, TECH_NODES } from "./tech-tree.content.ts";
 import { TRACK_LESSON_LINES } from "./track-lessons.content.ts";
 
 const PROGRESS: NodeMode = { kind: "progress" };
@@ -24,7 +25,7 @@ export const CATEGORIES: readonly Category[] = [
  */
 export const TRACKS: readonly Track[] = [
   { category: "start", id: "start", label: "スタート" },
-  { category: "ability", id: "expertise", label: "技術・専門性" },
+  { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 3 },
   { category: "ability", id: "collaboration", label: "対人・協働能力" },
   { category: "ability", id: "intellect", label: "教養・知的能力" },
   { category: "society", id: "career", label: "キャリア・社会理解" },
@@ -45,62 +46,19 @@ export const NODES: readonly RoadmapNode[] = [
     title: "はじめに",
     track: "start",
   },
-  // 能力形成・技術・専門性
+  // 能力形成・技術を学ぶ
   {
     category: "ability",
     id: "expertise-intro",
     mode: { kind: "dialog", lines: TRACK_LESSON_LINES.expertise },
     summary:
-      "案内役と話しながら、「技術・専門性」の道で何をするのかを知る。話し終えて「完了」を押すと、この道の最初の項目に着手できるようになる。",
+      "案内役の話を聞いて、技術を学ぶきっかけを、目的から始まるものと手段から始まるものの両方から捉え直す。話し終えて「完了」を押すと、この道の最初の項目に着手できるようになる。",
     tier: 1,
     timing: "いつでも",
-    title: "技術・専門性",
+    title: "志向の見方",
     track: "expertise",
   },
-  {
-    category: "ability",
-    id: "ex-dig",
-    mode: PROGRESS,
-    summary:
-      "授業で気になったことを、教科書の先の章や参考文献まで追いかけてみる。一つのテーマを深く調べると、ほかの授業の内容とのつながりも見えてくる。",
-    tier: 2,
-    timing: "1年前期",
-    title: "興味を持った授業を一つ深掘りする",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "ex-make",
-    mode: PROGRESS,
-    summary:
-      "習った知識を使って、小さな作品や道具など、レポートとは違う形のものを作ってみる。実際に使うと、分かったつもりのところと本当に分かっているところの違いがはっきりする。",
-    tier: 3,
-    timing: "授業に慣れたら",
-    title: "学んだことを使って何か作る",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "ex-cert",
-    mode: PROGRESS,
-    summary:
-      "資格や検定は試験日と出題範囲が決まっているので、勉強の計画を立てやすい。合格すれば、身につけたことを人に示す材料にもなる。",
-    tier: 3,
-    timing: "目標がほしいとき",
-    title: "資格や検定に挑戦する",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "ex-seminar",
-    mode: PROGRESS,
-    summary:
-      "ゼミや研究室を選ぶと、大学の後半で何を専門に学ぶかが決まる。説明会や先輩の話で、研究テーマに加えて指導の進め方や雰囲気も確かめておく。",
-    tier: 4,
-    timing: "2〜3年",
-    title: "ゼミや研究室で専門を決める",
-    track: "expertise",
-  },
+  ...TECH_NODES,
   // 能力形成・対人・協働能力
   {
     category: "ability",
@@ -436,12 +394,9 @@ export const EDGES: readonly RoadmapEdge[] = [
   { from: "start", kind: "next", to: "network-intro" },
   { from: "start", kind: "next", to: "experience-intro" },
   { from: "start", kind: "next", to: "values-intro" },
-  // 能力形成・技術・専門性
-  { from: "expertise-intro", kind: "next", to: "ex-dig" },
-  { from: "ex-dig", kind: "next", to: "ex-make" },
-  { from: "ex-dig", kind: "next", to: "ex-cert" },
-  { from: "ex-make", kind: "next", to: "ex-seminar" },
-  { from: "ex-cert", kind: "next", to: "ex-seminar" },
+  // 能力形成・技術を学ぶ: a driver leads to each of its items at once, with no
+  // 能力形成・技術を学ぶ
+  ...TECH_EDGES,
   // 能力形成・対人・協働能力
   { from: "collaboration-intro", kind: "next", to: "co-question" },
   { from: "co-question", kind: "next", to: "co-role" },
