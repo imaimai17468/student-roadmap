@@ -58,8 +58,8 @@ export const SECTOR_RADII = { beyondOutermost: 120, inner: 160 };
  * keeps once the view is zoomed in far enough to draw it smaller than
  * `fontSize`. `letterSpacing` is the space added after each character as a
  * share of the size. `clearance` is the room, in graph units, kept between
- * the name and a box, a line, the hub's ring, another name and the edge of
- * its sector. The name is tried on `rings` rings `ringStep` graph units apart
+ * the name and a box, a line, the hub's ring and the edge of its sector; two
+ * names each keep their own, so they stay twice `clearance` apart. The name is tried on `rings` rings `ringStep` graph units apart
  * out from the hub, at `sides` spots on each, `sideShare` of its sector's
  * angle apart, and sits at the first that is clear; where none is, it sits
  * `offset` graph units beyond the sector's outer edge.
