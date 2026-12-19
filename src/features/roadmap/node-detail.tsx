@@ -3,13 +3,15 @@ import type { ReactNode } from "react";
 import { Button } from "@/shared/ui/button";
 import { CategoryDot } from "./category-dot.tsx";
 import { formatPlaceLabel } from "./detail-meta.ts";
-import type { RoadmapNode } from "./graph.ts";
+import type { CategoryId, RoadmapNode } from "./graph.ts";
 import type { OtherPlace } from "./other-places.ts";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 
 export interface NodeDetailProps {
   /** The control that marks the item or starts its lesson, under the summary. */
   readonly action: ReactNode;
+  /** The category of the track the open box sits in. */
+  readonly category: CategoryId;
   readonly categoryLabel: string;
   /** Moves focus to the heading when the panel opens, for a keyboard user. */
   readonly focusesHeading: boolean;
@@ -43,6 +45,7 @@ const HEADING_REF = {
  */
 export const NodeDetail = ({
   action,
+  category,
   categoryLabel,
   focusesHeading,
   node,
@@ -62,7 +65,7 @@ export const NodeDetail = ({
           className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground"
           data-detail-part="meta"
         >
-          <CategoryDot category={node.category} />
+          <CategoryDot category={category} />
           <span>{formatPlaceLabel(categoryLabel, trackLabel, node.title)}</span>
           <span aria-hidden="true">·</span>
           <span>目安：{node.timing}</span>

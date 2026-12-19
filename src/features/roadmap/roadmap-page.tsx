@@ -17,6 +17,7 @@ import {
   NO_CELEBRATION,
   playedUpdate,
 } from "./celebration.ts";
+import { boxPlaceOf } from "./detail-meta.ts";
 import { glideFrame } from "./glide.ts";
 import type { NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
@@ -83,9 +84,6 @@ const NODE_BY_ID = new Map(NODES.map((node) => [node.id, node]));
 const BOX_BY_KEY = new Map(LAYOUT.nodes.map((placed) => [placed.key, placed]));
 const TITLE_BY_ID = new Map(NODES.map((node) => [node.id, node.title]));
 const BOX_NOTES = boxNotesOf(LAYOUT.nodes, TITLE_BY_ID, EDGES);
-const CATEGORY_LABELS = new Map(
-  CATEGORIES.map((category) => [category.id, category.label])
-);
 const TRACK_LABELS = new Map(TRACKS.map((track) => [track.id, track.label]));
 const VIEW_CENTER = {
   x: LAYOUT.bounds.x + LAYOUT.bounds.width / 2,
@@ -640,7 +638,8 @@ export const RoadmapPage = () => {
           selectedId={selectedId}
           selectedKey={selectedKeyOf(panel)}
           svgRef={svgRef}
-          trackLabels={TRACK_LABELS}
+          categories={CATEGORIES}
+          tracks={TRACKS}
           view={view}
         />
       </div>
@@ -678,12 +677,12 @@ export const RoadmapPage = () => {
             action={actionFor(shownNode)}
             focusesHeading={panel.focusesHeading}
             key={panel.pickCount}
-            categoryLabel={CATEGORY_LABELS.get(shownNode.category) ?? ""}
-            trackLabel={
-              TRACK_LABELS.get(
-                BOX_BY_KEY.get(panel.boxKey)?.track ?? shownNode.track
-              ) ?? ""
-            }
+            {...boxPlaceOf(
+              BOX_BY_KEY.get(panel.boxKey)?.track ?? shownNode.track,
+              shownNode,
+              TRACKS,
+              CATEGORIES
+            )}
             node={shownNode}
             onClose={close}
             onShowPlace={showOtherPlace}

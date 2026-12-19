@@ -1,5 +1,6 @@
 import { String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
+import { layoutGraph } from "./graph.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
 const ids = new Set(NODES.map((node) => node.id));
@@ -105,14 +106,22 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should keep each step inside one category when an edge leaves anywhere but the start", () => {
+  it("should keep each step inside one category, but for the items shared on purpose across categories, when an edge leaves anywhere but the start", () => {
     expect(
       EDGES.filter(
         (edge) =>
           categoryOfNode.get(edge.from) !== "start" &&
           categoryOfNode.get(edge.from) !== categoryOfNode.get(edge.to)
       ).map((edge) => `${edge.from} -> ${edge.to}`)
-    ).toStrictEqual([]);
+    ).toStrictEqual(["nw-community -> te-community-students"]);
+  });
+
+  it("should give an item shared across categories a box in each parent's track when the real roadmap is laid out", () => {
+    expect(
+      layoutGraph(NODES, EDGES, TRACKS, CATEGORIES)
+        .nodes.filter((box) => box.node.id === "te-community-students")
+        .map((box) => box.track)
+    ).toStrictEqual(["expertise", "network"]);
   });
 
   it("should give every line of a lesson its own text when the dialog items are listed, so each bubble keeps its own key", () => {
@@ -492,6 +501,77 @@ describe("the roadmap content", () => {
             "日常の小さな喜びに目を向ける",
             "自分にとっての幸福を考える",
             "平穏な時間の価値を考える",
+          ],
+        ],
+      ])
+    );
+  });
+
+  it("should open the six groups of 人脈・社会的資産 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {
+    expect(groupsBelow("network-intro")).toStrictEqual(
+      asLessonGroups([
+        [
+          "人とのつながり",
+          [
+            "異なる世代の人と関わる",
+            "異なる専門性を持つ人と関わる",
+            "興味や価値観を共有する",
+            "尊敬できる人を見つける",
+            "既存の人間関係を大切にする",
+          ],
+        ],
+        [
+          "コミュニティ",
+          [
+            "学生コミュニティに参加する",
+            "技術コミュニティに参加する",
+            "オンラインコミュニティに参加する",
+            "イベントに参加する",
+            "イベントの運営に関わる",
+            "自らコミュニティを立ち上げる",
+          ],
+        ],
+        [
+          "発信・アウトプット",
+          [
+            "SNSで発信する",
+            "技術記事を書く",
+            "成果物を公開する",
+            "LT・技術登壇を経験する",
+            "自身の考えや価値観を発信する",
+            "他者の発信に反応する",
+          ],
+        ],
+        [
+          "社会的信用・認知",
+          [
+            "自身の活動を記録する",
+            "自身の専門性を公開する",
+            "ポートフォリオを公開する",
+            "継続的に活動する",
+            "自身に対する他者の認識を知る",
+          ],
+        ],
+        [
+          "機会の獲得・創出",
+          [
+            "興味のある活動を探す",
+            "自ら機会を求める",
+            "興味や希望を他者に伝える",
+            "他者からの誘いに応じる",
+            "自ら新しい活動を企画する",
+            "人と人をつなぐ",
+          ],
+        ],
+        [
+          "他者・社会への還元",
+          [
+            "自身の知識を共有する",
+            "他者の学習を支援する",
+            "後輩の相談に乗る",
+            "他者に機会を提供する",
+            "OSS・コミュニティに貢献する",
+            "自身が受けた支援を振り返る",
           ],
         ],
       ])

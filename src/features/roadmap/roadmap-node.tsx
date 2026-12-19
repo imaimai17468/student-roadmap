@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Burst } from "./burst.tsx";
 import type { NodeCelebration } from "./celebration.ts";
-import type { PlacedNode } from "./graph.ts";
+import type { CategoryId, PlacedNode } from "./graph.ts";
 import { labelLines, nodeRoleOf } from "./graph.ts";
 import { nodeStateOf } from "./lock.ts";
 import { BOX_RECT, NODE_SIZE } from "./map.tuning.ts";
@@ -40,6 +40,8 @@ const STATUS_MARKS = {
 } satisfies Record<Status, ReactNode>;
 
 export interface RoadmapNodeProps {
+  /** The category of the track the box sits in, which a box shared from another category takes too. */
+  readonly category: CategoryId;
   /** The part the item plays in the completion animation now playing. */
   readonly celebration: NodeCelebration;
   /** Whether this box is the one the open item was picked from or moved to. */
@@ -61,6 +63,7 @@ export interface RoadmapNodeProps {
 }
 
 export const RoadmapNode = ({
+  category,
   celebration,
   isCurrent,
   isLocked,
@@ -85,7 +88,7 @@ export const RoadmapNode = ({
       )}
       aria-current={isCurrent}
       data-map-node=""
-      data-category={node.category}
+      data-category={category}
       data-celebration={celebration}
       data-locked={isLocked}
       data-node-id={node.id}
