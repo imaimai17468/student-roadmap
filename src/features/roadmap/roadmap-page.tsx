@@ -276,7 +276,7 @@ const useGlidingView = () => {
  * `beforeReplay` clears the map before it opens again.
  */
 const useMapTour = (
-  svgRef: RefObject<SVGSVGElement | null>,
+  mapRef: RefObject<HTMLDivElement | null>,
   moveView: (update: ViewUpdate, anchor: Point) => void,
   beforeReplay: () => void
 ) => {
@@ -290,7 +290,7 @@ const useMapTour = (
   const targets = tourTargetsOf(shown);
 
   const onStepShown = useEffectEvent((shownTargets: readonly string[]) => {
-    const element = svgRef.current;
+    const element = mapRef.current;
     if (element === null) {
       return;
     }
@@ -425,7 +425,7 @@ export const RoadmapPage = () => {
   const startButtonRef = useRef<HTMLButtonElement | null>(null);
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastInput = useRef<InputKind>("pointer");
-  const svgRef = useRef<SVGSVGElement | null>(null);
+  const mapRef = useRef<HTMLDivElement | null>(null);
   const tourHoleRef = useRef<SVGRectElement | null>(null);
   const progress = useSyncExternalStore(
     progressStore.subscribe,
@@ -454,7 +454,7 @@ export const RoadmapPage = () => {
 
   // Moves the view so the box sits beside the detail panel.
   const bringIntoView = (key: string, motion: Motion) => {
-    const element = svgRef.current;
+    const element = mapRef.current;
     const target = BOX_BY_KEY.get(key);
     if (element === null || target === undefined) {
       return;
@@ -603,7 +603,7 @@ export const RoadmapPage = () => {
     next: showNextTourStep,
     replay: replayTour,
     shown: shownTour,
-  } = useMapTour(svgRef, moveView, close);
+  } = useMapTour(mapRef, moveView, close);
 
   const recordInput = (input: InputKind) => {
     lastInput.current = input;
@@ -641,7 +641,7 @@ export const RoadmapPage = () => {
           progress={progress}
           selectedId={selectedId}
           selectedKey={selectedKeyOf(panel)}
-          svgRef={svgRef}
+          mapRef={mapRef}
           categories={CATEGORIES}
           tracks={TRACKS}
           viewStore={viewStore}

@@ -46,6 +46,10 @@ export const releasePointer = (
   return { pointers, travel: gesture.travel };
 };
 
+/** Whether any pointer is pressed on the map. */
+export const isPressed = (gesture: Gesture): boolean =>
+  !Iterable.isEmpty(gesture.pointers);
+
 /** Whether the pointers moved far enough that a release is not a tap. */
 export const isDragging = (gesture: Gesture): boolean =>
   gesture.travel > TAP_SLOP;

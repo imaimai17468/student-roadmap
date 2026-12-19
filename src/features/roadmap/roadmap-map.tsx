@@ -7,6 +7,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { CELEBRATION_TIMELINE } from "./celebration.ts";
+import { drawnViewOf } from "./drawn-view.ts";
 import { EdgeBleedFilter } from "./edge-bleed-filter.tsx";
 import { edgeDrawingOf } from "./edge-drawing.ts";
 import { EDGE_LOCKED } from "./edge.tuning.ts";
@@ -14,6 +15,7 @@ import type { Gesture } from "./gesture.ts";
 import {
   IDLE_GESTURE,
   isDragging,
+  isPressed,
   pointerMoveOf,
   pressPointer,
   releasePointer,
@@ -24,7 +26,9 @@ import { MapEdges } from "./map-edges.tsx";
 import type { MapNodesProps } from "./map-nodes.tsx";
 import { MapNodes } from "./map-nodes.tsx";
 import { MapSectors } from "./map-sectors.tsx";
+import { ZOOM_SETTLE_MS } from "./map.tuning.ts";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
+import { watchScaleSettle } from "./scale-settle.ts";
 import { createViewBatch } from "./view-batch.ts";
 import type { ViewStore } from "./view-store.ts";
 import type { MeasuredScreen, ViewUpdate } from "./viewport.ts";
@@ -42,7 +46,8 @@ export interface RoadmapMapProps extends MapNodesProps {
   readonly onViewChange: (update: ViewUpdate) => void;
   /** Drawn over the items, inside the map's pan and zoom. */
   readonly overlay?: ReactNode;
-  readonly svgRef: RefObject<SVGSVGElement | null>;
+  /** The map's frame on screen, which a zoom in progress leaves unscaled. */
+  readonly mapRef: RefObject<HTMLDivElement | null>;
   /** The view, which this map draws again whenever it changes. */
   readonly viewStore: ViewStore;
 }
@@ -90,7 +95,7 @@ export const RoadmapMap = ({
   progress,
   selectedId,
   selectedKey,
-  svgRef,
+  mapRef,
   categories,
   tracks,
   viewStore,
@@ -102,9 +107,14 @@ export const RoadmapMap = ({
   );
   const gesture = useRef<Gesture>(IDLE_GESTURE);
   const [screen, setScreen] = useState<MeasuredScreen>(UNMEASURED_SCREEN);
+  const [drawnScale, setDrawnScale] = useState(
+    () => viewStore.getSnapshot().scale
+  );
   const { bounds } = layout;
+  const { boxScale, svgView } = drawnViewOf(view, drawnScale, bounds);
+  const boxStyle: MapCustomStyle = { "--map-box-scale": `${boxScale}` };
   const edgeFilterId = useId();
-  const edgeDrawing = edgeDrawingOf(view, bounds, screen);
+  const edgeDrawing = edgeDrawingOf(svgView, bounds, screen);
   const edgeStyle: MapCustomStyle = {
     "--edge-active-width": `${edgeDrawing.size.activeWidth}`,
     "--edge-locked-dash": `${edgeDrawing.size.dash} ${edgeDrawing.size.gap}`,
@@ -120,15 +130,31 @@ export const RoadmapMap = ({
     [onSelect]
   );
 
-  const attachSvg = useCallback(
-    (element: SVGSVGElement) => {
-      svgRef.current = element;
+  // The frame stays in place while the box inside it scales, so pointer
+  // positions and the map's box on screen are read from the frame.
+  const attachFrame = useCallback(
+    (element: HTMLDivElement) => {
+      mapRef.current = element;
       const toViewBox = (client: Point): Point =>
         clientToViewBox(client, bounds, element.getBoundingClientRect());
       const opening = element.getBoundingClientRect();
-      onViewChange(() => initialView(bounds, opening, { x: 0, y: 0 }));
+      const opened = initialView(bounds, opening, { x: 0, y: 0 });
+      onViewChange(() => opened);
+      setDrawnScale(opened.scale);
       setScreen(
         measuredScreenOf({ height: opening.height, width: opening.width })
+      );
+      const stopSettleWatch = watchScaleSettle(
+        viewStore,
+        setDrawnScale,
+        {
+          clear: (timerId) => {
+            window.clearTimeout(timerId);
+          },
+          start: (callback, delayMs) => window.setTimeout(callback, delayMs),
+        },
+        ZOOM_SETTLE_MS,
+        () => isPressed(gesture.current)
       );
       const batch = createViewBatch(onViewChange, {
         cancel: (frameId) => {
@@ -182,6 +208,7 @@ export const RoadmapMap = ({
       element.addEventListener("keydown", handleKeyDown);
       element.addEventListener("touchmove", holdPageStill, { passive: false });
       return () => {
+        stopSettleWatch();
         batch.cancel();
         screenObserver.disconnect();
         element.removeEventListener("touchmove", holdPageStill);
@@ -191,54 +218,62 @@ export const RoadmapMap = ({
         window.removeEventListener("pointerup", handlePointerUp);
         window.removeEventListener("pointercancel", handlePointerUp);
         element.removeEventListener("keydown", handleKeyDown);
-        svgRef.current = null;
+        mapRef.current = null;
       };
     },
-    [bounds, onViewChange, svgRef]
+    [bounds, mapRef, onViewChange, viewStore]
   );
 
   return (
-    <svg
-      aria-label={`${PAGE_COPY.title}の全体図`}
-      className="size-full bg-map-surface"
+    <div
+      className="size-full overflow-clip bg-map-surface"
       data-dotted-surface=""
       data-map-canvas=""
-      preserveAspectRatio="xMidYMid meet"
-      ref={attachSvg}
-      style={MAP_STYLE}
-      viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`}
+      ref={attachFrame}
     >
-      <defs>
-        <EdgeBleedFilter id={edgeFilterId} region={edgeDrawing.region} />
-      </defs>
-      <g transform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
-        <MapSectors layout={layout} />
-        <g
-          aria-hidden="true"
-          filter={`url(#${edgeFilterId})`}
-          style={edgeStyle}
+      <div className="size-full" data-map-box="" style={boxStyle}>
+        <svg
+          aria-label={`${PAGE_COPY.title}の全体図`}
+          className="size-full"
+          preserveAspectRatio="xMidYMid meet"
+          style={MAP_STYLE}
+          viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`}
         >
-          <MapEdges
-            celebration={celebration}
-            layout={layout}
-            locked={locked}
-            selectedId={selectedId}
-          />
-        </g>
-        <MapNodes
-          boxNotes={boxNotes}
-          categories={categories}
-          celebration={celebration}
-          layout={layout}
-          locked={locked}
-          onSelect={selectUnlessDragged}
-          progress={progress}
-          selectedId={selectedId}
-          selectedKey={selectedKey}
-          tracks={tracks}
-        />
-        {overlay}
-      </g>
-    </svg>
+          <defs>
+            <EdgeBleedFilter id={edgeFilterId} region={edgeDrawing.region} />
+          </defs>
+          <g
+            transform={`translate(${svgView.x} ${svgView.y}) scale(${svgView.scale})`}
+          >
+            <MapSectors layout={layout} />
+            <g
+              aria-hidden="true"
+              filter={`url(#${edgeFilterId})`}
+              style={edgeStyle}
+            >
+              <MapEdges
+                celebration={celebration}
+                layout={layout}
+                locked={locked}
+                selectedId={selectedId}
+              />
+            </g>
+            <MapNodes
+              boxNotes={boxNotes}
+              categories={categories}
+              celebration={celebration}
+              layout={layout}
+              locked={locked}
+              onSelect={selectUnlessDragged}
+              progress={progress}
+              selectedId={selectedId}
+              selectedKey={selectedKey}
+              tracks={tracks}
+            />
+            {overlay}
+          </g>
+        </svg>
+      </div>
+    </div>
   );
 };

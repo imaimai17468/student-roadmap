@@ -149,3 +149,9 @@ export const LABEL_HALF_WIDTH = 0.55;
  * read as two groups.
  */
 export const COMB_GROUP_GAP = 56;
+
+/**
+ * How long, in milliseconds, the view's scale must stay the same before the
+ * map is drawn again at it. Until then a zoom scales the map already drawn.
+ */
+export const ZOOM_SETTLE_MS = 150;
