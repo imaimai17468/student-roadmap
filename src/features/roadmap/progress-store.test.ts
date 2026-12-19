@@ -1,5 +1,6 @@
 import { Option } from "effect";
 import { describe, expect, it, vi } from "vite-plus/test";
+import type { NodeMode } from "./graph.ts";
 import type { ProgressStorage } from "./progress-store.ts";
 import { createProgressStore, PROGRESS_STORAGE_KEY } from "./progress-store.ts";
 
@@ -17,7 +18,10 @@ const memoryStorage = (saved: string) => {
 /** Fails the way a browser that refuses storage does, by raising an error. */
 const refuse = (key: string): string => decodeURIComponent(`%${key}`);
 
-const known = new Set(["a", "b"]);
+const known = new Map<string, NodeMode["kind"]>([
+  ["a", "progress"],
+  ["b", "progress"],
+]);
 
 describe(createProgressStore, () => {
   it("should start from the progress saved under the v1 key when an earlier visit saved some", () => {

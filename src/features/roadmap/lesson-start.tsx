@@ -24,9 +24,9 @@ export const LessonStart = ({
 }: LessonStartProps) => (
   <div className="flex flex-col gap-2">
     <p className="text-xs font-semibold tracking-wider text-muted-foreground">
-      進み具合：{STATUS_LABELS[status]}
+      進み具合：{STATUS_LABELS.dialog[status]}
     </p>
-    <LockHint blockers={blockers} />
+    <LockHint blockers={blockers} kind="dialog" />
     <Button
       className="self-start"
       disabled={blockers.length > 0}

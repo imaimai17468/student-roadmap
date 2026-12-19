@@ -13,7 +13,7 @@ export const TOUR_STEPS: Array.NonEmptyReadonlyArray<TourStep> = [
   },
   {
     targets: ["tm-frontend"],
-    text: "そのほかの項目は、開いて自分で「進行中」「完了」をつけます。進み具合はこの端末に保存されます。",
+    text: "そのほかの項目は、開いて自分で「進行中」「完了」をつけます。「人生経験・自己形成」の項目には、触れたものや考えたものに「触れた・考えた」をつけます。印はこの端末に保存されます。",
   },
   {
     targets: ["start"],

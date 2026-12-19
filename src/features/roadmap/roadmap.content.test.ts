@@ -1,5 +1,6 @@
 import { String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
+import type { MarkedKind } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
@@ -16,14 +17,16 @@ const groupsBelow = (id: string) =>
     group: labelOf(group),
     steps: below(group).map(labelOf),
   }));
+/** What `groupsBelow` gives for groups that are lessons over items of the kind `kind`. */
+const asGroupsOf =
+  (kind: MarkedKind) =>
+  (groups: readonly (readonly [string, readonly string[]])[]) =>
+    groups.map(([group, steps]) => ({
+      group: `${group} dialog`,
+      steps: steps.map((step) => `${step} ${kind}`),
+    }));
 /** What `groupsBelow` gives for groups that are lessons over steps to mark progress on. */
-const asLessonGroups = (
-  groups: readonly (readonly [string, readonly string[]])[]
-) =>
-  groups.map(([group, steps]) => ({
-    group: `${group} dialog`,
-    steps: steps.map((step) => `${step} progress`),
-  }));
+const asLessonGroups = asGroupsOf("progress");
 const kindsInto = (id: string) =>
   EDGES.filter((edge) => edge.to === id).map((edge) => edge.kind);
 const categoryOfTrack = new Map(
@@ -430,101 +433,120 @@ describe("the roadmap content", () => {
     );
   });
 
-  it("should open the nine groups of 人生経験・自己形成 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {
+  it("should open the nine groups of 人生経験・自己形成 from its opening lesson, each group a lesson over its own prompts for experience or reflection, when the track is listed", () => {
     expect(groupsBelow("life-intro")).toStrictEqual(
-      asLessonGroups([
+      asGroupsOf("reflection")([
         [
           "自己理解・自己認識",
           [
+            "自分の得意なことと苦手なことを考える",
             "自分の優秀さを認識する",
-            "自分の未熟さを認識する",
-            "自分が悩んでいることを考える",
-            "過去の自分を振り返る",
-            "自分と他者を比較する理由を考える",
+            "他者から見た自分を知る",
+            "自分が抑圧している側面について考える",
+            "過去と現在の自分を比較する",
           ],
         ],
         [
           "価値観・人生観",
           [
-            "価値とは何かを考える",
-            "無価値に感じるものを振り返る",
-            "楽観的虚無主義に触れる",
-            "自分の中にあるべき論を考える",
-            "自分なりの人生観を考える",
+            "自分にとっての価値とは何かを考える",
+            "無価値だと思っていたものを振り返る",
+            "異なる人生観や思想に触れる",
+            "自分が抱えている「べき論」を見直す",
+            "自分にとっての成功とは何かを考える",
           ],
         ],
         [
           "感情・内面との向き合い方",
           [
-            "自分の感情を言語化する",
-            "冷笑と熱血について考える",
-            "自分が抑圧しているものを考える",
-            "シャドーという考え方に触れる",
-            "自分の弱さと向き合う",
+            "自分の感情を言語化してみる",
+            "劣等感や焦燥感の背景を考える",
+            "自分が冷笑する理由を考える",
+            "自分が熱中できるものを振り返る",
+            "悩みを誰かに話してみる",
           ],
         ],
         [
           "他者との距離・敬意",
           [
-            "他者を過度に恐れていないか考える",
-            "他者に対する尊敬について考える",
-            "苦手な人との関わり方を考える",
-            "自分と他者の境界を考える",
+            "尊敬する人の人間的な側面を知る",
+            "苦手な人との関係を振り返る",
+            "他者に対する過度な権威視を見直す",
+            "自分とは異なる生き方を知る",
+            "他者との適切な距離について考える",
           ],
         ],
         [
           "余裕・健康・生活",
           [
-            "意識的に何もしない時間を作る",
             "自分の生活習慣を振り返る",
-            "心身の状態に目を向ける",
-            "逃げるという選択肢について考える",
-            "自分にとっての余裕を考える",
+            "何もしない時間を過ごす",
+            "自分が安心できる環境を知る",
+            "無理をしていることから距離を置く",
+            "食事や生活そのものを楽しむ",
+            "自分の心身の状態に目を向ける",
           ],
         ],
         [
           "時間・挑戦・失敗",
           [
-            "時間や年齢について考える",
-            "自ら期限を設定する",
+            "時間や年齢に対する価値観を考える",
+            "自分で期限を設けて何かに取り組む",
             "成功・失敗の判断基準を考える",
             "失敗した経験を振り返る",
-            "何かを諦めるという選択を考える",
+            "挑戦をやめるという選択について考える",
+            "過去の選択を現在の視点で見直す",
           ],
         ],
         [
           "好奇心・遊び",
           [
-            "役に立たないことを楽しむ",
-            "興味の赴くままに行動する",
-            "新しい趣味を見つける",
-            "子供の頃の興味を振り返る",
-            "成果を求めず何かに没頭する",
+            "役に立たないことに没頭する",
+            "興味の赴くままに寄り道する",
+            "新しい趣味を始めてみる",
+            "子供の頃に好きだったことを振り返る",
+            "成果を求めず何かを作ってみる",
           ],
         ],
         [
           "学生生活・青春",
           [
-            "サークル・部活動に触れる",
-            "学園祭・大学行事を楽しむ",
-            "友人と食事をする",
-            "友人と旅行・合宿をする",
-            "仲間と何かに没頭する",
-            "学生生活の思い出を残す",
+            "友人と目的のない時間を過ごす",
+            "旅行や遠出をする",
+            "仲間と合宿や共同制作を楽しむ",
+            "友人と食事を囲む",
+            "技術とは関係のない活動に参加する",
+            "学生という立場だからできる経験をする",
           ],
         ],
         [
           "不安・期待・幸福",
           [
-            "自分が不安に感じることを考える",
-            "自分の期待値を振り返る",
-            "日常の小さな喜びに目を向ける",
-            "自分にとっての幸福を考える",
-            "平穏な時間の価値を考える",
+            "自分の不安の背景を考える",
+            "自分や他者への期待値を見直す",
+            "日常の嬉しかったことを振り返る",
+            "平穏な生活そのものの価値を考える",
+            "自分にとっての幸福について考える",
           ],
         ],
       ])
     );
+  });
+
+  it("should make prompts for experience or reflection of the items of 人生経験・自己形成 alone when the nodes are listed", () => {
+    expect(
+      new Set(
+        NODES.filter((node) => node.mode.kind === "reflection").map(
+          (node) => node.track
+        )
+      )
+    ).toStrictEqual(new Set(["life"]));
+  });
+
+  it("should lead from no prompt for experience or reflection to another item when the edges are listed, because such a prompt is never done and the item after it would never open", () => {
+    expect(
+      EDGES.filter((edge) => modeOf.get(edge.from) === "reflection")
+    ).toStrictEqual([]);
   });
 
   it("should open the six groups of 人脈・社会的資産 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {

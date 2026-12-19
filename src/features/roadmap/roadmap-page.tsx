@@ -19,7 +19,7 @@ import {
 } from "./celebration.ts";
 import { boxPlaceOf } from "./detail-meta.ts";
 import { glideFrame } from "./glide.ts";
-import type { NodeMode, Point, RoadmapNode } from "./graph.ts";
+import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
@@ -109,7 +109,10 @@ const browserStorage: ProgressStorage = {
   },
 };
 
-const progressStore = createProgressStore(browserStorage, new Set(ALL_IDS));
+const progressStore = createProgressStore(
+  browserStorage,
+  new Map(NODES.map((node) => [node.id, node.mode.kind]))
+);
 
 const serverProgress = () => EMPTY_PROGRESS;
 
@@ -565,6 +568,21 @@ export const RoadmapPage = () => {
   // the control that marks it or starts it.
   const actionFor = (node: RoadmapNode): ReactNode => {
     const status = statusOf(progress, node.id);
+    const markWith = (kind: MarkedKind) => (
+      <StatusPicker
+        blockers={openedBlockers}
+        kind={kind}
+        onStatusChange={(next: Status) => {
+          const shown = changeStatus(node.id, next);
+          bringIntoView(panel.boxKey, currentMotion());
+          holdCelebration(node.id, shown);
+          afterDrawnFrame(() => {
+            playCelebration(shown);
+          });
+        }}
+        status={status}
+      />
+    );
     const actions = {
       dialog: (
         <LessonStart
@@ -576,20 +594,8 @@ export const RoadmapPage = () => {
           status={status}
         />
       ),
-      progress: (
-        <StatusPicker
-          blockers={openedBlockers}
-          onStatusChange={(next: Status) => {
-            const shown = changeStatus(node.id, next);
-            bringIntoView(panel.boxKey, currentMotion());
-            holdCelebration(node.id, shown);
-            afterDrawnFrame(() => {
-              playCelebration(shown);
-            });
-          }}
-          status={status}
-        />
-      ),
+      progress: markWith("progress"),
+      reflection: markWith("reflection"),
     } satisfies Record<NodeMode["kind"], ReactNode>;
     return actions[node.mode.kind];
   };

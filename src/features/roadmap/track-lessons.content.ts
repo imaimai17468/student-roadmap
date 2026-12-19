@@ -3,7 +3,7 @@ import type { LessonLines, TrackId } from "./graph.ts";
 /** What a track's opening lesson is called where its title is the track's name, which alone would name the whole track. */
 export const TRACK_INTRO_NAME = "はじめに";
 
-/** The ending every summary of a lesson with items hung below it shares: what finishing it opens. */
+/** The ending the summary of a lesson with steps or lessons hung below it shares: what finishing it opens. */
 export const OPENS_BELOW =
   "話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。";
 
@@ -65,6 +65,10 @@ export const TRACK_LESSON_LINES = {
     "必ずしも、そうした悩みに明確な答えを出す必要はありません。",
     "自分自身のことを完全に理解し、将来の生き方を確定させてから人生を歩み始めるのではなく、生きていく中で自分自身を知り、その都度、考え方や価値観を更新していけばよいと思っています。",
     "より優れたエンジニアになることだけでなく、自分自身が生きていることを楽しめるようになることも、大切にしてほしいと思います。",
+    "この領域に並べている項目は、すべてを経験し、完了するためのものではありません。",
+    "人生における経験や価値観の形成には、必ずしも明確な到達点が存在するわけではなく、一度考えたことについて、時間を経て再び考えることにも価値があります。",
+    "興味のある項目に触れてもよいですし、今の自分には必要ないと思うものは読み飛ばして構いません。学生生活を充実させるためのロードマップが、学生生活を窮屈にするものであってはならないと思っています。",
+    "この領域を終えることよりも、この領域について考え続けることを大切にしてください。",
   ],
   network: [
     "個人が社会の中で何を実現できるのかは、その人自身が持つ能力だけによって決まるわけではありません。",

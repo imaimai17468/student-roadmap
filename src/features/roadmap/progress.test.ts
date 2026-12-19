@@ -1,22 +1,32 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { Progress } from "./progress.ts";
+import type { NodeMode } from "./graph.ts";
+import type { Progress, Status } from "./progress.ts";
 import {
   decodeProgress,
   EMPTY_PROGRESS,
   encodeProgress,
-  STATUSES,
+  STATUSES_OF_KIND,
   statusOf,
   withStatus,
 } from "./progress.ts";
+import { STATUS_LABELS } from "./roadmap-ui.content.ts";
 
-const known = new Set(["a", "b", "c"]);
+const known = new Map<string, NodeMode["kind"]>([
+  ["a", "progress"],
+  ["b", "dialog"],
+  ["c", "progress"],
+  ["r", "reflection"],
+  ["s", "reflection"],
+  ["t", "reflection"],
+]);
 
-const progressOf = (entries: Record<string, "doing" | "done">): Progress =>
-  new Map(Object.entries(entries));
+const progressOf = (
+  entries: Record<string, "doing" | "done" | "touched">
+): Progress => new Map(Object.entries(entries));
 
 describe(decodeProgress, () => {
   it("should read back what encodeProgress wrote when the text is a saved record", () => {
-    const progress = progressOf({ a: "doing", b: "done" });
+    const progress = progressOf({ a: "doing", b: "doing", r: "touched" });
     expect(decodeProgress(encodeProgress(progress), known)).toStrictEqual(
       progress
     );
@@ -36,6 +46,46 @@ describe(decodeProgress, () => {
       progressOf({ a: "done" })
     );
   });
+
+  it("should read a reflection item saved as started or done as touched when the save predates its becoming one", () => {
+    const text = '{"r":"doing","s":"done","t":"touched"}';
+    expect(decodeProgress(text, known)).toStrictEqual(
+      progressOf({ r: "touched", s: "touched", t: "touched" })
+    );
+  });
+
+  it("should keep a lesson done when the save holds it done", () => {
+    expect(decodeProgress('{"b":"done"}', known)).toStrictEqual(
+      progressOf({ b: "done" })
+    );
+  });
+
+  it("should drop a touched entry on a lesson or a progress item when the save holds one", () => {
+    const text = '{"a":"touched","b":"touched","c":"done"}';
+    expect(decodeProgress(text, known)).toStrictEqual(
+      progressOf({ c: "done" })
+    );
+  });
+});
+
+describe("the status labels", () => {
+  it.each(
+    (["dialog", "progress", "reflection"] satisfies NodeMode["kind"][]).flatMap(
+      (kind) =>
+        (["doing", "done", "touched"] satisfies Status[]).map(
+          (saved): readonly [NodeMode["kind"], Status] => [kind, saved]
+        )
+    )
+  )(
+    "should name a %s item saved as %s as the status it reads as when its kind reads it as another",
+    (kind, saved) => {
+      const read = statusOf(
+        decodeProgress(`{"x":"${saved}"}`, new Map([["x", kind]])),
+        "x"
+      );
+      expect(STATUS_LABELS[kind][saved]).toBe(STATUS_LABELS[kind][read]);
+    }
+  );
 });
 
 describe(encodeProgress, () => {
@@ -74,7 +124,11 @@ describe(withStatus, () => {
 });
 
 describe("the status picker order", () => {
-  it("should list not started first when a picker shows the statuses", () => {
-    expect(STATUSES).toStrictEqual(["todo", "doing", "done"]);
+  it("should list not started first, then started and done, when a progress item's picker shows its statuses", () => {
+    expect(STATUSES_OF_KIND.progress).toStrictEqual(["todo", "doing", "done"]);
+  });
+
+  it("should offer only not started and touched, never done, when a reflection item's picker shows its statuses", () => {
+    expect(STATUSES_OF_KIND.reflection).toStrictEqual(["todo", "touched"]);
   });
 });
