@@ -23,6 +23,7 @@ import {
   sharedIdsOf,
   touchesItem,
 } from "./graph.ts";
+import { cornersOf, isWithin } from "./map-geometry.ts";
 import {
   CATEGORY_GAP,
   CATEGORY_LABEL,
@@ -144,28 +145,13 @@ const crossesBox = (from: Point, to: Point, center: Point): boolean => {
   return Math.max(0, xLow, yLow) <= Math.min(1, xHigh, yHigh);
 };
 
-/** The four corners of a node's box at `center`. */
-const cornersOf = (center: Point): readonly Point[] =>
-  [-1, 1].flatMap((across) =>
-    [-1, 1].map((down) => ({
-      x: center.x + (across * NODE_SIZE.width) / 2,
-      y: center.y + (down * NODE_SIZE.height) / 2,
-    }))
-  );
-
 /** Whether `point` lies inside `sector`: within its angle, past its inner arc, and inside the outer edge of the step at its angle. */
 const holds = (sector: CategorySector, point: Point): boolean => {
-  const turn = 2 * Math.PI;
-  const angle =
-    sector.from +
-    ((((Math.atan2(point.y, point.x) - sector.from) % turn) + turn) % turn);
   const radius = Math.hypot(point.x, point.y);
   return (
-    angle <= sector.to &&
+    isWithin(sector, point) &&
     radius >= sector.inner &&
-    sector.steps.some(
-      (step) => angle >= step.from && angle <= step.to && radius <= step.outer
-    )
+    sector.steps.some((step) => isWithin(step, point) && radius <= step.outer)
   );
 };
 
@@ -417,7 +403,7 @@ describe(layoutGraph, () => {
       layout.nodes
         .filter((box) => {
           const own = categoryOf.get(box.track);
-          const corners = cornersOf(box);
+          const corners = cornersOf(box, NODE_SIZE);
           const inOwn = layout.sectors
             .filter((sector) => sector.category === own)
             .every((sector) =>
@@ -1617,7 +1603,9 @@ describe("layoutGraph's comb blocks", () => {
             !layout.sectors.some(
               (sector) =>
                 sector.category === "society" &&
-                cornersOf(item).every((corner) => holds(sector, corner))
+                cornersOf(item, NODE_SIZE).every((corner) =>
+                  holds(sector, corner)
+                )
             )
         )
         .map(({ key }) => key),
@@ -1654,7 +1642,9 @@ describe("layoutGraph's comb blocks", () => {
             !layout.sectors.some(
               (sector) =>
                 sector.category === "society" &&
-                cornersOf(item).every((corner) => holds(sector, corner))
+                cornersOf(item, NODE_SIZE).every((corner) =>
+                  holds(sector, corner)
+                )
             )
         )
         .map(({ key }) => key),
@@ -1747,5 +1737,130 @@ describe("layoutGraph's comb order", () => {
     expect(
       Math.round((at.get("b0") ?? 0) - (at.get("a1") ?? 0))
     ).toBeGreaterThanOrEqual(SEPARATION_BOX.width);
+  });
+});
+
+describe("layoutGraph's packing", () => {
+  const twoInOne: readonly Track[] = [
+    { category: "start", id: "start", label: "はじめに" },
+    { category: "society", id: "network", label: "人脈・社会的資産" },
+    { category: "society", id: "career", label: "キャリア・社会理解" },
+    { category: "ability", id: "expertise", label: "技術・専門性" },
+  ];
+
+  it("should let a comb's block reach past its own track's angle into the rest of its category's sector when it moves in towards the hub", () => {
+    const layout = layoutGraph(
+      [
+        node("hub", "start", 0),
+        { ...node("r", "network", 1), branches: "wide-comb" },
+        ...leaves("r", 6).map((leaf) => node(leaf, "network", 2)),
+        { ...node("c", "career", 4), branches: "comb" },
+        ...leaves("c", 2).map((leaf) => node(leaf, "career", 5)),
+        node("e", "expertise", 1),
+        ...leaves("e", 20).map((leaf) => node(leaf, "expertise", 2)),
+      ],
+      [
+        lead("hub", "r"),
+        lead("hub", "c"),
+        lead("hub", "e"),
+        ...leaves("r", 6).map((leaf) => lead("r", leaf)),
+        ...leaves("c", 2).map((leaf) => lead("c", leaf)),
+        ...leaves("e", 20).map((leaf) => lead("e", leaf)),
+      ],
+      twoInOne,
+      categories
+    );
+    const society = layout.sectors.find(
+      (sector) => sector.category === "society"
+    );
+    const network = layout.nodes.filter(({ track }) => track === "network");
+    expect({
+      outsideOwnAngle: network.some((item) =>
+        cornersOf(item, NODE_SIZE).some((corner) =>
+          Option.exists(
+            Option.fromNullishOr(society?.steps.at(0)),
+            (span) => !isWithin(span, corner)
+          )
+        )
+      ),
+      outsideSector: network.filter(
+        (item) =>
+          !cornersOf(item, NODE_SIZE).every((corner) =>
+            Option.exists(Option.fromNullishOr(society), (found) =>
+              holds(found, corner)
+            )
+          )
+      ),
+    }).toStrictEqual({ outsideOwnAngle: true, outsideSector: [] });
+  });
+
+  it("should keep every comb's trunk and buses clear of another comb's boxes when the blocks move in towards the hub", () => {
+    const combsOf = (
+      ids: readonly string[],
+      track: RoadmapNode["track"],
+      tier: RoadmapNode["tier"]
+    ) => ids.map((id) => comb(id, tier, track));
+    const layout = layoutGraph(
+      [
+        node("hub", "start", 0),
+        { ...node("n0", "network", 1), branches: "wide-comb" },
+        comb("n0k0", 2),
+        ...["n0k1", "n0k2", "n0k3"].map((id) => node(id, "network", 2)),
+        comb("n1", 1),
+        ...["n1k2", "n1k4"].map((id) => node(id, "network", 2)),
+        ...combsOf(["c0", "c1"], "career", 1),
+        ...combsOf(["c0k3", "c1k1", "c1k2"], "career", 2),
+        ...["c0k3g0", "c1k1g3", "c1k2g1", "c1k2g2"].map((id) =>
+          node(id, "career", 3)
+        ),
+        comb("e0", 1, "expertise"),
+        comb("e0k0", 2, "expertise"),
+        node("e0k0g0", "expertise", 3),
+        node("e0k4", "expertise", 2),
+      ],
+      [
+        ...["n0", "n1", "c0", "c1", "e0"].map((id) => lead("hub", id)),
+        ...["n0k0", "n0k1", "n0k2", "n0k3"].map((id) => lead("n0", id)),
+        ...["n1k2", "n1k4"].map((id) => lead("n1", id)),
+        lead("c0", "c0k3"),
+        lead("c0k3", "c0k3g0"),
+        lead("c1", "c1k1"),
+        lead("c1k1", "c1k1g3"),
+        lead("c1", "c1k2"),
+        lead("c1k2", "c1k2g1"),
+        lead("c1k2", "c1k2g2"),
+        lead("e0", "e0k0"),
+        lead("e0k0", "e0k0g0"),
+        lead("e0", "e0k4"),
+      ],
+      twoInOne,
+      categories
+    );
+    expect(
+      layout.edges.flatMap((edge) =>
+        layout.nodes
+          .filter(
+            ({ node: crossed }) =>
+              ![edge.sourceId, ...edge.targetIds].includes(crossed.id)
+          )
+          .filter((placed) => crossesBox(edge.from, edge.to, placed))
+          .map(({ node: crossed }) => `${edge.id} ${crossed.id}`)
+      )
+    ).toStrictEqual([]);
+  });
+});
+
+describe("layoutGraph's item ids", () => {
+  it("should lay out an item whose id is also the name of a property every object has when it hangs on a comb", () => {
+    const { nodes } = layoutGraph(
+      [comb("constructor", 1), node("toString", "network", 2)],
+      [lead("constructor", "toString")],
+      tracks,
+      categories
+    );
+    expect(nodes.map(({ key }) => key)).toStrictEqual([
+      "constructor",
+      "toString",
+    ]);
   });
 });
