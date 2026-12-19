@@ -74,11 +74,16 @@ export interface PackStyle {
 }
 
 const movedBy = (boxes: readonly PackBox[], by: Point): readonly PackBox[] =>
-  boxes.map((box) => ({ id: box.id, x: box.x + by.x, y: box.y + by.y }));
+  boxes.map((box) => ({ id: box.id, ...shift(box, by) }));
 
 /** How far the box of `block` furthest from the hub lies once moved by `by`. */
 const furthestOf = (block: PackBlock, by: Point): number =>
-  Math.max(...block.boxes.map((box) => Math.hypot(box.x + by.x, box.y + by.y)));
+  Math.max(
+    ...block.boxes.map((box) => {
+      const at = shift(box, by);
+      return Math.hypot(at.x, at.y);
+    })
+  );
 
 /** `offsets` with the one at `index` replaced by `by`. */
 const replacedAt = (
