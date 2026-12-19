@@ -1,4 +1,5 @@
 import { Array, Option, Record } from "effect";
+import { labelHalfSize, placeCategoryLabels } from "./category-label.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
 import { combOf } from "./comb.ts";
 import { drawHandLine } from "./hand-line.shape.ts";
@@ -204,7 +205,8 @@ export interface Bounds {
 /**
  * The ring segment behind one category's tracks, from `inner` to `outer` and
  * clockwise from the angle `from` to `to` in radians, with the category's
- * name written at `labelAt`, outside it at its middle angle.
+ * name written at `labelAt`: inside it near the hub where a clear spot holds
+ * the name, and else outside it at its middle angle.
  */
 export interface CategorySector {
   readonly category: CategoryId;
@@ -212,7 +214,7 @@ export interface CategorySector {
   readonly inner: number;
   readonly label: string;
   readonly labelAt: Point;
-  /** The outer edge of the furthest of `steps`, which the name sits beyond. */
+  /** The outer edge of the furthest of `steps`. */
   readonly outer: number;
   /**
    * The outer edge track by track, clockwise from `from` to `to`, each
@@ -748,16 +750,6 @@ const shiftedPlaces = (
       .map(({ entry }) => entry)
   );
 
-/** Half the box a category's name takes, judged from its length. */
-const labelHalfSize = (label: string) => ({
-  height: CATEGORY_LABEL.fontSize / 2,
-  width:
-    (label.length *
-      CATEGORY_LABEL.fontSize *
-      (1 + CATEGORY_LABEL.letterSpacing)) /
-    2,
-});
-
 /**
  * How far out a sector reaches over `tracks`: past the node furthest from the
  * hub among those in them, where they hold one.
@@ -1161,7 +1153,14 @@ export const layoutGraph = (
     SEPARATION_BOX,
     SEPARATION_ROUNDS
   );
-  const sectors = sectorsOf(spans, unseparated, categories);
+  const strokes = [...trunksOf(places), ...linesOf(edges, places, separated)];
+  const sectors = placeCategoryLabels(
+    sectorsOf(spans, unseparated, categories),
+    {
+      boxes: separated,
+      lines: strokes.map(({ edge }) => edge),
+    }
+  );
   const nodeExtents = separated.map(({ x, y }): Extent => ({
     halfHeight: NODE_SIZE.height / 2,
     halfWidth: NODE_SIZE.width / 2,
@@ -1170,9 +1169,7 @@ export const layoutGraph = (
   }));
   return {
     bounds: boundsOf([...nodeExtents, ...sectors.flatMap(sectorExtents)]),
-    edges: [...trunksOf(places), ...linesOf(edges, places, separated)].map(
-      ({ edge }) => edge
-    ),
+    edges: strokes.map(({ edge }) => edge),
     nodes: separated.map(
       ({ key, node, parentId, track, x, y }): PlacedNode => ({
         key,

@@ -23,7 +23,11 @@ import {
   sharedIdsOf,
   touchesItem,
 } from "./graph.ts";
-import { cornersOf, isWithin } from "./map-geometry.ts";
+import {
+  cornersOf,
+  crossesBox as crossesSizedBox,
+  isWithin,
+} from "./map-geometry.ts";
 import {
   CATEGORY_GAP,
   CATEGORY_LABEL,
@@ -189,6 +193,26 @@ const overlappingPairs = (points: readonly Point[]) =>
       .filter((right) => overlaps(left, right))
       .map((right) => [left, right])
   );
+
+/** The box a category's name keeps clear at its largest: its own and the clearance round it. */
+const clearBoxOf = (label: string) => ({
+  height: CATEGORY_LABEL.fontSize + 2 * CATEGORY_LABEL.clearance,
+  width:
+    label.length *
+      CATEGORY_LABEL.fontSize *
+      (1 + CATEGORY_LABEL.letterSpacing) +
+    2 * CATEGORY_LABEL.clearance,
+});
+
+/** Whether two boxes centred on `centre` and `other` overlap. */
+const boxesMeet = (
+  centre: Point,
+  size: { readonly height: number; readonly width: number },
+  other: Point,
+  otherSize: { readonly height: number; readonly width: number }
+): boolean =>
+  Math.abs(centre.x - other.x) < (size.width + otherSize.width) / 2 &&
+  Math.abs(centre.y - other.y) < (size.height + otherSize.height) / 2;
 
 describe(layoutGraph, () => {
   it("should place the hub at the origin and centre the first track on the top when both are laid out", () => {
@@ -510,27 +534,23 @@ describe(layoutGraph, () => {
     });
   });
 
-  it("should set a category's name clear of its sector and inside the bounds when the sector is drawn", () => {
-    const { bounds, sectors } = layoutGraph(
-      [node("a", "network", 1), node("b", "network", 3)],
+  it("should set a category's name on its sector's middle angle at the first ring out from the hub where it clears the hub's ring when nothing else stands near the hub", () => {
+    const { sectors } = layoutGraph(
+      [node("b", "network", 3)],
       [],
       tracks,
       categories
     );
-    const outer = RING_RADII[3] + SECTOR_RADII.beyondOutermost;
-    const halfHeight = CATEGORY_LABEL.fontSize / 2;
-    expect({
-      labelAt: sectors.map(({ labelAt }) => ({
+    const reach = CATEGORY_LABEL.fontSize / 2 + CATEGORY_LABEL.clearance;
+    const ring =
+      SECTOR_RADII.inner +
+      Math.ceil(reach / CATEGORY_LABEL.ringStep) * CATEGORY_LABEL.ringStep;
+    expect(
+      sectors.map(({ labelAt }) => ({
         x: Math.round(labelAt.x) + 0,
         y: Math.round(labelAt.y),
-      })),
-      top: Math.round(bounds.y),
-    }).toStrictEqual({
-      labelAt: [
-        { x: 0, y: Math.round(-(outer + CATEGORY_LABEL.offset + halfHeight)) },
-      ],
-      top: Math.round(-(outer + CATEGORY_LABEL.offset + 2 * halfHeight + 40)),
-    });
+      }))
+    ).toStrictEqual([{ x: 0, y: -ring }]);
   });
 
   it("should give each category a sector of its own tracks, parted from the next by the gap, when its tracks hold nodes", () => {
@@ -1680,6 +1700,41 @@ describe("layoutGraph's comb blocks", () => {
 });
 
 describe("layoutGraph's category names", () => {
+  it("should set each category's name, with the clearance round it, inside its own sector and clear of every box, every line, the hub's ring and the other names when the real roadmap is laid out", () => {
+    const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
+    expect(
+      layout.sectors.flatMap((sector) => {
+        const size = clearBoxOf(sector.label);
+        const at = sector.labelAt;
+        const nearestToHub = Math.hypot(
+          Math.max(Math.abs(at.x) - size.width / 2, 0),
+          Math.max(Math.abs(at.y) - size.height / 2, 0)
+        );
+        return [
+          ...cornersOf(at, size)
+            .filter((corner) => !holds(sector, corner))
+            .map(() => `${sector.category} outside its sector`),
+          ...layout.nodes
+            .filter((placed) => boxesMeet(at, size, placed, NODE_SIZE))
+            .map(({ key }) => `${sector.category} on ${key}`),
+          ...layout.edges
+            .filter((edge) => crossesSizedBox(edge.from, edge.to, at, size))
+            .map(({ id }) => `${sector.category} on ${id}`),
+          ...[nearestToHub]
+            .filter((distance) => distance < SECTOR_RADII.inner)
+            .map(() => `${sector.category} on the hub's ring`),
+          ...layout.sectors
+            .filter(
+              (other) =>
+                other !== sector &&
+                boxesMeet(at, size, other.labelAt, clearBoxOf(other.label))
+            )
+            .map((other) => `${sector.category} on ${other.category}`),
+        ];
+      })
+    ).toStrictEqual([]);
+  });
+
   it("should set a category's name beside a sector centred on the right, clear of it by the name's own width, when one category takes the whole ring", () => {
     const { sectors } = layoutGraph(
       [node("a", "network", 1)],

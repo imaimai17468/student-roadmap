@@ -247,6 +247,7 @@ html:has([data-map-canvas]) {
 }
 
 [data-map-part="category-label"] {
+  font-size: var(--category-label-size);
   fill: var(--node-color);
   font-weight: 700;
   text-anchor: middle;
