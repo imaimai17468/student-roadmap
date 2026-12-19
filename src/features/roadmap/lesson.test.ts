@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { LessonStage } from "./lesson.ts";
+import type { LessonScreen, LessonStage, LineStage } from "./lesson.ts";
 import {
   SURFACE_OF_STAGE,
   hasUnsaid,
   lessonMotionFor,
+  openScreen,
+  pressNext,
   sayNext,
+  settleLine,
   startPosition,
   statusOnLessonStart,
 } from "./lesson.ts";
@@ -43,6 +46,83 @@ describe(hasUnsaid, () => {
     [false, []],
   ])("should answer %s when the lines left are %j", (isLeft, unsaid) => {
     expect(hasUnsaid({ said: ["a"], unsaid })).toBe(isLeft);
+  });
+});
+
+const MIDDLE = { said: ["a"], unsaid: ["b"] };
+const AFTER = { said: ["a", "b"], unsaid: [] };
+
+describe(openScreen, () => {
+  it("should show the first line in place when the lesson opens", () => {
+    expect(openScreen(["a", "b"])).toStrictEqual({
+      motion: "instant",
+      position: MIDDLE,
+      stage: "shown",
+    });
+  });
+});
+
+describe(pressNext, () => {
+  it.each<readonly [Motion]>([["move"], ["fade"]])(
+    "should send the line away first when the next one comes in with %s",
+    (motion) => {
+      expect(
+        pressNext(
+          { motion: "instant", position: MIDDLE, stage: "shown" },
+          motion
+        )
+      ).toStrictEqual({ motion, position: MIDDLE, stage: "leaving" });
+    }
+  );
+
+  it("should show the next line in place when it switches at once", () => {
+    expect(
+      pressNext({ motion: "move", position: MIDDLE, stage: "shown" }, "instant")
+    ).toStrictEqual({ motion: "instant", position: AFTER, stage: "shown" });
+  });
+
+  it.each<readonly [LineStage, Motion]>([
+    ["leaving", "move"],
+    ["entering", "fade"],
+  ])(
+    "should bring the next line in at once when asked again while a line is %s, with %s",
+    (stage, motion) => {
+      expect(
+        pressNext({ motion: "move", position: MIDDLE, stage }, motion)
+      ).toStrictEqual({ motion, position: AFTER, stage: "entering" });
+    }
+  );
+
+  it("should keep the lesson as it is when the last line is said", () => {
+    const screen: LessonScreen = {
+      motion: "instant",
+      position: AFTER,
+      stage: "shown",
+    };
+    expect(pressNext(screen, "move")).toBe(screen);
+  });
+});
+
+describe(settleLine, () => {
+  it("should stand the line still when it has come in", () => {
+    expect(
+      settleLine({ motion: "move", position: AFTER, stage: "entering" })
+    ).toStrictEqual({ motion: "move", position: AFTER, stage: "shown" });
+  });
+
+  it("should bring the next line in with the same motion when the line has gone", () => {
+    expect(
+      settleLine({ motion: "fade", position: MIDDLE, stage: "leaving" })
+    ).toStrictEqual({ motion: "fade", position: AFTER, stage: "entering" });
+  });
+
+  it("should keep the lesson as it is when the line stands still", () => {
+    const screen: LessonScreen = {
+      motion: "move",
+      position: MIDDLE,
+      stage: "shown",
+    };
+    expect(settleLine(screen)).toBe(screen);
   });
 });
 

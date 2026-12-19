@@ -1,26 +1,33 @@
 import { ArrowLeftIcon, ChevronRightIcon, SquareCheckIcon } from "lucide-react";
 import type { CSSProperties, Ref } from "react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { BAND_HALFTONE_PATH } from "./band-halftone.ts";
 import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
-import { hasUnsaid, sayNext, startPosition } from "./lesson.ts";
+import { hasUnsaid, openScreen, pressNext, settleLine } from "./lesson.ts";
+import type { Motion } from "./motion.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
 /**
- * The notch and the band take their size from the halftone the band is drawn
- * with, so the circles end where the notch's inner corner does at any root
- * font size. The notch is square, as tall as the band.
+ * The halftone's own sizes in pixels, which the card's notch and band take
+ * theirs from, so the circles end where the notch's inner corner does at any
+ * root font size.
  */
 const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
-  "--band-dark-height": `${BAND_HALFTONE.solidHeight + BAND_HALFTONE.cell}px`,
-  "--notch-height": `${BAND_HALFTONE.height}px`,
-  "--notch-width": `${BAND_HALFTONE.height}px`,
+  "--halftone-dark-height": `${BAND_HALFTONE.solidHeight + BAND_HALFTONE.cell}px`,
+  "--halftone-height": `${BAND_HALFTONE.height}px`,
+};
+
+/** Each new line starts at its top, however far the one before it was scrolled. */
+const showLineFromTop = (line: HTMLSpanElement | null) => {
+  line?.closest("[data-lesson-line-scroller]")?.scrollTo({ top: 0 });
 };
 
 export interface LessonViewProps {
+  /** The motion a change the reader starts now plays with. */
+  readonly currentMotion: () => Motion;
   readonly lines: LessonLines;
   /** The control focus moves to when the lesson opens. */
   readonly nextButtonRef: Ref<HTMLButtonElement>;
@@ -35,22 +42,19 @@ export interface LessonViewProps {
  * line said last in its body. 「完了」 can be pressed from the first line on.
  */
 export const LessonView = ({
+  currentMotion,
   lines,
   nextButtonRef,
   onComplete,
   onLeave,
   title,
 }: LessonViewProps) => {
-  const [position, setPosition] = useState(() => startPosition(lines));
-  const lineScrollerRef = useRef<HTMLDivElement>(null);
-  const currentLine = position.said.at(-1) ?? "";
-  const canSayNext = hasUnsaid(position);
+  const [screen, setScreen] = useState(() => openScreen(lines));
+  const { said } = screen.position;
+  const canSayNext = hasUnsaid(screen.position);
   const sayNextLine = () => {
-    if (!canSayNext) {
-      return;
-    }
-    lineScrollerRef.current?.scrollTo({ top: 0 });
-    setPosition(sayNext);
+    const motion = currentMotion();
+    setScreen((current) => pressNext(current, motion));
   };
   return (
     <section
@@ -134,23 +138,35 @@ export const LessonView = ({
                   onMouseDown={(event) => {
                     event.preventDefault();
                   }}
-                  ref={lineScrollerRef}
+                  data-lesson-line-scroller=""
                   role="presentation"
                 >
                   <p
                     aria-atomic="true"
                     aria-live="polite"
-                    className="text-lg leading-relaxed tracking-wide"
+                    className="font-medium tracking-wide"
                     data-lesson-line=""
                     id="lesson-line"
                   >
-                    {currentLine}
+                    <span
+                      className="block"
+                      data-lesson-line-motion={screen.motion}
+                      data-lesson-line-stage={screen.stage}
+                      key={said.length}
+                      onAnimationEnd={() => {
+                        setScreen(settleLine);
+                      }}
+                      ref={showLineFromTop}
+                    >
+                      {said.at(-1)}
+                    </span>
                   </p>
                 </div>
                 <button
                   aria-describedby="lesson-line"
                   aria-disabled={!canSayNext}
-                  className="inline-flex h-8 shrink-0 items-center gap-1.5 self-end rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default [&_svg]:size-4"
+                  data-lesson-next=""
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 self-end rounded-md px-3 text-base font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default sm:h-10 [&_svg]:size-5"
                   onClick={sayNextLine}
                   ref={nextButtonRef}
                   type="button"
@@ -163,20 +179,20 @@ export const LessonView = ({
           </div>
 
           <div
-            className="absolute top-0 left-0 flex flex-col items-center gap-1 pt-2"
+            className="absolute top-0 left-0 flex flex-col items-center gap-1"
             data-lesson-guide=""
             data-lesson-part="guide"
           >
             <img
               alt={LESSON_COPY.guideName}
-              className="aspect-square w-20 rounded-full border"
+              className="aspect-square rounded-full border"
               height={256}
               src="/guide-avatar.webp"
               width={256}
             />
             <span
               aria-hidden="true"
-              className="text-xs leading-4 whitespace-nowrap text-muted-foreground"
+              className="text-sm leading-5 whitespace-nowrap text-muted-foreground"
             >
               {LESSON_COPY.guideName}
             </span>
@@ -202,6 +218,7 @@ export const LessonView = ({
         </span>
         <span
           className="flex items-center justify-center bg-map-card text-xs whitespace-nowrap text-muted-foreground"
+          data-lesson-finish-note=""
           id="lesson-complete-note"
         >
           {LESSON_COPY.completeNote}

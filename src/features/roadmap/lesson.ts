@@ -36,6 +36,77 @@ export const hasUnsaid = (position: LessonPosition): boolean =>
   Array.isReadonlyArrayNonEmpty(position.unsaid);
 
 /**
+ * What the line on screen is doing: coming in, standing still, or going away
+ * before the next one comes in.
+ */
+export type LineStage = "entering" | "shown" | "leaving";
+
+/**
+ * A lesson as the reader sees it: how far it has got, what its line is doing,
+ * and the motion the line came in with and leaves with.
+ */
+export interface LessonScreen {
+  readonly motion: Motion;
+  readonly position: LessonPosition;
+  readonly stage: LineStage;
+}
+
+/** A lesson of `lines` as it opens. Its first line is already in place. */
+export const openScreen = (lines: readonly string[]): LessonScreen => ({
+  motion: "instant",
+  position: startPosition(lines),
+  stage: "shown",
+});
+
+/** How a new line starts: coming in where it moves or fades, in place where it switches at once. */
+const STAGE_OF_NEW_LINE = {
+  fade: "entering",
+  instant: "shown",
+  move: "entering",
+} satisfies Record<Motion, LineStage>;
+
+const withNextLine = (screen: LessonScreen, motion: Motion): LessonScreen => ({
+  motion,
+  position: sayNext(screen.position),
+  stage: STAGE_OF_NEW_LINE[motion],
+});
+
+/**
+ * The lesson after the reader asks for the next line with `motion`. A line
+ * standing still that moves or fades goes away first, and the next one comes
+ * in once it has gone. One switching at once is replaced straight away, and
+ * so is a line still coming in or going away, so a reader moving quickly is
+ * never held back and never sees a line flash back before it goes. After the
+ * last line the lesson stays as it is.
+ */
+export const pressNext = (
+  screen: LessonScreen,
+  motion: Motion
+): LessonScreen => {
+  if (!hasUnsaid(screen.position)) {
+    return screen;
+  }
+  if (screen.stage !== "shown" || motion === "instant") {
+    return withNextLine(screen, motion);
+  }
+  return { ...screen, motion, stage: "leaving" };
+};
+
+/**
+ * The lesson once its line has finished moving: a line that came in stands
+ * still, and after one that went away the next comes in with the same motion.
+ */
+export const settleLine = (screen: LessonScreen): LessonScreen => {
+  if (screen.stage === "entering") {
+    return { ...screen, stage: "shown" };
+  }
+  if (screen.stage === "leaving") {
+    return withNextLine(screen, screen.motion);
+  }
+  return screen;
+};
+
+/**
  * The status an item takes when its lesson starts. An item not started yet
  * becomes in progress, and one already in progress or done keeps its status.
  */

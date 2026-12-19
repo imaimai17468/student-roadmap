@@ -698,6 +698,7 @@ export const RoadmapPage = () => {
 
       {shownNode?.mode.kind === "dialog" && lessonStage === "open" && (
         <LessonView
+          currentMotion={currentMotion}
           lines={shownNode.mode.lines}
           nextButtonRef={nextButtonRef}
           onComplete={() => {
