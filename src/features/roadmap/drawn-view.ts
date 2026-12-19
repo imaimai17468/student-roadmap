@@ -1,4 +1,4 @@
-import { Option } from "effect";
+import { Array, Option } from "effect";
 import type { Bounds } from "./graph.ts";
 import { MAP_OVERSCAN, ZOOM_OUT_LEAD } from "./map.tuning.ts";
 import type { MeasuredScreen, Size, View } from "./viewport.ts";
@@ -115,3 +115,34 @@ export const drawingFor = (
       };
     },
   });
+
+/** How the map shows its layers, and the views they are to be drawn at. */
+interface LayerDrawings<L> {
+  /** Each layer's drawing, in the order of the layers. */
+  readonly drawings: readonly (Drawing & { readonly layer: L })[];
+  /** The view each layer is to be drawn at, in the order of the layers. */
+  readonly layerViews: readonly View[];
+}
+
+/**
+ * How the map shows `view` with each of `layers`, drawn at `layerViews` in the
+ * same order, and the views the layers are to be drawn at, which are
+ * `layerViews` itself while every layer's drawing still covers the screen.
+ */
+export const drawingsFor = <L>(
+  view: View,
+  layers: readonly L[],
+  layerViews: readonly View[],
+  viewBox: Bounds,
+  screen: MeasuredScreen
+): LayerDrawings<L> => {
+  const drawings = Array.zipWith(layers, layerViews, (layer, drawnAt) => ({
+    ...drawingFor(view, drawnAt, viewBox, screen),
+    drawnAt,
+    layer,
+  }));
+  if (drawings.every((drawing) => drawing.view === drawing.drawnAt)) {
+    return { drawings, layerViews };
+  }
+  return { drawings, layerViews: drawings.map((drawing) => drawing.view) };
+};

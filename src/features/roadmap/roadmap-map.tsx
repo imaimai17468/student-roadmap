@@ -1,17 +1,13 @@
-import type { CSSProperties, ReactNode, RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 import {
   useCallback,
-  useId,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
 } from "react";
 import { categoryLabelSizeOn } from "./category-label.ts";
-import { CELEBRATION_TIMELINE } from "./celebration.ts";
-import { drawingFor } from "./drawn-view.ts";
-import { EdgeBleedFilter } from "./edge-bleed-filter.tsx";
-import { edgeDrawingOf } from "./edge-drawing.ts";
-import { EDGE_LOCKED } from "./edge.tuning.ts";
+import { drawingsFor } from "./drawn-view.ts";
 import type { Gesture } from "./gesture.ts";
 import {
   IDLE_GESTURE,
@@ -22,17 +18,25 @@ import {
   releasePointer,
   trackPointer,
 } from "./gesture.ts";
-import type { Point } from "./graph.ts";
-import { MapEdges } from "./map-edges.tsx";
-import type { MapNodesProps } from "./map-nodes.tsx";
+import type { GraphLayout, Point } from "./graph.ts";
+import { sharedIdsOf } from "./graph.ts";
+import { createLayerCatchUp, withLayerView } from "./layer-catch-up.ts";
+import { MapEdgeLayer } from "./map-edge-layer.tsx";
+import { MapLayerBox } from "./map-layer-box.tsx";
+import { mapLayersOf } from "./map-layers.ts";
 import { MapNodes } from "./map-nodes.tsx";
+import type { MapNodesProps } from "./map-nodes.tsx";
 import { MapSectors } from "./map-sectors.tsx";
-import { MAP_OVERSCAN, VIEW_SETTLE_MS } from "./map.tuning.ts";
+import {
+  MAP_LAYER_COUNTS,
+  MAP_OVERSCAN,
+  VIEW_SETTLE_MS,
+} from "./map.tuning.ts";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { createViewBatch } from "./view-batch.ts";
 import { watchViewSettle } from "./view-settle.ts";
 import type { ViewStore } from "./view-store.ts";
-import type { MeasuredScreen, ViewUpdate } from "./viewport.ts";
+import type { MeasuredScreen, View, ViewUpdate } from "./viewport.ts";
 import {
   clientToViewBox,
   grownAround,
@@ -45,33 +49,18 @@ import {
 import "./roadmap.css";
 
 export interface RoadmapMapProps extends MapNodesProps {
+  readonly layout: GraphLayout;
   readonly onViewChange: (update: ViewUpdate) => void;
   /** Drawn over the items, inside the map's pan and zoom. */
   readonly overlay?: ReactNode;
   /** The map's frame on screen, which a pan or a zoom in progress leaves in place. */
   readonly mapRef: RefObject<HTMLDivElement | null>;
   /**
-   * The view, which this map follows by moving and scaling its drawing and
-   * draws again once the view settles.
+   * The view, which this map follows by moving and scaling its layers and
+   * draws again once the view settles, one layer per frame.
    */
   readonly viewStore: ViewStore;
 }
-
-const { burst, grow, unlock } = CELEBRATION_TIMELINE;
-
-/** Inline styles that hand the map's stylesheet values through custom properties. */
-type MapCustomStyle = CSSProperties & Record<`--${string}`, string>;
-
-/** The celebration's timeline and the locked lines' opacity, which the map's stylesheet reads. */
-const MAP_STYLE: MapCustomStyle = {
-  "--celebration-burst-delay": `${burst.delay}ms`,
-  "--celebration-burst-duration": `${burst.duration}ms`,
-  "--celebration-grow-delay": `${grow.delay}ms`,
-  "--celebration-grow-duration": `${grow.duration}ms`,
-  "--celebration-unlock-delay": `${unlock.delay}ms`,
-  "--celebration-unlock-duration": `${unlock.duration}ms`,
-  "--edge-locked-opacity": `${EDGE_LOCKED.opacity}`,
-};
 
 const clientPoint = (event: { clientX: number; clientY: number }): Point => ({
   x: event.clientX,
@@ -85,11 +74,11 @@ const holdPageStill = (event: TouchEvent) => {
 };
 
 /**
- * The map itself. Its viewBox is the graph's bounds grown `MAP_OVERSCAN`
- * times, inside a box that much larger than the frame, so the frame shows the
- * graph's bounds and the server-rendered page already shows the whole map at
- * any screen size; dragging, pinching, the wheel and the keyboard move the
- * view inside it.
+ * The map itself, drawn as a stack of layers, each an SVG whose viewBox is the
+ * graph's bounds grown `MAP_OVERSCAN` times, inside a box that much larger
+ * than the frame, so the frame shows the graph's bounds and the
+ * server-rendered page already shows the whole map at any screen size;
+ * dragging, pinching, the wheel and the keyboard move the view inside it.
  */
 export const RoadmapMap = ({
   boxNotes,
@@ -115,36 +104,20 @@ export const RoadmapMap = ({
   const gesture = useRef<Gesture>(IDLE_GESTURE);
   const [screen, setScreen] = useState<MeasuredScreen>(UNMEASURED_SCREEN);
   const [pixelRatio, setPixelRatio] = useState(1);
-  const [drawnView, setDrawnView] = useState(viewStore.getSnapshot);
   const { bounds } = layout;
-  const { box, view: svgView } = drawingFor(view, drawnView, bounds, screen);
-  if (svgView !== drawnView) {
-    setDrawnView(svgView);
-  }
-  const drawnBounds = grownAround(bounds, MAP_OVERSCAN);
-  const boxStyle: MapCustomStyle = {
-    "--map-box-scale": `${box.scale}`,
-    "--map-box-x": `${box.x}px`,
-    "--map-box-y": `${box.y}px`,
-    "--map-overscan": `${MAP_OVERSCAN}`,
-  };
-  const edgeFilterId = useId();
-  const plainMarginId = useId();
-  const edgeDrawing = edgeDrawingOf(
-    svgView,
-    bounds,
-    screen,
-    pixelRatio,
-    box.scale
+  const sharedIds = useMemo(() => sharedIdsOf(layout.nodes), [layout]);
+  const layers = useMemo(() => mapLayersOf(layout, MAP_LAYER_COUNTS), [layout]);
+  const [layerViews, setLayerViews] = useState<readonly View[]>(() =>
+    layers.map(viewStore.getSnapshot)
   );
-  const sectorStyle: MapCustomStyle = {
-    "--category-label-size": `${categoryLabelSizeOn(screen, svgView, bounds)}px`,
-  };
-  const edgeStyle: MapCustomStyle = {
-    "--edge-active-width": `${edgeDrawing.size.activeWidth}`,
-    "--edge-locked-dash": `${edgeDrawing.size.dash} ${edgeDrawing.size.gap}`,
-    "--edge-width": `${edgeDrawing.size.width}`,
-  };
+  const shown = drawingsFor(view, layers, layerViews, bounds, screen);
+  if (shown.layerViews !== layerViews) {
+    setLayerViews(
+      (drawn) => drawingsFor(view, layers, drawn, bounds, screen).layerViews
+    );
+  }
+  const layerCount = layers.length;
+  const drawnBounds = grownAround(bounds, MAP_OVERSCAN);
 
   const selectUnlessDragged = useCallback(
     (key: string) => {
@@ -165,7 +138,7 @@ export const RoadmapMap = ({
       const opening = element.getBoundingClientRect();
       const opened = initialView(bounds, opening, { x: 0, y: 0 });
       onViewChange(() => opened);
-      setDrawnView(opened);
+      setLayerViews((drawn) => drawn.map(() => opened));
       setScreen(
         measuredScreenOf({ height: opening.height, width: opening.width })
       );
@@ -185,9 +158,23 @@ export const RoadmapMap = ({
       ratioWatch.query.addEventListener("change", handleRatioChange, {
         once: true,
       });
+      const frames = {
+        cancel: (frameId: number) => {
+          cancelAnimationFrame(frameId);
+        },
+        request: (callback: () => void) => requestAnimationFrame(callback),
+      };
+      const catchUp = createLayerCatchUp(
+        Array.from({ length: layerCount }, (_, layer) => layer),
+        frames,
+        (settled) => settled === viewStore.getSnapshot(),
+        (layer, settled) => {
+          setLayerViews((drawn) => withLayerView(drawn, layer, settled));
+        }
+      );
       const stopSettleWatch = watchViewSettle(
         viewStore,
-        setDrawnView,
+        catchUp.start,
         {
           clear: (timerId) => {
             window.clearTimeout(timerId);
@@ -197,12 +184,7 @@ export const RoadmapMap = ({
         VIEW_SETTLE_MS,
         () => isPressed(gesture.current)
       );
-      const batch = createViewBatch(onViewChange, {
-        cancel: (frameId) => {
-          cancelAnimationFrame(frameId);
-        },
-        request: (callback) => requestAnimationFrame(callback),
-      });
+      const batch = createViewBatch(onViewChange, frames);
       const handleWheel = (event: WheelEvent) => {
         event.preventDefault();
         const anchor = toViewBox(clientPoint(event));
@@ -250,6 +232,7 @@ export const RoadmapMap = ({
       element.addEventListener("touchmove", holdPageStill, { passive: false });
       return () => {
         stopSettleWatch();
+        catchUp.stop();
         ratioWatch.query.removeEventListener("change", handleRatioChange);
         batch.cancel();
         screenObserver.disconnect();
@@ -263,7 +246,7 @@ export const RoadmapMap = ({
         mapRef.current = null;
       };
     },
-    [bounds, mapRef, onViewChange, viewStore]
+    [bounds, layerCount, mapRef, onViewChange, viewStore]
   );
 
   return (
@@ -273,66 +256,98 @@ export const RoadmapMap = ({
       data-map-canvas=""
       ref={attachFrame}
     >
-      <div data-map-box="" style={boxStyle}>
-        <svg
-          aria-label={`${PAGE_COPY.title}の全体図`}
-          className="size-full"
-          preserveAspectRatio="xMidYMid meet"
-          style={MAP_STYLE}
-          viewBox={`${drawnBounds.x} ${drawnBounds.y} ${drawnBounds.width} ${drawnBounds.height}`}
-        >
-          <defs>
-            <EdgeBleedFilter id={edgeFilterId} region={edgeDrawing.region} />
-          </defs>
-          <g
-            transform={`translate(${svgView.x} ${svgView.y}) scale(${svgView.scale})`}
-          >
-            <g style={sectorStyle}>
-              <MapSectors layout={layout} />
-            </g>
-            <g
-              aria-hidden="true"
-              clipPath={`url(#${plainMarginId})`}
-              style={edgeStyle}
-            >
-              <clipPath id={plainMarginId}>
-                <path clipRule="evenodd" d={edgeDrawing.plainMargin} />
-              </clipPath>
-              <MapEdges
-                celebration={celebration}
-                layout={layout}
-                locked={locked}
-                selectedId={selectedId}
-              />
-            </g>
-            <g
-              aria-hidden="true"
-              filter={`url(#${edgeFilterId})`}
-              style={edgeStyle}
-            >
-              <MapEdges
-                celebration={celebration}
-                layout={layout}
-                locked={locked}
-                selectedId={selectedId}
-              />
-            </g>
-            <MapNodes
-              boxNotes={boxNotes}
-              categories={categories}
-              celebration={celebration}
-              layout={layout}
-              locked={locked}
-              onSelect={selectUnlessDragged}
-              progress={progress}
-              selectedId={selectedId}
-              selectedKey={selectedKey}
-              tracks={tracks}
-            />
-            {overlay}
-          </g>
-        </svg>
-      </div>
+      <figure
+        aria-label={`${PAGE_COPY.title}の全体図`}
+        className="absolute inset-0 m-0"
+      >
+        {shown.drawings.map(({ box, layer, view: layerView }, index) => {
+          const key = `${layer.kind}-${index}`;
+          switch (layer.kind) {
+            case "sectors": {
+              return (
+                <MapLayerBox
+                  box={box}
+                  exposure="hidden"
+                  key={key}
+                  layerView={layerView}
+                  viewBox={drawnBounds}
+                >
+                  <MapSectors
+                    labelSize={categoryLabelSizeOn(screen, layerView, bounds)}
+                    layout={layout}
+                  />
+                </MapLayerBox>
+              );
+            }
+            case "edgeMargin":
+            case "edges": {
+              return (
+                <MapLayerBox
+                  box={box}
+                  exposure="hidden"
+                  key={key}
+                  layerView={layerView}
+                  viewBox={drawnBounds}
+                >
+                  <MapEdgeLayer
+                    boxScale={box.scale}
+                    celebration={celebration}
+                    edges={layer.edges}
+                    kind={layer.kind}
+                    layerView={layerView}
+                    locked={locked}
+                    pixelRatio={pixelRatio}
+                    screen={screen}
+                    selectedId={selectedId}
+                    viewBox={bounds}
+                  />
+                </MapLayerBox>
+              );
+            }
+            case "nodes": {
+              return (
+                <MapLayerBox
+                  box={box}
+                  exposure="contents"
+                  key={key}
+                  layerView={layerView}
+                  viewBox={drawnBounds}
+                >
+                  <MapNodes
+                    boxNotes={boxNotes}
+                    categories={categories}
+                    celebration={celebration}
+                    locked={locked}
+                    nodes={layer.nodes}
+                    onSelect={selectUnlessDragged}
+                    progress={progress}
+                    selectedId={selectedId}
+                    selectedKey={selectedKey}
+                    sharedIds={sharedIds}
+                    tracks={tracks}
+                  />
+                </MapLayerBox>
+              );
+            }
+            case "overlay": {
+              return (
+                <MapLayerBox
+                  box={box}
+                  exposure="contents"
+                  key={key}
+                  layerView={layerView}
+                  viewBox={drawnBounds}
+                >
+                  {overlay}
+                </MapLayerBox>
+              );
+            }
+            default: {
+              return layer satisfies never;
+            }
+          }
+        })}
+      </figure>
     </div>
   );
 };

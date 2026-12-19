@@ -20,16 +20,17 @@
 }
 
 /*
- * The box holding the map's SVG, moved and scaled while a pan or a zoom is in
- * progress so the browser moves the map it already drew instead of drawing it
+ * The box holding one layer of the map in an SVG of its own, moved and scaled
+ * while a pan or a zoom is in progress, and until the layer is drawn again
+ * after it, so the browser moves the map it already drew instead of drawing it
  * again. It spans `--map-overscan` times the map's width and height, centred
  * on the map, so the drawing still fills the map after a zoom out or a pan.
- * It is kept on a layer of its own, so that moving it draws nothing, and
- * scales around its centre, where the SVG's viewBox is centred. The move and
- * the scale are registered as not inherited, so changing them restyles the
- * box alone rather than every element of the map inside it; a browser
- * without `@property` inherits them and restyles them all, which is slower
- * but draws the same.
+ * It is kept on a layer of its own, so that moving it draws nothing and
+ * drawing it again leaves the other layers' pixels alone, and scales around
+ * its centre, where the SVG's viewBox is centred. The move and the scale are
+ * registered as not inherited, so changing them restyles the box alone rather
+ * than every element of the map inside it; a browser without `@property`
+ * inherits them and restyles them all, which is slower but draws the same.
  */
 @property --map-box-scale {
   syntax: "<number>";
@@ -56,6 +57,16 @@
     scale(var(--map-box-scale));
   transform-origin: center;
   will-change: transform;
+  pointer-events: none;
+}
+
+/*
+ * The map is drawn as a stack of these boxes, each as large as the overscan,
+ * so a box takes a pointer only where its drawing paints, and a pointer
+ * elsewhere reaches the boxes below it and then the map's frame.
+ */
+[data-map-box] > svg > g {
+  pointer-events: visiblePainted;
 }
 
 /*
@@ -274,7 +285,6 @@ html:has([data-map-canvas]) {
 }
 
 [data-map-part="category-label"] {
-  font-size: var(--category-label-size);
   fill: var(--node-color);
   font-weight: 700;
   text-anchor: middle;

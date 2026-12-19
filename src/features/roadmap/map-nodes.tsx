@@ -1,9 +1,8 @@
-import { memo, useMemo } from "react";
+import { memo } from "react";
 import type { Celebration } from "./celebration.ts";
 import { nodeCelebrationOf, shownStatusOf } from "./celebration.ts";
 import { boxPlaceOf } from "./detail-meta.ts";
-import type { Category, GraphLayout, Track } from "./graph.ts";
-import { sharedIdsOf } from "./graph.ts";
+import type { Category, PlacedNode, Track } from "./graph.ts";
 import type { Progress } from "./progress.ts";
 import { statusOf } from "./progress.ts";
 import { RoadmapNode } from "./roadmap-node.tsx";
@@ -13,7 +12,6 @@ export interface MapNodesProps {
   readonly boxNotes: ReadonlyMap<string, readonly string[]>;
   readonly categories: readonly Category[];
   readonly celebration: Celebration;
-  readonly layout: GraphLayout;
   readonly locked: ReadonlySet<string>;
   /** Called with the key of the box picked. */
   readonly onSelect: (key: string) => void;
@@ -25,21 +23,25 @@ export interface MapNodesProps {
   readonly tracks: readonly Track[];
 }
 
-/** One box per place an item sits on the map. */
+/** One box for each of `nodes`, the places items sit on the map. */
 const MapNodesLayer = ({
   boxNotes,
   categories,
   celebration,
-  layout,
   locked,
+  nodes,
   onSelect,
   progress,
   selectedId,
   selectedKey,
+  sharedIds,
   tracks,
-}: MapNodesProps) => {
-  const sharedIds = useMemo(() => sharedIdsOf(layout.nodes), [layout]);
-  return layout.nodes.map((placed) => {
+}: MapNodesProps & {
+  readonly nodes: readonly PlacedNode[];
+  /** The items with a box under more than one parent, among all the map's boxes. */
+  readonly sharedIds: ReadonlySet<string>;
+}) =>
+  nodes.map((placed) => {
     const place = boxPlaceOf(placed.track, placed.node, tracks, categories);
     const status = statusOf(progress, placed.node.id);
     return (
@@ -60,7 +62,6 @@ const MapNodesLayer = ({
       />
     );
   });
-};
 
 /**
  * Memoized on props a moving view leaves alone, so drawing the map again at a

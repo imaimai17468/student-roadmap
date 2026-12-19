@@ -184,6 +184,15 @@ export const VIEW_SETTLE_MS = 150;
 export const MAP_OVERSCAN = 4;
 
 /**
+ * How many layers the map's lines past their ink filter and its boxes are
+ * split into. Drawing the map again at a new view restyles every line and
+ * lays out every box's label, which takes several frames' time on a phone;
+ * after a pan or a zoom the layers are drawn again one per frame, so each
+ * frame restyles or lays out one layer's share.
+ */
+export const MAP_LAYER_COUNTS = { edgeMargin: 2, nodes: 6 };
+
+/**
  * How much further out than the view the SVG is drawn when a zoom out leaves
  * the drawing. Until the zoom out catches up, the drawing is scaled up by up
  * to this factor and looks a little soft.
