@@ -72,7 +72,12 @@ html:has([data-map-canvas]) {
   stroke-width: 2;
 }
 
-[data-map-node][data-status="doing"] [data-map-part="box"] {
+/*
+ * A touched reflection item takes the light tint rather than the done one,
+ * because it is never finished.
+ */
+[data-map-node]:is([data-status="doing"], [data-status="touched"])
+  [data-map-part="box"] {
   fill: var(--doing-fill);
 }
 

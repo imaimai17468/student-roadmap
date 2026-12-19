@@ -19,9 +19,10 @@ const MARK_X = -NODE_SIZE.width / 2 + 20;
 const LABEL_X = MARK_X + 18;
 
 /**
- * The mark at a node's left edge, which tells the three statuses apart by
- * shape as well as by fill: an empty ring, a half-filled ring, and a filled
- * circle with a check.
+ * The mark at a node's left edge, which tells the statuses apart by shape as
+ * well as by fill: an empty ring, a half-filled ring, a filled circle with a
+ * check, and, for a reflection item touched, a ring around a dot, which has no
+ * check because such an item is never finished.
  */
 const STATUS_MARKS = {
   doing: (
@@ -37,6 +38,12 @@ const STATUS_MARKS = {
     </>
   ),
   todo: <circle data-map-part="mark" r="8" />,
+  touched: (
+    <>
+      <circle data-map-part="mark" r="8" />
+      <circle data-map-part="mark-fill" r="4" />
+    </>
+  ),
 } satisfies Record<Status, ReactNode>;
 
 export interface RoadmapNodeProps {
@@ -83,7 +90,7 @@ export const RoadmapNode = ({
       aria-label={nodeAriaLabel(
         node.title,
         trackLabel,
-        NODE_STATE_LABELS[nodeStateOf(status, isLocked)],
+        NODE_STATE_LABELS[node.mode.kind][nodeStateOf(status, isLocked)],
         notes
       )}
       aria-current={isCurrent}

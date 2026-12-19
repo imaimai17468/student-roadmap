@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { RoadmapEdge, Tier } from "./graph.ts";
+import type { MarkedKind, RoadmapEdge, Tier, TrackId } from "./graph.ts";
 import type { OutlineRoot } from "./outline.ts";
 import { outlineGraph, withSharedEdges } from "./outline.ts";
 
@@ -57,6 +57,25 @@ describe(outlineGraph, () => {
       ],
     });
   });
+
+  it.each([
+    ["start", "progress"],
+    ["expertise", "progress"],
+    ["collaboration", "progress"],
+    ["intellect", "progress"],
+    ["career", "progress"],
+    ["network", "progress"],
+    ["life", "reflection"],
+  ] satisfies readonly (readonly [TrackId, MarkedKind])[])(
+    "should write an item without lines in %s as a %s item when the outline hangs in that track",
+    (track, kind) => {
+      expect(
+        outlineGraph({ ...root, track }, [
+          { id: "leaf", summary: "", timing: "", title: "" },
+        ]).nodes.map((node) => node.mode)
+      ).toStrictEqual([{ kind }]);
+    }
+  );
 
   it.each([
     [0, 1],

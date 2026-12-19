@@ -753,6 +753,7 @@ describe(sectorPath, () => {
 describe(nodeRoleOf, () => {
   const lesson = { kind: "dialog", lines: ["一言"] } satisfies NodeMode;
   const progress = { kind: "progress" } satisfies NodeMode;
+  const reflection = { kind: "reflection" } satisfies NodeMode;
 
   it.each([
     [0, lesson, "hub"],
@@ -763,6 +764,7 @@ describe(nodeRoleOf, () => {
     [5, lesson, "lesson"],
     [2, progress, "step"],
     [5, progress, "step"],
+    [4, reflection, "step"],
   ] satisfies readonly (readonly [Tier, NodeMode, NodeRole])[])(
     "should call a node of tier %i that is a %o a %s when its role is read",
     (tier, mode, role) => {

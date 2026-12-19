@@ -3,7 +3,7 @@ import type { LessonLines, TrackId } from "./graph.ts";
 /** What a track's opening lesson is called where its title is the track's name, which alone would name the whole track. */
 export const TRACK_INTRO_NAME = "はじめに";
 
-/** The ending every summary of a lesson with items hung below it shares: what finishing it opens. */
+/** The ending the summary of a lesson with steps or lessons hung below it shares: what finishing it opens. */
 export const OPENS_BELOW =
   "話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。";
 

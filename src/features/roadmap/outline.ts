@@ -2,6 +2,7 @@ import { Array, Option } from "effect";
 import type {
   CategoryId,
   LessonLines,
+  MarkedKind,
   NodeMode,
   RoadmapEdge,
   RoadmapNode,
@@ -59,13 +60,28 @@ export const leadTo = (from: string, to: string): RoadmapEdge => ({
   to,
 });
 
+/**
+ * What an item without lines is in each track: a step to learn or practise,
+ * or, in 人生経験・自己形成, a prompt for experience or reflection.
+ */
+const ITEM_KIND_OF_TRACK = {
+  career: "progress",
+  collaboration: "progress",
+  expertise: "progress",
+  intellect: "progress",
+  life: "reflection",
+  network: "progress",
+  start: "progress",
+} satisfies Record<TrackId, MarkedKind>;
+
 const isReference = (entry: OutlineEntry): entry is OutlineReference =>
   "also" in entry;
 
 /**
  * The nodes and edges an outline writes under `root`, parents before the
  * items under them. An item leads to every item listed under it, and an
- * item with items under it lays them on a comb. A reference adds only an
+ * item with items under it lays them on a comb. An item without lines is the
+ * kind `ITEM_KIND_OF_TRACK` names for the root's track. A reference adds only an
  * edge, of the kind `either`, from the item it is listed under.
  */
 export const outlineGraph = (
@@ -87,7 +103,7 @@ export const outlineGraph = (
       category: root.category,
       id,
       mode: Option.match(Option.fromNullishOr(lines), {
-        onNone: (): NodeMode => ({ kind: "progress" }),
+        onNone: (): NodeMode => ({ kind: ITEM_KIND_OF_TRACK[root.track] }),
         onSome: (spoken): NodeMode => ({ kind: "dialog", lines: spoken }),
       }),
       summary,

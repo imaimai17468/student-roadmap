@@ -76,6 +76,7 @@ const IS_HUB_TIER = {
 const ROLE_OF_MODE = {
   dialog: "lesson",
   progress: "step",
+  reflection: "step",
 } satisfies Record<NodeMode["kind"], NodeRole>;
 
 export const nodeRoleOf = (node: {
@@ -92,12 +93,18 @@ export type LessonLines = Array.NonEmptyReadonlyArray<string>;
 
 /**
  * How an item is worked through. The student marks a progress item's status
- * themselves, and a dialog item is a short lesson whose lines the guide speaks
- * one at a time.
+ * themselves as they learn or practise it. A reflection item is a prompt for
+ * experience or reflection, which the student marks as touched once they have
+ * touched it or thought about it, and which is never done. A dialog item is a
+ * short lesson whose lines the guide speaks one at a time.
  */
 export type NodeMode =
   | { readonly kind: "progress" }
+  | { readonly kind: "reflection" }
   | { readonly kind: "dialog"; readonly lines: LessonLines };
+
+/** The kinds of item the student marks in the status picker. */
+export type MarkedKind = Exclude<NodeMode["kind"], "dialog">;
 
 /**
  * How a node lays out the items it leads to: on the next ring out, sharing
