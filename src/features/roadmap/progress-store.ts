@@ -48,7 +48,7 @@ export const createProgressStore = (
   const write = Option.liftThrowable((text: string) => {
     storage.setItem(PROGRESS_STORAGE_KEY, text);
   });
-  const changes = createChangeListeners(PROGRESS_STORAGE_KEY);
+  const changes = createChangeListeners();
   const state: StoreState = {
     current: EMPTY_PROGRESS,
     saved: Option.none(),
