@@ -1012,7 +1012,7 @@ const linesOf = (
 };
 
 /** The boxes of `places` in the order `nodes` lists their items. */
-const boxesOf = (
+const blockBoxesOf = (
   nodes: readonly RoadmapNode[],
   places: ReadonlyMap<string, PushedPlace>
 ): readonly BlockBox[] =>
@@ -1137,7 +1137,7 @@ export const layoutGraph = (
         ),
       };
     }),
-    linesOf(edges, pushed, boxesOf(nodes, pushed)).flatMap((stroke) =>
+    linesOf(edges, pushed, blockBoxesOf(nodes, pushed)).flatMap((stroke) =>
       LINKS_OF[stroke.part](stroke)
     ),
     {
@@ -1148,7 +1148,7 @@ export const layoutGraph = (
     }
   );
   const places = shiftedPlaces(blocks, Array.zipWith(pushes, pulls, shift));
-  const unseparated = boxesOf(nodes, places);
+  const unseparated = blockBoxesOf(nodes, places);
   const separated = separateBoxes(
     unseparated,
     SEPARATION_BOX,
