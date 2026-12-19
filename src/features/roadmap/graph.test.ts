@@ -1793,6 +1793,61 @@ describe("layoutGraph's packing", () => {
       ),
     }).toStrictEqual({ outsideOwnAngle: true, outsideSector: [] });
   });
+
+  it("should keep every comb's trunk and buses clear of another comb's boxes when the blocks move in towards the hub", () => {
+    const combsOf = (
+      ids: readonly string[],
+      track: RoadmapNode["track"],
+      tier: RoadmapNode["tier"]
+    ) => ids.map((id) => comb(id, tier, track));
+    const layout = layoutGraph(
+      [
+        node("hub", "start", 0),
+        { ...node("n0", "network", 1), branches: "wide-comb" },
+        comb("n0k0", 2),
+        ...["n0k1", "n0k2", "n0k3"].map((id) => node(id, "network", 2)),
+        comb("n1", 1),
+        ...["n1k2", "n1k4"].map((id) => node(id, "network", 2)),
+        ...combsOf(["c0", "c1"], "career", 1),
+        ...combsOf(["c0k3", "c1k1", "c1k2"], "career", 2),
+        ...["c0k3g0", "c1k1g3", "c1k2g1", "c1k2g2"].map((id) =>
+          node(id, "career", 3)
+        ),
+        comb("e0", 1, "expertise"),
+        comb("e0k0", 2, "expertise"),
+        node("e0k0g0", "expertise", 3),
+        node("e0k4", "expertise", 2),
+      ],
+      [
+        ...["n0", "n1", "c0", "c1", "e0"].map((id) => lead("hub", id)),
+        ...["n0k0", "n0k1", "n0k2", "n0k3"].map((id) => lead("n0", id)),
+        ...["n1k2", "n1k4"].map((id) => lead("n1", id)),
+        lead("c0", "c0k3"),
+        lead("c0k3", "c0k3g0"),
+        lead("c1", "c1k1"),
+        lead("c1k1", "c1k1g3"),
+        lead("c1", "c1k2"),
+        lead("c1k2", "c1k2g1"),
+        lead("c1k2", "c1k2g2"),
+        lead("e0", "e0k0"),
+        lead("e0k0", "e0k0g0"),
+        lead("e0", "e0k4"),
+      ],
+      twoInOne,
+      categories
+    );
+    expect(
+      layout.edges.flatMap((edge) =>
+        layout.nodes
+          .filter(
+            ({ node: crossed }) =>
+              ![edge.sourceId, ...edge.targetIds].includes(crossed.id)
+          )
+          .filter((placed) => crossesBox(edge.from, edge.to, placed))
+          .map(({ node: crossed }) => `${edge.id} ${crossed.id}`)
+      )
+    ).toStrictEqual([]);
+  });
 });
 
 describe("layoutGraph's item ids", () => {
