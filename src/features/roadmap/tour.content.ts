@@ -4,7 +4,7 @@ import type { TourStep } from "./tour.ts";
 /** The map tour's steps, in the order they are shown, each naming the items it lights up. */
 export const TOUR_STEPS: Array.NonEmptyReadonlyArray<TourStep> = [
   {
-    targets: ["expertise-intro", "tech-means"],
+    targets: ["start", "expertise-intro"],
     text: "項目は線でつながっていて、手前の項目を完了すると次に着手できます。手前の項目が複数あるときは、すべて完了すると着手できます。ただし、いくつかの分野に共通する項目は、どれか一つを完了すれば着手できます。まだ着手できない項目も、開いて読めます。",
   },
   {
