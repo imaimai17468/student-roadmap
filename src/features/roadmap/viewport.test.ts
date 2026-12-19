@@ -16,11 +16,13 @@ import {
   FIT_VIEW,
   focusView,
   frameView,
+  graphUnitsPerPixel,
   initialView,
   keyCommand,
   panBy,
   pinchOf,
   viewBoxToGraph,
+  visibleGraphArea,
   wheelFactor,
   zoomAt,
 } from "./viewport.ts";
@@ -350,5 +352,39 @@ describe(frameView, () => {
       frame({ height: 10, width: 1000 }, { height: 1000, width: 400 }),
       frame({ height: 1000, width: 10 }, { height: 400, width: 1000 }),
     ]).toStrictEqual([READABLE_PIXELS_PER_UNIT * 2, 0.8, 0.8]);
+  });
+});
+
+describe(graphUnitsPerPixel, () => {
+  // The 2000-unit-wide viewBox fills 400 pixels, 5 units to a pixel.
+  const screen = { height: 1000, width: 400 };
+
+  it("should span the viewBox's units per pixel when the view is fitted", () => {
+    expect(graphUnitsPerPixel(FIT_VIEW, viewBox, screen)).toBe(5);
+  });
+
+  it("should span fewer graph units per pixel when the view zooms in", () => {
+    expect(graphUnitsPerPixel({ scale: 4, x: 0, y: 0 }, viewBox, screen)).toBe(
+      1.25
+    );
+  });
+});
+
+describe(visibleGraphArea, () => {
+  it("should run past the viewBox when meet leaves room beside it", () => {
+    // 400 by 1000 pixels show the 2000 by 1000 viewBox 400 by 200 pixels, so
+    // the screen spans 5000 units from top to bottom around its middle.
+    expect(
+      visibleGraphArea(FIT_VIEW, viewBox, { height: 1000, width: 400 })
+    ).toStrictEqual({ height: 5000, width: 2000, x: -1000, y: -2500 });
+  });
+
+  it("should shrink to the part zoomed in on when the view zooms in", () => {
+    expect(
+      visibleGraphArea({ scale: 2, x: 0, y: 0 }, viewBox, {
+        height: 1000,
+        width: 2000,
+      })
+    ).toStrictEqual({ height: 500, width: 1000, x: -500, y: -250 });
   });
 });

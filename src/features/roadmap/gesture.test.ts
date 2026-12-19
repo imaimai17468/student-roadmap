@@ -1,3 +1,4 @@
+import { Array } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import {
   followPointers,
@@ -8,7 +9,10 @@ import {
   releasePointer,
   trackPointer,
 } from "./gesture.ts";
+import type { Gesture } from "./gesture.ts";
 import type { Point } from "./graph.ts";
+import { MAX_SCALE } from "./map.tuning.ts";
+import type { View } from "./viewport.ts";
 import { FIT_VIEW } from "./viewport.ts";
 
 const identity = (point: Point): Point => point;
@@ -122,5 +126,96 @@ describe(pointerMoveOf, () => {
       x: 20,
       y: 8,
     });
+  });
+});
+
+/** One thing a finger does on the map, in the order the browser reports it. */
+type Touch =
+  | { readonly kind: "down"; readonly id: number; readonly at: Point }
+  | { readonly kind: "move"; readonly id: number; readonly at: Point }
+  | { readonly kind: "up"; readonly id: number };
+
+/** The fingers on the map and the view they have moved it to. */
+interface TouchState {
+  readonly gesture: Gesture;
+  readonly view: View;
+}
+
+/** What one touch does to the gesture and the view, as the map's pointer handlers do. */
+const playTouch = ({ gesture, view }: TouchState, touch: Touch): TouchState => {
+  if (touch.kind === "down") {
+    return { gesture: pressPointer(gesture, touch.id, touch.at), view };
+  }
+  if (touch.kind === "up") {
+    return { gesture: releasePointer(gesture, touch.id), view };
+  }
+  const after = trackPointer(gesture, touch.id, touch.at);
+  const move = pointerMoveOf(gesture, after, identity);
+  if (move.kind === "move") {
+    return { gesture: after, view: move.update(view) };
+  }
+  return { gesture: after, view };
+};
+
+/** Plays `touches` in order from the fitted view. */
+const play = (touches: readonly Touch[]): View =>
+  Array.reduce(
+    touches,
+    { gesture: IDLE_GESTURE, view: FIT_VIEW } satisfies TouchState,
+    playTouch
+  ).view;
+
+describe("a touch gesture on the map", () => {
+  it("should zoom about the midpoint of the fingers when they pinch apart", () => {
+    expect(
+      play([
+        { at: { x: 10, y: 0 }, id: 1, kind: "down" },
+        { at: { x: 20, y: 0 }, id: 2, kind: "down" },
+        { at: { x: 5, y: 0 }, id: 1, kind: "move" },
+        { at: { x: 25, y: 0 }, id: 2, kind: "move" },
+      ])
+    ).toStrictEqual({ scale: 2, x: -15, y: 0 });
+  });
+
+  it("should stop at the largest zoom when the fingers spread far apart", () => {
+    expect(
+      play([
+        { at: { x: 0, y: 0 }, id: 1, kind: "down" },
+        { at: { x: 1, y: 0 }, id: 2, kind: "down" },
+        { at: { x: 1000, y: 0 }, id: 2, kind: "move" },
+      ]).scale
+    ).toBe(MAX_SCALE);
+  });
+
+  it("should not move the view when a second finger lands during a drag", () => {
+    const dragged: readonly Touch[] = [
+      { at: { x: 0, y: 0 }, id: 1, kind: "down" },
+      { at: { x: 30, y: 0 }, id: 1, kind: "move" },
+    ];
+    expect(
+      play([...dragged, { at: { x: 100, y: 0 }, id: 2, kind: "down" }])
+    ).toStrictEqual(play(dragged));
+  });
+
+  it("should pinch from where the fingers are when a second finger joins a drag", () => {
+    expect(
+      play([
+        { at: { x: 0, y: 0 }, id: 1, kind: "down" },
+        { at: { x: 30, y: 0 }, id: 1, kind: "move" },
+        { at: { x: 40, y: 0 }, id: 2, kind: "down" },
+        { at: { x: 50, y: 0 }, id: 2, kind: "move" },
+      ])
+    ).toStrictEqual({ scale: 2, x: 30, y: 0 });
+  });
+
+  it("should pan from where the finger is when one of two fingers lifts", () => {
+    expect(
+      play([
+        { at: { x: 0, y: 0 }, id: 1, kind: "down" },
+        { at: { x: 10, y: 0 }, id: 2, kind: "down" },
+        { id: 1, kind: "up" },
+        { at: { x: 15, y: 4 }, id: 2, kind: "move" },
+      ])
+    ).toStrictEqual({ scale: 1, x: 5, y: 4 });
   });
 });

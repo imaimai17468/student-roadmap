@@ -20,18 +20,31 @@
 }
 
 /*
+ * A drag past the map's edge, or on the tour's dimmed backdrop, neither
+ * bounces the page nor pulls it down to reload; a panel scrolling its own
+ * content keeps doing so.
+ */
+html:has([data-map-canvas]) {
+  overscroll-behavior: none;
+}
+
+[data-map-tour]::backdrop {
+  touch-action: none;
+}
+
+/*
  * The lines between items are drawn in the strong colour, as if inked by hand.
  * The lines touching the selected item stand out by width alone.
  */
 [data-map-edge] {
   fill: none;
   stroke: var(--strong);
-  stroke-width: 2;
+  stroke-width: var(--edge-width);
   stroke-linecap: round;
 }
 
 [data-map-edge][data-active="true"] {
-  stroke-width: 3;
+  stroke-width: var(--edge-active-width);
 }
 
 /*

@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode, RefObject } from "react";
-import { useCallback, useId, useMemo, useRef } from "react";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
 import type { Celebration } from "./celebration.ts";
 import {
   CELEBRATION_TIMELINE,
@@ -8,6 +8,7 @@ import {
 } from "./celebration.ts";
 import { boxPlaceOf } from "./detail-meta.ts";
 import { EdgeBleedFilter } from "./edge-bleed-filter.tsx";
+import { edgeDrawingOf } from "./edge-drawing.ts";
 import { edgeStrokesOf } from "./edge-stroke.ts";
 import { EDGE_LOCKED } from "./edge.tuning.ts";
 import type { Gesture } from "./gesture.ts";
@@ -26,10 +27,12 @@ import type { Progress } from "./progress.ts";
 import { statusOf } from "./progress.ts";
 import { RoadmapNode } from "./roadmap-node.tsx";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
-import type { View, ViewUpdate } from "./viewport.ts";
+import type { MeasuredScreen, View, ViewUpdate } from "./viewport.ts";
 import {
   clientToViewBox,
   initialView,
+  measuredScreenOf,
+  UNMEASURED_SCREEN,
   wheelFactor,
   zoomAt,
 } from "./viewport.ts";
@@ -59,15 +62,17 @@ export interface RoadmapMapProps {
 
 const { burst, grow, unlock } = CELEBRATION_TIMELINE;
 
-/** The celebration's timeline and the locked lines' look, which the map's stylesheet reads. */
-const MAP_STYLE: CSSProperties & Record<`--${string}`, string> = {
+/** Inline styles that hand the map's stylesheet values through custom properties. */
+type MapCustomStyle = CSSProperties & Record<`--${string}`, string>;
+
+/** The celebration's timeline and the locked lines' opacity, which the map's stylesheet reads. */
+const MAP_STYLE: MapCustomStyle = {
   "--celebration-burst-delay": `${burst.delay}ms`,
   "--celebration-burst-duration": `${burst.duration}ms`,
   "--celebration-grow-delay": `${grow.delay}ms`,
   "--celebration-grow-duration": `${grow.duration}ms`,
   "--celebration-unlock-delay": `${unlock.delay}ms`,
   "--celebration-unlock-duration": `${unlock.duration}ms`,
-  "--edge-locked-dash": `${EDGE_LOCKED.dash} ${EDGE_LOCKED.gap}`,
   "--edge-locked-opacity": `${EDGE_LOCKED.opacity}`,
 };
 
@@ -75,6 +80,12 @@ const clientPoint = (event: { clientX: number; clientY: number }): Point => ({
   x: event.clientX,
   y: event.clientY,
 });
+
+// A touch moving on the map pans or pinches it, so the page itself is kept
+// from scrolling, bouncing, reloading or zooming under it.
+const holdPageStill = (event: TouchEvent) => {
+  event.preventDefault();
+};
 
 /**
  * The map itself. Its viewBox is the graph's bounds, so the server-rendered
@@ -98,8 +109,15 @@ export const RoadmapMap = ({
   view,
 }: RoadmapMapProps) => {
   const gesture = useRef<Gesture>(IDLE_GESTURE);
+  const [screen, setScreen] = useState<MeasuredScreen>(UNMEASURED_SCREEN);
   const { bounds } = layout;
   const edgeFilterId = useId();
+  const edgeDrawing = edgeDrawingOf(view, bounds, screen);
+  const edgeStyle: MapCustomStyle = {
+    "--edge-active-width": `${edgeDrawing.size.activeWidth}`,
+    "--edge-locked-dash": `${edgeDrawing.size.dash} ${edgeDrawing.size.gap}`,
+    "--edge-width": `${edgeDrawing.size.width}`,
+  };
   // The view changes on every pointer move while the layout does not, so the
   // lines are drawn once per layout.
   const edgePaths = useMemo(
@@ -120,8 +138,10 @@ export const RoadmapMap = ({
       svgRef.current = element;
       const toViewBox = (client: Point): Point =>
         clientToViewBox(client, bounds, element.getBoundingClientRect());
-      onViewChange(() =>
-        initialView(bounds, element.getBoundingClientRect(), { x: 0, y: 0 })
+      const opening = element.getBoundingClientRect();
+      onViewChange(() => initialView(bounds, opening, { x: 0, y: 0 }));
+      setScreen(
+        measuredScreenOf({ height: opening.height, width: opening.width })
       );
       const handleWheel = (event: WheelEvent) => {
         event.preventDefault();
@@ -152,13 +172,21 @@ export const RoadmapMap = ({
       const handleKeyDown = () => {
         gesture.current = IDLE_GESTURE;
       };
+      const screenObserver = new ResizeObserver(() => {
+        const { height, width } = element.getBoundingClientRect();
+        setScreen(measuredScreenOf({ height, width }));
+      });
+      screenObserver.observe(element);
       element.addEventListener("wheel", handleWheel, { passive: false });
       element.addEventListener("pointerdown", handlePointerDown);
       element.addEventListener("pointermove", handlePointerMove);
       element.addEventListener("pointerup", handlePointerUp);
       element.addEventListener("pointercancel", handlePointerUp);
       element.addEventListener("keydown", handleKeyDown);
+      element.addEventListener("touchmove", holdPageStill, { passive: false });
       return () => {
+        screenObserver.disconnect();
+        element.removeEventListener("touchmove", holdPageStill);
         element.removeEventListener("wheel", handleWheel);
         element.removeEventListener("pointerdown", handlePointerDown);
         element.removeEventListener("pointermove", handlePointerMove);
@@ -183,7 +211,7 @@ export const RoadmapMap = ({
       viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`}
     >
       <defs>
-        <EdgeBleedFilter id={edgeFilterId} />
+        <EdgeBleedFilter id={edgeFilterId} region={edgeDrawing.region} />
       </defs>
       <g transform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
         <g aria-hidden="true" data-map-part="sectors">
@@ -202,7 +230,11 @@ export const RoadmapMap = ({
             </g>
           ))}
         </g>
-        <g aria-hidden="true" filter={`url(#${edgeFilterId})`}>
+        <g
+          aria-hidden="true"
+          filter={`url(#${edgeFilterId})`}
+          style={edgeStyle}
+        >
           {layout.edges.flatMap((edge) =>
             edgeStrokesOf(edge, celebration, locked).map((stroke) => (
               <path

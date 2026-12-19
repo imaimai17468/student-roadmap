@@ -1,3 +1,4 @@
+import { Option } from "effect";
 import type { Bounds, Point } from "./graph.ts";
 import {
   DETAIL_PANEL_WIDTH,
@@ -95,6 +96,50 @@ export const viewBoxToGraph = (view: View, point: Point): Point => ({
   x: (point.x - view.x) / view.scale,
   y: (point.y - view.y) / view.scale,
 });
+
+/** The map's box on screen, or none while it is not measured yet. */
+export type MeasuredScreen = Option.Option<Size>;
+
+export const UNMEASURED_SCREEN: MeasuredScreen = Option.none();
+
+export const measuredScreenOf = (size: Size): MeasuredScreen =>
+  Option.some(size);
+
+/** A measure of what `view` draws on `screen`, the map's box on screen. */
+type ScreenMeasure<A> = (view: View, viewBox: Bounds, screen: Size) => A;
+
+/** How many graph units one CSS pixel spans under `view` on `screen`. */
+export const graphUnitsPerPixel: ScreenMeasure<number> = (
+  view,
+  viewBox,
+  screen
+) => 1 / (pixelsPerUnit(viewBox, screen) * view.scale);
+
+/**
+ * The part of the graph `view` shows on `screen`, in graph units. It runs past
+ * the viewBox on the sides `meet` leaves room on.
+ */
+export const visibleGraphArea: ScreenMeasure<Bounds> = (
+  view,
+  viewBox,
+  screen
+) => {
+  const rect: Rect = { left: 0, top: 0, ...screen };
+  const topLeft = viewBoxToGraph(
+    view,
+    clientToViewBox({ x: 0, y: 0 }, viewBox, rect)
+  );
+  const bottomRight = viewBoxToGraph(
+    view,
+    clientToViewBox({ x: screen.width, y: screen.height }, viewBox, rect)
+  );
+  return {
+    height: bottomRight.y - topLeft.y,
+    width: bottomRight.x - topLeft.x,
+    x: topLeft.x,
+    y: topLeft.y,
+  };
+};
 
 /**
  * The view a screen opens with. Where the whole graph already fits at a
