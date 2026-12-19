@@ -41,6 +41,15 @@
 }
 
 /*
+ * The map's labels keep their font size in graph units at every zoom. Without
+ * this, a new scale sets every label's font again at its size on screen, which
+ * makes drawing the map again at that scale take about twice as long.
+ */
+[data-map-box] svg {
+  text-rendering: geometricPrecision;
+}
+
+/*
  * A drag past the map's edge, or on the tour's dimmed backdrop, neither
  * bounces the page nor pulls it down to reload; a panel scrolling its own
  * content keeps doing so.
