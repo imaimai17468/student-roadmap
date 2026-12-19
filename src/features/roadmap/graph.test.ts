@@ -1626,6 +1626,47 @@ describe("layoutGraph's comb blocks", () => {
     }).toStrictEqual({ outside: [], pushedOut: true, straightUp: 0 });
   });
 
+  it("should move an item that hangs no comb out from the hub until its box lies inside its sector, and the item after it a ring's step further, when its angle is too narrow for it on its ring", () => {
+    const layout = layoutGraph(
+      [
+        node("a", "network", 1),
+        node("b", "network", 2),
+        node("e", "expertise", 1),
+        ...leaves("e", 20).map((leaf) => node(leaf, "expertise", 2)),
+      ],
+      [lead("a", "b"), ...leaves("e", 20).map((leaf) => lead("e", leaf))],
+      tracks,
+      categories
+    );
+    const distanceOf = (id: string) =>
+      Math.round(
+        Math.hypot(
+          ...layout.nodes
+            .filter(({ node: laid }) => laid.id === id)
+            .flatMap(({ x, y }) => [x, y])
+        )
+      );
+    expect({
+      outside: layout.nodes
+        .filter(({ node: laid }) => laid.track === "network")
+        .filter(
+          (item) =>
+            !layout.sectors.some(
+              (sector) =>
+                sector.category === "society" &&
+                cornersOf(item).every((corner) => holds(sector, corner))
+            )
+        )
+        .map(({ key }) => key),
+      pushedOut: distanceOf("a") > RING_RADII[1],
+      step: distanceOf("b") - distanceOf("a"),
+    }).toStrictEqual({
+      outside: [],
+      pushedOut: true,
+      step: RING_RADII[2] - RING_RADII[1],
+    });
+  });
+
   it("should keep a comb where it hangs when its track takes the whole ring", () => {
     const nodes = [
       comb("r", 1),
