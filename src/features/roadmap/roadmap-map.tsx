@@ -7,7 +7,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { categoryLabelSizeOn } from "./category-label.ts";
-import { drawingsFor } from "./drawn-view.ts";
+import { drawingsFor, drawnLayersOf, planeDrawingsOf } from "./drawn-view.ts";
 import type { Gesture } from "./gesture.ts";
 import {
   IDLE_GESTURE,
@@ -23,9 +23,15 @@ import { sharedIdsOf } from "./graph.ts";
 import { createLayerCatchUp, withLayerView } from "./layer-catch-up.ts";
 import { MapEdgeLayer } from "./map-edge-layer.tsx";
 import { MapLayerBox } from "./map-layer-box.tsx";
-import { mapLayersOf } from "./map-layers.ts";
+import type { MapLayer } from "./map-layers.ts";
+import {
+  filteredDrawingOf,
+  mapLayersOf,
+  PLANE_OF_LAYER,
+} from "./map-layers.ts";
 import { MapNodes } from "./map-nodes.tsx";
 import type { MapNodesProps } from "./map-nodes.tsx";
+import { MapPlaneBox } from "./map-plane-box.tsx";
 import { MapSectors } from "./map-sectors.tsx";
 import {
   MAP_LAYER_COUNTS,
@@ -36,7 +42,7 @@ import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { createViewBatch } from "./view-batch.ts";
 import { watchViewSettle } from "./view-settle.ts";
 import type { ViewStore } from "./view-store.ts";
-import type { MeasuredScreen, View, ViewUpdate } from "./viewport.ts";
+import type { MeasuredScreen, ViewUpdate } from "./viewport.ts";
 import {
   clientToViewBox,
   grownAround,
@@ -56,11 +62,15 @@ export interface RoadmapMapProps extends MapNodesProps {
   /** The map's frame on screen, which a pan or a zoom in progress leaves in place. */
   readonly mapRef: RefObject<HTMLDivElement | null>;
   /**
-   * The view, which this map follows by moving and scaling its layers and
-   * draws again once the view settles, one layer per frame.
+   * The view, which this map follows by moving and scaling its layers. It
+   * draws one layer again on each new view once the view nears the edge of
+   * that layer's drawing, and every layer again once the view settles, one
+   * layer per frame.
    */
   readonly viewStore: ViewStore;
 }
+
+const planeOf = (layer: MapLayer) => PLANE_OF_LAYER[layer.kind];
 
 const clientPoint = (event: { clientX: number; clientY: number }): Point => ({
   x: event.clientX,
@@ -107,15 +117,16 @@ export const RoadmapMap = ({
   const { bounds } = layout;
   const sharedIds = useMemo(() => sharedIdsOf(layout.nodes), [layout]);
   const layers = useMemo(() => mapLayersOf(layout, MAP_LAYER_COUNTS), [layout]);
-  const [layerViews, setLayerViews] = useState<readonly View[]>(() =>
-    layers.map(viewStore.getSnapshot)
+  const [drawnLayers, setDrawnLayers] = useState(() =>
+    drawnLayersOf(layers.map(viewStore.getSnapshot))
   );
-  const shown = drawingsFor(view, layers, layerViews, bounds, screen);
-  if (shown.layerViews !== layerViews) {
-    setLayerViews(
-      (drawn) => drawingsFor(view, layers, drawn, bounds, screen).layerViews
+  const shown = drawingsFor(view, layers, drawnLayers, bounds, screen);
+  if (shown.drawn !== drawnLayers) {
+    setDrawnLayers(
+      (drawn) => drawingsFor(view, layers, drawn, bounds, screen).drawn
     );
   }
+  const planes = planeDrawingsOf(shown.drawings, planeOf, bounds, screen);
   const layerCount = layers.length;
   const drawnBounds = grownAround(bounds, MAP_OVERSCAN);
 
@@ -138,7 +149,7 @@ export const RoadmapMap = ({
       const opening = element.getBoundingClientRect();
       const opened = initialView(bounds, opening, { x: 0, y: 0 });
       onViewChange(() => opened);
-      setLayerViews((drawn) => drawn.map(() => opened));
+      setDrawnLayers((drawn) => drawnLayersOf(drawn.views.map(() => opened)));
       setScreen(
         measuredScreenOf({ height: opening.height, width: opening.width })
       );
@@ -169,7 +180,10 @@ export const RoadmapMap = ({
         frames,
         (settled) => settled === viewStore.getSnapshot(),
         (layer, settled) => {
-          setLayerViews((drawn) => withLayerView(drawn, layer, settled));
+          setDrawnLayers((drawn) => ({
+            ...drawn,
+            views: withLayerView(drawn.views, layer, settled),
+          }));
         }
       );
       const stopSettleWatch = watchViewSettle(
@@ -260,98 +274,105 @@ export const RoadmapMap = ({
         aria-label={`${PAGE_COPY.title}の全体図`}
         className="absolute inset-0 m-0"
       >
-        {shown.drawings.map(({ box, layer, view: layerView }, index) => {
-          const key = `${layer.kind}-${index}`;
-          switch (layer.kind) {
-            case "sectors": {
-              return (
-                <MapLayerBox
-                  box={box}
-                  exposure="hidden"
-                  key={key}
-                  layerView={layerView}
-                  viewBox={drawnBounds}
-                >
-                  <MapSectors
-                    labelSize={categoryLabelSizeOn(
-                      screen,
-                      layerView,
-                      bounds,
-                      layout.categoryLabelSize
-                    )}
-                    layout={layout}
-                  />
-                </MapLayerBox>
-              );
-            }
-            case "edgeMargin":
-            case "edges": {
-              return (
-                <MapLayerBox
-                  box={box}
-                  exposure="hidden"
-                  key={key}
-                  layerView={layerView}
-                  viewBox={drawnBounds}
-                >
-                  <MapEdgeLayer
-                    boxScale={box.scale}
-                    celebration={celebration}
-                    edges={layer.edges}
-                    kind={layer.kind}
-                    layerView={layerView}
-                    locked={locked}
-                    pixelRatio={pixelRatio}
-                    screen={screen}
-                    selectedId={selectedId}
-                    viewBox={bounds}
-                  />
-                </MapLayerBox>
-              );
-            }
-            case "nodes": {
-              return (
-                <MapLayerBox
-                  box={box}
-                  exposure="contents"
-                  key={key}
-                  layerView={layerView}
-                  viewBox={drawnBounds}
-                >
-                  <MapNodes
-                    boxNotes={boxNotes}
-                    categories={categories}
-                    celebration={celebration}
-                    locked={locked}
-                    nodes={layer.nodes}
-                    onSelect={selectUnlessDragged}
-                    progress={progress}
-                    selectedId={selectedId}
-                    selectedKey={selectedKey}
-                    sharedIds={sharedIds}
-                    tracks={tracks}
-                  />
-                </MapLayerBox>
-              );
-            }
-            case "overlay": {
-              return (
-                <MapLayerBox
-                  box={box}
-                  exposure="contents"
-                  key={key}
-                  layerView={layerView}
-                  viewBox={drawnBounds}
-                >
-                  {overlay}
-                </MapLayerBox>
-              );
-            }
-            default: {
-              return layer satisfies never;
-            }
-          }
-        })}
+        {planes.map((plane, planeIndex) => (
+          <MapPlaneBox box={plane.box} key={`${plane.plane}-${planeIndex}`}>
+            {plane.layers.map(({ drawing, placement: box }, index) => {
+              const { layer, view: layerView } = drawing;
+              const key = `${layer.kind}-${index}`;
+              switch (layer.kind) {
+                case "sectors": {
+                  return (
+                    <MapLayerBox
+                      box={box}
+                      exposure="hidden"
+                      key={key}
+                      layerView={layerView}
+                      viewBox={drawnBounds}
+                    >
+                      <MapSectors
+                        labelSize={categoryLabelSizeOn(
+                          screen,
+                          layerView,
+                          bounds,
+                          layout.categoryLabelSize
+                        )}
+                        layout={layout}
+                      />
+                    </MapLayerBox>
+                  );
+                }
+                case "edgeMargin":
+                case "edges": {
+                  const filtered = filteredDrawingOf(shown.drawings, drawing);
+                  return (
+                    <MapLayerBox
+                      box={box}
+                      exposure="hidden"
+                      key={key}
+                      layerView={layerView}
+                      viewBox={drawnBounds}
+                    >
+                      <MapEdgeLayer
+                        celebration={celebration}
+                        edges={layer.edges}
+                        filteredBoxScale={filtered.box.scale}
+                        filteredView={filtered.view}
+                        kind={layer.kind}
+                        layerView={layerView}
+                        locked={locked}
+                        pixelRatio={pixelRatio}
+                        screen={screen}
+                        selectedId={selectedId}
+                        viewBox={bounds}
+                      />
+                    </MapLayerBox>
+                  );
+                }
+                case "nodes": {
+                  return (
+                    <MapLayerBox
+                      box={box}
+                      exposure="contents"
+                      key={key}
+                      layerView={layerView}
+                      viewBox={drawnBounds}
+                    >
+                      <MapNodes
+                        boxNotes={boxNotes}
+                        categories={categories}
+                        celebration={celebration}
+                        locked={locked}
+                        nodes={layer.nodes}
+                        onSelect={selectUnlessDragged}
+                        progress={progress}
+                        selectedId={selectedId}
+                        selectedKey={selectedKey}
+                        sharedIds={sharedIds}
+                        tracks={tracks}
+                      />
+                    </MapLayerBox>
+                  );
+                }
+                case "overlay": {
+                  return (
+                    <MapLayerBox
+                      box={box}
+                      exposure="contents"
+                      key={key}
+                      layerView={layerView}
+                      viewBox={drawnBounds}
+                    >
+                      {overlay}
+                    </MapLayerBox>
+                  );
+                }
+                default: {
+                  return layer satisfies never;
+                }
+              }
+            })}
+          </MapPlaneBox>
+        ))}
       </figure>
     </div>
   );

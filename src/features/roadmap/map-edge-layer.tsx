@@ -8,8 +8,13 @@ import { MapEdges } from "./map-edges.tsx";
 import type { MeasuredScreen, View } from "./viewport.ts";
 
 interface MapEdgeLayerProps {
-  /** How much the box holding the layer is scaled now, which the filter's area follows. */
-  readonly boxScale: number;
+  /**
+   * How much the box holding the filtered lines' layer is scaled now, which
+   * the filter's area follows.
+   */
+  readonly filteredBoxScale: number;
+  /** The view the filtered lines' layer is drawn at, which the filter's area follows. */
+  readonly filteredView: View;
   readonly celebration: Celebration;
   readonly edges: readonly PlacedEdge[];
   /**
@@ -30,9 +35,10 @@ interface MapEdgeLayerProps {
 
 /** A layer of the map's lines, at the widths and dashes `layerView` draws them at. */
 const MapEdgeLayerDrawing = ({
-  boxScale,
   celebration,
   edges,
+  filteredBoxScale,
+  filteredView,
   kind,
   layerView,
   locked,
@@ -46,10 +52,10 @@ const MapEdgeLayerDrawing = ({
   const referenceId = useId();
   const edgeDrawing = edgeDrawingOf(
     layerView,
+    { boxScale: filteredBoxScale, view: filteredView },
     viewBox,
     screen,
-    pixelRatio,
-    boxScale
+    pixelRatio
   );
   const edgeStyle: MapCustomStyle = {
     "--edge-active-width": `${edgeDrawing.size.activeWidth}`,
@@ -87,7 +93,8 @@ const MapEdgeLayerDrawing = ({
 };
 
 /**
- * Memoized, so that a layer of lines renders again only when its drawing or
- * the scale of its box changes, and not on each frame of a pan.
+ * Memoized, so that a layer of lines renders again only when its drawing, the
+ * filtered lines' drawing or the scale of their box changes, and not on each
+ * frame of a pan.
  */
 export const MapEdgeLayer = memo(MapEdgeLayerDrawing);

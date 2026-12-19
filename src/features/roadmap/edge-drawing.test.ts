@@ -78,9 +78,11 @@ describe("filterReachOf while the box is scaled", () => {
 });
 
 describe(edgeDrawingOf, () => {
+  const atRest = { boxScale: 1, view: FIT_VIEW };
+
   it("should filter over the lines' own box at their graph sizes, with no plain margin, when the screen is not measured yet", () => {
     expect(
-      edgeDrawingOf(FIT_VIEW, viewBox, UNMEASURED_SCREEN, 1, 1)
+      edgeDrawingOf(FIT_VIEW, atRest, viewBox, UNMEASURED_SCREEN, 1)
     ).toStrictEqual({
       plainMargin: "",
       region: {
@@ -97,26 +99,25 @@ describe(edgeDrawingOf, () => {
   // 400 pixels show the 2000-unit-wide viewBox, 5 units to a pixel, so the
   // screen shows 2000 × 5000 units from (-1000, -2500).
   const screen = measuredScreenOf({ height: 1000, width: 400 });
+  const overscan = {
+    height: 5000 * MAP_OVERSCAN,
+    width: 2000 * MAP_OVERSCAN,
+    x: -1000 * MAP_OVERSCAN,
+    y: -2500 * MAP_OVERSCAN,
+  };
+  const overscanPath = `M${overscan.x} ${overscan.y}h${overscan.width}v${overscan.height}h${-overscan.width}Z`;
 
   it("should filter over the whole overscan, sized for the zoom, when WebKit can filter all of it", () => {
-    expect(edgeDrawingOf(FIT_VIEW, viewBox, screen, 1, 1)).toStrictEqual({
-      plainMargin:
-        "M-4000 -10000h8000v20000h-8000ZM-4000 -10000h8000v20000h-8000Z",
-      region: {
-        filterUnits: "userSpaceOnUse",
-        height: 20_000,
-        width: 8000,
-        x: -4000,
-        y: -10_000,
-      },
+    expect(edgeDrawingOf(FIT_VIEW, atRest, viewBox, screen, 1)).toStrictEqual({
+      plainMargin: `${overscanPath}${overscanPath}`,
+      region: { filterUnits: "userSpaceOnUse", ...overscan },
       size: edgeSizeAt(5),
     });
   });
 
   it("should filter over the screen and leave the rest of the overscan to the plain margin when the screen has too many device pixels", () => {
-    expect(edgeDrawingOf(FIT_VIEW, viewBox, screen, 10, 1)).toStrictEqual({
-      plainMargin:
-        "M-4000 -10000h8000v20000h-8000ZM-1000 -2500h2000v5000h-2000Z",
+    expect(edgeDrawingOf(FIT_VIEW, atRest, viewBox, screen, 10)).toStrictEqual({
+      plainMargin: `${overscanPath}M-1000 -2500h2000v5000h-2000Z`,
       region: {
         filterUnits: "userSpaceOnUse",
         height: 5000,
@@ -125,6 +126,20 @@ describe(edgeDrawingOf, () => {
         y: -2500,
       },
       size: edgeSizeAt(5),
+    });
+  });
+
+  it("should cut the band's hole around the filtered lines' area when the filtered lines are drawn at another view", () => {
+    const panned = { scale: 1, x: 300, y: 0 };
+    const filtered = { boxScale: 1, view: panned };
+    const band = edgeDrawingOf(FIT_VIEW, filtered, viewBox, screen, 10);
+    const filter = edgeDrawingOf(panned, filtered, viewBox, screen, 10);
+    expect({
+      hole: band.plainMargin.replace(overscanPath, ""),
+      region: band.region,
+    }).toStrictEqual({
+      hole: "M-1300 -2500h2000v5000h-2000Z",
+      region: filter.region,
     });
   });
 });

@@ -1,7 +1,14 @@
+import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
-import { drawingFor, drawingsFor } from "./drawn-view.ts";
+import type {
+  BoxTransform,
+  Drawing,
+  DrawnLayers,
+  PlaneDrawing,
+} from "./drawn-view.ts";
+import { drawingsFor, drawnLayersOf, planeDrawingsOf } from "./drawn-view.ts";
 import type { Point } from "./graph.ts";
-import { MAP_OVERSCAN, ZOOM_OUT_LEAD } from "./map.tuning.ts";
+import { MAP_OVERSCAN, MAP_REDRAW_AHEAD, ZOOM_OUT_LEAD } from "./map.tuning.ts";
 import type { View } from "./viewport.ts";
 import { measuredScreenOf, UNMEASURED_SCREEN } from "./viewport.ts";
 
@@ -14,25 +21,31 @@ const SCREEN_CENTRE = { x: 200, y: 100 };
 
 const drawn: View = { scale: 2, x: 0, y: 0 };
 
-// The overscan reaches 1.5 screens past each side: 3000 viewBox units
-// across and 1500 up and down. Pans to `offset` times that on each side, and
-// what each draws: the drawing kept, the view itself, or another view.
-const pansTo = (offset: number): readonly string[] =>
-  [
-    { scale: 2, x: offset * 3000, y: 0 },
-    { scale: 2, x: -offset * 3000, y: 0 },
-    { scale: 2, x: 0, y: offset * 1500 },
-    { scale: 2, x: 0, y: -offset * 1500 },
-  ].map((view) => {
-    const drawing = drawingFor(view, drawn, viewBox, screen).view;
-    if (drawing === drawn) {
-      return "kept";
-    }
-    if (drawing === view) {
-      return "view";
-    }
-    return "other";
-  });
+// At scale 2 one screen spans 2000 viewBox units across and 1000 up and
+// down. The drawing reaches `(MAP_OVERSCAN - 1) / 2` screens past each side,
+// and its middle `(MAP_REDRAW_AHEAD - 1) / 2`.
+const SCREEN_UNITS = { x: 2000, y: 1000 };
+const EDGE_SCREENS = (MAP_OVERSCAN - 1) / 2;
+const AHEAD_SCREENS = (MAP_REDRAW_AHEAD - 1) / 2;
+
+/** The four pans by `screens` screens, one to each side. */
+const pansBy = (screens: number): readonly View[] => [
+  { scale: 2, x: screens * SCREEN_UNITS.x, y: 0 },
+  { scale: 2, x: -screens * SCREEN_UNITS.x, y: 0 },
+  { scale: 2, x: 0, y: screens * SCREEN_UNITS.y },
+  { scale: 2, x: 0, y: -screens * SCREEN_UNITS.y },
+];
+
+/** The view a lone layer drawn at `drawn` is drawn at while the map shows `view`. */
+const loneLayerAt = (view: View): readonly View[] =>
+  drawingsFor(view, ["layer"], drawnLayersOf([drawn]), viewBox, screen).drawn
+    .views;
+
+/** Where the box `box` puts the screen point `point`, scaling around the screen's centre. */
+const placedBy = (box: BoxTransform, point: Point): Point => ({
+  x: SCREEN_CENTRE.x + (point.x - SCREEN_CENTRE.x) * box.scale + box.x,
+  y: SCREEN_CENTRE.y + (point.y - SCREEN_CENTRE.y) * box.scale + box.y,
+});
 
 /** Where `view` draws the graph point `point` in the off-centre viewBox, in pixels. */
 const offCentreAt = (view: View, point: Point): Point => ({
@@ -40,120 +53,216 @@ const offCentreAt = (view: View, point: Point): Point => ({
   y: (point.y * view.scale + view.y) * PIXELS_PER_UNIT,
 });
 
-describe("drawingFor: the view the SVG is drawn at", () => {
-  it("should draw the view itself when the screen is not measured yet", () => {
+const toFixed = ({ x, y }: Point): readonly string[] => [
+  x.toFixed(6),
+  y.toFixed(6),
+];
+
+describe("drawingsFor: the view each layer is drawn at", () => {
+  it("should draw every layer at the view itself when the screen is not measured yet", () => {
     const view = { scale: 0.1, x: 900, y: 0 };
-    expect(drawingFor(view, drawn, viewBox, UNMEASURED_SCREEN).view).toBe(view);
+    const shown = drawingsFor(
+      view,
+      ["below", "above"],
+      drawnLayersOf([drawn, drawn]),
+      viewBox,
+      UNMEASURED_SCREEN
+    );
+    expect(shown.drawings.map((drawing) => drawing.view)).toStrictEqual([
+      view,
+      view,
+    ]);
   });
 
-  it("should keep the drawing when a pan reaches the overscan's edge on any side", () => {
-    expect(pansTo(1)).toStrictEqual(["kept", "kept", "kept", "kept"]);
+  it("should keep the drawing when a pan stays inside its middle on any side", () => {
+    expect(pansBy(AHEAD_SCREENS).map(loneLayerAt)).toStrictEqual([
+      [drawn],
+      [drawn],
+      [drawn],
+      [drawn],
+    ]);
+  });
+
+  it("should draw the view itself when a pan leaves the drawing's middle on any side", () => {
+    const pans = pansBy(AHEAD_SCREENS + 0.001);
+    expect(pans.map(loneLayerAt)).toStrictEqual(pans.map((pan) => [pan]));
   });
 
   it("should draw the view itself when a pan passes the overscan's edge on any side", () => {
-    expect(pansTo(1.001)).toStrictEqual(["view", "view", "view", "view"]);
+    const pans = pansBy(EDGE_SCREENS + 0.001);
+    expect(pans.map(loneLayerAt)).toStrictEqual(pans.map((pan) => [pan]));
   });
 
-  it("should keep the drawing when a zoom out stays inside the overscan", () => {
-    const view = { scale: 2 / MAP_OVERSCAN, x: 0, y: 0 };
-    expect(drawingFor(view, drawn, viewBox, screen).view).toBe(drawn);
+  it("should keep the drawing when a zoom out stays inside its middle", () => {
+    expect(
+      loneLayerAt({ scale: 2 / MAP_REDRAW_AHEAD, x: 0, y: 0 })
+    ).toStrictEqual([drawn]);
   });
 
-  it("should draw further out than the view when a zoom out leaves the overscan", () => {
-    const view = { scale: 0.25, x: 100, y: -60 };
-    expect(drawingFor(view, drawn, viewBox, screen).view).toStrictEqual({
-      scale: 0.25 / ZOOM_OUT_LEAD,
-      x: 100 / ZOOM_OUT_LEAD,
-      y: -60 / ZOOM_OUT_LEAD,
-    });
+  it("should draw further out than the view when a zoom out leaves the drawing's middle", () => {
+    expect(loneLayerAt({ scale: 0.25, x: 100, y: -60 })).toStrictEqual([
+      {
+        scale: 0.25 / ZOOM_OUT_LEAD,
+        x: 100 / ZOOM_OUT_LEAD,
+        y: -60 / ZOOM_OUT_LEAD,
+      },
+    ]);
   });
 
   it("should draw the view itself when a zoom in leaves the overscan", () => {
     const view = { scale: 4, x: 9000, y: 0 };
-    expect(drawingFor(view, drawn, viewBox, screen).view).toBe(view);
+    expect(loneLayerAt(view)).toStrictEqual([view]);
   });
 });
 
-describe("drawingFor: the box holding the SVG", () => {
-  it("should show every graph point where the view draws it when the viewBox's centre is off the graph's origin", () => {
-    // The viewBox's centre (1000, 500) is at the screen's centre.
-    const offCentre = { height: 1000, width: 2000, x: 0, y: 0 };
-    const view = { scale: 1.5, x: 100, y: -40 };
-    const drawing = drawingFor(
-      view,
-      { scale: 2, x: -300, y: 80 },
-      offCentre,
-      screen
-    );
-    const { box } = drawing;
-    const point = { x: 300, y: -700 };
-    const drawnAt = offCentreAt(drawing.view, point);
-    const shown = {
-      x: SCREEN_CENTRE.x + (drawnAt.x - SCREEN_CENTRE.x) * box.scale + box.x,
-      y: SCREEN_CENTRE.y + (drawnAt.y - SCREEN_CENTRE.y) * box.scale + box.y,
-    };
-    expect([shown.x.toFixed(6), shown.y.toFixed(6)]).toStrictEqual([
-      offCentreAt(view, point).x.toFixed(6),
-      offCentreAt(view, point).y.toFixed(6),
-    ]);
-  });
-
-  it("should leave the box in place when the screen is not measured yet", () => {
-    expect(
-      drawingFor({ scale: 3, x: 50, y: 0 }, drawn, viewBox, UNMEASURED_SCREEN)
-        .box
-    ).toStrictEqual({ scale: 1, x: 0, y: 0 });
-  });
-});
-
-describe("drawingsFor: each layer of the map", () => {
+describe("drawingsFor: the layers drawn again", () => {
   const kept: View = { scale: 2, x: 100, y: 0 };
+  const nearEdge: View = {
+    scale: 2,
+    x: ((AHEAD_SCREENS + EDGE_SCREENS) / 2) * SCREEN_UNITS.x,
+    y: 0,
+  };
+  const pastEdge: View = {
+    scale: 2,
+    x: (EDGE_SCREENS + 0.001) * SCREEN_UNITS.x,
+    y: 0,
+  };
 
-  it("should keep the same views when every layer's drawing still covers the screen", () => {
-    const layerViews = [drawn, kept];
+  it("should keep the same layers when every layer's drawing covers the screen with room to spare", () => {
+    const layers = drawnLayersOf([drawn, kept]);
     const shown = drawingsFor(
       { scale: 2, x: 50, y: 0 },
       ["below", "above"],
-      layerViews,
+      layers,
       viewBox,
       screen
     );
     expect({
       drawings: shown.drawings.map(({ layer, view }) => [layer, view]),
-      isSameViews: shown.layerViews === layerViews,
+      isSameLayers: shown.drawn === layers,
     }).toStrictEqual({
       drawings: [
         ["below", drawn],
         ["above", kept],
       ],
-      isSameViews: true,
+      isSameLayers: true,
     });
   });
 
   it("should draw again only the layers whose drawing no longer covers the screen when a pan leaves one of them", () => {
-    const view = { scale: 2, x: 3010, y: 0 };
-    const nearView = { scale: 2, x: 2000, y: 0 };
+    const closeView = { ...pastEdge, x: pastEdge.x - 100 };
     const shown = drawingsFor(
-      view,
-      ["far", "near"],
-      [drawn, nearView],
+      pastEdge,
+      ["far", "close"],
+      drawnLayersOf([drawn, closeView]),
       viewBox,
       screen
     );
-    expect({
-      drawings: shown.drawings.map((drawing) => drawing.view),
-      layerViews: shown.layerViews,
-    }).toStrictEqual({
-      drawings: [view, nearView],
-      layerViews: [view, nearView],
+    expect(shown.drawn.views).toStrictEqual([pastEdge, closeView]);
+  });
+
+  it("should draw again only the lowest layer near its edge when a pan nears the edge of several", () => {
+    const shown = drawingsFor(
+      nearEdge,
+      ["below", "above"],
+      drawnLayersOf([drawn, drawn]),
+      viewBox,
+      screen
+    );
+    expect(shown.drawn).toStrictEqual({
+      aheadAt: Option.some(nearEdge),
+      views: [nearEdge, drawn],
     });
+  });
+
+  it("should draw no further layer ahead when the view has not moved since the last one", () => {
+    const layers: DrawnLayers = {
+      aheadAt: Option.some(nearEdge),
+      views: [nearEdge, drawn],
+    };
+    const shown = drawingsFor(
+      nearEdge,
+      ["below", "above"],
+      layers,
+      viewBox,
+      screen
+    );
+    expect(shown.drawn).toBe(layers);
+  });
+
+  it("should draw the next layer near its edge when the view moves again", () => {
+    const moved = { ...nearEdge, x: nearEdge.x + 1 };
+    const shown = drawingsFor(
+      moved,
+      ["below", "above"],
+      { aheadAt: Option.some(nearEdge), views: [nearEdge, drawn] },
+      viewBox,
+      screen
+    );
+    expect(shown.drawn.views).toStrictEqual([nearEdge, moved]);
+  });
+
+  it("should draw a layer past its edge again even when the view has not moved since the last layer drawn ahead", () => {
+    const shown = drawingsFor(
+      pastEdge,
+      ["below", "above"],
+      { aheadAt: Option.some(pastEdge), views: [pastEdge, drawn] },
+      viewBox,
+      screen
+    );
+    expect(shown.drawn.views).toStrictEqual([pastEdge, pastEdge]);
+  });
+
+  it("should keep the last view that drew a layer ahead when a layer past its edge is drawn again", () => {
+    const shown = drawingsFor(
+      pastEdge,
+      ["below"],
+      { aheadAt: Option.some(nearEdge), views: [drawn] },
+      viewBox,
+      screen
+    );
+    expect(shown.drawn.aheadAt).toStrictEqual(Option.some(nearEdge));
+  });
+});
+
+describe("drawingsFor: the box holding each layer", () => {
+  it("should show every graph point where the view draws it when the viewBox's centre is off the graph's origin", () => {
+    // The viewBox's centre (1000, 500) is at the screen's centre.
+    const offCentre = { height: 1000, width: 2000, x: 0, y: 0 };
+    const view = { scale: 1.5, x: 100, y: -40 };
+    const { drawings } = drawingsFor(
+      view,
+      ["layer"],
+      drawnLayersOf([{ scale: 1.6, x: -300, y: 80 }]),
+      offCentre,
+      screen
+    );
+    const point = { x: 300, y: -700 };
+    expect(
+      drawings.map((drawing) =>
+        toFixed(placedBy(drawing.box, offCentreAt(drawing.view, point)))
+      )
+    ).toStrictEqual([toFixed(offCentreAt(view, point))]);
+  });
+
+  it("should leave the box in place when the screen is not measured yet", () => {
+    const { drawings } = drawingsFor(
+      { scale: 3, x: 50, y: 0 },
+      ["layer"],
+      drawnLayersOf([drawn]),
+      viewBox,
+      UNMEASURED_SCREEN
+    );
+    expect(drawings.map(({ box }) => box)).toStrictEqual([
+      { scale: 1, x: 0, y: 0 },
+    ]);
   });
 
   it("should place each layer's box for the view it was drawn at when the layers were drawn at different views", () => {
     const shown = drawingsFor(
       { scale: 2, x: 50, y: 0 },
       ["a", "b"],
-      [drawn, kept],
+      drawnLayersOf([drawn, { scale: 2, x: 100, y: 0 }]),
       viewBox,
       screen
     );
@@ -161,5 +270,124 @@ describe("drawingsFor: each layer of the map", () => {
       50 * PIXELS_PER_UNIT,
       -50 * PIXELS_PER_UNIT,
     ]);
+  });
+});
+
+type Plane = "lower" | "upper";
+type PlaneLayer = "l1" | "l2" | "u1";
+
+const PLANE_OF = {
+  l1: "lower",
+  l2: "lower",
+  u1: "upper",
+} satisfies Record<PlaneLayer, Plane>;
+
+const planeOf = (layer: PlaneLayer): Plane => PLANE_OF[layer];
+
+/** The placements of every layer of `planes`, plane by plane. */
+const placementsOf = (
+  planes: readonly PlaneDrawing<Plane, PlaneLayer>[]
+): readonly BoxTransform[] =>
+  planes.flatMap(({ layers }) => layers.map(({ placement }) => placement));
+
+describe(planeDrawingsOf, () => {
+  const otherView: View = { scale: 1.6, x: 300, y: -100 };
+
+  const drawingsAt = (view: View): readonly Drawing<PlaneLayer>[] =>
+    drawingsFor(
+      view,
+      ["l1", "l2", "u1"] satisfies PlaneLayer[],
+      drawnLayersOf([drawn, otherView, otherView]),
+      viewBox,
+      screen
+    ).drawings;
+
+  const planesAt = (view: View) =>
+    planeDrawingsOf(drawingsAt(view), planeOf, viewBox, screen);
+
+  it("should put each layer in its plane, bottom first, when the layers are painted into several planes", () => {
+    expect(
+      planesAt(drawn).map(({ layers, plane }) => [
+        plane,
+        layers.map(({ drawing }) => drawing.layer),
+      ])
+    ).toStrictEqual([
+      ["lower", ["l1", "l2"]],
+      ["upper", ["u1"]],
+    ]);
+  });
+
+  it("should paint a plane again above the layers between when its layers are not next to each other", () => {
+    const planes = planeDrawingsOf(
+      drawingsFor(
+        drawn,
+        ["l1", "u1", "l2"] satisfies PlaneLayer[],
+        drawnLayersOf([drawn, drawn, drawn]),
+        viewBox,
+        screen
+      ).drawings,
+      planeOf,
+      viewBox,
+      screen
+    );
+    expect(planes.map(({ plane }) => plane)).toStrictEqual([
+      "lower",
+      "upper",
+      "lower",
+    ]);
+  });
+
+  it("should paint no plane when the map has no layer", () => {
+    expect(planeDrawingsOf([], planeOf, viewBox, screen)).toStrictEqual([]);
+  });
+
+  it("should move each plane as its first layer's box when the view moves", () => {
+    const view = { scale: 1.8, x: 40, y: 20 };
+    const drawings = drawingsAt(view);
+    expect(planesAt(view).map(({ box }) => box)).toStrictEqual([
+      drawings[0]?.box,
+      drawings[2]?.box,
+    ]);
+  });
+
+  it("should keep every placement inside a plane the same when the view moves", () => {
+    expect(placementsOf(planesAt({ scale: 1.8, x: 40, y: 20 }))).toStrictEqual(
+      placementsOf(planesAt({ scale: 1.7, x: -60, y: 10 }))
+    );
+  });
+
+  it("should show each layer where its own box would when the layer is placed inside its plane", () => {
+    const view = { scale: 1.8, x: 40, y: 20 };
+    const point = { x: 30, y: 170 };
+    expect(
+      planesAt(view).flatMap(({ box, layers }) =>
+        layers.map(({ placement }) =>
+          toFixed(placedBy(box, placedBy(placement, point)))
+        )
+      )
+    ).toStrictEqual(
+      drawingsAt(view).map(({ box }) => toFixed(placedBy(box, point)))
+    );
+  });
+
+  it("should leave every box in place when the screen is not measured yet", () => {
+    const view = { scale: 1.8, x: 40, y: 20 };
+    const planes = planeDrawingsOf(
+      drawingsFor(
+        view,
+        ["l1", "u1"] satisfies PlaneLayer[],
+        drawnLayersOf([drawn, otherView]),
+        viewBox,
+        UNMEASURED_SCREEN
+      ).drawings,
+      planeOf,
+      viewBox,
+      UNMEASURED_SCREEN
+    );
+    const unmoved = { scale: 1, x: 0, y: 0 };
+    expect([
+      ...planes.map(({ box }) => box),
+      ...placementsOf(planes),
+    ]).toStrictEqual([unmoved, unmoved, unmoved, unmoved]);
   });
 });

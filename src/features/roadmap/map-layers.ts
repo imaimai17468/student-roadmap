@@ -1,3 +1,4 @@
+import { Option } from "effect";
 import type { GraphLayout, PlacedEdge, PlacedNode } from "./graph.ts";
 
 /**
@@ -11,6 +12,23 @@ export type MapLayer =
   | { readonly kind: "nodes"; readonly nodes: readonly PlacedNode[] }
   | { readonly kind: "overlay" }
   | { readonly kind: "sectors" };
+
+/**
+ * The GPU layer a map layer is painted into, so that a pan or a zoom moves the
+ * pixels already painted. `base` holds the sectors and the lines under the ink
+ * filter, whose filter is the costliest part to paint again, and `top` holds
+ * the rest, so drawing again a layer of `top` leaves the filter's pixels alone.
+ */
+export type MapPlane = "base" | "top";
+
+/** The plane each kind of layer is painted into. */
+export const PLANE_OF_LAYER = {
+  edgeMargin: "top",
+  edges: "base",
+  nodes: "top",
+  overlay: "top",
+  sectors: "base",
+} satisfies Record<MapLayer["kind"], MapPlane>;
 
 /** How many layers the map's lines in the band and its boxes are split into. */
 interface MapLayerCounts {
@@ -31,9 +49,11 @@ const runsOf = <A>(
   );
 
 /**
- * The map's layers, bottom first: the categories' sectors, the lines in the
- * band past the area their ink filter covers, the lines inside it, the boxes,
- * and what is drawn over the boxes. The lines in the band and the boxes are
+ * The map's layers, bottom first: the categories' sectors, the lines inside
+ * the area their ink filter covers, the lines in the band past it, the boxes,
+ * and what is drawn over the boxes. The band is cut around the filter's area,
+ * so the two sets of lines never overlap and their order changes nothing on
+ * screen, and it keeps each plane's layers next to each other. The lines in the band and the boxes are
  * split into runs of about the same size, as many as `counts` says, in their
  * order in `layout`, which keeps the keyboard's order through the boxes. The
  * lines the filter covers stay in one layer, so the filter is drawn once.
@@ -43,14 +63,27 @@ export const mapLayersOf = (
   counts: MapLayerCounts
 ): readonly MapLayer[] => [
   { kind: "sectors" },
+  { edges: layout.edges, kind: "edges" },
   ...runsOf(layout.edges, counts.edgeMargin).map((edges): MapLayer => ({
     edges,
     kind: "edgeMargin",
   })),
-  { edges: layout.edges, kind: "edges" },
   ...runsOf(layout.nodes, counts.nodes).map((nodes): MapLayer => ({
     kind: "nodes",
     nodes,
   })),
   { kind: "overlay" },
 ];
+
+/**
+ * The drawing of the lines under the ink filter among `drawings`, which the
+ * band's layers cut their hole around, or `fallback` where no layer holds
+ * them.
+ */
+export const filteredDrawingOf = <D extends { readonly layer: MapLayer }>(
+  drawings: readonly D[],
+  fallback: D
+): D =>
+  Option.fromNullishOr(
+    drawings.find((drawing) => drawing.layer.kind === "edges")
+  ).pipe(Option.getOrElse(() => fallback));
