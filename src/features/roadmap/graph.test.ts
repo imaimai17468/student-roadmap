@@ -23,7 +23,7 @@ import {
   sharedIdsOf,
   touchesItem,
 } from "./graph.ts";
-import { isWithin } from "./map-geometry.ts";
+import { cornersOf, isWithin } from "./map-geometry.ts";
 import {
   CATEGORY_GAP,
   CATEGORY_LABEL,
@@ -145,28 +145,13 @@ const crossesBox = (from: Point, to: Point, center: Point): boolean => {
   return Math.max(0, xLow, yLow) <= Math.min(1, xHigh, yHigh);
 };
 
-/** The four corners of a node's box at `center`. */
-const cornersOf = (center: Point): readonly Point[] =>
-  [-1, 1].flatMap((across) =>
-    [-1, 1].map((down) => ({
-      x: center.x + (across * NODE_SIZE.width) / 2,
-      y: center.y + (down * NODE_SIZE.height) / 2,
-    }))
-  );
-
 /** Whether `point` lies inside `sector`: within its angle, past its inner arc, and inside the outer edge of the step at its angle. */
 const holds = (sector: CategorySector, point: Point): boolean => {
-  const turn = 2 * Math.PI;
-  const angle =
-    sector.from +
-    ((((Math.atan2(point.y, point.x) - sector.from) % turn) + turn) % turn);
   const radius = Math.hypot(point.x, point.y);
   return (
-    angle <= sector.to &&
+    isWithin(sector, point) &&
     radius >= sector.inner &&
-    sector.steps.some(
-      (step) => angle >= step.from && angle <= step.to && radius <= step.outer
-    )
+    sector.steps.some((step) => isWithin(step, point) && radius <= step.outer)
   );
 };
 
@@ -418,7 +403,7 @@ describe(layoutGraph, () => {
       layout.nodes
         .filter((box) => {
           const own = categoryOf.get(box.track);
-          const corners = cornersOf(box);
+          const corners = cornersOf(box, NODE_SIZE);
           const inOwn = layout.sectors
             .filter((sector) => sector.category === own)
             .every((sector) =>
@@ -1618,7 +1603,9 @@ describe("layoutGraph's comb blocks", () => {
             !layout.sectors.some(
               (sector) =>
                 sector.category === "society" &&
-                cornersOf(item).every((corner) => holds(sector, corner))
+                cornersOf(item, NODE_SIZE).every((corner) =>
+                  holds(sector, corner)
+                )
             )
         )
         .map(({ key }) => key),
@@ -1655,7 +1642,9 @@ describe("layoutGraph's comb blocks", () => {
             !layout.sectors.some(
               (sector) =>
                 sector.category === "society" &&
-                cornersOf(item).every((corner) => holds(sector, corner))
+                cornersOf(item, NODE_SIZE).every((corner) =>
+                  holds(sector, corner)
+                )
             )
         )
         .map(({ key }) => key),
@@ -1787,7 +1776,7 @@ describe("layoutGraph's packing", () => {
     const network = layout.nodes.filter(({ track }) => track === "network");
     expect({
       outsideOwnAngle: network.some((item) =>
-        cornersOf(item).some((corner) =>
+        cornersOf(item, NODE_SIZE).some((corner) =>
           Option.exists(
             Option.fromNullishOr(society?.steps.at(0)),
             (span) => !isWithin(span, corner)
@@ -1796,7 +1785,7 @@ describe("layoutGraph's packing", () => {
       ),
       outsideSector: network.filter(
         (item) =>
-          !cornersOf(item).every((corner) =>
+          !cornersOf(item, NODE_SIZE).every((corner) =>
             Option.exists(Option.fromNullishOr(society), (found) =>
               holds(found, corner)
             )
