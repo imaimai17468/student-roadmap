@@ -28,8 +28,8 @@ export const SEPARATION_HALF = {
 };
 
 /**
- * How far each tier sits from the hub, in graph units. The hub is tier 0, so
- * it sits on the centre, a hair off zero.
+ * The least distance each tier sits from the hub, in graph units. The hub is
+ * tier 0, so it sits on the centre, a hair off zero.
  */
 export const RING_RADII = {
   0: Number.EPSILON,
@@ -123,13 +123,6 @@ export const TOUR_GEOMETRY = {
  * up or down rather than across.
  */
 export const COMB_UPRIGHT = 0.4;
-
-/**
- * How many times deeper two combs may overlap across than up and down and
- * still part sideways, so combs hanging up beside each other move apart
- * along the ring rather than one above the other.
- */
-export const BLOCK_SIDEWAYS = 3;
 
 /** How much of a Japanese character's width a Latin letter, a digit or a space takes in a node's label. */
 export const LABEL_HALF_WIDTH = 0.55;

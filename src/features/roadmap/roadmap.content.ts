@@ -26,17 +26,12 @@ export const CATEGORIES: readonly Category[] = [
  */
 export const TRACKS: readonly Track[] = [
   { category: "start", id: "start", label: "スタート" },
-  { category: "ability", id: "expertise", label: "技術を学ぶ", weight: 9 },
-  {
-    category: "ability",
-    id: "collaboration",
-    label: "対人・協働能力",
-    weight: 5,
-  },
-  { category: "ability", id: "intellect", label: "教養・知的能力", weight: 8 },
-  { category: "society", id: "career", label: "キャリア・社会理解", weight: 7 },
-  { category: "society", id: "network", label: "人脈・社会的資産", weight: 6 },
-  { category: "self", id: "life", label: "人生経験・自己形成", weight: 4 },
+  { category: "ability", id: "expertise", label: "技術を学ぶ" },
+  { category: "ability", id: "collaboration", label: "対人・協働能力" },
+  { category: "ability", id: "intellect", label: "教養・知的能力" },
+  { category: "society", id: "career", label: "キャリア・社会理解" },
+  { category: "society", id: "network", label: "人脈・社会的資産" },
+  { category: "self", id: "life", label: "人生経験・自己形成" },
 ];
 
 export const NODES: readonly RoadmapNode[] = [

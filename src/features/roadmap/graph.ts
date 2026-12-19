@@ -1,6 +1,4 @@
 import { Array, Option } from "effect";
-import type { Block } from "./blocks.ts";
-import { partBlocks } from "./blocks.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
 import { combOf } from "./comb.ts";
 import { drawHandLine } from "./hand-line.shape.ts";
@@ -43,18 +41,15 @@ export interface Track {
   readonly category: CategoryId;
   readonly id: TrackId;
   readonly label: string;
-  /**
-   * How much of the ring the track takes beside the others, which take 1
-   * each, so a track that branches wide gets the room its branches need.
-   */
-  readonly weight?: number;
 }
 
 /**
  * How deep a node sits in its track: 0 is the hub every category starts
  * from, 1 the lesson that opens each track, and a larger tier one step
- * further in. A node no comb holds sits on the ring its tier names, and a
- * node a comb holds sits where the comb puts it.
+ * further in. A node no comb holds sits on the ring its tier names at the
+ * least, further out where an item before it lies past that ring or its box
+ * would not fit inside its angle there, and a node a comb holds sits where
+ * the comb puts it.
  */
 export type Tier = 0 | 1 | 2 | 3 | 4 | 5;
 
@@ -240,6 +235,11 @@ interface TrackSpan extends Span {
   readonly track: Track;
 }
 
+const QUARTER_TURN = Math.PI / 2;
+
+/** Straight up from the hub, where the first track is centred. */
+const TOP = -QUARTER_TURN;
+
 const pointAt = (radius: number, angle: number): Point => ({
   x: radius * Math.cos(angle),
   y: radius * Math.sin(angle),
@@ -249,27 +249,28 @@ const sumOf = (values: readonly number[]): number =>
   values.reduce((sum, value) => sum + value, 0);
 
 /**
- * Gives every track but the hub's an angle in proportion to its weight,
- * clockwise in the order `tracks` lists them from the first, which is
- * centred on the top, with a gap of `CATEGORY_GAP` wherever one category's
- * tracks end and the next one's begin, so each category holds one sector of
- * its own.
+ * Gives every track but the hub's an angle in proportion to the room
+ * `weightOf` gives it, clockwise in the order `tracks` lists them from the
+ * first, which is centred on the top, with a gap of `CATEGORY_GAP` wherever
+ * one category's tracks end and the next one's begin, so each category holds
+ * one sector of its own.
  */
-const trackSpansOf = (tracks: readonly Track[]): readonly TrackSpan[] => {
+const trackSpansOf = (
+  tracks: readonly Track[],
+  weightOf: (track: Track) => number
+): readonly TrackSpan[] => {
   const branches = tracks.filter((track) => track.id !== "start");
   const gapsBefore = Array.zipWith(
     branches,
     Array.rotate(branches, 1),
     (track, before) => Number(track.category !== before.category) * CATEGORY_GAP
   );
-  const weights = branches.map((track) =>
-    Option.getOrElse(Option.fromNullishOr(track.weight), () => 1)
-  );
+  const weights = branches.map(weightOf);
   const share = (2 * Math.PI - sumOf(gapsBefore)) / sumOf(weights);
   const gapAtTop = sumOf(gapsBefore.slice(0, 1));
   const [, spans] = Array.mapAccum(
     Array.zip(branches, Array.zip(gapsBefore, weights)),
-    -Math.PI / 2 - gapAtTop - (share * sumOf(weights.slice(0, 1))) / 2,
+    TOP - gapAtTop - (share * sumOf(weights.slice(0, 1))) / 2,
     (cursor, [track, [gapBefore, weight]]): readonly [number, TrackSpan] => {
       const from = cursor + gapBefore;
       const to = from + share * weight;
@@ -291,7 +292,7 @@ export const previousOf = (
     return [edge.from];
   });
 
-const HUB_SPAN: Span = { from: -Math.PI / 2, to: -Math.PI / 2 };
+const HUB_SPAN: Span = { from: TOP, to: TOP };
 
 /** How a box hangs from the box keyed `parent`, whose comb holds it: on a branch that leaves the trunk or a bus at `bend`. */
 interface Hang {
@@ -330,6 +331,9 @@ interface PlacedBus {
 
 const CENTRE: Point = { x: 0, y: 0 };
 
+/** How far one ring lies beyond the one inside it. */
+const RING_STEP = RING_RADII[2] - RING_RADII[1];
+
 /** Whether `left` and `right` hold the same ids, in any order. */
 const isSameSet = (
   left: readonly string[],
@@ -338,25 +342,77 @@ const isSameSet = (
   left.every((id) => right.includes(id)) &&
   right.every((id) => left.includes(id));
 
+const shift = (point: Point, by: Point): Point => ({
+  x: point.x + by.x,
+  y: point.y + by.y,
+});
+
+/** How far `point` lies to the clockwise side of the line through the hub in the direction `unit`. */
+const sideOf = (unit: Point, point: Point): number =>
+  unit.x * point.y - unit.y * point.x;
+
 /**
- * Places the boxes of nodes from the centre outward, in the order of their
- * tiers, keyed by the node's id for its first box and by
- * `${id}@${parent box key}` for each further one. A node whose predecessors
- * hang their branches on combs, in its track or, where an `either` edge
- * joins them, in another, gets a box on the comb of every box of every
- * such predecessor, facing away from the hub, so an item listed under several
- * parents appears under each of them. Any other node gets one box: it takes
- * its track's span where nothing before it in the track leads to it, else
- * the angle its predecessors' boxes cover together. Nodes that share those
- * predecessors split that angle in the order `nodes` lists them, each in
- * proportion to the room its branches take, and sit on their tier's ring in
- * the middle of their share.
+ * How far a box, with the gap kept round it, reaches across the line through
+ * the hub in the direction `unit` from its centre.
  */
-const placesOf = (
+const reachAcross = (unit: Point): number =>
+  Math.abs(unit.y) * SEPARATION_HALF.width +
+  Math.abs(unit.x) * SEPARATION_HALF.height;
+
+/**
+ * How far a block whose boxes sit at `members` moves out from the hub along
+ * the middle of `span` so that every box, with the gap kept round it, lies
+ * inside `span` seen from the hub. A box's angle nears the middle as the
+ * block moves out, so the distance is the least one at which the last box
+ * comes inside; a block already inside stays where it is. A span wider than
+ * a half turn is held to the half turn around its middle, and the hub's,
+ * which has no width, moves nothing.
+ */
+const pushOutOf = (span: Span, members: readonly Point[]): Point => {
+  if (span.to === span.from) {
+    return CENTRE;
+  }
+  const middle = (span.from + span.to) / 2;
+  const half = Math.min((span.to - span.from) / 2, QUARTER_TURN);
+  const first = pointAt(1, middle - half);
+  const last = pointAt(1, middle + half);
+  // How far each edge's side of the wedge grows per unit the block moves out.
+  const gain = Math.sin(half);
+  const distance = Math.max(
+    0,
+    ...members.flatMap((at) => [
+      (reachAcross(first) - sideOf(first, at)) / gain,
+      (reachAcross(last) + sideOf(last, at)) / gain,
+    ])
+  );
+  return pointAt(distance, middle);
+};
+
+/**
+ * How the items of a roadmap lead on to each other on the map: the items each
+ * one is laid out from and lays out, the comb it hangs them on, and the room
+ * across that its branches take, counted in boxes.
+ */
+interface Tree {
+  readonly combFor: (
+    node: RoadmapNode,
+    rows: CombRows,
+    centre: Point,
+    facing: number
+  ) => Comb;
+  readonly predecessorsOf: (node: RoadmapNode) => readonly RoadmapNode[];
+  readonly successorsOf: (node: RoadmapNode) => readonly RoadmapNode[];
+  readonly weightOf: (node: RoadmapNode) => number;
+}
+
+/**
+ * The tree `nodes` and `edges` lay out. A comb's room is measured with the
+ * comb hung up from the hub, where its branches spread across the ring.
+ */
+const treeOf = (
   nodes: readonly RoadmapNode[],
-  edges: readonly RoadmapEdge[],
-  spans: readonly TrackSpan[]
-): ReadonlyMap<string, NodePlace> => {
+  edges: readonly RoadmapEdge[]
+): Tree => {
   const byId = new Map(
     nodes.map((node): readonly [string, RoadmapNode] => [node.id, node])
   );
@@ -384,15 +440,6 @@ const placesOf = (
     nodesOf(
       edges.filter((edge) => edge.from === node.id).map((edge) => edge.to)
     ).filter((next) => laysOut(node, next));
-  const weightOf = (node: RoadmapNode): number =>
-    Array.match(successorsOf(node), {
-      onEmpty: () => 1,
-      onNonEmpty: (next) =>
-        Option.match(combRowsOf(node), {
-          onNone: () => sumOf(next.map(weightOf)),
-          onSome: (rows) => Math.min(2 * rows.perSide, next.length),
-        }),
-    });
   const combFor = (
     node: RoadmapNode,
     rows: CombRows,
@@ -419,6 +466,42 @@ const placesOf = (
         upright: COMB_UPRIGHT,
       }
     );
+  const weightOf = (node: RoadmapNode): number =>
+    Array.match(successorsOf(node), {
+      onEmpty: () => 1,
+      onNonEmpty: (next) =>
+        Option.match(combRowsOf(node), {
+          onNone: () => sumOf(next.map(weightOf)),
+          onSome: (rows) => {
+            const { left, right } = combFor(node, rows, CENTRE, TOP).reach;
+            return (left + right) / SEPARATION_BOX.width;
+          },
+        }),
+    });
+  return { combFor, predecessorsOf, successorsOf, weightOf };
+};
+
+/**
+ * Places the boxes of nodes from the centre outward, in the order of their
+ * tiers, keyed by the node's id for its first box and by
+ * `${id}@${parent box key}` for each further one. A node whose predecessors
+ * hang their branches on combs, in its track or, where an `either` edge
+ * joins them, in another, gets a box on the comb of every box of every
+ * such predecessor, facing away from the hub, so an item listed under several
+ * parents appears under each of them. Any other node gets one box: it takes
+ * its track's span where nothing before it in the track leads to it, else
+ * the angle its predecessors' boxes cover together. Nodes that share those
+ * predecessors split that angle in the order `nodes` lists them, each in
+ * proportion to the room its branches take across, counted in boxes, and
+ * sit in the middle of their share on their tier's ring, or a ring's step
+ * past the furthest of their predecessors where that lies further out, and
+ * further out still where the box would not fit inside its share there.
+ */
+const placesOf = (
+  nodes: readonly RoadmapNode[],
+  { combFor, predecessorsOf, successorsOf, weightOf }: Tree,
+  spans: readonly TrackSpan[]
+): ReadonlyMap<string, NodePlace> => {
   const ids = (list: readonly RoadmapNode[]) => list.map((entry) => entry.id);
   return Array.reduce(
     nodes.toSorted((left, right) => left.tier - right.tier),
@@ -537,9 +620,16 @@ const placesOf = (
       const from = room.from + unit * sumOf(weights.slice(0, index));
       const span = { from, to: from + unit * weightOf(node) };
       const angle = (span.from + span.to) / 2;
+      const onRing = pointAt(
+        Math.max(
+          RING_RADII[node.tier],
+          ...parents.map(({ at }) => Math.hypot(at.x, at.y) + RING_STEP)
+        ),
+        angle
+      );
       return placed.set(
         node.id,
-        placeAt(pointAt(RING_RADII[node.tier], angle), angle, {
+        placeAt(shift(onRing, pushOutOf(span, [onRing])), angle, {
           hang: Option.none(),
           root: node.id,
           span,
@@ -550,13 +640,8 @@ const placesOf = (
   );
 };
 
-const shift = (point: Point, by: Point): Point => ({
-  x: point.x + by.x,
-  y: point.y + by.y,
-});
-
-/** Where a box sits once its comb has moved, and how it hangs and ends its own comb there. */
-interface PartedPlace {
+/** Where a box sits once its block has moved out, and how it hangs and ends its own comb there. */
+interface PushedPlace {
   readonly at: Point;
   readonly buses: readonly PlacedBus[];
   readonly hang: Option.Option<Hang>;
@@ -566,44 +651,34 @@ interface PartedPlace {
 }
 
 /**
- * Moves each comb, with everything hung on it, as one block until no block
- * overlaps another, so two neighbouring combs stand side by side.
+ * Moves each comb, with everything hung on it, as one block straight out
+ * from the hub until the whole block lies inside the angle its root box
+ * takes around the hub, which lies inside its track's part of its
+ * category's sector. Siblings split their predecessors' angle without
+ * overlap, so their blocks do not overlap either.
  */
-const partedPlaces = (
+const pushedPlaces = (
   places: ReadonlyMap<string, NodePlace>
-): ReadonlyMap<string, PartedPlace> => {
-  const blockRoots = Object.entries(
-    Array.groupBy([...places.values()], (place) => place.root)
-  ).flatMap(([root, members]) =>
-    Option.toArray(
-      Option.map(
-        Option.filter(Option.fromNullishOr(places.get(root)), (place) =>
-          Option.isSome(place.trunkEnd)
-        ),
-        ({ span }) => ({ members, root, span })
-      )
+): ReadonlyMap<string, PushedPlace> => {
+  // Every box on a comb carries the span of the box at the comb's root. The
+  // boxes keep the order they were placed in, so a node's first box stays
+  // first.
+  const moves = Object.values(
+    Array.groupBy(
+      [...places].map(([key, place], index) => ({ index, key, place })),
+      ({ place }) => place.root
     )
-  );
-  const blocks = blockRoots.map(({ members, span }): Block => ({
-    bottom: Math.max(...members.map(({ at }) => at.y)) + SEPARATION_HALF.height,
-    left: Math.min(...members.map(({ at }) => at.x)) - SEPARATION_HALF.width,
-    order: Math.cos(span.from),
-    right: Math.max(...members.map(({ at }) => at.x)) + SEPARATION_HALF.width,
-    top: Math.min(...members.map(({ at }) => at.y)) - SEPARATION_HALF.height,
-  }));
-  const offsetOf = new Map(
-    Array.zip(
-      blockRoots.map(({ root }) => root),
-      partBlocks(blocks, SEPARATION_ROUNDS)
-    )
-  );
+  ).flatMap((members) => {
+    const by = pushOutOf(
+      Array.headNonEmpty(members).place.span,
+      members.map(({ place }) => place.at)
+    );
+    return members.map((member) => ({ ...member, by }));
+  });
   return new Map(
-    [...places].map(([key, place]): readonly [string, PartedPlace] => {
-      const by = Option.getOrElse(
-        Option.fromNullishOr(offsetOf.get(place.root)),
-        () => CENTRE
-      );
-      return [
+    moves
+      .toSorted((left, right) => left.index - right.index)
+      .map(({ by, key, place }): readonly [string, PushedPlace] => [
         key,
         {
           at: shift(place.at, by),
@@ -622,8 +697,7 @@ const partedPlaces = (
           track: place.track,
           trunkEnd: place.trunkEnd.pipe(Option.map((end) => shift(end, by))),
         },
-      ];
-    })
+      ])
   );
 };
 
@@ -738,7 +812,7 @@ const boundsOf = (extents: readonly Extent[]): Bounds => {
  * it.
  */
 const trunksOf = (
-  places: ReadonlyMap<string, PartedPlace>
+  places: ReadonlyMap<string, PushedPlace>
 ): readonly PlacedEdge[] =>
   [...places].flatMap(([key, place]) => {
     const hung = [...places.values()].filter((other) =>
@@ -786,8 +860,23 @@ export const layoutGraph = (
   tracks: readonly Track[],
   categories: readonly Category[]
 ): GraphLayout => {
-  const spans = trackSpansOf(tracks);
-  const places = partedPlaces(placesOf(nodes, edges, spans));
+  const tree = treeOf(nodes, edges);
+  // A track takes the room its first items' branches take, and one item's
+  // room where it holds none.
+  const spans = trackSpansOf(tracks, (track) =>
+    Array.match(
+      nodes.filter(
+        (node) =>
+          node.track === track.id &&
+          !Array.isReadonlyArrayNonEmpty(tree.predecessorsOf(node))
+      ),
+      {
+        onEmpty: () => 1,
+        onNonEmpty: (roots) => sumOf(roots.map(tree.weightOf)),
+      }
+    )
+  );
+  const places = pushedPlaces(placesOf(nodes, tree, spans));
   const unseparated = nodes.flatMap((node) =>
     [...places]
       .filter(([, place]) => place.id === node.id)

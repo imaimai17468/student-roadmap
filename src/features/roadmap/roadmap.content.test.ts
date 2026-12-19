@@ -124,6 +124,20 @@ describe("the roadmap content", () => {
     ).toStrictEqual(["expertise", "network"]);
   });
 
+  it("should give every item hung on a comb a comb of its own when it leads on to items in its track, since the map lays such items out on combs alone", () => {
+    const nodeOf = new Map(NODES.map((node) => [node.id, node]));
+    const hangsCombs = (id: string) =>
+      (nodeOf.get(id)?.branches ?? "ring") !== "ring";
+    expect(
+      NODES.filter(
+        (node) =>
+          !hangsCombs(node.id) &&
+          EDGES.some((edge) => edge.to === node.id && hangsCombs(edge.from)) &&
+          below(node.id).some((next) => nodeOf.get(next)?.track === node.track)
+      ).map((node) => node.id)
+    ).toStrictEqual([]);
+  });
+
   it("should give every line of a lesson its own text when the dialog items are listed, so each bubble keeps its own key", () => {
     expect(
       NODES.flatMap((node) => {
