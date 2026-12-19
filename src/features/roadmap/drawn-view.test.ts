@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { drawingFor } from "./drawn-view.ts";
+import { drawingFor, drawingsFor } from "./drawn-view.ts";
 import type { Point } from "./graph.ts";
 import { MAP_OVERSCAN, ZOOM_OUT_LEAD } from "./map.tuning.ts";
 import type { View } from "./viewport.ts";
@@ -103,5 +103,63 @@ describe("drawingFor: the box holding the SVG", () => {
       drawingFor({ scale: 3, x: 50, y: 0 }, drawn, viewBox, UNMEASURED_SCREEN)
         .box
     ).toStrictEqual({ scale: 1, x: 0, y: 0 });
+  });
+});
+
+describe("drawingsFor: each layer of the map", () => {
+  const kept: View = { scale: 2, x: 100, y: 0 };
+
+  it("should keep the same views when every layer's drawing still covers the screen", () => {
+    const layerViews = [drawn, kept];
+    const shown = drawingsFor(
+      { scale: 2, x: 50, y: 0 },
+      ["below", "above"],
+      layerViews,
+      viewBox,
+      screen
+    );
+    expect({
+      drawings: shown.drawings.map(({ layer, view }) => [layer, view]),
+      isSameViews: shown.layerViews === layerViews,
+    }).toStrictEqual({
+      drawings: [
+        ["below", drawn],
+        ["above", kept],
+      ],
+      isSameViews: true,
+    });
+  });
+
+  it("should draw again only the layers whose drawing no longer covers the screen when a pan leaves one of them", () => {
+    const view = { scale: 2, x: 3010, y: 0 };
+    const nearView = { scale: 2, x: 2000, y: 0 };
+    const shown = drawingsFor(
+      view,
+      ["far", "near"],
+      [drawn, nearView],
+      viewBox,
+      screen
+    );
+    expect({
+      drawings: shown.drawings.map((drawing) => drawing.view),
+      layerViews: shown.layerViews,
+    }).toStrictEqual({
+      drawings: [view, nearView],
+      layerViews: [view, nearView],
+    });
+  });
+
+  it("should place each layer's box for the view it was drawn at when the layers were drawn at different views", () => {
+    const shown = drawingsFor(
+      { scale: 2, x: 50, y: 0 },
+      ["a", "b"],
+      [drawn, kept],
+      viewBox,
+      screen
+    );
+    expect(shown.drawings.map(({ box }) => box.x)).toStrictEqual([
+      50 * PIXELS_PER_UNIT,
+      -50 * PIXELS_PER_UNIT,
+    ]);
   });
 });
