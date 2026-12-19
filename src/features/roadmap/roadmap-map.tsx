@@ -81,6 +81,12 @@ const clientPoint = (event: { clientX: number; clientY: number }): Point => ({
   y: event.clientY,
 });
 
+// A touch moving on the map pans or pinches it, so the page itself is kept
+// from scrolling, bouncing, reloading or zooming under it.
+const holdPageStill = (event: TouchEvent) => {
+  event.preventDefault();
+};
+
 /**
  * The map itself. Its viewBox is the graph's bounds, so the server-rendered
  * page already shows the whole map at any screen size; dragging, pinching,
@@ -177,8 +183,10 @@ export const RoadmapMap = ({
       element.addEventListener("pointerup", handlePointerUp);
       element.addEventListener("pointercancel", handlePointerUp);
       element.addEventListener("keydown", handleKeyDown);
+      element.addEventListener("touchmove", holdPageStill, { passive: false });
       return () => {
         screenObserver.disconnect();
+        element.removeEventListener("touchmove", holdPageStill);
         element.removeEventListener("wheel", handleWheel);
         element.removeEventListener("pointerdown", handlePointerDown);
         element.removeEventListener("pointermove", handlePointerMove);
