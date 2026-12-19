@@ -432,13 +432,20 @@ const treeOf = (
     from.track === to.track ||
     (Option.isSome(combRowsOf(from)) &&
       sharedListings.has(`${from.id}->${to.id}`));
+  const edgesTo = Array.groupBy(edges, (edge) => edge.to);
+  const edgesFrom = Array.groupBy(edges, (edge) => edge.from);
+  const endsOf = (
+    found: Option.Option<readonly RoadmapEdge[]>,
+    end: (edge: RoadmapEdge) => string
+  ): readonly string[] =>
+    Option.toArray(found).flatMap((list) => list.map(end));
   const predecessorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
-    nodesOf(previousOf(node.id, edges)).filter((parent) =>
-      laysOut(parent, node)
-    );
+    nodesOf(
+      endsOf(Option.fromNullishOr(edgesTo[node.id]), (edge) => edge.from)
+    ).filter((parent) => laysOut(parent, node));
   const successorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
     nodesOf(
-      edges.filter((edge) => edge.from === node.id).map((edge) => edge.to)
+      endsOf(Option.fromNullishOr(edgesFrom[node.id]), (edge) => edge.to)
     ).filter((next) => laysOut(node, next));
   const combFor = (
     node: RoadmapNode,
