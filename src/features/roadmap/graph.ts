@@ -209,8 +209,10 @@ export interface CategorySector {
   readonly outer: number;
   /**
    * The outer edge track by track, clockwise from `from` to `to`, each
-   * reaching past its own track's node furthest from the hub, so a track that
-   * reaches far out does not widen the others' part of the sector.
+   * reaching past the furthest of the category's boxes with a corner inside
+   * that track's angle, so a block that spills across from a neighbouring
+   * track raises this part too, while a track that reaches far out does not
+   * widen the others'.
    */
   readonly steps: Array.NonEmptyReadonlyArray<SectorStep>;
   readonly to: number;
@@ -1056,8 +1058,8 @@ const joinsOf = ({
 /**
  * What a stroke between two boxes adds to the packing: a line on its own is
  * a link between the blocks of its ends, and a branch nothing, since it runs
- * from its comb's trunk or bus to its own box across the gap kept round that
- * box.
+ * from its comb's trunk or bus, which the packing keeps clear of other
+ * blocks' boxes as a run, to its own box across the gap kept round that box.
  */
 const LINKS_OF = {
   branch: (): readonly PackLink[] => [],
