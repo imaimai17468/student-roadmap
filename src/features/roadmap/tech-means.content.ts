@@ -47,7 +47,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-fe-ui",
         lines: TECH_LESSON_LINES["tm-fe-ui"],
-        summary: `画面を部品に分けて組み立てるための道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `UI ライブラリやフレームワークの使い方より、それがどんな課題を解決するために生まれたのかを意識することと、フレームワークの機能の一部はブラウザが本来持つ機能を抽象化したもので、Web 標準だけで実現できることもあることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "JavaScript に慣れたら",
         title: "UIライブラリ・フレームワーク",
         under: [
@@ -172,7 +172,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-lang",
         lines: TECH_LESSON_LINES["tm-be-lang"],
-        summary: `バックエンドで使われるさまざまな言語のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `バックエンドの言語を、学習の容易さや実行速度だけでなく型システムや並行処理、デプロイ方法なども見て選ぶことと、言語とフレームワークを切り分け、フレームワークが裏側で何を肩代わりしているのかを理解することを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "プログラミング言語",
         under: [
@@ -240,7 +240,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-db",
         lines: TECH_LESSON_LINES["tm-be-db"],
-        summary: `データを保存して取り出すための仕組みのことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `データベースがデータを表現し、検索し、変更し、その整合性を維持する技術であることと、アプリケーションの都合だけでデータを設計せず、データの性質やアクセスパターンから適切なデータベースを選ぶことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "データベース",
         under: [
@@ -384,7 +384,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-cloud",
         lines: TECH_LESSON_LINES["tm-in-cloud"],
-        summary: `サーバーなどをインターネット経由で借りて使うサービスのことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `クラウドを学ぶときは個々のサービス名を暗記するより各サービスが提供する能力を理解することと、自分の作ったものを公開して運用する経験を通じて、クラウドによって何を実現し、どんな責任を引き受けるのかを理解することを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "クラウドサービス",
         under: [
@@ -479,7 +479,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-math",
         lines: TECH_LESSON_LINES["tm-ai-math"],
-        summary: `機械学習の仕組みを理解するために使う数学のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `線形代数、微分積分、確率・統計、最適化が機械学習のどこで使われるのかと、すべて習得してから始めなくてもよく、モデルを動かしながらそこで使われている数学に立ち返る学び方でもよいことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "数学的基礎",
         under: [
@@ -538,7 +538,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-framework",
         lines: TECH_LESSON_LINES["tm-ai-framework"],
-        summary: `モデルを作って学習させるための道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `PyTorch などのフレームワークを使えば行列演算や自動微分を自分で実装しなくてよい一方で、データの変換から損失の計算、パラメータの更新までを追えるようになり、抽象化の内側も理解することを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "深層学習を試したら",
         title: "学習フレームワーク",
         under: [
@@ -568,7 +568,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-applied",
         lines: TECH_LESSON_LINES["tm-ai-applied"],
-        summary: `機械学習が使われているさまざまな分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `機械学習の難しさはモデルの性能だけでなく、何を予測し、何を正解とするのかという問題設定そのものにもあることと、機械学習を使わない方法と比べて導入する価値を評価することを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "機械学習を試したら",
         title: "応用領域",
         under: [
@@ -612,7 +612,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-genai",
         lines: TECH_LESSON_LINES["tm-ai-genai"],
-        summary: `文章や画像を生成するモデルと、それを使う技術のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `生成 AI にはモデルを研究・開発する領域と既存のモデルを使ってシステムを作る領域があることと、同じ入力に同じ出力が返るとは限らない生成 AI を組み込んだシステムを、どう評価するのかを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "生成AI",
         under: [
@@ -700,7 +700,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-ios",
         lines: TECH_LESSON_LINES["tm-mo-ios"],
-        summary: `iPhone や iPad で動くアプリを作るための道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `iOS アプリケーションは端末の機能を使える一方で、権限やバッテリー消費のように端末上で動くからこそ考えることが増えることと、Human Interface Guidelines に触れ、シミュレーターだけでなく実際の端末で使ってみることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "iOS",
         under: [
@@ -723,7 +723,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-android",
         lines: TECH_LESSON_LINES["tm-mo-android"],
-        summary: `Android の端末で動くアプリを作るための道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `Android にはさまざまなメーカーや画面サイズの端末があることと、OS によってプロセスが終了される可能性を踏まえ、どの状態を保持し、どの状態を再構築するのかを考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "Android",
         under: [
@@ -746,7 +746,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-cross",
         lines: TECH_LESSON_LINES["tm-mo-cross"],
-        summary: `一つのコードから複数の OS 向けのアプリを作る道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `クロスプラットフォームの技術ごとに思想や抽象化の範囲が異なることと、コードをどれだけ共有できるかだけでなく、どこを共有し、どこをプラットフォームごとに分けるのかを考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "クロスプラットフォーム",
         under: [
@@ -769,7 +769,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-desktop",
         lines: TECH_LESSON_LINES["tm-mo-desktop"],
-        summary: `パソコンで動くアプリケーションを作るための道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `デスクトップアプリケーションがローカルファイルや OS の機能を通じて利用者の作業環境と密接に関わることと、配布やアップデート、UI を表示する領域と OS の機能にアクセスする領域の分け方まで考える必要があることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "デスクトップ",
         under: [
@@ -836,7 +836,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-lang",
         lines: TECH_LESSON_LINES["tm-ga-lang"],
-        summary: `ゲームや描画のプログラムで使われる言語のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `ゲームでは処理の正しさに加えて 1 フレームの時間内に処理を終えることが重要になり、メモリの扱いやキャッシュ効率への理解が求められる場面があることと、ゲームエンジンを使う場合でもゲームがどう実行されているのかを理解しておくことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "プログラミング言語",
         under: [
@@ -866,7 +866,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-engine",
         lines: TECH_LESSON_LINES["tm-ga-engine"],
-        summary: `ゲームを作るための機能をまとめた道具のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `ゲームエンジンの操作方法だけでなく、シーンやコンポーネント、描画や物理演算がどう処理されているのかに関心を持つことと、技術を使ってプレイヤーにどんな体験を届けたいのかという視点を、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "ゲームエンジン",
         under: [
@@ -917,7 +917,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-cg",
         lines: TECH_LESSON_LINES["tm-ga-cg"],
-        summary: `コンピュータで画像や映像を作り出す技術のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `コンピュータグラフィックスでは数学が実際の表現と直接結びつくことと、光や材質、影のような現実の現象を、品質と計算コストの間でどう近似しているのかを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "コンピュータグラフィックス",
         under: [
@@ -961,7 +961,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-api",
         lines: TECH_LESSON_LINES["tm-ga-api"],
-        summary: `プログラムから GPU に描画を頼むための仕組みのことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `ゲームエンジンの内部でグラフィックス API を通じて行われている GPU へのデータ転送やシェーダーの実行と、CPU と GPU の得意な処理の違いや、API ごとに開発者が制御する範囲の違いを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "コンピュータグラフィックスを学んだら",
         title: "グラフィックスAPI",
         under: [
@@ -1028,7 +1028,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-lang",
         lines: TECH_LESSON_LINES["tm-em-lang"],
-        summary: `機器の中で動くプログラムに使われる言語のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `組み込み開発ではメモリ容量や処理速度、消費電力の制約を意識し、OS やランタイムが隠している処理を直接扱うことと、時間内に処理を終えることや長時間安定して動くことが求められる場合もあることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "プログラミング言語",
         under: [
@@ -1060,7 +1060,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-mcu",
         lines: TECH_LESSON_LINES["tm-em-mcu"],
-        summary: `電子部品を動かすための小さなコンピュータのことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `マイクロコントローラで LED やセンサー、モーターを使った小さな実験から始め、データシートを読んで調べることと、問題の原因がプログラムの外側にあることもあり、計測器で実際に何が起きているのかを観察することを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "マイクロコントローラ",
         under: [
