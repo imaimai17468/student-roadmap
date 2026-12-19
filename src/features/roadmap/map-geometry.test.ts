@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { cornersOf, crossesBox, isWithin } from "./box-geometry.ts";
+import { cornersOf, crossesBox, isWithin } from "./map-geometry.ts";
 
 const box = { height: 8, width: 8 };
 

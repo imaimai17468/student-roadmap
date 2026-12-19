@@ -1,6 +1,5 @@
 import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
-import { isWithin } from "./box-geometry.ts";
 import type {
   Category,
   CategorySector,
@@ -24,6 +23,7 @@ import {
   sharedIdsOf,
   touchesItem,
 } from "./graph.ts";
+import { isWithin } from "./map-geometry.ts";
 import {
   CATEGORY_GAP,
   CATEGORY_LABEL,

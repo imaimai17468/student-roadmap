@@ -1,8 +1,8 @@
 import { Array, Option, Record } from "effect";
-import { cornersOf, isWithin, pointAt, shift } from "./box-geometry.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
 import { combOf } from "./comb.ts";
 import { drawHandLine } from "./hand-line.shape.ts";
+import { cornersOf, isWithin, pointAt, shift } from "./map-geometry.ts";
 import {
   BOUNDS_PADDING,
   ARC_SAMPLES,

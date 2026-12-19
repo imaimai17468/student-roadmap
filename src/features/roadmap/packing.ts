@@ -1,12 +1,12 @@
 import { Array, Option } from "effect";
+import type { Point, Span } from "./graph.ts";
 import {
   cornersOf,
   crossesBox,
   isWithin,
   pointAt,
   shift,
-} from "./box-geometry.ts";
-import type { Point, Span } from "./graph.ts";
+} from "./map-geometry.ts";
 import type { BoxSize } from "./separation.ts";
 
 /** One box of a block: the id of its item and its centre. */
