@@ -118,16 +118,28 @@ export const filterReachOf = (
 };
 
 /**
- * How the lines are drawn under `view` on `screen`, the map's box on screen
- * at `pixelRatio`, with the box holding the drawing scaled by `boxScale`, or
- * at their sizes in graph units while that box is not measured yet.
+ * Where the filtered lines are drawn: the view their layer is drawn at, and
+ * how much the box holding that layer is scaled.
+ */
+export interface FilteredLines {
+  readonly boxScale: number;
+  readonly view: View;
+}
+
+/**
+ * How a layer of lines drawn at `view` is drawn on `screen`, the map's box on
+ * screen at `pixelRatio`, with the filtered lines placed as `filtered` says,
+ * or at their sizes in graph units while that box is not measured yet. The
+ * filter's area and the hole the band cuts around it both follow the filtered
+ * lines, whatever view this layer is drawn at, so the band and the filtered
+ * lines never overlap and leave no gap between them.
  */
 export const edgeDrawingOf = (
   view: View,
+  filtered: FilteredLines,
   viewBox: Bounds,
   screen: MeasuredScreen,
-  pixelRatio: number,
-  boxScale: number
+  pixelRatio: number
 ): EdgeDrawing =>
   Option.match(screen, {
     onNone: () => ({
@@ -136,14 +148,17 @@ export const edgeDrawingOf = (
       size: GRAPH_EDGE_SIZE,
     }),
     onSome: (measured) => {
-      const onScreen = visibleGraphArea(view, viewBox, measured);
-      const filtered = grownAround(
-        onScreen,
-        filterReachOf(measured, pixelRatio, boxScale)
+      const filterArea = grownAround(
+        visibleGraphArea(filtered.view, viewBox, measured),
+        filterReachOf(measured, pixelRatio, filtered.boxScale)
+      );
+      const drawnArea = grownAround(
+        visibleGraphArea(view, viewBox, measured),
+        MAP_OVERSCAN
       );
       return {
-        plainMargin: `${rectPathOf(grownAround(onScreen, MAP_OVERSCAN))}${rectPathOf(filtered)}`,
-        region: { filterUnits: "userSpaceOnUse", ...filtered },
+        plainMargin: `${rectPathOf(drawnArea)}${rectPathOf(filterArea)}`,
+        region: { filterUnits: "userSpaceOnUse", ...filterArea },
         size: edgeSizeAt(graphUnitsPerPixel(view, viewBox, measured)),
       };
     },

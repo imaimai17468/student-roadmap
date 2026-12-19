@@ -2,7 +2,11 @@ import { Match, Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { PlacedEdge, PlacedNode } from "./graph.ts";
 import type { MapLayer } from "./map-layers.ts";
-import { mapLayersOf } from "./map-layers.ts";
+import {
+  filteredDrawingOf,
+  mapLayersOf,
+  PLANE_OF_LAYER,
+} from "./map-layers.ts";
 
 const nodeAt = (index: number): PlacedNode => ({
   key: `n${index}`,
@@ -49,13 +53,46 @@ const marginRunsOf = (layer: MapLayer): readonly (readonly PlacedEdge[])[] =>
     Match.orElse(() => [])
   );
 
+describe("the plane each layer is painted into", () => {
+  it("should paint the sectors and the filtered lines into the base plane and the rest into the top plane when the layers are listed", () => {
+    expect(
+      layers.map((layer) => [layer.kind, PLANE_OF_LAYER[layer.kind]])
+    ).toStrictEqual([
+      ["sectors", "base"],
+      ["edges", "base"],
+      ["edgeMargin", "top"],
+      ["edgeMargin", "top"],
+      ["nodes", "top"],
+      ["nodes", "top"],
+      ["nodes", "top"],
+      ["overlay", "top"],
+    ]);
+  });
+});
+
+describe(filteredDrawingOf, () => {
+  const fallback = { index: -1, layer: { kind: "overlay" } satisfies MapLayer };
+  const drawings = layers.map((layer, index) => ({ index, layer }));
+
+  it("should find the filtered lines' layer when the map holds one", () => {
+    expect(filteredDrawingOf(drawings, fallback).index).toBe(1);
+  });
+
+  it("should give the fallback when no layer holds the filtered lines", () => {
+    const withoutFilter = drawings.filter(
+      ({ layer }) => layer.kind !== "edges"
+    );
+    expect(filteredDrawingOf(withoutFilter, fallback)).toBe(fallback);
+  });
+});
+
 describe(mapLayersOf, () => {
-  it("should stack the sectors, the lines past the filter, the filtered lines, the boxes and the overlay, bottom first, when the layers are listed", () => {
+  it("should stack the sectors, the filtered lines, the lines past the filter, the boxes and the overlay, bottom first, when the layers are listed", () => {
     expect(layers.map((layer) => layer.kind)).toStrictEqual([
       "sectors",
-      "edgeMargin",
-      "edgeMargin",
       "edges",
+      "edgeMargin",
+      "edgeMargin",
       "nodes",
       "nodes",
       "nodes",

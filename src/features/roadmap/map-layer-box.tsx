@@ -4,7 +4,6 @@ import type { BoxTransform } from "./drawn-view.ts";
 import { EDGE_LOCKED } from "./edge.tuning.ts";
 import type { Bounds } from "./graph.ts";
 import type { MapCustomStyle } from "./map-custom-style.ts";
-import { MAP_OVERSCAN } from "./map.tuning.ts";
 import type { View } from "./viewport.ts";
 
 const { burst, grow, unlock } = CELEBRATION_TIMELINE;
@@ -33,7 +32,10 @@ const SVG_EXPOSURE = {
 } satisfies Record<LayerExposure, SVGProps<SVGSVGElement>>;
 
 interface MapLayerBoxProps {
-  /** How the box is moved and scaled to show the view with the layer drawn at `layerView`. */
+  /**
+   * How the box is moved and scaled inside its plane, so that the layer drawn
+   * at `layerView` lines up with the plane's other layers.
+   */
   readonly box: BoxTransform;
   /** What the layer draws, in graph units. */
   readonly children: ReactNode;
@@ -46,7 +48,7 @@ interface MapLayerBoxProps {
 
 /**
  * One layer of the map: an SVG of its own, drawn at `layerView`, inside a box
- * moved and scaled by `box`.
+ * placed in its plane by `box`.
  */
 export const MapLayerBox = ({
   box,
@@ -59,7 +61,6 @@ export const MapLayerBox = ({
     "--map-box-scale": `${box.scale}`,
     "--map-box-x": `${box.x}px`,
     "--map-box-y": `${box.y}px`,
-    "--map-overscan": `${MAP_OVERSCAN}`,
   };
   return (
     <div data-map-box="" style={boxStyle}>

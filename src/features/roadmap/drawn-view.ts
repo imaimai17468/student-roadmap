@@ -1,6 +1,6 @@
 import { Array, Option } from "effect";
 import type { Bounds } from "./graph.ts";
-import { MAP_OVERSCAN, ZOOM_OUT_LEAD } from "./map.tuning.ts";
+import { MAP_OVERSCAN, MAP_REDRAW_AHEAD, ZOOM_OUT_LEAD } from "./map.tuning.ts";
 import type { MeasuredScreen, Size, View } from "./viewport.ts";
 import {
   centreOf,
@@ -40,24 +40,41 @@ const leadingView = (view: View, viewBox: Bounds): View => {
 };
 
 /**
- * The view to draw the SVG at while the map shows `view` on `screen`, the SVG
- * having been drawn at `drawnView`. Drawing the SVG again lays out every
- * label, which takes far longer than a frame on a phone, so while a pan or a
- * zoom is in progress the box holding the drawing is moved and scaled
- * instead. The drawing spans `MAP_OVERSCAN` times the screen each way, so it
- * keeps filling the screen until the view leaves that area. From there the
- * SVG is drawn at `view`, or, where the view's scale is below the drawing's,
- * at `view` zoomed out further by `ZOOM_OUT_LEAD`, so a long zoom out draws
- * the SVG again fewer times.
+ * How far the screen has moved toward the edge of a drawing made at another
+ * view: out of the middle `MAP_REDRAW_AHEAD` of it, or past its edge.
  */
-const coveringView: Measure<View> = (view, drawnView, viewBox, screen) => {
-  const drawnArea = grownAround(
-    visibleGraphArea(drawnView, viewBox, screen),
-    MAP_OVERSCAN
-  );
-  if (contains(drawnArea, visibleGraphArea(view, viewBox, screen))) {
-    return drawnView;
+type EdgeReach = "nearEdge" | "pastEdge";
+
+/**
+ * How far `screen` showing `view` has moved toward the edge of the SVG drawn
+ * at `drawnView`, or none while it is still inside the drawing's middle. The
+ * drawing spans `MAP_OVERSCAN` times the screen each way, centred on the part
+ * of the graph the screen showed at `drawnView`.
+ */
+const edgeReachOf: Measure<Option.Option<EdgeReach>> = (
+  view,
+  drawnView,
+  viewBox,
+  screen
+) => {
+  const visible = visibleGraphArea(view, viewBox, screen);
+  const drawnVisible = visibleGraphArea(drawnView, viewBox, screen);
+  if (contains(grownAround(drawnVisible, MAP_REDRAW_AHEAD), visible)) {
+    return Option.none();
   }
+  if (contains(grownAround(drawnVisible, MAP_OVERSCAN), visible)) {
+    return Option.some("nearEdge");
+  }
+  return Option.some("pastEdge");
+};
+
+/**
+ * The view to draw the SVG at again, once its drawing at `drawnView` nears
+ * the edge of the screen showing `view` or leaves it: `view` itself, or, where
+ * the view's scale is below the drawing's, `view` zoomed out further by
+ * `ZOOM_OUT_LEAD`, so a long zoom out draws the SVG again fewer times.
+ */
+const redrawnView = (view: View, drawnView: View, viewBox: Bounds): View => {
   if (view.scale < drawnView.scale) {
     return leadingView(view, viewBox);
   }
@@ -86,63 +103,186 @@ const placeBox: Measure<BoxTransform> = (view, drawnView, viewBox, screen) => {
   };
 };
 
-/** The view the SVG is drawn at, and how the box holding it is moved and scaled. */
-export interface Drawing {
-  readonly box: BoxTransform;
-  readonly view: View;
-}
-
 const UNMOVED_BOX: BoxTransform = { scale: 1, x: 0, y: 0 };
 
 /**
- * How the map shows `view` on `screen`, in the SVG whose viewBox is `viewBox`,
- * the SVG having been drawn at `drawnView`. Until the screen is measured the
- * SVG is drawn at `view` itself in a box left in place.
+ * The box that moves a drawing made at `drawnView` onto one made at `view`,
+ * left in place while the screen is not measured, when every layer is drawn
+ * at the view itself.
  */
-export const drawingFor = (
+const boxBetween = (
   view: View,
   drawnView: View,
   viewBox: Bounds,
   screen: MeasuredScreen
-): Drawing =>
+): BoxTransform =>
   Option.match(screen, {
-    onNone: () => ({ box: UNMOVED_BOX, view }),
+    onNone: () => UNMOVED_BOX,
+    onSome: (measured) => placeBox(view, drawnView, viewBox, measured),
+  });
+
+/**
+ * The views the map's layers are drawn at, in the order of the layers, and
+ * the view that last drew a layer again ahead of the screen reaching its
+ * drawing's edge, so that one view draws at most one layer ahead.
+ */
+export interface DrawnLayers {
+  readonly aheadAt: Option.Option<View>;
+  readonly views: readonly View[];
+}
+
+/** The layers drawn at `views`, none of them drawn ahead yet. */
+export const drawnLayersOf = (views: readonly View[]): DrawnLayers => ({
+  aheadAt: Option.none(),
+  views,
+});
+
+/**
+ * The layers as `drawn` with each drawn at the view `drawLayer` gives for it,
+ * or `drawn` itself where no view changes.
+ */
+const redrawn = (
+  drawn: DrawnLayers,
+  aheadAt: Option.Option<View>,
+  drawLayer: (drawnView: View, index: number) => View
+): DrawnLayers => {
+  const views = drawn.views.map(drawLayer);
+  if (views.every((drawnView, index) => drawnView === drawn.views[index])) {
+    return drawn;
+  }
+  return { aheadAt, views };
+};
+
+/**
+ * The layers to show `view` on `screen` with, drawn as `drawn` says. Drawing
+ * a layer again lays out its labels, which takes far longer than a frame on a
+ * phone, so while a pan or a zoom is in progress the box holding each drawing
+ * is moved and scaled instead. A layer whose drawing no longer covers the
+ * screen is drawn again at once. Once a drawing nears its edge, one such
+ * layer, the lowest, is drawn again for each new view, so a pan or a zoom
+ * spreads the work over its frames before the screen reaches the edge. Until
+ * the screen is measured every layer is drawn at `view` itself.
+ */
+const layersToShow = (
+  view: View,
+  drawn: DrawnLayers,
+  viewBox: Bounds,
+  screen: MeasuredScreen
+): DrawnLayers =>
+  Option.match(screen, {
+    onNone: () => redrawn(drawn, drawn.aheadAt, () => view),
     onSome: (measured) => {
-      const covering = coveringView(view, drawnView, viewBox, measured);
-      return {
-        box: placeBox(view, covering, viewBox, measured),
-        view: covering,
-      };
+      const reaches = drawn.views.map((drawnView) =>
+        edgeReachOf(view, drawnView, viewBox, measured)
+      );
+      const layersPastEdge = reaches.map((reach) =>
+        Option.contains(reach, "pastEdge")
+      );
+      const isAheadAtView = Option.exists(
+        drawn.aheadAt,
+        (aheadAt) => aheadAt === view
+      );
+      const ahead = Array.findFirstIndex(reaches, (reach) =>
+        Option.contains(reach, "nearEdge")
+      ).pipe(Option.filter(() => !isAheadAtView));
+      return redrawn(
+        drawn,
+        Option.as(ahead, view).pipe(Option.orElse(() => drawn.aheadAt)),
+        (drawnView, index) => {
+          if (layersPastEdge[index] === true || Option.contains(ahead, index)) {
+            return redrawnView(view, drawnView, viewBox);
+          }
+          return drawnView;
+        }
+      );
     },
   });
 
-/** How the map shows its layers, and the views they are to be drawn at. */
+/** The view a layer is drawn at, and how the box holding it is moved and scaled. */
+export interface Drawing<L> {
+  readonly box: BoxTransform;
+  readonly layer: L;
+  readonly view: View;
+}
+
+/** How the map shows its layers, and how they are to be drawn. */
 interface LayerDrawings<L> {
   /** Each layer's drawing, in the order of the layers. */
-  readonly drawings: readonly (Drawing & { readonly layer: L })[];
-  /** The view each layer is to be drawn at, in the order of the layers. */
-  readonly layerViews: readonly View[];
+  readonly drawings: readonly Drawing<L>[];
+  /** How the layers are to be drawn, which is `drawn` itself while no layer is drawn again. */
+  readonly drawn: DrawnLayers;
 }
 
 /**
- * How the map shows `view` with each of `layers`, drawn at `layerViews` in the
- * same order, and the views the layers are to be drawn at, which are
- * `layerViews` itself while every layer's drawing still covers the screen.
+ * How the map shows `view` on `screen` with each of `layers`, drawn as
+ * `drawn` says in the same order, in the SVG whose viewBox is `viewBox`, and
+ * how the layers are to be drawn.
  */
 export const drawingsFor = <L>(
   view: View,
   layers: readonly L[],
-  layerViews: readonly View[],
+  drawn: DrawnLayers,
   viewBox: Bounds,
   screen: MeasuredScreen
 ): LayerDrawings<L> => {
-  const drawings = Array.zipWith(layers, layerViews, (layer, drawnAt) => ({
-    ...drawingFor(view, drawnAt, viewBox, screen),
-    drawnAt,
-    layer,
-  }));
-  if (drawings.every((drawing) => drawing.view === drawing.drawnAt)) {
-    return { drawings, layerViews };
-  }
-  return { drawings, layerViews: drawings.map((drawing) => drawing.view) };
+  const shown = layersToShow(view, drawn, viewBox, screen);
+  return {
+    drawings: Array.zipWith(layers, shown.views, (layer, drawnView) => ({
+      box: boxBetween(view, drawnView, viewBox, screen),
+      layer,
+      view: drawnView,
+    })),
+    drawn: shown,
+  };
 };
+
+/** A layer placed inside its plane, by the box that moves its drawing onto the plane's. */
+interface PlacedLayer<L> {
+  readonly drawing: Drawing<L>;
+  readonly placement: BoxTransform;
+}
+
+/** How one plane of layers is shown: its box, and each of its layers placed inside it. */
+export interface PlaneDrawing<P, L> {
+  readonly box: BoxTransform;
+  readonly layers: readonly PlacedLayer<L>[];
+  readonly plane: P;
+}
+
+/**
+ * How `drawings` are painted into planes, bottom first: each run of adjacent
+ * layers that `planeOf` puts in one plane is painted into a plane of its own.
+ * A plane is moved and scaled as its first layer's box is, and every other
+ * layer of it is placed inside it by a box that depends only on the views the
+ * two were drawn at, so while a pan or a zoom moves the plane, nothing inside
+ * it changes and the browser paints nothing again.
+ */
+export const planeDrawingsOf = <P, L>(
+  drawings: readonly Drawing<L>[],
+  planeOf: (layer: L) => P,
+  viewBox: Bounds,
+  screen: MeasuredScreen
+): readonly PlaneDrawing<P, L>[] =>
+  Array.match(drawings, {
+    onEmpty: () => [],
+    onNonEmpty: (all) =>
+      Array.groupWith(
+        all,
+        (drawing, first) => planeOf(drawing.layer) === planeOf(first.layer)
+      ).map((members) => {
+        const reference = Array.headNonEmpty(members);
+        return {
+          box: reference.box,
+          layers: members.map((drawing) => ({
+            drawing,
+            placement: boxBetween(
+              reference.view,
+              drawing.view,
+              viewBox,
+              screen
+            ),
+          })),
+          plane: planeOf(reference.layer),
+        };
+      }),
+  });
