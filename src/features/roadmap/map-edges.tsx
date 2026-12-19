@@ -35,7 +35,7 @@ const MapEdgesLayer = ({
 };
 
 /**
- * Memoized on props a moving view leaves alone, so a drag, a pinch or the wheel
- * redraws the transform around it and none of what it draws.
+ * Memoized on props a moving view leaves alone, so drawing the map again at a
+ * new view changes the transform around it and none of what it draws.
  */
 export const MapEdges = memo(MapEdgesLayer);

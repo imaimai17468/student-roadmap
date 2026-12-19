@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vite-plus/test";
-import { edgeDrawingOf, edgeSizeAt } from "./edge-drawing.ts";
-import { EDGE_LOCKED, EDGE_MIN_PIXELS, EDGE_WIDTH } from "./edge.tuning.ts";
+import { edgeDrawingOf, edgeSizeAt, filterReachOf } from "./edge-drawing.ts";
+import {
+  EDGE_FILTER_MAX_DEVICE_PIXELS,
+  EDGE_LOCKED,
+  EDGE_MIN_PIXELS,
+  EDGE_WIDTH,
+} from "./edge.tuning.ts";
+import { MAP_OVERSCAN } from "./map.tuning.ts";
 import { FIT_VIEW, measuredScreenOf, UNMEASURED_SCREEN } from "./viewport.ts";
 
 const viewBox = { height: 1000, width: 2000, x: -1000, y: -500 };
@@ -27,9 +33,56 @@ describe(edgeSizeAt, () => {
   });
 });
 
+describe(filterReachOf, () => {
+  it("should reach to the overscan's edge when WebKit can filter all of it on the screen", () => {
+    expect(filterReachOf({ height: 844, width: 390 }, 1, 1)).toBe(MAP_OVERSCAN);
+  });
+
+  it("should reach as far as WebKit still filters when the screen has more device pixels", () => {
+    const side = Math.sqrt(EDGE_FILTER_MAX_DEVICE_PIXELS) / 4;
+    expect(filterReachOf({ height: side, width: side }, 2, 1)).toBeCloseTo(
+      2,
+      9
+    );
+  });
+
+  it("should still filter the whole screen when the screen alone has more device pixels than WebKit filters", () => {
+    expect(filterReachOf({ height: 2160, width: 3840 }, 2, 1)).toBe(1);
+  });
+});
+
+describe("filterReachOf while the box is scaled", () => {
+  const phone = { height: 844, width: 390 };
+
+  it("should keep the reach at rest when the box is scaled down by a zoom out", () => {
+    expect(filterReachOf(phone, 1, 0.3)).toBe(MAP_OVERSCAN);
+  });
+
+  it("should halve the reach when a zoom in scales the box up by up to two", () => {
+    expect([
+      filterReachOf(phone, 1, 1.01),
+      filterReachOf(phone, 1, 2),
+    ]).toStrictEqual([MAP_OVERSCAN / 2, MAP_OVERSCAN / 2]);
+  });
+
+  it("should divide the reach by the next power of two when a zoom in scales the box up by more than two", () => {
+    expect([
+      filterReachOf(phone, 1, 2.01),
+      filterReachOf(phone, 1, 5),
+    ]).toStrictEqual([MAP_OVERSCAN / 4, MAP_OVERSCAN / 8]);
+  });
+
+  it("should still reach over the part of the drawing on screen when a zoom in on a screen with many device pixels shrinks the reach below it", () => {
+    expect(filterReachOf({ height: 900, width: 1440 }, 2, 1.1)).toBe(1 / 1.1);
+  });
+});
+
 describe(edgeDrawingOf, () => {
-  it("should filter over the lines' own box at their graph sizes when the screen is not measured yet", () => {
-    expect(edgeDrawingOf(FIT_VIEW, viewBox, UNMEASURED_SCREEN)).toStrictEqual({
+  it("should filter over the lines' own box at their graph sizes, with no plain margin, when the screen is not measured yet", () => {
+    expect(
+      edgeDrawingOf(FIT_VIEW, viewBox, UNMEASURED_SCREEN, 1, 1)
+    ).toStrictEqual({
+      plainMargin: "",
       region: {
         filterUnits: "objectBoundingBox",
         height: "120%",
@@ -41,15 +94,29 @@ describe(edgeDrawingOf, () => {
     });
   });
 
-  it("should filter over the part of the graph on screen, sized for the zoom, when the screen is measured", () => {
-    // 400 pixels show the 2000-unit-wide viewBox, 5 units to a pixel.
-    expect(
-      edgeDrawingOf(
-        FIT_VIEW,
-        viewBox,
-        measuredScreenOf({ height: 1000, width: 400 })
-      )
-    ).toStrictEqual({
+  // 400 pixels show the 2000-unit-wide viewBox, 5 units to a pixel, so the
+  // screen shows 2000 × 5000 units from (-1000, -2500).
+  const screen = measuredScreenOf({ height: 1000, width: 400 });
+
+  it("should filter over the whole overscan, sized for the zoom, when WebKit can filter all of it", () => {
+    expect(edgeDrawingOf(FIT_VIEW, viewBox, screen, 1, 1)).toStrictEqual({
+      plainMargin:
+        "M-4000 -10000h8000v20000h-8000ZM-4000 -10000h8000v20000h-8000Z",
+      region: {
+        filterUnits: "userSpaceOnUse",
+        height: 20_000,
+        width: 8000,
+        x: -4000,
+        y: -10_000,
+      },
+      size: edgeSizeAt(5),
+    });
+  });
+
+  it("should filter over the screen and leave the rest of the overscan to the plain margin when the screen has too many device pixels", () => {
+    expect(edgeDrawingOf(FIT_VIEW, viewBox, screen, 10, 1)).toStrictEqual({
+      plainMargin:
+        "M-4000 -10000h8000v20000h-8000ZM-1000 -2500h2000v5000h-2000Z",
       region: {
         filterUnits: "userSpaceOnUse",
         height: 5000,

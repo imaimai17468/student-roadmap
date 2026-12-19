@@ -71,3 +71,11 @@ export const EDGE_MIN_PIXELS = {
   gap: 3,
   line: 1,
 };
+
+/**
+ * The most device pixels the lines' ink filter may cover. WebKit draws
+ * nothing for a filter over more than 4096 × 4096 of them, measured in
+ * headless WebKit at pixel ratios 1, 2 and 3; the filter stays a tenth under
+ * that.
+ */
+export const EDGE_FILTER_MAX_DEVICE_PIXELS = 4096 * 4096 * 0.9;

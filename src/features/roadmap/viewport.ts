@@ -15,7 +15,7 @@ import {
 /**
  * The pan and zoom applied inside the SVG's viewBox: a graph point `p` is
  * drawn at `p * scale + (x, y)` in viewBox units. The identity view shows the
- * whole graph, because the viewBox is the graph's bounds.
+ * whole graph, because the map's frame shows the graph's bounds.
  */
 export interface View {
   readonly scale: number;
@@ -69,11 +69,25 @@ export const centerOn = (
   y: anchor.y - target.y * scale,
 });
 
+/** The centre of `bounds`. */
+export const centreOf = (bounds: Bounds): Point => ({
+  x: bounds.x + bounds.width / 2,
+  y: bounds.y + bounds.height / 2,
+});
+
+/** `bounds` grown `factor` times in width and height around its centre. */
+export const grownAround = (bounds: Bounds, factor: number): Bounds => ({
+  height: bounds.height * factor,
+  width: bounds.width * factor,
+  x: bounds.x - (bounds.width * (factor - 1)) / 2,
+  y: bounds.y - (bounds.height * (factor - 1)) / 2,
+});
+
 /**
  * How many CSS pixels one viewBox unit takes when `viewBox` is fitted into
  * `rect` with `preserveAspectRatio="xMidYMid meet"`.
  */
-const pixelsPerUnit = (viewBox: Bounds, rect: Size): number =>
+export const pixelsPerUnit = (viewBox: Bounds, rect: Size): number =>
   Math.min(rect.width / viewBox.width, rect.height / viewBox.height);
 
 /** Converts a client point to viewBox units for an SVG fitted with `meet`. */
@@ -155,10 +169,11 @@ export const initialView = (
   if (ratio >= READABLE_PIXELS_PER_UNIT) {
     return FIT_VIEW;
   }
-  return centerOn(clampScale(READABLE_PIXELS_PER_UNIT / ratio), focus, {
-    x: viewBox.x + viewBox.width / 2,
-    y: viewBox.y + viewBox.height / 2,
-  });
+  return centerOn(
+    clampScale(READABLE_PIXELS_PER_UNIT / ratio),
+    focus,
+    centreOf(viewBox)
+  );
 };
 
 export type KeyCommand =

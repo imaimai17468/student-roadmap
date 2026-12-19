@@ -168,7 +168,24 @@ export const LABEL_HALF_WIDTH = 0.55;
 export const COMB_GROUP_GAP = 56;
 
 /**
- * How long, in milliseconds, the view's scale must stay the same before the
- * map is drawn again at it. Until then a zoom scales the map already drawn.
+ * How long, in milliseconds, the view must stay the same before the map is
+ * drawn again at it. Until then a pan or a zoom moves and scales the map
+ * already drawn.
  */
-export const ZOOM_SETTLE_MS = 150;
+export const VIEW_SETTLE_MS = 150;
+
+/**
+ * How many times the map's width and height the SVG is drawn over, centred on
+ * the map. The part past the map's edges is off screen until a pan or a zoom
+ * out moves the drawing, so a zoom out around the map's centre by up to this
+ * factor (two and a half times when anchored at an edge), or a pan by up to
+ * one and a half screens, still fills the map before it is drawn again.
+ */
+export const MAP_OVERSCAN = 4;
+
+/**
+ * How much further out than the view the SVG is drawn when a zoom out leaves
+ * the drawing. Until the zoom out catches up, the drawing is scaled up by up
+ * to this factor and looks a little soft.
+ */
+export const ZOOM_OUT_LEAD = 2;
