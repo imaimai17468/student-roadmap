@@ -1,4 +1,4 @@
-import { Array, Option } from "effect";
+import { Array, Option, Record } from "effect";
 import { cornersOf, isWithin, pointAt, shift } from "./box-geometry.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
 import { combOf } from "./comb.ts";
@@ -436,13 +436,13 @@ const treeOf = (
   ): readonly string[] =>
     Option.toArray(found).flatMap((list) => list.map(end));
   const predecessorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
-    nodesOf(
-      endsOf(Option.fromNullishOr(edgesTo[node.id]), (edge) => edge.from)
-    ).filter((parent) => laysOut(parent, node));
+    nodesOf(endsOf(Record.get(edgesTo, node.id), (edge) => edge.from)).filter(
+      (parent) => laysOut(parent, node)
+    );
   const successorsOf = (node: RoadmapNode): readonly RoadmapNode[] =>
-    nodesOf(
-      endsOf(Option.fromNullishOr(edgesFrom[node.id]), (edge) => edge.to)
-    ).filter((next) => laysOut(node, next));
+    nodesOf(endsOf(Record.get(edgesFrom, node.id), (edge) => edge.to)).filter(
+      (next) => laysOut(node, next)
+    );
   const combFor = (
     node: RoadmapNode,
     rows: CombRows,
@@ -897,7 +897,7 @@ const trunksOf = (
   );
   return [...places].flatMap(([key, place]) => {
     const hung = Option.getOrElse(
-      Option.fromNullishOr(hungFrom[key]),
+      Record.get(hungFrom, key),
       (): readonly { readonly id: string }[] => []
     );
     const strokeTo = (
@@ -1132,7 +1132,7 @@ export const layoutGraph = (
         ),
         root: shift(root.at, block.push),
         runs: Option.getOrElse(
-          Option.fromNullishOr(runsBy[String(index)]),
+          Record.get(runsBy, String(index)),
           (): readonly PackRun[] => []
         ),
       };

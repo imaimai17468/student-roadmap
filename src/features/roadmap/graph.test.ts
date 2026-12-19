@@ -1805,3 +1805,18 @@ describe("layoutGraph's packing", () => {
     }).toStrictEqual({ outsideOwnAngle: true, outsideSector: [] });
   });
 });
+
+describe("layoutGraph's item ids", () => {
+  it("should lay out an item whose id is also the name of a property every object has when it hangs on a comb", () => {
+    const { nodes } = layoutGraph(
+      [comb("constructor", 1), node("toString", "network", 2)],
+      [lead("constructor", "toString")],
+      tracks,
+      categories
+    );
+    expect(nodes.map(({ key }) => key)).toStrictEqual([
+      "constructor",
+      "toString",
+    ]);
+  });
+});
