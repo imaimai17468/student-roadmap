@@ -26,12 +26,12 @@
 [data-map-edge] {
   fill: none;
   stroke: var(--strong);
-  stroke-width: 2;
+  stroke-width: var(--edge-width);
   stroke-linecap: round;
 }
 
 [data-map-edge][data-active="true"] {
-  stroke-width: 3;
+  stroke-width: var(--edge-active-width);
 }
 
 /*

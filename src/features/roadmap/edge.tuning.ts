@@ -53,3 +53,21 @@ export const EDGE_LOCKED = {
   /** The line's opacity. */
   opacity: 0.55,
 };
+
+/** How wide a line is drawn, in graph units, and the line touching the selected item. */
+export const EDGE_WIDTH = {
+  active: 3,
+  line: 2,
+};
+
+/**
+ * The CSS pixels a line's width and a locked line's dashes keep at least when
+ * the view is zoomed out so far that their graph units would draw them
+ * thinner or shorter, so a line and its dashes stay visible at any zoom.
+ */
+export const EDGE_MIN_PIXELS = {
+  active: 1.5,
+  dash: 4,
+  gap: 3,
+  line: 1,
+};
