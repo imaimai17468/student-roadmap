@@ -660,10 +660,12 @@ interface PushedPlace {
 const pushedPlaces = (
   places: ReadonlyMap<string, NodePlace>
 ): ReadonlyMap<string, PushedPlace> => {
-  // Every box on a comb carries the span of the box at the comb's root.
+  // Every box on a comb carries the span of the box at the comb's root. The
+  // boxes keep the order they were placed in, so a node's first box stays
+  // first.
   const moves = Object.values(
     Array.groupBy(
-      [...places].map(([key, place]) => ({ key, place })),
+      [...places].map(([key, place], index) => ({ index, key, place })),
       ({ place }) => place.root
     )
   ).flatMap((members) => {
@@ -674,26 +676,28 @@ const pushedPlaces = (
     return members.map((member) => ({ ...member, by }));
   });
   return new Map(
-    moves.map(({ by, key, place }): readonly [string, PushedPlace] => [
-      key,
-      {
-        at: shift(place.at, by),
-        buses: place.buses.map((bus): PlacedBus => ({
-          ...bus,
-          from: shift(bus.from, by),
-          to: shift(bus.to, by),
-        })),
-        hang: place.hang.pipe(
-          Option.map((hang): Hang => ({
-            ...hang,
-            bend: shift(hang.bend, by),
-          }))
-        ),
-        id: place.id,
-        track: place.track,
-        trunkEnd: place.trunkEnd.pipe(Option.map((end) => shift(end, by))),
-      },
-    ])
+    moves
+      .toSorted((left, right) => left.index - right.index)
+      .map(({ by, key, place }): readonly [string, PushedPlace] => [
+        key,
+        {
+          at: shift(place.at, by),
+          buses: place.buses.map((bus): PlacedBus => ({
+            ...bus,
+            from: shift(bus.from, by),
+            to: shift(bus.to, by),
+          })),
+          hang: place.hang.pipe(
+            Option.map((hang): Hang => ({
+              ...hang,
+              bend: shift(hang.bend, by),
+            }))
+          ),
+          id: place.id,
+          track: place.track,
+          trunkEnd: place.trunkEnd.pipe(Option.map((end) => shift(end, by))),
+        },
+      ])
   );
 };
 
