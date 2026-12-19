@@ -22,9 +22,9 @@ const MapSectorsLayer = ({
         <path d={sectorPath(sector)} data-map-part="sector" />
         <text
           data-map-part="category-label"
-          fontSize={CATEGORY_LABEL.fontSize}
+          fontSize={CATEGORY_LABEL.largest}
           letterSpacing={`${CATEGORY_LABEL.letterSpacing}em`}
-          transform={`translate(${sector.labelAt.x.toFixed(1)} ${sector.labelAt.y.toFixed(1)}) scale(${labelSize / CATEGORY_LABEL.fontSize})`}
+          transform={`translate(${sector.labelAt.x.toFixed(1)} ${sector.labelAt.y.toFixed(1)}) scale(${labelSize / CATEGORY_LABEL.largest})`}
         >
           {sector.label}
         </text>

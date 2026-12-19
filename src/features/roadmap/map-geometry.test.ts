@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-import { cornersOf, crossesBox, isWithin } from "./map-geometry.ts";
+import {
+  cornersOf,
+  crossesBox,
+  isWithin,
+  filterLinesCrossing,
+} from "./map-geometry.ts";
 
 const box = { height: 8, width: 8 };
 
@@ -110,4 +115,25 @@ describe(crossesBox, () => {
       expect(crossesBox(from, to, { x: 0, y: 0 }, box)).toBe(expected);
     }
   );
+});
+
+describe(filterLinesCrossing, () => {
+  it("should give the lines that pass through the box or run along its edge when others pass beside it", () => {
+    const through = {
+      from: { x: -10, y: 0 },
+      id: "through",
+      to: { x: 10, y: 0 },
+    };
+    const along = { from: { x: 4, y: -10 }, id: "along", to: { x: 4, y: 10 } };
+    const beside = {
+      from: { x: 5, y: -10 },
+      id: "beside",
+      to: { x: 5, y: 10 },
+    };
+    expect(
+      filterLinesCrossing([through, beside, along], { x: 0, y: 0 }, box).map(
+        (line) => line.id
+      )
+    ).toStrictEqual(["through", "along"]);
+  });
 });

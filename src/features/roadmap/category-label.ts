@@ -1,24 +1,30 @@
-import { Array, Option } from "effect";
+import { Array, Option, Order } from "effect";
+import { findBoxesAcross, sortBoxRow } from "./box-row.ts";
 import type { Bounds, CategorySector, PlacedEdge, Point } from "./graph.ts";
-import { cornersOf, crossesBox, isWithin, pointAt } from "./map-geometry.ts";
+import {
+  cornersOf,
+  isWithin,
+  filterLinesCrossing,
+  pointAt,
+} from "./map-geometry.ts";
 import { CATEGORY_LABEL, NODE_SIZE } from "./map.tuning.ts";
 import type { BoxSize } from "./separation.ts";
 import type { MeasuredScreen, View } from "./viewport.ts";
 import { graphUnitsPerPixel } from "./viewport.ts";
 
-/** Half the box a category's name takes at its largest, judged from its length. */
-export const labelHalfSize = (label: string): BoxSize => ({
-  height: CATEGORY_LABEL.fontSize / 2,
-  width:
-    (label.length *
-      CATEGORY_LABEL.fontSize *
-      (1 + CATEGORY_LABEL.letterSpacing)) /
-    2,
+/** How wide a category's name is for each graph unit of its size. */
+const measureWidthPerSize = (label: string): number =>
+  label.length * (1 + CATEGORY_LABEL.letterSpacing);
+
+/** Half the box a category's name takes when drawn `size` graph units tall, judged from its length. */
+export const labelHalfSize = (label: string, size: number): BoxSize => ({
+  height: size / 2,
+  width: (measureWidthPerSize(label) * size) / 2,
 });
 
-/** The box a category's name keeps clear: its own box and `clearance` round it. */
-const clearBoxOf = (label: string): BoxSize => {
-  const half = labelHalfSize(label);
+/** The box a category's name of `size` keeps clear: its own box and `clearance` round it. */
+const clearBoxOf = (label: string, size: number): BoxSize => {
+  const half = labelHalfSize(label, size);
   return {
     height: 2 * (half.height + CATEGORY_LABEL.clearance),
     width: 2 * (half.width + CATEGORY_LABEL.clearance),
@@ -28,19 +34,36 @@ const clearBoxOf = (label: string): BoxSize => {
 /** A box on the map: its centre and its size. */
 type PlacedBox = Point & BoxSize;
 
-const boxesOverlap = (
+/**
+ * The largest size a name centred on `centre` can take before its clear box
+ * overlaps a box of `size` centred on `other`: the size at which it reaches
+ * the box across, or the one at which it reaches it up or down, whichever is
+ * larger, since a box past either edge is clear. It is below zero where the
+ * clearance alone overlaps.
+ */
+const measureRoomBeside = (
+  label: string,
   centre: Point,
-  size: BoxSize,
-  other: PlacedBox
-): boolean =>
-  Math.abs(centre.x - other.x) < (size.width + other.width) / 2 &&
-  Math.abs(centre.y - other.y) < (size.height + other.height) / 2;
+  other: Point,
+  size: BoxSize
+): number =>
+  Math.max(
+    (2 *
+      (Math.abs(centre.x - other.x) -
+        size.width / 2 -
+        CATEGORY_LABEL.clearance)) /
+      measureWidthPerSize(label),
+    2 *
+      (Math.abs(centre.y - other.y) -
+        size.height / 2 -
+        CATEGORY_LABEL.clearance)
+  );
 
 /**
  * The square round the hub's ring, centred where the sector's two straight
  * edges meet, which the name keeps out of.
  */
-const hubSquareOf = (sector: CategorySector): PlacedBox => ({
+const hubSquareOf = (sector: SectorToLabel): PlacedBox => ({
   ...pointAt(0, sector.from),
   height: 2 * sector.inner,
   width: 2 * sector.inner,
@@ -52,13 +75,16 @@ interface LabelObstacles {
   readonly lines: readonly Pick<PlacedEdge, "from" | "to">[];
 }
 
+/** A sector whose name is not placed yet. */
+export type SectorToLabel = Omit<CategorySector, "labelAt">;
+
 /**
  * The centres a name is tried at, nearest the hub first: `rings` rings every
  * `ringStep` out from the sector's inner arc, and on each ring the middle of
  * the sector, then `sides - 1` more spots taking turns to either side, each
  * `sideShare` of the sector's angle further round than the last on its side.
  */
-const candidatesIn = (sector: CategorySector): readonly Point[] => {
+const candidatesIn = (sector: SectorToLabel): readonly Point[] => {
   const middle = (sector.from + sector.to) / 2;
   const sideStep = (sector.to - sector.from) * CATEGORY_LABEL.sideShare;
   return Array.makeBy(
@@ -72,91 +98,202 @@ const candidatesIn = (sector: CategorySector): readonly Point[] => {
   );
 };
 
+/** A spot for a name, and the largest size it can be drawn at there. */
+interface LabelSpot {
+  readonly at: Point;
+  readonly room: number;
+}
+
 /**
- * The spot nearest the hub, close to the middle of `sector`'s angle, where its
- * name and the clearance round it lie within the sector's angle and the outer
- * edge of its shortest track, and touch no box, no line, no name in `placed`,
- * and nothing in the square round the hub's ring.
+ * The largest size from `clear` up to `blocked`, which is not clear, at
+ * which `isClear` holds, after halving the range between them `times` times.
  */
-const insideLabelSpot = (
-  sector: CategorySector,
-  obstacles: LabelObstacles,
-  placed: readonly PlacedBox[]
-): Option.Option<Point> => {
-  const size = clearBoxOf(sector.label);
+const halveToClear = (
+  clear: number,
+  blocked: number,
+  times: number,
+  isClear: (size: number) => boolean
+): number => {
+  if (times < 1) {
+    return clear;
+  }
+  const half = (clear + blocked) / 2;
+  if (isClear(half)) {
+    return halveToClear(half, blocked, times - 1, isClear);
+  }
+  return halveToClear(clear, half, times - 1, isClear);
+};
+
+/**
+ * The largest size from `least`, which is clear, up to `most` at which
+ * `isClear` holds: `most` itself where it is clear, and else found by halving
+ * the range between them `sizeHalvings` times.
+ */
+const findLargestClear = (
+  least: number,
+  most: number,
+  isClear: (size: number) => boolean
+): number => {
+  if (isClear(most)) {
+    return most;
+  }
+  return halveToClear(least, most, CATEGORY_LABEL.sizeHalvings, isClear);
+};
+
+/** Spots ordered by their room. */
+const BY_ROOM = Order.mapInput(Order.Number, (spot: LabelSpot) => spot.room);
+
+/**
+ * The spot inside `sector` with the most room for its name: the largest size,
+ * from `smallest` up to `largest`, at which the name and the clearance round
+ * it lie within the sector's angle and the outer edge of its shortest track,
+ * and touch no box, no line and nothing in the square round the hub's ring.
+ * Of spots with the same room, the one tried first wins. None is found where
+ * no spot holds the name even at `smallest`.
+ */
+const findRoomiestSpot = (
+  sector: SectorToLabel,
+  obstacles: LabelObstacles
+): Option.Option<LabelSpot> => {
   const shortest = Math.min(...sector.steps.map((step) => step.outer));
-  const others: readonly PlacedBox[] = [
-    hubSquareOf(sector),
-    ...obstacles.boxes.map(({ x, y }) => ({ ...NODE_SIZE, x, y })),
-    ...placed,
+  const hubSquare = hubSquareOf(sector);
+  const row = sortBoxRow(obstacles.boxes, NODE_SIZE);
+  const clearBoxAt = (size: number) => clearBoxOf(sector.label, size);
+  // A sector wider than half a turn is not convex, so a name with every
+  // corner inside it can still reach across the gap beyond its two straight
+  // edges. Reaching across crosses both edges, so the edge at `from` among
+  // the lines keeps the name out of the gap.
+  const lines = [
+    ...obstacles.lines,
+    {
+      from: pointAt(sector.inner, sector.from),
+      to: pointAt(shortest, sector.from),
+    },
   ];
-  return Array.findFirst(
+  const liesInSector = (centre: Point, size: number): boolean =>
+    cornersOf(centre, clearBoxAt(size)).every(
+      (corner) =>
+        isWithin(sector, corner) && Math.hypot(corner.x, corner.y) <= shortest
+    );
+  return Array.reduce(
     candidatesIn(sector),
-    (centre) =>
-      cornersOf(centre, size).every(
-        (corner) =>
-          isWithin(sector, corner) && Math.hypot(corner.x, corner.y) <= shortest
-      ) &&
-      !others.some((other) => boxesOverlap(centre, size, other)) &&
-      !obstacles.lines.some((line) =>
-        crossesBox(line.from, line.to, centre, size)
-      )
+    Option.none<LabelSpot>(),
+    (best, at) => {
+      const least = Option.match(best, {
+        onNone: () => CATEGORY_LABEL.smallest,
+        onSome: (spot) => spot.room,
+      });
+      if (!liesInSector(at, least)) {
+        return best;
+      }
+      // The boxes not across from the name at its largest leave it room to
+      // grow to its largest.
+      const most = Math.min(
+        CATEGORY_LABEL.largest,
+        measureRoomBeside(sector.label, at, hubSquare, hubSquare),
+        ...findBoxesAcross(row, at, clearBoxAt(CATEGORY_LABEL.largest)).map(
+          (box) => measureRoomBeside(sector.label, at, box, NODE_SIZE)
+        )
+      );
+      if (most < least) {
+        return best;
+      }
+      // A line clear of the name at `most` is clear of it at every smaller size.
+      const nearLines = filterLinesCrossing(lines, at, clearBoxAt(most));
+      const isClearOfLines = (size: number) =>
+        Array.isReadonlyArrayEmpty(
+          filterLinesCrossing(nearLines, at, clearBoxAt(size))
+        );
+      if (!isClearOfLines(least)) {
+        return best;
+      }
+      const room = findLargestClear(
+        least,
+        most,
+        (size) => liesInSector(at, size) && isClearOfLines(size)
+      );
+      const spot: LabelSpot = { at, room };
+      return Option.some(
+        Option.match(best, {
+          onNone: () => spot,
+          onSome: (kept) => Order.max(BY_ROOM)(kept, spot),
+        })
+      );
+    }
   );
 };
 
-/** The clear boxes of the names placed so far, and their sectors. */
-interface LabelsPlaced {
-  readonly placed: readonly PlacedBox[];
+/**
+ * Where a name of `size` sits outside `sector`: `offset` beyond its outer
+ * edge on its middle angle, clear of the edge by the name's own reach back
+ * towards the hub.
+ */
+const placeOutside = (sector: SectorToLabel, size: number): Point => {
+  const middle = (sector.from + sector.to) / 2;
+  const half = labelHalfSize(sector.label, size);
+  const reach =
+    half.width * Math.abs(Math.cos(middle)) +
+    half.height * Math.abs(Math.sin(middle));
+  return pointAt(sector.outer + CATEGORY_LABEL.offset + reach, middle);
+};
+
+/** The categories' names placed on the map, and the size they share in graph units. */
+export interface PlacedLabels {
   readonly sectors: readonly CategorySector[];
+  readonly size: number;
 }
 
-const NO_LABELS_PLACED: LabelsPlaced = { placed: [], sectors: [] };
-
 /**
- * Moves each sector's name to its spot inside the sector, in order, each
- * keeping clear of the names placed before it. A sector with no clear spot
- * keeps its name where it was.
+ * Sets each sector's name at the spot inside it with the most room, and
+ * draws every name at one size: the least room any of those spots has, so
+ * the names read as one level and each fits where it is. A sector with no
+ * spot holding even the `smallest` size has its name set outside it.
  */
 export const placeCategoryLabels = (
-  sectors: readonly CategorySector[],
+  sectors: readonly SectorToLabel[],
   obstacles: LabelObstacles
-): readonly CategorySector[] =>
-  Array.reduce(
-    sectors,
-    NO_LABELS_PLACED,
-    (done: LabelsPlaced, sector): LabelsPlaced => {
-      const labelAt = Option.getOrElse(
-        insideLabelSpot(sector, obstacles, done.placed),
-        () => sector.labelAt
-      );
-      return {
-        placed: [...done.placed, { ...labelAt, ...clearBoxOf(sector.label) }],
-        sectors: [...done.sectors, { ...sector, labelAt }],
-      };
-    }
-  ).sectors;
+): PlacedLabels => {
+  const spots = sectors.map((sector) => findRoomiestSpot(sector, obstacles));
+  const size = Math.min(
+    CATEGORY_LABEL.largest,
+    ...Array.getSomes(spots).map((spot) => spot.room)
+  );
+  return {
+    sectors: Array.zipWith(sectors, spots, (sector, spot) => ({
+      ...sector,
+      labelAt: Option.match(spot, {
+        onNone: () => placeOutside(sector, size),
+        onSome: ({ at }) => at,
+      }),
+    })),
+    size,
+  };
+};
 
 /**
- * The size, in graph units, a category's name is drawn at where one CSS pixel
- * spans `unitsPerPixel` graph units: `screenSize` pixels, but never more than
- * the `fontSize` the layout keeps room for.
+ * The size, in graph units, the categories' names are drawn at where one CSS
+ * pixel spans `unitsPerPixel` graph units: `screenSize` pixels, but never
+ * more than `largest`, the size the layout keeps room for.
  */
-export const categoryLabelSizeAt = (unitsPerPixel: number): number =>
-  Math.min(CATEGORY_LABEL.fontSize, CATEGORY_LABEL.screenSize * unitsPerPixel);
+export const categoryLabelSizeAt = (
+  unitsPerPixel: number,
+  largest: number
+): number => Math.min(largest, CATEGORY_LABEL.screenSize * unitsPerPixel);
 
 /**
  * The size, in graph units, the categories' names are drawn at on `screen`,
- * the map's box on screen, under `view`, or at their largest while that box is
+ * the map's box on screen, under `view`, or at `largest` while that box is
  * not measured yet.
  */
 export const categoryLabelSizeOn = (
   screen: MeasuredScreen,
   view: View,
-  viewBox: Bounds
+  viewBox: Bounds,
+  largest: number
 ): number =>
   screen.pipe(
     Option.map((measured) =>
-      categoryLabelSizeAt(graphUnitsPerPixel(view, viewBox, measured))
+      categoryLabelSizeAt(graphUnitsPerPixel(view, viewBox, measured), largest)
     ),
-    Option.getOrElse(() => CATEGORY_LABEL.fontSize)
+    Option.getOrElse(() => largest)
   );

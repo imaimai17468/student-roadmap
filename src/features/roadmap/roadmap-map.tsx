@@ -273,7 +273,12 @@ export const RoadmapMap = ({
                   viewBox={drawnBounds}
                 >
                   <MapSectors
-                    labelSize={categoryLabelSizeOn(screen, layerView, bounds)}
+                    labelSize={categoryLabelSizeOn(
+                      screen,
+                      layerView,
+                      bounds,
+                      layout.categoryLabelSize
+                    )}
                     layout={layout}
                   />
                 </MapLayerBox>

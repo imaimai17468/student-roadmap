@@ -33,24 +33,33 @@ export const cornersOf = (centre: Point, size: BoxSize): readonly Point[] =>
   );
 
 /**
- * The part of a line, as fractions of its length, whose position along one
- * axis lies between `min` and `max`, edges included, which is empty where it
- * never does.
+ * Whether a line starting at `start` and moving `delta` along one axis lies
+ * outside `min` to `max` on that axis for its whole length, which only a
+ * line that does not move along the axis can.
  */
-const axisRange = (
-  start: number,
-  delta: number,
-  min: number,
-  max: number
-): readonly [number, number] => {
-  if (delta === 0) {
-    const isOutside = start < min || start > max;
-    return [Number(isOutside), Number(!isOutside)];
-  }
-  const first = (min - start) / delta;
-  const second = (max - start) / delta;
-  return [Math.min(first, second), Math.max(first, second)];
-};
+const staysOutside = (start: number, delta: number, min: number, max: number) =>
+  delta === 0 && (start < min || start > max);
+
+/**
+ * Where, as a fraction of its length, a line starting at `start` and moving
+ * `delta` along one axis meets the part of that axis from `min` to `max`:
+ * `pick` of the fractions at which it reaches `min` and `max`, or `still`
+ * for a line that does not move along the axis and does not stay outside it.
+ */
+const makeAxisMeeting =
+  (pick: (first: number, second: number) => number, still: number) =>
+  (start: number, delta: number, min: number, max: number): number => {
+    if (delta === 0) {
+      return still;
+    }
+    return pick((min - start) / delta, (max - start) / delta);
+  };
+
+/** Where a line enters the part of an axis, which a line that does not move along it is inside from before its start. */
+const findEntry = makeAxisMeeting(Math.min, -Infinity);
+
+/** Where a line leaves the part of an axis, which a line that does not move along it is inside to past its end. */
+const findExit = makeAxisMeeting(Math.max, Infinity);
 
 /** Whether the line from `from` to `to` passes through a box of `size` centred on `centre`, its edge included. */
 export const crossesBox = (
@@ -59,17 +68,34 @@ export const crossesBox = (
   centre: Point,
   size: BoxSize
 ): boolean => {
-  const [xLow, xHigh] = axisRange(
-    from.x,
-    to.x - from.x,
-    centre.x - size.width / 2,
-    centre.x + size.width / 2
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const left = centre.x - size.width / 2;
+  const right = centre.x + size.width / 2;
+  const top = centre.y - size.height / 2;
+  const bottom = centre.y + size.height / 2;
+  return (
+    !staysOutside(from.x, dx, left, right) &&
+    !staysOutside(from.y, dy, top, bottom) &&
+    Math.max(
+      0,
+      findEntry(from.x, dx, left, right),
+      findEntry(from.y, dy, top, bottom)
+    ) <=
+      Math.min(
+        1,
+        findExit(from.x, dx, left, right),
+        findExit(from.y, dy, top, bottom)
+      )
   );
-  const [yLow, yHigh] = axisRange(
-    from.y,
-    to.y - from.y,
-    centre.y - size.height / 2,
-    centre.y + size.height / 2
-  );
-  return Math.max(0, xLow, yLow) <= Math.min(1, xHigh, yHigh);
 };
+
+/** The lines among `lines` that pass through a box of `size` centred on `centre`, its edge included. */
+export const filterLinesCrossing = <
+  Line extends { readonly from: Point; readonly to: Point },
+>(
+  lines: readonly Line[],
+  centre: Point,
+  size: BoxSize
+): readonly Line[] =>
+  lines.filter((line) => crossesBox(line.from, line.to, centre, size));
