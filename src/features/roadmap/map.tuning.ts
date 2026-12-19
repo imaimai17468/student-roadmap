@@ -53,11 +53,28 @@ export const CATEGORY_GAP = (8 * Math.PI) / 180;
 export const SECTOR_RADII = { beyondOutermost: 120, inner: 160 };
 
 /**
- * The category's name outside its sector: its size, the space added after each
- * character as a share of the size, and the room left between the sector's
- * outer edge and the nearest side of the name, in graph units.
+ * A category's name. `fontSize` is the largest it is drawn, in graph units,
+ * which the layout keeps clear room for, and `screenSize` the CSS pixels it
+ * keeps once the view is zoomed in far enough to draw it smaller than
+ * `fontSize`. `letterSpacing` is the space added after each character as a
+ * share of the size. `clearance` is the room, in graph units, kept between
+ * the name and a box, a line, the hub's ring and the edge of its sector; two
+ * names each keep their own, so they stay twice `clearance` apart. The name is tried on `rings` rings `ringStep` graph units apart
+ * out from the hub, at `sides` spots on each, `sideShare` of its sector's
+ * angle apart, and sits at the first that is clear; where none is, it sits
+ * `offset` graph units beyond the sector's outer edge.
  */
-export const CATEGORY_LABEL = { fontSize: 64, letterSpacing: 0.04, offset: 28 };
+export const CATEGORY_LABEL = {
+  clearance: 32,
+  fontSize: 160,
+  letterSpacing: 0.04,
+  offset: 28,
+  ringStep: 40,
+  rings: 120,
+  screenSize: 18,
+  sideShare: 0.03,
+  sides: 25,
+};
 
 /** How many steps along a sector's outer arc the map's bounds are measured at. */
 export const ARC_SAMPLES = 24;

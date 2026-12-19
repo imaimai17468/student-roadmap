@@ -11,7 +11,6 @@ const MapSectorsLayer = ({ layout }: { readonly layout: GraphLayout }) => (
         <path d={sectorPath(sector)} data-map-part="sector" />
         <text
           data-map-part="category-label"
-          fontSize={CATEGORY_LABEL.fontSize}
           letterSpacing={`${CATEGORY_LABEL.letterSpacing}em`}
           x={sector.labelAt.x.toFixed(1)}
           y={sector.labelAt.y.toFixed(1)}

@@ -6,6 +6,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { categoryLabelSizeOn } from "./category-label.ts";
 import { CELEBRATION_TIMELINE } from "./celebration.ts";
 import { drawnViewOf } from "./drawn-view.ts";
 import { EdgeBleedFilter } from "./edge-bleed-filter.tsx";
@@ -115,6 +116,9 @@ export const RoadmapMap = ({
   const boxStyle: MapCustomStyle = { "--map-box-scale": `${boxScale}` };
   const edgeFilterId = useId();
   const edgeDrawing = edgeDrawingOf(svgView, bounds, screen);
+  const sectorStyle: MapCustomStyle = {
+    "--category-label-size": `${categoryLabelSizeOn(screen, svgView, bounds)}px`,
+  };
   const edgeStyle: MapCustomStyle = {
     "--edge-active-width": `${edgeDrawing.size.activeWidth}`,
     "--edge-locked-dash": `${edgeDrawing.size.dash} ${edgeDrawing.size.gap}`,
@@ -245,7 +249,9 @@ export const RoadmapMap = ({
           <g
             transform={`translate(${svgView.x} ${svgView.y}) scale(${svgView.scale})`}
           >
-            <MapSectors layout={layout} />
+            <g style={sectorStyle}>
+              <MapSectors layout={layout} />
+            </g>
             <g
               aria-hidden="true"
               filter={`url(#${edgeFilterId})`}
