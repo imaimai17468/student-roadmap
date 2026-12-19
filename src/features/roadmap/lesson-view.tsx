@@ -1,12 +1,13 @@
 import { ArrowLeftIcon, ChevronRightIcon, SquareCheckIcon } from "lucide-react";
 import type { CSSProperties, Ref } from "react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { BAND_HALFTONE_PATH } from "./band-halftone.ts";
 import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
-import { hasUnsaid, sayNext, startPosition } from "./lesson.ts";
+import { hasUnsaid, openScreen, pressNext, settleLine } from "./lesson.ts";
+import type { Motion } from "./motion.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
 /**
@@ -19,7 +20,14 @@ const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
   "--halftone-height": `${BAND_HALFTONE.height}px`,
 };
 
+/** Each new line starts at its top, however far the one before it was scrolled. */
+const showLineFromTop = (line: HTMLSpanElement | null) => {
+  line?.closest("[data-lesson-line-scroller]")?.scrollTo({ top: 0 });
+};
+
 export interface LessonViewProps {
+  /** The motion a change the reader starts now plays with. */
+  readonly currentMotion: () => Motion;
   readonly lines: LessonLines;
   /** The control focus moves to when the lesson opens. */
   readonly nextButtonRef: Ref<HTMLButtonElement>;
@@ -34,22 +42,19 @@ export interface LessonViewProps {
  * line said last in its body. 「完了」 can be pressed from the first line on.
  */
 export const LessonView = ({
+  currentMotion,
   lines,
   nextButtonRef,
   onComplete,
   onLeave,
   title,
 }: LessonViewProps) => {
-  const [position, setPosition] = useState(() => startPosition(lines));
-  const lineScrollerRef = useRef<HTMLDivElement>(null);
-  const currentLine = position.said.at(-1) ?? "";
-  const canSayNext = hasUnsaid(position);
+  const [screen, setScreen] = useState(() => openScreen(lines));
+  const { said } = screen.position;
+  const canSayNext = hasUnsaid(screen.position);
   const sayNextLine = () => {
-    if (!canSayNext) {
-      return;
-    }
-    lineScrollerRef.current?.scrollTo({ top: 0 });
-    setPosition(sayNext);
+    const motion = currentMotion();
+    setScreen((current) => pressNext(current, motion));
   };
   return (
     <section
@@ -133,7 +138,7 @@ export const LessonView = ({
                   onMouseDown={(event) => {
                     event.preventDefault();
                   }}
-                  ref={lineScrollerRef}
+                  data-lesson-line-scroller=""
                   role="presentation"
                 >
                   <p
@@ -143,7 +148,18 @@ export const LessonView = ({
                     data-lesson-line=""
                     id="lesson-line"
                   >
-                    {currentLine}
+                    <span
+                      className="block"
+                      data-lesson-line-motion={screen.motion}
+                      data-lesson-line-stage={screen.stage}
+                      key={said.length}
+                      onAnimationEnd={() => {
+                        setScreen(settleLine);
+                      }}
+                      ref={showLineFromTop}
+                    >
+                      {said.at(-1)}
+                    </span>
                   </p>
                 </div>
                 <button
