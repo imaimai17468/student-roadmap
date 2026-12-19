@@ -85,6 +85,11 @@ const insideLabelSpot = (
 ): Option.Option<Point> => {
   const size = clearBoxOf(sector.label);
   const shortest = Math.min(...sector.steps.map((step) => step.outer));
+  const others: readonly PlacedBox[] = [
+    hubSquareOf(sector),
+    ...obstacles.boxes.map(({ x, y }) => ({ ...NODE_SIZE, x, y })),
+    ...placed,
+  ];
   return Array.findFirst(
     candidatesIn(sector),
     (centre) =>
@@ -92,11 +97,7 @@ const insideLabelSpot = (
         (corner) =>
           isWithin(sector, corner) && Math.hypot(corner.x, corner.y) <= shortest
       ) &&
-      ![
-        hubSquareOf(sector),
-        ...obstacles.boxes.map((box) => ({ ...NODE_SIZE, ...box })),
-        ...placed,
-      ].some((other) => boxesOverlap(centre, size, other)) &&
+      !others.some((other) => boxesOverlap(centre, size, other)) &&
       !obstacles.lines.some((line) =>
         crossesBox(line.from, line.to, centre, size)
       )
