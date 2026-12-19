@@ -97,11 +97,9 @@ const replacedAt = (
  * Moves each block, keeping its shape, to where its box furthest from the
  * hub comes nearest the hub while the block stays clear: every corner of its
  * boxes inside its range and at least `style.inner` from the hub, no box
- * closer to another block's box than `style.box` allows, no line it carries
- * crossing a box it does not join, and no box of its own across a line
- * between other blocks. A comb's own trunk, buses and branches run in the
- * gaps between its boxes, which are narrower than a box, so a box kept clear
- * of the comb's boxes stays clear of them too. A block moves only where that
+ * closer to another block's box than `style.box` allows, no run or link it
+ * carries crossing a box it does not join, and no box of its own across
+ * another block's run or a link between other blocks. A block moves only where that
  * brings its furthest box in by more than a row, so a block that already sits
  * close keeps its place, and a block that is not clear where it stands stays
  * there. The largest blocks move first. Returns how far each block moved, in
