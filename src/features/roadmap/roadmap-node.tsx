@@ -28,10 +28,14 @@ const LABEL_X = MARK_X + 18;
  * transform of its own adds to what the browser recomposes on every frame the
  * map moves.
  */
+const ringAt = (at: Point) => (
+  <circle cx={at.x} cy={at.y} data-map-part="mark" r="8" />
+);
+
 const STATUS_MARKS = {
   doing: (at) => (
     <>
-      <circle cx={at.x} cy={at.y} data-map-part="mark" r="8" />
+      {ringAt(at)}
       <path
         d={`M ${at.x} ${at.y - 8} a 8 8 0 0 1 0 16 Z`}
         data-map-part="mark-fill"
@@ -47,10 +51,10 @@ const STATUS_MARKS = {
       />
     </>
   ),
-  todo: (at) => <circle cx={at.x} cy={at.y} data-map-part="mark" r="8" />,
+  todo: ringAt,
   touched: (at) => (
     <>
-      <circle cx={at.x} cy={at.y} data-map-part="mark" r="8" />
+      {ringAt(at)}
       <circle cx={at.x} cy={at.y} data-map-part="mark-fill" r="4" />
     </>
   ),
