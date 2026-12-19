@@ -37,8 +37,8 @@ const boxesOverlap = (
   Math.abs(centre.y - other.y) < (size.height + other.height) / 2;
 
 /**
- * The square round the hub's ring, centred on the hub, the point no distance
- * from itself, which the name keeps out of.
+ * The square round the hub's ring, centred where the sector's two straight
+ * edges meet, which the name keeps out of.
  */
 const hubSquareOf = (sector: CategorySector): PlacedBox => ({
   ...pointAt(0, sector.from),
