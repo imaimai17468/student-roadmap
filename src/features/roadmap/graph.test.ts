@@ -1,5 +1,6 @@
 import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
+import { isWithin } from "./box-geometry.ts";
 import type {
   Category,
   CategorySector,
@@ -1747,5 +1748,60 @@ describe("layoutGraph's comb order", () => {
     expect(
       Math.round((at.get("b0") ?? 0) - (at.get("a1") ?? 0))
     ).toBeGreaterThanOrEqual(SEPARATION_BOX.width);
+  });
+});
+
+describe("layoutGraph's packing", () => {
+  const twoInOne: readonly Track[] = [
+    { category: "start", id: "start", label: "はじめに" },
+    { category: "society", id: "network", label: "人脈・社会的資産" },
+    { category: "society", id: "career", label: "キャリア・社会理解" },
+    { category: "ability", id: "expertise", label: "技術・専門性" },
+  ];
+
+  it("should let a comb's block reach past its own track's angle into the rest of its category's sector when it moves in towards the hub", () => {
+    const layout = layoutGraph(
+      [
+        node("hub", "start", 0),
+        { ...node("r", "network", 1), branches: "wide-comb" },
+        ...leaves("r", 6).map((leaf) => node(leaf, "network", 2)),
+        { ...node("c", "career", 4), branches: "comb" },
+        ...leaves("c", 2).map((leaf) => node(leaf, "career", 5)),
+        node("e", "expertise", 1),
+        ...leaves("e", 20).map((leaf) => node(leaf, "expertise", 2)),
+      ],
+      [
+        lead("hub", "r"),
+        lead("hub", "c"),
+        lead("hub", "e"),
+        ...leaves("r", 6).map((leaf) => lead("r", leaf)),
+        ...leaves("c", 2).map((leaf) => lead("c", leaf)),
+        ...leaves("e", 20).map((leaf) => lead("e", leaf)),
+      ],
+      twoInOne,
+      categories
+    );
+    const society = layout.sectors.find(
+      (sector) => sector.category === "society"
+    );
+    const network = layout.nodes.filter(({ track }) => track === "network");
+    expect({
+      outsideOwnAngle: network.some((item) =>
+        cornersOf(item).some((corner) =>
+          Option.exists(
+            Option.fromNullishOr(society?.steps.at(0)),
+            (span) => !isWithin(span, corner)
+          )
+        )
+      ),
+      outsideSector: network.filter(
+        (item) =>
+          !cornersOf(item).every((corner) =>
+            Option.exists(Option.fromNullishOr(society), (found) =>
+              holds(found, corner)
+            )
+          )
+      ),
+    }).toStrictEqual({ outsideOwnAngle: true, outsideSector: [] });
   });
 });

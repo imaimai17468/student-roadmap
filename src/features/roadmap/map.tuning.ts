@@ -62,6 +62,22 @@ export const CATEGORY_LABEL = { fontSize: 64, letterSpacing: 0.04, offset: 28 };
 /** How many steps along a sector's outer arc the map's bounds are measured at. */
 export const ARC_SAMPLES = 24;
 
+/** One degree, in radians. */
+const DEGREE = Math.PI / 180;
+
+/**
+ * How the layout looks for a nearer spot for each comb's block: how many
+ * times every block is tried, how many distances out from its least one, the
+ * angles it may turn around the hub, its own first, and how many halvings
+ * refine the first clear distance.
+ */
+export const PACKING_SEARCH = {
+  passes: 1,
+  refinements: 4,
+  steps: 12,
+  turns: [0, 6, -6, 12, -12].map((degrees) => degrees * DEGREE),
+};
+
 /** How many rounds of nudging the layout spends pulling overlapping boxes apart. */
 export const SEPARATION_ROUNDS = 80;
 
