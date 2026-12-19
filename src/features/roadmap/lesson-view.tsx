@@ -10,14 +10,13 @@ import { hasUnsaid, sayNext, startPosition } from "./lesson.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
 /**
- * The notch and the band take their size from the halftone the band is drawn
- * with, so the circles end where the notch's inner corner does at any root
- * font size. The notch is square, as tall as the band.
+ * The halftone's own sizes in pixels, which the card's notch and band take
+ * theirs from, so the circles end where the notch's inner corner does at any
+ * root font size.
  */
 const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
-  "--band-dark-height": `${BAND_HALFTONE.solidHeight + BAND_HALFTONE.cell}px`,
-  "--notch-height": `${BAND_HALFTONE.height}px`,
-  "--notch-width": `${BAND_HALFTONE.height}px`,
+  "--halftone-dark-height": `${BAND_HALFTONE.solidHeight + BAND_HALFTONE.cell}px`,
+  "--halftone-height": `${BAND_HALFTONE.height}px`,
 };
 
 export interface LessonViewProps {
@@ -140,7 +139,7 @@ export const LessonView = ({
                   <p
                     aria-atomic="true"
                     aria-live="polite"
-                    className="text-lg leading-relaxed tracking-wide"
+                    className="font-medium tracking-wide"
                     data-lesson-line=""
                     id="lesson-line"
                   >
@@ -150,7 +149,8 @@ export const LessonView = ({
                 <button
                   aria-describedby="lesson-line"
                   aria-disabled={!canSayNext}
-                  className="inline-flex h-8 shrink-0 items-center gap-1.5 self-end rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default [&_svg]:size-4"
+                  data-lesson-next=""
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 self-end rounded-md px-3 text-base font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default sm:h-10 [&_svg]:size-5"
                   onClick={sayNextLine}
                   ref={nextButtonRef}
                   type="button"
@@ -163,20 +163,20 @@ export const LessonView = ({
           </div>
 
           <div
-            className="absolute top-0 left-0 flex flex-col items-center gap-1 pt-2"
+            className="absolute top-0 left-0 flex flex-col items-center gap-1"
             data-lesson-guide=""
             data-lesson-part="guide"
           >
             <img
               alt={LESSON_COPY.guideName}
-              className="aspect-square w-20 rounded-full border"
+              className="aspect-square rounded-full border"
               height={256}
               src="/guide-avatar.webp"
               width={256}
             />
             <span
               aria-hidden="true"
-              className="text-xs leading-4 whitespace-nowrap text-muted-foreground"
+              className="text-sm leading-5 whitespace-nowrap text-muted-foreground"
             >
               {LESSON_COPY.guideName}
             </span>
@@ -202,6 +202,7 @@ export const LessonView = ({
         </span>
         <span
           className="flex items-center justify-center bg-map-card text-xs whitespace-nowrap text-muted-foreground"
+          data-lesson-finish-note=""
           id="lesson-complete-note"
         >
           {LESSON_COPY.completeNote}

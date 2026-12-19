@@ -673,6 +673,10 @@ html:has([data-map-canvas]) {
  * outer edge.
  */
 [data-lesson-card] {
+  --band-scale: 1;
+  --notch-height: calc(var(--halftone-height) * var(--band-scale));
+  --notch-width: var(--notch-height);
+  --band-dark-height: calc(var(--halftone-dark-height) * var(--band-scale));
   --notch-corner: 1rem;
   --notch-radius: var(--notch-corner);
   --notch-inner-radius: var(--notch-corner);
@@ -683,6 +687,11 @@ html:has([data-map-canvas]) {
 
 [data-lesson-guide] {
   width: var(--notch-width);
+  padding-top: calc(0.5rem * var(--band-scale));
+}
+
+[data-lesson-guide] img {
+  width: calc(5rem * var(--band-scale));
 }
 
 [data-lesson-card-surface] {
@@ -751,24 +760,46 @@ html:has([data-map-canvas]) {
   shape-rendering: crispEdges;
 }
 
+[data-lesson-card-band] svg {
+  transform: scale(var(--band-scale));
+  transform-origin: 0 0;
+}
+
 [data-lesson-band-title] {
   height: var(--band-dark-height);
 }
 
 [data-lesson-card-body] {
-  padding-top: 1.5rem;
+  padding-top: 1rem;
   padding-left: 1.25rem;
 }
 
 @media (min-width: 40rem) {
   [data-lesson-card-body] {
+    padding-top: 1.5rem;
     padding-left: calc(var(--notch-width) + 1.5rem);
   }
 }
 
-/* The line keeps a reading measure of about 38 characters however wide the card is. */
+/*
+ * The line is set like a slide's text: large, with open leading, at most 32
+ * characters to a line however wide the card is. It steps by the window
+ * rather than by the paragraph: 20px on a phone, 28px from a tablet or a
+ * laptop, and 36px on a large desktop. A step takes the height as well as
+ * the width, because a narrower line wraps into more lines, so a window too
+ * short for a long paragraph at one size stays on the smaller one.
+ */
 [data-lesson-line] {
-  max-inline-size: 38em;
+  max-inline-size: 32em;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 69.5rem) and (min-height: 45rem),
+  (min-width: 48rem) and (min-height: 58rem) {
+  [data-lesson-line] {
+    font-size: 1.75rem;
+  }
 }
 
 /*
@@ -797,6 +828,55 @@ html:has([data-map-canvas]) {
 
 [data-lesson-finish-main] {
   font-size: 0.9375rem;
+}
+
+/*
+ * At the line's largest step the card grows around the line, so the line does
+ * not dwarf the rest: the band, its notch and the guide by half again, whose
+ * halftone squares become 3px, the title to 48px, and 「次へ」 and 「完了」 a
+ * step each.
+ */
+@media (min-width: 89rem) and (min-height: 54.5rem) {
+  [data-lesson-line] {
+    font-size: 2.25rem;
+  }
+
+  [data-lesson-card] {
+    --band-scale: 1.5;
+  }
+
+  [data-lesson-title] {
+    font-size: 3rem;
+    line-height: 1.25;
+  }
+
+  [data-lesson-guide] span {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  [data-lesson-next] {
+    height: 3rem;
+    font-size: 1.125rem;
+  }
+
+  [data-lesson-finish] {
+    width: 18rem;
+    grid-template-rows: 3rem 1.5rem;
+  }
+
+  [data-lesson-finish-main] {
+    font-size: 1.125rem;
+  }
+
+  [data-lesson-finish-main] svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  [data-lesson-finish-note] {
+    font-size: 0.875rem;
+  }
 }
 
 [data-lesson-finish]:focus-visible {
