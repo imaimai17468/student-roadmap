@@ -62,11 +62,28 @@ const categories: readonly Category[] = [
 ];
 
 /**
+ * The angle `tracks` gives network when its items take the room of `room`
+ * items and expertise, holding none, the room of one, less the gaps between
+ * the two categories.
+ */
+const networkWidth = (room: number): number =>
+  ((2 * Math.PI - 2 * CATEGORY_GAP) * room) / (room + 1);
+
+/** Where network's angle starts and how wide it is when its items take the room of `room` items. */
+const spanOf = (room: number) => {
+  const width = networkWidth(room);
+  return { from: -Math.PI / 2 - width / 2, width };
+};
+
+/** An angle to two places. */
+const toHundredths = (angle: number): number => Math.round(angle * 100) / 100;
+
+/**
  * Where the first of three siblings on tier 2 with nothing before them lands,
  * across and aside from its track's direction: each takes a third of the
- * track's half of the ring, less the gaps between the two categories.
+ * track's angle.
  */
-const siblingAngle = (Math.PI - CATEGORY_GAP) / 3;
+const siblingAngle = networkWidth(3) / 3;
 const siblingAcross = Math.round(RING_RADII[2] * Math.cos(siblingAngle));
 const siblingAside = Math.round(RING_RADII[2] * Math.sin(siblingAngle));
 
@@ -125,6 +142,31 @@ const crossesBox = (from: Point, to: Point, center: Point): boolean => {
     center.y + halfHeight
   );
   return Math.max(0, xLow, yLow) <= Math.min(1, xHigh, yHigh);
+};
+
+/** The four corners of a node's box at `center`. */
+const cornersOf = (center: Point): readonly Point[] =>
+  [-1, 1].flatMap((across) =>
+    [-1, 1].map((down) => ({
+      x: center.x + (across * NODE_SIZE.width) / 2,
+      y: center.y + (down * NODE_SIZE.height) / 2,
+    }))
+  );
+
+/** Whether `point` lies inside `sector`: within its angle, past its inner arc, and inside the outer edge of the step at its angle. */
+const holds = (sector: CategorySector, point: Point): boolean => {
+  const turn = 2 * Math.PI;
+  const angle =
+    sector.from +
+    ((((Math.atan2(point.y, point.x) - sector.from) % turn) + turn) % turn);
+  const radius = Math.hypot(point.x, point.y);
+  return (
+    angle <= sector.to &&
+    radius >= sector.inner &&
+    sector.steps.some(
+      (step) => angle >= step.from && angle <= step.to && radius <= step.outer
+    )
+  );
 };
 
 /** An angle to six places, with a negative zero read as zero. */
@@ -193,19 +235,34 @@ describe(layoutGraph, () => {
     ]);
   });
 
-  it("should give a track a share of the ring in proportion to its weight when one weighs more", () => {
-    const [heavy, light] = layoutGraph(
-      [node("a", "network", 1), node("b", "expertise", 1)],
-      [],
+  it("should give a track a share of the ring in proportion to the room its items take when one track's items take more", () => {
+    const at = new Map(
+      layoutGraph(
+        [
+          node("a", "network", 1),
+          ...["b", "c", "d"].map((id) => node(id, "network", 2)),
+          node("e", "expertise", 1),
+          node("f", "intellect", 1),
+        ],
+        ["b", "c", "d"].map((id) => lead("a", id)),
+        [
+          { category: "society", id: "network", label: "人脈" },
+          { category: "ability", id: "expertise", label: "技術" },
+          { category: "ability", id: "intellect", label: "教養" },
+        ],
+        categories
+      ).nodes.map(({ node: laid, x, y }) => [
+        laid.id,
+        roundedAngle(Math.atan2(y, x)),
+      ])
+    );
+    const share = (2 * Math.PI - 2 * CATEGORY_GAP) / 5;
+    expect([at.get("a"), at.get("e"), at.get("f")]).toStrictEqual(
       [
-        { category: "society", id: "network", label: "人脈", weight: 3 },
-        { category: "ability", id: "expertise", label: "技術" },
-      ],
-      categories
-    ).nodes.map(({ x, y }) => roundedAngle(Math.atan2(y, x)));
-    const share = (2 * Math.PI - 2 * CATEGORY_GAP) / 4;
-    expect([heavy, light]).toStrictEqual(
-      [-Math.PI / 2, -Math.PI / 2 + 2 * share + CATEGORY_GAP].map(roundedAngle)
+        -Math.PI / 2,
+        -Math.PI / 2 + 2 * share + CATEGORY_GAP,
+        -Math.PI / 2 + 3 * share + CATEGORY_GAP,
+      ].map(roundedAngle)
     );
   });
 
@@ -225,7 +282,7 @@ describe(layoutGraph, () => {
       tracks,
       categories
     ).nodes.filter(({ node: laid }) => laid.id === "b" || laid.id === "c");
-    const width = Math.PI - CATEGORY_GAP;
+    const width = networkWidth(5);
     const from = -Math.PI / 2 - width / 2;
     expect(
       placed.map(({ x, y }) => roundedAngle(Math.atan2(y, x)))
@@ -256,7 +313,7 @@ describe(layoutGraph, () => {
       tracks,
       categories
     ).nodes.map(({ x, y }) => roundedAngle(Math.atan2(y, x)));
-    const width = Math.PI - CATEGORY_GAP;
+    const width = networkWidth(4);
     const from = -Math.PI / 2 - width / 2;
     expect(angles).toStrictEqual(
       [
@@ -265,7 +322,9 @@ describe(layoutGraph, () => {
         from + (7 / 8) * width,
         ...[1, 3, 5].map((eighth) => from + (eighth / 8) * width),
         from + (7 / 8) * width,
-      ].map(roundedAngle)
+      ].map((angle) =>
+        roundedAngle(Math.atan2(Math.sin(angle), Math.cos(angle)))
+      )
     );
   });
 
@@ -346,6 +405,30 @@ describe(layoutGraph, () => {
           .filter((box) => crossesBox(edge.from, edge.to, box))
           .map(({ node: crossed }) => `${edge.id} ${crossed.id}`)
       )
+    ).toStrictEqual([]);
+  });
+
+  it("should draw every box inside its own category's sector and no part of it inside another's when the real roadmap is laid out", () => {
+    const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
+    const categoryOf = new Map(
+      TRACKS.map((track) => [track.id, track.category])
+    );
+    expect(
+      layout.nodes
+        .filter((box) => {
+          const own = categoryOf.get(box.track);
+          const corners = cornersOf(box);
+          const inOwn = layout.sectors
+            .filter((sector) => sector.category === own)
+            .every((sector) =>
+              corners.every((corner) => holds(sector, corner))
+            );
+          const inOther = layout.sectors
+            .filter((sector) => sector.category !== own)
+            .some((sector) => corners.some((corner) => holds(sector, corner)));
+          return !inOwn || inOther;
+        })
+        .map(({ key }) => key)
     ).toStrictEqual([]);
   });
 
@@ -1018,9 +1101,6 @@ describe(touchesItem, () => {
 });
 
 describe("layoutGraph's shares and siblings", () => {
-  const width = Math.PI - CATEGORY_GAP;
-  const from = -Math.PI / 2 - width / 2;
-
   it("should give a comb only as much room around the hub as its two columns take when it sits beside a single item", () => {
     const angles = anglesOf(
       [
@@ -1039,6 +1119,7 @@ describe("layoutGraph's shares and siblings", () => {
         lead("p", "z"),
       ]
     );
+    const { from, width } = spanOf(3);
     expect([angles.get("p"), angles.get("q")]).toStrictEqual(
       [from + width / 3, from + (5 * width) / 6].map(roundedAngle)
     );
@@ -1062,8 +1143,15 @@ describe("layoutGraph's shares and siblings", () => {
         lead("b", "e"),
       ]
     );
-    expect([angles.get("d"), angles.get("e")]).toStrictEqual(
-      [from + width / 4, from + (3 * width) / 4].map(roundedAngle)
+    const { from, width } = spanOf(4);
+    // The boxes touch their parents' corners, so the nudge that parts them
+    // turns each a ten-thousandth of a radian.
+    expect(
+      [angles.get("d") ?? Number.NaN, angles.get("e") ?? Number.NaN].map(
+        toHundredths
+      )
+    ).toStrictEqual(
+      [from + width / 4, from + (3 * width) / 4].map(toHundredths)
     );
   });
 
@@ -1084,6 +1172,7 @@ describe("layoutGraph's shares and siblings", () => {
         lead("b", "x"),
       ]
     );
+    const { from, width } = spanOf(3);
     expect([angles.get("y"), angles.get("x")]).toStrictEqual(
       [from + width / 3, from + width / 2].map(roundedAngle)
     );
@@ -1477,6 +1566,9 @@ describe(sharedIdsOf, () => {
   });
 });
 
+const leaves = (owner: string, count: number) =>
+  Array.from({ length: count }, (_, index) => `${owner}${index}`);
+
 describe("layoutGraph's comb blocks", () => {
   it("should move two combs that stand up side by side apart sideways, each with its items, when their blocks overlap", () => {
     const { edges, nodes } = crowded("network");
@@ -1499,26 +1591,58 @@ describe("layoutGraph's comb blocks", () => {
     expect(Math.sign((at.get("p")?.x ?? 0) - (at.get("q")?.x ?? 0))).toBe(1);
   });
 
-  it("should move two combs that lie across one above the other apart up and down, each with its items, when their blocks overlap", () => {
-    const fourTracks: readonly Track[] = [
-      { category: "start", id: "start", label: "はじめに" },
-      { category: "society", id: "network", label: "人脈" },
-      { category: "society", id: "career", label: "キャリア" },
-      { category: "ability", id: "expertise", label: "技術" },
-      { category: "ability", id: "intellect", label: "教養" },
-    ];
-    const { edges, nodes } = crowded("career");
-    const { at, bends } = layoutOf(nodes, edges, fourTracks);
-    const row = { x: SEPARATION_BOX.width, y: 0 };
+  it("should move a comb and everything on it straight out from the hub until every box lies inside its sector when its angle is too narrow for it where it hangs", () => {
+    const layout = layoutGraph(
+      [
+        { ...node("r", "network", 1), branches: "wide-comb" },
+        ...leaves("r", 8).map((leaf) => node(leaf, "network", 2)),
+        node("e", "expertise", 1),
+        ...leaves("e", 12).map((leaf) => node(leaf, "expertise", 2)),
+      ],
+      [
+        ...leaves("r", 8).map((leaf) => lead("r", leaf)),
+        ...leaves("e", 12).map((leaf) => lead("e", leaf)),
+      ],
+      tracks,
+      categories
+    );
+    const network = layout.nodes.filter(
+      ({ node: laid }) => laid.track === "network"
+    );
+    const root = network.find(({ key }) => key === "r");
     expect({
-      apart: Math.round((at.get("q")?.y ?? 0) - (at.get("p")?.y ?? 0)),
-      p: bends("p"),
-      q: bends("q"),
-    }).toStrictEqual({
-      apart: 2 * SEPARATION_BOX.height,
-      p: [row, row],
-      q: [row, row],
-    });
+      outside: network
+        .filter(
+          (item) =>
+            !layout.sectors.some(
+              (sector) =>
+                sector.category === "society" &&
+                cornersOf(item).every((corner) => holds(sector, corner))
+            )
+        )
+        .map(({ key }) => key),
+      pushedOut: Math.round(root?.y ?? Number.NaN) < -RING_RADII[1],
+      straightUp: Math.round(root?.x ?? Number.NaN) + 0,
+    }).toStrictEqual({ outside: [], pushedOut: true, straightUp: 0 });
+  });
+
+  it("should keep a comb where it hangs when its track takes the whole ring", () => {
+    const nodes = [
+      comb("r", 1),
+      ...leaves("r", 4).map((leaf) => node(leaf, "network", 2)),
+    ];
+    const { at } = layoutOf(
+      nodes,
+      leaves("r", 4).map((leaf) => lead("r", leaf)),
+      [
+        { category: "start", id: "start", label: "はじめに" },
+        { category: "society", id: "network", label: "人脈" },
+      ]
+    );
+    expect({
+      x: Math.round(at.get("r")?.x ?? Number.NaN) + 0,
+      y: Math.round(at.get("r")?.y ?? Number.NaN),
+    }).toStrictEqual({ x: 0, y: -RING_RADII[1] });
   });
 });
 
@@ -1547,9 +1671,6 @@ describe("layoutGraph's category names", () => {
     ]);
   });
 });
-
-const leaves = (owner: string, count: number) =>
-  Array.from({ length: count }, (_, index) => `${owner}${index}`);
 
 describe("layoutGraph's comb order", () => {
   it("should part two overlapping combs side by side in their order around the hub when the one further round sits on an inner ring", () => {
