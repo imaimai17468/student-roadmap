@@ -6,18 +6,19 @@ export interface ChangeListeners {
 
 /**
  * Listeners for `useSyncExternalStore`, each told once per `notify` until it
- * unsubscribes, through an event named `name`.
+ * unsubscribes. Each set of listeners has an event target of its own, so the
+ * event's name tells nothing apart.
  */
-export const createChangeListeners = (name: string): ChangeListeners => {
+export const createChangeListeners = (): ChangeListeners => {
   const changes = new EventTarget();
   return {
     notify: () => {
-      changes.dispatchEvent(new Event(name));
+      changes.dispatchEvent(new Event("change"));
     },
     subscribe: (listener) => {
-      changes.addEventListener(name, listener);
+      changes.addEventListener("change", listener);
       return () => {
-        changes.removeEventListener(name, listener);
+        changes.removeEventListener("change", listener);
       };
     },
   };

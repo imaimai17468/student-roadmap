@@ -20,6 +20,27 @@
 }
 
 /*
+ * The box holding the map's SVG, scaled while a zoom is in progress so the
+ * browser scales the map it already drew instead of drawing it again. It is
+ * kept on a layer of its own, so that scaling it draws nothing. It scales
+ * around its centre, where the SVG's viewBox is centred. The scale is
+ * registered as not inherited, so changing it restyles the box alone rather
+ * than every element of the map inside it; a browser without `@property`
+ * inherits it and restyles them all, which is slower but draws the same.
+ */
+@property --map-box-scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+[data-map-box] {
+  transform: scale(var(--map-box-scale));
+  transform-origin: center;
+  will-change: transform;
+}
+
+/*
  * A drag past the map's edge, or on the tour's dimmed backdrop, neither
  * bounces the page nor pulls it down to reload; a panel scrolling its own
  * content keeps doing so.
@@ -50,12 +71,14 @@ html:has([data-map-canvas]) {
 /*
  * A line to an item that cannot be started yet is dashed and faded, as the
  * item's outline and label are. A completion that opens the item draws the
- * solid line growing over it.
+ * solid line growing over it. The fade is the stroke's own opacity: each
+ * element with an opacity of its own is one more layer the browser recomposes
+ * on every frame the map moves.
  */
 [data-map-edge][data-look="locked"] {
   stroke-dasharray: var(--edge-locked-dash);
   stroke-linecap: butt;
-  opacity: var(--edge-locked-opacity);
+  stroke-opacity: var(--edge-locked-opacity);
 }
 
 [data-map-node] {
@@ -105,15 +128,20 @@ html:has([data-map-canvas]) {
   stroke-width: 4.5;
 }
 
+/*
+ * Hidden by visibility rather than opacity, because each of the boxes holding
+ * an element with an opacity of its own would add a layer the browser
+ * recomposes on every frame the map moves.
+ */
 [data-map-part="focus"] {
   fill: none;
   stroke: var(--ring);
   stroke-width: 3;
-  opacity: 0;
+  visibility: hidden;
 }
 
 [data-map-node]:focus-visible [data-map-part="focus"] {
-  opacity: 1;
+  visibility: visible;
 }
 
 [data-map-part="label"] {

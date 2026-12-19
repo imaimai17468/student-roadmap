@@ -4,6 +4,7 @@ import {
   followPointers,
   IDLE_GESTURE,
   isDragging,
+  isPressed,
   pointerMoveOf,
   pressPointer,
   releasePointer,
@@ -42,6 +43,20 @@ describe(pressPointer, () => {
 describe(trackPointer, () => {
   it("should change nothing when the pointer is not pressed", () => {
     expect(trackPointer(IDLE_GESTURE, 1, { x: 5, y: 5 })).toBe(IDLE_GESTURE);
+  });
+});
+
+describe(isPressed, () => {
+  it.each([
+    ["no pointer is pressed when idle", IDLE_GESTURE, false],
+    ["a pressed pointer counts", pressPointer(IDLE_GESTURE, 1, origin), true],
+    [
+      "a pointer released again leaves none pressed",
+      releasePointer(pressPointer(IDLE_GESTURE, 1, origin), 1),
+      false,
+    ],
+  ])("%s", (_label, gesture, pressed) => {
+    expect(isPressed(gesture)).toBe(pressed);
   });
 });
 

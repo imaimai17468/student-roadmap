@@ -1,9 +1,15 @@
 import { ChevronRightIcon } from "lucide-react";
 import type { RefObject } from "react";
-import { useCallback, useLayoutEffect, useRef } from "react";
+import {
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useSyncExternalStore,
+} from "react";
 import { Button } from "@/shared/ui/button";
 import { TOUR_COPY } from "./tour.content.ts";
 import { cardPlacement } from "./tour.ts";
+import type { ViewStore } from "./view-store.ts";
 
 export interface MapTourProps {
   /** Where the step is in the tour, counted from 0. */
@@ -15,6 +21,8 @@ export interface MapTourProps {
   readonly onSkip: () => void;
   readonly stepCount: number;
   readonly text: string;
+  /** The map's view, whose every change moves the lit items. */
+  readonly viewStore: ViewStore;
 }
 
 // Opening the dialog focuses its first control, so focus is then moved on to
@@ -45,7 +53,15 @@ export const MapTour = ({
   onSkip,
   stepCount,
   text,
+  viewStore,
 }: MapTourProps) => {
+  // Drawn again whenever the view moves, so the effect below places the card
+  // beside the lit items on every frame of a glide.
+  useSyncExternalStore(
+    viewStore.subscribe,
+    viewStore.getSnapshot,
+    viewStore.getSnapshot
+  );
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const attachDialog = useCallback((element: HTMLDialogElement) => {
     dialogRef.current = element;

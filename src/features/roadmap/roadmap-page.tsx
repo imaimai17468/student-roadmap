@@ -67,6 +67,7 @@ import {
   tourFrame,
   tourTargetsOf,
 } from "./tour.ts";
+import { createViewStore } from "./view-store.ts";
 import type { View, ViewUpdate } from "./viewport.ts";
 import {
   applyKeyCommand,
@@ -117,6 +118,8 @@ const progressStore = createProgressStore(
 const serverProgress = () => EMPTY_PROGRESS;
 
 const tourSeenStore = createTourSeenStore(browserStorage);
+
+const viewStore = createViewStore(FIT_VIEW);
 
 // The server cannot tell whether this device has seen the tour, so its page
 // leaves the tour out and the browser opens it after hydration.
@@ -222,16 +225,11 @@ const useCelebration = () => {
  * item can move over several frames. `changeView` applies an input and stops a
  * glide still playing, so a drag or the wheel takes over from it. `glideTo`
  * moves from the view on screen now to the view `target` computes from it.
+ * The view is kept in `viewStore` rather than in this page's state, so a
+ * moving view draws the map again without drawing the page around it.
  */
 const useGlidingView = () => {
-  const [view, setView] = useState<View>(FIT_VIEW);
-  const shownView = useRef<View>(FIT_VIEW);
   const glideFrameId = useRef<number | undefined>(undefined);
-
-  const show = useCallback((next: View) => {
-    shownView.current = next;
-    setView(next);
-  }, []);
 
   const stopGlide = useCallback(() => {
     if (glideFrameId.current !== undefined) {
@@ -245,20 +243,20 @@ const useGlidingView = () => {
   const changeView = useCallback(
     (update: ViewUpdate) => {
       stopGlide();
-      show(update(shownView.current));
+      viewStore.show(update(viewStore.getSnapshot()));
     },
-    [show, stopGlide]
+    [stopGlide]
   );
 
   const glideTo = (target: ViewUpdate, anchor: Point) => {
     stopGlide();
-    const from = shownView.current;
+    const from = viewStore.getSnapshot();
     const to = target(from);
     glideFrameId.current = requestAnimationFrame((startedAt) => {
       const glide = { anchor, from, startedAt, to };
       const step = (now: number) => {
         const frame = glideFrame(glide, now);
-        show(frame.view);
+        viewStore.show(frame.view);
         glideFrameId.current = undefined;
         if (frame.kind === "moving") {
           glideFrameId.current = requestAnimationFrame(step);
@@ -268,7 +266,7 @@ const useGlidingView = () => {
     });
   };
 
-  return { changeView, glideTo, view };
+  return { changeView, glideTo };
 };
 
 /**
@@ -278,7 +276,7 @@ const useGlidingView = () => {
  * `beforeReplay` clears the map before it opens again.
  */
 const useMapTour = (
-  svgRef: RefObject<SVGSVGElement | null>,
+  mapRef: RefObject<HTMLDivElement | null>,
   moveView: (update: ViewUpdate, anchor: Point) => void,
   beforeReplay: () => void
 ) => {
@@ -292,7 +290,7 @@ const useMapTour = (
   const targets = tourTargetsOf(shown);
 
   const onStepShown = useEffectEvent((shownTargets: readonly string[]) => {
-    const element = svgRef.current;
+    const element = mapRef.current;
     if (element === null) {
       return;
     }
@@ -414,7 +412,7 @@ const usePageKeys = (
 };
 
 export const RoadmapPage = () => {
-  const { changeView, glideTo, view } = useGlidingView();
+  const { changeView, glideTo } = useGlidingView();
   const {
     celebration,
     drop: dropCelebration,
@@ -427,7 +425,7 @@ export const RoadmapPage = () => {
   const startButtonRef = useRef<HTMLButtonElement | null>(null);
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastInput = useRef<InputKind>("pointer");
-  const svgRef = useRef<SVGSVGElement | null>(null);
+  const mapRef = useRef<HTMLDivElement | null>(null);
   const tourHoleRef = useRef<SVGRectElement | null>(null);
   const progress = useSyncExternalStore(
     progressStore.subscribe,
@@ -456,7 +454,7 @@ export const RoadmapPage = () => {
 
   // Moves the view so the box sits beside the detail panel.
   const bringIntoView = (key: string, motion: Motion) => {
-    const element = svgRef.current;
+    const element = mapRef.current;
     const target = BOX_BY_KEY.get(key);
     if (element === null || target === undefined) {
       return;
@@ -605,7 +603,7 @@ export const RoadmapPage = () => {
     next: showNextTourStep,
     replay: replayTour,
     shown: shownTour,
-  } = useMapTour(svgRef, moveView, close);
+  } = useMapTour(mapRef, moveView, close);
 
   const recordInput = (input: InputKind) => {
     lastInput.current = input;
@@ -643,10 +641,10 @@ export const RoadmapPage = () => {
           progress={progress}
           selectedId={selectedId}
           selectedKey={selectedKeyOf(panel)}
-          svgRef={svgRef}
+          mapRef={mapRef}
           categories={CATEGORIES}
           tracks={TRACKS}
-          view={view}
+          viewStore={viewStore}
         />
       </div>
 
@@ -728,6 +726,7 @@ export const RoadmapPage = () => {
           onSkip={finishTour}
           stepCount={TOUR_STEPS.length}
           text={shownTour.step.text}
+          viewStore={viewStore}
         />
       )}
     </div>
