@@ -1,217 +1,307 @@
 import { describe, expect, it } from "vite-plus/test";
+import type { PlacedLabels, SectorToLabel } from "./category-label.ts";
 import {
   categoryLabelSizeAt,
   categoryLabelSizeOn,
+  labelHalfSize,
   placeCategoryLabels,
 } from "./category-label.ts";
-import type { CategorySector, Point } from "./graph.ts";
 import { CATEGORY_LABEL } from "./map.tuning.ts";
 import { FIT_VIEW, measuredScreenOf, UNMEASURED_SCREEN } from "./viewport.ts";
 
-/** Where every sector below leaves its name until a clear spot is found. */
-const OUTSIDE = { x: 0, y: -5000 };
-
-/** A sector from `from` to `to` around the hub, its name left outside it. */
+/** A sector from `from` to `to` around the hub whose tracks all end `outer` out. */
 const sectorOf = (
   from: number,
   to: number,
+  outer = 3000,
   label = "能力形成"
-): CategorySector => ({
+): SectorToLabel => ({
   category: "ability",
   from,
   inner: 160,
   label,
-  labelAt: OUTSIDE,
-  outer: 3000,
-  steps: [{ from, outer: 3000, to }],
+  outer,
+  steps: [{ from, outer, to }],
   to,
 });
+
+/**
+ * A quarter of the ring centred on the right of the hub, whose middle spots
+ * lie on the horizontal through the hub.
+ */
+const rightward = sectorOf(-Math.PI / 4, Math.PI / 4);
 
 /** A quarter of the ring centred straight up from the hub. */
 const upward = sectorOf((-3 * Math.PI) / 4, -Math.PI / 4);
 
-/**
- * A quarter of the ring centred on the right of the hub, whose middle spots
- * lie on the horizontal through the hub, so a box's distance from them is
- * exact.
- */
-const rightward = sectorOf(-Math.PI / 4, Math.PI / 4);
-
-/**
- * `rightward` with a five-character name, whose clear box is 896 graph units
- * wide, so a box's distance from its edge is exact too.
- */
-const rightwardFive = sectorOf(-Math.PI / 4, Math.PI / 4, "あいうえお");
-
-const rounded = (sectors: readonly CategorySector[]) =>
-  sectors.map(({ labelAt }) => ({
-    x: Math.round(labelAt.x) + 0,
-    y: Math.round(labelAt.y) + 0,
-  }));
+/** A quarter of the ring centred on the left of the hub. */
+const leftward = (outer: number): SectorToLabel => ({
+  ...sectorOf((3 * Math.PI) / 4, (5 * Math.PI) / 4, outer, "社会接続"),
+  category: "society",
+});
 
 const nothing = { boxes: [], lines: [] };
 
-/** A line no longer than a point, which blocks every spot whose clear box holds it. */
-const pointLine = (at: Point) => ({ from: at, to: at });
+/** Where each name sits, rounded, and the size the names share. */
+const placed = ({ sectors, size }: PlacedLabels) => ({
+  at: sectors.map(({ labelAt }) => ({
+    x: Math.round(labelAt.x) + 0,
+    y: Math.round(labelAt.y) + 0,
+  })),
+  size: Math.round(size * 1000) / 1000,
+});
+
+/** A column of boxes 60 graph units apart at `x`, reaching `reach` above and below the hub. */
+const columnAt = (x: number, reach: number) =>
+  Array.from({ length: Math.floor((2 * reach) / 60) + 1 }, (_, row) => ({
+    x,
+    y: -reach + 60 * row,
+  }));
+
+/**
+ * Rows of boxes 60 graph units apart across the map, `gap` apart from each
+ * other and one of them `offset` below the hub, so a name centred between two
+ * rows has room to be `gap` - 124 tall: the gap less a box's height and the
+ * clearance on either side.
+ */
+const rowsOf = (gap: number, offset: number) =>
+  Array.from({ length: 25 }, (_, row) => offset + (row - 12) * gap).flatMap(
+    (y) =>
+      Array.from({ length: 54 }, (_, column) => ({ x: -100 + 60 * column, y }))
+  );
+
+/** A line from `from` to `to`. */
+const lineOf = (
+  from: { x: number; y: number },
+  to: { x: number; y: number }
+) => ({
+  from,
+  to,
+});
 
 describe(placeCategoryLabels, () => {
-  it("should set the name on the sector's middle angle at the first ring where its clear box lies within the sector's angle when the angle is what holds it back", () => {
-    expect(rounded(placeCategoryLabels([upward], nothing))).toStrictEqual([
-      { x: 0, y: -480 },
-    ]);
-  });
-
-  it("should set the name at the first ring whose clear box keeps out of the square round the hub's ring when that square holds it back above the hub", () => {
-    expect(
-      rounded(placeCategoryLabels([sectorOf(-Math.PI, 0)], nothing))
-    ).toStrictEqual([{ x: 0, y: -280 }]);
-  });
-
-  it("should set the name at the first ring whose clear box keeps out of the square round the hub's ring when that square holds it back beside the hub", () => {
-    expect(
-      [rightward, rightwardFive].flatMap((sector) =>
-        rounded(placeCategoryLabels([sector], nothing))
-      )
-    ).toStrictEqual([
-      { x: 560, y: 0 },
-      { x: 640, y: 0 },
-    ]);
-  });
-
-  it("should set the name at the ring where its clear box just meets the square round the hub's ring when a ring falls there", () => {
-    // Fifteen characters take a clear box 2560 graph units wide, so its near
-    // edge meets the square on the ring 1280 out from the inner arc.
-    expect(
-      rounded(
-        placeCategoryLabels(
-          [
-            sectorOf(
-              -Math.PI / 4,
-              Math.PI / 4,
-              "あいうえおかきくけこさしすせそ"
-            ),
-          ],
-          nothing
-        )
-      )
-    ).toStrictEqual([{ x: 1440, y: 0 }]);
-  });
-
   it.each([
-    { box: { x: 640, y: 142 }, where: "just below it" },
-    { box: { x: 640, y: 150 }, where: "below it" },
-    { box: { x: 1186, y: 0 }, where: "just beyond it" },
-    { box: { x: 1240, y: 0 }, where: "beyond it" },
+    { at: { x: 1320, y: 0 }, sector: rightward, where: "on the right" },
+    { at: { x: 0, y: -1320 }, sector: upward, where: "above" },
   ])(
-    "should keep the name at its first spot when a box stands $where, outside its clear box",
-    ({ box }) => {
-      expect(
-        rounded(
-          placeCategoryLabels([rightwardFive], { boxes: [box], lines: [] })
-        )
-      ).toStrictEqual([{ x: 640, y: 0 }]);
+    "should draw the name at its largest at the first ring out from the hub with room for it when only the hub's ring and the sector's angle hold it back $where",
+    ({ at, sector }) => {
+      // The clear box of a four-character name at 480 is 2061 wide and 544
+      // tall, so it keeps out of the sector's quarter angle from 1303 out.
+      expect(placed(placeCategoryLabels([sector], nothing))).toStrictEqual({
+        at: [at],
+        size: CATEGORY_LABEL.largest,
+      });
     }
   );
 
-  it.each([
-    { box: { x: 640, y: 130 }, to: { x: 639, y: -30 }, where: "below" },
-    { box: { x: 640, y: -130 }, to: { x: 639, y: 30 }, where: "above" },
-    { box: { x: 1140, y: 0 }, to: { x: 747, y: -142 }, where: "beyond" },
-  ])(
-    "should move the name off its first spot when a box stands $where it, inside its clear box",
-    ({ box, to }) => {
-      expect(
-        rounded(
-          placeCategoryLabels([rightwardFive], { boxes: [box], lines: [] })
-        )
-      ).toStrictEqual([to]);
-    }
-  );
-
-  it("should move the name two steps round to the side tried first when a line blocks the middle and one step either side", () => {
+  it("should draw the name as large as the room between the hub's ring and a column of boxes beyond it when nothing past the column holds the name", () => {
+    // On the ring 680 out, the clear box reaches the square round the hub's
+    // ring at (680 - 160 - 32) * 2 / 4.16, before the column 1300 out.
     expect(
-      rounded(
-        placeCategoryLabels([rightward], {
-          boxes: [],
-          lines: [pointLine({ x: 923, y: 0 })],
+      placed(
+        placeCategoryLabels([sectorOf(-Math.PI / 4, Math.PI / 4, 1400)], {
+          boxes: columnAt(1300, 1410),
+          lines: [],
         })
       )
-    ).toStrictEqual([{ x: 558, y: -53 }]);
+    ).toStrictEqual({ at: [{ x: 680, y: 0 }], size: 234.615 });
   });
 
-  it("should move the name one step round to the side tried second when a line blocks the middle and one step to the side tried first", () => {
+  it("should keep the first of two spots with the same room when a box on the middle angle sends the name to either side", () => {
     expect(
-      rounded(
+      placed(
         placeCategoryLabels([rightward], {
-          boxes: [],
-          lines: [pointLine({ x: 923, y: -100 })],
+          boxes: [{ x: 1320, y: 0 }],
+          lines: [],
         })
       )
-    ).toStrictEqual([{ x: 559, y: 26 }]);
+    ).toStrictEqual({
+      at: [{ x: 1648, y: -328 }],
+      size: CATEGORY_LABEL.largest,
+    });
   });
 
-  it("should keep the name at its first spot when its farthest corners just reach the outer edge of the sector's shortest track", () => {
-    const sector = {
-      ...rightwardFive,
-      steps: [
-        { from: -Math.PI / 4, outer: Math.hypot(640 + 448, 112), to: 0 },
-        { from: 0, outer: 3000, to: Math.PI / 4 },
-      ],
-    } satisfies CategorySector;
-    expect(rounded(placeCategoryLabels([sector], nothing))).toStrictEqual([
-      { x: 640, y: 0 },
-    ]);
-  });
-
-  it("should leave the name where it was when its clear box would reach past the outer edge of the sector's shortest track at every spot", () => {
-    const sector = {
-      ...rightwardFive,
-      steps: [
-        { from: -Math.PI / 4, outer: 1000, to: 0 },
-        { from: 0, outer: 3000, to: Math.PI / 4 },
-      ],
-    } satisfies CategorySector;
-    expect(rounded(placeCategoryLabels([sector], nothing))).toStrictEqual([
-      OUTSIDE,
-    ]);
-  });
-
-  it("should set each name clear of every name placed before it when three sectors offer the same spot", () => {
+  it("should draw the name as large as the rows of boxes above and below it leave room for when they hold it back", () => {
     expect(
-      rounded(
+      placed(
+        placeCategoryLabels([rightward], { boxes: rowsOf(324, 162), lines: [] })
+      )
+    ).toStrictEqual({ at: [{ x: 640, y: 0 }], size: 200 });
+  });
+
+  it("should take a spot whose room is just the smallest size when no spot has more", () => {
+    expect(
+      placed(
+        placeCategoryLabels([rightward], { boxes: rowsOf(284, 142), lines: [] })
+      )
+    ).toStrictEqual({
+      at: [{ x: 560, y: 0 }],
+      size: CATEGORY_LABEL.smallest,
+    });
+  });
+
+  it("should set the name outside its sector when boxes leave no spot room for even the smallest size", () => {
+    expect(
+      placed(
+        placeCategoryLabels([rightward], { boxes: rowsOf(200, 100), lines: [] })
+      )
+    ).toStrictEqual({
+      at: [{ x: 3000 + CATEGORY_LABEL.offset + 998, y: 0 }],
+      size: CATEGORY_LABEL.largest,
+    });
+  });
+
+  it("should keep a spot when the far corners of its clear box just reach the outer edge of the sector's shortest track", () => {
+    const half = labelHalfSize("能力形成", 200);
+    const outer = Math.hypot(
+      640 + (half.width + CATEGORY_LABEL.clearance),
+      half.height + CATEGORY_LABEL.clearance
+    );
+    expect(
+      placed(
+        placeCategoryLabels([sectorOf(-Math.PI / 4, Math.PI / 4, outer)], {
+          boxes: rowsOf(324, 162),
+          lines: [],
+        })
+      )
+    ).toStrictEqual({ at: [{ x: 640, y: 0 }], size: 200 });
+  });
+
+  it("should set the name further out when the sector's angle is too narrow for it near the hub", () => {
+    expect(
+      placed(
+        placeCategoryLabels([sectorOf(-Math.PI / 18, Math.PI / 18)], nothing)
+      )
+    ).toStrictEqual({ at: [{ x: 2120, y: 0 }], size: 387.428 });
+  });
+
+  // Where a line or the sector's edge limits the room, the size below is where
+  // `sizeHalvings` halvings of the range above the best room so far stop.
+  it("should draw the name as large as a line beyond it leaves room for when the line holds it back", () => {
+    expect(
+      placed(
+        placeCategoryLabels([sectorOf(-Math.PI / 4, Math.PI / 4, 1400)], {
+          boxes: [],
+          lines: [lineOf({ x: 1100, y: -1400 }, { x: 1100, y: 1400 })],
+        })
+      )
+    ).toStrictEqual({ at: [{ x: 640, y: -25 }], size: 205.991 });
+  });
+
+  it("should set the name far round to the side when a line up the sector's middle holds it away from the middle", () => {
+    expect(
+      placed(
+        placeCategoryLabels([sectorOf(-Math.PI, 0, 1500)], {
+          boxes: [],
+          lines: [lineOf({ x: 0, y: 0 }, { x: 0, y: -5000 })],
+        })
+      )
+    ).toStrictEqual({ at: [{ x: -713, y: -363 }], size: 312.484 });
+  });
+
+  it("should keep the name out of the gap of a sector wider than half a turn when the most room lies across that gap", () => {
+    const gap = (8 * Math.PI) / 180;
+    // Boxes everywhere but a band above the hub, 1800 wide and centred on
+    // the gap straight up.
+    const boxes = Array.from({ length: 54 * 54 }, (_, index) => ({
+      x: -1600 + 60 * (index % 54),
+      y: -1600 + 60 * Math.floor(index / 54),
+    })).filter(({ x, y }) => y > -300 || Math.abs(x) > 900);
+    expect(
+      placed(
         placeCategoryLabels(
-          [
-            upward,
-            { ...upward, category: "society", label: "社会接続" },
-            { ...upward, category: "self", label: "自己形成" },
-          ],
+          [sectorOf(-Math.PI / 2 + gap / 2, (3 * Math.PI) / 2 - gap / 2, 1500)],
+          { boxes, lines: [] }
+        )
+      )
+    ).toStrictEqual({ at: [{ x: -455, y: -558 }], size: 170.644 });
+  });
+
+  it("should set the name outside its sector when a line cuts off every spot with room for it", () => {
+    expect(
+      placed(
+        placeCategoryLabels([sectorOf(-Math.PI / 4, Math.PI / 4, 1000)], {
+          boxes: [],
+          lines: [lineOf({ x: 500, y: -1000 }, { x: 500, y: 1000 })],
+        })
+      )
+    ).toStrictEqual({
+      at: [{ x: 1000 + CATEGORY_LABEL.offset + 998, y: 0 }],
+      size: CATEGORY_LABEL.largest,
+    });
+  });
+
+  it("should set the name near the hub, at the room the hub's ring leaves there, when the shortest track ends too close for the name further out", () => {
+    expect(
+      placed(
+        placeCategoryLabels(
+          [sectorOf(-Math.PI / 4, Math.PI / 4, 1000)],
           nothing
         )
       )
-    ).toStrictEqual([
-      { x: 0, y: -480 },
-      { x: 0, y: -720 },
-      { x: 0, y: -960 },
-    ]);
+    ).toStrictEqual({ at: [{ x: 560, y: 0 }], size: 176.923 });
+  });
+
+  it("should draw every name at the room of the tightest spot and set each at its own spot when the sectors have different room", () => {
+    expect(
+      placed(placeCategoryLabels([rightward, leftward(1000)], nothing))
+    ).toStrictEqual({
+      at: [
+        { x: 1320, y: 0 },
+        { x: -560, y: 0 },
+      ],
+      size: 176.923,
+    });
+  });
+
+  it("should set the name outside its sector, at its largest, when no spot inside holds even the smallest size", () => {
+    // The name's half width at 480 is 998, set beyond the outer edge by the
+    // offset.
+    expect(
+      placed(
+        placeCategoryLabels([sectorOf(-Math.PI / 4, Math.PI / 4, 600)], nothing)
+      )
+    ).toStrictEqual({
+      at: [{ x: 600 + CATEGORY_LABEL.offset + 998, y: 0 }],
+      size: CATEGORY_LABEL.largest,
+    });
+  });
+
+  it("should set the name outside its sector at the size the other names share when only its sector has no spot", () => {
+    expect(
+      placed(
+        placeCategoryLabels(
+          [sectorOf(-Math.PI / 4, Math.PI / 4, 600), leftward(1000)],
+          nothing
+        )
+      )
+    ).toStrictEqual({
+      at: [
+        { x: 996, y: 0 },
+        { x: -560, y: 0 },
+      ],
+      size: 176.923,
+    });
   });
 });
 
 describe(categoryLabelSizeAt, () => {
   it("should keep the name at its screen size when the view is zoomed in", () => {
-    expect(categoryLabelSizeAt(0.5)).toBe(CATEGORY_LABEL.screenSize * 0.5);
+    expect(categoryLabelSizeAt(0.5, 300)).toBe(CATEGORY_LABEL.screenSize * 0.5);
   });
 
   it("should hold the name at the size the layout keeps room for when the view is zoomed far out", () => {
-    expect(categoryLabelSizeAt(100)).toBe(CATEGORY_LABEL.fontSize);
+    expect(categoryLabelSizeAt(100, 300)).toBe(300);
   });
 });
 
 describe(categoryLabelSizeOn, () => {
   const viewBox = { height: 1000, width: 2000, x: -1000, y: -500 };
 
-  it("should draw the name at its largest when the screen is not measured yet", () => {
-    expect(categoryLabelSizeOn(UNMEASURED_SCREEN, FIT_VIEW, viewBox)).toBe(
-      CATEGORY_LABEL.fontSize
+  it("should draw the name at the size the layout keeps room for when the screen is not measured yet", () => {
+    expect(categoryLabelSizeOn(UNMEASURED_SCREEN, FIT_VIEW, viewBox, 300)).toBe(
+      300
     );
   });
 
@@ -220,7 +310,8 @@ describe(categoryLabelSizeOn, () => {
       categoryLabelSizeOn(
         measuredScreenOf({ height: 500, width: 1000 }),
         { scale: 4, x: 0, y: 0 },
-        viewBox
+        viewBox,
+        300
       )
     ).toBe(CATEGORY_LABEL.screenSize / 2);
   });

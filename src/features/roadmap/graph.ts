@@ -1,4 +1,5 @@
 import { Array, Option, Record } from "effect";
+import type { SectorToLabel } from "./category-label.ts";
 import { labelHalfSize, placeCategoryLabels } from "./category-label.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
 import { combOf } from "./comb.ts";
@@ -8,7 +9,6 @@ import {
   BOUNDS_PADDING,
   ARC_SAMPLES,
   CATEGORY_GAP,
-  CATEGORY_LABEL,
   COMB_GROUP_GAP,
   COMB_UPRIGHT,
   LABEL_HALF_WIDTH,
@@ -205,8 +205,8 @@ export interface Bounds {
 /**
  * The ring segment behind one category's tracks, from `inner` to `outer` and
  * clockwise from the angle `from` to `to` in radians, with the category's
- * name written at `labelAt`: inside it near the hub where a clear spot holds
- * the name, and else outside it at its middle angle.
+ * name written at `labelAt`: inside it at the clear spot with the most room
+ * for the name, and else outside it at its middle angle.
  */
 export interface CategorySector {
   readonly category: CategoryId;
@@ -234,6 +234,8 @@ export interface SectorStep extends Span {
 
 export interface GraphLayout {
   readonly bounds: Bounds;
+  /** The size, in graph units, every category's name is drawn at at most. */
+  readonly categoryLabelSize: number;
   readonly edges: readonly PlacedEdge[];
   readonly nodes: readonly PlacedNode[];
   readonly sectors: readonly CategorySector[];
@@ -776,7 +778,7 @@ const sectorsOf = (
   spans: readonly TrackSpan[],
   placed: readonly PlacedNode[],
   categories: readonly Category[]
-): readonly CategorySector[] =>
+): readonly SectorToLabel[] =>
   categories.flatMap((category) => {
     const own = spans.filter((span) => span.track.category === category.id);
     return Option.toArray(
@@ -785,13 +787,7 @@ const sectorsOf = (
         last: Array.last(own),
         outer: reachOver(placed, own),
       })
-    ).map(({ first, last, outer }): CategorySector => {
-      const middle = (first.from + last.to) / 2;
-      const half = labelHalfSize(category.label);
-      // How far the label's box reaches back towards the hub from its centre.
-      const reach =
-        half.width * Math.abs(Math.cos(middle)) +
-        half.height * Math.abs(Math.sin(middle));
+    ).map(({ first, last, outer }): SectorToLabel => {
       const stepOf = (span: TrackSpan): SectorStep => ({
         from: span.from,
         outer: Option.getOrElse(
@@ -808,7 +804,6 @@ const sectorsOf = (
         from: first.from,
         inner: SECTOR_RADII.inner,
         label: category.label,
-        labelAt: pointAt(outer + CATEGORY_LABEL.offset + reach, middle),
         outer,
         steps: [stepOf(first), ...own.slice(1).map(stepOf)],
         to: last.to,
@@ -823,7 +818,10 @@ interface Extent extends Point {
 }
 
 /** The extents a sector adds: points along its outer arc, and its label's box. */
-const sectorExtents = (sector: CategorySector): readonly Extent[] => [
+const sectorExtents = (
+  sector: CategorySector,
+  labelSize: number
+): readonly Extent[] => [
   ...sector.steps.flatMap((part) =>
     Array.makeBy(ARC_SAMPLES + 1, (step) => ({
       halfHeight: 0,
@@ -835,8 +833,8 @@ const sectorExtents = (sector: CategorySector): readonly Extent[] => [
     }))
   ),
   {
-    halfHeight: labelHalfSize(sector.label).height,
-    halfWidth: labelHalfSize(sector.label).width,
+    halfHeight: labelHalfSize(sector.label, labelSize).height,
+    halfWidth: labelHalfSize(sector.label, labelSize).width,
     ...sector.labelAt,
   },
 ];
@@ -1154,7 +1152,7 @@ export const layoutGraph = (
     SEPARATION_ROUNDS
   );
   const strokes = [...trunksOf(places), ...linesOf(edges, places, separated)];
-  const sectors = placeCategoryLabels(
+  const labels = placeCategoryLabels(
     sectorsOf(spans, unseparated, categories),
     {
       boxes: separated,
@@ -1168,7 +1166,11 @@ export const layoutGraph = (
     y,
   }));
   return {
-    bounds: boundsOf([...nodeExtents, ...sectors.flatMap(sectorExtents)]),
+    bounds: boundsOf([
+      ...nodeExtents,
+      ...labels.sectors.flatMap((sector) => sectorExtents(sector, labels.size)),
+    ]),
+    categoryLabelSize: labels.size,
     edges: strokes.map(({ edge }) => edge),
     nodes: separated.map(
       ({ key, node, parentId, track, x, y }): PlacedNode => ({
@@ -1180,7 +1182,7 @@ export const layoutGraph = (
         y,
       })
     ),
-    sectors,
+    sectors: labels.sectors,
   };
 };
 

@@ -38,6 +38,7 @@ import {
   SEPARATION_BOX,
 } from "./map.tuning.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
+import { FIT_VIEW, graphUnitsPerPixel } from "./viewport.ts";
 
 const node = (
   id: string,
@@ -194,13 +195,11 @@ const overlappingPairs = (points: readonly Point[]) =>
       .map((right) => [left, right])
   );
 
-/** The box a category's name keeps clear at its largest: its own and the clearance round it. */
-const clearBoxOf = (label: string) => ({
-  height: CATEGORY_LABEL.fontSize + 2 * CATEGORY_LABEL.clearance,
+/** The box a category's name of `size` keeps clear: its own and the clearance round it. */
+const clearBoxOf = (label: string, size: number) => ({
+  height: size + 2 * CATEGORY_LABEL.clearance,
   width:
-    label.length *
-      CATEGORY_LABEL.fontSize *
-      (1 + CATEGORY_LABEL.letterSpacing) +
+    label.length * size * (1 + CATEGORY_LABEL.letterSpacing) +
     2 * CATEGORY_LABEL.clearance,
 });
 
@@ -534,23 +533,27 @@ describe(layoutGraph, () => {
     });
   });
 
-  it("should set a category's name on its sector's middle angle at the first ring out from the hub where it clears the hub's ring when nothing else stands near the hub", () => {
-    const { sectors } = layoutGraph(
-      [node("b", "network", 3)],
+  it("should draw a category's name at its largest on its sector's middle angle at the first ring out from the hub with room for it when the only box stands far out", () => {
+    const { categoryLabelSize, sectors } = layoutGraph(
+      [node("b", "network", 5)],
       [],
       tracks,
       categories
     );
-    const reach = CATEGORY_LABEL.fontSize / 2 + CATEGORY_LABEL.clearance;
+    const reach = CATEGORY_LABEL.largest / 2 + CATEGORY_LABEL.clearance;
     const ring =
       SECTOR_RADII.inner +
       Math.ceil(reach / CATEGORY_LABEL.ringStep) * CATEGORY_LABEL.ringStep;
-    expect(
-      sectors.map(({ labelAt }) => ({
+    expect({
+      at: sectors.map(({ labelAt }) => ({
         x: Math.round(labelAt.x) + 0,
         y: Math.round(labelAt.y),
-      }))
-    ).toStrictEqual([{ x: 0, y: -ring }]);
+      })),
+      size: categoryLabelSize,
+    }).toStrictEqual({
+      at: [{ x: 0, y: -ring }],
+      size: CATEGORY_LABEL.largest,
+    });
   });
 
   it("should give each category a sector of its own tracks, parted from the next by the gap, when its tracks hold nodes", () => {
@@ -710,7 +713,7 @@ describe("layoutGraph's sectors", () => {
     const labelY = -(
       outer +
       CATEGORY_LABEL.offset +
-      CATEGORY_LABEL.fontSize / 2
+      CATEGORY_LABEL.largest / 2
     );
     expect({
       labelAt: sectors.map(({ labelAt }) => ({
@@ -720,7 +723,7 @@ describe("layoutGraph's sectors", () => {
       top: Math.round(bounds.y),
     }).toStrictEqual({
       labelAt: [{ x: 0, y: Math.round(labelY) }],
-      top: Math.round(labelY - CATEGORY_LABEL.fontSize / 2 - 40),
+      top: Math.round(labelY - CATEGORY_LABEL.largest / 2 - 40),
     });
   });
 });
@@ -1704,7 +1707,7 @@ describe("layoutGraph's category names", () => {
     const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
     expect(
       layout.sectors.flatMap((sector) => {
-        const size = clearBoxOf(sector.label);
+        const size = clearBoxOf(sector.label, layout.categoryLabelSize);
         const at = sector.labelAt;
         const nearestToHub = Math.hypot(
           Math.max(Math.abs(at.x) - size.width / 2, 0),
@@ -1727,12 +1730,33 @@ describe("layoutGraph's category names", () => {
             .filter(
               (other) =>
                 other !== sector &&
-                boxesMeet(at, size, other.labelAt, clearBoxOf(other.label))
+                boxesMeet(
+                  at,
+                  size,
+                  other.labelAt,
+                  clearBoxOf(other.label, layout.categoryLabelSize)
+                )
             )
             .map((other) => `${sector.category} on ${other.category}`),
         ];
       })
     ).toStrictEqual([]);
+  });
+
+  it("should draw the names at no less than 14 CSS pixels, rounded, in the whole map's view on a phone's screen 390 pixels wide when the real roadmap is laid out", () => {
+    const { bounds, categoryLabelSize } = layoutGraph(
+      NODES,
+      EDGES,
+      TRACKS,
+      CATEGORIES
+    );
+    const unitsPerPixel = graphUnitsPerPixel(FIT_VIEW, bounds, {
+      height: 844,
+      width: 390,
+    });
+    expect(
+      Math.round(categoryLabelSize / unitsPerPixel)
+    ).toBeGreaterThanOrEqual(14);
   });
 
   it("should set a category's name beside a sector centred on the right, clear of it by the name's own width, when one category takes the whole ring", () => {
@@ -1748,7 +1772,7 @@ describe("layoutGraph's category names", () => {
     );
     const outer = RING_RADII[1] + SECTOR_RADII.beyondOutermost;
     const halfWidth =
-      (4 * CATEGORY_LABEL.fontSize * (1 + CATEGORY_LABEL.letterSpacing)) / 2;
+      (4 * CATEGORY_LABEL.largest * (1 + CATEGORY_LABEL.letterSpacing)) / 2;
     expect(
       sectors.map(({ labelAt }) => ({
         x: Math.round(labelAt.x),

@@ -89,3 +89,13 @@ export const crossesBox = (
       )
   );
 };
+
+/** The lines among `lines` that pass through a box of `size` centred on `centre`, its edge included. */
+export const filterLinesCrossing = <
+  Line extends { readonly from: Point; readonly to: Point },
+>(
+  lines: readonly Line[],
+  centre: Point,
+  size: BoxSize
+): readonly Line[] =>
+  lines.filter((line) => crossesBox(line.from, line.to, centre, size));
