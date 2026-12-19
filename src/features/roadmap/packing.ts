@@ -254,37 +254,42 @@ export const pullsOf = (
       (step) =>
         block.least + ((outer - block.least) * step) / style.search.steps
     );
-    /** The least clear distance at `turn` between `below` and `clear`, which is clear, after `rounds` halvings. */
+    /** Whether the block, turned by `turn` and `radius` from the hub, is clear and brings its furthest box nearer than `bound`. */
+    const isSpot = (radius: number, turn: number, bound: number) =>
+      furthestOf(block, byAt(radius, turn)) < bound && clearAt(radius, turn);
+    /** The least distance at `turn` between `below` and `spot`, which is a spot, after `rounds` halvings. */
     const refined = (
       turn: number,
+      bound: number,
       below: number,
-      clear: number,
+      spot: number,
       rounds: number
     ): number => {
       if (rounds < 1) {
-        return clear;
+        return spot;
       }
-      const middle = (below + clear) / 2;
-      if (clearAt(middle, turn)) {
-        return refined(turn, below, middle, rounds - 1);
+      const middle = (below + spot) / 2;
+      if (isSpot(middle, turn, bound)) {
+        return refined(turn, bound, below, middle, rounds - 1);
       }
-      return refined(turn, middle, clear, rounds - 1);
+      return refined(turn, bound, middle, spot, rounds - 1);
     };
     /**
-     * The clear spot at `turn` nearest the hub, among the steps that bring
-     * the furthest box nearer than `bound`, refined between the first clear
-     * step and the one before it.
+     * The spot at `turn` nearest the hub, among the steps that bring the
+     * furthest box nearer than `bound`, refined between the first such step
+     * and the one before it.
      */
     const spotAt = (turn: number, bound: number): Option.Option<Point> =>
       Option.map(
         Array.findFirst(
           Array.zip([block.least, ...radii], radii),
-          ([, radius]) =>
-            furthestOf(block, byAt(radius, turn)) < bound &&
-            clearAt(radius, turn)
+          ([, radius]) => isSpot(radius, turn, bound)
         ),
         ([below, radius]) =>
-          byAt(refined(turn, below, radius, style.search.refinements), turn)
+          byAt(
+            refined(turn, bound, below, radius, style.search.refinements),
+            turn
+          )
       );
     if (!isClear(index, body, now, offsets)) {
       return now;

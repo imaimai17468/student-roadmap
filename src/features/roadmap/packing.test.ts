@@ -416,4 +416,20 @@ describe(pullsOf, () => {
       )
     ).toStrictEqual({ x: -80, y: 0 });
   });
+
+  it("should stop a block where its furthest box still comes in by more than a row when moving further in would push that box out", () => {
+    // The box at 50 lies on the far side of the hub, so it moves away as the
+    // block moves in. The furthest box starts 200 out, and only spots that
+    // bring it within 190 count.
+    const block: PackBlock = {
+      ...single("a", { x: 0, y: -200 }, 0),
+      boxes: [
+        { id: "a", x: 0, y: -200 },
+        { id: "b", x: 0, y: 50 },
+      ],
+    };
+    const [move] = pullsOf([block], [], style);
+    const furthest = Math.max(200 - (move?.y ?? 0), 50 + (move?.y ?? 0));
+    expect(furthest).toBeLessThan(190);
+  });
 });
