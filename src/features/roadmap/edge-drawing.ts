@@ -1,15 +1,26 @@
 import { Option } from "effect";
-import { EDGE_LOCKED, EDGE_MIN_PIXELS, EDGE_WIDTH } from "./edge.tuning.ts";
+import {
+  EDGE_FILTER_MAX_DEVICE_PIXELS,
+  EDGE_LOCKED,
+  EDGE_MIN_PIXELS,
+  EDGE_WIDTH,
+} from "./edge.tuning.ts";
 import type { Bounds } from "./graph.ts";
-import type { MeasuredScreen, View } from "./viewport.ts";
-import { graphUnitsPerPixel, visibleGraphArea } from "./viewport.ts";
+import { MAP_OVERSCAN } from "./map.tuning.ts";
+import type { MeasuredScreen, Size, View } from "./viewport.ts";
+import {
+  graphUnitsPerPixel,
+  grownAround,
+  visibleGraphArea,
+} from "./viewport.ts";
 
 /**
  * The area the lines' ink filter is computed over. Until the map's box on
  * screen is measured it is the lines' own box with a margin. Once it is, it is
- * the part of the graph on screen: WebKit draws nothing for a filter whose
- * area in device pixels is too large, and the lines' own box, zoomed in to a
- * readable size on a phone, is far larger than the screen.
+ * the part of the graph on screen and as much of the overscan around it as
+ * WebKit still filters: WebKit draws nothing for a filter whose area in device
+ * pixels is too large, and the lines' own box, zoomed in to a readable size on
+ * a phone, is far larger than the screen.
  */
 export type EdgeFilterRegion =
   | {
@@ -60,28 +71,80 @@ export const edgeSizeAt = (unitsPerPixel: number): EdgeSize => ({
   width: Math.max(EDGE_WIDTH.line, EDGE_MIN_PIXELS.line * unitsPerPixel),
 });
 
-/** How the map draws its lines under `view`: the filter's area and the lines' sizes. */
+/**
+ * How the map draws its lines under `view`: the filter's area, the lines'
+ * sizes, and `plainMargin`, the SVG path of the band from the filter's area
+ * out to the edge of the SVG's overscan, where the lines are drawn again
+ * without the filter. The band is off screen at rest and comes into view only
+ * while a pan or a zoom out moves the drawing before it is drawn again. The
+ * path is empty, so the band holds no line, while the screen is not measured.
+ */
 export interface EdgeDrawing {
+  readonly plainMargin: string;
   readonly region: EdgeFilterRegion;
   readonly size: EdgeSize;
 }
 
+/** A rectangle as an SVG path, which a second one inside it cuts a hole in under the even-odd rule. */
+const rectPathOf = ({ height, width, x, y }: Bounds): string =>
+  `M${x} ${y}h${width}v${height}h${-width}Z`;
+
 /**
- * How the lines are drawn under `view` on `screen`, the map's box on screen,
- * or at their sizes in graph units while that box is not measured yet.
+ * How many times the drawn screen's width and height the filter's area spans
+ * on `screen` at `pixelRatio` device pixels to a CSS pixel, while the box
+ * holding the drawing is scaled by `boxScale`. At rest it reaches as far into
+ * the overscan as WebKit still draws the filter, and never less than the
+ * screen itself, so the lines look the same at rest on every screen. WebKit
+ * draws a box scaled up at the larger size, which multiplies the filter's
+ * device pixels, so while the box is scaled up the reach shrinks by the
+ * scale, rounded up to a power of two so that it changes, and the lines are
+ * drawn again, only each time the zoom in doubles. It never shrinks below the
+ * part of the drawing on screen, which WebKit can always filter where it can
+ * filter the screen.
+ */
+export const filterReachOf = (
+  screen: Size,
+  pixelRatio: number,
+  boxScale: number
+): number => {
+  const devicePixels = screen.width * screen.height * pixelRatio ** 2;
+  const reach = Math.sqrt(EDGE_FILTER_MAX_DEVICE_PIXELS / devicePixels);
+  const enlargement = Math.max(1, 2 ** Math.ceil(Math.log2(boxScale)));
+  const onScreen = 1 / Math.max(1, boxScale);
+  return Math.max(
+    Math.min(MAP_OVERSCAN, Math.max(1, reach)) / enlargement,
+    onScreen
+  );
+};
+
+/**
+ * How the lines are drawn under `view` on `screen`, the map's box on screen
+ * at `pixelRatio`, with the box holding the drawing scaled by `boxScale`, or
+ * at their sizes in graph units while that box is not measured yet.
  */
 export const edgeDrawingOf = (
   view: View,
   viewBox: Bounds,
-  screen: MeasuredScreen
+  screen: MeasuredScreen,
+  pixelRatio: number,
+  boxScale: number
 ): EdgeDrawing =>
   Option.match(screen, {
-    onNone: () => ({ region: LINES_REGION, size: GRAPH_EDGE_SIZE }),
-    onSome: (measured) => ({
-      region: {
-        filterUnits: "userSpaceOnUse",
-        ...visibleGraphArea(view, viewBox, measured),
-      },
-      size: edgeSizeAt(graphUnitsPerPixel(view, viewBox, measured)),
+    onNone: () => ({
+      plainMargin: "",
+      region: LINES_REGION,
+      size: GRAPH_EDGE_SIZE,
     }),
+    onSome: (measured) => {
+      const onScreen = visibleGraphArea(view, viewBox, measured);
+      const filtered = grownAround(
+        onScreen,
+        filterReachOf(measured, pixelRatio, boxScale)
+      );
+      return {
+        plainMargin: `${rectPathOf(grownAround(onScreen, MAP_OVERSCAN))}${rectPathOf(filtered)}`,
+        region: { filterUnits: "userSpaceOnUse", ...filtered },
+        size: edgeSizeAt(graphUnitsPerPixel(view, viewBox, measured)),
+      };
+    },
   });

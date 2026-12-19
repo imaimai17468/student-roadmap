@@ -17,6 +17,7 @@ import {
   focusView,
   frameView,
   graphUnitsPerPixel,
+  grownAround,
   initialView,
   keyCommand,
   panBy,
@@ -386,5 +387,13 @@ describe(visibleGraphArea, () => {
         width: 2000,
       })
     ).toStrictEqual({ height: 500, width: 1000, x: -500, y: -250 });
+  });
+});
+
+describe(grownAround, () => {
+  it("should keep the centre when the bounds grow by a factor in width and height", () => {
+    expect(
+      grownAround({ height: 20, width: 40, x: 10, y: -10 }, 3)
+    ).toStrictEqual({ height: 60, width: 120, x: -30, y: -30 });
   });
 });

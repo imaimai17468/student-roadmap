@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import type { SettleTimer } from "./scale-settle.ts";
-import { watchScaleSettle } from "./scale-settle.ts";
+import type { SettleTimer } from "./view-settle.ts";
+import { watchViewSettle } from "./view-settle.ts";
 import { createViewStore } from "./view-store.ts";
+import type { View } from "./viewport.ts";
 
 const DELAY_MS = 150;
 
@@ -37,9 +38,9 @@ const manualTimer = () => {
 const watch = () => {
   const store = createViewStore({ scale: 1, x: 0, y: 0 });
   const { elapse, timer, waits } = manualTimer();
-  const onSettle = vi.fn<(scale: number) => void>();
+  const onSettle = vi.fn<(view: View) => void>();
   const pointer = { isDown: false };
-  const stop = watchScaleSettle(
+  const stop = watchViewSettle(
     store,
     onSettle,
     timer,
@@ -49,79 +50,80 @@ const watch = () => {
   return { elapse, onSettle, pointer, stop, store, waits };
 };
 
-describe(watchScaleSettle, () => {
-  it("should call back with the new scale when the scale stayed the same for the delay after changing", () => {
+const ZOOMED = { scale: 2, x: 0, y: 0 };
+const PANNED = { scale: 1, x: 40, y: -20 };
+
+describe(watchViewSettle, () => {
+  it("should call back with the new view when the view stayed the same for the delay after changing", () => {
     const { elapse, onSettle, store } = watch();
-    store.show({ scale: 2, x: 0, y: 0 });
+    store.show(ZOOMED);
     elapse(DELAY_MS);
-    expect(onSettle.mock.calls).toStrictEqual([[2]]);
+    expect(onSettle.mock.calls).toStrictEqual([[ZOOMED]]);
   });
 
-  it("should not call back when less than the delay passed since the scale changed", () => {
+  it("should call back when only the pan changed", () => {
     const { elapse, onSettle, store } = watch();
-    store.show({ scale: 2, x: 0, y: 0 });
+    store.show(PANNED);
+    elapse(DELAY_MS);
+    expect(onSettle.mock.calls).toStrictEqual([[PANNED]]);
+  });
+
+  it("should not call back when less than the delay passed since the view changed", () => {
+    const { elapse, onSettle, store } = watch();
+    store.show(ZOOMED);
     elapse(DELAY_MS - 1);
     expect(onSettle).not.toHaveBeenCalled();
   });
 
-  it("should wait again from the last change and call back once when the scale changes before the delay ends", () => {
+  it("should wait again from the last change and call back once when the view changes before the delay ends", () => {
     const { elapse, onSettle, store } = watch();
-    store.show({ scale: 2, x: 0, y: 0 });
+    store.show(ZOOMED);
     elapse(DELAY_MS - 50);
-    store.show({ scale: 3, x: 0, y: 0 });
+    store.show(PANNED);
     elapse(DELAY_MS - 50);
     elapse(50);
-    expect(onSettle.mock.calls).toStrictEqual([[3]]);
+    expect(onSettle.mock.calls).toStrictEqual([[PANNED]]);
   });
 
-  it("should start no wait when only the pan changes", () => {
+  it("should start no wait when the store shows the view it already shows", () => {
     const { onSettle, store, waits } = watch();
-    store.show({ scale: 1, x: 40, y: -20 });
+    store.show(store.getSnapshot());
     expect([waits.size, onSettle.mock.calls.length]).toStrictEqual([0, 0]);
-  });
-
-  it("should keep the running wait when a pan follows a zoom", () => {
-    const { elapse, onSettle, store } = watch();
-    store.show({ scale: 2, x: 0, y: 0 });
-    elapse(DELAY_MS - 50);
-    store.show({ scale: 2, x: 40, y: 0 });
-    elapse(50);
-    expect(onSettle.mock.calls).toStrictEqual([[2]]);
   });
 
   it("should neither call back nor keep a wait when it was stopped during a wait", () => {
     const { elapse, onSettle, stop, store, waits } = watch();
-    store.show({ scale: 2, x: 0, y: 0 });
+    store.show(ZOOMED);
     stop();
-    store.show({ scale: 3, x: 0, y: 0 });
+    store.show(PANNED);
     elapse(DELAY_MS);
     expect([waits.size, onSettle.mock.calls.length]).toStrictEqual([0, 0]);
   });
 
-  it("should start a new wait when the scale changes again after a wait ended", () => {
+  it("should start a new wait when the view changes again after a wait ended", () => {
     const { elapse, onSettle, store } = watch();
-    store.show({ scale: 2, x: 0, y: 0 });
+    store.show(ZOOMED);
     elapse(DELAY_MS);
-    store.show({ scale: 1, x: 0, y: 0 });
+    store.show(PANNED);
     elapse(DELAY_MS);
-    expect(onSettle.mock.calls).toStrictEqual([[2], [1]]);
+    expect(onSettle.mock.calls).toStrictEqual([[ZOOMED], [PANNED]]);
   });
 
   it("should not call back when the delay passed while a pointer is still down", () => {
     const { elapse, onSettle, pointer, store } = watch();
     pointer.isDown = true;
-    store.show({ scale: 2, x: 0, y: 0 });
+    store.show(ZOOMED);
     elapse(DELAY_MS * 3);
     expect(onSettle).not.toHaveBeenCalled();
   });
 
-  it("should call back within one more delay when the pointer held after a zoom is released", () => {
+  it("should call back within one more delay when the pointer held after a move is released", () => {
     const { elapse, onSettle, pointer, store } = watch();
     pointer.isDown = true;
-    store.show({ scale: 2, x: 0, y: 0 });
+    store.show(PANNED);
     elapse(DELAY_MS * 2);
     pointer.isDown = false;
     elapse(DELAY_MS);
-    expect(onSettle.mock.calls).toStrictEqual([[2]]);
+    expect(onSettle.mock.calls).toStrictEqual([[PANNED]]);
   });
 });

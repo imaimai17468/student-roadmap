@@ -8,7 +8,7 @@ import {
 } from "react";
 import { categoryLabelSizeOn } from "./category-label.ts";
 import { CELEBRATION_TIMELINE } from "./celebration.ts";
-import { drawnViewOf } from "./drawn-view.ts";
+import { drawingFor } from "./drawn-view.ts";
 import { EdgeBleedFilter } from "./edge-bleed-filter.tsx";
 import { edgeDrawingOf } from "./edge-drawing.ts";
 import { EDGE_LOCKED } from "./edge.tuning.ts";
@@ -27,14 +27,15 @@ import { MapEdges } from "./map-edges.tsx";
 import type { MapNodesProps } from "./map-nodes.tsx";
 import { MapNodes } from "./map-nodes.tsx";
 import { MapSectors } from "./map-sectors.tsx";
-import { ZOOM_SETTLE_MS } from "./map.tuning.ts";
+import { MAP_OVERSCAN, VIEW_SETTLE_MS } from "./map.tuning.ts";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
-import { watchScaleSettle } from "./scale-settle.ts";
 import { createViewBatch } from "./view-batch.ts";
+import { watchViewSettle } from "./view-settle.ts";
 import type { ViewStore } from "./view-store.ts";
 import type { MeasuredScreen, ViewUpdate } from "./viewport.ts";
 import {
   clientToViewBox,
+  grownAround,
   initialView,
   measuredScreenOf,
   UNMEASURED_SCREEN,
@@ -47,9 +48,12 @@ export interface RoadmapMapProps extends MapNodesProps {
   readonly onViewChange: (update: ViewUpdate) => void;
   /** Drawn over the items, inside the map's pan and zoom. */
   readonly overlay?: ReactNode;
-  /** The map's frame on screen, which a zoom in progress leaves unscaled. */
+  /** The map's frame on screen, which a pan or a zoom in progress leaves in place. */
   readonly mapRef: RefObject<HTMLDivElement | null>;
-  /** The view, which this map draws again whenever it changes. */
+  /**
+   * The view, which this map follows by moving and scaling its drawing and
+   * draws again once the view settles.
+   */
   readonly viewStore: ViewStore;
 }
 
@@ -81,9 +85,11 @@ const holdPageStill = (event: TouchEvent) => {
 };
 
 /**
- * The map itself. Its viewBox is the graph's bounds, so the server-rendered
- * page already shows the whole map at any screen size; dragging, pinching,
- * the wheel and the keyboard move the view inside it.
+ * The map itself. Its viewBox is the graph's bounds grown `MAP_OVERSCAN`
+ * times, inside a box that much larger than the frame, so the frame shows the
+ * graph's bounds and the server-rendered page already shows the whole map at
+ * any screen size; dragging, pinching, the wheel and the keyboard move the
+ * view inside it.
  */
 export const RoadmapMap = ({
   boxNotes,
@@ -108,14 +114,29 @@ export const RoadmapMap = ({
   );
   const gesture = useRef<Gesture>(IDLE_GESTURE);
   const [screen, setScreen] = useState<MeasuredScreen>(UNMEASURED_SCREEN);
-  const [drawnScale, setDrawnScale] = useState(
-    () => viewStore.getSnapshot().scale
-  );
+  const [pixelRatio, setPixelRatio] = useState(1);
+  const [drawnView, setDrawnView] = useState(viewStore.getSnapshot);
   const { bounds } = layout;
-  const { boxScale, svgView } = drawnViewOf(view, drawnScale, bounds);
-  const boxStyle: MapCustomStyle = { "--map-box-scale": `${boxScale}` };
+  const { box, view: svgView } = drawingFor(view, drawnView, bounds, screen);
+  if (svgView !== drawnView) {
+    setDrawnView(svgView);
+  }
+  const drawnBounds = grownAround(bounds, MAP_OVERSCAN);
+  const boxStyle: MapCustomStyle = {
+    "--map-box-scale": `${box.scale}`,
+    "--map-box-x": `${box.x}px`,
+    "--map-box-y": `${box.y}px`,
+    "--map-overscan": `${MAP_OVERSCAN}`,
+  };
   const edgeFilterId = useId();
-  const edgeDrawing = edgeDrawingOf(svgView, bounds, screen);
+  const plainMarginId = useId();
+  const edgeDrawing = edgeDrawingOf(
+    svgView,
+    bounds,
+    screen,
+    pixelRatio,
+    box.scale
+  );
   const sectorStyle: MapCustomStyle = {
     "--category-label-size": `${categoryLabelSizeOn(screen, svgView, bounds)}px`,
   };
@@ -134,8 +155,8 @@ export const RoadmapMap = ({
     [onSelect]
   );
 
-  // The frame stays in place while the box inside it scales, so pointer
-  // positions and the map's box on screen are read from the frame.
+  // The frame stays in place while the box inside it moves and scales, so
+  // pointer positions and the map's box on screen are read from the frame.
   const attachFrame = useCallback(
     (element: HTMLDivElement) => {
       mapRef.current = element;
@@ -144,20 +165,36 @@ export const RoadmapMap = ({
       const opening = element.getBoundingClientRect();
       const opened = initialView(bounds, opening, { x: 0, y: 0 });
       onViewChange(() => opened);
-      setDrawnScale(opened.scale);
+      setDrawnView(opened);
       setScreen(
         measuredScreenOf({ height: opening.height, width: opening.width })
       );
-      const stopSettleWatch = watchScaleSettle(
+      // A window moved to a screen with another pixel ratio keeps its size, so
+      // the ratio is watched apart from the frame's size.
+      const pixelRatioQuery = () =>
+        window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+      const ratioWatch = { query: pixelRatioQuery() };
+      const handleRatioChange = () => {
+        setPixelRatio(window.devicePixelRatio);
+        ratioWatch.query = pixelRatioQuery();
+        ratioWatch.query.addEventListener("change", handleRatioChange, {
+          once: true,
+        });
+      };
+      setPixelRatio(window.devicePixelRatio);
+      ratioWatch.query.addEventListener("change", handleRatioChange, {
+        once: true,
+      });
+      const stopSettleWatch = watchViewSettle(
         viewStore,
-        setDrawnScale,
+        setDrawnView,
         {
           clear: (timerId) => {
             window.clearTimeout(timerId);
           },
           start: (callback, delayMs) => window.setTimeout(callback, delayMs),
         },
-        ZOOM_SETTLE_MS,
+        VIEW_SETTLE_MS,
         () => isPressed(gesture.current)
       );
       const batch = createViewBatch(onViewChange, {
@@ -213,6 +250,7 @@ export const RoadmapMap = ({
       element.addEventListener("touchmove", holdPageStill, { passive: false });
       return () => {
         stopSettleWatch();
+        ratioWatch.query.removeEventListener("change", handleRatioChange);
         batch.cancel();
         screenObserver.disconnect();
         element.removeEventListener("touchmove", holdPageStill);
@@ -230,18 +268,18 @@ export const RoadmapMap = ({
 
   return (
     <div
-      className="size-full overflow-clip bg-map-surface"
+      className="relative size-full overflow-clip bg-map-surface"
       data-dotted-surface=""
       data-map-canvas=""
       ref={attachFrame}
     >
-      <div className="size-full" data-map-box="" style={boxStyle}>
+      <div data-map-box="" style={boxStyle}>
         <svg
           aria-label={`${PAGE_COPY.title}の全体図`}
           className="size-full"
           preserveAspectRatio="xMidYMid meet"
           style={MAP_STYLE}
-          viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`}
+          viewBox={`${drawnBounds.x} ${drawnBounds.y} ${drawnBounds.width} ${drawnBounds.height}`}
         >
           <defs>
             <EdgeBleedFilter id={edgeFilterId} region={edgeDrawing.region} />
@@ -251,6 +289,21 @@ export const RoadmapMap = ({
           >
             <g style={sectorStyle}>
               <MapSectors layout={layout} />
+            </g>
+            <g
+              aria-hidden="true"
+              clipPath={`url(#${plainMarginId})`}
+              style={edgeStyle}
+            >
+              <clipPath id={plainMarginId}>
+                <path clipRule="evenodd" d={edgeDrawing.plainMargin} />
+              </clipPath>
+              <MapEdges
+                celebration={celebration}
+                layout={layout}
+                locked={locked}
+                selectedId={selectedId}
+              />
             </g>
             <g
               aria-hidden="true"
