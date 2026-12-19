@@ -1,7 +1,10 @@
 import { defineConfig } from "void/config";
 
 export default defineConfig({
-  cloudflare: { name: "my-project" },
+  cloudflare: {
+    name: "student-roadmap",
+    routes: [{ custom_domain: true, pattern: "roadmap.imaim.ai" }],
+  },
   // A read must see every write committed before it, which a lagging
   // replica does not, and omitting the option keeps replication as it was.
   database: { readReplication: false },
