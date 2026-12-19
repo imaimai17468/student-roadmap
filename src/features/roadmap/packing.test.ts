@@ -432,4 +432,22 @@ describe(pullsOf, () => {
     const furthest = Math.max(200 - (move?.y ?? 0), 50 + (move?.y ?? 0));
     expect(furthest).toBeLessThan(190);
   });
+
+  it("should stop a block where another block's run clears every one of its boxes when only one of them would cross it", () => {
+    const strung: PackBlock = {
+      ...fixed("z", column(0, [20, 80])),
+      runs: [{ from: { x: 0, y: -20 }, joins: ["z"], to: { x: 0, y: -80 } }],
+    };
+    const block: PackBlock = {
+      ...single("a", { x: 0, y: -120 }, 40),
+      boxes: [
+        { id: "a", x: 0, y: -120 },
+        { id: "b", x: 50, y: -120 },
+      ],
+    };
+    expect(lastMove(pullsOf([strung, block], [], style))).toStrictEqual({
+      x: 0,
+      y: 30,
+    });
+  });
 });
