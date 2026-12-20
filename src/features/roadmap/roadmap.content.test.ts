@@ -623,6 +623,28 @@ describe("the roadmap content", () => {
     ]);
   });
 
+  it("should open 組み込み・ハードウェア over its language, microcontroller, circuit, firmware, protocol, FPGA and PCB lessons and its steps, when the track is listed", () => {
+    expect({
+      fields: below("tm-embedded").map(labelOf),
+      sizes: below("tm-embedded").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "プログラミング言語 dialog",
+        "マイクロコントローラ dialog",
+        "電子回路・計測 dialog",
+        "ファームウェア・RTOS dialog",
+        "通信プロトコル dialog",
+        "FPGA・デジタル設計 dialog",
+        "PCB設計・製造 dialog",
+        "CAD・機構設計 progress",
+        "IoT progress",
+        "制御工学 progress",
+        "ロボティクス progress",
+      ],
+      sizes: [3, 5, 6, 8, 4, 3, 5, 0, 0, 0, 0],
+    });
+  });
+
   it("should lead from バックエンド to JavaScriptランタイム and Webフレームワーク・HTTPライブラリ, each a lesson over the tools under it, when the track is listed", () => {
     expect({
       frameworks: below("tm-be-web-framework").map(labelOf),
