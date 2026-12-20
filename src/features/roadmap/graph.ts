@@ -63,14 +63,17 @@ const TierSchema = Schema.Literals([0, 1, 2, 3, 4, 5, 6]);
 /** Every tier, from the hub outward, each one more than the last. */
 export const TIERS = TierSchema.literals;
 
+/** Whether `tier` is the hub's, the first of `TIERS`. */
+const isHubTier = (tier: Tier): boolean => tier === TIERS[0];
+
 /**
  * The least distance a node of `tier` sits from the hub, in graph units: the
- * hub a hair off the centre, the first tier on the first ring, and each tier
+ * hub on the centre, the first tier on the first ring, and each tier
  * after it one ring's step beyond the tier inside it.
  */
 const ringRadiusOf = (tier: Tier): number => {
-  if (tier === 0) {
-    return Number.EPSILON;
+  if (isHubTier(tier)) {
+    return 0;
   }
   return RINGS.first + (tier - 1) * RINGS.step;
 };
@@ -91,8 +94,7 @@ export const nodeRoleOf = (node: {
   readonly mode: NodeMode;
   readonly tier: Tier;
 }): NodeRole => {
-  // Only the hub sits on tier 0, at the centre.
-  if (node.tier === 0) {
+  if (isHubTier(node.tier)) {
     return "hub";
   }
   return ROLE_OF_MODE[node.mode.kind];
