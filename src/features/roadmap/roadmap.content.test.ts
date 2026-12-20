@@ -963,29 +963,91 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should lead from 勉強の始め方 and 自分の興味・関心を知る of 探索駆動 to the lessons and steps under each, when the track is listed", () => {
-    expect({
-      interest: below("te-interest").map(labelOf),
-      start: below("te-start").map(labelOf),
-    }).toStrictEqual({
-      interest: [
-        "面白いと感じたことを振り返る progress",
-        "疑問に思ったことを深掘りする progress",
-        "今まで触れてこなかった技術に触れる progress",
-        "興味のある領域を見つける progress",
-        "他者の興味に便乗する dialog",
+  it("should lead from each lesson of 探索駆動 to its steps, with the essays under 勉強の始め方 and 自分の興味・関心を知る kept as lessons, when the track is listed", () => {
+    expect(
+      below("tech-explore").map((id) => [labelOf(id), below(id).map(labelOf)])
+    ).toStrictEqual([
+      [
+        "勉強の始め方 dialog",
+        [
+          "上達するということ dialog",
+          "下手である時間 dialog",
+          "学び捨てるということ dialog",
+          "入門教材を探してみる progress",
+          "公式ドキュメントを読んでみる progress",
+          "エラーメッセージから原因を調べる progress",
+          "分からないことを言語化する progress",
+          "異なる学習方法を試してみる progress",
+        ],
       ],
-      start: [
-        "教材の探し方 dialog",
-        "技術情報の調べ方 dialog",
-        "AIの活用方法 dialog",
-        "分からないこととの向き合い方 dialog",
-        "学習を継続するための考え方 dialog",
-        "上達するということ dialog",
-        "下手である時間 dialog",
-        "学び捨てるということ dialog",
+      [
+        "技術の世界を知る dialog",
+        [
+          "エンジニアの職種を調べる progress",
+          "ソフトウェアの種類を調べる progress",
+          "ソフトウェアが動く仕組みを調べる progress",
+          "技術と社会の関係を調べる progress",
+          "身近なサービスの技術を調べる progress",
+        ],
       ],
-    });
+      [
+        "技術に触れてみる dialog",
+        [
+          "プログラミングを体験する progress",
+          "Webサイトを作ってみる progress",
+          "APIを使ってみる progress",
+          "サーバーを動かしてみる progress",
+          "AIを使った開発をしてみる progress",
+          "ゲームを作ってみる progress",
+          "電子工作をしてみる progress",
+          "アルゴリズム問題を解いてみる progress",
+          "モバイルアプリを作ってみる progress",
+          "データを分析してみる progress",
+          "クラウドサービスを使ってみる progress",
+          "CTFに挑戦してみる progress",
+        ],
+      ],
+      [
+        "他者の成果に触れる dialog",
+        [
+          "技術記事を読んでみる progress",
+          "技術書を読んでみる progress",
+          "技術登壇を見てみる progress",
+          "OSSを触ってみる progress",
+          "他の学生の成果物を見てみる progress",
+          "企業の技術ブログを読んでみる progress",
+          "興味のある研究論文を読んでみる progress",
+        ],
+      ],
+      [
+        "技術コミュニティに触れる dialog",
+        [
+          "技術イベントに参加する progress",
+          "勉強会に参加する progress",
+          "学生コミュニティに参加する progress",
+          "エンジニアと話してみる progress",
+          "他者の学び方を知る progress",
+        ],
+      ],
+      [
+        "技術以外の世界に触れる dialog",
+        [
+          "異なる学問に触れてみる progress",
+          "異なる産業について調べる progress",
+          "身近な社会課題を調べる progress",
+          "異なる専門性を持つ人と話す progress",
+        ],
+      ],
+      [
+        "自分の興味・関心を知る dialog",
+        [
+          "他者の興味に便乗する dialog",
+          "面白いと感じたことを振り返る progress",
+          "疑問に思ったことを深掘りする progress",
+          "今まで触れてこなかった技術に触れる progress",
+        ],
+      ],
+    ]);
   });
 
   it("should open the nine groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps or, in 働くということ, over lessons, and 長期的なキャリア形成 over both, when the track is listed", () => {
