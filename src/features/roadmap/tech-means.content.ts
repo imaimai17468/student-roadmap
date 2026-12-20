@@ -2299,7 +2299,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         lines: TECH_LESSON_LINES["tm-ga-engine"],
         summary: `ゲームエンジンの操作方法だけでなく、シーンやコンポーネント、描画や物理演算がどう処理されているのかに関心を持つことと、技術を使ってプレイヤーにどんな体験を届けたいのかという視点を、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
-        title: "ゲームエンジン",
+        title: "ゲームエンジン・フレームワーク",
         under: [
           {
             id: "tm-ga-unity",
@@ -2322,28 +2322,41 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             timing: "いつでも",
             title: "Godot",
           },
+          {
+            id: "tm-ga-bevy",
+            summary:
+              "Rust の Bevy で、小さなゲームを作ってみる。ECS を中心にゲームの状態と処理を組み立てる書き方に触れる。",
+            timing: "いつでも",
+            title: "Bevy",
+          },
+          {
+            id: "tm-ga-raylib",
+            summary:
+              "raylib で、描画と入力だけを使って小さなゲームを作ってみる。エディタのないライブラリで、何を自分で書く必要があるかを確かめる。",
+            timing: "いつでも",
+            title: "raylib",
+          },
+          {
+            id: "tm-ga-sdl",
+            summary:
+              "SDL で、ウィンドウ、描画、入力、音声を扱ってみる。多くのエンジンやゲームの土台にもなっている低レベルなライブラリに触れる。",
+            timing: "いつでも",
+            title: "SDL",
+          },
+          {
+            id: "tm-ga-monogame",
+            summary:
+              "C# の MonoGame で、小さなゲームを作ってみる。ゲームループや描画を自分で組み立てるフレームワークに触れる。",
+            timing: "いつでも",
+            title: "MonoGame",
+          },
+          {
+            id: "tm-ga-phaser",
+            summary: "Phaser で、ブラウザで動く 2D ゲームを作ってみる。",
+            timing: "JavaScript に慣れたら",
+            title: "Phaser",
+          },
         ],
-      },
-      {
-        id: "tm-ga-loop",
-        summary:
-          "入力を受け取り、状態を更新し、画面を描く処理を、一秒間に何十回も繰り返すゲームループを書いてみる。処理が遅れたときに動きがどう変わるのかを確かめる。",
-        timing: "ゲームを一つ作ったら",
-        title: "ゲームループ",
-      },
-      {
-        id: "tm-ga-ai",
-        summary:
-          "敵や仲間のキャラクターが、状況に応じて動きを選ぶ仕組みを作ってみる。経路の探し方や、行動の切り替え方を学ぶ。",
-        timing: "ゲームを一つ作ったら",
-        title: "ゲームAI",
-      },
-      {
-        id: "tm-ga-network",
-        summary:
-          "離れた場所にいる複数の人が、同じゲームを同時に遊べる仕組みを学ぶ。通信の遅れを、画面の上でどう目立たなくしているのかを調べる。",
-        timing: "ゲームを一つ作ったら",
-        title: "リアルタイム通信",
       },
       {
         id: "tm-ga-cg",
@@ -2387,6 +2400,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             timing: "3D数学を学んだら",
             title: "レイトレーシング",
           },
+          {
+            id: "tm-ga-pbr",
+            summary:
+              "テクスチャとマテリアルで物の質感を表し、物理に基づいて光の反射を計算する PBR を試す。同じ形でも、パラメータで見え方がどう変わるかを確かめる。",
+            timing: "シェーダーを書いたら",
+            title: "テクスチャ・マテリアル・PBR",
+          },
+          {
+            id: "tm-ga-gpu-profiling",
+            summary:
+              "GPU のプロファイラで、一フレームの描画にどこで時間がかかっているかを測ってみる。",
+            timing: "シェーダーを書いたら",
+            title: "GPUプロファイリング",
+          },
         ],
       },
       {
@@ -2424,21 +2451,132 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             timing: "JavaScript に慣れたら",
             title: "WebGPU",
           },
+          {
+            id: "tm-ga-metal",
+            summary:
+              "Apple のプラットフォームで使われるグラフィックス API の Metal で、三角形を描いてみる。",
+            timing: "グラフィックスAPIに触れたら",
+            title: "Metal",
+          },
         ],
       },
       {
-        id: "tm-ga-physics",
-        summary:
-          "物体の落下や衝突を、計算で再現する方法を学ぶ。計算を簡単にすると、すり抜けや揺れが起きることを確かめる。",
-        timing: "ゲームを一つ作ったら",
-        title: "物理シミュレーション",
+        id: "tm-ga-design",
+        lines: TECH_LESSON_LINES["tm-ga-design"],
+        summary: `ゲームが時間の経過の中で状態を更新し続けるソフトウェアであることと、技術的に洗練された実装とゲームとしての楽しさは常に一致するわけではないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "ゲームエンジンに触れたら",
+        title: "ゲームの設計と実行",
+        under: [
+          {
+            id: "tm-ga-loop",
+            summary:
+              "入力を受け取り、状態を更新し、画面を描く処理を、一秒間に何十回も繰り返すゲームループを書いてみる。処理が遅れたときに動きがどう変わるのかを確かめる。",
+            timing: "ゲームを一つ作ったら",
+            title: "ゲームループ",
+          },
+          {
+            id: "tm-ga-ai",
+            summary:
+              "敵や仲間のキャラクターが、状況に応じて動きを選ぶ仕組みを作ってみる。経路の探し方や、行動の切り替え方を学ぶ。",
+            timing: "ゲームを一つ作ったら",
+            title: "ゲームAI",
+          },
+          {
+            id: "tm-ga-physics",
+            summary:
+              "物体の落下や衝突を、計算で再現する方法を学ぶ。計算を簡単にすると、すり抜けや揺れが起きることを確かめる。",
+            timing: "ゲームを一つ作ったら",
+            title: "物理シミュレーション",
+          },
+          {
+            id: "tm-ga-ecs",
+            summary:
+              "ゲームの状態を構成する要素（Entity と Component）と、それを処理する仕組み（System）を分ける ECS を学ぶ。小さなゲームで、オブジェクト指向で書いた場合と比べる。",
+            timing: "ゲームエンジンに触れたら",
+            title: "ECS",
+          },
+          {
+            id: "tm-ga-state-machine",
+            summary:
+              "キャラクターや画面の状態と、その移り変わりをステートマシンとして書いてみる。状態が増えたときに見通しがどう変わるかを確かめる。",
+            timing: "ゲームエンジンに触れたら",
+            title: "ステートマシン",
+          },
+          {
+            id: "tm-ga-frame-time",
+            summary:
+              "フレームの時間を測り、移動量を時間に基づいて計算するようにしてみる。処理速度の違う環境でも同じ速さで動くかを確かめる。",
+            timing: "ゲームエンジンに触れたら",
+            title: "フレーム時間・プロファイリング",
+          },
+        ],
       },
       {
-        id: "tm-ga-modeling",
-        summary:
-          "Blender などの道具で、簡単な物体の3Dモデルを作ってみる。形のデータが、点と面の集まりでできていることを確かめる。",
+        id: "tm-ga-network",
+        lines: TECH_LESSON_LINES["tm-ga-network"],
+        summary: `複数の端末が同じ世界で遊んでいるように見せるための予測や補間と、完全な同期を目指すことと遊びとして違和感がない状態を作ることは同じではないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "ゲームを一つ作ったら",
+        title: "リアルタイム通信",
+        under: [
+          {
+            id: "tm-ga-client-server",
+            summary:
+              "サーバーの状態を正とするクライアント・サーバーモデルで、複数人で遊べる小さなゲームを作ってみる。",
+            timing: "ゲームエンジンに触れたら",
+            title: "クライアント・サーバーモデル",
+          },
+          {
+            id: "tm-ga-sync",
+            summary:
+              "操作結果の予測や、過去の状態の補間で、遅延があっても滑らかに見せる仕組みを学ぶ。食い違いが起きたときに誰の判断を採用するかを考える。",
+            timing: "ゲームエンジンに触れたら",
+            title: "状態同期・予測・補間",
+          },
+          {
+            id: "tm-ga-latency",
+            summary:
+              "通信の遅延やパケットロスをわざと起こし、ゲームの遊び心地がどう変わるかを確かめる。",
+            timing: "ゲームエンジンに触れたら",
+            title: "レイテンシ・パケットロス",
+          },
+        ],
+      },
+      {
+        id: "tm-ga-assets",
+        lines: TECH_LESSON_LINES["tm-ga-assets"],
+        summary: `モデルや音、アニメーションがどう作られエンジンに取り込まれるのかと、アセットの判断が作品の方向性と実行環境の間で何を優先するかを決める行為であることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
-        title: "3Dモデリング",
+        title: "アセット制作",
+        under: [
+          {
+            id: "tm-ga-modeling",
+            summary:
+              "Blender などの道具で、簡単な物体の3Dモデルを作ってみる。形のデータが、点と面の集まりでできていることを確かめる。",
+            timing: "いつでも",
+            title: "3Dモデリング",
+          },
+          {
+            id: "tm-ga-blender",
+            summary:
+              "Blender で簡単なモデルを作り、ゲームエンジンに取り込んでみる。",
+            timing: "いつでも",
+            title: "Blender",
+          },
+          {
+            id: "tm-ga-rigging",
+            summary:
+              "モデルに骨を入れて動かすリギングと、動きを付けるアニメーションを試す。",
+            timing: "3Dモデリングを試したら",
+            title: "リギング・アニメーション",
+          },
+          {
+            id: "tm-ga-sound-assets",
+            summary:
+              "効果音や音楽をゲームに組み込み、素材のファイルや権利、利用条件を整理して管理してみる。",
+            timing: "いつでも",
+            title: "サウンド・アセット管理",
+          },
+        ],
       },
       {
         id: "tm-ga-xr",
