@@ -623,6 +623,55 @@ describe("the roadmap content", () => {
     ]);
   });
 
+  it("should open ソフトウェア設計, フロントエンドアーキテクチャ and バックエンドアーキテクチャ as lessons over their own lessons and steps, when the track is listed", () => {
+    expect({
+      backend: below("tm-be-architecture").map(labelOf),
+      common: below("tc-design").map(labelOf),
+      frontend: below("tm-fe-architecture").map(labelOf),
+      kinds: ["tc-design", "tm-fe-architecture", "tm-be-architecture"].map(
+        labelOf
+      ),
+    }).toStrictEqual({
+      backend: [
+        "レイヤーと依存性逆転 dialog",
+        "レイヤードアーキテクチャ progress",
+        "Clean Architecture progress",
+        "Onion Architecture progress",
+        "Hexagonal Architecture progress",
+        "ドメイン駆動設計（DDD） dialog",
+        "モノリスと分散 dialog",
+        "モジュラーモノリス progress",
+        "マイクロサービス progress",
+        "Event-Driven Architecture progress",
+        "CQRS progress",
+        "Event Sourcing progress",
+      ],
+      common: [
+        "銀の弾丸はない dialog",
+        "配置・依存関係・振る舞い dialog",
+        "凝集度・結合度 progress",
+        "関心の分離 progress",
+        "SOLID原則 progress",
+        "Functional Core, Imperative Shell progress",
+        "テスト駆動開発（TDD） dialog",
+        "振る舞い駆動開発（BDD） progress",
+      ],
+      frontend: [
+        "Package by Layer progress",
+        "Package by Feature progress",
+        "Vertical Slice Architecture progress",
+        "Feature-Sliced Design progress",
+        "Functional Vertical Slice Architecture dialog",
+        "MVC・MVVM progress",
+      ],
+      kinds: [
+        "ソフトウェア設計 dialog",
+        "フロントエンドアーキテクチャ dialog",
+        "バックエンドアーキテクチャ dialog",
+      ],
+    });
+  });
+
   it("should lead from 勉強の始め方 and 自分の興味・関心を知る of 探索駆動 to the lessons and steps under each, when the track is listed", () => {
     expect({
       interest: below("te-interest").map(labelOf),
