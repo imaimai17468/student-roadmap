@@ -672,6 +672,21 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should lead from チーム開発 of 目的駆動 to its lessons on development processes before its steps, when the track is listed", () => {
+    expect(below("tp-team").map(labelOf)).toStrictEqual([
+      "ウォーターフォールとアジャイル dialog",
+      "スクラム dialog",
+      "カンバン progress",
+      "エクストリームプログラミング（XP） progress",
+      "チームを組む progress",
+      "開発方針を決める progress",
+      "タスクを管理する progress",
+      "共同で実装する progress",
+      "コードレビューを行う progress",
+      "開発を振り返る progress",
+    ]);
+  });
+
   it("should lead from 勉強の始め方 and 自分の興味・関心を知る of 探索駆動 to the lessons and steps under each, when the track is listed", () => {
     expect({
       interest: below("te-interest").map(labelOf),
