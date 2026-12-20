@@ -386,10 +386,33 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
     under: [
       {
         id: "tm-ux-ui",
-        summary:
-          "色や余白、文字の組み方、言葉遣いをそろえて画面を作ってみる。自分の画面に色と余白の決まりを作り、別の画面にも同じ決まりを当てはめてみる。",
+        lines: TECH_LESSON_LINES["tm-ux-ui"],
+        summary: `UI は情報の重要度や操作できるものを視覚的な構造として表現する仕事であり、見栄えが整っていることと分かりやすいことは同じではなく、静止画では見えない状態まで考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "UIデザイン",
+        under: [
+          {
+            id: "tm-ux-hierarchy",
+            summary:
+              "余白や大きさ、並び順で、どの情報を先に認識してほしいのかを表す視覚階層とレイアウトを学ぶ。自分の画面で、最初に目に入るものが意図どおりかを確かめる。",
+            timing: "いつでも",
+            title: "視覚階層・レイアウト",
+          },
+          {
+            id: "tm-ux-type-color",
+            summary:
+              "文字の大きさや太さ、行間、色の組み合わせで、情報の関係や重要度を伝える方法を学ぶ。文字の読みやすさと色のコントラストを確かめる。",
+            timing: "いつでも",
+            title: "タイポグラフィ・配色",
+          },
+          {
+            id: "tm-ux-figma",
+            summary:
+              "Figma で、画面の構成を作ってみる。操作中や失敗時、空の状態など、静止画の一枚では見えない状態も描いてみる。",
+            timing: "いつでも",
+            title: "Figma",
+          },
+        ],
       },
       {
         id: "tm-ux-ux",
@@ -412,12 +435,73 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "いつでも",
         title: "アクセシビリティ",
       },
+      { also: "tm-fe-a11y" },
       {
         id: "tm-ux-interaction",
         summary:
           "ボタンを押したときの反応や、画面の切り替わり方など、操作と結果のつながりを設計する。モーダルのように、見た目ではなく振る舞いで部品を見分けて、使う場面を考えてみる。",
         timing: "画面を作れるようになったら",
         title: "インタラクションデザイン",
+      },
+      {
+        id: "tm-ux-research",
+        lines: TECH_LESSON_LINES["tm-ux-research"],
+        summary: `作り手が理解できることと利用者が理解できることは異なり、要望をそのまま実装するのではなく、発言と行動の両方を観察して何を解決するべきかを捉えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "ユーザーリサーチ・評価",
+        under: [
+          {
+            id: "tm-ux-interview",
+            summary:
+              "利用者に話を聞き、実際に使っている様子を観察してみる。発言と行動の違いから、何を解決するべきかを考える。",
+            timing: "いつでも",
+            title: "ユーザーインタビュー・観察",
+          },
+          {
+            id: "tm-ux-prototyping",
+            summary:
+              "作り込む前に、紙や簡単な画面で試作品を作り、使ってもらって確かめる。仮説を安く確かめ直せる方法を考える。",
+            timing: "いつでも",
+            title: "プロトタイピング",
+          },
+          {
+            id: "tm-ux-usability-test",
+            summary:
+              "利用者に課題を渡して画面を使ってもらい、どこで迷うのかを観察するユーザビリティテストを行ってみる。",
+            timing: "画面を作れるようになったら",
+            title: "ユーザビリティテスト",
+          },
+        ],
+      },
+      {
+        id: "tm-ux-design-system",
+        lines: TECH_LESSON_LINES["tm-ux-design-system"],
+        summary: `デザインシステムは見た目を統一する部品集というより、複数の作り手が共通の判断を行うための仕組みであり、変更や例外、廃止の運用も設計の一部であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "画面を作れるようになったら",
+        title: "デザインシステム",
+        under: [
+          {
+            id: "tm-ux-tokens",
+            summary:
+              "色や余白、文字の大きさを、意味を持った名前の値（デザイントークン）として定義してみる。値ではなく意味を共通化すると、変更がどう楽になるかを確かめる。",
+            timing: "画面を作れるようになったら",
+            title: "デザイントークン",
+          },
+          {
+            id: "tm-ux-components",
+            summary:
+              "ボタンなどの部品を、用途に応じたバリアントを持つコンポーネントとして作ってみる。設定を増やしすぎると理解する費用が増えることを確かめる。",
+            timing: "画面を作れるようになったら",
+            title: "コンポーネント・バリアント",
+          },
+          {
+            id: "tm-ux-storybook",
+            summary:
+              "Storybook で、部品をさまざまな状態ごとに並べて確かめられるようにしてみる。",
+            timing: "画面を作れるようになったら",
+            title: "Storybook",
+          },
+        ],
       },
     ],
   },
