@@ -968,7 +968,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-code-for-whom",
         lines: AI_LESSON_LINES["ai-code-for-whom"],
         summary:
-          "「人間のためのコード、AIのためのコード」について、案内役と話しながら知る。",
+          "誰がコードを読みどのように変更するのかによって適切な設計は変化し、コードの品質は誰が、何を根拠として、安全に変更できるのかという視点からも考える必要があることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "人間のためのコード、AIのためのコード",
       },
@@ -976,14 +976,15 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-software-factory",
         lines: AI_LESSON_LINES["ai-software-factory"],
         summary:
-          "「ソフトウェアファクトリー」について、案内役と話しながら知る。",
+          "ソフトウェアを継続的に生み出す仕組みを作る考え方と、ソフトウェア開発には要求そのものを発見する活動が含まれ、効率的に生産できることと価値のあるソフトウェアを生み出せることは異なることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "ソフトウェアファクトリー",
       },
       {
         id: "ai-productivity-vs-value",
         lines: AI_LESSON_LINES["ai-productivity-vs-value"],
-        summary: "「生産性と価値は異なる」について、案内役と話しながら知る。",
+        summary:
+          "供給する能力が増えることと需要が増えることは異なり、生産性の向上はできることを増やすが、その能力を何に使いたいのかまで決めてくれるわけではないことを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "生産性と価値は異なる",
       },
@@ -991,7 +992,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-delegating-responsibility",
         lines: AI_LESSON_LINES["ai-delegating-responsibility"],
         summary:
-          "「仕事を委ねることと責任を委ねること」について、案内役と話しながら知る。",
+          "仕事を委ねることと結果に対する責任を委ねることは異なり、責任を持つことは自分ですべてを実行することではなく、何を委ね、何を保証し、何を引き受けるのかの境界を考えることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "仕事を委ねることと責任を委ねること",
       },
