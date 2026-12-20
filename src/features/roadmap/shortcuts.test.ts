@@ -77,6 +77,38 @@ describe(shortcutFor, () => {
       "lesson",
       { kind: "none" },
     ],
+    [
+      "→ is pressed in a lesson",
+      "ArrowRight",
+      false,
+      false,
+      "lesson",
+      { kind: "stepLesson", step: "next" },
+    ],
+    [
+      "← is pressed in a lesson",
+      "ArrowLeft",
+      false,
+      false,
+      "lesson",
+      { kind: "stepLesson", step: "previous" },
+    ],
+    [
+      "← is typed into a field in a lesson",
+      "ArrowLeft",
+      true,
+      false,
+      "lesson",
+      { kind: "none" },
+    ],
+    [
+      "→ is pressed with a modifier in a lesson",
+      "ArrowRight",
+      false,
+      true,
+      "lesson",
+      { kind: "none" },
+    ],
   ])(
     "should pick the shortcut when %s",
     (_label, key, isTyping, hasModifier, surface, shortcut) => {
