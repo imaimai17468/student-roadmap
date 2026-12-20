@@ -774,7 +774,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-automation",
     lines: AI_LESSON_LINES["ai-automation"],
-    summary: `「AIによる自動化」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `処理のどの部分に知的な判断が必要なのかを見極めて従来のプログラムと組み合わせることと、継続的な自動化には実行状態の管理や冪等性、リトライ、監視、復旧の理解が依然として重要であることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "プログラムを書けるようになったら",
     title: "AIによる自動化",
     under: [
@@ -825,7 +825,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-safety",
     lines: AI_LESSON_LINES["ai-safety"],
-    summary: `「AIの安全性・責任」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `AIが誤った判断をしたときに何が起こり得るのかを考え、最小権限や、AIの判断とは独立した仕組みによって、AIが間違えたとしてもその結果を自分たちが引き受けられる環境を作ることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "AIの安全性・責任",
     under: [
