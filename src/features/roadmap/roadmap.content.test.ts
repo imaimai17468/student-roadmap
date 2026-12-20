@@ -430,7 +430,7 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should open the seven groups of 対人・協働能力 from its opening lesson, each group a lesson over its own steps and, in 相互理解 and 協働・チームワーク, over lessons too, when the track is listed", () => {
+  it("should open the seven groups of 対人・協働能力 from its opening lesson, each group a lesson over its own steps and, in 相互理解, 協働・チームワーク, 議論・合意形成, リーダーシップ・フォロワーシップ and 信頼・責任, over lessons too, when the track is listed", () => {
     expect(groupsBelow("collaboration-intro")).toStrictEqual([
       {
         group: "相互理解 dialog",
@@ -468,17 +468,19 @@ describe("the roadmap content", () => {
           "期待される役割をすり合わせる dialog",
         ],
       },
-      ...asLessonGroups([
-        [
-          "議論・合意形成",
-          [
-            "自分の意見と根拠を示す",
-            "事実と意見を区別する",
-            "異なる意見を比較する",
-            "意見の対立を経験する",
-            "合意形成・意思決定を行う",
-          ],
+      {
+        group: "議論・合意形成 dialog",
+        steps: [
+          "自分の意見と根拠を示す progress",
+          "事実と意見を区別する progress",
+          "異なる意見を比較する progress",
+          "意見の対立を経験する progress",
+          "合意形成・意思決定を行う progress",
+          "正しさと、人を動かすこと dialog",
+          "意見が異なる理由 dialog",
         ],
+      },
+      ...asLessonGroups([
         [
           "フィードバック",
           [
@@ -488,28 +490,30 @@ describe("the roadmap content", () => {
             "フィードバックをもとに改善する",
           ],
         ],
-        [
-          "リーダーシップ・フォロワーシップ",
-          [
-            "自ら提案する",
-            "他者を巻き込む",
-            "意思決定に責任を持つ",
-            "他者に仕事を任せる",
-            "他者の意思決定を支援する",
-            "チームの成長を支援する",
-          ],
-        ],
-        [
-          "信頼・責任",
-          [
-            "自分の能力と限界を伝える",
-            "期待値を調整する",
-            "問題や失敗を共有する",
-            "約束や責任と向き合う",
-            "自身の行動を振り返る",
-          ],
-        ],
       ]),
+      {
+        group: "リーダーシップ・フォロワーシップ dialog",
+        steps: [
+          "自ら提案する progress",
+          "他者を巻き込む progress",
+          "意思決定に責任を持つ progress",
+          "他者に仕事を任せる progress",
+          "他者の意思決定を支援する progress",
+          "チームの成長を支援する progress",
+          "指摘から提案へ dialog",
+        ],
+      },
+      {
+        group: "信頼・責任 dialog",
+        steps: [
+          "自分の能力と限界を伝える progress",
+          "期待値を調整する progress",
+          "問題や失敗を共有する progress",
+          "約束や責任と向き合う progress",
+          "自身の行動を振り返る progress",
+          "悪い知らせを伝えること、受け取ること dialog",
+        ],
+      },
     ]);
   });
 
