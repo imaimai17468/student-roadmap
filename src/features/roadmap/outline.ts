@@ -9,6 +9,7 @@ import type {
   Tier,
   TrackId,
 } from "./graph.ts";
+import { TIERS } from "./graph.ts";
 
 /**
  * An item written once in an outline: what the map shows for it, the lines
@@ -44,14 +45,8 @@ export interface OutlineGraph {
 }
 
 /** The tier one step further out; the outermost tier has none past it, which the content test reports. */
-const TIER_AFTER = {
-  0: 1,
-  1: 2,
-  2: 3,
-  3: 4,
-  4: 5,
-  5: 5,
-} satisfies Record<Tier, Tier>;
+const tierAfter = (tier: Tier): Tier =>
+  Option.getOrElse(Array.get(TIERS, tier + 1), () => tier);
 
 /** The edge by which `from` leads on to `to`, which waits until `from` is done. */
 export const leadTo = (from: string, to: string): RoadmapEdge => ({
@@ -88,7 +83,7 @@ export const outlineGraph = (
   root: OutlineRoot,
   entries: readonly OutlineEntry[]
 ): OutlineGraph => {
-  const tier = TIER_AFTER[root.tier];
+  const tier = tierAfter(root.tier);
   const parts = entries.map((entry): OutlineGraph => {
     if (isReference(entry)) {
       return {

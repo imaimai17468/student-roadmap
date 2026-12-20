@@ -1,5 +1,3 @@
-import type { Tier } from "./graph.ts";
-
 /** The size of a node's box in graph units, which the drawing and the layout share. */
 export const NODE_SIZE = { height: 60, width: 196 };
 
@@ -28,17 +26,11 @@ export const SEPARATION_HALF = {
 };
 
 /**
- * The least distance each tier sits from the hub, in graph units. The hub is
- * tier 0, so it sits on the centre, a hair off zero.
+ * The rings the tiers past the hub sit on at the least, in graph units: the
+ * first ring's distance from the hub, and how far each ring lies beyond the
+ * one inside it.
  */
-export const RING_RADII = {
-  0: Number.EPSILON,
-  1: 270,
-  2: 500,
-  3: 730,
-  4: 960,
-  5: 1190,
-} satisfies Record<Tier, number>;
+export const RINGS = { first: 270, step: 230 };
 
 /**
  * The angle, in radians, left empty between one category's tracks and the

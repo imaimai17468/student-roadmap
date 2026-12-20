@@ -14,7 +14,7 @@ import {
   LABEL_HALF_WIDTH,
   NODE_SIZE,
   PACKING_SEARCH,
-  RING_RADII,
+  RINGS,
   SECTOR_RADII,
   SEPARATION_BOX,
   SEPARATION_HALF,
@@ -56,23 +56,33 @@ export interface Track {
  * would not fit inside its angle there, and a node a comb holds sits where
  * the comb puts it.
  */
-export type Tier = 0 | 1 | 2 | 3 | 4 | 5;
+export type Tier = (typeof TIERS)[number];
+
+/** `numbers` as a tuple of the literal numbers they are. */
+const literalsOf = <const Numbers extends readonly number[]>(
+  ...numbers: Numbers
+): Numbers => numbers;
+
+/** Every tier, from the hub outward, each one more than the last. */
+export const TIERS = literalsOf(0, 1, 2, 3, 4, 5, 6);
+
+/**
+ * The least distance a node of `tier` sits from the hub, in graph units: the
+ * hub a hair off the centre, and each tier past it one ring's step further
+ * out than the first ring.
+ */
+export const ringRadiusOf = (tier: Tier): number => {
+  if (tier === 0) {
+    return Number.EPSILON;
+  }
+  return RINGS.first + (tier - 1) * RINGS.step;
+};
 
 /**
  * The part a node plays on the map: the hub, a lesson the guide speaks, or a
  * step whose status the student marks.
  */
 export type NodeRole = "hub" | "lesson" | "step";
-
-/** Only the hub sits on tier 0, at the centre. */
-const IS_HUB_TIER = {
-  0: true,
-  1: false,
-  2: false,
-  3: false,
-  4: false,
-  5: false,
-} satisfies Record<Tier, boolean>;
 
 const ROLE_OF_MODE = {
   dialog: "lesson",
@@ -84,7 +94,8 @@ export const nodeRoleOf = (node: {
   readonly mode: NodeMode;
   readonly tier: Tier;
 }): NodeRole => {
-  if (IS_HUB_TIER[node.tier]) {
+  // Only the hub sits on tier 0, at the centre.
+  if (node.tier === 0) {
     return "hub";
   }
   return ROLE_OF_MODE[node.mode.kind];
@@ -354,9 +365,6 @@ interface PlacedBus {
 }
 
 const CENTRE: Point = { x: 0, y: 0 };
-
-/** How far one ring lies beyond the one inside it. */
-const RING_STEP = RING_RADII[2] - RING_RADII[1];
 
 /** Whether `left` and `right` hold the same ids, in any order. */
 const isSameSet = (
@@ -648,8 +656,8 @@ const placesOf = (
       const angle = (span.from + span.to) / 2;
       const onRing = pointAt(
         Math.max(
-          RING_RADII[node.tier],
-          ...parents.map(({ at }) => Math.hypot(at.x, at.y) + RING_STEP)
+          ringRadiusOf(node.tier),
+          ...parents.map(({ at }) => Math.hypot(at.x, at.y) + RINGS.step)
         ),
         angle
       );
