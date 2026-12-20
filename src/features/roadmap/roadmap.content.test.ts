@@ -1,8 +1,8 @@
-import { String } from "effect";
+import { Array, String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { MarkedKind, NodeMode } from "./graph.ts";
-import { layoutGraph } from "./graph.ts";
 import { classifyLine } from "./lesson.ts";
+import { MERGED_ITEMS } from "./merged-items.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
 const ids = new Set(NODES.map((node) => node.id));
@@ -210,7 +210,7 @@ const CAMPUS_TREE = `
 │  ├─ コミュニケーションが苦手なとき [文章]
 │  ├─ サークルとの向き合い方 [文章]
 │  ├─ 飲みニケーションと飯コミュニケーション [文章]
-│  ├─ 技術以外の友人を持つ [ToDo]
+│  ├─ 技術以外の場で人と過ごす [ToDo]
 │  ├─ 友人と食事をする [ToDo]
 │  └─ サークル・部活動に触れる [ToDo]
 │
@@ -220,8 +220,7 @@ const CAMPUS_TREE = `
    ├─ 目的のない時間の価値 [文章]
    ├─ 友人と目的のない時間を過ごす [ToDo]
    ├─ 旅行や遠出をする [ToDo]
-   ├─ 仲間との合宿・共同制作 [ToDo]
-   └─ 学生だからできる経験をする [ToDo]`;
+   └─ 仲間との合宿・共同制作 [ToDo]`;
 /**
  * Each item of a tree drawn with box-drawing branches, three characters a
  * level, as its depth, title and mode: a line ending in `[ToDo]` is the kind
@@ -316,6 +315,28 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should give every link an absolute https URL and a label to read when the nodes are listed", () => {
+    const links = NODES.flatMap((node) => node.links ?? []);
+    expect([
+      Array.isReadonlyArrayNonEmpty(links),
+      links.filter(
+        (link) =>
+          !URL.canParse(link.url) ||
+          new URL(link.url).protocol !== "https:" ||
+          String.isEmpty(link.label.trim())
+      ),
+    ]).toStrictEqual([true, []]);
+  });
+
+  it("should list each URL once under an item when the nodes are listed, so each link keeps its own key", () => {
+    expect(
+      NODES.filter((node) => {
+        const urls = (node.links ?? []).map((link) => link.url);
+        return new Set(urls).size !== urls.length;
+      }).map((node) => node.id)
+    ).toStrictEqual([]);
+  });
+
   it("should give every node its track's category when the nodes are listed", () => {
     expect(
       NODES.filter((node) => categoryOfTrack.get(node.track) !== node.category)
@@ -356,12 +377,13 @@ describe("the roadmap content", () => {
     ).toStrictEqual(["nw-community -> te-community-students"]);
   });
 
-  it("should give an item shared across categories a box in each parent's track when the real roadmap is laid out", () => {
+  it("should carry each folded item over to an item on the map and keep no folded item on it, when the merged items are listed", () => {
+    const onMap = new Set(NODES.map((node) => node.id));
     expect(
-      layoutGraph(NODES, EDGES, TRACKS, CATEGORIES)
-        .nodes.filter((box) => box.node.id === "te-community-students")
-        .map((box) => box.track)
-    ).toStrictEqual(["expertise", "network"]);
+      [...MERGED_ITEMS].filter(
+        ([folded, kept]) => onMap.has(folded) || !onMap.has(kept)
+      )
+    ).toStrictEqual([]);
   });
 
   it("should give every item hung on a comb a comb of its own when it leads on to items in its track, since the map lays such items out on combs alone", () => {
@@ -438,7 +460,7 @@ describe("the roadmap content", () => {
           "傾聴する progress",
           "相手に質問する progress",
           "相手の立場や背景を理解する progress",
-          "自分と異なる価値観に触れる progress",
+          "協働する相手の価値観や背景の違いを知る progress",
           "態度と能力 dialog",
           "専門性に耳を傾ける dialog",
         ],
@@ -474,7 +496,7 @@ describe("the roadmap content", () => {
           "自分の意見と根拠を示す progress",
           "事実と意見を区別する progress",
           "異なる意見を比較する progress",
-          "意見の対立を経験する progress",
+          "意見が食い違ったときに前提を確かめる progress",
           "合意形成・意思決定を行う progress",
           "正しさと、人を動かすこと dialog",
           "意見が異なる理由 dialog",
@@ -484,7 +506,6 @@ describe("the roadmap content", () => {
         [
           "フィードバック",
           [
-            "他者から評価を受ける",
             "他者にフィードバックを行う",
             "指摘の妥当性を考える",
             "フィードバックをもとに改善する",
@@ -547,8 +568,7 @@ describe("the roadmap content", () => {
         [
           "情報リテラシー",
           [
-            "一次情報に触れる",
-            "情報の出典を確認する",
+            "情報の出典を確かめ、一次情報に触れる",
             "複数の情報源を比較する",
             "情報発信者の立場や利害を考える",
             "自身の認知バイアスについて知る",
@@ -623,6 +643,224 @@ describe("the roadmap content", () => {
     ]);
   });
 
+  it("should open 組み込み・ハードウェア over its language, microcontroller, circuit, firmware, protocol, FPGA and PCB lessons and its steps, when the track is listed", () => {
+    expect({
+      fields: below("tm-embedded").map(labelOf),
+      sizes: below("tm-embedded").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "プログラミング言語 dialog",
+        "マイクロコントローラ dialog",
+        "電子回路・計測 dialog",
+        "ファームウェア・RTOS dialog",
+        "通信プロトコル dialog",
+        "FPGA・デジタル設計 dialog",
+        "PCB設計・製造 dialog",
+        "CAD・機構設計 progress",
+        "IoT progress",
+        "制御工学 progress",
+        "ロボティクス progress",
+      ],
+      sizes: [3, 5, 6, 8, 4, 3, 5, 0, 0, 0, 0],
+    });
+  });
+
+  it("should lead from バックエンド to JavaScriptランタイム and Webフレームワーク・HTTPライブラリ, each a lesson over the tools under it, when the track is listed", () => {
+    expect({
+      frameworks: below("tm-be-web-framework").map(labelOf),
+      runtimes: below("tm-be-js-runtime").map(labelOf),
+    }).toStrictEqual({
+      frameworks: [
+        "Express progress",
+        "Fastify progress",
+        "NestJS progress",
+        "Hono progress",
+        "Elysia progress",
+        "Django progress",
+        "Flask progress",
+        "FastAPI progress",
+        "Spring Boot progress",
+        "Quarkus progress",
+        "Ktor progress",
+        "ASP.NET Core progress",
+        "Ruby on Rails progress",
+        "Sinatra progress",
+        "Laravel progress",
+        "Symfony progress",
+        "net/http（Go標準ライブラリ） progress",
+        "Gin progress",
+        "Echo progress",
+        "chi progress",
+        "Axum progress",
+        "Actix Web progress",
+        "Rocket progress",
+      ],
+      runtimes: [
+        "Node.js progress",
+        "Deno progress",
+        "Bun progress",
+        "workerd progress",
+      ],
+    });
+  });
+
+  it("should open セキュリティ over its basics, risk, Web, crypto, assessment and supply-chain lessons, with 認証・認可 from the backend and インシデント対応 and クラウドセキュリティ from インフラ・クラウド, when the track is listed", () => {
+    expect({
+      fields: below("tm-security").map(labelOf),
+      sizes: below("tm-security").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "セキュリティの基礎 progress",
+        "リスク・脅威モデリング dialog",
+        "Webアプリケーションセキュリティ dialog",
+        "ネットワークセキュリティ progress",
+        "暗号技術 dialog",
+        "脆弱性診断・管理 dialog",
+        "CTF progress",
+        "ソフトウェアサプライチェーン dialog",
+        "デジタルフォレンジック progress",
+        "インシデント対応 progress",
+        "クラウドセキュリティ dialog",
+      ],
+      sizes: [0, 2, 5, 0, 4, 4, 0, 4, 0, 0, 8],
+    });
+  });
+
+  it("should open インフラ・クラウド over Linux, シェルスクリプト and ten lessons, each over the steps under it, with ロールバック and 最小権限 also under 「AIの扱い方」, when the track is listed", () => {
+    expect({
+      lessons: below("tm-infra").map(labelOf),
+      shared: ["ai-rollback", "ai-least-privilege"].map(
+        (id) => EDGES.filter((edge) => edge.to === id).length
+      ),
+      sizes: below("tm-infra").map((id) => below(id).length),
+    }).toStrictEqual({
+      lessons: [
+        "Linux progress",
+        "シェルスクリプト progress",
+        "ネットワーク dialog",
+        "仮想化・コンテナ dialog",
+        "クラウドサービス dialog",
+        "クラウドの構成要素 dialog",
+        "ホスティング・BaaS dialog",
+        "CI/CD dialog",
+        "Infrastructure as Code dialog",
+        "オブザーバビリティ dialog",
+        "クラウドセキュリティ dialog",
+        "SRE dialog",
+      ],
+      shared: [2, 2],
+      sizes: [0, 0, 10, 7, 9, 10, 8, 8, 7, 8, 8, 9],
+    });
+  });
+
+  it("should open データエンジニアリング over SQL, データモデリング, its pipeline, platform, processing and quality lessons and データ可視化, when the track is listed", () => {
+    expect({
+      fields: below("tm-data").map(labelOf),
+      sizes: below("tm-data").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "SQL progress",
+        "データモデリング progress",
+        "データパイプライン dialog",
+        "データ基盤 dialog",
+        "バッチ・ストリーム処理 dialog",
+        "データ品質・ガバナンス dialog",
+        "データ可視化 progress",
+      ],
+      sizes: [0, 0, 7, 6, 7, 5, 0],
+    });
+  });
+
+  it("should open AI・機械学習 over its fields, with 機械学習, 深層学習, モデルの評価, 推論の最適化 and MLOps as lessons over their steps, when the track is listed", () => {
+    expect({
+      fields: below("tm-ai").map(labelOf),
+      sizes: below("tm-ai").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "数学的基礎 dialog",
+        "Python progress",
+        "データ分析・前処理 progress",
+        "機械学習 dialog",
+        "深層学習 dialog",
+        "学習フレームワーク dialog",
+        "応用領域 dialog",
+        "生成AI dialog",
+        "モデルの評価 dialog",
+        "推論の最適化 dialog",
+        "AIの安全性・倫理 progress",
+        "MLOps dialog",
+      ],
+      sizes: [4, 0, 0, 9, 7, 4, 6, 12, 8, 8, 0, 7],
+    });
+  });
+
+  it("should open Web標準 and Webアクセシビリティ under フロントエンド and アクセシビリティとインクルーシブデザイン under UI/UX as lessons over their lessons and steps, when the track is listed", () => {
+    expect({
+      a11y: below("tm-fe-a11y").map(labelOf),
+      standards: below("tm-fe-web-standards").map(labelOf),
+      ux: below("tm-ux-a11y").map(labelOf),
+    }).toStrictEqual({
+      a11y: [
+        "WCAGと適合性 dialog",
+        "セマンティクスとWAI-ARIA dialog",
+        "アクセシビリティツリー dialog",
+        "アクセシビリティの検証 dialog",
+        "アクセシビリティを構造で担保する dialog",
+        "W3C WAI progress",
+        "WCAG 2.2 progress",
+        "WCAG 3 progress",
+        "JIS X 8341-3 progress",
+        "WAI-ARIA progress",
+        "ARIA Authoring Practices Guide progress",
+        "Accessibility API Mappings progress",
+        "ATAG・UAAG progress",
+        "Accessible Name progress",
+        "キーボード操作・フォーカス管理 progress",
+        "スクリーンリーダー progress",
+        "コントラスト・色覚特性 progress",
+        "リフロー・文字サイズ progress",
+        "モーション・ユーザー設定 progress",
+        "フォーム・エラーメッセージ progress",
+        "axe-core progress",
+        "Lighthouse progress",
+        "アクセシビリティ試験 progress",
+      ],
+      standards: [
+        "W3C progress",
+        "WHATWG progress",
+        "Ecma International・TC39 progress",
+        "IETF・RFC progress",
+        "HTML Living Standard progress",
+        "CSS Specifications progress",
+        "DOM Standard progress",
+        "Web Platform Tests progress",
+        "Baseline・ブラウザ互換性 progress",
+      ],
+      ux: [
+        "ユニバーサルデザイン progress",
+        "インクルーシブデザイン progress",
+        "当事者参加・ユーザビリティ評価 progress",
+      ],
+    });
+  });
+
+  it("should open モバイル・デスクトップ over iOS, Android, cross-platform, desktop, device and distribution lessons, each over the steps under it, when the track is listed", () => {
+    expect({
+      fields: below("tm-mobile").map(labelOf),
+      sizes: below("tm-mobile").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "iOS dialog",
+        "Android dialog",
+        "クロスプラットフォーム dialog",
+        "デスクトップ dialog",
+        "デバイスAPI・ライフサイクル dialog",
+        "アプリケーション配信 dialog",
+      ],
+      sizes: [4, 4, 7, 9, 8, 5],
+    });
+  });
+
   it("should open ソフトウェア設計, フロントエンドアーキテクチャ and バックエンドアーキテクチャ as lessons over their own lessons and steps, when the track is listed", () => {
     expect({
       backend: below("tm-be-architecture").map(labelOf),
@@ -672,6 +910,25 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open ゲーム・グラフィックス over its language, engine, graphics, design, networking and asset lessons and XR, when the track is listed", () => {
+    expect({
+      fields: below("tm-game").map(labelOf),
+      sizes: below("tm-game").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "プログラミング言語 dialog",
+        "ゲームエンジン・フレームワーク dialog",
+        "コンピュータグラフィックス dialog",
+        "グラフィックスAPI dialog",
+        "ゲームの設計と実行 dialog",
+        "リアルタイム通信 dialog",
+        "アセット制作 dialog",
+        "XR（VR・AR・MR） progress",
+      ],
+      sizes: [3, 8, 7, 5, 6, 3, 4, 0],
+    });
+  });
+
   it("should open 形式手法 under 共通技術 as a lesson over its lesson and steps, when the track is listed", () => {
     expect(below("tc-formal").map(labelOf)).toStrictEqual([
       "何を証明したのか dialog",
@@ -687,12 +944,31 @@ describe("the roadmap content", () => {
     ]);
   });
 
+  it("should open UI/UX over UIデザイン, its steps, ユーザーリサーチ・評価 and デザインシステム, with the frontend's Webアクセシビリティ also under it, when the track is listed", () => {
+    expect({
+      fields: below("tm-uiux").map(labelOf),
+      sizes: below("tm-uiux").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "UIデザイン dialog",
+        "UXデザイン progress",
+        "情報設計 progress",
+        "アクセシビリティとインクルーシブデザイン dialog",
+        "Webアクセシビリティ dialog",
+        "インタラクションデザイン progress",
+        "ユーザーリサーチ・評価 dialog",
+        "デザインシステム dialog",
+      ],
+      sizes: [3, 0, 0, 3, 23, 0, 3, 3],
+    });
+  });
+
   it("should lead from チーム開発 of 目的駆動 to its lessons on development processes before its steps, when the track is listed", () => {
     expect(below("tp-team").map(labelOf)).toStrictEqual([
       "ウォーターフォールとアジャイル dialog",
       "スクラム dialog",
-      "カンバン progress",
-      "エクストリームプログラミング（XP） progress",
+      "カンバンを試してみる progress",
+      "XPの実践を試してみる progress",
       "チームを組む progress",
       "開発方針を決める progress",
       "タスクを管理する progress",
@@ -702,29 +978,155 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should lead from 勉強の始め方 and 自分の興味・関心を知る of 探索駆動 to the lessons and steps under each, when the track is listed", () => {
+  it("should open コンピュータサイエンス over its algorithm and theory lessons and its fields, when the track is listed", () => {
     expect({
-      interest: below("te-interest").map(labelOf),
-      start: below("te-start").map(labelOf),
+      fields: below("tm-cs").map(labelOf),
+      sizes: below("tm-cs").map((id) => below(id).length),
     }).toStrictEqual({
-      interest: [
-        "面白いと感じたことを振り返る progress",
-        "疑問に思ったことを深掘りする progress",
-        "今まで触れてこなかった技術に触れる progress",
-        "興味のある領域を見つける progress",
-        "他者の興味に便乗する dialog",
+      fields: [
+        "アルゴリズム・データ構造 dialog",
+        "計算の原理 dialog",
+        "コンピュータアーキテクチャ progress",
+        "オペレーティングシステム progress",
+        "コンピュータネットワーク progress",
+        "プログラミング言語理論 progress",
+        "コンパイラ・インタプリタ progress",
+        "型理論 progress",
+        "情報理論 progress",
+        "暗号理論 progress",
+        "並行・並列計算 progress",
+        "形式手法・形式検証 progress",
+        "データベース理論 progress",
+        "分散計算 progress",
+        "人間とコンピュータの相互作用（HCI） progress",
       ],
-      start: [
-        "教材の探し方 dialog",
-        "技術情報の調べ方 dialog",
-        "AIの活用方法 dialog",
-        "分からないこととの向き合い方 dialog",
-        "学習を継続するための考え方 dialog",
-        "上達するということ dialog",
-        "下手である時間 dialog",
-        "学び捨てるということ dialog",
+      sizes: [2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    });
+  });
+
+  it("should lead from フロントエンド to UIライブラリ・フレームワーク, Webアプリケーションフレームワーク and HTML・ハイパーメディア中心の開発, each a lesson over the tools under it, when the track is listed", () => {
+    expect({
+      hypermedia: below("tm-fe-hypermedia").map(labelOf),
+      ui: below("tm-fe-ui").map(labelOf),
+      webapp: below("tm-fe-webapp").map(labelOf),
+    }).toStrictEqual({
+      hypermedia: [
+        "Vanilla JavaScript progress",
+        "Web Components progress",
+        "htmx progress",
+        "Datastar progress",
+        "jQuery progress",
+      ],
+      ui: [
+        "React progress",
+        "Vue progress",
+        "Svelte progress",
+        "Angular progress",
+        "Solid progress",
+        "Preact progress",
+        "Qwik progress",
+        "Lit progress",
+        "Alpine.js progress",
+      ],
+      webapp: [
+        "Next.js progress",
+        "Nuxt progress",
+        "SvelteKit progress",
+        "React Router progress",
+        "TanStack Start progress",
+        "Remix 3 progress",
+        "Astro progress",
+        "Qwik City progress",
+        "Fresh progress",
       ],
     });
+  });
+
+  it("should lead from each lesson of 探索駆動 to its steps, with the essays under 勉強の始め方 and 自分の興味・関心を知る kept as lessons, when the track is listed", () => {
+    expect(
+      below("tech-explore").map((id) => [labelOf(id), below(id).map(labelOf)])
+    ).toStrictEqual([
+      [
+        "勉強の始め方 dialog",
+        [
+          "上達するということ dialog",
+          "下手である時間 dialog",
+          "学び捨てるということ dialog",
+          "入門教材を探してみる progress",
+          "公式ドキュメントを読んでみる progress",
+          "エラーメッセージから原因を調べる progress",
+          "分からないことを言語化する progress",
+          "異なる学習方法を試してみる progress",
+        ],
+      ],
+      [
+        "技術の世界を知る dialog",
+        [
+          "エンジニアの職種を調べる progress",
+          "ソフトウェアの種類を調べる progress",
+          "ソフトウェアが動く仕組みを調べる progress",
+          "技術と社会の関係を調べる progress",
+          "身近なサービスの技術を調べる progress",
+        ],
+      ],
+      [
+        "技術に触れてみる dialog",
+        [
+          "プログラミングを体験する progress",
+          "Webサイトを作ってみる progress",
+          "APIを使ってみる progress",
+          "サーバーを動かしてみる progress",
+          "AIを使った開発をしてみる progress",
+          "ゲームを作ってみる progress",
+          "電子工作をしてみる progress",
+          "アルゴリズム問題を解いてみる progress",
+          "モバイルアプリを作ってみる progress",
+          "データを分析してみる progress",
+          "クラウドサービスを使ってみる progress",
+          "CTFに挑戦してみる progress",
+        ],
+      ],
+      [
+        "他者の成果に触れる dialog",
+        [
+          "技術記事を読んでみる progress",
+          "技術書を読んでみる progress",
+          "技術登壇を見てみる progress",
+          "OSSを触ってみる progress",
+          "他の学生の成果物を見てみる progress",
+          "企業の技術ブログを読んでみる progress",
+          "興味のある研究論文を読んでみる progress",
+        ],
+      ],
+      [
+        "技術コミュニティに触れる dialog",
+        [
+          "技術イベントに参加する progress",
+          "勉強会に参加する progress",
+          "学生コミュニティに参加する progress",
+          "エンジニアと話してみる progress",
+          "他者の学び方を知る progress",
+        ],
+      ],
+      [
+        "技術以外の世界に触れる dialog",
+        [
+          "異なる学問に触れてみる progress",
+          "異なる産業について調べる progress",
+          "身近な社会課題を調べる progress",
+          "異なる専門性を持つ人と話す progress",
+        ],
+      ],
+      [
+        "自分の興味・関心を知る dialog",
+        [
+          "他者の興味に便乗する dialog",
+          "面白いと感じたことを振り返る progress",
+          "疑問に思ったことを深掘りする progress",
+          "今まで触れてこなかった技術に触れる progress",
+        ],
+      ],
+    ]);
   });
 
   it("should open the nine groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps or, in 働くということ, over lessons, and 長期的なキャリア形成 over both, when the track is listed", () => {
@@ -789,7 +1191,7 @@ describe("the roadmap content", () => {
             "自身の選択基準を整理する",
             "複数の企業や選考に触れる",
             "選考結果やフィードバックを振り返る",
-            "内定先の労働条件を比較する",
+            "内定先の労働条件を確かめる",
             "就職活動の終わり方を考える",
           ],
         ],
@@ -801,7 +1203,7 @@ describe("the roadmap content", () => {
           "異なるキャリアを歩む人の話を聞く progress",
           "スペシャリストとマネジメントの違いを知る progress",
           "転職・独立・起業について知る progress",
-          "キャリア選択を見直す機会を設ける progress",
+          "キャリア選択を見直す progress",
           "専門性の向こう側 dialog",
         ],
       },
@@ -840,10 +1242,9 @@ describe("the roadmap content", () => {
         group: "自己理解・自己認識 dialog",
         steps: [
           "自分の得意なことと苦手なことを考える reflection",
-          "自分の優秀さを認識する reflection",
           "他者から見た自分を知る reflection",
           "自分が抑圧している側面について考える reflection",
-          "過去と現在の自分を比較する reflection",
+          "過去の自分を振り返る reflection",
           "自責と他責 dialog",
         ],
       },
@@ -864,7 +1265,6 @@ describe("the roadmap content", () => {
             "自分の感情を言語化してみる",
             "劣等感や焦燥感の背景を考える",
             "自分が冷笑する理由を考える",
-            "自分が熱中できるものを振り返る",
             "悩みを誰かに話してみる",
           ],
         ],
@@ -894,11 +1294,9 @@ describe("the roadmap content", () => {
         group: "時間・挑戦・失敗 dialog",
         steps: [
           "時間や年齢に対する価値観を考える reflection",
-          "自分で期限を設けて何かに取り組む reflection",
-          "成功・失敗の判断基準を考える reflection",
+          "挑戦に判断するための区切りを設ける reflection",
           "失敗した経験を振り返る reflection",
           "挑戦をやめるという選択について考える reflection",
-          "過去の選択を現在の視点で見直す reflection",
           "現在の能力を超えた挑戦 dialog",
         ],
       },
@@ -909,7 +1307,7 @@ describe("the roadmap content", () => {
             "役に立たないことに没頭する",
             "興味の赴くままに寄り道する",
             "新しい趣味を始めてみる",
-            "子供の頃に好きだったことを振り返る",
+            "夢中になったものを思い出す",
             "成果を求めず何かを作ってみる",
           ],
         ],
@@ -993,8 +1391,6 @@ describe("the roadmap content", () => {
             "異なる世代の人と関わる",
             "異なる専門性を持つ人と関わる",
             "興味や価値観を共有する",
-            "尊敬できる人を見つける",
-            "既存の人間関係を大切にする",
           ],
         ],
       ]),
@@ -1004,7 +1400,7 @@ describe("the roadmap content", () => {
           "学生コミュニティに参加する progress",
           "技術コミュニティに参加する progress",
           "オンラインコミュニティに参加する progress",
-          "イベントに参加する progress",
+          "イベントで人と話してみる progress",
           "イベントの運営に関わる progress",
           "自らコミュニティを立ち上げる progress",
           "技術コミュニティというお祭り dialog",
@@ -1014,11 +1410,10 @@ describe("the roadmap content", () => {
         [
           "発信・アウトプット",
           [
-            "SNSで発信する",
+            "自分の考えや取り組みを発信する",
             "技術記事を書く",
             "成果物を公開する",
             "LT・技術登壇を経験する",
-            "自身の考えや価値観を発信する",
             "他者の発信に反応する",
           ],
         ],
@@ -1027,9 +1422,7 @@ describe("the roadmap content", () => {
         group: "社会的信用・認知 dialog",
         steps: [
           "自身の活動を記録する progress",
-          "自身の専門性を公開する progress",
           "ポートフォリオを公開する progress",
-          "継続的に活動する progress",
           "自身に対する他者の認識を知る progress",
           "知名度と能力は異なる dialog",
           "飾らないことによって得られる信頼 dialog",
@@ -1041,7 +1434,7 @@ describe("the roadmap content", () => {
           [
             "興味のある活動を探す",
             "自ら機会を求める",
-            "興味や希望を他者に伝える",
+            "できることと挑戦したいことを伝える",
             "他者からの誘いに応じる",
             "自ら新しい活動を企画する",
             "人と人をつなぐ",
@@ -1055,7 +1448,6 @@ describe("the roadmap content", () => {
             "後輩の相談に乗る",
             "他者に機会を提供する",
             "OSS・コミュニティに貢献する",
-            "自身が受けた支援を振り返る",
           ],
         ],
       ]),

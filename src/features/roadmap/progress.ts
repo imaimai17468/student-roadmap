@@ -55,34 +55,57 @@ const encodeStoredProgress = Schema.encodeOption(
   Schema.fromJsonString(Schema.Record(Schema.String, StartedSchema))
 );
 
+/** What the map tells `decodeProgress` about the items a save may name. */
+export interface MapItems {
+  /** The kind of each item on the map. */
+  readonly kinds: ReadonlyMap<string, NodeMode["kind"]>;
+  /** An item folded into another, mapped to the item that took it over. */
+  readonly mergedInto: ReadonlyMap<string, string>;
+}
+
 /**
- * Reads progress saved by `encodeProgress`, given the kind of each item on the
- * map. Text that is not such a record reads as no progress, an entry naming an
- * item outside `kinds` or a status this version does not know is dropped, so a
- * stale save from an older map never breaks the page, and each status reads
- * as `READ_AS` says for its item's kind.
+ * Reads progress saved by `encodeProgress`. Text that is not such a record
+ * reads as no progress, an entry naming an item outside `items.kinds` or a
+ * status this version does not know is dropped, so a stale save from an older
+ * map never breaks the page, and each status reads as `READ_AS` says for its
+ * item's kind. An entry for an item folded into another carries over to that
+ * item, unless the save already holds an entry for it.
  */
-export const decodeProgress = (
-  text: string,
-  kinds: ReadonlyMap<string, NodeMode["kind"]>
-): Progress =>
+const readEntry =
+  (items: MapItems) =>
+  ([saved, status]: readonly [string, string]): readonly (readonly [
+    string,
+    Started,
+  ])[] =>
+    Option.toArray(
+      Option.filter(Option.some(status), isStarted).pipe(
+        Option.flatMap((started) => {
+          const id = Option.getOrElse(
+            Option.fromNullishOr(items.mergedInto.get(saved)),
+            () => saved
+          );
+          return Option.fromNullishOr(items.kinds.get(id)).pipe(
+            Option.flatMap((kind) => READ_AS[kind][started]),
+            Option.map((as): readonly [string, Started] => [id, as])
+          );
+        })
+      )
+    );
+
+export const decodeProgress = (text: string, items: MapItems): Progress =>
   Option.match(decodeStoredProgress(text), {
     onNone: () => EMPTY_PROGRESS,
     onSome: (record) =>
+      // A Map keeps the last entry for an id, so carried entries go first and
+      // an item's own entry wins over one carried from a folded item.
       new Map(
-        Object.entries(record).flatMap(
-          ([id, status]): readonly (readonly [string, Started])[] => {
-            if (!isStarted(status)) {
-              return [];
-            }
-            return Option.toArray(
-              Option.fromNullishOr(kinds.get(id)).pipe(
-                Option.flatMap((kind) => READ_AS[kind][status]),
-                Option.map((read): readonly [string, Started] => [id, read])
-              )
-            );
-          }
-        )
+        Object.entries(record)
+          .toSorted(
+            ([one], [other]) =>
+              Number(items.mergedInto.has(other)) -
+              Number(items.mergedInto.has(one))
+          )
+          .flatMap(readEntry(items))
       ),
   });
 

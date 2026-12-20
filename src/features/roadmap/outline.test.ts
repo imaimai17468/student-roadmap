@@ -1,5 +1,12 @@
+import type { Array } from "effect";
 import { describe, expect, it } from "vite-plus/test";
-import type { MarkedKind, RoadmapEdge, Tier, TrackId } from "./graph.ts";
+import type {
+  ItemLink,
+  MarkedKind,
+  RoadmapEdge,
+  Tier,
+  TrackId,
+} from "./graph.ts";
 import type { OutlineRoot } from "./outline.ts";
 import { outlineGraph, withSharedEdges } from "./outline.ts";
 
@@ -56,6 +63,17 @@ describe(outlineGraph, () => {
         },
       ],
     });
+  });
+
+  it("should carry an item's links onto its node when the outline lists links for it", () => {
+    const links: Array.NonEmptyReadonlyArray<ItemLink> = [
+      { label: "読みもの", url: "https://example.com/" },
+    ];
+    expect(
+      outlineGraph(root, [
+        { id: "read", links, summary: "", timing: "", title: "" },
+      ]).nodes.map((node) => node.links)
+    ).toStrictEqual([links]);
   });
 
   it.each([

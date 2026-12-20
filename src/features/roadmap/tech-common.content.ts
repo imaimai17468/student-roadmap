@@ -1,6 +1,5 @@
 import type { OutlineEntry } from "./outline.ts";
 import { TECH_LESSON_LINES } from "./tech-lessons.content.ts";
-import { OPENS_BELOW } from "./track-lessons.content.ts";
 
 /** The items under 共通技術, which every field uses. */
 export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
@@ -42,13 +41,21 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tc-design",
     lines: TECH_LESSON_LINES["tc-design"],
-    summary: `設計とはどの複雑性をどこで引き受けるのかを決めることでもあり、アーキテクチャは正解となる構造を覚えるためではなくソフトウェアの複雑性と向き合うためのものであることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "設計とはどの複雑性をどこで引き受けるのかを決めることでもあり、アーキテクチャは正解となる構造を覚えるためではなくソフトウェアの複雑性と向き合うためのものであることを、案内役と話しながら知る。",
     timing: "ある程度の大きさのものを作ったら",
     title: "ソフトウェア設計",
     under: [
       {
         id: "tc-no-silver-bullet",
         lines: TECH_LESSON_LINES["tc-no-silver-bullet"],
+        links: [
+          {
+            label:
+              "No Silver Bullet — Essence and Accidents of Software Engineering（Fred Brooks）",
+            url: "https://cin.ufpe.br/~java/graduacao/referencias/BrooksNoSilverBullet.html",
+          },
+        ],
         summary:
           "Fred Brooks の『No Silver Bullet』が分けた本質的な複雑性と偶発的な複雑性と、一つの技術にあらゆる問題の解決を期待するべきではないことを、案内役と話しながら知る。",
         timing: "ある程度の大きさのものを作ったら",
@@ -93,6 +100,12 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tc-tdd",
         lines: TECH_LESSON_LINES["tc-tdd"],
+        links: [
+          {
+            label: "Test Driven Development（Martin Fowler）",
+            url: "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+          },
+        ],
         summary:
           "テスト駆動開発は、何を実現するのかを検証可能な形で表現し、その基準をもとに実装し設計を改善していくための方法であり、テストが通ることとソフトウェアが正しいことは異なることを、案内役と話しながら知る。",
         timing: "ある程度の大きさのものを作ったら",
@@ -110,7 +123,8 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tc-formal",
     lines: TECH_LESSON_LINES["tc-formal"],
-    summary: `数学や論理学を用いてシステムの仕様を記述し、その性質を厳密に推論・検証する技術と、その価値を保証の範囲と費用対効果の中で評価することを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "数学や論理学を用いてシステムの仕様を記述し、その性質を厳密に推論・検証する技術と、その価値を保証の範囲と費用対効果の中で評価することを、案内役と話しながら知る。",
     timing: "ある程度の大きさのものを作ったら",
     title: "形式手法",
     under: [

@@ -1,7 +1,7 @@
 import type { RoadmapNode } from "./graph.ts";
 import { INTELLECT_LESSON_LINES } from "./intellect-lessons.content.ts";
 import type { OutlineEntry } from "./outline.ts";
-import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
+import { TRACK_LESSON_LINES } from "./track-lessons.content.ts";
 
 /** The lesson that opens 「教養・知的能力」, whose groups hang on a wide comb below it. */
 export const INTELLECT_INTRO = {
@@ -9,7 +9,8 @@ export const INTELLECT_INTRO = {
   category: "self",
   id: "intellect-intro",
   mode: { kind: "dialog", lines: TRACK_LESSON_LINES.intellect },
-  summary: `案内役の話を聞いて、何ができるようになるのかだけでなく、何を知り、どのように世界を捉えられるようになるのかという視点から、自分の成長を考える。${OPENS_BELOW}`,
+  summary:
+    "案内役の話を聞いて、何ができるようになるのかだけでなく、何を知り、どのように世界を捉えられるようになるのかという視点から、自分の成長を考える。",
   tier: 1,
   timing: "いつでも",
   title: "世界の捉え方",
@@ -21,7 +22,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-logic",
     lines: INTELLECT_LESSON_LINES["il-logic"],
-    summary: `筋道を立てて考え、結論がどれだけ確かなのかを判断するための考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "筋道を立てて考え、結論がどれだけ確かなのかを判断するための考え方を、案内役と話しながら知る。",
     timing: "いつでも",
     title: "論理的思考・推論",
     under: [
@@ -81,7 +83,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-inquiry",
     lines: INTELLECT_LESSON_LINES["il-inquiry"],
-    summary: `与えられた問いに答えるのとは別に、まだ問題として認識されていないことに気づき、自分で問いを持つことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "与えられた問いに答えるのとは別に、まだ問題として認識されていないことに気づき、自分で問いを持つことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "問い・探究",
     under: [
@@ -141,23 +144,17 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-info",
     lines: INTELLECT_LESSON_LINES["il-info"],
-    summary: `得た情報の確かさを判断し、自分の受け取り方の偏りにも気づくための考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "得た情報の確かさを判断し、自分の受け取り方の偏りにも気づくための考え方を、案内役と話しながら知る。",
     timing: "いつでも",
     title: "情報リテラシー",
     under: [
       {
-        id: "il-primary",
-        summary:
-          "ニュースや記事で紹介されている調査や発表について、元になった資料を探して読んでみる。紹介のされ方と元の内容が違うことがあると分かる。",
-        timing: "ニュースや記事を読むとき",
-        title: "一次情報に触れる",
-      },
-      {
         id: "il-check-source",
         summary:
-          "記事やSNSの投稿を読んだら、誰が発信しているのか、元になった資料が示されているのか、いつの情報なのかを確かめてみる。出典が書かれていない情報が、思っていたより多いことに気づくことがある。",
+          "記事やSNSの投稿を読んだら、誰が発信しているのか、いつの情報なのか、元になった資料が示されているのかを確かめ、元の資料を探して読んでみる。紹介のされ方と元の内容が違うことに気づくことがある。",
         timing: "ニュースや記事を読むとき",
-        title: "情報の出典を確認する",
+        title: "情報の出典を確かめ、一次情報に触れる",
       },
       {
         id: "il-compare-sources",
@@ -185,7 +182,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-quant",
     lines: INTELLECT_LESSON_LINES["il-quant"],
-    summary: `物事を数値で捉えることと、その数値が何を表し、何を表していないのかを理解することを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "物事を数値で捉えることと、その数値が何を表し、何を表していないのかを理解することを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "定量的思考",
     under: [
@@ -229,7 +227,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-language",
     lines: INTELLECT_LESSON_LINES["il-language"],
-    summary: `文章から書き手が結論に至るまでの考えをたどることと、書くことで自分の考えを整理することを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "文章から書き手が結論に至るまでの考えをたどることと、書くことで自分の考えを整理することを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "言語・読解",
     under: [
@@ -289,7 +288,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-humanities",
     lines: INTELLECT_LESSON_LINES["il-humanities"],
-    summary: `人間と社会を対象にする学問が、どんな問いを立てているのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "人間と社会を対象にする学問が、どんな問いを立てているのかを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "人文科学・社会科学",
     under: [
@@ -340,7 +340,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-science",
     lines: INTELLECT_LESSON_LINES["il-science"],
-    summary: `自然の現象を観察と実験で確かめていく学問の考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "自然の現象を観察と実験で確かめていく学問の考え方を、案内役と話しながら知る。",
     timing: "いつでも",
     title: "自然科学",
     under: [
@@ -384,7 +385,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-arts",
     lines: INTELLECT_LESSON_LINES["il-arts"],
-    summary: `芸術や文化には機能や効率では説明できない価値があることと、自分が何に魅力を感じるのかを大切にすることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "芸術や文化には機能や効率では説明できない価値があることと、自分が何に魅力を感じるのかを大切にすることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "芸術・文化",
     under: [
@@ -428,7 +430,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "il-ethics",
     lines: INTELLECT_LESSON_LINES["il-ethics"],
-    summary: `何が望ましいのかを考え、自分の判断を振り返ることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "何が望ましいのかを考え、自分の判断を振り返ることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "倫理・価値判断",
     under: [

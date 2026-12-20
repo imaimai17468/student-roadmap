@@ -40,7 +40,7 @@ export const NODES: readonly RoadmapNode[] = [
     id: "start",
     mode: { kind: "dialog", lines: START_LESSON_LINES },
     summary:
-      "案内役の話を聞いて、このロードマップをどんな心構えで進めてほしいかを知る。話し終えて「完了」を押すと、外側の最初の項目に着手できるようになる。",
+      "案内役の話を聞いて、このロードマップをどんな心構えで進めてほしいかを知る。",
     tier: 0,
     timing: "いつでも",
     title: "はじめに",
@@ -52,7 +52,7 @@ export const NODES: readonly RoadmapNode[] = [
     id: "expertise-intro",
     mode: { kind: "dialog", lines: TRACK_LESSON_LINES.expertise },
     summary:
-      "案内役の話を聞いて、技術を学ぶきっかけを、目的から始まるものと手段から始まるものの両方から捉え直す。話し終えて「完了」を押すと、この道の最初の項目に着手できるようになる。",
+      "案内役の話を聞いて、技術を学ぶきっかけを、目的から始まるものと手段から始まるものの両方から捉え直す。",
     tier: 1,
     timing: "いつでも",
     title: "志向の見方",

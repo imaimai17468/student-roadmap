@@ -55,7 +55,10 @@ describe(statusMarkOf, () => {
     "should draw the mark of the status a saved %s reads as when a %s item holds it",
     (status, kind) => {
       const read = statusOf(
-        decodeProgress(`{"item":"${status}"}`, new Map([["item", kind]])),
+        decodeProgress(`{"item":"${status}"}`, {
+          kinds: new Map([["item", kind]]),
+          mergedInto: new Map(),
+        }),
         "item"
       );
       expect(statusMarkOf(kind, status)).toBe(statusMarkOf(kind, read));

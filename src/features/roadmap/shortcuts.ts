@@ -1,3 +1,4 @@
+import type { LineStep } from "./lesson.ts";
 import type { KeyCommand } from "./viewport.ts";
 import { keyCommand } from "./viewport.ts";
 
@@ -12,14 +13,25 @@ export type Shortcut =
   | { readonly kind: "map"; readonly command: KeyCommand }
   | { readonly kind: "close" }
   | { readonly kind: "leaveLesson" }
+  | { readonly kind: "stepLesson"; readonly step: LineStep }
   | { readonly kind: "none" };
+
+/** The keys that step through a lesson's lines, as 「前へ」 and 「次へ」 do. */
+const LESSON_STEP_KEYS: ReadonlyMap<string, Shortcut> = new Map<
+  string,
+  Shortcut
+>([
+  ["ArrowLeft", { kind: "stepLesson", step: "previous" }],
+  ["ArrowRight", { kind: "stepLesson", step: "next" }],
+]);
 
 /**
  * The shortcut `key` stands for on `surface`. A key typed into a field, or
  * pressed with Control, Meta or Alt held, is left to the field and the
  * browser, so typing a 0 into a text field or zooming the page with Command
- * and + still works. While a lesson is open, Escape leaves it and the map's
- * keys do nothing, because the map is hidden behind it. While the tour is
+ * and + still works. While a lesson is open, Escape leaves it, ← and → step
+ * to the line before and the next one, and the map's keys do nothing,
+ * because the map is hidden behind it. While the tour is
  * open no key reaches the page, so its explanation's own keys move it alone.
  */
 export const shortcutFor = (
@@ -35,7 +47,10 @@ export const shortcutFor = (
     if (key === "Escape") {
       return { kind: "leaveLesson" };
     }
-    return { kind: "none" };
+    if (isTyping) {
+      return { kind: "none" };
+    }
+    return LESSON_STEP_KEYS.get(key) ?? { kind: "none" };
   }
   if (key === "Escape") {
     return { kind: "close" };

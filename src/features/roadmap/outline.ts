@@ -1,6 +1,7 @@
 import { Array, Option } from "effect";
 import type {
   CategoryId,
+  ItemLink,
   LessonLines,
   MarkedKind,
   NodeMode,
@@ -18,6 +19,7 @@ import { TIERS } from "./graph.ts";
 export interface OutlineItem {
   readonly id: string;
   readonly lines?: LessonLines;
+  readonly links?: Array.NonEmptyReadonlyArray<ItemLink>;
   readonly summary: string;
   readonly timing: string;
   readonly title: string;
@@ -91,12 +93,13 @@ export const outlineGraph = (
         nodes: [],
       };
     }
-    const { id, lines, summary, timing, title, under = [] } = entry;
+    const { id, lines, links, summary, timing, title, under = [] } = entry;
     const below = outlineGraph({ ...root, id, tier }, under);
     const node: RoadmapNode = {
       ...(Array.isReadonlyArrayNonEmpty(under) && { branches: "comb" }),
       category: root.category,
       id,
+      ...(links && { links }),
       mode: Option.match(Option.fromNullishOr(lines), {
         onNone: (): NodeMode => ({ kind: ITEM_KIND_OF_TRACK[root.track] }),
         onSome: (spoken): NodeMode => ({ kind: "dialog", lines: spoken }),

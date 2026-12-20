@@ -1,0 +1,84 @@
+name: Mutation (every target)
+
+# Mutates every target scripts/mutate/mutation-targets.ts names, about 5,000
+# mutants, which one job does not finish within its bound. The mutants are
+# split across the shards below by their ids, each shard runs its share and
+# uploads its own report, and nothing gates on the result: ci.yaml's mutation
+# job gates each pull request on the lines it changes, and this run shows what
+# the suite misses across the whole code base.
+on:
+  schedule:
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    name: mutation testing (shard ${{ matrix.shard }} of ${{ strategy.job-total }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up the toolchain and dependencies
+        uses: ./.github/actions/setup
+
+      # ci.yaml's mutation job says why the time is pinned.
+      - name: Pin the time Mootant keys its cache on
+        run: touch -m -d @0 node_modules/mootant/dist/core/cache/prepare-run-cache.js
+
+      - name: Restore the cached mutation verdicts
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/mootant
+          key: mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-full-${{ matrix.shard }}-${{ github.sha }}
+          restore-keys: |
+            mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-full-${{ matrix.shard }}-
+            mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-
+
+      # Listing reads the code without running a test. A shard is picked from
+      # the mutant's id, which hashes its code, so a mutant stays in the same
+      # shard, and finds its verdict in that shard's cache, while other code
+      # changes. With no threshold set, Mootant exits non-zero only on a run
+      # error, so a failed step means the shard's report is incomplete.
+      - name: Run this shard's mutants
+        env:
+          SHARD: ${{ matrix.shard }}
+          TOTAL: ${{ strategy.job-total }}
+        run: |
+          bun scripts/mutate/list-targets.entry.ts > "$RUNNER_TEMP/targets"
+          xargs -a "$RUNNER_TEMP/targets" -d '\n' bunx mootant list --json > "$RUNNER_TEMP/mutants.json"
+          mapfile -t ids < <(jq -r --argjson shard "$SHARD" --argjson total "$TOTAL" '.mutants[] | select((.id | explode | add) % $total == $shard) | .id' "$RUNNER_TEMP/mutants.json")
+          if [ "${#ids[@]}" -eq 0 ]; then
+            echo "::error::Listing gave shard $SHARD no mutants."
+            exit 1
+          fi
+          flags=()
+          for id in "${ids[@]}"; do flags+=(--mutant "$id"); done
+          echo "Shard $SHARD runs ${#ids[@]} mutants."
+          bun run mutate --html "${flags[@]}"
+
+      - name: Upload the mutation report
+        if: ${{ !cancelled() && hashFiles('.mootant/report.html') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-report-${{ matrix.shard }}
+          path: .mootant/report.html
+
+      - name: Save the cached mutation verdicts
+        if: ${{ !cancelled() && hashFiles('node_modules/.cache/mootant/**') != '' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/mootant
+          key: mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-full-${{ matrix.shard }}-${{ github.sha }}

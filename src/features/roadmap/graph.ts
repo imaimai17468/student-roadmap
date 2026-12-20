@@ -147,11 +147,19 @@ const combRowsOf = ({
   branches = "ring",
 }: RoadmapNode): Option.Option<CombRows> => COMB_ROWS[branches];
 
+/** A page outside the app that the owner recommends reading for an item. */
+export interface ItemLink {
+  readonly label: string;
+  readonly url: `https://${string}`;
+}
+
 export interface RoadmapNode {
   /** How the items this node leads to are laid out; on the next ring where left out. */
   readonly branches?: Branches;
   readonly category: CategoryId;
   readonly id: string;
+  /** The reading the owner recommends for the item, listed in its detail card. */
+  readonly links?: Array.NonEmptyReadonlyArray<ItemLink>;
   readonly mode: NodeMode;
   readonly summary: string;
   readonly tier: Tier;

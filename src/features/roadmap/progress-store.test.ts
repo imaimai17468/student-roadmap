@@ -23,6 +23,8 @@ const known = new Map<string, NodeMode["kind"]>([
   ["b", "progress"],
 ]);
 
+const onMap = { kinds: known, mergedInto: new Map<string, string>() };
+
 describe(createProgressStore, () => {
   it("should start from the progress saved under the v1 key when an earlier visit saved some", () => {
     const storage: ProgressStorage = {
@@ -35,7 +37,7 @@ describe(createProgressStore, () => {
         ),
       setItem: () => {},
     };
-    expect(createProgressStore(storage, known).getSnapshot()).toStrictEqual(
+    expect(createProgressStore(storage, onMap).getSnapshot()).toStrictEqual(
       new Map([["a", "done"]])
     );
   });
@@ -43,7 +45,7 @@ describe(createProgressStore, () => {
   it("should start with no progress when nothing is saved", () => {
     const store = createProgressStore(
       { getItem: () => Option.getOrNull(Option.none()), setItem: () => {} },
-      known
+      onMap
     );
     expect(store.getSnapshot().size).toBe(0);
   });
@@ -51,14 +53,14 @@ describe(createProgressStore, () => {
   it("should hand back the same snapshot when the saved text has not changed", () => {
     const store = createProgressStore(
       memoryStorage('{"a":"done"}').storage,
-      known
+      onMap
     );
     expect(store.getSnapshot()).toBe(store.getSnapshot());
   });
 
   it("should read the new progress when another tab changed the saved text", () => {
     const { items, storage } = memoryStorage('{"a":"done"}');
-    const store = createProgressStore(storage, known);
+    const store = createProgressStore(storage, onMap);
     store.getSnapshot();
     items.set(PROGRESS_STORAGE_KEY, '{"b":"doing"}');
     expect(store.getSnapshot()).toStrictEqual(new Map([["b", "doing"]]));
@@ -66,12 +68,12 @@ describe(createProgressStore, () => {
 
   it("should save the status when one is set", () => {
     const { items, storage } = memoryStorage("{}");
-    createProgressStore(storage, known).setStatus("a", "doing");
+    createProgressStore(storage, onMap).setStatus("a", "doing");
     expect(items.get(PROGRESS_STORAGE_KEY)).toBe('{"a":"doing"}');
   });
 
   it("should tell a subscriber when a status is set", () => {
-    const store = createProgressStore(memoryStorage("{}").storage, known);
+    const store = createProgressStore(memoryStorage("{}").storage, onMap);
     const listener = vi.fn<() => void>();
     store.subscribe(listener);
     store.setStatus("a", "doing");
@@ -79,7 +81,7 @@ describe(createProgressStore, () => {
   });
 
   it("should stop telling a subscriber when it has unsubscribed", () => {
-    const store = createProgressStore(memoryStorage("{}").storage, known);
+    const store = createProgressStore(memoryStorage("{}").storage, onMap);
     const listener = vi.fn<() => void>();
     store.subscribe(listener)();
     store.setStatus("a", "doing");
@@ -89,7 +91,7 @@ describe(createProgressStore, () => {
   it("should keep the status set this visit when storage reads nothing back", () => {
     const store = createProgressStore(
       { getItem: () => Option.getOrNull(Option.none()), setItem: () => {} },
-      known
+      onMap
     );
     store.setStatus("a", "done");
     expect(store.getSnapshot()).toStrictEqual(new Map([["a", "done"]]));
@@ -98,7 +100,7 @@ describe(createProgressStore, () => {
   it("should read no progress when storage refuses the read", () => {
     const store = createProgressStore(
       { getItem: refuse, setItem: () => {} },
-      known
+      onMap
     );
     expect(store.getSnapshot().size).toBe(0);
   });
@@ -112,7 +114,7 @@ describe(createProgressStore, () => {
           refuse(key);
         },
       },
-      known
+      onMap
     );
     store.setStatus("a", "doing");
     expect(store.getSnapshot()).toStrictEqual(

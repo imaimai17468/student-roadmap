@@ -1,7 +1,6 @@
 import { Option } from "effect";
 import { createChangeListeners } from "./change-listeners.ts";
-import type { NodeMode } from "./graph.ts";
-import type { Progress, Status } from "./progress.ts";
+import type { MapItems, Progress, Status } from "./progress.ts";
 import {
   decodeProgress,
   EMPTY_PROGRESS,
@@ -40,7 +39,7 @@ export const PROGRESS_STORAGE_KEY = "student-roadmap:progress:v1";
  */
 export const createProgressStore = (
   storage: ProgressStorage,
-  kinds: ReadonlyMap<string, NodeMode["kind"]>
+  items: MapItems
 ): ProgressStore => {
   const read = Option.liftThrowable(() =>
     Option.fromNullishOr(storage.getItem(PROGRESS_STORAGE_KEY))
@@ -58,7 +57,7 @@ export const createProgressStore = (
     Option.map(Option.flatten(read()), (text) => {
       if (!Option.contains(state.saved, text)) {
         state.saved = Option.some(text);
-        state.current = decodeProgress(text, kinds);
+        state.current = decodeProgress(text, items);
       }
     });
     return state.current;

@@ -1,7 +1,7 @@
 import { COLLABORATION_LESSON_LINES } from "./collaboration-lessons.content.ts";
 import type { RoadmapNode } from "./graph.ts";
 import type { OutlineEntry } from "./outline.ts";
-import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
+import { TRACK_LESSON_LINES } from "./track-lessons.content.ts";
 
 /** The lesson that opens 「対人・協働能力」, whose groups hang on a wide comb below it. */
 export const COLLABORATION_INTRO = {
@@ -9,7 +9,8 @@ export const COLLABORATION_INTRO = {
   category: "self",
   id: "collaboration-intro",
   mode: { kind: "dialog", lines: TRACK_LESSON_LINES.collaboration },
-  summary: `案内役の話を聞いて、エンジニアとして人と一緒に働くために、どんな力が求められるのかを知る。${OPENS_BELOW}`,
+  summary:
+    "案内役の話を聞いて、エンジニアとして人と一緒に働くために、どんな力が求められるのかを知る。",
   tier: 1,
   timing: "いつでも",
   title: "他者との向き合い方",
@@ -21,7 +22,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-understand",
     lines: COLLABORATION_LESSON_LINES["cw-understand"],
-    summary: `自分とは異なる経験や価値観を持つ相手の考えを、賛同するかどうかとは別に理解しようとすることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "自分とは異なる経験や価値観を持つ相手の考えを、賛同するかどうかとは別に理解しようとすることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "相互理解",
     under: [
@@ -49,9 +51,9 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "cw-values",
         summary:
-          "学部や学年、年齢、育った国や地域が自分と違う人と話してみる。自分が当たり前だと思っていたことが、ほかの人には当たり前でないことに気づける。",
+          "一緒に活動する人の専門や役割、育った環境の違いが、考え方や優先することの違いにどう表れているのかを、相手と話しながら知る。",
         timing: "いつでも",
-        title: "自分と異なる価値観に触れる",
+        title: "協働する相手の価値観や背景の違いを知る",
       },
       {
         id: "cw-attitude-vs-ability",
@@ -74,7 +76,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-express",
     lines: COLLABORATION_LESSON_LINES["cw-express"],
-    summary: `自分の考えを言葉にし、相手に合わせて伝えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "自分の考えを言葉にし、相手に合わせて伝えることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "言語化・伝達",
     under: [
@@ -118,7 +121,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-team",
     lines: COLLABORATION_LESSON_LINES["cw-team"],
-    summary: `チームで同じ目的に向かって動くために、一人ひとりが何をするのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "チームで同じ目的に向かって動くために、一人ひとりが何をするのかを、案内役と話しながら知る。",
     timing: "チームで活動する前に",
     title: "協働・チームワーク",
     under: [
@@ -186,7 +190,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-discuss",
     lines: COLLABORATION_LESSON_LINES["cw-discuss"],
-    summary: `意見の違う人と話し合い、チームとして結論を出すことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "意見の違う人と話し合い、チームとして結論を出すことを、案内役と話しながら知る。",
     timing: "グループで話し合う前に",
     title: "議論・合意形成",
     under: [
@@ -200,7 +205,7 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "cw-fact",
         summary:
-          "話し合いや資料の中の発言を、確かめられる事実と、人によって評価が分かれる意見に分けてみる。分けると、どこで考えが食い違っているのかが見えてくる。",
+          "話し合いで考えが食い違ったとき、確かめられる事実と、人によって評価が分かれる意見を分けてみる。どこで食い違っているのかが見えてくる。",
         timing: "いつでも",
         title: "事実と意見を区別する",
       },
@@ -214,9 +219,9 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "cw-conflict",
         summary:
-          "自分と相手の意見がぶつかる場面で、感情的にならずに話し合いを続けてみる。対立のあとに、どうすればよかったかを振り返ると、次の話し合いに生かせる。",
+          "話し合いで相手と意見が食い違ったとき、互いがどんな情報や前提、時間軸をもとに考えているのかを確かめてみる。対立の場面をわざわざ作る必要はない。",
         timing: "意見がぶつかったとき",
-        title: "意見の対立を経験する",
+        title: "意見が食い違ったときに前提を確かめる",
       },
       {
         id: "cw-decide",
@@ -246,17 +251,11 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-feedback",
     lines: COLLABORATION_LESSON_LINES["cw-feedback"],
-    summary: `他者の意見を受け取ることと、他者に意見を伝えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "他者の意見を受け取ることと、他者に意見を伝えることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "フィードバック",
     under: [
-      {
-        id: "cw-receive",
-        summary:
-          "作ったものや発表について、先生や友人に感想や評価をもらう。自分では気づかなかった良い点や改善点が分かる。",
-        timing: "何かを作ったり発表したりしたら",
-        title: "他者から評価を受ける",
-      },
       {
         id: "cw-give",
         summary:
@@ -267,7 +266,7 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "cw-judge",
         summary:
-          "受けた指摘を、なぜそう言われたのかを考えてから受け止める。自分の目的に照らして、取り入れるものと取り入れないものを自分で判断する。",
+          "作ったものや発表について感想や指摘をもらったら、なぜそう言われたのかを考えてから受け止める。自分の目的に照らして、取り入れるものと取り入れないものを自分で判断する。",
         timing: "指摘を受けたら",
         title: "指摘の妥当性を考える",
       },
@@ -283,7 +282,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-lead",
     lines: COLLABORATION_LESSON_LINES["cw-lead"],
-    summary: `役職に関係なく提案や判断をするリーダーシップと、それを支えるフォロワーシップを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "役職に関係なく提案や判断をするリーダーシップと、それを支えるフォロワーシップを、案内役と話しながら知る。",
     timing: "チームで活動するようになったら",
     title: "リーダーシップ・フォロワーシップ",
     under: [
@@ -342,7 +342,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-trust",
     lines: COLLABORATION_LESSON_LINES["cw-trust"],
-    summary: `周りの人から安心して任せてもらえるようになるための行動を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "周りの人から安心して任せてもらえるようになるための行動を、案内役と話しながら知る。",
     timing: "いつでも",
     title: "信頼・責任",
     under: [

@@ -1,6 +1,5 @@
 import type { OutlineEntry } from "./outline.ts";
 import { AI_LESSON_LINES } from "./tech-ai-lessons.content.ts";
-import { OPENS_BELOW } from "./track-lessons.content.ts";
 
 /**
  * The fields under 「AIの扱い方」, each with the items listed under it. An
@@ -18,14 +17,16 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-models",
     lines: AI_LESSON_LINES["ai-models"],
-    summary: `AIの能力と、私たちが実際に利用できる能力は必ずしも一致せず、どのモデルを、どこでどのように実行し、どのような情報や道具を与え、どの程度の時間や費用を許容し、どのような品質の成果を必要とするのかは、それぞれ独立した設計上の選択であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "AIの能力と、私たちが実際に利用できる能力は必ずしも一致せず、どのモデルを、どこでどのように実行し、どのような情報や道具を与え、どの程度の時間や費用を許容し、どのような品質の成果を必要とするのかは、それぞれ独立した設計上の選択であることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "AIモデル・利用環境",
     under: [
       {
         id: "ai-cloud",
         lines: AI_LESSON_LINES["ai-cloud"],
-        summary: `クラウドモデルを利用すると、自分では保有することが難しい計算資源を必要なときに利用できる代わりに、その一部の決定権を提供者に委ねることになり、モデルもまた目的に応じて選択できる技術の一つであることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "クラウドモデルを利用すると、自分では保有することが難しい計算資源を必要なときに利用できる代わりに、その一部の決定権を提供者に委ねることになり、モデルもまた目的に応じて選択できる技術の一つであることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "クラウドモデル",
         under: [
@@ -83,7 +84,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-local",
         lines: AI_LESSON_LINES["ai-local"],
-        summary: `AIは自分のコンピューター上でも動かすことができ、そうすると、モデルのサイズやメモリ容量、量子化といった要素が直接的に利用体験へ影響することを実感でき、AIが物理的な計算資源の上で動作するソフトウェアであると理解することにも価値があることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "AIは自分のコンピューター上でも動かすことができ、そうすると、モデルのサイズやメモリ容量、量子化といった要素が直接的に利用体験へ影響することを実感でき、AIが物理的な計算資源の上で動作するソフトウェアであると理解することにも価値があることを、案内役と話しながら知る。",
         timing: "クラウドのモデルを使ったら",
         title: "ローカル推論",
         under: [
@@ -120,7 +122,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-api",
         lines: AI_LESSON_LINES["ai-api"],
-        summary: `APIを利用するとAIを自分のプログラムの構成要素として扱えるが、生成AIの出力には不確実性があり、その処理結果をシステムとして受け入れるまでの境界を設計することも仕事であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "APIを利用するとAIを自分のプログラムの構成要素として扱えるが、生成AIの出力には不確実性があり、その処理結果をシステムとして受け入れるまでの境界を設計することも仕事であることを、案内役と話しながら知る。",
         timing: "プログラムを書けるようになったら",
         title: "API・モデル提供基盤",
         under: [
@@ -150,7 +153,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-choice",
         lines: AI_LESSON_LINES["ai-choice"],
-        summary: `最も高性能なモデルを利用することが最も良いAIの活用方法であるとは限らず、必要な品質を、許容できる費用と時間で実現することが目的であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "最も高性能なモデルを利用することが最も良いAIの活用方法であるとは限らず、必要な品質を、許容できる費用と時間で実現することが目的であることを、案内役と話しながら知る。",
         timing: "いくつかのモデルを使ったら",
         title: "モデルの選択",
         under: [
@@ -183,7 +187,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-agents",
     lines: AI_LESSON_LINES["ai-agents"],
-    summary: `AIに質問をすることと仕事を任せることの違いと、モデルの能力だけでなく、その能力を発揮できる道具や環境を整えることにも価値があることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "AIに質問をすることと仕事を任せることの違いと、モデルの能力だけでなく、その能力を発揮できる道具や環境を整えることにも価値があることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "エージェント・開発環境",
     under: [
@@ -198,7 +203,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-coding-agent",
         lines: AI_LESSON_LINES["ai-coding-agent"],
-        summary: `コーディングエージェントによって仕事の単位が変わることと、何を自分で判断し、何を委ね、何を仕組みによって保証するのかを考える必要があることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "コーディングエージェントによって仕事の単位が変わることと、何を自分で判断し、何を委ね、何を仕組みによって保証するのかを考える必要があることを、案内役と話しながら知る。",
         timing: "プログラムを書き始めたら",
         title: "コーディングエージェント",
         under: [
@@ -242,7 +248,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-ide",
         lines: AI_LESSON_LINES["ai-ide"],
-        summary: `開発環境の違いは人間とAIの仕事の分担の思想の違いでもあり、最も多くの仕事を自動化できる環境が自分にとって最良とは限らないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "開発環境の違いは人間とAIの仕事の分担の思想の違いでもあり、最も多くの仕事を自動化できる環境が自分にとって最良とは限らないことを、案内役と話しながら知る。",
         timing: "プログラムを書き始めたら",
         title: "AI統合開発環境",
         under: [
@@ -274,7 +281,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-context",
     lines: AI_LESSON_LINES["ai-context"],
-    summary: `コンテキストを充実させることと与える情報の量を増やすことは異なり、AIがその時点で必要な判断を行うために適切な情報へ到達できるようにすることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "コンテキストを充実させることと与える情報の量を増やすことは異なり、AIがその時点で必要な判断を行うために適切な情報へ到達できるようにすることを、案内役と話しながら知る。",
     timing: "AI に作業を頼み始めたら",
     title: "タスク・コンテキスト設計",
     under: [
@@ -356,7 +364,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-harness",
     lines: AI_LESSON_LINES["ai-harness"],
-    summary: `モデルの周辺に存在する仕組みを設計し、AIが自分で判断しても望ましい成果にたどり着ける環境を作る考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "モデルの周辺に存在する仕組みを設計し、AIが自分で判断しても望ましい成果にたどり着ける環境を作る考え方を、案内役と話しながら知る。",
     timing: "コーディングエージェントを使ったら",
     title: "ハーネスエンジニアリング",
     under: [
@@ -454,7 +463,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-verification",
     lines: AI_LESSON_LINES["ai-verification"],
-    summary: `AIに安心して仕事を委ねられる範囲は、AIが作れるものの範囲だけでなく、私たちがその正しさを確かめられる範囲によっても決まることと、検証は失敗したときの影響に応じて設計するものであることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "AIに安心して仕事を委ねられる範囲は、AIが作れるものの範囲だけでなく、私たちがその正しさを確かめられる範囲によっても決まることと、検証は失敗したときの影響に応じて設計するものであることを、案内役と話しながら知る。",
     timing: "コーディングエージェントを使ったら",
     title: "Verification（成果物の検証）",
     under: [
@@ -552,7 +562,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-evals",
     lines: AI_LESSON_LINES["ai-evals"],
-    summary: `AIの振る舞いにはばらつきがあり、他者の環境で効果があった方法が自分の環境でも効くとは限らないため、AIの活用方法そのものを評価し、自分たちで正しさを確かめられるようにすることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "AIの振る舞いにはばらつきがあり、他者の環境で効果があった方法が自分の環境でも効くとは限らないため、AIの活用方法そのものを評価し、自分たちで正しさを確かめられるようにすることを、案内役と話しながら知る。",
     timing: "コーディングエージェントを使ったら",
     title: "Evals（エージェントの評価）",
     under: [
@@ -626,7 +637,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-orchestration",
     lines: AI_LESSON_LINES["ai-orchestration"],
-    summary: `複数のエージェントを動かすことと複数の仕事を成立させることは異なり、オーケストレーションは複数の主体による仕事を一つの成果として成立させるための技術であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "複数のエージェントを動かすことと複数の仕事を成立させることは異なり、オーケストレーションは複数の主体による仕事を一つの成果として成立させるための技術であることを、案内役と話しながら知る。",
     timing: "コーディングエージェントに慣れたら",
     title: "オーケストレーション・並列化",
     under: [
@@ -707,7 +719,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-process",
     lines: AI_LESSON_LINES["ai-process"],
-    summary: `不要になった作業を取り除くことと、その作業が担っていた役割を取り除くことは異なり、これまでのプロセスが何を守っていたのかを理解して、その価値を現在の技術や費用の構造に合わせて実現し直すことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "不要になった作業を取り除くことと、その作業が担っていた役割を取り除くことは異なり、これまでのプロセスが何を守っていたのかを理解して、その価値を現在の技術や費用の構造に合わせて実現し直すことを、案内役と話しながら知る。",
     timing: "人とコードを共有したら",
     title: "AI時代の開発プロセス",
     under: [
@@ -762,13 +775,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         timing: "公開したものがあれば",
         title: "カナリアリリース",
       },
-      {
-        id: "ai-rollback",
-        summary:
-          "公開した変更を取り消して、前の版に戻す手順を試す。戻すのにかかる時間が短いほど、変更を気軽に出せることを確かめる。",
-        timing: "公開したものがあれば",
-        title: "ロールバック",
-      },
+      { also: "ai-rollback" },
       {
         id: "ai-incident-feedback",
         lines: AI_LESSON_LINES["ai-incident-feedback"],
@@ -782,7 +789,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-automation",
     lines: AI_LESSON_LINES["ai-automation"],
-    summary: `処理のどの部分に知的な判断が必要なのかを見極めて従来のプログラムと組み合わせることと、継続的な自動化には実行状態の管理や冪等性、リトライ、監視、復旧の理解が依然として重要であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "処理のどの部分に知的な判断が必要なのかを見極めて従来のプログラムと組み合わせることと、継続的な自動化には実行状態の管理や冪等性、リトライ、監視、復旧の理解が依然として重要であることを、案内役と話しながら知る。",
     timing: "プログラムを書けるようになったら",
     title: "AIによる自動化",
     under: [
@@ -833,7 +841,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-safety",
     lines: AI_LESSON_LINES["ai-safety"],
-    summary: `AIが誤った判断をしたときに何が起こり得るのかを考え、最小権限や、AIの判断とは独立した仕組みによって、AIが間違えたとしてもその結果を自分たちが引き受けられる環境を作ることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "AIが誤った判断をしたときに何が起こり得るのかを考え、最小権限や、AIの判断とは独立した仕組みによって、AIが間違えたとしてもその結果を自分たちが引き受けられる環境を作ることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "AIの安全性・責任",
     under: [
@@ -844,13 +853,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         timing: "コーディングエージェントを使ったら",
         title: "サンドボックス",
       },
-      {
-        id: "ai-least-privilege",
-        summary:
-          "エージェントに渡す鍵やアカウントの権限を、作業に要る分だけに絞ってみる。誤った操作をしたときに、壊せる範囲が狭くなることを確かめる。",
-        timing: "コーディングエージェントを使ったら",
-        title: "最小権限",
-      },
+      { also: "ai-least-privilege" },
       {
         id: "ai-access-control",
         summary:
@@ -898,7 +901,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-learning",
     lines: AI_LESSON_LINES["ai-learning"],
-    summary: `AIを利用することの是非ではなく、自分がその活動を通じて何を得ようとしているのかが重要であることと、AIはこれまで学べなかったものを学び、持てなかった興味を持つための道具でもあることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "AIを利用することの是非ではなく、自分がその活動を通じて何を得ようとしているのかが重要であることと、AIはこれまで学べなかったものを学び、持てなかった興味を持つための道具でもあることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "AIを用いた学習",
     under: [
@@ -952,7 +956,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-making",
     lines: AI_LESSON_LINES["ai-making"],
-    summary: `ものを作る費用が下がることで実装以外の判断が大きな意味を持つ場面が増える一方、技術を知っていることで新しい目的が生まれることもあり、ものづくりの目的まで技術の進歩によって決められる必要はないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "ものを作る費用が下がることで実装以外の判断が大きな意味を持つ場面が増える一方、技術を知っていることで新しい目的が生まれることもあり、ものづくりの目的まで技術の進歩によって決められる必要はないことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "AI時代のものづくり",
     under: [
