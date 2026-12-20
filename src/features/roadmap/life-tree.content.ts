@@ -398,7 +398,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
             summary:
               "自分の専門とは関係のない分野の授業を、一つ選んで受けてみる。興味がなかった分野でも、受けてみて初めて面白さに気づくことがある。",
             timing: "履修を決めるときに",
-            title: "専門外の授業を受ける",
+            title: "専門外の授業を履修・聴講する",
           },
           {
             id: "lf-meet-faculty",
