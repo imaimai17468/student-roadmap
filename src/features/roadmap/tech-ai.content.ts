@@ -544,21 +544,23 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-evals",
     lines: AI_LESSON_LINES["ai-evals"],
-    summary: `「Evals（エージェントの評価）」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `AIの振る舞いにはばらつきがあり、他者の環境で効果があった方法が自分の環境でも効くとは限らないため、AIの活用方法そのものを評価し、自分たちで正しさを確かめられるようにすることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "コーディングエージェントを使ったら",
     title: "Evals（エージェントの評価）",
     under: [
       {
         id: "ai-verification-vs-evaluation",
         lines: AI_LESSON_LINES["ai-verification-vs-evaluation"],
-        summary: "「検証と評価は異なる」について、案内役と話しながら知る。",
+        summary:
+          "Verification は今回の成果物を受け入れてよいかという判断を、Evals は今後もこの仕組みに仕事を委ねることが適切なのかという判断を支え、両者は別々に設計する必要があることを、案内役と話しながら知る。",
         timing: "コーディングエージェントを使ったら",
         title: "検証と評価は異なる",
       },
       {
         id: "ai-question-metrics",
         lines: AI_LESSON_LINES["ai-question-metrics"],
-        summary: "「評価指標そのものを疑う」について、案内役と話しながら知る。",
+        summary:
+          "指標を改善することと、その指標によって観測したかった性質を改善することは異なり、評価指標は判断のために利用するものであって判断そのものを委ねるためのものではないことを、案内役と話しながら知る。",
         timing: "評価を始めたら",
         title: "評価指標そのものを疑う",
       },
