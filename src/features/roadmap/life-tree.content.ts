@@ -684,6 +684,46 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
     ],
   },
   {
+    id: "lf-protect-self",
+    lines: LIFE_LESSON_LINES["lf-protect-self"],
+    summary: `自分にとって耳の痛い指摘と自分の人格や尊厳を傷つける行為を区別することと、自分を成長させる責任を持つことと自分が置かれた環境の問題まで引き受けることは異なることを、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
+    timing: "いつでも",
+    title: "自分を守ること",
+    under: [
+      {
+        id: "lf-respect-not-obey",
+        lines: LIFE_LESSON_LINES["lf-respect-not-obey"],
+        summary:
+          "ある領域において優れていることはその人があらゆる領域において正しいことを意味せず、他者を尊敬しながら自分自身の判断を持ち続けられることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "尊敬と服従は異なる",
+      },
+      {
+        id: "lf-leave-unreasonable",
+        lines: LIFE_LESSON_LINES["lf-leave-unreasonable"],
+        summary:
+          "困難な環境に身を置くことと不合理な環境に身を置くことは異なり、自分の時間や能力をどの困難に費やすのかを自分自身で選択できることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "不合理な環境から離れる",
+      },
+      {
+        id: "lf-not-exploited",
+        lines: LIFE_LESSON_LINES["lf-not-exploited"],
+        summary:
+          "善意による活動と搾取の違いは金銭的な対価の有無だけでは判断できず、善意は自分の意思で他者に与えるものであって他者から当然に要求されるものではないことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "善意を搾取されない",
+      },
+      {
+        id: "lf-know-where-to-consult",
+        summary:
+          "学校の学生相談室、学外の相談窓口、信頼できる教員や先輩など、自分が所属する環境で問題が生じたときに相談できる相手や場所を把握しておく。実際に問題が起きてから相談先を探すことは、心理的にも負担になる場合があります。現在困っていることがなくても、相談できる選択肢を知っておくことには価値があります。無理に相談する経験を作る必要はありません。",
+        timing: "いつでも",
+        title: "相談できる場所を知る",
+      },
+    ],
+  },
+  {
     id: "lf-happiness",
     lines: LIFE_LESSON_LINES["lf-happiness"],
     summary: `未来について不安を感じることとその未来が実際に訪れることは異なること、期待値を調整すること、平和であることも幸福の一つであることを、案内役と話しながら知る。${REFLECTS_BELOW}`,

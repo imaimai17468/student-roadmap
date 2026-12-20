@@ -706,7 +706,7 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should open the eleven groups of 人生経験・自己形成 from its opening lesson, each group a lesson over its own prompts for experience or reflection or, in 学生生活・青春, 生活基盤・自立 and 選択を変えるということ, over lessons too, when the track is listed", () => {
+  it("should open the twelve groups of 人生経験・自己形成 from its opening lesson, each group a lesson over its own prompts for experience or reflection or, in 学生生活・青春, 生活基盤・自立, 選択を変えるということ and 自分を守ること, over lessons too, when the track is listed", () => {
     expect(groupsBelow("life-intro")).toStrictEqual([
       ...asGroupsOf("reflection")([
         [
@@ -810,6 +810,15 @@ describe("the roadmap content", () => {
           "向いていないという感覚 dialog",
           "これまでの努力を手放す dialog",
           "エンジニアにならなくてもいい dialog",
+        ],
+      },
+      {
+        group: "自分を守ること dialog",
+        steps: [
+          "尊敬と服従は異なる dialog",
+          "不合理な環境から離れる dialog",
+          "善意を搾取されない dialog",
+          "相談できる場所を知る reflection",
         ],
       },
       ...asGroupsOf("reflection")([
