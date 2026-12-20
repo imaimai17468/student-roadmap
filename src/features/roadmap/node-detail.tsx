@@ -1,4 +1,4 @@
-import { XIcon } from "lucide-react";
+import { ExternalLinkIcon, XIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/shared/ui/button";
 import { CategoryDot } from "./category-dot.tsx";
@@ -23,6 +23,9 @@ export interface NodeDetailProps {
   readonly otherPlaces: readonly OtherPlace[];
   readonly trackLabel: string;
 }
+
+// Keeps the external-link icon on the line of the label's last word.
+const NO_BREAK_SPACE = "\u00A0";
 
 const focusOnAttach = (element: HTMLElement | null) => {
   element?.focus();
@@ -96,6 +99,40 @@ export const NodeDetail = ({
       data-detail-part="body"
     >
       <p className="text-sm leading-relaxed">{node.summary}</p>
+      {node.links && (
+        <section
+          aria-labelledby="node-detail-links"
+          className="flex flex-col gap-2"
+          data-detail-part="links"
+        >
+          <h3
+            className="text-xs font-semibold tracking-wider text-muted-foreground"
+            id="node-detail-links"
+          >
+            {PAGE_COPY.linksHeading}
+          </h3>
+          <ul className="flex flex-col gap-2 text-sm leading-snug">
+            {node.links.map((link) => (
+              <li key={link.url}>
+                <a
+                  className="rounded-sm box-decoration-clone font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                  href={link.url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {link.label}
+                  {NO_BREAK_SPACE}
+                  <ExternalLinkIcon
+                    aria-hidden="true"
+                    className="inline size-3.5 align-text-bottom"
+                  />
+                  <span className="sr-only">{PAGE_COPY.opensInNewTab}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {otherPlaces.length > 0 && (
         <ul className="flex flex-col gap-1" data-detail-part="elsewhere">
           {otherPlaces.map((place) => (

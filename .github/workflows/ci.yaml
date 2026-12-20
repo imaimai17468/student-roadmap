@@ -223,23 +223,36 @@ jobs:
       - name: Boot the app and request its routes (smoke)
         run: bun run smoke
 
-  # Runs mutation testing with Mootant and uploads its HTML report for
-  # reading. On a pull request it mutates the files the pull request changes
-  # that scripts/mutate/mutation-targets.ts names, and fails while one of them
-  # holds a mutant no test notices (Survived or NoCoverage), when the run
+  # Runs mutation testing with Mootant on the lines a change touches, and
+  # uploads its HTML report for reading. On a pull request it mutates the
+  # lines the pull request changes in the files
+  # scripts/mutate/mutation-targets.ts names, and fails while one of those
+  # lines holds a mutant no test notices (Survived or NoCoverage), when the run
   # printed no report, or when the run itself reported an error. On a push to
-  # main it mutates every target and only reports. The cache restored below
-  # reuses the verdict of every mutant whose code and tests are unchanged, so
-  # a run without it is the slow one, and its key changes with the
-  # dependencies and the test setup, which can change a verdict without
-  # changing either.
+  # main it mutates the lines that push changed and only reports. In
+  # both, the shards below split the mutants by id, so a change that adds a
+  # large module still finishes within the bound. Every target
+  # mutated whole is about 5,000 mutants, which no single job finishes, so
+  # that run is mutation-full.yaml's, split across jobs. The cache restored
+  # below reuses the verdict of every mutant whose code and tests are
+  # unchanged, and its key changes with the dependencies and the test setup,
+  # which can change a verdict without changing either.
   mutation:
-    name: mutation testing
+    name: mutation testing (shard ${{ matrix.shard }} of ${{ strategy.job-total }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
+      # The whole history, so the two-dot diff and `--since` reach the pull
+      # request's base commit and the commit a push started from, however many
+      # commits lie between.
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Set up the toolchain and dependencies
         uses: ./.github/actions/setup
@@ -255,37 +268,62 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.cache/mootant
-          key: mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-${{ github.sha }}
+          key: mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-${{ github.sha }}-${{ matrix.shard }}
           restore-keys: mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-
 
-      - name: Run mutation testing on every target
+      - name: Run this shard's mutants on the lines this push changed
         if: ${{ github.event_name != 'pull_request' }}
         continue-on-error: true
-        run: bun run mutate --html
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          SHARD: ${{ matrix.shard }}
+          TOTAL: ${{ strategy.job-total }}
+        run: |
+          bun scripts/mutate/list-targets.entry.ts > "$RUNNER_TEMP/modules"
+          .github/scripts/mutation-shard/shard-mutants.sh "$SHARD" "$TOTAL" "$RUNNER_TEMP/modules" "$BEFORE_SHA" > "$RUNNER_TEMP/ids"
+          if [ ! -s "$RUNNER_TEMP/ids" ]; then
+            echo "No mutant on the changed lines falls to shard $SHARD."
+            exit 0
+          fi
+          mapfile -t modules < "$RUNNER_TEMP/modules"
+          mapfile -t ids < "$RUNNER_TEMP/ids"
+          flags=()
+          for id in "${ids[@]}"; do flags+=(--mutant "$id"); done
+          bun run mutate "${modules[@]}" --html "${flags[@]}"
 
       # A two-dot diff from the base commit to the merge commit the checkout
-      # holds names the changed files, and the checkout fetches the merge
-      # commit alone, so the base commit is fetched first. `--diff-filter=d`
-      # leaves out a file the pull request deletes, which `bun run mutate`
-      # refuses as a path it cannot find. `--no-fast` runs
+      # holds names the changed files, and `--since` narrows the mutants to the
+      # lines changed since the base commit, which the shards then split by
+      # id. `--diff-filter=d` leaves out a file the pull request deletes, which
+      # `bun run mutate` refuses as a path it cannot find. `--no-fast` runs
       # each mutant on its own, because a kill in fast mode can come from
-      # state an earlier try left behind, and the run covers the changed files
-      # alone. Mootant exits non-zero on a run error and prints its details in
-      # the JSON alone, so the gate runs first and the details follow.
-      - name: Fail on a mutant no test notices in a changed file
+      # state an earlier try left behind. Mootant exits non-zero on a run
+      # error and prints its details in the JSON alone, so the gate runs first
+      # and the details follow.
+      - name: Fail on a mutant no test notices on a changed line
         if: ${{ github.event_name == 'pull_request' }}
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SHARD: ${{ matrix.shard }}
+          TOTAL: ${{ strategy.job-total }}
         run: |
-          git fetch --no-tags --depth=1 origin "$BASE_SHA"
           git diff -z --name-only --no-renames --diff-filter=d "$BASE_SHA" HEAD > "$RUNNER_TEMP/changed-files"
           bun .github/scripts/mutation-gate/list-changed-modules.entry.ts < "$RUNNER_TEMP/changed-files" > "$RUNNER_TEMP/modules"
           if [ ! -s "$RUNNER_TEMP/modules" ]; then
             echo "No file this pull request changes is mutated."
             exit 0
           fi
+          .github/scripts/mutation-shard/shard-mutants.sh "$SHARD" "$TOTAL" "$RUNNER_TEMP/modules" "$BASE_SHA" > "$RUNNER_TEMP/ids"
+          if [ ! -s "$RUNNER_TEMP/ids" ]; then
+            echo "No mutant on the changed lines falls to shard $SHARD."
+            exit 0
+          fi
+          mapfile -t modules < "$RUNNER_TEMP/modules"
+          mapfile -t ids < "$RUNNER_TEMP/ids"
+          flags=()
+          for id in "${ids[@]}"; do flags+=(--mutant "$id"); done
           status=0
-          xargs -a "$RUNNER_TEMP/modules" -d '\n' bun run mutate --json --html --no-fast > "$RUNNER_TEMP/mutation.json" || status=$?
+          bun run mutate "${modules[@]}" --json --html --no-fast "${flags[@]}" > "$RUNNER_TEMP/mutation.json" || status=$?
           bun .github/scripts/mutation-gate/check-mutation-gate.entry.ts "$RUNNER_TEMP/mutation.json" < "$RUNNER_TEMP/changed-files"
           if [ "$status" -ne 0 ]; then
             jq '{diagnostics, errors: [.mutants[] | select(.status == "Error")]}' "$RUNNER_TEMP/mutation.json" || true
@@ -296,7 +334,7 @@ jobs:
         if: ${{ !cancelled() && hashFiles('.mootant/report.html') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: mutation-report
+          name: mutation-report-${{ matrix.shard }}
           path: .mootant/report.html
 
       - name: Save the cached mutation verdicts
@@ -304,7 +342,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.cache/mootant
-          key: mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-${{ github.sha }}
+          key: mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-${{ github.sha }}-${{ matrix.shard }}
 
   # Reports every job above as one check, which fails when any of them did not
   # succeed. `!cancelled()` runs it after a failed job too, where

@@ -1,6 +1,7 @@
 import { Array, Option } from "effect";
 import type {
   CategoryId,
+  ItemLink,
   LessonLines,
   MarkedKind,
   NodeMode,
@@ -9,6 +10,7 @@ import type {
   Tier,
   TrackId,
 } from "./graph.ts";
+import { TIERS } from "./graph.ts";
 
 /**
  * An item written once in an outline: what the map shows for it, the lines
@@ -17,6 +19,7 @@ import type {
 export interface OutlineItem {
   readonly id: string;
   readonly lines?: LessonLines;
+  readonly links?: Array.NonEmptyReadonlyArray<ItemLink>;
   readonly summary: string;
   readonly timing: string;
   readonly title: string;
@@ -43,15 +46,9 @@ export interface OutlineGraph {
   readonly nodes: readonly RoadmapNode[];
 }
 
-/** The tier one step further out; the outermost tier has none past it, which the content test reports. */
-const TIER_AFTER = {
-  0: 1,
-  1: 2,
-  2: 3,
-  3: 4,
-  4: 5,
-  5: 5,
-} satisfies Record<Tier, Tier>;
+/** The tier one step further out, or `tier` itself where it is the outermost. */
+const tierAfter = (tier: Tier): Tier =>
+  Option.getOrElse(Array.get(TIERS, tier + 1), () => tier);
 
 /** The edge by which `from` leads on to `to`, which waits until `from` is done. */
 export const leadTo = (from: string, to: string): RoadmapEdge => ({
@@ -88,7 +85,7 @@ export const outlineGraph = (
   root: OutlineRoot,
   entries: readonly OutlineEntry[]
 ): OutlineGraph => {
-  const tier = TIER_AFTER[root.tier];
+  const tier = tierAfter(root.tier);
   const parts = entries.map((entry): OutlineGraph => {
     if (isReference(entry)) {
       return {
@@ -96,12 +93,13 @@ export const outlineGraph = (
         nodes: [],
       };
     }
-    const { id, lines, summary, timing, title, under = [] } = entry;
+    const { id, lines, links, summary, timing, title, under = [] } = entry;
     const below = outlineGraph({ ...root, id, tier }, under);
     const node: RoadmapNode = {
       ...(Array.isReadonlyArrayNonEmpty(under) && { branches: "comb" }),
       category: root.category,
       id,
+      ...(links && { links }),
       mode: Option.match(Option.fromNullishOr(lines), {
         onNone: (): NodeMode => ({ kind: ITEM_KIND_OF_TRACK[root.track] }),
         onSome: (spoken): NodeMode => ({ kind: "dialog", lines: spoken }),

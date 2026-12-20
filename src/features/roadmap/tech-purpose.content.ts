@@ -312,6 +312,33 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-team-waterfall-agile",
+    links: [
+      {
+        label: "アジャイルソフトウェア開発宣言",
+        url: "https://agilemanifesto.org/iso/ja/manifesto.html",
+      },
+      {
+        label: "アジャイルソフトウェアの12の原則",
+        url: "https://agilemanifesto.org/iso/ja/principles.html",
+      },
+      {
+        label:
+          "Managing the Development of Large Software Systems（Winston Royce, 1970）",
+        url: "https://blog.jbrains.ca/assets/articles/royce1970.pdf",
+      },
+      {
+        label: "Agile is Dead (Long Live Agility)（Dave Thomas）",
+        url: "https://pragdave.me/thoughts/active/2014-03-04-time-to-kill-agile.html",
+      },
+      {
+        label: "The State of Agile Software in 2018（Martin Fowler）",
+        url: "https://martinfowler.com/articles/agile-aus-2018.html",
+      },
+      {
+        label: "Agile Certification（Martin Fowler）",
+        url: "https://martinfowler.com/bliki/AgileCertification.html",
+      },
+    ],
     mode: {
       kind: "dialog",
       lines: PURPOSE_LESSON_LINES["tp-team-waterfall-agile"],
@@ -326,6 +353,13 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-team-scrum",
+    links: [
+      { label: "スクラムガイド", url: "https://scrumguides.org/" },
+      {
+        label: "Developers Should Abandon Agile（Ron Jeffries）",
+        url: "https://ronjeffries.com/articles/018-01ff/abandon-1/",
+      },
+    ],
     mode: { kind: "dialog", lines: PURPOSE_LESSON_LINES["tp-team-scrum"] },
     summary:
       "スクラムの仕組みと、それが開発者を管理する仕組みに変わってしまう問題や技術的な実践までは定めていない限界を含め、スクラムを上手に実践することとソフトウェアを上手に開発することは同じではないことを、案内役と話しながら知る。",
@@ -337,6 +371,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-team-kanban",
+    links: [{ label: "The Kanban Guide", url: "https://kanbanguides.org/" }],
     mode: PROGRESS,
     summary:
       "チームの作業を見える形にし、同時に進める作業数を制限して、進み方がどう変わるかを確かめる。ボードを用意するだけで導入できたことにしない。",
@@ -348,6 +383,12 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-team-xp",
+    links: [
+      {
+        label: "Extreme Programming（Martin Fowler）",
+        url: "https://martinfowler.com/bliki/ExtremeProgramming.html",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "テスト駆動開発、ペアプログラミング、継続的インテグレーション、小さなリリースなどから一つを選び、実際の開発で試してみる。全プラクティスの導入を求めない。",

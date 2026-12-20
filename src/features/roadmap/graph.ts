@@ -1,4 +1,4 @@
-import { Array, Option, Record } from "effect";
+import { Array, Option, Record, Schema } from "effect";
 import type { SectorToLabel } from "./category-label.ts";
 import { labelHalfSize, placeCategoryLabels } from "./category-label.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
@@ -9,20 +9,23 @@ import {
   BOUNDS_PADDING,
   ARC_SAMPLES,
   CATEGORY_GAP,
+  CATEGORY_LABEL,
   COMB_GROUP_GAP,
   COMB_UPRIGHT,
   LABEL_HALF_WIDTH,
   NODE_SIZE,
   PACKING_SEARCH,
-  RING_RADII,
+  RINGS,
   SECTOR_RADII,
   SEPARATION_BOX,
   SEPARATION_HALF,
   SEPARATION_ROUNDS,
+  SMALLEST_SCREEN,
 } from "./map.tuning.ts";
 import type { PackBlock, PackLink, PackRun } from "./packing.ts";
 import { pullsOf } from "./packing.ts";
 import { separateBoxes } from "./separation.ts";
+import { pixelsPerUnit } from "./viewport.ts";
 
 /** The three fields the map covers, and the hub they all start from. */
 export type CategoryId = "start" | "ability" | "society" | "self";
@@ -56,23 +59,33 @@ export interface Track {
  * would not fit inside its angle there, and a node a comb holds sits where
  * the comb puts it.
  */
-export type Tier = 0 | 1 | 2 | 3 | 4 | 5;
+export type Tier = typeof TierSchema.Type;
+
+const TierSchema = Schema.Literals([0, 1, 2, 3, 4, 5, 6]);
+
+/** Every tier, from the hub outward, each one more than the last. */
+export const TIERS = TierSchema.literals;
+
+/** Whether `tier` is the hub's, the first of `TIERS`. */
+const isHubTier = (tier: Tier): boolean => tier === TIERS[0];
+
+/**
+ * The least distance a node of `tier` sits from the hub, in graph units: the
+ * hub on the centre, the first tier on the first ring, and each tier
+ * after it one ring's step beyond the tier inside it.
+ */
+const ringRadiusOf = (tier: Tier): number => {
+  if (isHubTier(tier)) {
+    return 0;
+  }
+  return RINGS.first + (tier - 1) * RINGS.step;
+};
 
 /**
  * The part a node plays on the map: the hub, a lesson the guide speaks, or a
  * step whose status the student marks.
  */
 export type NodeRole = "hub" | "lesson" | "step";
-
-/** Only the hub sits on tier 0, at the centre. */
-const IS_HUB_TIER = {
-  0: true,
-  1: false,
-  2: false,
-  3: false,
-  4: false,
-  5: false,
-} satisfies Record<Tier, boolean>;
 
 const ROLE_OF_MODE = {
   dialog: "lesson",
@@ -84,7 +97,7 @@ export const nodeRoleOf = (node: {
   readonly mode: NodeMode;
   readonly tier: Tier;
 }): NodeRole => {
-  if (IS_HUB_TIER[node.tier]) {
+  if (isHubTier(node.tier)) {
     return "hub";
   }
   return ROLE_OF_MODE[node.mode.kind];
@@ -149,11 +162,19 @@ const combRowsOf = ({
   branches = "ring",
 }: RoadmapNode): Option.Option<CombRows> => COMB_ROWS[branches];
 
+/** A page outside the app that the owner recommends reading for an item. */
+export interface ItemLink {
+  readonly label: string;
+  readonly url: `https://${string}`;
+}
+
 export interface RoadmapNode {
   /** How the items this node leads to are laid out; on the next ring where left out. */
   readonly branches?: Branches;
   readonly category: CategoryId;
   readonly id: string;
+  /** The reading the owner recommends for the item, listed in its detail card. */
+  readonly links?: Array.NonEmptyReadonlyArray<ItemLink>;
   readonly mode: NodeMode;
   readonly summary: string;
   readonly tier: Tier;
@@ -366,9 +387,6 @@ interface PlacedBus {
 }
 
 const CENTRE: Point = { x: 0, y: 0 };
-
-/** How far one ring lies beyond the one inside it. */
-const RING_STEP = RING_RADII[2] - RING_RADII[1];
 
 /** Whether `left` and `right` hold the same ids, in any order. */
 const isSameSet = (
@@ -660,8 +678,8 @@ const placesOf = (
       const angle = (span.from + span.to) / 2;
       const onRing = pointAt(
         Math.max(
-          RING_RADII[node.tier],
-          ...parents.map(({ at }) => Math.hypot(at.x, at.y) + RING_STEP)
+          ringRadiusOf(node.tier),
+          ...parents.map(({ at }) => Math.hypot(at.x, at.y) + RINGS.step)
         ),
         angle
       );
@@ -841,12 +859,9 @@ interface Extent extends Point {
   readonly halfWidth: number;
 }
 
-/** The extents a sector adds: points along its outer arc, and its label's box. */
-const sectorExtents = (
-  sector: CategorySector,
-  labelSize: number
-): readonly Extent[] => [
-  ...sector.steps.flatMap((part) =>
+/** Points along a sector's outer arc, which the bounds must hold. */
+const arcExtents = (sector: SectorToLabel): readonly Extent[] =>
+  sector.steps.flatMap((part) =>
     Array.makeBy(ARC_SAMPLES + 1, (step) => ({
       halfHeight: 0,
       halfWidth: 0,
@@ -855,7 +870,14 @@ const sectorExtents = (
         part.from + ((part.to - part.from) * step) / ARC_SAMPLES
       ),
     }))
-  ),
+  );
+
+/** The extents a sector adds: points along its outer arc, and its label's box. */
+const sectorExtents = (
+  sector: CategorySector,
+  labelSize: number
+): readonly Extent[] => [
+  ...arcExtents(sector),
   {
     halfHeight: labelHalfSize(sector.label, labelSize).height,
     halfWidth: labelHalfSize(sector.label, labelSize).width,
@@ -1176,19 +1198,28 @@ export const layoutGraph = (
     SEPARATION_ROUNDS
   );
   const strokes = [...trunksOf(places), ...linesOf(edges, places, separated)];
-  const labels = placeCategoryLabels(
-    sectorsOf(spans, unseparated, categories),
-    {
-      boxes: separated,
-      lines: strokes.map(({ edge }) => edge),
-    }
-  );
   const nodeExtents = separated.map(({ x, y }): Extent => ({
     halfHeight: NODE_SIZE.height / 2,
     halfWidth: NODE_SIZE.width / 2,
     x,
     y,
   }));
+  const sectorsToLabel = sectorsOf(spans, unseparated, categories);
+  // Where a name goes depends on its size, so the size it needs is judged
+  // from the sectors alone, which reach past every box, as the whole map's
+  // view on the smallest screen shows them.
+  const labels = placeCategoryLabels(
+    sectorsToLabel,
+    {
+      boxes: separated,
+      lines: strokes.map(({ edge }) => edge),
+    },
+    CATEGORY_LABEL.readableSize /
+      pixelsPerUnit(
+        boundsOf(sectorsToLabel.flatMap(arcExtents)),
+        SMALLEST_SCREEN
+      )
+  );
   return {
     bounds: boundsOf([
       ...nodeExtents,

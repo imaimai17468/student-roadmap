@@ -140,6 +140,12 @@ const findLargestClear = (
   return halveToClear(least, most, CATEGORY_LABEL.sizeHalvings, isClear);
 };
 
+/** The least and the most size, in graph units, a name may be drawn at. */
+interface SizeRange {
+  readonly largest: number;
+  readonly smallest: number;
+}
+
 /** Spots ordered by their room. */
 const BY_ROOM = Order.mapInput(Order.Number, (spot: LabelSpot) => spot.room);
 
@@ -155,7 +161,8 @@ const BY_ROOM = Order.mapInput(Order.Number, (spot: LabelSpot) => spot.room);
  */
 const findRoomiestSpot = (
   sector: SectorToLabel,
-  obstacles: LabelObstacles
+  obstacles: LabelObstacles,
+  sizes: SizeRange
 ): Option.Option<LabelSpot> => {
   const hubSquare = hubSquareOf(sector);
   const row = sortBoxRow(obstacles.boxes, NODE_SIZE);
@@ -194,7 +201,7 @@ const findRoomiestSpot = (
     Option.none<LabelSpot>(),
     (best, at) => {
       const least = Option.match(best, {
-        onNone: () => CATEGORY_LABEL.smallest,
+        onNone: () => sizes.smallest,
         onSome: (spot) => spot.room,
       });
       if (!liesInSector(at, least)) {
@@ -203,10 +210,10 @@ const findRoomiestSpot = (
       // The boxes not across from the name at its largest leave it room to
       // grow to its largest.
       const most = Math.min(
-        CATEGORY_LABEL.largest,
+        sizes.largest,
         measureRoomBeside(sector.label, at, hubSquare, hubSquare),
-        ...findBoxesAcross(row, at, clearBoxAt(CATEGORY_LABEL.largest)).map(
-          (box) => measureRoomBeside(sector.label, at, box, NODE_SIZE)
+        ...findBoxesAcross(row, at, clearBoxAt(sizes.largest)).map((box) =>
+          measureRoomBeside(sector.label, at, box, NODE_SIZE)
         )
       );
       if (most < least) {
@@ -239,15 +246,15 @@ const findRoomiestSpot = (
 
 /**
  * Where a name of `size` sits outside `sector`: `offset` beyond its outer
- * edge on its middle angle, clear of the edge by the name's own reach back
- * towards the hub.
+ * edge on its middle angle, clear of the edge by the reach of the name and
+ * the clearance round it back towards the hub.
  */
 const placeOutside = (sector: SectorToLabel, size: number): Point => {
   const middle = (sector.from + sector.to) / 2;
-  const half = labelHalfSize(sector.label, size);
+  const clear = clearBoxOf(sector.label, size);
   const reach =
-    half.width * Math.abs(Math.cos(middle)) +
-    half.height * Math.abs(Math.sin(middle));
+    (clear.width / 2) * Math.abs(Math.cos(middle)) +
+    (clear.height / 2) * Math.abs(Math.sin(middle));
   return pointAt(sector.outer + CATEGORY_LABEL.offset + reach, middle);
 };
 
@@ -260,16 +267,25 @@ export interface PlacedLabels {
 /**
  * Sets each sector's name at the spot inside it with the most room, and
  * draws every name at one size: the least room any of those spots has, so
- * the names read as one level and each fits where it is. A sector with no
- * spot holding even the `smallest` size has its name set outside it.
+ * the names read as one level and each fits where it is. No name is drawn
+ * smaller than `readableLeast` graph units, the size the whole map's view
+ * needs for it to stay readable, nor than `smallest`, so a sector with no
+ * spot holding the larger of the two has its name set outside it.
  */
 export const placeCategoryLabels = (
   sectors: readonly SectorToLabel[],
-  obstacles: LabelObstacles
+  obstacles: LabelObstacles,
+  readableLeast: number
 ): PlacedLabels => {
-  const spots = sectors.map((sector) => findRoomiestSpot(sector, obstacles));
+  const sizes: SizeRange = {
+    largest: Math.max(CATEGORY_LABEL.largest, readableLeast),
+    smallest: Math.max(CATEGORY_LABEL.smallest, readableLeast),
+  };
+  const spots = sectors.map((sector) =>
+    findRoomiestSpot(sector, obstacles, sizes)
+  );
   const size = Math.min(
-    CATEGORY_LABEL.largest,
+    sizes.largest,
     ...Array.getSomes(spots).map((spot) => spot.room)
   );
   return {

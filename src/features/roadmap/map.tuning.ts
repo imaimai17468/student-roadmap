@@ -1,5 +1,3 @@
-import type { Tier } from "./graph.ts";
-
 /** The size of a node's box in graph units, which the drawing and the layout share. */
 export const NODE_SIZE = { height: 60, width: 196 };
 
@@ -28,17 +26,11 @@ export const SEPARATION_HALF = {
 };
 
 /**
- * The least distance each tier sits from the hub, in graph units. The hub is
- * tier 0, so it sits on the centre, a hair off zero.
+ * The rings the tiers past the hub sit on at the least, in graph units: the
+ * first ring's distance from the hub, and how far each ring lies beyond the
+ * one inside it.
  */
-export const RING_RADII = {
-  0: Number.EPSILON,
-  1: 270,
-  2: 500,
-  3: 730,
-  4: 960,
-  5: 1190,
-} satisfies Record<Tier, number>;
+export const RINGS = { first: 270, step: 230 };
 
 /**
  * The angle, in radians, left empty between one category's tracks and the
@@ -57,22 +49,25 @@ export const SECTOR_RADII = { beyondOutermost: 120, inner: 160 };
  * each sector allows, from `smallest` to `largest` graph units, every name at
  * the size of the tightest of those spots, and never larger on screen than
  * `screenSize` CSS pixels, which holds it inside its spot once the view is
- * zoomed in. The name is set at `largest` and scaled down to its size.
- * `letterSpacing` is the space added after each character as a
- * share of the size. `clearance` is the room, in graph units, kept between
- * the name and a box, a line, the hub's ring and the edge of its sector. The
+ * zoomed in. Both ends of that range are raised, where it is larger, to the
+ * size that draws the name `readableSize` CSS pixels tall when the sectors
+ * fill `SMALLEST_SCREEN`. The name is set at `largest` and scaled to its
+ * size. `letterSpacing` is the space added after each character as a share
+ * of the size. `clearance` is the room, in graph units, kept between the
+ * name and a box, a line, the hub's ring and the edge of its sector. The
  * name is tried on `rings` rings `ringStep` graph units apart out from the
  * hub, at `sides` spots on each, `sideShare` of its sector's angle apart, and
  * where a line or the sector's edge limits its room at a spot, the room is
- * found by halving the range of sizes `sizeHalvings` times. Where no
- * spot holds even `smallest`, it sits `offset` graph units beyond the
- * sector's outer edge.
+ * found by halving the range of sizes `sizeHalvings` times. Where no spot
+ * holds the least size of that range, it sits `offset` graph units beyond
+ * the sector's outer edge.
  */
 export const CATEGORY_LABEL = {
   clearance: 32,
   largest: 480,
   letterSpacing: 0.04,
   offset: 28,
+  readableSize: 8,
   ringStep: 40,
   rings: 120,
   screenSize: 24,
@@ -81,6 +76,9 @@ export const CATEGORY_LABEL = {
   sizeHalvings: 7,
   smallest: 160,
 };
+
+/** The smallest screen, in CSS pixels, the whole map is meant to be read on. */
+export const SMALLEST_SCREEN = { height: 844, width: 390 };
 
 /** How many steps along a sector's outer arc the map's bounds are measured at. */
 export const ARC_SAMPLES = 24;
