@@ -536,6 +536,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-vsa",
+            links: [
+              {
+                label: "Vertical Slice Architecture（Jimmy Bogard）",
+                url: "https://www.jimmybogard.com/vertical-slice-architecture/",
+              },
+            ],
             summary:
               "Jimmy Bogard が提唱した、ユースケースごとに入力から出力までの処理を縦に切り出してまとめる構成を学ぶ。レイヤーごとに分けた場合と、変更の単位がどう変わるかを比べる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -543,6 +549,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-fsd",
+            links: [
+              {
+                label: "Feature-Sliced Design 公式ドキュメント",
+                url: "https://feature-sliced.design/",
+              },
+            ],
             summary:
               "レイヤーとスライスによる分割、公開 API、依存方向の制約を組み合わせたフロントエンドの方法論を学ぶ。公式ドキュメントのレイヤーの規則を読み、小さなアプリで試してみる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -551,6 +563,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-fe-fvsa",
             lines: TECH_LESSON_LINES["tm-fe-fvsa"],
+            links: [
+              {
+                label:
+                  "Functional Vertical Slice Architecture というフロントエンドアーキテクチャのすすめ",
+                url: "https://zenn.dev/imaimai17468/articles/c786a7991bc272",
+              },
+            ],
             summary:
               "配置はColocation、依存関係はLayering、振る舞いはFunctional Core, Imperative Shellという異なる原則を組み合わせた設計と、既存のアーキテクチャを組み合わせたり捨てたりする選択肢があることを、案内役と話しながら知る。",
             timing: "ある程度の大きさのものを作ったら",
@@ -1128,6 +1147,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-architecture",
         lines: TECH_LESSON_LINES["tm-be-architecture"],
+        links: [
+          {
+            label:
+              "Patterns of Enterprise Application Architecture（Martin Fowler）",
+            url: "https://www.martinfowler.com/eaaCatalog/",
+          },
+          {
+            label: "Architecture styles（Microsoft）",
+            url: "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/",
+          },
+        ],
         summary:
           "バックエンドのアーキテクチャが、アプリケーション内部の構造、業務領域のモデル、システムの構成や処理の方法といった異なる粒度の問題を含んでいることを、案内役と話しながら知る。",
         timing: "ある程度の大きさのものを作ったら",
@@ -1143,6 +1173,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-layered",
+            links: [
+              {
+                label: "Common web application architectures（Microsoft）",
+                url: "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+              },
+            ],
             summary:
               "受け付け、業務上のルール、データの操作のように、アプリケーションを責務ごとのレイヤーに分ける構成を学ぶ。各レイヤーがどのレイヤーに依存してよいのかを確かめる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -1164,6 +1200,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-hexagonal",
+            links: [
+              {
+                label: "Hexagonal Architecture（Alistair Cockburn）",
+                url: "https://alistair.cockburn.us/hexagonal-architecture",
+              },
+            ],
             summary:
               "Alistair Cockburn が提唱した、アプリケーションをポートとアダプターで外部から切り離す構成を学ぶ。データベースや外部 API をアダプターとして差し替えられるかを試してみる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -1172,6 +1214,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-be-ddd",
             lines: TECH_LESSON_LINES["tm-be-ddd"],
+            links: [
+              {
+                label: "Domain-Driven Design Reference（Eric Evans）",
+                url: "https://www.domainlanguage.com/ddd/reference/",
+              },
+              {
+                label: "Bounded Context（Martin Fowler）",
+                url: "https://martinfowler.com/bliki/BoundedContext.html",
+              },
+            ],
             summary:
               "ドメイン駆動設計は対象となる業務領域への理解を設計の中心に据える考え方であり、実装パターンを作ること自体ではなく、その理解がソフトウェアに反映されていることが大切であることを、案内役と話しながら知る。",
             timing: "ある程度の大きさのものを作ったら",

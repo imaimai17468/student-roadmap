@@ -54,6 +54,8 @@ export const PAGE_COPY = {
   elsewhereNote: "ほかの場所にもあります",
   keyboardHint:
     "Tab で項目を移動し Enter で開く。矢印キーで移動、+ と - で拡大縮小、0 で全体表示。",
+  linksHeading: "参考資料",
+  opensInNewTab: "（新しいタブで開きます）",
   title: "いまいまいのエンジニアになるまで",
   underEnding: "の下",
 };
