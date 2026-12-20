@@ -733,6 +733,24 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open データエンジニアリング over SQL, データモデリング, its pipeline, platform, processing and quality lessons and データ可視化, when the track is listed", () => {
+    expect({
+      fields: below("tm-data").map(labelOf),
+      sizes: below("tm-data").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "SQL progress",
+        "データモデリング progress",
+        "データパイプライン dialog",
+        "データ基盤 dialog",
+        "バッチ・ストリーム処理 dialog",
+        "データ品質・ガバナンス dialog",
+        "データ可視化 progress",
+      ],
+      sizes: [0, 0, 7, 6, 7, 5, 0],
+    });
+  });
+
   it("should open AI・機械学習 over its fields, with 機械学習, 深層学習, モデルの評価, 推論の最適化 and MLOps as lessons over their steps, when the track is listed", () => {
     expect({
       fields: below("tm-ai").map(labelOf),

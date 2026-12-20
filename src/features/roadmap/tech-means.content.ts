@@ -2107,7 +2107,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             summary:
               "複数のリクエストをまとめて処理するバッチ処理を試す。処理できる量と、一件あたりの待ち時間がどう変わるかを比べる。",
             timing: "モデルを動かしたら",
-            title: "バッチ処理",
+            title: "バッチ処理（推論）",
           },
           {
             id: "tm-ai-kv-cache",
@@ -3550,45 +3550,214 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       { also: "tm-be-modeling" },
       {
         id: "tm-de-pipeline",
-        summary:
-          "データを集め、加工し、保存するまでの流れを、自動で繰り返し動く仕組みにする。途中で失敗したときに、どこからやり直すのかを考える。",
+        lines: TECH_LESSON_LINES["tm-de-pipeline"],
+        summary: `データパイプラインはシステム同士をつなぐ作業というより、利用者が継続的に情報を得られる状態を作るための設計であり、一度正しく処理できることより継続して成立させられることが重要になることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "SQL を書いたら",
         title: "データパイプライン",
+        under: [
+          {
+            id: "tm-de-etl",
+            summary:
+              "データを加工してから保存する ETL と、保存してから加工する ELT の違いを学ぶ。それぞれが向いている場面を比べる。",
+            timing: "データパイプラインを作ったら",
+            title: "ETL・ELT",
+          },
+          {
+            id: "tm-de-cdc",
+            summary:
+              "データベースの変更を順に取り出して別のシステムへ届ける CDC を、Debezium で試してみる。",
+            timing: "データパイプラインを作ったら",
+            title: "CDC・Debezium",
+          },
+          {
+            id: "tm-de-airbyte",
+            summary:
+              "Airbyte で、外部のサービスやデータベースからデータを取り込んでみる。",
+            timing: "SQL を書いたら",
+            title: "Airbyte",
+          },
+          {
+            id: "tm-de-dbt",
+            summary:
+              "dbt で、データウェアハウスの中の変換を SQL で書き、テストやドキュメントと一緒に管理してみる。",
+            timing: "SQL を書いたら",
+            title: "dbt",
+          },
+          {
+            id: "tm-de-airflow",
+            summary:
+              "Airflow で、処理の順序と依存関係をワークフローとして定義し、定期的に動かしてみる。",
+            timing: "データパイプラインを作ったら",
+            title: "Airflow",
+          },
+          {
+            id: "tm-de-dagster",
+            summary:
+              "Dagster で、作られるデータを中心にパイプラインを定義してみる。Airflow と考え方を比べる。",
+            timing: "データパイプラインを作ったら",
+            title: "Dagster",
+          },
+          {
+            id: "tm-de-idempotency",
+            summary:
+              "処理が途中で失敗したときにどこから再実行するか、過去のデータを計算し直すバックフィル、何度実行しても結果が変わらない冪等性を学ぶ。",
+            timing: "データパイプラインを作ったら",
+            title: "再実行・バックフィル・冪等性",
+          },
+        ],
       },
       {
-        id: "tm-de-etl",
-        summary:
-          "データを加工してから保存する ETL と、保存してから加工する ELT の違いを学ぶ。それぞれが向いている場面を比べる。",
-        timing: "データパイプラインを作ったら",
-        title: "ETL・ELT",
-      },
-      {
-        id: "tm-de-warehouse",
-        summary:
-          "分析のために、さまざまなデータを一か所に整えて集めるデータウェアハウスを使ってみる。大量のデータを速く集計できる仕組みを知る。",
+        id: "tm-de-platform",
+        lines: TECH_LESSON_LINES["tm-de-platform"],
+        summary: `データウェアハウスやデータレイク、レイクハウスが異なる要請から生まれたことと、利用者の問い合わせや許容できる鮮度と費用から技術を選ぶことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "SQL を書いたら",
-        title: "データウェアハウス",
+        title: "データ基盤",
+        under: [
+          {
+            id: "tm-de-warehouse",
+            summary:
+              "分析のために、さまざまなデータを一か所に整えて集めるデータウェアハウスを使ってみる。大量のデータを速く集計できる仕組みを知る。",
+            timing: "SQL を書いたら",
+            title: "データウェアハウス",
+          },
+          {
+            id: "tm-de-lake",
+            summary:
+              "形式の違うデータを、元の形のまま大量にためておくデータレイクの仕組みを学ぶ。データウェアハウスとの使い分けを考える。",
+            timing: "データウェアハウスを使ったら",
+            title: "データレイク",
+          },
+          {
+            id: "tm-de-lakehouse",
+            summary:
+              "データレイクの上で、データウェアハウスのようにテーブルとして扱えるレイクハウスの仕組みを学ぶ。",
+            timing: "データレイクを学んだら",
+            title: "レイクハウス",
+          },
+          {
+            id: "tm-de-parquet",
+            summary:
+              "列指向のファイル形式 Parquet でデータを保存し、CSV と大きさや読み取りの速さを比べる。",
+            timing: "SQL を書いたら",
+            title: "Parquet",
+          },
+          {
+            id: "tm-de-iceberg",
+            summary:
+              "Apache Iceberg で、ファイルの集まりをテーブルとして扱い、スキーマの変更や過去の時点の読み取りを試す。",
+            timing: "データレイクを学んだら",
+            title: "Apache Iceberg",
+          },
+          {
+            id: "tm-de-delta",
+            summary:
+              "Delta Lake で、データレイクのファイルに対してトランザクションや更新を扱ってみる。Iceberg と比べる。",
+            timing: "データレイクを学んだら",
+            title: "Delta Lake",
+          },
+        ],
       },
       {
-        id: "tm-de-lake",
-        summary:
-          "形式の違うデータを、元の形のまま大量にためておくデータレイクの仕組みを学ぶ。データウェアハウスとの使い分けを考える。",
-        timing: "データウェアハウスを使ったら",
-        title: "データレイク",
-      },
-      {
-        id: "tm-de-stream",
-        summary:
-          "次々に届くデータを、届いた順にその場で処理する仕組みを学ぶ。まとめて処理する方法と、結果が出るまでの時間を比べる。",
+        id: "tm-de-batch-stream",
+        lines: TECH_LESSON_LINES["tm-de-batch-stream"],
+        summary: `バッチとストリームの違いは処理の頻度だけではなく、到着順や発生時刻、遅延や重複をどう扱うかの設計であることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "データパイプラインを作ったら",
-        title: "ストリーム処理",
+        title: "バッチ・ストリーム処理",
+        under: [
+          {
+            id: "tm-de-batch",
+            summary:
+              "蓄積したデータをまとめて処理するバッチ処理を作ってみる。処理する範囲と実行の頻度を決める。",
+            timing: "データパイプラインを作ったら",
+            title: "バッチ処理",
+          },
+          {
+            id: "tm-de-stream",
+            summary:
+              "次々に届くデータを、届いた順にその場で処理する仕組みを学ぶ。まとめて処理する方法と、結果が出るまでの時間を比べる。",
+            timing: "データパイプラインを作ったら",
+            title: "ストリーム処理",
+          },
+          {
+            id: "tm-de-distributed",
+            summary:
+              "一台では扱いきれない量のデータを、複数のコンピュータで分けて処理する方法を学ぶ。分け方によって速さが変わることを確かめる。",
+            timing: "データパイプラインを作ったら",
+            title: "分散データ処理",
+          },
+          {
+            id: "tm-de-spark",
+            summary:
+              "Apache Spark で、大量のデータを複数のコンピュータに分けて処理してみる。",
+            timing: "データパイプラインを作ったら",
+            title: "Apache Spark",
+          },
+          {
+            id: "tm-de-flink",
+            summary:
+              "Apache Flink で、届き続けるイベントを処理してみる。Spark との役割の違いを比べる。",
+            timing: "データパイプラインを作ったら",
+            title: "Apache Flink",
+          },
+          {
+            id: "tm-de-kafka",
+            summary:
+              "Apache Kafka で、イベントを記録し、複数の処理が読み出せるようにしてみる。処理基盤である Spark や Flink との役割の違いを確かめる。",
+            timing: "データパイプラインを作ったら",
+            title: "Apache Kafka",
+          },
+          {
+            id: "tm-de-event-time",
+            summary:
+              "イベントが起きた時刻と届いた時刻の違い、遅れて届くデータや重複して届くデータの扱い方を学ぶ。",
+            timing: "ストリーム処理を学んだら",
+            title: "イベント時間・遅延・重複",
+          },
+        ],
       },
       {
-        id: "tm-de-distributed",
-        summary:
-          "一台では扱いきれない量のデータを、複数のコンピュータで分けて処理する方法を学ぶ。分け方によって速さが変わることを確かめる。",
+        id: "tm-de-quality",
+        lines: TECH_LESSON_LINES["tm-de-quality"],
+        summary: `データから正しい結果を得るにはデータが何を意味するのかを理解する必要があり、ガバナンスは必要な人が適切なデータを使えるようにする取り決めであることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "データパイプラインを作ったら",
-        title: "分散データ処理",
+        title: "データ品質・ガバナンス",
+        under: [
+          {
+            id: "tm-de-governance",
+            summary:
+              "データの意味、持ち主、使ってよい範囲を決めて管理する方法を学ぶ。個人に関するデータを扱うときの決まりも知る。",
+            timing: "データを扱う仕組みを作ったら",
+            title: "データガバナンス",
+          },
+          {
+            id: "tm-de-data-tests",
+            summary:
+              "データの欠けや重複、範囲外の値を検査するテストを書き、パイプラインに組み込んでみる。",
+            timing: "データパイプラインを作ったら",
+            title: "データ品質・データテスト",
+          },
+          {
+            id: "tm-de-contracts",
+            summary:
+              "データを作る側と使う側で、スキーマや意味を取り決めるデータコントラクトを学ぶ。変更が利用者に与える影響を考える。",
+            timing: "データパイプラインを作ったら",
+            title: "スキーマ・データコントラクト",
+          },
+          {
+            id: "tm-de-catalog-lineage",
+            summary:
+              "データの所在や意味を探せるデータカタログと、データの出所と変換の過程をたどるリネージを学ぶ。",
+            timing: "データパイプラインを作ったら",
+            title: "データカタログ・リネージ",
+          },
+          {
+            id: "tm-de-access-retention",
+            summary:
+              "誰がどのデータを使えるかの権限と、個人情報などを保存しておく期間を決めてみる。使わないことを決めることも含めて考える。",
+            timing: "データパイプラインを作ったら",
+            title: "アクセス権限・保存期間",
+          },
+        ],
       },
       {
         id: "tm-de-viz",
@@ -3596,13 +3765,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           "集計した結果を、グラフやダッシュボードにして見せてみる。同じデータでも、見せ方で受け取られ方が変わることを確かめる。",
         timing: "SQL を書いたら",
         title: "データ可視化",
-      },
-      {
-        id: "tm-de-governance",
-        summary:
-          "データの意味、持ち主、使ってよい範囲を決めて管理する方法を学ぶ。個人に関するデータを扱うときの決まりも知る。",
-        timing: "データを扱う仕組みを作ったら",
-        title: "データガバナンス",
       },
     ],
   },
