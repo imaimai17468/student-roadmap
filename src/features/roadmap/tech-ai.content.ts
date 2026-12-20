@@ -762,13 +762,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         timing: "公開したものがあれば",
         title: "カナリアリリース",
       },
-      {
-        id: "ai-rollback",
-        summary:
-          "公開した変更を取り消して、前の版に戻す手順を試す。戻すのにかかる時間が短いほど、変更を気軽に出せることを確かめる。",
-        timing: "公開したものがあれば",
-        title: "ロールバック",
-      },
+      { also: "ai-rollback" },
       {
         id: "ai-incident-feedback",
         lines: AI_LESSON_LINES["ai-incident-feedback"],
@@ -844,13 +838,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         timing: "コーディングエージェントを使ったら",
         title: "サンドボックス",
       },
-      {
-        id: "ai-least-privilege",
-        summary:
-          "エージェントに渡す鍵やアカウントの権限を、作業に要る分だけに絞ってみる。誤った操作をしたときに、壊せる範囲が狭くなることを確かめる。",
-        timing: "コーディングエージェントを使ったら",
-        title: "最小権限",
-      },
+      { also: "ai-least-privilege" },
       {
         id: "ai-access-control",
         summary:
