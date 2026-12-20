@@ -1,11 +1,27 @@
 import type { RoadmapNode } from "./graph.ts";
 import { LIFE_LESSON_LINES } from "./life-lessons.content.ts";
-import type { OutlineEntry } from "./outline.ts";
-import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
+import type { OutlineEntry, OutlineItem } from "./outline.ts";
+import {
+  LESSON_PENDING_LINES,
+  OPENS_BELOW,
+  TRACK_LESSON_LINES,
+} from "./track-lessons.content.ts";
 
 /** The ending every group's summary shares: what finishing it lets the student do with the prompts below it. */
 const REFLECTS_BELOW =
   "話し終えて「完了」を押すと、この下の項目に「触れた・考えた」の印をつけられるようになる。印は、つけてもつけなくてもよい。";
+
+/** The ending of a group's summary whose items below are lessons and prompts both. */
+const OPENS_AND_REFLECTS_BELOW = `${OPENS_BELOW}「触れた・考えた」の印をつける項目は、印をつけてもつけなくてもよい。`;
+
+/** A lesson under 「学生生活・青春」 whose text the owner has not written yet, with nothing below it. */
+const pendingLesson = (id: string, title: string): OutlineItem => ({
+  id,
+  lines: LESSON_PENDING_LINES,
+  summary: `「${title}」について、案内役と話しながら知る。`,
+  timing: "いつでも",
+  title,
+});
 
 /** The lesson that opens 「人生経験・自己形成」, whose groups hang on a wide comb below it. */
 export const LIFE_INTRO = {
@@ -347,51 +363,139 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "lf-campus",
     lines: LIFE_LESSON_LINES["lf-campus"],
-    summary: `技術に没頭することと青春を楽しむことは対立しないこと、人と一緒に食事をする時間の価値、学生生活の楽しみ方に他者が定めた正解はないことを、案内役と話しながら知る。${REFLECTS_BELOW}`,
+    summary: `学生生活のすべてがエンジニアになるための準備期間である必要はないこと、今の自分にとって価値がないように見えるものが将来も価値を持たないとは限らないこと、技術に熱中することと青春を楽しむことは対立しないこと、他者から見て正しい学生生活を送ることよりも、自分が何を大切にしたいのかを知ることが大切だということを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "学生生活・青春",
     under: [
       {
-        id: "lf-aimless-time",
-        summary:
-          "友人と、予定も目的も決めずに一緒に過ごしてみる。授業や開発の場では知らなかった相手の一面を知ることがある。",
+        id: "lf-campus-study",
+        lines: LIFE_LESSON_LINES["lf-campus-study"],
+        summary: `「学業との向き合い方」について、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
         timing: "いつでも",
-        title: "友人と目的のない時間を過ごす",
+        title: "学業との向き合い方",
+        under: [
+          pendingLesson("lf-tech-and-academic", "テックとアカデミック"),
+          pendingLesson("lf-study-balance", "学業と技術活動の両立"),
+          pendingLesson("lf-earning-credits", "単位を取るということ"),
+          pendingLesson("lf-use-school", "学校という環境を活用する"),
+          {
+            id: "lf-outside-major",
+            summary:
+              "自分の専門とは関係のない分野の授業を、一つ選んで受けてみる。興味がなかった分野でも、受けてみて初めて面白さに気づくことがある。",
+            timing: "履修を決めるときに",
+            title: "専門外の授業を受ける",
+          },
+          {
+            id: "lf-meet-faculty",
+            summary:
+              "授業のあとに教員へ質問しに行ったり、研究室の見学や説明会に参加したりして、教員や研究室の学生と話してみる。",
+            timing: "いつでも",
+            title: "教員や研究室と交流する",
+          },
+        ],
       },
       {
-        id: "lf-outing",
-        summary:
-          "行ったことのない土地へ、一人でも友人とでも出かけてみる。睡眠や健康を削らない範囲で楽しむ。",
-        timing: "長期休みに",
-        title: "旅行や遠出をする",
-      },
-      {
-        id: "lf-camp-and-make",
-        summary:
-          "友人と合宿をしたり、ゲームや作品、アプリを一緒に作ったりしてみる。",
-        timing: "長期休みに",
-        title: "仲間と合宿や共同制作を楽しむ",
-      },
-      {
-        id: "lf-shared-meal",
-        summary:
-          "友人と食事に行ったり、誰かの家で一緒に作って食べたりしてみる。",
+        id: "lf-campus-path",
+        lines: LIFE_LESSON_LINES["lf-campus-path"],
+        summary: `「進路の選択」について、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
         timing: "いつでも",
-        title: "友人と食事を囲む",
+        title: "進路の選択",
+        under: [
+          pendingLesson("lf-going-on", "進学するということ"),
+          pendingLesson("lf-research-vs-dev", "研究と開発の違い"),
+          pendingLesson("lf-degree-vs-ability", "学歴と能力は異なる"),
+          {
+            id: "lf-look-into-labs",
+            summary:
+              "興味のある分野の研究室が、どんなテーマに取り組んでいるのかを、研究室のウェブサイトや発表された論文の一覧で調べてみる。",
+            timing: "進路を考えるときに",
+            title: "研究室について調べる",
+          },
+          {
+            id: "lf-talk-seniors",
+            summary:
+              "進学した先輩や就職した先輩に、その進路を選んだ理由と、実際に進んでから分かったことを聞いてみる。",
+            timing: "進路を考えるときに",
+            title: "進学・就職した先輩と話す",
+          },
+        ],
       },
       {
-        id: "lf-non-tech",
-        summary:
-          "サークルやボランティア、地域の行事のように、技術とは関係のない活動に参加してみる。",
+        id: "lf-campus-friends",
+        lines: LIFE_LESSON_LINES["lf-campus-friends"],
+        summary: `「友人と居場所」について、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
         timing: "いつでも",
-        title: "技術とは関係のない活動に参加する",
+        title: "友人と居場所",
+        under: [
+          pendingLesson("lf-friendships", "友人との関わり方"),
+          pendingLesson("lf-hard-to-talk", "コミュニケーションが苦手なとき"),
+          pendingLesson("lf-clubs", "サークルとの向き合い方"),
+          pendingLesson(
+            "lf-drinks-and-meals",
+            "飲みニケーションと飯コミュニケーション"
+          ),
+          {
+            id: "lf-non-tech-friends",
+            summary:
+              "アルバイトや趣味の集まり、専門外の授業のように、技術と関係のない場で知り合った人と、友人として過ごしてみる。",
+            timing: "いつでも",
+            title: "技術以外の友人を持つ",
+          },
+          {
+            id: "lf-shared-meal",
+            summary:
+              "友人と食事に行ったり、誰かの家で一緒に作って食べたりしてみる。",
+            timing: "いつでも",
+            title: "友人と食事をする",
+          },
+          {
+            id: "lf-try-clubs",
+            summary:
+              "気になるサークルや部活動の見学や体験に行ってみる。入るかどうかは、行ってみてから決めればよい。",
+            timing: "いつでも",
+            title: "サークル・部活動に触れる",
+          },
+        ],
       },
       {
-        id: "lf-student-only",
-        summary:
-          "長い休みを使った旅行や、学割で入れる施設、大学の留学制度のように、学生のうちに使える機会を調べて、一つ試してみる。",
+        id: "lf-campus-time",
+        lines: LIFE_LESSON_LINES["lf-campus-time"],
+        summary: `「学生という時間」について、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
         timing: "いつでも",
-        title: "学生という立場だからできる経験をする",
+        title: "学生という時間",
+        under: [
+          pendingLesson("lf-geek-and-youth", "ギークであれ、青春を楽しめ"),
+          pendingLesson("lf-not-someone-yet", "何者かになろうとしすぎない"),
+          pendingLesson("lf-aimless-value", "目的のない時間の価値"),
+          {
+            id: "lf-aimless-time",
+            summary:
+              "友人と、予定も目的も決めずに一緒に過ごしてみる。授業や開発の場では知らなかった相手の一面を知ることがある。",
+            timing: "いつでも",
+            title: "友人と目的のない時間を過ごす",
+          },
+          {
+            id: "lf-outing",
+            summary:
+              "行ったことのない土地へ、一人でも友人とでも出かけてみる。睡眠や健康を削らない範囲で楽しむ。",
+            timing: "長期休みに",
+            title: "旅行や遠出をする",
+          },
+          {
+            id: "lf-camp-and-make",
+            summary:
+              "友人と合宿をしたり、ゲームや作品、アプリを一緒に作ったりしてみる。",
+            timing: "長期休みに",
+            title: "仲間との合宿・共同制作",
+          },
+          {
+            id: "lf-student-only",
+            summary:
+              "長い休みを使った旅行や、学割で入れる施設、大学の留学制度のように、学生のうちに使える機会を調べて、一つ試してみる。",
+            timing: "いつでも",
+            title: "学生だからできる経験をする",
+          },
+        ],
       },
     ],
   },
