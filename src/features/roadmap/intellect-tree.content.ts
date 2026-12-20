@@ -6,7 +6,7 @@ import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
 /** The lesson that opens 「教養・知的能力」, whose groups hang on a wide comb below it. */
 export const INTELLECT_INTRO = {
   branches: "wide-comb",
-  category: "ability",
+  category: "self",
   id: "intellect-intro",
   mode: { kind: "dialog", lines: TRACK_LESSON_LINES.intellect },
   summary: `案内役の話を聞いて、何ができるようになるのかだけでなく、何を知り、どのように世界を捉えられるようになるのかという視点から、自分の成長を考える。${OPENS_BELOW}`,

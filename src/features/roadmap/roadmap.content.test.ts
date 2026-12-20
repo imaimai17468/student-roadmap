@@ -259,6 +259,24 @@ describe("the roadmap content", () => {
     ).toStrictEqual([...new Set(order)]);
   });
 
+  it("should put 技術を学ぶ alone in 能力形成, and 対人・協働能力 and 教養・知的能力 in 自己形成 before 人生経験・自己形成, when the tracks are listed", () => {
+    expect(
+      Object.fromEntries(
+        CATEGORIES.map((category) => [
+          category.label,
+          TRACKS.filter((track) => track.category === category.id).map(
+            (track) => track.label
+          ),
+        ])
+      )
+    ).toStrictEqual({
+      スタート: ["スタート"],
+      社会接続: ["キャリア・社会理解", "人脈・社会的資産"],
+      能力形成: ["技術を学ぶ"],
+      自己形成: ["対人・協働能力", "教養・知的能力", "人生経験・自己形成"],
+    });
+  });
+
   it("should give every node its track's category when the nodes are listed", () => {
     expect(
       NODES.filter((node) => categoryOfTrack.get(node.track) !== node.category)
