@@ -2738,20 +2738,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         ],
       },
       {
-        id: "tm-em-circuit",
-        summary:
-          "電圧、電流、抵抗の関係を学び、ブレッドボードで LED を光らせる回路を組んでみる。部品の値を変えて、明るさがどう変わるのかを確かめる。",
-        timing: "いつでも",
-        title: "電子回路",
-      },
-      {
-        id: "tm-em-digital",
-        summary:
-          "0 と 1 の信号を組み合わせて計算や記憶をする、論理回路の仕組みを学ぶ。コンピュータの中で足し算がどう行われているのかが分かる。",
-        timing: "いつでも",
-        title: "デジタル回路",
-      },
-      {
         id: "tm-em-mcu",
         lines: TECH_LESSON_LINES["tm-em-mcu"],
         summary: `マイクロコントローラで LED やセンサー、モーターを使った小さな実験から始め、データシートを読んで調べることと、問題の原因がプログラムの外側にあることもあり、計測器で実際に何が起きているのかを観察することを、案内役と話しながら知る。${OPENS_BELOW}`,
@@ -2779,42 +2765,253 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             timing: "いつでも",
             title: "Raspberry Pi Pico",
           },
+          {
+            id: "tm-em-stm32",
+            summary:
+              "STM32 の開発ボードで、LED を点滅させたり、センサーの値を読んだりしてみる。メーカーの開発環境とレジスタに近い書き方に触れる。",
+            timing: "いつでも",
+            title: "STM32",
+          },
+          {
+            id: "tm-em-nrf52",
+            summary:
+              "nRF52 の開発ボードで、Bluetooth LE を使った小さな機器を作ってみる。",
+            timing: "いつでも",
+            title: "nRF52",
+          },
         ],
       },
       {
-        id: "tm-em-firmware",
-        summary:
-          "機器の電源が入ってから動き続ける、ファームウェアを書いてみる。限られたメモリと処理能力の中で、どう作るのかを学ぶ。",
-        timing: "マイクロコントローラを動かしたら",
-        title: "ファームウェア",
+        id: "tm-em-circuits",
+        lines: TECH_LESSON_LINES["tm-em-circuits"],
+        summary: `設計上その値になることと実物がそのように動いていることを区別し、測定によって予想を物理世界に照らして確かめることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "電子回路・計測",
+        under: [
+          {
+            id: "tm-em-circuit",
+            summary:
+              "電圧、電流、抵抗の関係を学び、ブレッドボードで LED を光らせる回路を組んでみる。部品の値を変えて、明るさがどう変わるのかを確かめる。",
+            timing: "いつでも",
+            title: "電子回路",
+          },
+          {
+            id: "tm-em-digital",
+            summary:
+              "0 と 1 の信号を組み合わせて計算や記憶をする、論理回路の仕組みを学ぶ。コンピュータの中で足し算がどう行われているのかが分かる。",
+            timing: "いつでも",
+            title: "デジタル回路",
+          },
+          {
+            id: "tm-em-power-parts",
+            summary:
+              "電源の作り方や信号の扱い、抵抗やコンデンサ、トランジスタなどの電子部品の役割を学ぶ。低電圧の教材で、部品の定格を確かめてから使う。",
+            timing: "いつでも",
+            title: "電源・信号・電子部品",
+          },
+          {
+            id: "tm-em-multimeter",
+            summary:
+              "マルチメーターで、電圧、電流、抵抗、導通を測ってみる。設計した値と、実物で測った値を比べる。",
+            timing: "いつでも",
+            title: "マルチメーター",
+          },
+          {
+            id: "tm-em-scope-la",
+            summary:
+              "オシロスコープで信号の波形を、ロジックアナライザーでデジタル信号の並びを見てみる。コードでは正しいのに動かない原因を、測定から切り分ける。",
+            timing: "電子回路を組んだら",
+            title: "オシロスコープ・ロジックアナライザー",
+          },
+          {
+            id: "tm-em-spice",
+            summary:
+              "SPICE などの回路シミュレーターで回路の動きを計算し、実物で測った結果と比べてみる。",
+            timing: "電子回路を組んだら",
+            title: "SPICE・回路シミュレーション",
+          },
+        ],
+      },
+      {
+        id: "tm-em-firmware-rtos",
+        lines: TECH_LESSON_LINES["tm-em-firmware-rtos"],
+        summary: `ファームウェアでは処理を完了できるかだけでなくいつ完了するのか、限られた資源の中で何を保証する必要があるのかを考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "マイコンを動かしたら",
+        title: "ファームウェア・RTOS",
+        under: [
+          {
+            id: "tm-em-firmware",
+            summary:
+              "機器の電源が入ってから動き続ける、ファームウェアを書いてみる。限られたメモリと処理能力の中で、どう作るのかを学ぶ。",
+            timing: "マイクロコントローラを動かしたら",
+            title: "ファームウェア",
+          },
+          {
+            id: "tm-em-rtos",
+            summary:
+              "決められた時間までに処理を終えることを守るリアルタイムOSを試す。複数の処理を切り替えながら動かす仕組みを確かめる。",
+            timing: "ファームウェアを書いたら",
+            title: "リアルタイムOS",
+          },
+          {
+            id: "tm-em-baremetal",
+            summary:
+              "OS を使わずにマイコンを直接動かすベアメタル開発を試す。起動してから自分のコードが動くまでに何が行われているかを調べる。",
+            timing: "マイコンを動かしたら",
+            title: "ベアメタル開発",
+          },
+          {
+            id: "tm-em-gpio-pwm-adc",
+            summary:
+              "GPIO でピンの入出力を、PWM で明るさや速さの調整を、ADC でアナログ値の読み取りを試す。",
+            timing: "マイコンを動かしたら",
+            title: "GPIO・PWM・ADC",
+          },
+          {
+            id: "tm-em-interrupt-timer-dma",
+            summary:
+              "割り込みやタイマーで処理を始め、DMA で CPU を使わずにデータを転送する仕組みを試す。処理がいつ完了するかを測る。",
+            timing: "マイコンを動かしたら",
+            title: "割り込み・タイマー・DMA",
+          },
+          {
+            id: "tm-em-freertos",
+            summary:
+              "FreeRTOS で、複数のタスクを優先度をつけて動かしてみる。共有する資源の扱い方を確かめる。",
+            timing: "RTOS を学んだら",
+            title: "FreeRTOS",
+          },
+          {
+            id: "tm-em-zephyr",
+            summary:
+              "Zephyr で、複数のボードで動くファームウェアを作ってみる。",
+            timing: "RTOS を学んだら",
+            title: "Zephyr",
+          },
+          {
+            id: "tm-em-jtag-swd",
+            summary:
+              "JTAG や SWD でデバッガをつなぎ、マイコンの中で止めながら値を確かめてみる。",
+            timing: "マイコンを動かしたら",
+            title: "JTAG・SWDデバッグ",
+          },
+        ],
       },
       {
         id: "tm-em-protocol",
-        summary:
-          "I2C や SPI、UART など、部品同士がデータをやり取りする決まりを学ぶ。センサーとマイクロコントローラをつないで、値を読み取ってみる。",
+        lines: TECH_LESSON_LINES["tm-em-protocol"],
+        summary: `機器同士の通信には信号や情報の単位、失敗したときの動作の約束が必要であり、通信方式ごとに担う層が異なることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "マイクロコントローラを動かしたら",
         title: "通信プロトコル",
+        under: [
+          {
+            id: "tm-em-uart-i2c-spi",
+            summary:
+              "UART、I²C、SPI で、マイコンとセンサーなどの部品をつないで通信してみる。配線の数や速さの違いを比べる。",
+            timing: "マイコンを動かしたら",
+            title: "UART・I²C・SPI",
+          },
+          {
+            id: "tm-em-can",
+            summary:
+              "自動車や産業機器で使われる CAN の仕組みを学ぶ。複数の機器が一本の線を共有して通信する方法を調べる。",
+            timing: "マイコンを動かしたら",
+            title: "CAN",
+          },
+          {
+            id: "tm-em-ble-wifi",
+            summary:
+              "Bluetooth LE や Wi-Fi で、機器同士や機器とスマートフォンを無線でつないでみる。消費電力や届く距離の違いを比べる。",
+            timing: "マイコンを動かしたら",
+            title: "Bluetooth LE・Wi-Fi",
+          },
+          {
+            id: "tm-em-mqtt",
+            summary:
+              "MQTT で、機器からサーバーへセンサーの値を送ってみる。基板上の部品間通信とは異なる層の問題であることを確かめる。",
+            timing: "マイコンを動かしたら",
+            title: "MQTT",
+          },
+        ],
       },
       {
-        id: "tm-em-rtos",
-        summary:
-          "決められた時間までに処理を終えることを守るリアルタイムOSを試す。複数の処理を切り替えながら動かす仕組みを確かめる。",
-        timing: "ファームウェアを書いたら",
-        title: "リアルタイムOS",
-      },
-      {
-        id: "tm-em-fpga",
-        summary:
-          "回路の構成を後から書き換えられる FPGA で、簡単な回路を作ってみる。ハードウェアの動きを、プログラムのような言葉で書く方法を知る。",
+        id: "tm-em-fpga-design",
+        lines: TECH_LESSON_LINES["tm-em-fpga-design"],
+        summary: `FPGA では書き換え可能な論理回路を構成して処理を行い、ハードウェア記述言語は命令を順に実行することだけを表しているわけではないことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "デジタル回路を学んだら",
-        title: "FPGA",
+        title: "FPGA・デジタル設計",
+        under: [
+          {
+            id: "tm-em-fpga",
+            summary:
+              "回路の構成を後から書き換えられる FPGA で、簡単な回路を作ってみる。ハードウェアの動きを、プログラムのような言葉で書く方法を知る。",
+            timing: "デジタル回路を学んだら",
+            title: "FPGA",
+          },
+          {
+            id: "tm-em-hdl",
+            summary:
+              "Verilog、SystemVerilog、VHDL などのハードウェア記述言語で、簡単な回路を書いてみる。命令を順に実行するプログラムとの違いを確かめる。",
+            timing: "デジタル回路を学んだら",
+            title: "Verilog・SystemVerilog・VHDL",
+          },
+          {
+            id: "tm-em-synthesis-timing",
+            summary:
+              "書いた回路をシミュレーションで確かめ、論理合成とタイミング解析で、実際の回路が必要な時間に間に合うかを確かめる。",
+            timing: "ハードウェア記述言語を書いたら",
+            title: "論理合成・タイミング解析・シミュレーション",
+          },
+        ],
       },
       {
-        id: "tm-em-pcb",
-        summary:
-          "ブレッドボードで組んだ回路を、プリント基板の設計に起こしてみる。部品の配置や配線の引き方で、動きやすさが変わることを知る。",
+        id: "tm-em-pcb-manufacturing",
+        lines: TECH_LESSON_LINES["tm-em-pcb-manufacturing"],
+        summary: `基板の設計は部品をつなぐことだけでなく物理的に成立させるための課題を含み、設計ルールを満たすことと望ましい製品になることは異なることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "電子回路を組んだら",
-        title: "PCB設計",
+        title: "PCB設計・製造",
+        under: [
+          {
+            id: "tm-em-pcb",
+            summary:
+              "ブレッドボードで組んだ回路を、プリント基板の設計に起こしてみる。部品の配置や配線の引き方で、動きやすさが変わることを知る。",
+            timing: "電子回路を組んだら",
+            title: "PCB設計",
+          },
+          {
+            id: "tm-em-kicad",
+            summary: "KiCad で、回路図を描いて基板を設計してみる。",
+            timing: "電子回路を組んだら",
+            title: "KiCad",
+          },
+          {
+            id: "tm-em-easyeda",
+            summary: "EasyEDA で、ブラウザから回路図と基板を設計してみる。",
+            timing: "電子回路を組んだら",
+            title: "EasyEDA",
+          },
+          {
+            id: "tm-em-erc-drc",
+            summary:
+              "回路図を描き、電気的なルールチェック（ERC）と設計ルールチェック（DRC）で誤りを見つけてみる。ルールを満たすことと、望ましい製品になることの違いを考える。",
+            timing: "基板を設計したら",
+            title: "回路図・ERC・DRC",
+          },
+          {
+            id: "tm-em-bom-manufacturing",
+            summary:
+              "部品表（BOM）を作り、基板を試作・製造して、届いた基板を検査してみる。部品の入手性や再製造にかかる時間と費用を確かめる。",
+            timing: "基板を設計したら",
+            title: "BOM・試作・製造・検査",
+          },
+        ],
+      },
+      {
+        id: "tm-em-cad",
+        summary:
+          "CAD で、基板や部品を収める筐体や機構を設計してみる。基板の大きさや取り付け穴を、筐体の設計と合わせる。",
+        timing: "電子回路を組んだら",
+        title: "CAD・機構設計",
       },
       {
         id: "tm-em-iot",
