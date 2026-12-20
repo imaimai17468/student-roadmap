@@ -163,6 +163,11 @@ html:has([data-map-canvas]) {
   stroke-width: 2;
 }
 
+/* A speech bubble's tail ends in a round tip, as the filled bubble's does. */
+[data-map-part="mark"] {
+  stroke-linejoin: round;
+}
+
 /*
  * A touched reflection item takes the light tint rather than the done one,
  * because it is never finished.

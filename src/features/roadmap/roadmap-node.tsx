@@ -8,6 +8,8 @@ import { BOX_RECT, NODE_SIZE } from "./map.tuning.ts";
 import { nodeAriaLabel } from "./node-aria-label.ts";
 import type { Status } from "./progress.ts";
 import { NODE_STATE_LABELS } from "./roadmap-ui.content.ts";
+import type { StatusMark } from "./status-mark.ts";
+import { statusMarkOf } from "./status-mark.ts";
 
 const LABEL_CHARS = 10;
 
@@ -19,46 +21,125 @@ const MARK_X = -NODE_SIZE.width / 2 + 20;
 const LABEL_X = MARK_X + 18;
 
 /**
- * The mark at a node's left edge, centred on the point it is handed, which
- * tells the statuses apart by shape as well as by fill: an empty ring, a
- * half-filled ring, a filled circle with a check, and, for a reflection item
- * touched, a ring around a dot, which has no check because such an item is
- * never finished. Its parts take the point
- * itself rather than sitting in a translated group, because each group with a
- * transform of its own adds to what the browser recomposes on every frame the
- * map moves.
+ * The body of a checkbox and of a speech bubble: each runs from 8 above the
+ * mark's point to `depth` below it, 8 to each side, with corners of `radius`.
  */
-const ringAt = (at: Point) => (
+interface MarkBody {
+  readonly depth: number;
+  readonly radius: number;
+}
+
+const BOX_BODY = { depth: 8, radius: 3.5 } satisfies MarkBody;
+
+const BUBBLE_BODY = { depth: 4, radius: 4 } satisfies MarkBody;
+
+/**
+ * Traces the outline of a speech bubble centred on `at`, its body above and
+ * its tail at the lower left, grown by `grow` on every side.
+ */
+const traceBubble = (at: Point, grow: number) => {
+  const left = at.x - 8 - grow;
+  const right = at.x + 8 + grow;
+  const top = at.y - 8 - grow;
+  const bottom = at.y + BUBBLE_BODY.depth + grow;
+  const radius = BUBBLE_BODY.radius + grow;
+  return [
+    `M ${left + radius} ${top} H ${right - radius}`,
+    `A ${radius} ${radius} 0 0 1 ${right} ${top + radius} V ${bottom - radius}`,
+    `A ${radius} ${radius} 0 0 1 ${right - radius} ${bottom} H ${at.x}`,
+    `L ${at.x - 6 - grow / 2} ${at.y + 8.5 + grow} L ${left + radius} ${bottom}`,
+    `A ${radius} ${radius} 0 0 1 ${left} ${bottom - radius} V ${top + radius}`,
+    `A ${radius} ${radius} 0 0 1 ${left + radius} ${top} Z`,
+  ].join(" ");
+};
+
+const drawBubble = (at: Point) => (
+  <path d={traceBubble(at, 0)} data-map-part="mark" />
+);
+
+const drawBox = (at: Point) => (
+  <rect
+    data-map-part="mark"
+    height={8 + BOX_BODY.depth}
+    rx={BOX_BODY.radius}
+    width="16"
+    x={at.x - 8}
+    y={at.y - 8}
+  />
+);
+
+const drawRing = (at: Point) => (
   <circle cx={at.x} cy={at.y} data-map-part="mark" r="8" />
 );
 
+const drawCheck = (at: Point) => (
+  <path
+    d={`M ${at.x - 4} ${at.y + 0.5} l 2.8 2.9 l 5.4 -6.2`}
+    data-map-part="check"
+  />
+);
+
+/** Draws `outline` with the right half of its `body` filled. */
+const drawHalfFilled = (
+  at: Point,
+  outline: ReactNode,
+  { depth, radius }: MarkBody
+) => (
+  <>
+    {outline}
+    <path
+      d={[
+        `M ${at.x} ${at.y - 8} H ${at.x + 8 - radius}`,
+        `A ${radius} ${radius} 0 0 1 ${at.x + 8} ${at.y - 8 + radius}`,
+        `V ${at.y + depth - radius}`,
+        `A ${radius} ${radius} 0 0 1 ${at.x + 8 - radius} ${at.y + depth} H ${at.x} Z`,
+      ].join(" ")}
+      data-map-part="mark-fill"
+    />
+  </>
+);
+
+/**
+ * The mark at a node's left edge, centred on the point it is handed. Its shape
+ * tells the item's kind and its fill the status: empty, the right half, or
+ * whole with a check, and a reflection item touched takes a ring around a dot,
+ * with no check because such an item is never finished. Its parts take
+ * the point itself rather than sitting in a translated group, because each
+ * group with a transform of its own adds to what the browser recomposes on
+ * every frame the map moves.
+ */
 const STATUS_MARKS = {
-  doing: (at) => (
+  "box-empty": drawBox,
+  "box-full": (at) => (
     <>
-      {ringAt(at)}
-      <path
-        d={`M ${at.x} ${at.y - 8} a 8 8 0 0 1 0 16 Z`}
+      <rect
         data-map-part="mark-fill"
+        height="18"
+        rx="4.5"
+        width="18"
+        x={at.x - 9}
+        y={at.y - 9}
       />
+      {drawCheck(at)}
     </>
   ),
-  done: (at) => (
+  "box-half": (at) => drawHalfFilled(at, drawBox(at), BOX_BODY),
+  "bubble-empty": drawBubble,
+  "bubble-full": (at) => (
     <>
-      <circle cx={at.x} cy={at.y} data-map-part="mark-fill" r="9" />
-      <path
-        d={`M ${at.x - 4} ${at.y + 0.5} l 2.8 2.9 l 5.4 -6.2`}
-        data-map-part="check"
-      />
+      <path d={traceBubble(at, 1)} data-map-part="mark-fill" />
+      {drawCheck({ x: at.x, y: at.y - 0.9 })}
     </>
   ),
-  todo: ringAt,
-  touched: (at) => (
+  "bubble-half": (at) => drawHalfFilled(at, drawBubble(at), BUBBLE_BODY),
+  "ring-dot": (at) => (
     <>
-      {ringAt(at)}
+      {drawRing(at)}
       <circle cx={at.x} cy={at.y} data-map-part="mark-fill" r="4" />
     </>
   ),
-} satisfies Record<Status, (at: Point) => ReactNode>;
+  "ring-empty": drawRing,
+} satisfies Record<StatusMark, (at: Point) => ReactNode>;
 
 export interface RoadmapNodeProps {
   /** The category of the track the box sits in, which a box shared from another category takes too. */
@@ -160,7 +241,10 @@ export const RoadmapNode = ({
           <Burst />
         </g>
       )}
-      {STATUS_MARKS[shownStatus]({ x: x + MARK_X, y })}
+      {STATUS_MARKS[statusMarkOf(node.mode.kind, shownStatus)]({
+        x: x + MARK_X,
+        y,
+      })}
       <text data-map-part="label" x={x + LABEL_X}>
         {lines.map((line, index) => (
           <tspan
