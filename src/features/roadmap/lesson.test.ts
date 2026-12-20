@@ -4,19 +4,27 @@ import type {
   LessonScreen,
   LessonStage,
   LineStage,
+  LineStep,
+  Reveal,
 } from "./lesson.ts";
 import {
   SURFACE_OF_STAGE,
+  canPressNext,
+  canPressPrevious,
   classifyLine,
   classifyLineOnScreen,
+  hasSaidBefore,
   hasUnsaid,
   lessonMotionFor,
   openScreen,
-  pressNext,
+  pressStep,
   sayNext,
+  sayPrevious,
   settleLine,
+  showPiece,
   startPosition,
   statusOnLessonStart,
+  splitIntoPieces,
 } from "./lesson.ts";
 import type { InputKind, Motion } from "./motion.ts";
 import type { Status } from "./progress.ts";
@@ -80,81 +88,329 @@ describe(hasUnsaid, () => {
   });
 });
 
-const MIDDLE: LessonPosition = { said: ["a"], unsaid: ["b"] };
-const AFTER: LessonPosition = { said: ["a", "b"], unsaid: [] };
-
-describe(openScreen, () => {
-  it("should show the first line in place when the lesson opens", () => {
-    expect(openScreen(["a", "b"])).toStrictEqual({
-      motion: "instant",
-      position: MIDDLE,
-      stage: "shown",
+describe(sayPrevious, () => {
+  it("should take the line on screen back when a line was said before it", () => {
+    expect(sayPrevious({ said: ["a", "b"], unsaid: ["c"] })).toStrictEqual({
+      said: ["a"],
+      unsaid: ["b", "c"],
     });
+  });
+
+  it("should keep the lesson as it is when the first line is on screen", () => {
+    const position: LessonPosition = { said: ["a"], unsaid: ["b"] };
+    expect(sayPrevious(position)).toBe(position);
   });
 });
 
-describe(pressNext, () => {
+describe(hasSaidBefore, () => {
+  it.each<readonly [boolean, LessonPosition]>([
+    [true, { said: ["a", "b"], unsaid: [] }],
+    [false, { said: ["a"], unsaid: ["b"] }],
+  ])("should answer %s when the lines said are %j", (isSaid, position) => {
+    expect(hasSaidBefore(position)).toBe(isSaid);
+  });
+});
+
+describe(splitIntoPieces, () => {
+  it("should type a character at a time, ending on the last, when the bubble is a paragraph", () => {
+    expect(splitIntoPieces({ kind: "paragraph", text: "話す" })).toStrictEqual([
+      { ends: false, order: 0, text: "話" },
+      { ends: true, order: 1, text: "す" },
+    ]);
+  });
+
+  it("should type nothing when the paragraph is empty", () => {
+    expect(splitIntoPieces({ kind: "paragraph", text: "" })).toStrictEqual([]);
+  });
+
+  it("should keep an emoji and its modifiers in one piece when the paragraph holds one", () => {
+    expect(
+      splitIntoPieces({ kind: "paragraph", text: "a👍🏽" }).map(
+        ({ text }) => text
+      )
+    ).toStrictEqual(["a", "👍🏽"]);
+  });
+
+  it("should type an item at a time, each after the characters before it, when the bubble is a list", () => {
+    expect(
+      splitIntoPieces({ items: ["一つ目", "二つ", "三"], kind: "list" })
+    ).toStrictEqual([
+      { ends: false, order: 0, text: "一つ目" },
+      { ends: false, order: 3, text: "二つ" },
+      { ends: true, order: 5, text: "三" },
+    ]);
+  });
+});
+
+const MIDDLE: LessonPosition = { said: ["a"], unsaid: ["b"] };
+const AFTER: LessonPosition = { said: ["a", "b"], unsaid: [] };
+
+/** A screen standing still on its line, shown whole, after a step to the next line. */
+const screenOf = (fields: Partial<LessonScreen>): LessonScreen => ({
+  motion: "instant",
+  position: MIDDLE,
+  reveal: "whole",
+  stage: "shown",
+  step: "next",
+  ...fields,
+});
+
+const pressStepNext = (screen: LessonScreen, motion: Motion) =>
+  pressStep(screen, "next", motion);
+const pressStepPrevious = (screen: LessonScreen, motion: Motion) =>
+  pressStep(screen, "previous", motion);
+
+describe(openScreen, () => {
+  it.each<readonly [Motion, Reveal]>([
+    ["move", "typing"],
+    ["fade", "whole"],
+    ["instant", "whole"],
+  ])(
+    "should show the first line in place, coming in %s, when the lesson opens with %s",
+    (motion, reveal) => {
+      expect(openScreen(["a", "b"], motion)).toStrictEqual(
+        screenOf({ reveal })
+      );
+    }
+  );
+});
+
+describe("pressStep toward the next line", () => {
   it.each<readonly [Motion]>([["move"], ["fade"]])(
     "should send the line away first when the next one comes in with %s",
     (motion) => {
-      expect(
-        pressNext(
-          { motion: "instant", position: MIDDLE, stage: "shown" },
-          motion
-        )
-      ).toStrictEqual({ motion, position: MIDDLE, stage: "leaving" });
+      expect(pressStepNext(screenOf({}), motion)).toStrictEqual(
+        screenOf({ motion, stage: "leaving" })
+      );
     }
   );
 
-  it("should show the next line in place when it switches at once", () => {
+  it("should show the next line in place and whole when it switches at once", () => {
     expect(
-      pressNext({ motion: "move", position: MIDDLE, stage: "shown" }, "instant")
-    ).toStrictEqual({ motion: "instant", position: AFTER, stage: "shown" });
+      pressStepNext(screenOf({ motion: "move" }), "instant")
+    ).toStrictEqual(screenOf({ position: AFTER, stage: "shown" }));
   });
 
-  it.each<readonly [LineStage, Motion]>([
-    ["leaving", "move"],
-    ["entering", "fade"],
+  it.each<readonly [Motion, Reveal]>([
+    ["move", "typing"],
+    ["fade", "whole"],
   ])(
-    "should bring the next line in at once when asked again while a line is %s, with %s",
-    (stage, motion) => {
+    "should bring the next line in at once, %s and %s, when asked again while a line comes in",
+    (motion, reveal) => {
       expect(
-        pressNext({ motion: "move", position: MIDDLE, stage }, motion)
-      ).toStrictEqual({ motion, position: AFTER, stage: "entering" });
+        pressStepNext(screenOf({ motion: "move", stage: "entering" }), motion)
+      ).toStrictEqual(
+        screenOf({ motion, position: AFTER, reveal, stage: "entering" })
+      );
+    }
+  );
+
+  it("should bring in the next line at once when asked again while the line goes away to it", () => {
+    expect(
+      pressStepNext(screenOf({ motion: "move", stage: "leaving" }), "move")
+    ).toStrictEqual(
+      screenOf({
+        motion: "move",
+        position: AFTER,
+        reveal: "typing",
+        stage: "entering",
+      })
+    );
+  });
+
+  it.each<readonly [Motion, LineStage]>([
+    ["move", "entering"],
+    ["instant", "shown"],
+  ])(
+    "should call the step back off, with %s, when asked while the line goes away to the line before",
+    (motion, stage) => {
+      expect(
+        pressStepNext(
+          screenOf({
+            motion: "move",
+            position: AFTER,
+            stage: "leaving",
+            step: "previous",
+          }),
+          motion
+        )
+      ).toStrictEqual(screenOf({ motion, position: AFTER, stage }));
+    }
+  );
+
+  it.each<readonly [LineStage, LessonPosition]>([
+    ["shown", MIDDLE],
+    ["entering", MIDDLE],
+    ["shown", AFTER],
+  ])(
+    "should show the whole line instead of moving on when the line types in while %s at %j",
+    (stage, position) => {
+      expect(
+        pressStepNext(screenOf({ position, reveal: "typing", stage }), "move")
+      ).toStrictEqual(screenOf({ position, reveal: "whole", stage }));
     }
   );
 
   it("should keep the lesson as it is when the last line is said", () => {
-    const screen: LessonScreen = {
-      motion: "instant",
-      position: AFTER,
-      stage: "shown",
-    };
-    expect(pressNext(screen, "move")).toBe(screen);
+    const screen = screenOf({ position: AFTER });
+    expect(pressStepNext(screen, "move")).toBe(screen);
+  });
+});
+
+describe("pressStep toward the line before", () => {
+  it.each<readonly [Motion]>([["move"], ["fade"]])(
+    "should send the line away first when the line before comes back with %s",
+    (motion) => {
+      expect(
+        pressStepPrevious(screenOf({ position: AFTER }), motion)
+      ).toStrictEqual(
+        screenOf({
+          motion,
+          position: AFTER,
+          stage: "leaving",
+          step: "previous",
+        })
+      );
+    }
+  );
+
+  it.each<readonly [LineStage, Motion, LineStage]>([
+    ["shown", "instant", "shown"],
+    ["entering", "move", "entering"],
+  ])(
+    "should bring the line before back whole at once when the line is %s and the motion is %s, even while it types in",
+    (stage, motion, arrivedStage) => {
+      expect(
+        pressStepPrevious(
+          screenOf({ position: AFTER, reveal: "typing", stage }),
+          motion
+        )
+      ).toStrictEqual(
+        screenOf({
+          motion,
+          position: MIDDLE,
+          stage: arrivedStage,
+          step: "previous",
+        })
+      );
+    }
+  );
+
+  it("should bring in the line before at once when asked again while the line goes away to it", () => {
+    expect(
+      pressStepPrevious(
+        screenOf({
+          motion: "move",
+          position: AFTER,
+          stage: "leaving",
+          step: "previous",
+        }),
+        "fade"
+      )
+    ).toStrictEqual(
+      screenOf({
+        motion: "fade",
+        position: MIDDLE,
+        stage: "entering",
+        step: "previous",
+      })
+    );
+  });
+
+  it("should call the step to the next line off when asked while the line goes away to it", () => {
+    expect(
+      pressStepPrevious(screenOf({ motion: "move", stage: "leaving" }), "move")
+    ).toStrictEqual(
+      screenOf({ motion: "move", stage: "entering", step: "previous" })
+    );
+  });
+
+  it("should keep the lesson as it is when the first line is on screen, even while it types in", () => {
+    const screen = screenOf({ reveal: "typing" });
+    expect(pressStepPrevious(screen, "move")).toBe(screen);
   });
 });
 
 describe(settleLine, () => {
   it("should stand the line still when it has come in", () => {
     expect(
-      settleLine({ motion: "move", position: AFTER, stage: "entering" })
-    ).toStrictEqual({ motion: "move", position: AFTER, stage: "shown" });
+      settleLine(screenOf({ motion: "move", stage: "entering" }))
+    ).toStrictEqual(screenOf({ motion: "move", stage: "shown" }));
   });
 
-  it("should bring the next line in with the same motion when the line has gone", () => {
-    expect(
-      settleLine({ motion: "fade", position: MIDDLE, stage: "leaving" })
-    ).toStrictEqual({ motion: "fade", position: AFTER, stage: "entering" });
-  });
+  it.each<readonly [LineStep, Motion, LessonPosition, LessonPosition, Reveal]>([
+    ["next", "move", MIDDLE, AFTER, "typing"],
+    ["next", "fade", MIDDLE, AFTER, "whole"],
+    ["previous", "move", AFTER, MIDDLE, "whole"],
+  ])(
+    "should bring the line a %s step goes to in with the same motion, %s, when the line has gone",
+    (step, motion, position, arrived, reveal) => {
+      expect(
+        settleLine(screenOf({ motion, position, stage: "leaving", step }))
+      ).toStrictEqual(
+        screenOf({
+          motion,
+          position: arrived,
+          reveal,
+          stage: "entering",
+          step,
+        })
+      );
+    }
+  );
 
   it("should keep the lesson as it is when the line stands still", () => {
-    const screen: LessonScreen = {
-      motion: "move",
-      position: MIDDLE,
-      stage: "shown",
-    };
+    const screen = screenOf({ motion: "move" });
     expect(settleLine(screen)).toBe(screen);
   });
+});
+
+describe(showPiece, () => {
+  it("should show the whole line when the last piece of the line has appeared", () => {
+    expect(
+      showPiece(screenOf({ reveal: "typing", stage: "entering" }), {
+        ends: true,
+        order: 1,
+        text: "b",
+      })
+    ).toStrictEqual(screenOf({ reveal: "whole", stage: "entering" }));
+  });
+
+  it("should keep the line typing when a piece before the last has appeared", () => {
+    const screen = screenOf({ reveal: "typing" });
+    expect(showPiece(screen, { ends: false, order: 0, text: "a" })).toBe(
+      screen
+    );
+  });
+});
+
+describe(canPressNext, () => {
+  it.each<readonly [boolean, LineStage, Reveal, LessonPosition]>([
+    [true, "leaving", "whole", AFTER],
+    [true, "shown", "typing", AFTER],
+    [true, "shown", "whole", MIDDLE],
+    [false, "shown", "whole", AFTER],
+  ])(
+    "should answer %s when the line is %s and %s at %j",
+    (canPress, stage, reveal, position) => {
+      expect(canPressNext(screenOf({ position, reveal, stage }))).toBe(
+        canPress
+      );
+    }
+  );
+});
+
+describe(canPressPrevious, () => {
+  it.each<readonly [boolean, LineStage, LessonPosition]>([
+    [true, "leaving", MIDDLE],
+    [true, "shown", AFTER],
+    [false, "shown", MIDDLE],
+  ])(
+    "should answer %s when the line is %s at %j",
+    (canPress, stage, position) => {
+      expect(canPressPrevious(screenOf({ position, stage }))).toBe(canPress);
+    }
+  );
 });
 
 describe(statusOnLessonStart, () => {

@@ -36,6 +36,25 @@ export const sayNext = (position: LessonPosition): LessonPosition => ({
 export const hasUnsaid = (position: LessonPosition): boolean =>
   Array.isReadonlyArrayNonEmpty(position.unsaid);
 
+/**
+ * The lesson after its line on screen is taken back, so the line said before
+ * it is the one on screen again. On the first line it stays as it is.
+ */
+export const sayPrevious = (position: LessonPosition): LessonPosition => {
+  const earlier = Array.initNonEmpty(position.said);
+  if (!Array.isReadonlyArrayNonEmpty(earlier)) {
+    return position;
+  }
+  return {
+    said: earlier,
+    unsaid: Array.prepend(position.unsaid, Array.lastNonEmpty(position.said)),
+  };
+};
+
+/** Whether a line was said before the one on screen. */
+export const hasSaidBefore = (position: LessonPosition): boolean =>
+  Array.isReadonlyArrayNonEmpty(Array.initNonEmpty(position.said));
+
 /** A bubble as it is drawn: one paragraph of text, or a list of items. */
 export type BubbleContent =
   | { readonly kind: "paragraph"; readonly text: string }
@@ -54,26 +73,116 @@ export const classifyLineOnScreen = (position: LessonPosition): BubbleContent =>
   classifyLine(Array.lastNonEmpty(position.said));
 
 /**
+ * How a line's text comes onto the screen: typing in a piece at a time, as
+ * the guide says it, or whole at once.
+ */
+export type Reveal = "typing" | "whole";
+
+/**
+ * How a line said for the first time comes in with each motion. A line that
+ * moves in types in. One that only fades, because the reader asked for
+ * reduced motion, and one that switches at once, because the reader pressed
+ * a key, come in whole.
+ */
+const REVEAL_OF_MOTION = {
+  fade: "whole",
+  instant: "whole",
+  move: "typing",
+} satisfies Record<Motion, Reveal>;
+
+/**
+ * A piece of a line that appears at once while the line types in, and its
+ * place in the order the pieces appear, counted in characters.
+ */
+export interface TypedPiece {
+  /** Whether the line has typed in once this piece has appeared. */
+  readonly ends: boolean;
+  readonly order: number;
+  readonly text: string;
+}
+
+const characterSegmenter = new Intl.Segmenter("ja", {
+  granularity: "grapheme",
+});
+
+/** Split `text` into the characters the reader sees, an emoji with its modifiers as one. */
+const splitCharacters = (text: string): readonly string[] =>
+  Array.fromIterable(characterSegmenter.segment(text)).map(
+    ({ segment }) => segment
+  );
+
+const markLast = (
+  pieces: readonly Omit<TypedPiece, "ends">[]
+): readonly TypedPiece[] => {
+  const unmarked = pieces.map((piece) => ({ ...piece, ends: false }));
+  if (Array.isReadonlyArrayNonEmpty(unmarked)) {
+    return Array.modifyLastNonEmpty(unmarked, (piece) => ({
+      ...piece,
+      ends: true,
+    }));
+  }
+  return [];
+};
+
+/**
+ * Split a bubble into the pieces it types in by. A paragraph types in a
+ * character at a time. A list types in an item at a time, each item whole,
+ * after the time the items before it would take to type character by
+ * character, so a list is read at the pace a paragraph is.
+ */
+export const splitIntoPieces = (
+  bubble: BubbleContent
+): readonly TypedPiece[] => {
+  if (bubble.kind === "paragraph") {
+    return markLast(
+      splitCharacters(bubble.text).map((text, order) => ({ order, text }))
+    );
+  }
+  const orders = Array.scan(
+    bubble.items,
+    0,
+    (order, item) => order + splitCharacters(item).length
+  );
+  return markLast(
+    Array.zipWith(bubble.items, orders, (text, order) => ({ order, text }))
+  );
+};
+
+/**
  * What the line on screen is doing: coming in, standing still, or going away
- * before the next one comes in.
+ * before the line it steps to comes in.
  */
 export type LineStage = "entering" | "shown" | "leaving";
 
+/** Which way the reader last stepped through the lines. */
+export type LineStep = "next" | "previous";
+
 /**
  * A lesson as the reader sees it: how far it has got, what its line is doing,
- * and the motion the line came in with and leaves with.
+ * the step that brought the line or is taking it away, the motion it moves
+ * with, and how much of its text is on screen.
  */
 export interface LessonScreen {
   readonly motion: Motion;
   readonly position: LessonPosition;
+  readonly reveal: Reveal;
   readonly stage: LineStage;
+  readonly step: LineStep;
 }
 
-/** A lesson of `lines` as it opens. Its first line is already in place. */
-export const openScreen = (lines: LessonLines): LessonScreen => ({
+/**
+ * A lesson of `lines` as it opens with `motion`. Its first line is already in
+ * place, and types in where the lesson opened with a moving motion.
+ */
+export const openScreen = (
+  lines: LessonLines,
+  motion: Motion
+): LessonScreen => ({
   motion: "instant",
   position: startPosition(lines),
+  reveal: REVEAL_OF_MOTION[motion],
   stage: "shown",
+  step: "next",
 });
 
 /** How a new line starts: coming in where it moves or fades, in place where it switches at once. */
@@ -83,46 +192,129 @@ const STAGE_OF_NEW_LINE = {
   move: "entering",
 } satisfies Record<Motion, LineStage>;
 
-const withNextLine = (screen: LessonScreen, motion: Motion): LessonScreen => ({
+const POSITION_AFTER_STEP = {
+  next: sayNext,
+  previous: sayPrevious,
+} satisfies Record<LineStep, (position: LessonPosition) => LessonPosition>;
+
+/**
+ * Pick how the line a step brings in shows its text: a line said for the
+ * first time comes in as its motion says, and one the reader goes back to has
+ * been read already, so it comes in whole.
+ */
+const pickRevealAfterStep = (step: LineStep, motion: Motion): Reveal => {
+  if (step === "next") {
+    return REVEAL_OF_MOTION[motion];
+  }
+  return "whole";
+};
+
+/** Take the screen's step, bringing the line it goes to in with `motion`. */
+const takeStep = (screen: LessonScreen, motion: Motion): LessonScreen => ({
+  ...screen,
   motion,
-  position: sayNext(screen.position),
+  position: POSITION_AFTER_STEP[screen.step](screen.position),
+  reveal: pickRevealAfterStep(screen.step, motion),
   stage: STAGE_OF_NEW_LINE[motion],
 });
 
+/** What each step needs to move: a line left to say, or a line said before. */
+const CAN_TAKE_STEP = {
+  next: hasUnsaid,
+  previous: hasSaidBefore,
+} satisfies Record<LineStep, (position: LessonPosition) => boolean>;
+
 /**
- * The lesson after the reader asks for the next line with `motion`. A line
- * standing still that moves or fades goes away first, and the next one comes
- * in once it has gone. One switching at once is replaced straight away, and
- * so is a line still coming in or going away, so a reader moving quickly is
- * never held back and never sees a line flash back before it goes. After the
- * last line the lesson stays as it is.
+ * The lesson after the reader asks for `step`'s line with `motion`, by
+ * 「次へ」 or 「前へ」.
+ *
+ * A line standing still that moves or fades goes away first, and the line
+ * stepped to comes in once it has gone. One switching at once is replaced
+ * straight away, and so is a line still coming in, so a reader moving quickly
+ * is never held back. While the line goes away, a press the same way brings
+ * in the line it was going to at once, so the reader never sees a line flash
+ * back before it goes, and a press the other way calls the step off, bringing
+ * the line back whole.
+ *
+ * A press of 「次へ」 while the line is typing in shows the whole line instead
+ * of moving on. A line the reader goes back to comes back whole, typing or
+ * not, since they have read it. With no line to step to the lesson stays as
+ * it is.
  */
-export const pressNext = (
+export const pressStep = (
   screen: LessonScreen,
+  step: LineStep,
   motion: Motion
 ): LessonScreen => {
-  if (!hasUnsaid(screen.position)) {
+  if (screen.stage === "leaving") {
+    if (screen.step === step) {
+      return takeStep(screen, motion);
+    }
+    return {
+      ...screen,
+      motion,
+      reveal: "whole",
+      stage: STAGE_OF_NEW_LINE[motion],
+      step,
+    };
+  }
+  if (step === "next" && screen.reveal === "typing") {
+    return { ...screen, reveal: "whole" };
+  }
+  if (!CAN_TAKE_STEP[step](screen.position)) {
     return screen;
   }
-  if (screen.stage !== "shown" || motion === "instant") {
-    return withNextLine(screen, motion);
+  if (screen.stage === "entering" || motion === "instant") {
+    return takeStep({ ...screen, step }, motion);
   }
-  return { ...screen, motion, stage: "leaving" };
+  return { ...screen, motion, stage: "leaving", step };
 };
 
 /**
  * The lesson once its line has finished moving: a line that came in stands
- * still, and after one that went away the next comes in with the same motion.
+ * still, and after one that went away the line stepped to comes in with the
+ * same motion.
  */
 export const settleLine = (screen: LessonScreen): LessonScreen => {
   if (screen.stage === "entering") {
     return { ...screen, stage: "shown" };
   }
   if (screen.stage === "leaving") {
-    return withNextLine(screen, screen.motion);
+    return takeStep(screen, screen.motion);
   }
   return screen;
 };
+
+/**
+ * The lesson once `piece` of its line has appeared. Once the last piece has,
+ * the line has typed in and the whole of it is on screen.
+ */
+export const showPiece = (
+  screen: LessonScreen,
+  piece: TypedPiece
+): LessonScreen => {
+  if (piece.ends) {
+    return { ...screen, reveal: "whole" };
+  }
+  return screen;
+};
+
+/**
+ * Whether 「次へ」 does anything: it answers while a line goes away, shows
+ * the whole line while the line types in, and moves on while a line is left
+ * to say.
+ */
+export const canPressNext = (screen: LessonScreen): boolean =>
+  screen.stage === "leaving" ||
+  screen.reveal === "typing" ||
+  hasUnsaid(screen.position);
+
+/**
+ * Whether 「前へ」 does anything: it answers while a line goes away, and goes
+ * back while a line was said before the one on screen.
+ */
+export const canPressPrevious = (screen: LessonScreen): boolean =>
+  screen.stage === "leaving" || hasSaidBefore(screen.position);
 
 /**
  * The status an item takes when its lesson starts. An item not started yet

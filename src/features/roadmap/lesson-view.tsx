@@ -1,4 +1,9 @@
-import { ArrowLeftIcon, ChevronRightIcon, SquareCheckIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  SquareCheckIcon,
+} from "lucide-react";
 import type { CSSProperties, Ref } from "react";
 import { useState } from "react";
 import { cn } from "@/shared/lib/utils";
@@ -8,11 +13,13 @@ import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
 import { LessonBubble } from "./lesson-bubble.tsx";
 import {
+  canPressNext,
+  canPressPrevious,
   classifyLineOnScreen,
-  hasUnsaid,
   openScreen,
-  pressNext,
+  pressStep,
   settleLine,
+  showPiece,
 } from "./lesson.ts";
 import type { Motion } from "./motion.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
@@ -26,6 +33,10 @@ const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
   "--halftone-dark-height": `${BAND_HALFTONE.solidHeight + BAND_HALFTONE.cell}px`,
   "--halftone-height": `${BAND_HALFTONE.height}px`,
 };
+
+/** The look 「前へ」 and 「次へ」 share. */
+const LESSON_STEP_BUTTON =
+  "inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-base font-medium text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 sm:h-10 [&_svg]:size-5";
 
 /** Each new line starts at its top, however far the one before it was scrolled. */
 const showLineFromTop = (line: HTMLDivElement | null) => {
@@ -56,12 +67,19 @@ export const LessonView = ({
   onLeave,
   title,
 }: LessonViewProps) => {
-  const [screen, setScreen] = useState(() => openScreen(lines));
+  const [screen, setScreen] = useState(() =>
+    openScreen(lines, currentMotion())
+  );
   const { said } = screen.position;
-  const canSayNext = hasUnsaid(screen.position);
+  const isNextActive = canPressNext(screen);
+  const isPreviousActive = canPressPrevious(screen);
   const sayNextLine = () => {
     const motion = currentMotion();
-    setScreen((current) => pressNext(current, motion));
+    setScreen((current) => pressStep(current, "next", motion));
+  };
+  const sayPreviousLine = () => {
+    const motion = currentMotion();
+    setScreen((current) => pressStep(current, "previous", motion));
   };
   return (
     <section
@@ -137,8 +155,8 @@ export const LessonView = ({
                   className={cn(
                     "relative z-10 min-h-0 flex-1 overflow-y-auto",
                     {
-                      "cursor-default": !canSayNext,
-                      "cursor-pointer": canSayNext,
+                      "cursor-default": !isNextActive,
+                      "cursor-pointer": isNextActive,
                     }
                   )}
                   onClick={sayNextLine}
@@ -158,6 +176,7 @@ export const LessonView = ({
                     <div
                       data-lesson-line-motion={screen.motion}
                       data-lesson-line-stage={screen.stage}
+                      data-lesson-line-step={screen.step}
                       key={said.length}
                       onAnimationEnd={() => {
                         setScreen(settleLine);
@@ -166,22 +185,48 @@ export const LessonView = ({
                     >
                       <LessonBubble
                         bubble={classifyLineOnScreen(screen.position)}
+                        onPieceShown={(piece) => {
+                          setScreen((current) => showPiece(current, piece));
+                        }}
+                        reveal={screen.reveal}
                       />
                     </div>
                   </div>
                 </div>
-                <button
-                  aria-describedby="lesson-line"
-                  aria-disabled={!canSayNext}
-                  data-lesson-next=""
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 self-end rounded-md px-3 text-base font-medium text-muted-foreground outline-none after:absolute after:inset-0 after:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 aria-disabled:after:cursor-default sm:h-10 [&_svg]:size-5"
-                  onClick={sayNextLine}
-                  ref={nextButtonRef}
-                  type="button"
-                >
-                  {LESSON_COPY.next}
-                  <ChevronRightIcon aria-hidden="true" />
-                </button>
+                {/*
+                 * 「前へ」 sits above the click area of 「次へ」, so a press
+                 * on it goes back and never also moves on.
+                 */}
+                <div className="flex shrink-0 items-center gap-2 self-end">
+                  <button
+                    aria-disabled={!isPreviousActive}
+                    data-lesson-previous=""
+                    className={cn(
+                      LESSON_STEP_BUTTON,
+                      "relative z-10 cursor-pointer aria-disabled:cursor-default"
+                    )}
+                    onClick={sayPreviousLine}
+                    type="button"
+                  >
+                    <ChevronLeftIcon aria-hidden="true" />
+                    {LESSON_COPY.previous}
+                  </button>
+                  <button
+                    aria-describedby="lesson-line"
+                    aria-disabled={!isNextActive}
+                    data-lesson-next=""
+                    className={cn(
+                      LESSON_STEP_BUTTON,
+                      "after:absolute after:inset-0 after:cursor-pointer aria-disabled:after:cursor-default"
+                    )}
+                    onClick={sayNextLine}
+                    ref={nextButtonRef}
+                    type="button"
+                  >
+                    {LESSON_COPY.next}
+                    <ChevronRightIcon aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>

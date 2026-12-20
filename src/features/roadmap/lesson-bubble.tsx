@@ -1,22 +1,77 @@
-import type { BubbleContent } from "./lesson.ts";
+import type { AnimationEvent } from "react";
+import { LessonWholeLine } from "./lesson-whole-line.tsx";
+import type { BubbleContent, Reveal, TypedPiece } from "./lesson.ts";
+import { splitIntoPieces } from "./lesson.ts";
+import type { MapCustomStyle } from "./map-custom-style.ts";
 
 export interface LessonBubbleProps {
   readonly bubble: BubbleContent;
+  /** Called as each piece of a line typing in appears. */
+  readonly onPieceShown: (piece: TypedPiece) => void;
+  readonly reveal: Reveal;
 }
+
+/** The elements a copy on screen is built from: the whole copy, and each piece in it. */
+interface CopyElements {
+  readonly copy: "span" | "ul";
+  readonly piece: "span" | "li";
+}
+
+/** A paragraph is a run of characters, and a list a list of items. */
+const ELEMENTS_OF_KIND = {
+  list: { copy: "ul", piece: "li" },
+  paragraph: { copy: "span", piece: "span" },
+} satisfies Record<BubbleContent["kind"], CopyElements>;
+
+/**
+ * The pieces' own animations end inside the typed copy, so the line's motion
+ * around it hears only its own.
+ */
+const keepPieceAnimationsInside = (event: AnimationEvent) => {
+  event.stopPropagation();
+};
 
 /**
  * What one bubble of a lesson shows: a paragraph as it is written, or a list
- * with each item on a line of its own behind a bullet.
+ * with each item on a line of its own behind a bullet. Assistive technology
+ * reads a copy of the whole line, so a screen reader hears it once, in full,
+ * and the copy on screen, hidden from it, types in a piece at a time while
+ * `reveal` is typing. Every piece is laid out from the start, so the bubble
+ * keeps one size while the line types in.
  */
-export const LessonBubble = ({ bubble }: LessonBubbleProps) => {
-  if (bubble.kind === "paragraph") {
-    return bubble.text;
-  }
+export const LessonBubble = ({
+  bubble,
+  onPieceShown,
+  reveal,
+}: LessonBubbleProps) => {
+  const { copy: Copy, piece: Piece } = ELEMENTS_OF_KIND[bubble.kind];
   return (
-    <ul data-lesson-list="">
-      {bubble.items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
+    <>
+      <LessonWholeLine bubble={bubble} />
+      <Copy
+        aria-hidden="true"
+        data-lesson-copy={bubble.kind}
+        data-lesson-typed={reveal}
+        onAnimationEnd={keepPieceAnimationsInside}
+      >
+        {splitIntoPieces(bubble).map((piece) => {
+          const orderStyle: MapCustomStyle = {
+            "--piece-order": `${piece.order}`,
+          };
+          return (
+            <Piece
+              data-lesson-piece=""
+              key={piece.order}
+              onAnimationEnd={() => {
+                onPieceShown(piece);
+              }}
+              style={orderStyle}
+            >
+              {piece.text}
+            </Piece>
+          );
+        })}
+      </Copy>
+    </>
   );
 };
