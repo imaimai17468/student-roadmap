@@ -407,14 +407,14 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
             id: "lf-look-into-labs",
             summary:
               "興味のある分野の研究室が、どんなテーマに取り組んでいるのかを、研究室のウェブサイトや発表された論文の一覧で調べてみる。",
-            timing: "進路を考えるとき",
+            timing: "進路を考えるときに",
             title: "研究室について調べる",
           },
           {
             id: "lf-talk-seniors",
             summary:
               "進学した先輩や就職した先輩に、その進路を選んだ理由と、実際に進んでから分かったことを聞いてみる。",
-            timing: "進路を考えるとき",
+            timing: "進路を考えるときに",
             title: "進学・就職した先輩と話す",
           },
         ],
