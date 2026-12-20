@@ -232,11 +232,13 @@ jobs:
   # reuses the verdict of every mutant whose code and tests are unchanged, so
   # a run without it is the slow one, and its key changes with the
   # dependencies and the test setup, which can change a verdict without
-  # changing either.
+  # changing either. A pull request that changes graph.ts or outline.ts
+  # mutates about 570 mutants against the whole suite, which ran past 45
+  # minutes once the suite grew, so the bound leaves room for that run.
   mutation:
     name: mutation testing
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
