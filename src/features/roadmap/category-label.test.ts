@@ -274,6 +274,31 @@ describe(placeCategoryLabels, () => {
     ).toStrictEqual({ at: [{ x: -455, y: -558 }], size: 170.644 });
   });
 
+  it("should keep the name out of the gap of a sector wider than half a turn when the tracks on either side of the gap reach further out than one away from it", () => {
+    const gap = (8 * Math.PI) / 180;
+    // Boxes everywhere but a band above the hub, 1800 wide and centred on
+    // the gap straight up, where the name would cross the edge at the
+    // sector's start further out than the track below the hub ends.
+    const boxes = Array.from({ length: 54 * 54 }, (_, index) => ({
+      x: -1600 + 60 * (index % 54),
+      y: -1600 + 60 * Math.floor(index / 54),
+    })).filter(({ x, y }) => y > -300 || Math.abs(x) > 900);
+    expect(
+      placed(
+        placeCategoryLabels(
+          [
+            steppedSectorOf(
+              { from: -Math.PI / 2 + gap / 2, outer: 1500, to: 0 },
+              { from: 0, outer: 1000, to: Math.PI },
+              { from: Math.PI, outer: 1500, to: (3 * Math.PI) / 2 - gap / 2 }
+            ),
+          ],
+          { boxes, lines: [] }
+        )
+      )
+    ).toStrictEqual({ at: [{ x: -455, y: -558 }], size: 170.644 });
+  });
+
   it("should set the name outside its sector when a line cuts off every spot with room for it", () => {
     expect(
       placed(
