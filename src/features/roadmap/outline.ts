@@ -44,7 +44,7 @@ export interface OutlineGraph {
   readonly nodes: readonly RoadmapNode[];
 }
 
-/** The tier one step further out; the outermost tier has none past it, which the content test reports. */
+/** The tier one step further out, or `tier` itself where it is the outermost. */
 const tierAfter = (tier: Tier): Tier =>
   Option.getOrElse(Array.get(TIERS, tier + 1), () => tier);
 
