@@ -105,6 +105,14 @@ export const NETWORK_OUTLINE: readonly OutlineEntry[] = [
         timing: "やりたいテーマがあるとき",
         title: "自らコミュニティを立ち上げる",
       },
+      {
+        id: "nw-community-festival",
+        lines: NETWORK_LESSON_LINES["nw-community-festival"],
+        summary:
+          "技術コミュニティにはメリットを得る場所としてだけでなく、同じものに興味を持つ人たちが集まるお祭りのような側面があり、その時間のすべてを将来のための投資として説明できる必要はないことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "技術コミュニティというお祭り",
+      },
     ],
   },
   {
@@ -199,6 +207,22 @@ export const NETWORK_OUTLINE: readonly OutlineEntry[] = [
           "友人や一緒に活動した人に、自分がどんな人に見えているのか、何が得意そうに見えるのかを聞いてみる。自分の認識と違うところを書き出す。",
         timing: "いつでも",
         title: "自身に対する他者の認識を知る",
+      },
+      {
+        id: "nw-fame-vs-ability",
+        lines: NETWORK_LESSON_LINES["nw-fame-vs-ability"],
+        summary:
+          "認知されていることと能力を持っていることは異なり、能力を獲得すること、他者に伝えること、他者から認知されることをそれぞれ区別して考えることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "知名度と能力は異なる",
+      },
+      {
+        id: "nw-unadorned-trust",
+        lines: NETWORK_LESSON_LINES["nw-unadorned-trust"],
+        summary:
+          "自分の能力や知識の範囲を正しく認識して誠実に伝えることから生まれる信頼と、飾らないことと他者への配慮を欠くことは異なることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "飾らないことによって得られる信頼",
       },
     ],
   },

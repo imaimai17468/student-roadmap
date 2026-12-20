@@ -879,9 +879,9 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should open the six groups of 人脈・社会的資産 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {
-    expect(groupsBelow("network-intro")).toStrictEqual(
-      asLessonGroups([
+  it("should open the six groups of 人脈・社会的資産 from its opening lesson, each group a lesson over its own steps and, in コミュニティ and 社会的信用・認知, over lessons too, when the track is listed", () => {
+    expect(groupsBelow("network-intro")).toStrictEqual([
+      ...asLessonGroups([
         [
           "人とのつながり",
           [
@@ -892,17 +892,20 @@ describe("the roadmap content", () => {
             "既存の人間関係を大切にする",
           ],
         ],
-        [
-          "コミュニティ",
-          [
-            "学生コミュニティに参加する",
-            "技術コミュニティに参加する",
-            "オンラインコミュニティに参加する",
-            "イベントに参加する",
-            "イベントの運営に関わる",
-            "自らコミュニティを立ち上げる",
-          ],
+      ]),
+      {
+        group: "コミュニティ dialog",
+        steps: [
+          "学生コミュニティに参加する progress",
+          "技術コミュニティに参加する progress",
+          "オンラインコミュニティに参加する progress",
+          "イベントに参加する progress",
+          "イベントの運営に関わる progress",
+          "自らコミュニティを立ち上げる progress",
+          "技術コミュニティというお祭り dialog",
         ],
+      },
+      ...asLessonGroups([
         [
           "発信・アウトプット",
           [
@@ -914,16 +917,20 @@ describe("the roadmap content", () => {
             "他者の発信に反応する",
           ],
         ],
-        [
-          "社会的信用・認知",
-          [
-            "自身の活動を記録する",
-            "自身の専門性を公開する",
-            "ポートフォリオを公開する",
-            "継続的に活動する",
-            "自身に対する他者の認識を知る",
-          ],
+      ]),
+      {
+        group: "社会的信用・認知 dialog",
+        steps: [
+          "自身の活動を記録する progress",
+          "自身の専門性を公開する progress",
+          "ポートフォリオを公開する progress",
+          "継続的に活動する progress",
+          "自身に対する他者の認識を知る progress",
+          "知名度と能力は異なる dialog",
+          "飾らないことによって得られる信頼 dialog",
         ],
+      },
+      ...asLessonGroups([
         [
           "機会の獲得・創出",
           [
@@ -946,8 +953,8 @@ describe("the roadmap content", () => {
             "自身が受けた支援を振り返る",
           ],
         ],
-      ])
-    );
+      ]),
+    ]);
   });
 
   it("should hang the owner's tree of 「AIの扱い方」 beside the three ways in, each title once with its parent and kind, when the track is listed", () => {
