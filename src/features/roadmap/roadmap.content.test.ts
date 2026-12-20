@@ -328,6 +328,15 @@ describe("the roadmap content", () => {
     ]).toStrictEqual([true, []]);
   });
 
+  it("should list each URL once under an item when the nodes are listed, so each link keeps its own key", () => {
+    expect(
+      NODES.filter((node) => {
+        const urls = (node.links ?? []).map((link) => link.url);
+        return new Set(urls).size !== urls.length;
+      }).map((node) => node.id)
+    ).toStrictEqual([]);
+  });
+
   it("should give every node its track's category when the nodes are listed", () => {
     expect(
       NODES.filter((node) => categoryOfTrack.get(node.track) !== node.category)
