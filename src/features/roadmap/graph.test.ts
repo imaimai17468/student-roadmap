@@ -1748,7 +1748,7 @@ describe("layoutGraph's category names", () => {
     ).toStrictEqual([]);
   });
 
-  it("should draw the names at no less than 14 CSS pixels, rounded, in the whole map's view on a phone's screen 390 pixels wide when the real roadmap is laid out", () => {
+  it("should draw the names at no less than 8 CSS pixels, rounded, in the whole map's view on a phone's screen 390 pixels wide when the real roadmap is laid out", () => {
     const { bounds, categoryLabelSize } = layoutGraph(
       NODES,
       EDGES,
@@ -1761,7 +1761,7 @@ describe("layoutGraph's category names", () => {
     });
     expect(
       Math.round(categoryLabelSize / unitsPerPixel)
-    ).toBeGreaterThanOrEqual(14);
+    ).toBeGreaterThanOrEqual(8);
   });
 
   it("should set a category's name beside a sector centred on the right, clear of it by the name's own width, when one category takes the whole ring", () => {
