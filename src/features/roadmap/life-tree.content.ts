@@ -558,8 +558,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "lf-outing",
-            summary:
-              "行ったことのない土地へ、一人でも友人とでも出かけてみる。睡眠や健康を削らない範囲で楽しむ。",
+            summary: "行ったことのない土地へ、一人でも友人とでも出かけてみる。",
             timing: "長期休みに",
             title: "旅行や遠出をする",
           },
