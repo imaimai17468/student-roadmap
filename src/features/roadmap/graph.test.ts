@@ -404,6 +404,14 @@ describe(layoutGraph, () => {
     }).toStrictEqual({ bent: [], offCentre: [] });
   });
 
+  it("should give an item shared across categories a box in each parent's track when the real roadmap is laid out", () => {
+    expect(
+      REAL_LAYOUT.nodes
+        .filter((box) => box.node.id === "te-community-students")
+        .map((box) => box.track)
+    ).toStrictEqual(["expertise", "network"]);
+  });
+
   it("should run no line across a box it does not join when the real roadmap is laid out", () => {
     const layout = REAL_LAYOUT;
     expect(

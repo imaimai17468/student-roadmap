@@ -1,7 +1,6 @@
 import { String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { MarkedKind, NodeMode } from "./graph.ts";
-import { layoutGraph } from "./graph.ts";
 import { classifyLine } from "./lesson.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
@@ -354,14 +353,6 @@ describe("the roadmap content", () => {
           categoryOfNode.get(edge.from) !== categoryOfNode.get(edge.to)
       ).map((edge) => `${edge.from} -> ${edge.to}`)
     ).toStrictEqual(["nw-community -> te-community-students"]);
-  });
-
-  it("should give an item shared across categories a box in each parent's track when the real roadmap is laid out", () => {
-    expect(
-      layoutGraph(NODES, EDGES, TRACKS, CATEGORIES)
-        .nodes.filter((box) => box.node.id === "te-community-students")
-        .map((box) => box.track)
-    ).toStrictEqual(["expertise", "network"]);
   });
 
   it("should give every item hung on a comb a comb of its own when it leads on to items in its track, since the map lays such items out on combs alone", () => {
