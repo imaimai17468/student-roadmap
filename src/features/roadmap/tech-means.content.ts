@@ -79,6 +79,157 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             timing: "いつでも",
             title: "Angular",
           },
+          {
+            id: "tm-fe-solid",
+            summary:
+              "Solid の公式チュートリアルで、画面を部品に分けて組み立ててみる。状態が変わったときに、部品全体ではなく変わった箇所だけが更新される細粒度リアクティビティを確かめる。",
+            timing: "いつでも",
+            title: "Solid",
+          },
+          {
+            id: "tm-fe-preact",
+            summary:
+              "Preact の公式チュートリアルで、画面を部品に分けて組み立ててみる。React と同じ書き方で動くところと、互換性の境界になるところを確かめる。",
+            timing: "いつでも",
+            title: "Preact",
+          },
+          {
+            id: "tm-fe-qwik",
+            summary:
+              "Qwik の公式チュートリアルで、画面を部品に分けて組み立ててみる。サーバーで描画した状態をブラウザで作り直さずに続きから動かす Resumability を確かめる。",
+            timing: "いつでも",
+            title: "Qwik",
+          },
+          {
+            id: "tm-fe-lit",
+            summary:
+              "Lit の公式チュートリアルで、Web Components として動く部品を作ってみる。作った部品を、ほかのフレームワークの画面の中でも使えるかを確かめる。",
+            timing: "いつでも",
+            title: "Lit",
+          },
+          {
+            id: "tm-fe-alpine",
+            summary:
+              "Alpine.js の公式ドキュメントに沿って、既存の HTML に属性を書き足して、開閉や切り替えのような小さな動きを付けてみる。画面全体をフレームワークで作らなくても動きを足せることを確かめる。",
+            timing: "いつでも",
+            title: "Alpine.js",
+          },
+        ],
+      },
+      {
+        id: "tm-fe-webapp",
+        lines: TECH_LESSON_LINES["tm-fe-webapp"],
+        summary: `UI を構築するだけでなくアプリケーション全体の問題を扱うフレームワークと、フレームワークを使うことは他者が行った設計上の意思決定を引き受けることでもあることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "UIライブラリ・フレームワークに触れたら",
+        title: "Webアプリケーションフレームワーク",
+        under: [
+          {
+            id: "tm-fe-nextjs",
+            summary:
+              "Next.js の公式チュートリアルでアプリケーションを作ってみる。React Server Components で、どのコードがサーバーで動き、どのコードがブラウザで動くのかという境界を確かめる。",
+            timing: "UIライブラリ・フレームワークに触れたら",
+            title: "Next.js",
+          },
+          {
+            id: "tm-fe-nuxt",
+            summary:
+              "Nuxt の公式チュートリアルで、Vue を基盤にしたアプリケーションを作ってみる。画面遷移やデータの取得を、フレームワークがどう引き受けているかを確かめる。",
+            timing: "UIライブラリ・フレームワークに触れたら",
+            title: "Nuxt",
+          },
+          {
+            id: "tm-fe-sveltekit",
+            summary:
+              "SvelteKit の公式チュートリアルで、Svelte を基盤にしたアプリケーションを作ってみる。画面遷移やデータの取得、フォームの送信をどう書くかを確かめる。",
+            timing: "UIライブラリ・フレームワークに触れたら",
+            title: "SvelteKit",
+          },
+          {
+            id: "tm-fe-react-router",
+            summary:
+              "React Router の公式チュートリアルで、画面遷移とデータの取得、フォームの送信を組み合わせたアプリケーションを作ってみる。",
+            timing: "UIライブラリ・フレームワークに触れたら",
+            title: "React Router",
+          },
+          {
+            id: "tm-fe-tanstack-start",
+            summary:
+              "TanStack Start の公式ドキュメントに沿ってアプリケーションを作ってみる。型安全なルーティングとサーバー関数で、画面とサーバーの処理をどうつなぐかを確かめる。",
+            timing: "UIライブラリ・フレームワークに触れたら",
+            title: "TanStack Start",
+          },
+          {
+            id: "tm-fe-remix3",
+            summary:
+              "Remix 3 の公式ドキュメントに沿ってアプリケーションを作ってみる。Web 標準を土台にした考え方と、ほかのフレームワークとは異なる画面の更新のしかたを確かめる。",
+            timing: "UIライブラリ・フレームワークに触れたら",
+            title: "Remix 3",
+          },
+          {
+            id: "tm-fe-astro",
+            summary:
+              "Astro の公式チュートリアルでサイトを作ってみる。ページの大部分を HTML のまま届け、動きが必要な部分だけで JavaScript を動かす Islands Architecture を確かめる。",
+            timing: "UIライブラリ・フレームワークに触れたら",
+            title: "Astro",
+          },
+          {
+            id: "tm-fe-qwik-city",
+            summary:
+              "Qwik City の公式ドキュメントに沿ってアプリケーションを作ってみる。Resumability を土台に、画面遷移やデータの取得をどう扱うかを確かめる。",
+            timing: "UIライブラリ・フレームワークに触れたら",
+            title: "Qwik City",
+          },
+          {
+            id: "tm-fe-fresh",
+            summary:
+              "Fresh の公式ドキュメントに沿って、Deno で動くアプリケーションを作ってみる。動きが必要な部分だけをブラウザで動かす Islands Architecture を確かめる。",
+            timing: "UIライブラリ・フレームワークに触れたら",
+            title: "Fresh",
+          },
+        ],
+      },
+      {
+        id: "tm-fe-hypermedia",
+        lines: TECH_LESSON_LINES["tm-fe-hypermedia"],
+        summary: `リンクやフォーム、サーバーから返す HTML といった Web 本来の仕組みから開発を考えることと、フレームワークが提供しているものとブラウザがもともと提供しているものを区別することを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "JavaScript に慣れたら",
+        title: "HTML・ハイパーメディア中心の開発",
+        under: [
+          {
+            id: "tm-fe-vanilla-js",
+            summary:
+              "ライブラリを使わずに、JavaScript だけで画面に小さな動きを付けてみる。ブラウザが本来持っている機能で、どこまでできるのかを確かめる。",
+            timing: "いつでも",
+            title: "Vanilla JavaScript",
+          },
+          {
+            id: "tm-fe-web-components",
+            summary:
+              "Custom Elements や Shadow DOM を使って、ブラウザ標準の仕組みだけで部品を作ってみる。作った部品をほかのページでも使えるかを確かめる。",
+            timing: "いつでも",
+            title: "Web Components",
+          },
+          {
+            id: "tm-fe-htmx",
+            summary:
+              "htmx の公式ドキュメントに沿って、サーバーから返した HTML で画面の一部を書き換えてみる。JSON を受け取って画面を組み立てる場合と、書くコードがどう違うかを比べる。",
+            timing: "いつでも",
+            title: "htmx",
+          },
+          {
+            id: "tm-fe-datastar",
+            summary:
+              "Datastar の公式ドキュメントに沿って、サーバーから SSE で送った内容で画面を更新してみる。サーバー駆動の画面とリアクティビティがどう組み合わさるかを確かめる。",
+            timing: "いつでも",
+            title: "Datastar",
+          },
+          {
+            id: "tm-fe-jquery",
+            summary:
+              "jQuery で、DOM を直接選んで書き換える動きを作ってみる。今のフレームワークが生まれる前に、フロントエンド開発がどう行われていたのかを知る。",
+            timing: "いつでも",
+            title: "jQuery",
+          },
         ],
       },
       {
