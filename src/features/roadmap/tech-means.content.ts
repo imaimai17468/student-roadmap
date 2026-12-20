@@ -164,6 +164,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "技術を選ぶとき",
         title: "技術選定を目的にしない",
       },
+      {
+        id: "tm-fe-sharing",
+        lines: TECH_LESSON_LINES["tm-fe-sharing"],
+        summary:
+          "共通化は複数の実装の間に新たな依存関係を作る行為でもあることと、共通化するべきなのは、現在の実装が似ているものではなく、同じ理由で変更されるべきものであることを、案内役と話しながら知る。",
+        timing: "似たコードをまとめようとするとき",
+        title: "共通化の罠",
+      },
     ],
   },
   {
