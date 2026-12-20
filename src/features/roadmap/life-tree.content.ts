@@ -436,7 +436,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "lf-non-tech-friends",
             summary:
-              "授業やアルバイト、趣味の集まりのように、技術と関係のない場で知り合った人とも、友人として付き合ってみる。",
+              "アルバイトや趣味の集まり、専門外の授業のように、技術と関係のない場で知り合った人と、友人として過ごしてみる。",
             timing: "いつでも",
             title: "技術以外の友人を持つ",
           },
