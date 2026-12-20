@@ -1,4 +1,4 @@
-import { Array, Option, Record } from "effect";
+import { Array, Option, Record, Schema } from "effect";
 import type { SectorToLabel } from "./category-label.ts";
 import { labelHalfSize, placeCategoryLabels } from "./category-label.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
@@ -56,15 +56,12 @@ export interface Track {
  * would not fit inside its angle there, and a node a comb holds sits where
  * the comb puts it.
  */
-export type Tier = (typeof TIERS)[number];
+export type Tier = typeof TierSchema.Type;
 
-/** `numbers` as a tuple of the literal numbers they are. */
-const literalsOf = <const Numbers extends readonly number[]>(
-  ...numbers: Numbers
-): Numbers => numbers;
+const TierSchema = Schema.Literals([0, 1, 2, 3, 4, 5, 6]);
 
 /** Every tier, from the hub outward, each one more than the last. */
-export const TIERS = literalsOf(0, 1, 2, 3, 4, 5, 6);
+export const TIERS = TierSchema.literals;
 
 /**
  * The least distance a node of `tier` sits from the hub, in graph units: the
