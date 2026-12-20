@@ -4,7 +4,7 @@ import {
   ChevronRightIcon,
   SquareCheckIcon,
 } from "lucide-react";
-import type { CSSProperties, Ref } from "react";
+import type { CSSProperties, MouseEvent, Ref } from "react";
 import { useState } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
@@ -15,6 +15,7 @@ import { LessonBubble } from "./lesson-bubble.tsx";
 import {
   canPressNext,
   canPressPrevious,
+  classifyLineClick,
   classifyLineOnScreen,
   openScreen,
   pressStep,
@@ -76,6 +77,14 @@ export const LessonView = ({
   const sayNextLine = () => {
     const motion = currentMotion();
     setScreen((current) => pressStep(current, "next", motion));
+  };
+  const clickLine = (event: MouseEvent<HTMLDivElement>) => {
+    const isSelectingText = window.getSelection()?.isCollapsed === false;
+    const isOnLink =
+      event.target instanceof Element && event.target.closest("a") !== null;
+    if (classifyLineClick(isSelectingText, isOnLink) === "next") {
+      sayNextLine();
+    }
   };
   const sayPreviousLine = () => {
     const motion = currentMotion();
@@ -147,9 +156,10 @@ export const LessonView = ({
               >
                 {/*
                  * The line sits above the click area of 「次へ」 below, so a
-                 * wheel or a swipe over it scrolls it, and a click on it moves
-                 * to the next line as the click area does. A press on it keeps
-                 * focus on 「次へ」 and starts no text selection.
+                 * wheel or a swipe over it scrolls it, its text can be
+                 * selected, and a click on it moves to the next line as the
+                 * click area does, unless the click ends a selection or lands
+                 * on a link.
                  */}
                 <div
                   className={cn(
@@ -159,10 +169,7 @@ export const LessonView = ({
                       "cursor-pointer": isNextActive,
                     }
                   )}
-                  onClick={sayNextLine}
-                  onMouseDown={(event) => {
-                    event.preventDefault();
-                  }}
+                  onClick={clickLine}
                   data-lesson-line-scroller=""
                   role="presentation"
                 >

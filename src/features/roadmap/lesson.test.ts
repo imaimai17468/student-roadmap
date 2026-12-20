@@ -12,6 +12,7 @@ import {
   canPressNext,
   canPressPrevious,
   classifyLine,
+  classifyLineClick,
   classifyLineOnScreen,
   hasSaidBefore,
   hasUnsaid,
@@ -409,6 +410,19 @@ describe(canPressPrevious, () => {
     "should answer %s when the line is %s at %j",
     (canPress, stage, position) => {
       expect(canPressPrevious(screenOf({ position, stage }))).toBe(canPress);
+    }
+  );
+});
+
+describe(classifyLineClick, () => {
+  it.each<readonly [string, boolean, boolean]>([
+    ["next", false, false],
+    ["none", true, false],
+    ["none", false, true],
+  ])(
+    "should %s when text is being selected is %s and the click is on a link is %s",
+    (click, isSelectingText, isOnLink) => {
+      expect(classifyLineClick(isSelectingText, isOnLink)).toBe(click);
     }
   );
 });

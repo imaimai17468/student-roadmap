@@ -7,10 +7,10 @@ export interface LessonWholeLineProps {
 /** A lesson's line whole, as assistive technology reads it, hidden from view. */
 export const LessonWholeLine = ({ bubble }: LessonWholeLineProps) => {
   if (bubble.kind === "paragraph") {
-    return <span className="sr-only">{bubble.text}</span>;
+    return <span className="sr-only select-none">{bubble.text}</span>;
   }
   return (
-    <ul className="sr-only">
+    <ul className="sr-only select-none">
       {bubble.items.map((item) => (
         <li key={item}>{item}</li>
       ))}

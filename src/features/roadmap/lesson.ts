@@ -316,6 +316,24 @@ export const canPressNext = (screen: LessonScreen): boolean =>
 export const canPressPrevious = (screen: LessonScreen): boolean =>
   screen.stage === "leaving" || hasSaidBefore(screen.position);
 
+/** What a click on the line does: move to the next line, or nothing. */
+export type LineClick = "next" | "none";
+
+/**
+ * Tell what a click on the line does. A click that ends a text selection, or
+ * lands on a link, is left to the selection or the link, and any other click
+ * moves on as 「次へ」 does.
+ */
+export const classifyLineClick = (
+  isSelectingText: boolean,
+  isOnLink: boolean
+): LineClick => {
+  if (isSelectingText || isOnLink) {
+    return "none";
+  }
+  return "next";
+};
+
 /**
  * The status an item takes when its lesson starts. An item not started yet
  * becomes in progress, and one already in progress or done keeps its status.
