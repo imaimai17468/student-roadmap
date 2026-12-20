@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { LessonScreen, LessonStage, LineStage } from "./lesson.ts";
+import type {
+  LessonPosition,
+  LessonScreen,
+  LessonStage,
+  LineStage,
+} from "./lesson.ts";
 import {
   SURFACE_OF_STAGE,
+  classifyLine,
+  classifyLineOnScreen,
   hasUnsaid,
   lessonMotionFor,
   openScreen,
@@ -40,6 +47,30 @@ describe(sayNext, () => {
   });
 });
 
+describe(classifyLine, () => {
+  it("should draw one paragraph of the text when the line is written as text", () => {
+    expect(classifyLine("a")).toStrictEqual({ kind: "paragraph", text: "a" });
+  });
+
+  it("should draw the list with its items in order when the line is written as a list", () => {
+    expect(classifyLine({ items: ["a", "b"], kind: "list" })).toStrictEqual({
+      items: ["a", "b"],
+      kind: "list",
+    });
+  });
+});
+
+describe(classifyLineOnScreen, () => {
+  it("should draw the line said last when lines have been said", () => {
+    expect(
+      classifyLineOnScreen({
+        said: ["a", { items: ["b", "c"], kind: "list" }],
+        unsaid: ["d"],
+      })
+    ).toStrictEqual({ items: ["b", "c"], kind: "list" });
+  });
+});
+
 describe(hasUnsaid, () => {
   it.each<readonly [boolean, readonly string[]]>([
     [true, ["c"]],
@@ -49,8 +80,8 @@ describe(hasUnsaid, () => {
   });
 });
 
-const MIDDLE = { said: ["a"], unsaid: ["b"] };
-const AFTER = { said: ["a", "b"], unsaid: [] };
+const MIDDLE: LessonPosition = { said: ["a"], unsaid: ["b"] };
+const AFTER: LessonPosition = { said: ["a", "b"], unsaid: [] };
 
 describe(openScreen, () => {
   it("should show the first line in place when the lesson opens", () => {

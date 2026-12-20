@@ -1,4 +1,5 @@
-import { Array } from "effect";
+import { Array, Predicate } from "effect";
+import type { LessonLine, LessonLines, LessonList } from "./graph.ts";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import type { Status } from "./progress.ts";
@@ -15,25 +16,42 @@ export const SURFACE_OF_STAGE = {
 
 /** How far a lesson has got: the lines said so far, and the ones still to come. */
 export interface LessonPosition {
-  readonly said: readonly string[];
-  readonly unsaid: readonly string[];
+  readonly said: Array.NonEmptyReadonlyArray<LessonLine>;
+  readonly unsaid: readonly LessonLine[];
 }
 
 /** A lesson of `lines` as it opens, with its first line said. */
-export const startPosition = (lines: readonly string[]): LessonPosition => ({
-  said: lines.slice(0, 1),
+export const startPosition = (lines: LessonLines): LessonPosition => ({
+  said: [Array.headNonEmpty(lines)],
   unsaid: lines.slice(1),
 });
 
 /** The lesson after its next line is said. After the last line it stays as it is. */
 export const sayNext = (position: LessonPosition): LessonPosition => ({
-  said: [...position.said, ...position.unsaid.slice(0, 1)],
+  said: Array.appendAll(position.said, position.unsaid.slice(0, 1)),
   unsaid: position.unsaid.slice(1),
 });
 
 /** Whether a line is left to say. */
 export const hasUnsaid = (position: LessonPosition): boolean =>
   Array.isReadonlyArrayNonEmpty(position.unsaid);
+
+/** A bubble as it is drawn: one paragraph of text, or a list of items. */
+export type BubbleContent =
+  | { readonly kind: "paragraph"; readonly text: string }
+  | LessonList;
+
+/** Tell how a line of a lesson is drawn in its bubble. */
+export const classifyLine = (line: LessonLine): BubbleContent => {
+  if (Predicate.isString(line)) {
+    return { kind: "paragraph", text: line };
+  }
+  return line;
+};
+
+/** Tell how the line said last, the one on screen, is drawn in its bubble. */
+export const classifyLineOnScreen = (position: LessonPosition): BubbleContent =>
+  classifyLine(Array.lastNonEmpty(position.said));
 
 /**
  * What the line on screen is doing: coming in, standing still, or going away
@@ -52,7 +70,7 @@ export interface LessonScreen {
 }
 
 /** A lesson of `lines` as it opens. Its first line is already in place. */
-export const openScreen = (lines: readonly string[]): LessonScreen => ({
+export const openScreen = (lines: LessonLines): LessonScreen => ({
   motion: "instant",
   position: startPosition(lines),
   stage: "shown",
