@@ -348,7 +348,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-harness",
     lines: AI_LESSON_LINES["ai-harness"],
-    summary: `「ハーネスエンジニアリング」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `モデルの周辺に存在する仕組みを設計し、AIが自分で判断しても望ましい成果にたどり着ける環境を作る考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "コーディングエージェントを使ったら",
     title: "ハーネスエンジニアリング",
     under: [
@@ -356,7 +356,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-environment-over-prompt",
         lines: AI_LESSON_LINES["ai-environment-over-prompt"],
         summary:
-          "「プロンプトよりも環境を整える」について、案内役と話しながら知る。",
+          "設計思想が文章に存在することと、コードや開発環境の構造に存在することには大きな違いがあり、プロンプトによって解決する問題と環境によって解決する問題を区別する必要があることを、案内役と話しながら知る。",
         timing: "コーディングエージェントを使ったら",
         title: "プロンプトよりも環境を整える",
       },
@@ -364,7 +364,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-shortest-path",
         lines: AI_LESSON_LINES["ai-shortest-path"],
         summary:
-          "「最短経路を正しい経路にする」について、案内役と話しながら知る。",
+          "規律に従うことが最も簡単な選択肢になるように設計することと、そこから外れる場合にはその判断を意識的に行えるようにすることを、案内役と話しながら知る。",
         timing: "コーディングエージェントを使ったら",
         title: "最短経路を正しい経路にする",
       },
