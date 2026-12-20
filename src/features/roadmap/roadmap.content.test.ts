@@ -702,6 +702,44 @@ describe("the roadmap content", () => {
     ]);
   });
 
+  it("should lead from フロントエンド to UIライブラリ・フレームワーク, Webアプリケーションフレームワーク and HTML・ハイパーメディア中心の開発, each a lesson over the tools under it, when the track is listed", () => {
+    expect({
+      hypermedia: below("tm-fe-hypermedia").map(labelOf),
+      ui: below("tm-fe-ui").map(labelOf),
+      webapp: below("tm-fe-webapp").map(labelOf),
+    }).toStrictEqual({
+      hypermedia: [
+        "Vanilla JavaScript progress",
+        "Web Components progress",
+        "htmx progress",
+        "Datastar progress",
+        "jQuery progress",
+      ],
+      ui: [
+        "React progress",
+        "Vue progress",
+        "Svelte progress",
+        "Angular progress",
+        "Solid progress",
+        "Preact progress",
+        "Qwik progress",
+        "Lit progress",
+        "Alpine.js progress",
+      ],
+      webapp: [
+        "Next.js progress",
+        "Nuxt progress",
+        "SvelteKit progress",
+        "React Router progress",
+        "TanStack Start progress",
+        "Remix 3 progress",
+        "Astro progress",
+        "Qwik City progress",
+        "Fresh progress",
+      ],
+    });
+  });
+
   it("should lead from 勉強の始め方 and 自分の興味・関心を知る of 探索駆動 to the lessons and steps under each, when the track is listed", () => {
     expect({
       interest: below("te-interest").map(labelOf),
