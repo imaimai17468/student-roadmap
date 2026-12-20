@@ -67,5 +67,6 @@ export const LESSON_COPY = {
   guideName: "いまいまい",
   log: "案内役の話",
   next: "次へ",
+  previous: "前へ",
   start: "はじめる",
 };

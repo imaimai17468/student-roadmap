@@ -23,7 +23,7 @@ import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
-import type { LessonStage } from "./lesson.ts";
+import type { LessonStage, LineStep } from "./lesson.ts";
 import { lessonMotionFor, statusOnLessonStart } from "./lesson.ts";
 import { blockerPhrases } from "./lock-hint-phrases.ts";
 import { lockedIds, lockOf } from "./lock.ts";
@@ -367,6 +367,7 @@ const usePageKeys = (
     readonly changeView: (update: ViewUpdate) => void;
     readonly close: () => void;
     readonly leaveLesson: () => void;
+    readonly stepLesson: (step: LineStep) => void;
   }
 ) => {
   const onPointerDown = useEffectEvent(() => {
@@ -389,6 +390,8 @@ const usePageKeys = (
       actions.close();
     } else if (shortcut.kind === "leaveLesson") {
       actions.leaveLesson();
+    } else if (shortcut.kind === "stepLesson") {
+      actions.stepLesson(shortcut.step);
     } else {
       actions.changeView((current) =>
         applyKeyCommand(current, shortcut.command, VIEW_CENTER)
@@ -425,6 +428,7 @@ export const RoadmapPage = () => {
   const selectedId = selectedIdOf(panel);
   const startButtonRef = useRef<HTMLButtonElement | null>(null);
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastInput = useRef<InputKind>("pointer");
   const mapRef = useRef<HTMLDivElement | null>(null);
   const tourHoleRef = useRef<SVGRectElement | null>(null);
@@ -609,10 +613,19 @@ export const RoadmapPage = () => {
   const recordInput = (input: InputKind) => {
     lastInput.current = input;
   };
+  // The step keys press the lesson's own buttons, so a key and a click take
+  // the same path through the lesson's lines.
+  const lessonStepButtons = {
+    next: nextButtonRef,
+    previous: previousButtonRef,
+  } satisfies Record<LineStep, RefObject<HTMLButtonElement | null>>;
   usePageKeys(recordInput, surfaceOf(shownTour, lessonStage), {
     changeView,
     close,
     leaveLesson,
+    stepLesson: (step) => {
+      lessonStepButtons[step].current?.click();
+    },
   });
 
   return (
@@ -706,6 +719,7 @@ export const RoadmapPage = () => {
           currentMotion={currentMotion}
           lines={shownNode.mode.lines}
           nextButtonRef={nextButtonRef}
+          previousButtonRef={previousButtonRef}
           onComplete={() => {
             completeLesson(shownNode.id);
           }}
