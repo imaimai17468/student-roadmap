@@ -685,6 +685,9 @@ describe("the roadmap content", () => {
           "仕事と個人開発は異なる dialog",
           "好きなことを仕事にするということ dialog",
           "企業から評価されるということ dialog",
+          "給与は何に対して支払われるのか dialog",
+          "インターンシップと労働 dialog",
+          "働く環境を選ぶ dialog",
         ],
       },
       ...asLessonGroups([

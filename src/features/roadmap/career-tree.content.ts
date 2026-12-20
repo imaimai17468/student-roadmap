@@ -378,6 +378,30 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
         timing: "いつでも",
         title: "企業から評価されるということ",
       },
+      {
+        id: "cr-what-pay-is-for",
+        lines: CAREER_LESSON_LINES["cr-what-pay-is-for"],
+        summary:
+          "給与は個人の能力だけでなく労働市場の需給や企業の収益性などによって決まり、人間の価値ではなく労働に付けられた価格であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "給与は何に対して支払われるのか",
+      },
+      {
+        id: "cr-internship-and-labor",
+        lines: CAREER_LESSON_LINES["cr-internship-and-labor"],
+        summary:
+          "インターンシップでは自分も価値を提供する側にいることと、企業が学生を評価する場であると同時に学生が企業を評価する場でもあることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "インターンシップと労働",
+      },
+      {
+        id: "cr-choosing-environment",
+        lines: CAREER_LESSON_LINES["cr-choosing-environment"],
+        summary:
+          "どの企業が優れているかより、どの環境が自分に適しているかを問うことと、経験を能力へと変換できる環境とは何かを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "働く環境を選ぶ",
+      },
     ],
   },
   {
