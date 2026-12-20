@@ -1,7 +1,11 @@
 import type { RoadmapNode } from "./graph.ts";
 import { LIFE_LESSON_LINES } from "./life-lessons.content.ts";
 import type { OutlineEntry, OutlineItem } from "./outline.ts";
-import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
+import {
+  LESSON_PENDING_LINES,
+  OPENS_BELOW,
+  TRACK_LESSON_LINES,
+} from "./track-lessons.content.ts";
 
 /** The ending every group's summary shares: what finishing it lets the student do with the prompts below it. */
 const REFLECTS_BELOW =
@@ -11,12 +15,9 @@ const REFLECTS_BELOW =
 const OPENS_AND_REFLECTS_BELOW = `${OPENS_BELOW}「触れた・考えた」の印をつける項目は、印をつけてもつけなくてもよい。`;
 
 /** A lesson under 「学生生活・青春」 whose text the owner has not written yet, with nothing below it. */
-const pendingLesson = (
-  id: keyof typeof LIFE_LESSON_LINES,
-  title: string
-): OutlineItem => ({
+const pendingLesson = (id: string, title: string): OutlineItem => ({
   id,
-  lines: LIFE_LESSON_LINES[id],
+  lines: LESSON_PENDING_LINES,
   summary: `「${title}」について、案内役と話しながら知る。`,
   timing: "いつでも",
   title,

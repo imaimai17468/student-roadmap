@@ -4,10 +4,10 @@ import { LESSON_PENDING_LINES } from "./track-lessons.content.ts";
 /**
  * What the guide says in the lessons under 「自分の人生との向き合い方」, by item
  * id, one bubble per paragraph. An id still mapped to `LESSON_PENDING_LINES`
- * is a lesson whose text the owner has not written yet.
+ * is a group whose text the owner has not written yet. A lesson with nothing
+ * below it and no text yet has no entry here.
  */
 export const LIFE_LESSON_LINES = {
-  "lf-aimless-value": LESSON_PENDING_LINES,
   "lf-campus": [
     "エンジニアを志す学生にとって、学生生活は技術を学び、自分の能力を高めるための貴重な時間です。",
     "しかし、学生生活のすべてが、エンジニアになるための準備期間である必要はありません。",
@@ -39,10 +39,6 @@ export const LIFE_LESSON_LINES = {
   "lf-campus-path": LESSON_PENDING_LINES,
   "lf-campus-study": LESSON_PENDING_LINES,
   "lf-campus-time": LESSON_PENDING_LINES,
-  "lf-clubs": LESSON_PENDING_LINES,
-  "lf-degree-vs-ability": LESSON_PENDING_LINES,
-  "lf-drinks-and-meals": LESSON_PENDING_LINES,
-  "lf-earning-credits": LESSON_PENDING_LINES,
   "lf-emotion": [
     "他者が何かに熱中し、真剣に取り組んでいる姿に対して、冷笑的な感情を抱くことがあります。",
     "一見すると、その人の行動を合理的に評価しているように思えるかもしれません。しかし、その感情がどこから生まれているのかについても、考えてみる価値があると思います。",
@@ -55,9 +51,6 @@ export const LIFE_LESSON_LINES = {
     "冷静さを持ちながらも、熱血であることを恥じないでほしいです。",
     "そして、他者に対して抱いた感情を通じて、自分自身の内面にも目を向けてみてほしいと思います。",
   ],
-  "lf-friendships": LESSON_PENDING_LINES,
-  "lf-geek-and-youth": LESSON_PENDING_LINES,
-  "lf-going-on": LESSON_PENDING_LINES,
   "lf-happiness": [
     "将来について考えるとき、私たちはさまざまな期待や不安を抱きます。",
     "自分が望んでいる未来を実現できるのか、他者よりも劣った人生を送ることにならないか、今の選択が将来の後悔につながらないか。",
@@ -72,8 +65,6 @@ export const LIFE_LESSON_LINES = {
     "幸福を常に追い求めることだけでなく、既に自分が持っている平穏や、小さな喜びに気づくことも大切です。",
     "何かを成し遂げた自分だけでなく、何も成し遂げていない日を過ごしている自分も、幸福であってよいのだと思います。",
   ],
-  "lf-hard-to-talk": LESSON_PENDING_LINES,
-  "lf-not-someone-yet": LESSON_PENDING_LINES,
   "lf-others": [
     "社会に出ることや、優秀な人々と関わることに対して、必要以上に恐怖や緊張を感じることがあると思います。",
     "しかし、社会も組織も、自分よりも優秀に見える人々も、同じ人間によって構成されています。",
@@ -99,7 +90,6 @@ export const LIFE_LESSON_LINES = {
     "成長することによって、子供の頃に持っていたものをすべて手放す必要はありません。",
     "いくつになっても、何かを純粋に楽しめる人間であってほしいと思います。",
   ],
-  "lf-research-vs-dev": LESSON_PENDING_LINES,
   "lf-self": [
     "自分自身の未熟さを認識することは、成長する上で重要です。しかし、それと同じように、自分自身の優秀さを認識することも重要だと考えています。",
     "謙虚であることと、自分自身の能力を過小評価することは異なります。",
@@ -123,8 +113,6 @@ export const LIFE_LESSON_LINES = {
     "余裕は、何かを成し遂げた後に初めて得てよいものではありません。",
     "何もしない時間や、安心して過ごせる環境、自分自身の生活を大切にすることは、人生そのものを充実させるためにも重要だと思っています。",
   ],
-  "lf-study-balance": LESSON_PENDING_LINES,
-  "lf-tech-and-academic": LESSON_PENDING_LINES,
   "lf-time": [
     "時間が過ぎていくことや、年齢を重ねていくことに対して、漠然とした不安や寂しさを感じることがあります。",
     "学生生活が終わること、若さが失われていくこと、過去に戻ることができないこと。そうしたものに対して抱く感情を、うまく言語化できないこともあると思います。",
@@ -138,7 +126,6 @@ export const LIFE_LESSON_LINES = {
     "失敗したという事実を認識することは、自分自身を否定することではありません。",
     "限られた時間の中で、何を続け、何を終わらせ、何に新たに挑戦するのかを、自分自身で選べるようになってほしいと思います。",
   ],
-  "lf-use-school": LESSON_PENDING_LINES,
   "lf-values": [
     "私たちは日常的に、さまざまなものに価値がある、あるいは価値がないという判断をしています。",
     "しかし、何に価値があるのかは、必ずしも絶対的なものではありません。",
