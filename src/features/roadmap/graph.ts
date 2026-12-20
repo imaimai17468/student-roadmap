@@ -140,8 +140,7 @@ const combRowsOf = ({
 /** A page outside the app that the owner recommends reading for an item. */
 export interface ItemLink {
   readonly label: string;
-  /** An absolute https URL. */
-  readonly url: string;
+  readonly url: `https://${string}`;
 }
 
 export interface RoadmapNode {
