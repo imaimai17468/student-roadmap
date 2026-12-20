@@ -184,26 +184,63 @@ AIの扱い方
    ├─ ソフトウェアファクトリーという言葉 [文章]
    ├─ 生産性と価値は異なる [文章]
    └─ 仕事を委ねることと責任を委ねること [文章]`;
-/** What an item of the owner's tree is, by whether its line ends in `[ToDo]`; the root, with no tag, is a lesson. */
-const KIND_OF_TODO = { false: "dialog", true: "progress" } satisfies Record<
-  "false" | "true",
-  NodeMode["kind"]
->;
+/** The tree the owner wrote for 「学生生活・青春」, verbatim: each line an item, `[文章]` a lesson and `[ToDo]` a prompt for experience or reflection. */
+const CAMPUS_TREE = `
+学生生活・青春 [文章]
+│
+├─ 学業との向き合い方 [文章]
+│  ├─ テックとアカデミック [文章]
+│  ├─ 学業と技術活動の両立 [文章]
+│  ├─ 単位を取るということ [文章]
+│  ├─ 学校という環境を活用する [文章]
+│  ├─ 専門外の授業を受ける [ToDo]
+│  └─ 教員や研究室と交流する [ToDo]
+│
+├─ 進路の選択 [文章]
+│  ├─ 進学するということ [文章]
+│  ├─ 研究と開発の違い [文章]
+│  ├─ 学歴と能力は異なる [文章]
+│  ├─ 研究室について調べる [ToDo]
+│  └─ 進学・就職した先輩と話す [ToDo]
+│
+├─ 友人と居場所 [文章]
+│  ├─ 友人との関わり方 [文章]
+│  ├─ コミュニケーションが苦手なとき [文章]
+│  ├─ サークルとの向き合い方 [文章]
+│  ├─ 飲みニケーションと飯コミュニケーション [文章]
+│  ├─ 技術以外の友人を持つ [ToDo]
+│  ├─ 友人と食事をする [ToDo]
+│  └─ サークル・部活動に触れる [ToDo]
+│
+└─ 学生という時間 [文章]
+   ├─ ギークであれ、青春を楽しめ [文章]
+   ├─ 何者かになろうとしすぎない [文章]
+   ├─ 目的のない時間の価値 [文章]
+   ├─ 友人と目的のない時間を過ごす [ToDo]
+   ├─ 旅行や遠出をする [ToDo]
+   ├─ 仲間との合宿・共同制作 [ToDo]
+   └─ 学生だからできる経験をする [ToDo]`;
 /**
  * Each item of a tree drawn with box-drawing branches, three characters a
- * level, as its depth, title and mode.
+ * level, as its depth, title and mode: a line ending in `[ToDo]` is the kind
+ * `todoKind` names, and any other line, the untagged root included, a lesson.
  */
-const linesOfDrawnTree = (drawn: string) =>
-  drawn
+const linesOfDrawnTree = (drawn: string, todoKind: MarkedKind) => {
+  const kindOfTodo = { false: "dialog", true: todoKind } satisfies Record<
+    "false" | "true",
+    NodeMode["kind"]
+  >;
+  return drawn
     .split("\n")
     .map((line) => ({ label: line.replace(/^[│├└─ ]*/u, ""), line }))
     .filter(({ label }) => String.isNonEmpty(label))
     .map(({ label, line }) => {
       const depth = (line.length - label.length) / 3;
       const title = label.replace(/\s*\[(?:文章|ToDo)\]$/u, "");
-      const kind = KIND_OF_TODO[`${label.endsWith("[ToDo]")}`];
+      const kind = kindOfTodo[`${label.endsWith("[ToDo]")}`];
       return `${depth} ${title} ${kind}`;
     });
+};
 
 /** `id` and every item below it, depth first in the edges' order, each with its depth. */
 const itemsBelow = (
@@ -656,9 +693,9 @@ describe("the roadmap content", () => {
     );
   });
 
-  it("should open the nine groups of 人生経験・自己形成 from its opening lesson, each group a lesson over its own prompts for experience or reflection, when the track is listed", () => {
-    expect(groupsBelow("life-intro")).toStrictEqual(
-      asGroupsOf("reflection")([
+  it("should open the nine groups of 人生経験・自己形成 from its opening lesson, each group a lesson over its own prompts for experience or reflection or, in 学生生活・青春, over lessons, when the track is listed", () => {
+    expect(groupsBelow("life-intro")).toStrictEqual([
+      ...asGroupsOf("reflection")([
         [
           "自己理解・自己認識",
           [
@@ -731,17 +768,17 @@ describe("the roadmap content", () => {
             "成果を求めず何かを作ってみる",
           ],
         ],
-        [
-          "学生生活・青春",
-          [
-            "友人と目的のない時間を過ごす",
-            "旅行や遠出をする",
-            "仲間と合宿や共同制作を楽しむ",
-            "友人と食事を囲む",
-            "技術とは関係のない活動に参加する",
-            "学生という立場だからできる経験をする",
-          ],
+      ]),
+      {
+        group: "学生生活・青春 dialog",
+        steps: [
+          "学業との向き合い方 dialog",
+          "進路の選択 dialog",
+          "友人と居場所 dialog",
+          "学生という時間 dialog",
         ],
+      },
+      ...asGroupsOf("reflection")([
         [
           "不安・期待・幸福",
           [
@@ -752,8 +789,8 @@ describe("the roadmap content", () => {
             "自分にとっての幸福について考える",
           ],
         ],
-      ])
-    );
+      ]),
+    ]);
   });
 
   it("should make prompts for experience or reflection of the items of 人生経験・自己形成 alone when the nodes are listed", () => {
@@ -849,12 +886,36 @@ describe("the roadmap content", () => {
         ({ depth, id }) => `${depth} ${labelOf(id)}`
       ),
       underIntro: below("expertise-intro").includes("tech-ai"),
-    }).toStrictEqual({ lines: linesOfDrawnTree(AI_TREE), underIntro: true });
+    }).toStrictEqual({
+      lines: linesOfDrawnTree(AI_TREE, "progress"),
+      underIntro: true,
+    });
   });
 
   it("should write each title of 「AIの扱い方」 once on the whole map, an item elsewhere of the same title listed under it by its id, when the nodes are listed", () => {
     expect(
       itemsBelow("tech-ai").filter(
+        ({ id }) =>
+          NODES.filter((node) => node.title === titleOf.get(id)).length !== 1
+      )
+    ).toStrictEqual([]);
+  });
+
+  it("should hang the owner's tree of 「学生生活・青春」 under 人生経験・自己形成, each title once with its parent and kind, when the track is listed", () => {
+    expect({
+      lines: itemsBelow("lf-campus").map(
+        ({ depth, id }) => `${depth} ${labelOf(id)}`
+      ),
+      underIntro: below("life-intro").includes("lf-campus"),
+    }).toStrictEqual({
+      lines: linesOfDrawnTree(CAMPUS_TREE, "reflection"),
+      underIntro: true,
+    });
+  });
+
+  it("should write each title of 「学生生活・青春」 once on the whole map when the nodes are listed", () => {
+    expect(
+      itemsBelow("lf-campus").filter(
         ({ id }) =>
           NODES.filter((node) => node.title === titleOf.get(id)).length !== 1
       )
