@@ -27,10 +27,10 @@ export const CATEGORIES: readonly Category[] = [
 export const TRACKS: readonly Track[] = [
   { category: "start", id: "start", label: "スタート" },
   { category: "ability", id: "expertise", label: "技術を学ぶ" },
-  { category: "ability", id: "collaboration", label: "対人・協働能力" },
-  { category: "ability", id: "intellect", label: "教養・知的能力" },
   { category: "society", id: "career", label: "キャリア・社会理解" },
   { category: "society", id: "network", label: "人脈・社会的資産" },
+  { category: "self", id: "collaboration", label: "対人・協働能力" },
+  { category: "self", id: "intellect", label: "教養・知的能力" },
   { category: "self", id: "life", label: "人生経験・自己形成" },
 ];
 
@@ -59,36 +59,36 @@ export const NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   ...TECH_NODES,
-  // 能力形成・対人・協働能力
-  ...COLLABORATION_NODES,
-  // 能力形成・教養・知的能力
-  ...INTELLECT_NODES,
   // 社会接続・キャリア・社会理解
   ...CAREER_NODES,
   // 社会接続・人脈・社会的資産
   ...NETWORK_NODES,
+  // 自己形成・対人・協働能力
+  ...COLLABORATION_NODES,
+  // 自己形成・教養・知的能力
+  ...INTELLECT_NODES,
   // 自己形成・人生経験・自己形成
   ...LIFE_NODES,
 ];
 
 export const EDGES: readonly RoadmapEdge[] = withSharedEdges([
   { from: "start", kind: "next", to: "expertise-intro" },
-  { from: "start", kind: "next", to: "collaboration-intro" },
-  { from: "start", kind: "next", to: "intellect-intro" },
   { from: "start", kind: "next", to: "career-intro" },
   { from: "start", kind: "next", to: "network-intro" },
+  { from: "start", kind: "next", to: "collaboration-intro" },
+  { from: "start", kind: "next", to: "intellect-intro" },
   { from: "start", kind: "next", to: "life-intro" },
   // 能力形成・技術を学ぶ: a driver leads to each of its items at once, with no
   // 能力形成・技術を学ぶ
   ...TECH_EDGES,
-  // 能力形成・対人・協働能力
-  ...COLLABORATION_EDGES,
-  // 能力形成・教養・知的能力
-  ...INTELLECT_EDGES,
   // 社会接続・キャリア・社会理解
   ...CAREER_EDGES,
   // 社会接続・人脈・社会的資産
   ...NETWORK_EDGES,
+  // 自己形成・対人・協働能力
+  ...COLLABORATION_EDGES,
+  // 自己形成・教養・知的能力
+  ...INTELLECT_EDGES,
   // 自己形成・人生経験・自己形成
   ...LIFE_EDGES,
 ]);

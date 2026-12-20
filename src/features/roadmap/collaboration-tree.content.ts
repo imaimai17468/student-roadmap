@@ -6,7 +6,7 @@ import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
 /** The lesson that opens 「対人・協働能力」, whose groups hang on a wide comb below it. */
 export const COLLABORATION_INTRO = {
   branches: "wide-comb",
-  category: "ability",
+  category: "self",
   id: "collaboration-intro",
   mode: { kind: "dialog", lines: TRACK_LESSON_LINES.collaboration },
   summary: `案内役の話を聞いて、エンジニアとして人と一緒に働くために、どんな力が求められるのかを知る。${OPENS_BELOW}`,
