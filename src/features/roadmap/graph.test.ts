@@ -40,6 +40,9 @@ import {
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 import { FIT_VIEW, graphUnitsPerPixel } from "./viewport.ts";
 
+// Laying out the real roadmap takes over a second, so the tests that read it share one layout.
+const REAL_LAYOUT = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
+
 const node = (
   id: string,
   track: RoadmapNode["track"],
@@ -370,7 +373,7 @@ describe(layoutGraph, () => {
   });
 
   it("should draw every branch and bus straight and start every trunk at its box's centre when the real roadmap is laid out", () => {
-    const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
+    const layout = REAL_LAYOUT;
     const centreOf = new Map(
       layout.nodes.map(({ key, x, y }) => [key, { x, y }])
     );
@@ -402,7 +405,7 @@ describe(layoutGraph, () => {
   });
 
   it("should run no line across a box it does not join when the real roadmap is laid out", () => {
-    const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
+    const layout = REAL_LAYOUT;
     expect(
       layout.edges.flatMap((edge) =>
         layout.nodes
@@ -418,7 +421,7 @@ describe(layoutGraph, () => {
   });
 
   it("should draw every box inside its own category's sector and no part of it inside another's when the real roadmap is laid out", () => {
-    const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
+    const layout = REAL_LAYOUT;
     const categoryOf = new Map(
       TRACKS.map((track) => [track.id, track.category])
     );
@@ -442,9 +445,7 @@ describe(layoutGraph, () => {
   });
 
   it("should leave no two boxes overlapping when the real roadmap is laid out", () => {
-    expect(
-      overlappingPairs(layoutGraph(NODES, EDGES, TRACKS, CATEGORIES).nodes)
-    ).toStrictEqual([]);
+    expect(overlappingPairs(REAL_LAYOUT.nodes)).toStrictEqual([]);
   });
 
   it("should spread siblings along their ring when a tier holds three", () => {
@@ -1709,7 +1710,7 @@ describe("layoutGraph's comb blocks", () => {
 
 describe("layoutGraph's category names", () => {
   it("should set each category's name, with the clearance round it, inside its own sector and clear of every box, every line, the hub's ring and the other names when the real roadmap is laid out", () => {
-    const layout = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
+    const layout = REAL_LAYOUT;
     expect(
       layout.sectors.flatMap((sector) => {
         const size = clearBoxOf(sector.label, layout.categoryLabelSize);
@@ -1749,12 +1750,7 @@ describe("layoutGraph's category names", () => {
   });
 
   it("should draw the names at no less than 8 CSS pixels, rounded, in the whole map's view on a phone's screen 390 pixels wide when the real roadmap is laid out", () => {
-    const { bounds, categoryLabelSize } = layoutGraph(
-      NODES,
-      EDGES,
-      TRACKS,
-      CATEGORIES
-    );
+    const { bounds, categoryLabelSize } = REAL_LAYOUT;
     const unitsPerPixel = graphUnitsPerPixel(FIT_VIEW, bounds, {
       height: 844,
       width: 390,
