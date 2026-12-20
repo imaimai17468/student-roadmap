@@ -629,7 +629,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should open the nine groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps or, in 働くということ, over lessons, when the track is listed", () => {
+  it("should open the nine groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps or, in 働くということ, over lessons, and 長期的なキャリア形成 over both, when the track is listed", () => {
     expect(groupsBelow("career-intro")).toStrictEqual([
       ...asLessonGroups([
         [
@@ -695,17 +695,18 @@ describe("the roadmap content", () => {
             "就職活動の終わり方を考える",
           ],
         ],
-        [
-          "長期的なキャリア形成",
-          [
-            "専門性と市場価値の違いを考える",
-            "異なるキャリアを歩む人の話を聞く",
-            "スペシャリストとマネジメントの違いを知る",
-            "転職・独立・起業について知る",
-            "キャリア選択を見直す機会を設ける",
-          ],
-        ],
       ]),
+      {
+        group: "長期的なキャリア形成 dialog",
+        steps: [
+          "専門性と市場価値の違いを考える progress",
+          "異なるキャリアを歩む人の話を聞く progress",
+          "スペシャリストとマネジメントの違いを知る progress",
+          "転職・独立・起業について知る progress",
+          "キャリア選択を見直す機会を設ける progress",
+          "専門性の向こう側 dialog",
+        ],
+      },
       {
         group: "働くということ dialog",
         steps: [
@@ -715,6 +716,8 @@ describe("the roadmap content", () => {
           "給与は何に対して支払われるのか dialog",
           "インターンシップと労働 dialog",
           "働く環境を選ぶ dialog",
+          "自分の欲求と組織の目的 dialog",
+          "誰の、いつの生産性なのか dialog",
         ],
       },
       ...asLessonGroups([

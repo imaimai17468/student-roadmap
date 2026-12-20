@@ -345,6 +345,14 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
         timing: "半年ごとに",
         title: "キャリア選択を見直す機会を設ける",
       },
+      {
+        id: "cr-beyond-expertise",
+        lines: CAREER_LESSON_LINES["cr-beyond-expertise"],
+        summary:
+          "専門性を高めることとその専門性によって大きな価値を生み出すことは必ずしも同じではなく、専門性が他者や組織の意思決定に届くまでの過程にも関心を持つことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "専門性の向こう側",
+      },
     ],
   },
   {
@@ -401,6 +409,22 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
           "どの企業が優れているかより、どの環境が自分に適しているかを問うことと、経験を能力へと変換できる環境とは何かを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "働く環境を選ぶ",
+      },
+      {
+        id: "cr-desire-and-org",
+        lines: CAREER_LESSON_LINES["cr-desire-and-org"],
+        summary:
+          "組織の目的を理解することと自分自身の欲求を捨てることは異なり、働き続けることは自分の欲求と組織の目的との接点を探し続けることでもあることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "自分の欲求と組織の目的",
+      },
+      {
+        id: "cr-whose-productivity",
+        lines: CAREER_LESSON_LINES["cr-whose-productivity"],
+        summary:
+          "生産性について考えるときには、何を成果として捉え、誰の活動を対象とし、どの程度の期間を考えているのかという前提が重要であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "誰の、いつの生産性なのか",
       },
     ],
   },
