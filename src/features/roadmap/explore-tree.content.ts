@@ -14,7 +14,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-start",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-start"] },
     summary:
-      "自分に合った学び方は最初から決めなくてよく、いろいろな方法を試して見つけていけばよいことを、案内役と話しながら知る。生成 AI を学習に使う方法は、「AIの扱い方」の「AIを用いた学習」で扱う。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "自分に合った学び方は最初から決めなくてよく、いろいろな方法を試して見つけていけばよいことを、案内役と話しながら知る。生成 AI を学習に使う方法は、「AIの扱い方」の「AIを用いた学習」で扱う。",
     tier: 3,
     timing: "いつでも",
     title: "勉強の始め方",
@@ -117,7 +117,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-world",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-world"] },
     summary:
-      "エンジニアの専門領域や関わる産業がどれだけ広く、それぞれが何を実現しようとしているのかを知る意味を、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "エンジニアの専門領域や関わる産業がどれだけ広く、それぞれが何を実現しようとしているのかを知る意味を、案内役と話しながら知る。",
     tier: 3,
     timing: "いつでも",
     title: "技術の世界を知る",
@@ -184,7 +184,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-touch",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-touch"] },
     summary:
-      "さまざまな分野の技術を、実際に触れて試してみる進め方を、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "さまざまな分野の技術を、実際に触れて試してみる進め方を、案内役と話しながら知る。",
     tier: 3,
     timing: "いつでも",
     title: "技術に触れてみる",
@@ -328,7 +328,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-works",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-works"] },
     summary:
-      "ほかの人の成果に触れたときに、自分と比べるだけでなく、その人が成果に至った背景にも目を向けることを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "ほかの人の成果に触れたときに、自分と比べるだけでなく、その人が成果に至った背景にも目を向けることを、案内役と話しながら知る。",
     tier: 3,
     timing: "いつでも",
     title: "他者の成果に触れる",
@@ -417,7 +417,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-community",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-community"] },
     summary:
-      "同じ技術や関心を持つ人が集まる場のことを、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "同じ技術や関心を持つ人が集まる場のことを、案内役と話しながら知る。",
     tier: 3,
     timing: "いつでも",
     title: "技術コミュニティに触れる",
@@ -484,7 +484,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-beyond",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-beyond"] },
     summary:
-      "異なる学問や産業、文化、価値観に触れて、自分の専門性や価値観を捉え直す意味を、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "異なる学問や産業、文化、価値観に触れて、自分の専門性や価値観を捉え直す意味を、案内役と話しながら知る。",
     tier: 3,
     timing: "いつでも",
     title: "技術以外の世界に触れる",
@@ -540,7 +540,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-interest",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-interest"] },
     summary:
-      "触れてきたことを振り返り、自分が何に面白さを感じるのかを見つける進め方を、案内役と話しながら知る。話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。",
+      "触れてきたことを振り返り、自分が何に面白さを感じるのかを見つける進め方を、案内役と話しながら知る。",
     tier: 3,
     timing: "いくつかのことに触れたら",
     title: "自分の興味・関心を知る",
