@@ -29,6 +29,7 @@ import { blockerPhrases } from "./lock-hint-phrases.ts";
 import { lockedIds, lockOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
 import { MapTour } from "./map-tour.tsx";
+import { MERGED_ITEMS } from "./merged-items.content.ts";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import { NodeDetail } from "./node-detail.tsx";
@@ -110,10 +111,10 @@ const browserStorage: ProgressStorage = {
   },
 };
 
-const progressStore = createProgressStore(
-  browserStorage,
-  new Map(NODES.map((node) => [node.id, node.mode.kind]))
-);
+const progressStore = createProgressStore(browserStorage, {
+  kinds: new Map(NODES.map((node) => [node.id, node.mode.kind])),
+  mergedInto: MERGED_ITEMS,
+});
 
 const serverProgress = () => EMPTY_PROGRESS;
 
