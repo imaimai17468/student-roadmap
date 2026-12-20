@@ -1,0 +1,989 @@
+import type { OutlineEntry } from "./outline.ts";
+import { AI_LESSON_LINES } from "./tech-ai-lessons.content.ts";
+import { OPENS_BELOW } from "./track-lessons.content.ts";
+
+/**
+ * The fields under 「AIの扱い方」, each with the items listed under it. An
+ * item another part of the map already holds is referenced by its id.
+ */
+export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
+  {
+    id: "ai-stance",
+    lines: AI_LESSON_LINES["ai-stance"],
+    summary: "「AIとの向き合い方」について、案内役と話しながら知る。",
+    timing: "いつでも",
+    title: "AIとの向き合い方",
+  },
+  {
+    id: "ai-models",
+    lines: AI_LESSON_LINES["ai-models"],
+    summary: `「AIモデル・利用環境」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "AIモデル・利用環境",
+    under: [
+      {
+        id: "ai-cloud",
+        lines: AI_LESSON_LINES["ai-cloud"],
+        summary: `「クラウドモデル」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いつでも",
+        title: "クラウドモデル",
+        under: [
+          {
+            id: "ai-gpt",
+            summary:
+              "OpenAI の GPT に、質問や文章の要約、コードの説明を頼んでみる。同じ頼みごとをほかのモデルにもして、答え方の違いを比べる。",
+            timing: "いつでも",
+            title: "GPT",
+          },
+          {
+            id: "ai-claude",
+            summary:
+              "Anthropic の Claude に、質問や文章の要約、コードの説明を頼んでみる。同じ頼みごとをほかのモデルにもして、答え方の違いを比べる。",
+            timing: "いつでも",
+            title: "Claude",
+          },
+          {
+            id: "ai-gemini",
+            summary:
+              "Google の Gemini に、質問や文章の要約、コードの説明を頼んでみる。同じ頼みごとをほかのモデルにもして、答え方の違いを比べる。",
+            timing: "いつでも",
+            title: "Gemini",
+          },
+          {
+            id: "ai-deepseek",
+            summary:
+              "DeepSeek のモデルに、ほかのモデルにしたのと同じ頼みごとをしてみる。答えの質を比べ、各社の料金表で同じ量を使ったときの料金も比べる。",
+            timing: "ほかのモデルを使ったら",
+            title: "DeepSeek",
+          },
+          {
+            id: "ai-qwen",
+            summary:
+              "Alibaba の Qwen に、ほかのモデルにしたのと同じ頼みごとをしてみる。答えの質を比べ、各社の料金表で同じ量を使ったときの料金も比べる。",
+            timing: "ほかのモデルを使ったら",
+            title: "Qwen",
+          },
+          {
+            id: "ai-glm",
+            summary:
+              "Z.ai の GLM に、ほかのモデルにしたのと同じ頼みごとをしてみる。答えの質を比べ、各社の料金表で同じ量を使ったときの料金も比べる。",
+            timing: "ほかのモデルを使ったら",
+            title: "GLM",
+          },
+          {
+            id: "ai-kimi",
+            summary:
+              "Moonshot AI の Kimi に、ほかのモデルにしたのと同じ頼みごとをしてみる。答えの質を比べ、各社の料金表で同じ量を使ったときの料金も比べる。",
+            timing: "ほかのモデルを使ったら",
+            title: "Kimi",
+          },
+        ],
+      },
+      {
+        id: "ai-local",
+        lines: AI_LESSON_LINES["ai-local"],
+        summary: `「ローカル推論」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "クラウドのモデルを使ったら",
+        title: "ローカル推論",
+        under: [
+          {
+            id: "ai-open-weight",
+            summary:
+              "学習済みの重みが公開されているモデルを探し、大きさや使ってよい条件を調べる。手元のパソコンのメモリで動かせる大きさがどれくらいかを確かめる。",
+            timing: "いつでも",
+            title: "オープンウェイトモデル",
+          },
+          {
+            id: "ai-ollama",
+            summary:
+              "Ollama でモデルを手元のパソコンにダウンロードし、ターミナルから話しかけてみる。ネットワークにつながずに答えが返ることを確かめる。",
+            timing: "いつでも",
+            title: "Ollama",
+          },
+          {
+            id: "ai-lm-studio",
+            summary:
+              "LM Studio で、画面を操作しながらモデルを選んで手元のパソコンで動かしてみる。モデルの大きさによって、答えが返る速さがどう変わるのかを比べる。",
+            timing: "いつでも",
+            title: "LM Studio",
+          },
+          {
+            id: "ai-llama-cpp",
+            summary:
+              "llama.cpp でモデルを動かし、量子化の度合いが違うモデルファイルに替えてみる。度合いによって、使うメモリと答えの質がどう変わるのかを確かめる。",
+            timing: "Ollama や LM Studio を使ったら",
+            title: "llama.cpp",
+          },
+        ],
+      },
+      {
+        id: "ai-api",
+        lines: AI_LESSON_LINES["ai-api"],
+        summary: `「API・モデル提供基盤」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "プログラムを書けるようになったら",
+        title: "API・モデル提供基盤",
+        under: [
+          {
+            id: "ai-llm-api",
+            summary:
+              "モデルの API を自分のプログラムから呼び出してみる。送った文章と返ってきた文章のトークン数（モデルが文章を区切って数える単位）で料金が決まることを、利用量の画面で確かめる。",
+            timing: "プログラムを書けるようになったら",
+            title: "LLM API",
+          },
+          {
+            id: "ai-openrouter",
+            summary:
+              "OpenRouter を通して、一つの書き方のまま、いくつもの会社のモデルを呼び出してみる。モデルを切り替えるだけで、答えと料金がどう変わるのかを比べる。",
+            timing: "API を呼び出したら",
+            title: "OpenRouter",
+          },
+          {
+            id: "ai-self-hosting",
+            summary:
+              "オープンウェイトモデルを自分で用意したサーバーで動かし、API として呼び出せるようにしてみる。サービスを使う場合と比べて、何を自分で面倒を見ることになるのかを知る。",
+            timing: "API を呼び出したら",
+            title: "セルフホスティング",
+          },
+        ],
+      },
+      {
+        id: "ai-choice",
+        lines: AI_LESSON_LINES["ai-choice"],
+        summary: `「モデルの選択」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "いくつかのモデルを使ったら",
+        title: "モデルの選択",
+        under: [
+          {
+            id: "ai-choice-by-task",
+            lines: AI_LESSON_LINES["ai-choice-by-task"],
+            summary:
+              "「モデルをタスク単位で評価する」について、案内役と話しながら知る。",
+            timing: "いくつかのモデルを使ったら",
+            title: "モデルをタスク単位で評価する",
+          },
+          {
+            id: "ai-effort",
+            summary:
+              "考える量を変えられるモデルで、同じ問題を少なめと多めの設定で解かせてみる。答えの正しさと、返ってくるまでの時間がどう変わるのかを比べる。",
+            timing: "いくつかのモデルを使ったら",
+            title: "推論能力・Effort",
+          },
+          {
+            id: "ai-cost",
+            summary:
+              "一つの作業を終えるまでにかかった料金を、モデルごとに計算してみる。一回あたりの料金が安くても、やり直しが多いと高くつくことがあると分かる。",
+            timing: "いくつかのモデルを使ったら",
+            title: "タスクあたりのコスト",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "ai-agents",
+    lines: AI_LESSON_LINES["ai-agents"],
+    summary: `「エージェント・開発環境」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "エージェント・開発環境",
+    under: [
+      {
+        id: "ai-agent-vs-model",
+        lines: AI_LESSON_LINES["ai-agent-vs-model"],
+        summary:
+          "「モデルとエージェントの違い」について、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "モデルとエージェントの違い",
+      },
+      {
+        id: "ai-coding-agent",
+        lines: AI_LESSON_LINES["ai-coding-agent"],
+        summary: `「コーディングエージェント」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "プログラムを書き始めたら",
+        title: "コーディングエージェント",
+        under: [
+          {
+            id: "ai-claude-code",
+            summary:
+              "Claude Code をターミナルで動かし、小さなプログラムを作らせてみる。どのファイルを読み、どのコマンドを実行したのかを、画面の記録で確かめる。",
+            timing: "いつでも",
+            title: "Claude Code",
+          },
+          {
+            id: "ai-codex",
+            summary:
+              "OpenAI の Codex に、小さなプログラムを作らせてみる。ほかのエージェントに同じ作業を頼んで、進め方と出来上がりを比べる。",
+            timing: "いつでも",
+            title: "Codex",
+          },
+          {
+            id: "ai-gemini-cli",
+            summary:
+              "Gemini CLI をターミナルで動かし、小さなプログラムを作らせてみる。ほかのエージェントに同じ作業を頼んで、進め方と出来上がりを比べる。",
+            timing: "いつでも",
+            title: "Gemini CLI",
+          },
+          {
+            id: "ai-opencode",
+            summary:
+              "OpenCode で、使うモデルを切り替えながら同じ作業を頼んでみる。同じエージェントでも、モデルによって進め方と出来上がりがどう変わるのかを確かめる。",
+            timing: "いつでも",
+            title: "OpenCode",
+          },
+          {
+            id: "ai-pi",
+            summary:
+              "道具の少ないエージェントの Pi に、小さなプログラムを作らせてみる。ほかのエージェントと比べて、何が足りず、何が足りているのかを確かめる。",
+            timing: "ほかのエージェントを使ったら",
+            title: "Pi",
+          },
+        ],
+      },
+      {
+        id: "ai-ide",
+        lines: AI_LESSON_LINES["ai-ide"],
+        summary: `「AI統合開発環境」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "プログラムを書き始めたら",
+        title: "AI統合開発環境",
+        under: [
+          {
+            id: "ai-cursor",
+            summary:
+              "Cursor で、コードの補完や、エディタの中での AI への頼みごとを使ってみる。提案された変更を、受け入れる前に読んで確かめる。",
+            timing: "いつでも",
+            title: "Cursor",
+          },
+          {
+            id: "ai-copilot",
+            summary:
+              "GitHub Copilot を、普段使っているエディタや GitHub の上で使ってみる。コードの補完や、変更の説明を書かせるところから試す。",
+            timing: "いつでも",
+            title: "GitHub Copilot",
+          },
+          {
+            id: "ai-antigravity",
+            summary:
+              "Google の Antigravity で、エージェントに作業を頼み、その進み具合を画面で追ってみる。エディタで自分が書くときと、作業の分担がどう変わるのかを確かめる。",
+            timing: "いつでも",
+            title: "Antigravity",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "ai-context",
+    lines: AI_LESSON_LINES["ai-context"],
+    summary: `「タスク・コンテキスト設計」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "AI に作業を頼み始めたら",
+    title: "タスク・コンテキスト設計",
+    under: [
+      {
+        id: "ai-goal-over-steps",
+        lines: AI_LESSON_LINES["ai-goal-over-steps"],
+        summary:
+          "「手順ではなく目的を伝える」について、案内役と話しながら知る。",
+        timing: "AI に作業を頼み始めたら",
+        title: "手順ではなく目的を伝える",
+      },
+      {
+        id: "ai-done-criteria",
+        lines: AI_LESSON_LINES["ai-done-criteria"],
+        summary: "「完了条件を定義する」について、案内役と話しながら知る。",
+        timing: "AI に作業を頼み始めたら",
+        title: "完了条件を定義する",
+      },
+      {
+        id: "ai-prompt",
+        summary:
+          "同じ頼みごとを、書き方を変えて何通りか AI に渡してみる。前提や答えの形を書き添えると、返ってくる答えがどう変わるのかを比べる。",
+        timing: "いつでも",
+        title: "プロンプトエンジニアリング",
+      },
+      {
+        id: "ai-context-engineering",
+        summary:
+          "作業に要る資料やコードを、どれだけ、どの順で AI に渡すのかを変えて試す。渡す情報が足りないときと多すぎるときで、答えがどう崩れるのかを確かめる。",
+        timing: "AI に作業を頼み始めたら",
+        title: "コンテキストエンジニアリング",
+      },
+      {
+        id: "ai-progressive-disclosure",
+        summary:
+          "最初は資料の見出しと要約だけを AI に渡し、要るときに中身を読ませる構成にしてみる。全部を最初から渡す場合と、答えの質や使うトークン数を比べる。",
+        timing: "コンテキストを設計したら",
+        title: "Progressive Disclosure",
+      },
+      {
+        id: "ai-spec-docs",
+        summary:
+          "作りたいものの仕様や設計を文章に書き、それを AI に読ませてから作業を頼む。口頭で頼んだときと比べて、出来上がりがどれだけ意図に近づくのかを確かめる。",
+        timing: "AI に作業を頼み始めたら",
+        title: "仕様・設計資料の活用",
+      },
+      {
+        id: "ai-agents-md",
+        summary:
+          "エージェントが作業のたびに読む AGENTS.md や CLAUDE.md に、プロジェクトの決まりを書いてみる。書いた決まりが守られたかを、次の作業で確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "AGENTS.md・CLAUDE.md",
+      },
+      {
+        id: "ai-agent-skills",
+        summary:
+          "決まった作業の手順を Agent Skills として書き、エージェントに使わせてみる。要る場面で読み込まれ、要らない場面では読まれないことを確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "Agent Skills",
+      },
+      {
+        id: "ai-memory",
+        summary:
+          "長い作業や何回にも分けた作業で、エージェントが前の内容をどう覚えているのかを調べる。会話の途中で古い内容が要約されたり、抜け落ちたりする様子を確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "メモリ・コンテキスト管理",
+      },
+    ],
+  },
+  {
+    id: "ai-harness",
+    lines: AI_LESSON_LINES["ai-harness"],
+    summary: `「ハーネスエンジニアリング」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "コーディングエージェントを使ったら",
+    title: "ハーネスエンジニアリング",
+    under: [
+      {
+        id: "ai-environment-over-prompt",
+        lines: AI_LESSON_LINES["ai-environment-over-prompt"],
+        summary:
+          "「プロンプトよりも環境を整える」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントを使ったら",
+        title: "プロンプトよりも環境を整える",
+      },
+      {
+        id: "ai-shortest-path",
+        lines: AI_LESSON_LINES["ai-shortest-path"],
+        summary:
+          "「最短経路を正しい経路にする」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントを使ったら",
+        title: "最短経路を正しい経路にする",
+      },
+      {
+        id: "ai-constraints-vs-steps",
+        lines: AI_LESSON_LINES["ai-constraints-vs-steps"],
+        summary: "「制約と手順は異なる」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントを使ったら",
+        title: "制約と手順は異なる",
+      },
+      {
+        id: "ai-fewer-constraints",
+        lines: AI_LESSON_LINES["ai-fewer-constraints"],
+        summary: "「制約を増やしすぎない」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントを使ったら",
+        title: "制約を増やしすぎない",
+      },
+      {
+        id: "ai-hard-soft-constraints",
+        lines: AI_LESSON_LINES["ai-hard-soft-constraints"],
+        summary:
+          "「Hard Constraints・Soft Constraints」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントを使ったら",
+        title: "Hard Constraints・Soft Constraints",
+      },
+      {
+        id: "ai-mcp",
+        summary:
+          "MCP サーバーをエージェントにつなぎ、外部のサービスやデータを使わせてみる。つないだ道具が、エージェントからどのように見えているのかを確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "MCP",
+      },
+      {
+        id: "ai-tool-calling",
+        summary:
+          "モデルの API に自分で作った関数を道具として渡し、モデルに呼び出させてみる。モデルが道具の名前と引数を返し、実行するのは自分のプログラムであることを確かめる。",
+        timing: "API を呼び出したら",
+        title: "Tool Calling",
+      },
+      {
+        id: "ai-hooks",
+        summary:
+          "エージェントがファイルを書き換えた直後などに、決まったコマンドが自動で走る Hooks を設定してみる。頼まなくても、毎回同じ確認が行われることを確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "Hooks",
+      },
+      {
+        id: "ai-agent-cli",
+        summary:
+          "エージェントに使わせる小さなコマンドを作り、出力やエラーメッセージの書き方を変えてみる。エージェントが次に何をすればよいかを読み取れる出力を探す。",
+        timing: "コマンドを作れるようになったら",
+        title: "エージェント向けCLIの設計",
+      },
+      {
+        id: "ai-architecture-constraints",
+        summary:
+          "どのファイルがどのファイルを読んでよいかといった構造の決まりを、ツールで自動的に確かめられるようにする。エージェントが決まりを破ったときに、すぐ気づけることを確かめる。",
+        timing: "ソフトウェア設計を学んだら",
+        title: "アーキテクチャの制約",
+      },
+      {
+        id: "ai-lint",
+        summary:
+          "Lint や型検査などの静的解析を設定し、エージェントが書いたコードにかけてみる。動かす前に見つかる誤りが、どれくらいあるのかを確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "Lint・静的解析",
+      },
+      {
+        id: "ai-quality-gate",
+        summary:
+          "テストや静的解析が通らない限り、変更を取り込めない仕組みを作ってみる。エージェントにも作業の終わりに同じ確認を走らせ、通るまで自分で直させてみる。",
+        timing: "テストを書けるようになったら",
+        title: "品質ゲート",
+      },
+    ],
+  },
+  {
+    id: "ai-verification",
+    lines: AI_LESSON_LINES["ai-verification"],
+    summary: `「Verification（成果物の検証）」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "コーディングエージェントを使ったら",
+    title: "Verification（成果物の検証）",
+    under: [
+      {
+        id: "ai-self-verification",
+        lines: AI_LESSON_LINES["ai-self-verification"],
+        summary:
+          "「AIが自身の成果を検証できるか」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントを使ったら",
+        title: "AIが自身の成果を検証できるか",
+      },
+      {
+        id: "ai-verification-not-self-report",
+        lines: AI_LESSON_LINES["ai-verification-not-self-report"],
+        summary: "「検証は自己申告ではない」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントを使ったら",
+        title: "検証は自己申告ではない",
+      },
+      {
+        id: "ai-verification-as-platform",
+        lines: AI_LESSON_LINES["ai-verification-as-platform"],
+        summary:
+          "「検証機構は開発基盤である」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントを使ったら",
+        title: "検証機構は開発基盤である",
+      },
+      {
+        id: "ai-verification-skill",
+        summary:
+          "作ったものの確かめ方を Skill に書き、エージェントが作業の終わりに必ず使うようにしてみる。確かめ方を書く前と後で、見落としがどう変わるのかを比べる。",
+        timing: "Agent Skills を書いたら",
+        title: "Verification Skill",
+      },
+      {
+        id: "ai-feature-map",
+        summary:
+          "アプリの機能と、それぞれの確かめ方を一覧にまとめ、エージェントに読ませてみる。変更がどの機能に影響し、何を確かめればよいのかを、エージェントが選べるかを確かめる。",
+        timing: "アプリを一つ作ったら",
+        title: "Feature Map",
+      },
+      {
+        id: "ai-run-check",
+        summary:
+          "エージェントに、書いたコードを実際に動かし、画面やコマンドの結果を見て確かめさせる。テストが通っても、動かしてみると見つかる誤りがあることを確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "実行・動作確認",
+      },
+      {
+        id: "ai-debug-tools",
+        summary:
+          "ログを読むコマンドやブラウザを操作する道具を、エージェントが使えるようにする。道具があるときとないときで、エージェントが原因にたどり着けるかを比べる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "デバッグツールの提供",
+      },
+      {
+        id: "ai-e2e",
+        summary:
+          "ブラウザを自動で操作して、利用者と同じ手順で画面を確かめる E2E テストを書いてみる。エージェントの変更で、画面の操作が壊れていないかを毎回確かめられるようになる。",
+        timing: "テストを書けるようになったら",
+        title: "E2Eテスト",
+      },
+      {
+        id: "ai-property-based",
+        summary:
+          "入力をたくさん自動で作り、どの入力でも成り立つはずの性質を確かめるテストを書いてみる。自分では思いつかなかった入力で、誤りが見つかることを確かめる。",
+        timing: "テストを書けるようになったら",
+        title: "Property-based Testing",
+      },
+      {
+        id: "ai-differential",
+        summary:
+          "同じ入力を、書き直す前と後のプログラムの両方に与え、出力を比べてみる。エージェントに書き直させたコードが、前と同じように動くかを確かめる。",
+        timing: "テストを書けるようになったら",
+        title: "Differential Testing",
+      },
+      {
+        id: "ai-performance",
+        summary:
+          "エージェントの変更の前と後で、処理にかかる時間やメモリの量を測る。数字で比べないと、遅くなったことに気づけない場合があると分かる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "パフォーマンス計測",
+      },
+      { also: "tm-cs-formal" },
+      {
+        id: "ai-verification-independence",
+        lines: AI_LESSON_LINES["ai-verification-independence"],
+        summary: "「検証機構の独立性」について、案内役と話しながら知る。",
+        timing: "検証の仕組みを作ったら",
+        title: "検証機構の独立性",
+      },
+    ],
+  },
+  {
+    id: "ai-evals",
+    lines: AI_LESSON_LINES["ai-evals"],
+    summary: `「Evals（エージェントの評価）」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "コーディングエージェントを使ったら",
+    title: "Evals（エージェントの評価）",
+    under: [
+      {
+        id: "ai-verification-vs-evaluation",
+        lines: AI_LESSON_LINES["ai-verification-vs-evaluation"],
+        summary: "「検証と評価は異なる」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントを使ったら",
+        title: "検証と評価は異なる",
+      },
+      {
+        id: "ai-question-metrics",
+        lines: AI_LESSON_LINES["ai-question-metrics"],
+        summary: "「評価指標そのものを疑う」について、案内役と話しながら知る。",
+        timing: "評価を始めたら",
+        title: "評価指標そのものを疑う",
+      },
+      {
+        id: "ai-eval-dataset",
+        summary:
+          "エージェントに解かせる課題と、その正解や確かめ方を集めて、評価用のデータにしてみる。同じ課題を何度か解かせて、結果がどれくらいばらつくのかを確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "評価データセット",
+      },
+      {
+        id: "ai-rubric",
+        summary:
+          "正解が一つに決まらない出来上がりを採点するために、見るところと点数の付け方を書き出す。ほかの人や AI が同じ基準で採点して、点数がそろうかを確かめる。",
+        timing: "評価データを作ったら",
+        title: "評価基準・Rubric",
+      },
+      {
+        id: "ai-harness-comparison",
+        summary:
+          "同じ評価データで、モデルだけ、またはエージェントの設定だけを変えて結果を比べる。結果の違いが、モデルと設定のどちらから来ているのかを確かめる。",
+        timing: "評価データを作ったら",
+        title: "モデル・ハーネスの比較",
+      },
+      {
+        id: "ai-skills-evaluation",
+        summary:
+          "Skill があるときとないときで、同じ課題をエージェントに解かせて結果を比べる。書いた Skill が本当に役に立っているのかを確かめる。",
+        timing: "Agent Skills を書いたら",
+        title: "Skillsの評価",
+      },
+      {
+        id: "ai-regression-eval",
+        summary:
+          "設定やモデルを変えるたびに、前に解けていた課題がまだ解けるかを確かめる。改善したつもりの変更で、別の課題が解けなくなることがあると分かる。",
+        timing: "評価データを作ったら",
+        title: "回帰評価",
+      },
+      {
+        id: "ai-eval-overfitting",
+        summary:
+          "評価データでよい点を取るための調整が、ほかの課題でも効くかを、評価に使っていない課題で確かめる。点数だけが上がり、実際の作業はよくならない場合があると知る。",
+        timing: "評価を続けたら",
+        title: "評価への過適合を防ぐ",
+      },
+      {
+        id: "ai-continuous-eval",
+        summary:
+          "評価を決まった時期に自動で走らせ、結果の移り変わりを記録する。結果をもとに設定を直し、また評価する流れを回してみる。",
+        timing: "評価を続けたら",
+        title: "継続的な評価・改善",
+      },
+    ],
+  },
+  {
+    id: "ai-orchestration",
+    lines: AI_LESSON_LINES["ai-orchestration"],
+    summary: `「オーケストレーション・並列化」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "コーディングエージェントに慣れたら",
+    title: "オーケストレーション・並列化",
+    under: [
+      {
+        id: "ai-parallel-after-trust",
+        lines: AI_LESSON_LINES["ai-parallel-after-trust"],
+        summary:
+          "「信頼できるようになってから並列化する」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントに慣れたら",
+        title: "信頼できるようになってから並列化する",
+      },
+      {
+        id: "ai-bottleneck",
+        lines: AI_LESSON_LINES["ai-bottleneck"],
+        summary:
+          "「ボトルネックはどこにあるのか」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントに慣れたら",
+        title: "ボトルネックはどこにあるのか",
+      },
+      {
+        id: "ai-subagent",
+        summary:
+          "調べものなどの一部の作業を、エージェントから別のエージェントに任せてみる。任せた先の細かい記録が、元のエージェントの会話に入らないことを確かめる。",
+        timing: "コーディングエージェントに慣れたら",
+        title: "Subagent",
+      },
+      {
+        id: "ai-multi-agent",
+        summary:
+          "役割の違う複数のエージェントに、一つの作業を分けて進めさせてみる。エージェントどうしの受け渡しで、情報がどう抜け落ちるのかを確かめる。",
+        timing: "Subagent を使ったら",
+        title: "マルチエージェント",
+      },
+      {
+        id: "ai-task-split",
+        summary:
+          "大きな作業を、同時に進められるものと、前のものを待つものに分けてみる。分け方によって、変更どうしがぶつかる回数がどう変わるのかを確かめる。",
+        timing: "コーディングエージェントに慣れたら",
+        title: "タスクの分割・依存関係",
+      },
+      {
+        id: "ai-git-worktree",
+        summary:
+          "Git Worktree で一つのリポジトリから作業用のフォルダをいくつも作り、それぞれでエージェントを動かしてみる。同時に進めた変更が、互いのファイルを書き換えないことを確かめる。",
+        timing: "Git に慣れたら",
+        title: "Git Worktree",
+      },
+      {
+        id: "ai-orca",
+        summary:
+          "Orca で、いくつものエージェントを作業ごとのフォルダで同時に動かしてみる。それぞれの進み具合を一つの画面で追い、終わったものから確かめる。",
+        timing: "Git Worktree を使ったら",
+        title: "Orca",
+      },
+      {
+        id: "ai-t3-code",
+        summary:
+          "T3 Code で、いくつものコーディングエージェントを一つの画面から動かしてみる。ほかの道具と比べて、作業の追いやすさがどう違うのかを確かめる。",
+        timing: "Git Worktree を使ったら",
+        title: "T3 Code",
+      },
+      {
+        id: "ai-cloud-agent",
+        summary:
+          "手元のパソコンではなく、クラウドの上で動くエージェントに作業を頼んでみる。パソコンを閉じている間も作業が進み、結果をあとから受け取れることを確かめる。",
+        timing: "コーディングエージェントに慣れたら",
+        title: "クラウドエージェント",
+      },
+      {
+        id: "ai-long-running",
+        summary:
+          "何時間もかかる作業をエージェントに頼み、途中で止まったときに続きから進められるようにする。終わるまで見張らずに済む頼み方を探す。",
+        timing: "コーディングエージェントに慣れたら",
+        title: "長時間・非同期実行",
+      },
+    ],
+  },
+  {
+    id: "ai-process",
+    lines: AI_LESSON_LINES["ai-process"],
+    summary: `「AI時代の開発プロセス」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "人とコードを共有したら",
+    title: "AI時代の開発プロセス",
+    under: [
+      {
+        id: "ai-spec-driven",
+        summary:
+          "コードを書く前に仕様を文章で決め、その仕様からエージェントに実装とテストを作らせてみる。仕様を直すと、実装もそれに合わせて直せることを確かめる。",
+        timing: "仕様・設計資料を書いたら",
+        title: "仕様駆動開発",
+      },
+      {
+        id: "ai-code-review",
+        summary:
+          "自分やエージェントが書いた変更を、AI にレビューさせてみる。指摘のうち、本当に直すべきものがどれくらいあるのかを確かめる。",
+        timing: "人とコードを共有したら",
+        title: "AIを用いたコードレビュー",
+      },
+      {
+        id: "ai-risk-based-review",
+        lines: AI_LESSON_LINES["ai-risk-based-review"],
+        summary: "「リスクベースのレビュー」について、案内役と話しながら知る。",
+        timing: "人とコードを共有したら",
+        title: "リスクベースのレビュー",
+      },
+      {
+        id: "ai-human-bottleneck",
+        lines: AI_LESSON_LINES["ai-human-bottleneck"],
+        summary:
+          "「人間をボトルネックにしない」について、案内役と話しながら知る。",
+        timing: "コーディングエージェントに慣れたら",
+        title: "人間をボトルネックにしない",
+      },
+      {
+        id: "ai-cicd",
+        summary:
+          "エージェントの変更にも、テストや公開を自動で走らせる仕組みをかける。人が見る前に、自動で見つかる誤りを取り除けることを確かめる。",
+        timing: "コードを公開したら",
+        title: "CI/CDへの統合",
+      },
+      {
+        id: "ai-approval-policy",
+        summary:
+          "エージェントが自分で進めてよい操作と、人の許可を待つ操作を決めて設定する。どの操作に許可を求められるのかを、実際の作業で確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "承認ポリシー",
+      },
+      {
+        id: "ai-canary",
+        summary:
+          "新しい版を、まず一部の利用者にだけ届けて様子を見る仕組みを調べる。問題が起きたときに、影響を受ける人を少なく抑えられることを知る。",
+        timing: "公開したものがあれば",
+        title: "カナリアリリース",
+      },
+      {
+        id: "ai-rollback",
+        summary:
+          "公開した変更を取り消して、前の版に戻す手順を試す。戻すのにかかる時間が短いほど、変更を気軽に出せることを確かめる。",
+        timing: "公開したものがあれば",
+        title: "ロールバック",
+      },
+      {
+        id: "ai-incident-feedback",
+        lines: AI_LESSON_LINES["ai-incident-feedback"],
+        summary:
+          "「インシデントを開発基盤に還元する」について、案内役と話しながら知る。",
+        timing: "公開したものがあれば",
+        title: "インシデントを開発基盤に還元する",
+      },
+    ],
+  },
+  {
+    id: "ai-automation",
+    lines: AI_LESSON_LINES["ai-automation"],
+    summary: `「AIによる自動化」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "プログラムを書けるようになったら",
+    title: "AIによる自動化",
+    under: [
+      {
+        id: "ai-workflow",
+        summary:
+          "手作業で繰り返している作業を一つ選び、AI を組み込んだ手順として自動で動くようにする。どこまで任せられ、どこで人の判断が要るのかを確かめる。",
+        timing: "いつでも",
+        title: "ワークフローの自動化",
+      },
+      {
+        id: "ai-schedule-event",
+        summary:
+          "決まった時刻や、メールの受信のような出来事をきっかけに、AI の処理が動くようにしてみる。人が呼び出さなくても処理が進むことを確かめる。",
+        timing: "ワークフローを自動化したら",
+        title: "定期実行・イベント駆動",
+      },
+      {
+        id: "ai-external-services",
+        summary:
+          "チャットやカレンダーなど、普段使っているサービスと AI の処理をつないでみる。サービスの API から読める情報と書き込める操作を調べる。",
+        timing: "ワークフローを自動化したら",
+        title: "外部サービスとの連携",
+      },
+      {
+        id: "ai-structured-output",
+        summary:
+          "AI の答えを、決めた形の JSON で返させてみる。形が決まっていると、答えをそのままプログラムで扱えることを確かめる。",
+        timing: "API を呼び出したら",
+        title: "構造化出力",
+      },
+      {
+        id: "ai-run-history",
+        summary:
+          "自動で動いた処理ごとに、いつ、何を受け取り、何を返したのかを記録する。あとから記録を読んで、おかしな結果の原因を探せることを確かめる。",
+        timing: "ワークフローを自動化したら",
+        title: "実行状態・履歴の管理",
+      },
+      {
+        id: "ai-failure-recovery",
+        summary:
+          "処理の途中でわざと失敗させ、やり直しや、途中からの再開ができるようにする。同じ処理が二回動いても、結果が壊れないかを確かめる。",
+        timing: "ワークフローを自動化したら",
+        title: "失敗時の復旧",
+      },
+    ],
+  },
+  {
+    id: "ai-safety",
+    lines: AI_LESSON_LINES["ai-safety"],
+    summary: `「AIの安全性・責任」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "AIの安全性・責任",
+    under: [
+      {
+        id: "ai-sandbox",
+        summary:
+          "エージェントを、触れるファイルや通信先を限った環境の中で動かしてみる。環境の外のものを書き換えようとしたときに止められることを確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "サンドボックス",
+      },
+      {
+        id: "ai-least-privilege",
+        summary:
+          "エージェントに渡す鍵やアカウントの権限を、作業に要る分だけに絞ってみる。誤った操作をしたときに、壊せる範囲が狭くなることを確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "最小権限",
+      },
+      {
+        id: "ai-access-control",
+        summary:
+          "ファイルの削除や公開のような取り消しにくい操作の前に、人の許可を求めるように設定する。誰が何を許可したのかを、あとから確かめられるようにする。",
+        timing: "コーディングエージェントを使ったら",
+        title: "承認・アクセス制御",
+      },
+      {
+        id: "ai-prompt-injection",
+        summary:
+          "Web ページや文書に紛れ込ませた指示に、AI が従ってしまう例を調べる。自分の作ったものが外から読み込んだ文章をどう扱っているのかを確かめる。",
+        timing: "いつでも",
+        title: "プロンプトインジェクション",
+      },
+      {
+        id: "ai-confidential-data",
+        summary:
+          "AI に渡した入力が、どこに送られ、どう保存されるのかを、使っているサービスの規約で調べる。人の名前や連絡先、鍵を渡す前に、取り除く習慣をつける。",
+        timing: "いつでも",
+        title: "機密情報・個人情報",
+      },
+      {
+        id: "ai-copyright",
+        summary:
+          "AI で作った文章やコード、画像を公開する前に、使ったサービスの利用規約と著作権の考え方を調べる。何をしてよく、何に許可が要るのかを確かめる。",
+        timing: "AI で作ったものを公開するとき",
+        title: "著作権・利用規約",
+      },
+      {
+        id: "ai-audit-log",
+        summary:
+          "エージェントが実行したコマンドや読み書きしたファイルを、記録として残す。記録から、何が起きたのかをあとでたどれることを確かめる。",
+        timing: "コーディングエージェントを使ったら",
+        title: "観測可能性・監査ログ",
+      },
+      {
+        id: "ai-run-limits",
+        summary:
+          "エージェントが動く時間や、使ってよい料金に上限を設ける。上限に達したときに、処理が止まることを確かめる。",
+        timing: "API を呼び出したら",
+        title: "実行時間・コストの制限",
+      },
+    ],
+  },
+  {
+    id: "ai-learning",
+    lines: AI_LESSON_LINES["ai-learning"],
+    summary: `「AIを用いた学習」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "AIを用いた学習",
+    under: [
+      {
+        id: "ai-answer-vs-understanding",
+        lines: AI_LESSON_LINES["ai-answer-vs-understanding"],
+        summary:
+          "「答えを得ることと理解すること」について、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "答えを得ることと理解すること",
+      },
+      {
+        id: "ai-keeping-growth",
+        lines: AI_LESSON_LINES["ai-keeping-growth"],
+        summary:
+          "「能力獲得の機会を失わない」について、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "能力獲得の機会を失わない",
+      },
+      {
+        id: "ai-sparring",
+        summary:
+          "自分の考えを AI に話し、反論や見落としを挙げてもらう。答えを出してもらうのではなく、自分の考えを確かめる相手として使ってみる。",
+        timing: "いつでも",
+        title: "思考の壁打ち",
+      },
+      {
+        id: "ai-understanding-check",
+        summary:
+          "学んだことについて、AI に問題を出してもらい、自分の言葉で答えてみる。説明できないところが、まだ理解できていないところだと分かる。",
+        timing: "何かを学んだら",
+        title: "自身の理解度の検証",
+      },
+      {
+        id: "ai-research",
+        summary:
+          "調べたいことを AI に調べさせ、示された出典を自分で開いて確かめる。出典と答えが食い違う場合があることを知る。",
+        timing: "いつでも",
+        title: "情報収集・調査",
+      },
+    ],
+  },
+  {
+    id: "ai-making",
+    lines: AI_LESSON_LINES["ai-making"],
+    summary: `「AI時代のものづくり」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "AI時代のものづくり",
+    under: [
+      {
+        id: "ai-amplifier",
+        lines: AI_LESSON_LINES["ai-amplifier"],
+        summary: "「AIは増幅器なのか」について、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "AIは増幅器なのか",
+      },
+      {
+        id: "ai-code-as-memory",
+        lines: AI_LESSON_LINES["ai-code-as-memory"],
+        summary:
+          "「コードそのものがメモリである」について、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "コードそのものがメモリである",
+      },
+      {
+        id: "ai-implementation-vs-understanding",
+        lines: AI_LESSON_LINES["ai-implementation-vs-understanding"],
+        summary: "「実装コストと理解コスト」について、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "実装コストと理解コスト",
+      },
+      {
+        id: "ai-code-for-whom",
+        lines: AI_LESSON_LINES["ai-code-for-whom"],
+        summary:
+          "「人間のためのコード、AIのためのコード」について、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "人間のためのコード、AIのためのコード",
+      },
+      {
+        id: "ai-software-factory",
+        lines: AI_LESSON_LINES["ai-software-factory"],
+        summary:
+          "「ソフトウェアファクトリー」について、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "ソフトウェアファクトリー",
+      },
+      {
+        id: "ai-productivity-vs-value",
+        lines: AI_LESSON_LINES["ai-productivity-vs-value"],
+        summary: "「生産性と価値は異なる」について、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "生産性と価値は異なる",
+      },
+      {
+        id: "ai-delegating-responsibility",
+        lines: AI_LESSON_LINES["ai-delegating-responsibility"],
+        summary:
+          "「仕事を委ねることと責任を委ねること」について、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "仕事を委ねることと責任を委ねること",
+      },
+    ],
+  },
+];

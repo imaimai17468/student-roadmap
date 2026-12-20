@@ -1,14 +1,27 @@
 import type { RoadmapNode } from "./graph.ts";
+import { AI_LESSON_LINES } from "./tech-ai-lessons.content.ts";
 import {
   DRIVER_LESSON_LINES,
   TECH_LESSON_LINES,
 } from "./tech-lessons.content.ts";
+import { OPENS_BELOW } from "./track-lessons.content.ts";
 
 /**
  * The items of 「技術を学ぶ」 right below its opening lesson: the three ways
- * in, and 共通技術 beside them.
+ * in, and 共通技術 and 「AIの扱い方」 beside them.
  */
 export const TECH_DRIVERS = {
+  ai: {
+    branches: "wide-comb",
+    category: "ability",
+    id: "tech-ai",
+    mode: { kind: "dialog", lines: AI_LESSON_LINES["tech-ai"] },
+    summary: `「AIの扱い方」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    tier: 2,
+    timing: "いつでも",
+    title: "AIの扱い方",
+    track: "expertise",
+  } satisfies RoadmapNode,
   common: {
     branches: "comb",
     category: "ability",

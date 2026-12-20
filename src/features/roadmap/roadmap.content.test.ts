@@ -1,6 +1,6 @@
 import { String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
-import type { MarkedKind } from "./graph.ts";
+import type { MarkedKind, NodeMode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
@@ -33,6 +33,184 @@ const categoryOfTrack = new Map(
   TRACKS.map((track) => [track.id, track.category])
 );
 const categoryOfNode = new Map(NODES.map((node) => [node.id, node.category]));
+
+/** The tree the owner wrote for 「AIの扱い方」, verbatim: each line an item, `[文章]` a lesson and `[ToDo]` a step. */
+const AI_TREE = `
+AIの扱い方
+├─ AIとの向き合い方 [文章]
+│
+├─ AIモデル・利用環境 [文章]
+│  ├─ クラウドモデル [文章]
+│  │  ├─ GPT [ToDo]
+│  │  ├─ Claude [ToDo]
+│  │  ├─ Gemini [ToDo]
+│  │  ├─ DeepSeek [ToDo]
+│  │  ├─ Qwen [ToDo]
+│  │  ├─ GLM [ToDo]
+│  │  └─ Kimi [ToDo]
+│  ├─ ローカル推論 [文章]
+│  │  ├─ オープンウェイトモデル [ToDo]
+│  │  ├─ Ollama [ToDo]
+│  │  ├─ LM Studio [ToDo]
+│  │  └─ llama.cpp [ToDo]
+│  ├─ API・モデル提供基盤 [文章]
+│  │  ├─ LLM API [ToDo]
+│  │  ├─ OpenRouter [ToDo]
+│  │  └─ セルフホスティング [ToDo]
+│  └─ モデルの選択 [文章]
+│     ├─ モデルをタスク単位で評価する [文章]
+│     ├─ 推論能力・Effort [ToDo]
+│     └─ タスクあたりのコスト [ToDo]
+│
+├─ エージェント・開発環境 [文章]
+│  ├─ モデルとエージェントの違い [文章]
+│  ├─ コーディングエージェント [文章]
+│  │  ├─ Claude Code [ToDo]
+│  │  ├─ Codex [ToDo]
+│  │  ├─ Gemini CLI [ToDo]
+│  │  ├─ OpenCode [ToDo]
+│  │  └─ Pi [ToDo]
+│  └─ AI統合開発環境 [文章]
+│     ├─ Cursor [ToDo]
+│     ├─ GitHub Copilot [ToDo]
+│     └─ Antigravity [ToDo]
+│
+├─ タスク・コンテキスト設計 [文章]
+│  ├─ 手順ではなく目的を伝える [文章]
+│  ├─ 完了条件を定義する [文章]
+│  ├─ プロンプトエンジニアリング [ToDo]
+│  ├─ コンテキストエンジニアリング [ToDo]
+│  ├─ Progressive Disclosure [ToDo]
+│  ├─ 仕様・設計資料の活用 [ToDo]
+│  ├─ AGENTS.md・CLAUDE.md [ToDo]
+│  ├─ Agent Skills [ToDo]
+│  └─ メモリ・コンテキスト管理 [ToDo]
+│
+├─ ハーネスエンジニアリング [文章]
+│  ├─ プロンプトよりも環境を整える [文章]
+│  ├─ 最短経路を正しい経路にする [文章]
+│  ├─ 制約と手順は異なる [文章]
+│  ├─ 制約を増やしすぎない [文章]
+│  ├─ Hard Constraints・Soft Constraints [文章]
+│  ├─ MCP [ToDo]
+│  ├─ Tool Calling [ToDo]
+│  ├─ Hooks [ToDo]
+│  ├─ エージェント向けCLIの設計 [ToDo]
+│  ├─ アーキテクチャの制約 [ToDo]
+│  ├─ Lint・静的解析 [ToDo]
+│  └─ 品質ゲート [ToDo]
+│
+├─ Verification（成果物の検証）[文章]
+│  ├─ AIが自身の成果を検証できるか [文章]
+│  ├─ 検証は自己申告ではない [文章]
+│  ├─ 検証機構は開発基盤である [文章]
+│  ├─ Verification Skill [ToDo]
+│  ├─ Feature Map [ToDo]
+│  ├─ 実行・動作確認 [ToDo]
+│  ├─ デバッグツールの提供 [ToDo]
+│  ├─ E2Eテスト [ToDo]
+│  ├─ Property-based Testing [ToDo]
+│  ├─ Differential Testing [ToDo]
+│  ├─ パフォーマンス計測 [ToDo]
+│  ├─ 形式手法・形式検証 [ToDo]
+│  └─ 検証機構の独立性 [文章]
+│
+├─ Evals（エージェントの評価）[文章]
+│  ├─ 検証と評価は異なる [文章]
+│  ├─ 評価指標そのものを疑う [文章]
+│  ├─ 評価データセット [ToDo]
+│  ├─ 評価基準・Rubric [ToDo]
+│  ├─ モデル・ハーネスの比較 [ToDo]
+│  ├─ Skillsの評価 [ToDo]
+│  ├─ 回帰評価 [ToDo]
+│  ├─ 評価への過適合を防ぐ [ToDo]
+│  └─ 継続的な評価・改善 [ToDo]
+│
+├─ オーケストレーション・並列化 [文章]
+│  ├─ 信頼できるようになってから並列化する [文章]
+│  ├─ ボトルネックはどこにあるのか [文章]
+│  ├─ Subagent [ToDo]
+│  ├─ マルチエージェント [ToDo]
+│  ├─ タスクの分割・依存関係 [ToDo]
+│  ├─ Git Worktree [ToDo]
+│  ├─ Orca [ToDo]
+│  ├─ T3 Code [ToDo]
+│  ├─ クラウドエージェント [ToDo]
+│  └─ 長時間・非同期実行 [ToDo]
+│
+├─ AI時代の開発プロセス [文章]
+│  ├─ 仕様駆動開発 [ToDo]
+│  ├─ AIを用いたコードレビュー [ToDo]
+│  ├─ リスクベースのレビュー [文章]
+│  ├─ 人間をボトルネックにしない [文章]
+│  ├─ CI/CDへの統合 [ToDo]
+│  ├─ 承認ポリシー [ToDo]
+│  ├─ カナリアリリース [ToDo]
+│  ├─ ロールバック [ToDo]
+│  └─ インシデントを開発基盤に還元する [文章]
+│
+├─ AIによる自動化 [文章]
+│  ├─ ワークフローの自動化 [ToDo]
+│  ├─ 定期実行・イベント駆動 [ToDo]
+│  ├─ 外部サービスとの連携 [ToDo]
+│  ├─ 構造化出力 [ToDo]
+│  ├─ 実行状態・履歴の管理 [ToDo]
+│  └─ 失敗時の復旧 [ToDo]
+│
+├─ AIの安全性・責任 [文章]
+│  ├─ サンドボックス [ToDo]
+│  ├─ 最小権限 [ToDo]
+│  ├─ 承認・アクセス制御 [ToDo]
+│  ├─ プロンプトインジェクション [ToDo]
+│  ├─ 機密情報・個人情報 [ToDo]
+│  ├─ 著作権・利用規約 [ToDo]
+│  ├─ 観測可能性・監査ログ [ToDo]
+│  └─ 実行時間・コストの制限 [ToDo]
+│
+├─ AIを用いた学習 [文章]
+│  ├─ 答えを得ることと理解すること [文章]
+│  ├─ 能力獲得の機会を失わない [文章]
+│  ├─ 思考の壁打ち [ToDo]
+│  ├─ 自身の理解度の検証 [ToDo]
+│  └─ 情報収集・調査 [ToDo]
+│
+└─ AI時代のものづくり [文章]
+   ├─ AIは増幅器なのか [文章]
+   ├─ コードそのものがメモリである [文章]
+   ├─ 実装コストと理解コスト [文章]
+   ├─ 人間のためのコード、AIのためのコード [文章]
+   ├─ ソフトウェアファクトリー [文章]
+   ├─ 生産性と価値は異なる [文章]
+   └─ 仕事を委ねることと責任を委ねること [文章]`;
+/** What an item of the owner's tree is, by whether its line ends in `[ToDo]`; the root, with no tag, is a lesson. */
+const KIND_OF_TODO = { false: "dialog", true: "progress" } satisfies Record<
+  "false" | "true",
+  NodeMode["kind"]
+>;
+/**
+ * Each item of a tree drawn with box-drawing branches, three characters a
+ * level, as its depth, title and mode.
+ */
+const linesOfDrawnTree = (drawn: string) =>
+  drawn
+    .split("\n")
+    .map((line) => ({ label: line.replace(/^[│├└─ ]*/u, ""), line }))
+    .filter(({ label }) => String.isNonEmpty(label))
+    .map(({ label, line }) => {
+      const depth = (line.length - label.length) / 3;
+      const title = label.replace(/\s*\[(?:文章|ToDo)\]$/u, "");
+      const kind = KIND_OF_TODO[`${label.endsWith("[ToDo]")}`];
+      return `${depth} ${title} ${kind}`;
+    });
+
+/** `id` and every item below it, depth first in the edges' order, each with its depth. */
+const itemsBelow = (
+  id: string,
+  depth = 0
+): readonly { readonly depth: number; readonly id: string }[] => [
+  { depth, id },
+  ...below(id).flatMap((next) => itemsBelow(next, depth + 1)),
+];
 
 describe("the roadmap content", () => {
   it("should split the map into ability, society and self when the categories are listed", () => {
@@ -618,6 +796,24 @@ describe("the roadmap content", () => {
         ],
       ])
     );
+  });
+
+  it("should hang the owner's tree of 「AIの扱い方」 beside the three ways in, each title once with its parent and kind, when the track is listed", () => {
+    expect({
+      lines: itemsBelow("tech-ai").map(
+        ({ depth, id }) => `${depth} ${labelOf(id)}`
+      ),
+      underIntro: below("expertise-intro").includes("tech-ai"),
+    }).toStrictEqual({ lines: linesOfDrawnTree(AI_TREE), underIntro: true });
+  });
+
+  it("should write each title of 「AIの扱い方」 once on the whole map, an item elsewhere of the same title listed under it by its id, when the nodes are listed", () => {
+    expect(
+      itemsBelow("tech-ai").filter(
+        ({ id }) =>
+          NODES.filter((node) => node.title === titleOf.get(id)).length !== 1
+      )
+    ).toStrictEqual([]);
   });
 
   it("should lead into an item listed under several parents by either edges alone, at least two of them, when the edges are listed", () => {
