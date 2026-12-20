@@ -116,6 +116,54 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "画面を作れるようになったら",
         title: "フロントエンドテスト",
       },
+      {
+        id: "tm-fe-mechanism",
+        lines: TECH_LESSON_LINES["tm-fe-mechanism"],
+        summary:
+          "仮想 DOM や Signal、宣言的であることといった、技術が掲げる特徴や思想だけでなく、その思想が実装の構造にどこまで反映され、技術が何を可能にし、何を制約し、何を保証しているのかを見ることを、案内役と話しながら知る。",
+        timing: "フレームワークを比べるとき",
+        title: "ラベルよりも仕組みを見る",
+      },
+      {
+        id: "tm-fe-declarative",
+        lines: TECH_LESSON_LINES["tm-fe-declarative"],
+        summary:
+          "宣言的 UI がどのような画面であってほしいのかを記述する考え方であることと、React を使っているだけでアプリケーション全体が宣言的に設計されるわけではなく、useEffect の使い方のように構造が守らない領域もあることを、案内役と話しながら知る。",
+        timing: "UIライブラリ・フレームワークを使ってみたら",
+        title: "宣言は願望である",
+      },
+      {
+        id: "tm-fe-reactive",
+        lines: TECH_LESSON_LINES["tm-fe-reactive"],
+        summary:
+          "状態の変更と画面の更新は本来別の操作で、必要なときに明示的に画面を更新する設計でも UI は成り立つことと、自動的なリアクティビティを採用することにも採用しないことにも、それぞれ引き受ける責任があることを、案内役と話しながら知る。",
+        timing: "UIライブラリ・フレームワークを使ってみたら",
+        title: "リアクティブでなくてもいい",
+      },
+      {
+        id: "tm-fe-predict",
+        lines: TECH_LESSON_LINES["tm-fe-predict"],
+        summary:
+          "画面がどのような条件で更新されるのかを、限られた範囲のコードから理解できるようにすることと、TypeScript の any を明示的に書くように、保証から外れる箇所を見える形にしておく設計を、案内役と話しながら知る。",
+        timing: "UIライブラリ・フレームワークを使ってみたら",
+        title: "更新を予測できるか？",
+      },
+      {
+        id: "tm-fe-inside",
+        lines: TECH_LESSON_LINES["tm-fe-inside"],
+        summary:
+          "「Rust で実装されているから速い」「React と互換性があるから同じように使える」といった言葉より、どのような設計で性能が出ているのか、同じ名前の API が同じ意味を持つのかを確かめることと、技術の新しさを技術選定の根拠にしないことを、案内役と話しながら知る。",
+        timing: "新しい技術を見かけたとき",
+        title: "技術の中身を見る",
+      },
+      {
+        id: "tm-fe-selection",
+        lines: TECH_LESSON_LINES["tm-fe-selection"],
+        summary:
+          "フレームワークの制約が、レンダリングの一貫性やデータの整合性などを保証するために存在している場合があることと、技術を選ぶときは、得られるものと失われるもの、引き受けるトレードオフを理解することを、案内役と話しながら知る。",
+        timing: "技術を選ぶとき",
+        title: "技術選定を目的にしない",
+      },
     ],
   },
   {
