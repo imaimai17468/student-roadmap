@@ -146,8 +146,10 @@ const BY_ROOM = Order.mapInput(Order.Number, (spot: LabelSpot) => spot.room);
 /**
  * The spot inside `sector` with the most room for its name: the largest size,
  * from `smallest` up to `largest`, at which the name and the clearance round
- * it lie within the sector's angle and the outer edge of its shortest track,
- * and touch no box, no line and nothing in the square round the hub's ring.
+ * it lie within the sector's angle, each corner inside the outer edge of the
+ * track whose angle holds it, and touch no box, no line, no edge between two
+ * tracks that reach out differently and nothing in the square round the
+ * hub's ring.
  * Of spots with the same room, the one tried first wins. None is found where
  * no spot holds the name even at `smallest`.
  */
@@ -155,25 +157,37 @@ const findRoomiestSpot = (
   sector: SectorToLabel,
   obstacles: LabelObstacles
 ): Option.Option<LabelSpot> => {
-  const shortest = Math.min(...sector.steps.map((step) => step.outer));
   const hubSquare = hubSquareOf(sector);
   const row = sortBoxRow(obstacles.boxes, NODE_SIZE);
   const clearBoxAt = (size: number) => clearBoxOf(sector.label, size);
   // A sector wider than half a turn is not convex, so a name with every
   // corner inside it can still reach across the gap beyond its two straight
   // edges. Reaching across crosses both edges, so the edge at `from` among
-  // the lines keeps the name out of the gap.
+  // the lines keeps the name out of the gap. Where one track reaches out
+  // further than the next, a name with every corner inside the two can still
+  // cover the corner of the shorter one, so the edge joining their outer
+  // edges is among the lines too.
   const lines = [
     ...obstacles.lines,
     {
       from: pointAt(sector.inner, sector.from),
-      to: pointAt(shortest, sector.from),
+      to: pointAt(sector.outer, sector.from),
     },
+    ...Array.zipWith(
+      sector.steps,
+      Array.drop(sector.steps, 1),
+      (left, right) => ({
+        from: pointAt(left.outer, left.to),
+        to: pointAt(right.outer, right.from),
+      })
+    ),
   ];
   const liesInSector = (centre: Point, size: number): boolean =>
-    cornersOf(centre, clearBoxAt(size)).every(
-      (corner) =>
-        isWithin(sector, corner) && Math.hypot(corner.x, corner.y) <= shortest
+    cornersOf(centre, clearBoxAt(size)).every((corner) =>
+      sector.steps.some(
+        (step) =>
+          isWithin(step, corner) && Math.hypot(corner.x, corner.y) <= step.outer
+      )
     );
   return Array.reduce(
     candidatesIn(sector),
