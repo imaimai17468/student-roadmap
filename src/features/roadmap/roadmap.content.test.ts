@@ -793,6 +793,25 @@ describe("the roadmap content", () => {
     ]);
   });
 
+  it("should open UI/UX over UIデザイン, its steps, ユーザーリサーチ・評価 and デザインシステム, with the frontend's Webアクセシビリティ also under it, when the track is listed", () => {
+    expect({
+      fields: below("tm-uiux").map(labelOf),
+      sizes: below("tm-uiux").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "UIデザイン dialog",
+        "UXデザイン progress",
+        "情報設計 progress",
+        "アクセシビリティ progress",
+        "Webアクセシビリティ progress",
+        "インタラクションデザイン progress",
+        "ユーザーリサーチ・評価 dialog",
+        "デザインシステム dialog",
+      ],
+      sizes: [3, 0, 0, 0, 0, 0, 3, 3],
+    });
+  });
+
   it("should lead from チーム開発 of 目的駆動 to its lessons on development processes before its steps, when the track is listed", () => {
     expect(below("tp-team").map(labelOf)).toStrictEqual([
       "ウォーターフォールとアジャイル dialog",
