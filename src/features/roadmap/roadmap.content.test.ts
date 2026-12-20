@@ -180,7 +180,7 @@ AIの扱い方
    ├─ コードそのものがメモリである [文章]
    ├─ 実装コストと理解コスト [文章]
    ├─ 人間のためのコード、AIのためのコード [文章]
-   ├─ ソフトウェアファクトリー [文章]
+   ├─ ソフトウェアファクトリーという言葉 [文章]
    ├─ 生産性と価値は異なる [文章]
    └─ 仕事を委ねることと責任を委ねること [文章]`;
 /** What an item of the owner's tree is, by whether its line ends in `[ToDo]`; the root, with no tag, is a lesson. */
