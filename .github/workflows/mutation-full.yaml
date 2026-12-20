@@ -47,10 +47,8 @@ jobs:
             mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-full-${{ matrix.shard }}-
             mootant-${{ hashFiles('bun.lock', 'vitest.config.mts', 'mootant.config.ts', 'config/vitest/**', 'src/**/testing/**') }}-
 
-      # Listing reads the code without running a test. A shard is picked from
-      # the mutant's id, which hashes its code, so a mutant stays in the same
-      # shard, and finds its verdict in that shard's cache, while other code
-      # changes. With no threshold set, Mootant exits non-zero only on a run
+      # shard-mutants.sh lists the mutants without running a test and says
+      # how a shard is picked. With no threshold set, Mootant exits non-zero only on a run
       # error, so a failed step means the shard's report is incomplete.
       - name: Run this shard's mutants
         env:
@@ -58,8 +56,8 @@ jobs:
           TOTAL: ${{ strategy.job-total }}
         run: |
           bun scripts/mutate/list-targets.entry.ts > "$RUNNER_TEMP/targets"
-          xargs -a "$RUNNER_TEMP/targets" -d '\n' bunx mootant list --json > "$RUNNER_TEMP/mutants.json"
-          mapfile -t ids < <(jq -r --argjson shard "$SHARD" --argjson total "$TOTAL" '.mutants[] | select((.id | explode | add) % $total == $shard) | .id' "$RUNNER_TEMP/mutants.json")
+          .github/scripts/mutation-shard/shard-mutants.sh "$SHARD" "$TOTAL" "$RUNNER_TEMP/targets" > "$RUNNER_TEMP/ids"
+          mapfile -t ids < "$RUNNER_TEMP/ids"
           if [ "${#ids[@]}" -eq 0 ]; then
             echo "::error::Listing gave shard $SHARD no mutants."
             exit 1
