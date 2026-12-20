@@ -689,6 +689,29 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open AI・機械学習 over its fields, with 機械学習, 深層学習, モデルの評価, 推論の最適化 and MLOps as lessons over their steps, when the track is listed", () => {
+    expect({
+      fields: below("tm-ai").map(labelOf),
+      sizes: below("tm-ai").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "数学的基礎 dialog",
+        "Python progress",
+        "データ分析・前処理 progress",
+        "機械学習 dialog",
+        "深層学習 dialog",
+        "学習フレームワーク dialog",
+        "応用領域 dialog",
+        "生成AI dialog",
+        "モデルの評価 dialog",
+        "推論の最適化 dialog",
+        "AIの安全性・倫理 progress",
+        "MLOps dialog",
+      ],
+      sizes: [4, 0, 0, 9, 7, 4, 6, 12, 8, 8, 0, 7],
+    });
+  });
+
   it("should open ソフトウェア設計, フロントエンドアーキテクチャ and バックエンドアーキテクチャ as lessons over their own lessons and steps, when the track is listed", () => {
     expect({
       backend: below("tm-be-architecture").map(labelOf),
