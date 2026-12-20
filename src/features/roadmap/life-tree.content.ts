@@ -1,11 +1,7 @@
 import type { RoadmapNode } from "./graph.ts";
 import { LIFE_LESSON_LINES } from "./life-lessons.content.ts";
-import type { OutlineEntry, OutlineItem } from "./outline.ts";
-import {
-  LESSON_PENDING_LINES,
-  OPENS_BELOW,
-  TRACK_LESSON_LINES,
-} from "./track-lessons.content.ts";
+import type { OutlineEntry } from "./outline.ts";
+import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
 
 /** The ending every group's summary shares: what finishing it lets the student do with the prompts below it. */
 const REFLECTS_BELOW =
@@ -13,15 +9,6 @@ const REFLECTS_BELOW =
 
 /** The ending of a group's summary whose items below are lessons and prompts both. */
 const OPENS_AND_REFLECTS_BELOW = `${OPENS_BELOW}「触れた・考えた」の印をつける項目は、印をつけてもつけなくてもよい。`;
-
-/** A lesson under 「学生生活・青春」 whose text the owner has not written yet, with nothing below it. */
-const pendingLesson = (id: string, title: string): OutlineItem => ({
-  id,
-  lines: LESSON_PENDING_LINES,
-  summary: `「${title}」について、案内役と話しながら知る。`,
-  timing: "いつでも",
-  title,
-});
 
 /** The lesson that opens 「人生経験・自己形成」, whose groups hang on a wide comb below it. */
 export const LIFE_INTRO = {
@@ -370,14 +357,42 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "lf-campus-study",
         lines: LIFE_LESSON_LINES["lf-campus-study"],
-        summary: `「学業との向き合い方」について、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
+        summary: `学校に価値を見いだせないことと学校に価値が存在しないことは異なり、自分が得たいものと得る必要のあるものを区別することも自分の学びを設計することの一部であることを、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
         timing: "いつでも",
         title: "学業との向き合い方",
         under: [
-          pendingLesson("lf-tech-and-academic", "テックとアカデミック"),
-          pendingLesson("lf-study-balance", "学業と技術活動の両立"),
-          pendingLesson("lf-earning-credits", "単位を取るということ"),
-          pendingLesson("lf-use-school", "学校という環境を活用する"),
+          {
+            id: "lf-tech-and-academic",
+            lines: LIFE_LESSON_LINES["lf-tech-and-academic"],
+            summary:
+              "テックとアカデミックでは知識に求めるものが異なり、どちらか一方の知識でもう一方を代替できるわけではないことと、今使える知識とまだ使い道の分からない知識の両方に触れることを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "テックとアカデミック",
+          },
+          {
+            id: "lf-study-balance",
+            lines: LIFE_LESSON_LINES["lf-study-balance"],
+            summary:
+              "両立はすべての活動に同じだけの力を注ぐことではなく、自分が何を大切にし、何を一時的に手放しているのかを理解しながら時間を使うことでもあることを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "学業と技術活動の両立",
+          },
+          {
+            id: "lf-earning-credits",
+            lines: LIFE_LESSON_LINES["lf-earning-credits"],
+            summary:
+              "制度の妥当性とその中で自分が行う判断は別の問題であり、制度を理解してその中で自分の自由を確保することにも価値があることを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "単位を取るということ",
+          },
+          {
+            id: "lf-use-school",
+            lines: LIFE_LESSON_LINES["lf-use-school"],
+            summary:
+              "教員や設備、異なる専門性を持つ学生など、学校には自分では用意することが難しい環境があり、そこで自由に興味を広げられることを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "学校という環境を活用する",
+          },
           {
             id: "lf-outside-major",
             summary:
@@ -397,13 +412,34 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "lf-campus-path",
         lines: LIFE_LESSON_LINES["lf-campus-path"],
-        summary: `「進路の選択」について、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
+        summary: `進路を選ぶことはある程度の不確実性を引き受けることであり、正しい人生を選び取ることではなく、これから自分が生きていく環境を選ぶことであることを、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
         timing: "いつでも",
         title: "進路の選択",
         under: [
-          pendingLesson("lf-going-on", "進学するということ"),
-          pendingLesson("lf-research-vs-dev", "研究と開発の違い"),
-          pendingLesson("lf-degree-vs-ability", "学歴と能力は異なる"),
+          {
+            id: "lf-going-on",
+            lines: LIFE_LESSON_LINES["lf-going-on"],
+            summary:
+              "進学には機会費用があり、大学院へ行ったという事実ではなく、そこで過ごす数年間を自分がどのような時間にしたいのかが重要であることを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "進学するということ",
+          },
+          {
+            id: "lf-research-vs-dev",
+            lines: LIFE_LESSON_LINES["lf-research-vs-dev"],
+            summary:
+              "動くものを作ることと新しい知識を生み出すことは異なり、技術を使って何をすることが好きなのかによって自分に合った環境が異なることを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "研究と開発の違い",
+          },
+          {
+            id: "lf-degree-vs-ability",
+            lines: LIFE_LESSON_LINES["lf-degree-vs-ability"],
+            summary:
+              "学歴はその人が歩んできた道の一部を示すものであり、ある領域で得られた評価を他の領域にまで無条件に適用しないことを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "学歴と能力は異なる",
+          },
           {
             id: "lf-look-into-labs",
             summary:
@@ -423,17 +459,42 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "lf-campus-friends",
         lines: LIFE_LESSON_LINES["lf-campus-friends"],
-        summary: `「友人と居場所」について、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
+        summary: `人との関係には必ずしも成長や刺激が求められるわけではなく、居場所とは自分が自分であることを許容できる場所でもあることを、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
         timing: "いつでも",
         title: "友人と居場所",
         under: [
-          pendingLesson("lf-friendships", "友人との関わり方"),
-          pendingLesson("lf-hard-to-talk", "コミュニケーションが苦手なとき"),
-          pendingLesson("lf-clubs", "サークルとの向き合い方"),
-          pendingLesson(
-            "lf-drinks-and-meals",
-            "飲みニケーションと飯コミュニケーション"
-          ),
+          {
+            id: "lf-friendships",
+            lines: LIFE_LESSON_LINES["lf-friendships"],
+            summary:
+              "友人の価値を自分に提供してくれる利益によって決めなくてよく、一緒にいて楽しいという理由はそれだけで十分であることを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "友人との関わり方",
+          },
+          {
+            id: "lf-hard-to-talk",
+            lines: LIFE_LESSON_LINES["lf-hard-to-talk"],
+            summary:
+              "社交的であることとコミュニケーションができることは異なり、自分が望む関係を、苦手であるという理由だけで諦めずに済むための選択肢を、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "コミュニケーションが苦手なとき",
+          },
+          {
+            id: "lf-clubs",
+            lines: LIFE_LESSON_LINES["lf-clubs"],
+            summary:
+              "サークルには個人では得にくい経験があり、何者でもない自分が誰かと時間を過ごせる場所でもあることを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "サークルとの向き合い方",
+          },
+          {
+            id: "lf-drinks-and-meals",
+            lines: LIFE_LESSON_LINES["lf-drinks-and-meals"],
+            summary:
+              "食事を共にすることの価値は、お酒によって人間関係を作ることではなく、互いの能力や役割から離れ、一人の人間として時間を共有できることにあることを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "飲みニケーションと飯コミュニケーション",
+          },
           {
             id: "lf-non-tech-friends",
             summary:
@@ -460,13 +521,34 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "lf-campus-time",
         lines: LIFE_LESSON_LINES["lf-campus-time"],
-        summary: `「学生という時間」について、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
+        summary: `学生という時間が貴重であることを意識しすぎると焦りが生まれ、学生生活は将来のために使い切らなければならない資源ではないことを、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
         timing: "いつでも",
         title: "学生という時間",
         under: [
-          pendingLesson("lf-geek-and-youth", "ギークであれ、青春を楽しめ"),
-          pendingLesson("lf-not-someone-yet", "何者かになろうとしすぎない"),
-          pendingLesson("lf-aimless-value", "目的のない時間の価値"),
+          {
+            id: "lf-geek-and-youth",
+            lines: LIFE_LESSON_LINES["lf-geek-and-youth"],
+            summary:
+              "ギークであることと青春を楽しむことは両立し、技術に夢中になることも人と過ごすことも同じ人生の中にあってよいことを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "ギークであれ、青春を楽しめ",
+          },
+          {
+            id: "lf-not-someone-yet",
+            lines: LIFE_LESSON_LINES["lf-not-someone-yet"],
+            summary:
+              "何かを成し遂げたいという気持ちと、成し遂げなければ自分には価値がないという気持ちは異なり、まだ何者でもない自分を否定しながら生きる必要はないことを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "何者かになろうとしすぎない",
+          },
+          {
+            id: "lf-aimless-value",
+            lines: LIFE_LESSON_LINES["lf-aimless-value"],
+            summary:
+              "すべての活動について別の目的への貢献によって価値を説明する必要はなく、時間はそれ自体が人生を構成しているものでもあることを、案内役と話しながら知る。",
+            timing: "いつでも",
+            title: "目的のない時間の価値",
+          },
           {
             id: "lf-aimless-time",
             summary:
