@@ -890,7 +890,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-learning",
     lines: AI_LESSON_LINES["ai-learning"],
-    summary: `「AIを用いた学習」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `AIを利用することの是非ではなく、自分がその活動を通じて何を得ようとしているのかが重要であることと、AIはこれまで学べなかったものを学び、持てなかった興味を持つための道具でもあることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "AIを用いた学習",
     under: [
@@ -898,7 +898,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-answer-vs-understanding",
         lines: AI_LESSON_LINES["ai-answer-vs-understanding"],
         summary:
-          "「答えを得ることと理解すること」について、案内役と話しながら知る。",
+          "説明を読んで納得したことと理解していることは異なり、理解していることの価値は、まだ答えを持っていない問題に対しても自分で考えられることにあることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "答えを得ることと理解すること",
       },
@@ -906,7 +906,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-keeping-growth",
         lines: AI_LESSON_LINES["ai-keeping-growth"],
         summary:
-          "「能力獲得の機会を失わない」について、案内役と話しながら知る。",
+          "簡単な仕事が代替されても、それを通じて得ていた能力まで不要になったとは限らず、何を効率化し何を自分の経験として残すのかを考えることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "能力獲得の機会を失わない",
       },
