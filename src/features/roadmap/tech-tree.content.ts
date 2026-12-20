@@ -16,7 +16,7 @@ export const TECH_DRIVERS = {
     category: "ability",
     id: "tech-ai",
     mode: { kind: "dialog", lines: AI_LESSON_LINES["tech-ai"] },
-    summary: `「AIの扱い方」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `目的駆動、手段駆動、探索駆動を横断する領域として、AIという外部の知能をどのように扱うのかを考えることと、この領域の目的はAIを使いこなすこと自体ではなく、自分が選択できる学び方やものづくりのあり方を広げることであることを、案内役と話しながら知る。${OPENS_BELOW}`,
     tier: 2,
     timing: "いつでも",
     title: "AIの扱い方",

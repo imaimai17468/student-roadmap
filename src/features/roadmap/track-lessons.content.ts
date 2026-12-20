@@ -7,14 +7,6 @@ export const TRACK_INTRO_NAME = "はじめに";
 export const OPENS_BELOW =
   "話し終えて「完了」を押すと、この下の項目にどれからでも着手できるようになる。";
 
-/**
- * What a lesson whose text the owner has not written yet shows, one bubble.
- * Every lesson still holding it names it, so a search for it lists them.
- */
-export const LESSON_PENDING_LINES = [
-  "文章は準備中です。",
-] satisfies LessonLines;
-
 /** What the guide says in the lesson that opens each track, one bubble per line. */
 export const TRACK_LESSON_LINES = {
   career: [
