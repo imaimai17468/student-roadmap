@@ -295,6 +295,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         title: "完了条件を定義する",
       },
       {
+        id: "ai-adr",
+        lines: AI_LESSON_LINES["ai-adr"],
+        summary:
+          "ADRに価値があるのは採用された技術だけを見ても分からない情報が残されているからであり、何を記録し何を記録しないのかを判断し、未来の意思決定に必要となる過去の知識を残すことを、案内役と話しながら知る。",
+        timing: "AI に作業を頼み始めたら",
+        title: "ADRは何を残すためのものか",
+      },
+      {
         id: "ai-prompt",
         summary:
           "同じ頼みごとを、書き方を変えて何通りか AI に渡してみる。前提や答えの形を書き添えると、返ってくる答えがどう変わるのかを比べる。",
