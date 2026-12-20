@@ -68,7 +68,7 @@ export const TIERS = TierSchema.literals;
  * hub a hair off the centre, and each tier past it one ring's step further
  * out than the first ring.
  */
-export const ringRadiusOf = (tier: Tier): number => {
+const ringRadiusOf = (tier: Tier): number => {
   if (tier === 0) {
     return Number.EPSILON;
   }
