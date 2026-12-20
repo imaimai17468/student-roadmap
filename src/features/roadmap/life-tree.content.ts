@@ -643,6 +643,47 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
     ],
   },
   {
+    id: "lf-changing-choice",
+    lines: LIFE_LESSON_LINES["lf-changing-choice"],
+    summary: `選択はその時点の知識や経験、価値観をもとに行うものであり、過去の自分が選んだから続けるのではなく、現在の自分もその選択を支持できるかどうかが大切であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "選択を変えるということ",
+    under: [
+      {
+        id: "lf-losing-interest",
+        lines: LIFE_LESSON_LINES["lf-losing-interest"],
+        summary:
+          "好きだったものを好きでなくなるのは必ずしも向上心を失ったということではなく、かつてそれを好きだった自分まで否定する必要はないことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "好きだったものを好きでなくなる",
+      },
+      {
+        id: "lf-not-suited",
+        lines: LIFE_LESSON_LINES["lf-not-suited"],
+        summary:
+          "自分が何に向いていないのかを慎重に考えることと、適性は人生を決める判決ではなく人生を選択するための情報の一つであることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "向いていないという感覚",
+      },
+      {
+        id: "lf-letting-go-effort",
+        lines: LIFE_LESSON_LINES["lf-letting-go-effort"],
+        summary:
+          "過去に費やした時間それ自体と、その時間によって現在持っている能力を区別して考えることと、回収されない努力があってもおかしくないことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "これまでの努力を手放す",
+      },
+      {
+        id: "lf-not-becoming-engineer",
+        lines: LIFE_LESSON_LINES["lf-not-becoming-engineer"],
+        summary:
+          "職業は自分がどのように社会と関わり生活を成立させるのかという選択の一つであり、エンジニアになることは数多くの選択肢の一つであることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "エンジニアにならなくてもいい",
+      },
+    ],
+  },
+  {
     id: "lf-happiness",
     lines: LIFE_LESSON_LINES["lf-happiness"],
     summary: `未来について不安を感じることとその未来が実際に訪れることは異なること、期待値を調整すること、平和であることも幸福の一つであることを、案内役と話しながら知る。${REFLECTS_BELOW}`,
