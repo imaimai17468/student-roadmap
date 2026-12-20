@@ -699,7 +699,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-process",
     lines: AI_LESSON_LINES["ai-process"],
-    summary: `「AI時代の開発プロセス」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `不要になった作業を取り除くことと、その作業が担っていた役割を取り除くことは異なり、これまでのプロセスが何を守っていたのかを理解して、その価値を現在の技術や費用の構造に合わせて実現し直すことを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "人とコードを共有したら",
     title: "AI時代の開発プロセス",
     under: [
@@ -720,7 +720,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-risk-based-review",
         lines: AI_LESSON_LINES["ai-risk-based-review"],
-        summary: "「リスクベースのレビュー」について、案内役と話しながら知る。",
+        summary:
+          "変更によって生じるリスクに応じてレビューや検証の深さを変え、人間によるレビューを本当に人間の判断が必要な場所に集中させることを、案内役と話しながら知る。",
         timing: "人とコードを共有したら",
         title: "リスクベースのレビュー",
       },
@@ -728,7 +729,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-human-bottleneck",
         lines: AI_LESSON_LINES["ai-human-bottleneck"],
         summary:
-          "「人間をボトルネックにしない」について、案内役と話しながら知る。",
+          "人間が行っていた判断の一部を継続的に利用できる仕組みへ変換することと、人間の関与ではなく、人間が判断する必要のないことまで人間の判断に支えられていることが問題であることを、案内役と話しながら知る。",
         timing: "コーディングエージェントに慣れたら",
         title: "人間をボトルネックにしない",
       },
@@ -764,7 +765,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-incident-feedback",
         lines: AI_LESSON_LINES["ai-incident-feedback"],
         summary:
-          "「インシデントを開発基盤に還元する」について、案内役と話しながら知る。",
+          "なぜ誤りを検出できなかったのかを考え、インシデントから得た知識を開発基盤へ還元し、失敗を次の仕事に活かせる環境を作ることを、案内役と話しながら知る。",
         timing: "公開したものがあれば",
         title: "インシデントを開発基盤に還元する",
       },
