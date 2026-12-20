@@ -662,6 +662,33 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open インフラ・クラウド over Linux, シェルスクリプト and ten lessons, each over the steps under it, with ロールバック and 最小権限 also under 「AIの扱い方」, when the track is listed", () => {
+    expect({
+      lessons: below("tm-infra").map(labelOf),
+      shared: ["ai-rollback", "ai-least-privilege"].map(
+        (id) => EDGES.filter((edge) => edge.to === id).length
+      ),
+      sizes: below("tm-infra").map((id) => below(id).length),
+    }).toStrictEqual({
+      lessons: [
+        "Linux progress",
+        "シェルスクリプト progress",
+        "ネットワーク dialog",
+        "仮想化・コンテナ dialog",
+        "クラウドサービス dialog",
+        "クラウドの構成要素 dialog",
+        "ホスティング・BaaS dialog",
+        "CI/CD dialog",
+        "Infrastructure as Code dialog",
+        "オブザーバビリティ dialog",
+        "クラウドセキュリティ dialog",
+        "SRE dialog",
+      ],
+      shared: [2, 2],
+      sizes: [0, 0, 10, 7, 9, 10, 8, 8, 7, 8, 8, 9],
+    });
+  });
+
   it("should open ソフトウェア設計, フロントエンドアーキテクチャ and バックエンドアーキテクチャ as lessons over their own lessons and steps, when the track is listed", () => {
     expect({
       backend: below("tm-be-architecture").map(labelOf),
