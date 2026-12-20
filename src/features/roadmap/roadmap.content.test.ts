@@ -765,6 +765,56 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open Web標準 and Webアクセシビリティ under フロントエンド and アクセシビリティとインクルーシブデザイン under UI/UX as lessons over their lessons and steps, when the track is listed", () => {
+    expect({
+      a11y: below("tm-fe-a11y").map(labelOf),
+      standards: below("tm-fe-web-standards").map(labelOf),
+      ux: below("tm-ux-a11y").map(labelOf),
+    }).toStrictEqual({
+      a11y: [
+        "WCAGと適合性 dialog",
+        "セマンティクスとWAI-ARIA dialog",
+        "アクセシビリティツリー dialog",
+        "アクセシビリティの検証 dialog",
+        "アクセシビリティを構造で担保する dialog",
+        "W3C WAI progress",
+        "WCAG 2.2 progress",
+        "WCAG 3 progress",
+        "JIS X 8341-3 progress",
+        "WAI-ARIA progress",
+        "ARIA Authoring Practices Guide progress",
+        "Accessibility API Mappings progress",
+        "ATAG・UAAG progress",
+        "Accessible Name progress",
+        "キーボード操作・フォーカス管理 progress",
+        "スクリーンリーダー progress",
+        "コントラスト・色覚特性 progress",
+        "リフロー・文字サイズ progress",
+        "モーション・ユーザー設定 progress",
+        "フォーム・エラーメッセージ progress",
+        "axe-core progress",
+        "Lighthouse progress",
+        "アクセシビリティ試験 progress",
+      ],
+      standards: [
+        "W3C progress",
+        "WHATWG progress",
+        "Ecma International・TC39 progress",
+        "IETF・RFC progress",
+        "HTML Living Standard progress",
+        "CSS Specifications progress",
+        "DOM Standard progress",
+        "Web Platform Tests progress",
+        "Baseline・ブラウザ互換性 progress",
+      ],
+      ux: [
+        "ユニバーサルデザイン progress",
+        "インクルーシブデザイン progress",
+        "当事者参加・ユーザビリティ評価 progress",
+      ],
+    });
+  });
+
   it("should open モバイル・デスクトップ over iOS, Android, cross-platform, desktop, device and distribution lessons, each over the steps under it, when the track is listed", () => {
     expect({
       fields: below("tm-mobile").map(labelOf),
@@ -874,13 +924,13 @@ describe("the roadmap content", () => {
         "UIデザイン dialog",
         "UXデザイン progress",
         "情報設計 progress",
-        "アクセシビリティ progress",
-        "Webアクセシビリティ progress",
+        "アクセシビリティとインクルーシブデザイン dialog",
+        "Webアクセシビリティ dialog",
         "インタラクションデザイン progress",
         "ユーザーリサーチ・評価 dialog",
         "デザインシステム dialog",
       ],
-      sizes: [3, 0, 0, 0, 0, 0, 3, 3],
+      sizes: [3, 0, 0, 3, 23, 0, 3, 3],
     });
   });
 

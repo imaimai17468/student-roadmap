@@ -233,11 +233,251 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         ],
       },
       {
+        id: "tm-fe-web-standards",
+        lines: TECH_LESSON_LINES["tm-fe-web-standards"],
+        summary: `Web 標準が複数の団体によって策定されていることと、仕様に書かれていること、実装されていること、利用者の環境で使えることがそれぞれ異なることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "HTML を書いたら",
+        title: "Web標準",
+        under: [
+          {
+            id: "tm-fe-w3c",
+            summary:
+              "Web の多くの仕様を策定している W3C の活動と、仕様が勧告に至るまでの段階を調べる。",
+            timing: "HTML を書いたら",
+            title: "W3C",
+          },
+          {
+            id: "tm-fe-whatwg",
+            summary:
+              "HTML や DOM などの仕様を Living Standard として更新し続けている WHATWG の進め方を調べる。",
+            timing: "HTML を書いたら",
+            title: "WHATWG",
+          },
+          {
+            id: "tm-fe-tc39",
+            summary:
+              "JavaScript の仕様 ECMAScript を策定する Ecma International の TC39 と、提案が採用されるまでの段階を調べる。",
+            timing: "HTML を書いたら",
+            title: "Ecma International・TC39",
+          },
+          {
+            id: "tm-fe-ietf",
+            summary:
+              "HTTP など通信の仕様を RFC として定める IETF の活動を調べ、RFC を一つ読んでみる。",
+            timing: "HTML を書いたら",
+            title: "IETF・RFC",
+          },
+          {
+            id: "tm-fe-html-ls",
+            summary:
+              "HTML Living Standard で、普段使っている要素の定義を一つ読んでみる。",
+            timing: "HTML を書いたら",
+            title: "HTML Living Standard",
+          },
+          {
+            id: "tm-fe-css-specs",
+            summary:
+              "CSS の仕様が多くのモジュールに分かれていることと、それぞれの策定段階を調べる。",
+            timing: "HTML を書いたら",
+            title: "CSS Specifications",
+          },
+          {
+            id: "tm-fe-dom-standard",
+            summary:
+              "DOM Standard で、要素やイベントの扱いがどう定義されているかを読んでみる。",
+            timing: "HTML を書いたら",
+            title: "DOM Standard",
+          },
+          {
+            id: "tm-fe-wpt",
+            summary:
+              "ブラウザ間の相互運用性を確かめる Web Platform Tests で、ある機能のテスト結果を見てみる。",
+            timing: "HTML を書いたら",
+            title: "Web Platform Tests",
+          },
+          {
+            id: "tm-fe-baseline",
+            summary:
+              "Baseline で、使いたい機能がどのブラウザで使えるようになっているかを確かめる。仕様にあることと、利用者の環境で使えることの違いを知る。",
+            timing: "HTML を書いたら",
+            title: "Baseline・ブラウザ互換性",
+          },
+        ],
+      },
+      {
         id: "tm-fe-a11y",
-        summary:
-          "キーボードだけで操作したり、読み上げで聞いたりしても使える画面にする方法を学ぶ。自分の作った画面を実際にその方法で試してみる。",
+        lines: TECH_LESSON_LINES["tm-fe-a11y"],
+        summary: `機能が存在することと利用できることは異なり、アクセシビリティは善意ではなくソフトウェアの価値を届けるための品質の一つであることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "Webアクセシビリティ",
+        under: [
+          {
+            id: "tm-fe-a11y-wcag",
+            lines: TECH_LESSON_LINES["tm-fe-a11y-wcag"],
+            summary:
+              "WCAG が判断のための達成基準を提供することと、規格への適合と利用者が目的を達成できることは同じではないことを、案内役と話しながら知る。",
+            timing: "画面を作れるようになったら",
+            title: "WCAGと適合性",
+          },
+          {
+            id: "tm-fe-a11y-semantics",
+            lines: TECH_LESSON_LINES["tm-fe-a11y-semantics"],
+            summary:
+              "見た目としてボタンに見えるものとボタンとして機能するものは異なり、ARIA で伝えた役割に対応する振る舞いは開発者が実現する必要があることを、案内役と話しながら知る。",
+            timing: "画面を作れるようになったら",
+            title: "セマンティクスとWAI-ARIA",
+          },
+          {
+            id: "tm-fe-a11y-tree",
+            lines: TECH_LESSON_LINES["tm-fe-a11y-tree"],
+            summary:
+              "ブラウザが支援技術のために意味や構造を変換したアクセシビリティツリーと、それが想定どおりに見えることと実際に操作できることは同じではないことを、案内役と話しながら知る。",
+            timing: "画面を作れるようになったら",
+            title: "アクセシビリティツリー",
+          },
+          {
+            id: "tm-fe-a11y-testing",
+            lines: TECH_LESSON_LINES["tm-fe-a11y-testing"],
+            summary:
+              "自動検査で問題が検出されなかったことはすべての問題がないことを意味せず、何を確認できていないのかを把握して改善につなげることを、案内役と話しながら知る。",
+            timing: "画面を作れるようになったら",
+            title: "アクセシビリティの検証",
+          },
+          {
+            id: "tm-fe-a11y-structure",
+            lines: TECH_LESSON_LINES["tm-fe-a11y-structure"],
+            summary:
+              "アクセシビリティを個人の規律だけに依存させず、コンポーネントや Lint、CI などの仕組みで望ましい実装を選びやすくすることと、その境界を、案内役と話しながら知る。",
+            timing: "画面を作れるようになったら",
+            title: "アクセシビリティを構造で担保する",
+          },
+          {
+            id: "tm-fe-wai",
+            summary:
+              "W3C WAI の資料で、アクセシビリティに関する規格やガイドラインの全体像を知る。",
+            timing: "いつでも",
+            title: "W3C WAI",
+          },
+          {
+            id: "tm-fe-wcag22",
+            summary:
+              "WCAG 2.2 の達成基準を一つ選び、Understanding 文書で目的と例を読んでみる。",
+            timing: "画面を作れるようになったら",
+            title: "WCAG 2.2",
+          },
+          {
+            id: "tm-fe-wcag3",
+            summary:
+              "策定中の WCAG 3 の紹介を読み、WCAG 2 と何が変わろうとしているのかを知る。現行の規格として扱わない。",
+            timing: "画面を作れるようになったら",
+            title: "WCAG 3",
+          },
+          {
+            id: "tm-fe-jis-x8341",
+            summary:
+              "日本の規格 JIS X 8341-3 と WCAG の版の対応関係を、WAIC などの公式情報で確かめる。",
+            timing: "画面を作れるようになったら",
+            title: "JIS X 8341-3",
+          },
+          {
+            id: "tm-fe-wai-aria",
+            summary:
+              "WAI-ARIA の仕様で、ロールや状態、プロパティがどう定義されているかを読んでみる。",
+            timing: "画面を作れるようになったら",
+            title: "WAI-ARIA",
+          },
+          {
+            id: "tm-fe-apg",
+            summary:
+              "ARIA Authoring Practices Guide で、タブやダイアログなどの部品の実装パターンとキーボード操作を確かめる。",
+            timing: "画面を作れるようになったら",
+            title: "ARIA Authoring Practices Guide",
+          },
+          {
+            id: "tm-fe-aam",
+            summary:
+              "HTML の要素がアクセシビリティ API の何に対応するのかを、Accessibility API Mappings で調べる。",
+            timing: "画面を作れるようになったら",
+            title: "Accessibility API Mappings",
+          },
+          {
+            id: "tm-fe-atag-uaag",
+            summary:
+              "作成ツールのための ATAG と、ブラウザなどのための UAAG が何を対象にしているのかを知る。",
+            timing: "画面を作れるようになったら",
+            title: "ATAG・UAAG",
+          },
+          {
+            id: "tm-fe-accname",
+            summary:
+              "要素のアクセシブルな名前がどう計算されるのかを学び、アイコンだけのボタンに名前が付いているかを確かめる。",
+            timing: "画面を作れるようになったら",
+            title: "Accessible Name",
+          },
+          {
+            id: "tm-fe-keyboard-focus",
+            summary:
+              "キーボードだけで自分の画面を操作し、フォーカスの順序や見え方、モーダルの中へのフォーカスの閉じ込めを確かめる。",
+            timing: "画面を作れるようになったら",
+            title: "キーボード操作・フォーカス管理",
+          },
+          {
+            id: "tm-fe-screen-reader",
+            summary:
+              "OS に入っているスクリーンリーダーで、自分の画面を読み上げて操作してみる。",
+            timing: "画面を作れるようになったら",
+            title: "スクリーンリーダー",
+          },
+          {
+            id: "tm-fe-contrast",
+            summary:
+              "文字と背景のコントラスト比を測り、色だけで情報を区別している所がないかを確かめる。",
+            timing: "画面を作れるようになったら",
+            title: "コントラスト・色覚特性",
+          },
+          {
+            id: "tm-fe-reflow",
+            summary:
+              "画面を拡大したり文字サイズを大きくしたりして、内容が欠けたり横に溢れたりしないかを確かめる。",
+            timing: "画面を作れるようになったら",
+            title: "リフロー・文字サイズ",
+          },
+          {
+            id: "tm-fe-motion-prefs",
+            summary:
+              "動きを減らす設定などの利用者の設定を読み取り、アニメーションを控えるようにしてみる。",
+            timing: "画面を作れるようになったら",
+            title: "モーション・ユーザー設定",
+          },
+          {
+            id: "tm-fe-forms-errors",
+            summary:
+              "フォームの入力欄に名前と説明を付け、エラーをどこに何が起きたのか分かる形で伝えてみる。",
+            timing: "画面を作れるようになったら",
+            title: "フォーム・エラーメッセージ",
+          },
+          {
+            id: "tm-fe-axe",
+            summary:
+              "axe-core で、自分の画面を自動検査してみる。検出されたものと、検査できないものを分けて考える。",
+            timing: "画面を作れるようになったら",
+            title: "axe-core",
+          },
+          {
+            id: "tm-fe-lighthouse",
+            summary:
+              "Lighthouse のアクセシビリティ監査を実行し、点数ではなく個々の指摘の内容を読む。",
+            timing: "画面を作れるようになったら",
+            title: "Lighthouse",
+          },
+          {
+            id: "tm-fe-a11y-audit",
+            summary:
+              "WAI の評価方法などを参考に、自分の画面のアクセシビリティを手順に沿って試験してみる。",
+            timing: "画面を作れるようになったら",
+            title: "アクセシビリティ試験",
+          },
+        ],
       },
       {
         id: "tm-fe-perf",
@@ -430,10 +670,33 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-ux-a11y",
-        summary:
-          "目や耳、手の動きなどの条件が人によって違っても、同じように使えるように作る考え方を学ぶ。文字を大きくしたり、画面を白黒にして色だけで区別している所がないかを見たり、マウスを使わずに操作したりして、自分の作ったものを使ってみる。",
+        lines: TECH_LESSON_LINES["tm-ux-a11y"],
+        summary: `利用できるかどうかは人の特性だけでなく環境や設計との関係で決まることと、誰を利用者として想定し誰が意思決定に参加できているのかを問い直すことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
-        title: "アクセシビリティ",
+        title: "アクセシビリティとインクルーシブデザイン",
+        under: [
+          {
+            id: "tm-ux-universal",
+            summary:
+              "年齢や能力、状況にかかわらず使いやすいことを目指すユニバーサルデザインの原則を学ぶ。",
+            timing: "いつでも",
+            title: "ユニバーサルデザイン",
+          },
+          {
+            id: "tm-ux-inclusive",
+            summary:
+              "これまで想定されてこなかった人を設計の過程に含めるインクルーシブデザインの考え方を学ぶ。自分の設計の前提になっている利用者像を書き出してみる。",
+            timing: "いつでも",
+            title: "インクルーシブデザイン",
+          },
+          {
+            id: "tm-ux-participatory",
+            summary:
+              "当事者に設計や評価へ参加してもらい、ユーザビリティを評価する方法を学ぶ。",
+            timing: "いつでも",
+            title: "当事者参加・ユーザビリティ評価",
+          },
+        ],
       },
       { also: "tm-fe-a11y" },
       {
