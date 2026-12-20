@@ -78,7 +78,6 @@ export const EDGES: readonly RoadmapEdge[] = withSharedEdges([
   { from: "start", kind: "next", to: "collaboration-intro" },
   { from: "start", kind: "next", to: "intellect-intro" },
   { from: "start", kind: "next", to: "life-intro" },
-  // 能力形成・技術を学ぶ: a driver leads to each of its items at once, with no
   // 能力形成・技術を学ぶ
   ...TECH_EDGES,
   // 社会接続・キャリア・社会理解
