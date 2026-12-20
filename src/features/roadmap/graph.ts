@@ -65,8 +65,8 @@ export const TIERS = TierSchema.literals;
 
 /**
  * The least distance a node of `tier` sits from the hub, in graph units: the
- * hub a hair off the centre, and each tier past it one ring's step further
- * out than the first ring.
+ * hub a hair off the centre, the first tier on the first ring, and each tier
+ * after it one ring's step beyond the tier inside it.
  */
 const ringRadiusOf = (tier: Tier): number => {
   if (tier === 0) {
