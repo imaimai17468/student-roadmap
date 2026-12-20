@@ -890,6 +890,32 @@ describe("the roadmap content", () => {
     ]);
   });
 
+  it("should open コンピュータサイエンス over its algorithm and theory lessons and its fields, when the track is listed", () => {
+    expect({
+      fields: below("tm-cs").map(labelOf),
+      sizes: below("tm-cs").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "アルゴリズム・データ構造 dialog",
+        "計算の原理 dialog",
+        "コンピュータアーキテクチャ progress",
+        "オペレーティングシステム progress",
+        "コンピュータネットワーク progress",
+        "プログラミング言語理論 progress",
+        "コンパイラ・インタプリタ progress",
+        "型理論 progress",
+        "情報理論 progress",
+        "暗号理論 progress",
+        "並行・並列計算 progress",
+        "形式手法・形式検証 progress",
+        "データベース理論 progress",
+        "分散計算 progress",
+        "人間とコンピュータの相互作用（HCI） progress",
+      ],
+      sizes: [2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    });
+  });
+
   it("should lead from フロントエンド to UIライブラリ・フレームワーク, Webアプリケーションフレームワーク and HTML・ハイパーメディア中心の開発, each a lesson over the tools under it, when the track is listed", () => {
     expect({
       hypermedia: below("tm-fe-hypermedia").map(labelOf),
