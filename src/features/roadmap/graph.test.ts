@@ -1721,7 +1721,7 @@ describe("layoutGraph's comb blocks", () => {
 });
 
 describe("layoutGraph's category names", () => {
-  it("should set each category's name, with the clearance round it, inside its own sector and clear of every box, every line, the hub's ring and the other names when the real roadmap is laid out", () => {
+  it("should set each category's name, with the clearance round it, wholly inside its own sector or wholly outside every sector, and clear of every box, every line, the hub's ring and the other names when the real roadmap is laid out", () => {
     const layout = REAL_LAYOUT;
     expect(
       layout.sectors.flatMap((sector) => {
@@ -1731,10 +1731,15 @@ describe("layoutGraph's category names", () => {
           Math.max(Math.abs(at.x) - size.width / 2, 0),
           Math.max(Math.abs(at.y) - size.height / 2, 0)
         );
+        const corners = cornersOf(at, size);
+        const isInside = corners.every((corner) => holds(sector, corner));
+        const isOutside = corners.every((corner) =>
+          layout.sectors.every((other) => !holds(other, corner))
+        );
         return [
-          ...cornersOf(at, size)
-            .filter((corner) => !holds(sector, corner))
-            .map(() => `${sector.category} outside its sector`),
+          ...[isInside || isOutside]
+            .filter((isWhole) => !isWhole)
+            .map(() => `${sector.category} across a sector's edge`),
           ...layout.nodes
             .filter((placed) => boxesMeet(at, size, placed, NODE_SIZE))
             .map(({ key }) => `${sector.category} on ${key}`),

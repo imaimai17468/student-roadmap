@@ -49,22 +49,25 @@ export const SECTOR_RADII = { beyondOutermost: 120, inner: 160 };
  * each sector allows, from `smallest` to `largest` graph units, every name at
  * the size of the tightest of those spots, and never larger on screen than
  * `screenSize` CSS pixels, which holds it inside its spot once the view is
- * zoomed in. The name is set at `largest` and scaled down to its size.
- * `letterSpacing` is the space added after each character as a
- * share of the size. `clearance` is the room, in graph units, kept between
- * the name and a box, a line, the hub's ring and the edge of its sector. The
+ * zoomed in. Both ends of that range are raised, where it is larger, to the
+ * size that draws the name `readableSize` CSS pixels tall when the sectors
+ * fill `SMALLEST_SCREEN`. The name is set at `largest` and scaled to its
+ * size. `letterSpacing` is the space added after each character as a share
+ * of the size. `clearance` is the room, in graph units, kept between the
+ * name and a box, a line, the hub's ring and the edge of its sector. The
  * name is tried on `rings` rings `ringStep` graph units apart out from the
  * hub, at `sides` spots on each, `sideShare` of its sector's angle apart, and
  * where a line or the sector's edge limits its room at a spot, the room is
- * found by halving the range of sizes `sizeHalvings` times. Where no
- * spot holds even `smallest`, it sits `offset` graph units beyond the
- * sector's outer edge.
+ * found by halving the range of sizes `sizeHalvings` times. Where no spot
+ * holds the least size of that range, it sits `offset` graph units beyond
+ * the sector's outer edge.
  */
 export const CATEGORY_LABEL = {
   clearance: 32,
   largest: 480,
   letterSpacing: 0.04,
   offset: 28,
+  readableSize: 8,
   ringStep: 40,
   rings: 120,
   screenSize: 24,
@@ -73,6 +76,9 @@ export const CATEGORY_LABEL = {
   sizeHalvings: 7,
   smallest: 160,
 };
+
+/** The smallest screen, in CSS pixels, the whole map is meant to be read on. */
+export const SMALLEST_SCREEN = { height: 844, width: 390 };
 
 /** How many steps along a sector's outer arc the map's bounds are measured at. */
 export const ARC_SAMPLES = 24;

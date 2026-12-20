@@ -94,6 +94,12 @@ const lineOf = (
   to,
 });
 
+/** Places the names with no least size of their own beyond `smallest`. */
+const placeAnySize = (
+  sectors: readonly SectorToLabel[],
+  obstacles: Parameters<typeof placeCategoryLabels>[1]
+): PlacedLabels => placeCategoryLabels(sectors, obstacles, 0);
+
 describe(placeCategoryLabels, () => {
   it.each([
     { at: { x: 1320, y: 0 }, sector: rightward, where: "on the right" },
@@ -103,7 +109,7 @@ describe(placeCategoryLabels, () => {
     ({ at, sector }) => {
       // The clear box of a four-character name at 480 is 2061 wide and 544
       // tall, so it keeps out of the sector's quarter angle from 1303 out.
-      expect(placed(placeCategoryLabels([sector], nothing))).toStrictEqual({
+      expect(placed(placeAnySize([sector], nothing))).toStrictEqual({
         at: [at],
         size: CATEGORY_LABEL.largest,
       });
@@ -115,7 +121,7 @@ describe(placeCategoryLabels, () => {
     // ring at (680 - 160 - 32) * 2 / 4.16, before the column 1300 out.
     expect(
       placed(
-        placeCategoryLabels([sectorOf(-Math.PI / 4, Math.PI / 4, 1400)], {
+        placeAnySize([sectorOf(-Math.PI / 4, Math.PI / 4, 1400)], {
           boxes: columnAt(1300, 1410),
           lines: [],
         })
@@ -126,7 +132,7 @@ describe(placeCategoryLabels, () => {
   it("should keep the first of two spots with the same room when a box on the middle angle sends the name to either side", () => {
     expect(
       placed(
-        placeCategoryLabels([rightward], {
+        placeAnySize([rightward], {
           boxes: [{ x: 1320, y: 0 }],
           lines: [],
         })
@@ -139,17 +145,13 @@ describe(placeCategoryLabels, () => {
 
   it("should draw the name as large as the rows of boxes above and below it leave room for when they hold it back", () => {
     expect(
-      placed(
-        placeCategoryLabels([rightward], { boxes: rowsOf(324, 162), lines: [] })
-      )
+      placed(placeAnySize([rightward], { boxes: rowsOf(324, 162), lines: [] }))
     ).toStrictEqual({ at: [{ x: 640, y: 0 }], size: 200 });
   });
 
   it("should take a spot whose room is just the smallest size when no spot has more", () => {
     expect(
-      placed(
-        placeCategoryLabels([rightward], { boxes: rowsOf(284, 142), lines: [] })
-      )
+      placed(placeAnySize([rightward], { boxes: rowsOf(284, 142), lines: [] }))
     ).toStrictEqual({
       at: [{ x: 560, y: 0 }],
       size: CATEGORY_LABEL.smallest,
@@ -158,9 +160,7 @@ describe(placeCategoryLabels, () => {
 
   it("should set the name outside its sector when boxes leave no spot room for even the smallest size", () => {
     expect(
-      placed(
-        placeCategoryLabels([rightward], { boxes: rowsOf(200, 100), lines: [] })
-      )
+      placed(placeAnySize([rightward], { boxes: rowsOf(200, 100), lines: [] }))
     ).toStrictEqual({
       at: [{ x: 3000 + CATEGORY_LABEL.offset + 998, y: 0 }],
       size: CATEGORY_LABEL.largest,
@@ -175,7 +175,7 @@ describe(placeCategoryLabels, () => {
     );
     expect(
       placed(
-        placeCategoryLabels([sectorOf(-Math.PI / 4, Math.PI / 4, outer)], {
+        placeAnySize([sectorOf(-Math.PI / 4, Math.PI / 4, outer)], {
           boxes: rowsOf(324, 162),
           lines: [],
         })
@@ -188,7 +188,7 @@ describe(placeCategoryLabels, () => {
     // which holds a name only up to 176.923 near the hub.
     expect(
       placed(
-        placeCategoryLabels(
+        placeAnySize(
           [
             steppedSectorOf(
               { from: -Math.PI / 4, outer: 3000, to: 0 },
@@ -210,7 +210,7 @@ describe(placeCategoryLabels, () => {
     // 15 degrees above and below the horizontal.
     expect(
       placed(
-        placeCategoryLabels(
+        placeAnySize(
           [
             steppedSectorOf(
               { from: -Math.PI / 4, outer: 1000, to: -Math.PI / 12 },
@@ -226,9 +226,7 @@ describe(placeCategoryLabels, () => {
 
   it("should set the name further out when the sector's angle is too narrow for it near the hub", () => {
     expect(
-      placed(
-        placeCategoryLabels([sectorOf(-Math.PI / 18, Math.PI / 18)], nothing)
-      )
+      placed(placeAnySize([sectorOf(-Math.PI / 18, Math.PI / 18)], nothing))
     ).toStrictEqual({ at: [{ x: 2120, y: 0 }], size: 387.428 });
   });
 
@@ -237,7 +235,7 @@ describe(placeCategoryLabels, () => {
   it("should draw the name as large as a line beyond it leaves room for when the line holds it back", () => {
     expect(
       placed(
-        placeCategoryLabels([sectorOf(-Math.PI / 4, Math.PI / 4, 1400)], {
+        placeAnySize([sectorOf(-Math.PI / 4, Math.PI / 4, 1400)], {
           boxes: [],
           lines: [lineOf({ x: 1100, y: -1400 }, { x: 1100, y: 1400 })],
         })
@@ -248,7 +246,7 @@ describe(placeCategoryLabels, () => {
   it("should set the name far round to the side when a line up the sector's middle holds it away from the middle", () => {
     expect(
       placed(
-        placeCategoryLabels([sectorOf(-Math.PI, 0, 1500)], {
+        placeAnySize([sectorOf(-Math.PI, 0, 1500)], {
           boxes: [],
           lines: [lineOf({ x: 0, y: 0 }, { x: 0, y: -5000 })],
         })
@@ -266,7 +264,7 @@ describe(placeCategoryLabels, () => {
     })).filter(({ x, y }) => y > -300 || Math.abs(x) > 900);
     expect(
       placed(
-        placeCategoryLabels(
+        placeAnySize(
           [sectorOf(-Math.PI / 2 + gap / 2, (3 * Math.PI) / 2 - gap / 2, 1500)],
           { boxes, lines: [] }
         )
@@ -285,7 +283,7 @@ describe(placeCategoryLabels, () => {
     })).filter(({ x, y }) => y > -300 || Math.abs(x) > 900);
     expect(
       placed(
-        placeCategoryLabels(
+        placeAnySize(
           [
             steppedSectorOf(
               { from: -Math.PI / 2 + gap / 2, outer: 1500, to: 0 },
@@ -302,7 +300,7 @@ describe(placeCategoryLabels, () => {
   it("should set the name outside its sector when a line cuts off every spot with room for it", () => {
     expect(
       placed(
-        placeCategoryLabels([sectorOf(-Math.PI / 4, Math.PI / 4, 1000)], {
+        placeAnySize([sectorOf(-Math.PI / 4, Math.PI / 4, 1000)], {
           boxes: [],
           lines: [lineOf({ x: 500, y: -1000 }, { x: 500, y: 1000 })],
         })
@@ -315,18 +313,13 @@ describe(placeCategoryLabels, () => {
 
   it("should set the name near the hub, at the room the hub's ring leaves there, when its track ends too close for the name further out", () => {
     expect(
-      placed(
-        placeCategoryLabels(
-          [sectorOf(-Math.PI / 4, Math.PI / 4, 1000)],
-          nothing
-        )
-      )
+      placed(placeAnySize([sectorOf(-Math.PI / 4, Math.PI / 4, 1000)], nothing))
     ).toStrictEqual({ at: [{ x: 560, y: 0 }], size: 176.923 });
   });
 
   it("should draw every name at the room of the tightest spot and set each at its own spot when the sectors have different room", () => {
     expect(
-      placed(placeCategoryLabels([rightward, leftward(1000)], nothing))
+      placed(placeAnySize([rightward, leftward(1000)], nothing))
     ).toStrictEqual({
       at: [
         { x: 1320, y: 0 },
@@ -336,13 +329,32 @@ describe(placeCategoryLabels, () => {
     });
   });
 
+  it("should set a name outside its sector and draw every name at the room of the others when the whole map's view needs the names larger than that sector holds", () => {
+    // The sector on the left holds the name up to 176.923, short of the 200
+    // the whole map's view needs, so its name is set beyond its outer edge
+    // by the offset and the name's half width at 480.
+    expect(
+      placed(placeCategoryLabels([rightward, leftward(1000)], nothing, 200))
+    ).toStrictEqual({
+      at: [
+        { x: 1320, y: 0 },
+        { x: -(1000 + CATEGORY_LABEL.offset + 998), y: 0 },
+      ],
+      size: CATEGORY_LABEL.largest,
+    });
+  });
+
+  it("should draw the name larger than `CATEGORY_LABEL.largest` when the whole map's view needs it larger and its sector has room for that", () => {
+    expect(
+      placed(placeCategoryLabels([rightward], nothing, 600))
+    ).toStrictEqual({ at: [{ x: 1640, y: 0 }], size: 600 });
+  });
+
   it("should set the name outside its sector, at its largest, when no spot inside holds even the smallest size", () => {
     // The name's half width at 480 is 998, set beyond the outer edge by the
     // offset.
     expect(
-      placed(
-        placeCategoryLabels([sectorOf(-Math.PI / 4, Math.PI / 4, 600)], nothing)
-      )
+      placed(placeAnySize([sectorOf(-Math.PI / 4, Math.PI / 4, 600)], nothing))
     ).toStrictEqual({
       at: [{ x: 600 + CATEGORY_LABEL.offset + 998, y: 0 }],
       size: CATEGORY_LABEL.largest,
@@ -352,7 +364,7 @@ describe(placeCategoryLabels, () => {
   it("should set the name outside its sector at the size the other names share when only its sector has no spot", () => {
     expect(
       placed(
-        placeCategoryLabels(
+        placeAnySize(
           [sectorOf(-Math.PI / 4, Math.PI / 4, 600), leftward(1000)],
           nothing
         )
