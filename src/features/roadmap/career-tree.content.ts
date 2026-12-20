@@ -348,6 +348,39 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
     ],
   },
   {
+    id: "cr-working",
+    lines: CAREER_LESSON_LINES["cr-working"],
+    summary: `企業の中で自分以外の人間の目的を実現するために技術を扱うことと、働くことが自分の人生のどこに位置するのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    timing: "いつでも",
+    title: "働くということ",
+    under: [
+      {
+        id: "cr-work-vs-personal-dev",
+        lines: CAREER_LESSON_LINES["cr-work-vs-personal-dev"],
+        summary:
+          "誰の目的を実現し、誰がその成果に依存し、どのような責任を引き受けているのかという、仕事と個人開発の違いを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "仕事と個人開発は異なる",
+      },
+      {
+        id: "cr-loving-work",
+        lines: CAREER_LESSON_LINES["cr-loving-work"],
+        summary:
+          "好きなことを仕事にすることでその活動との関係がどう変わるのかと、自分がその活動の何を好きなのかを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "好きなことを仕事にするということ",
+      },
+      {
+        id: "cr-being-evaluated",
+        lines: CAREER_LESSON_LINES["cr-being-evaluated"],
+        summary:
+          "企業において評価されるものは技術力そのものだけではないことと、その評価が自分の能力や人間としての価値のすべてを示すものではないことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "企業から評価されるということ",
+      },
+    ],
+  },
+  {
     id: "cr-work-society",
     lines: CAREER_LESSON_LINES["cr-work-society"],
     summary: `アーツ・アンド・クラフツ運動とAIを例に、ものづくりへのこだわりの価値と、それで生活できる人の数を分けて考えることを、案内役と話しながら知る。${OPENS_BELOW}`,

@@ -602,9 +602,9 @@ describe("the roadmap content", () => {
     );
   });
 
-  it("should open the eight groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {
-    expect(groupsBelow("career-intro")).toStrictEqual(
-      asLessonGroups([
+  it("should open the nine groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps or, in 働くということ, over lessons, when the track is listed", () => {
+    expect(groupsBelow("career-intro")).toStrictEqual([
+      ...asLessonGroups([
         [
           "産業・業界理解",
           [
@@ -678,6 +678,16 @@ describe("the roadmap content", () => {
             "キャリア選択を見直す機会を設ける",
           ],
         ],
+      ]),
+      {
+        group: "働くということ dialog",
+        steps: [
+          "仕事と個人開発は異なる dialog",
+          "好きなことを仕事にするということ dialog",
+          "企業から評価されるということ dialog",
+        ],
+      },
+      ...asLessonGroups([
         [
           "働くことと社会",
           [
@@ -689,8 +699,8 @@ describe("the roadmap content", () => {
             "経済的価値と社会的価値の違いを考える",
           ],
         ],
-      ])
-    );
+      ]),
+    ]);
   });
 
   it("should open the ten groups of 人生経験・自己形成 from its opening lesson, each group a lesson over its own prompts for experience or reflection or, in 学生生活・青春 and 生活基盤・自立, over lessons too, when the track is listed", () => {
