@@ -246,15 +246,15 @@ const findRoomiestSpot = (
 
 /**
  * Where a name of `size` sits outside `sector`: `offset` beyond its outer
- * edge on its middle angle, clear of the edge by the name's own reach back
- * towards the hub.
+ * edge on its middle angle, clear of the edge by the reach of the name and
+ * the clearance round it back towards the hub.
  */
 const placeOutside = (sector: SectorToLabel, size: number): Point => {
   const middle = (sector.from + sector.to) / 2;
-  const half = labelHalfSize(sector.label, size);
+  const clear = clearBoxOf(sector.label, size);
   const reach =
-    half.width * Math.abs(Math.cos(middle)) +
-    half.height * Math.abs(Math.sin(middle));
+    (clear.width / 2) * Math.abs(Math.cos(middle)) +
+    (clear.height / 2) * Math.abs(Math.sin(middle));
   return pointAt(sector.outer + CATEGORY_LABEL.offset + reach, middle);
 };
 

@@ -162,7 +162,12 @@ describe(placeCategoryLabels, () => {
     expect(
       placed(placeAnySize([rightward], { boxes: rowsOf(200, 100), lines: [] }))
     ).toStrictEqual({
-      at: [{ x: 3000 + CATEGORY_LABEL.offset + 998, y: 0 }],
+      at: [
+        {
+          x: 3000 + CATEGORY_LABEL.offset + 998 + CATEGORY_LABEL.clearance,
+          y: 0,
+        },
+      ],
       size: CATEGORY_LABEL.largest,
     });
   });
@@ -306,7 +311,12 @@ describe(placeCategoryLabels, () => {
         })
       )
     ).toStrictEqual({
-      at: [{ x: 1000 + CATEGORY_LABEL.offset + 998, y: 0 }],
+      at: [
+        {
+          x: 1000 + CATEGORY_LABEL.offset + 998 + CATEGORY_LABEL.clearance,
+          y: 0,
+        },
+      ],
       size: CATEGORY_LABEL.largest,
     });
   });
@@ -332,13 +342,16 @@ describe(placeCategoryLabels, () => {
   it("should set a name outside its sector and draw every name at the room of the others when the whole map's view needs the names larger than that sector holds", () => {
     // The sector on the left holds the name up to 176.923, short of the 200
     // the whole map's view needs, so its name is set beyond its outer edge
-    // by the offset and the name's half width at 480.
+    // by the offset, the name's half width at 480 and the clearance.
     expect(
       placed(placeCategoryLabels([rightward, leftward(1000)], nothing, 200))
     ).toStrictEqual({
       at: [
         { x: 1320, y: 0 },
-        { x: -(1000 + CATEGORY_LABEL.offset + 998), y: 0 },
+        {
+          x: -(1000 + CATEGORY_LABEL.offset + 998 + CATEGORY_LABEL.clearance),
+          y: 0,
+        },
       ],
       size: CATEGORY_LABEL.largest,
     });
@@ -352,11 +365,16 @@ describe(placeCategoryLabels, () => {
 
   it("should set the name outside its sector, at its largest, when no spot inside holds even the smallest size", () => {
     // The name's half width at 480 is 998, set beyond the outer edge by the
-    // offset.
+    // offset and the clearance.
     expect(
       placed(placeAnySize([sectorOf(-Math.PI / 4, Math.PI / 4, 600)], nothing))
     ).toStrictEqual({
-      at: [{ x: 600 + CATEGORY_LABEL.offset + 998, y: 0 }],
+      at: [
+        {
+          x: 600 + CATEGORY_LABEL.offset + 998 + CATEGORY_LABEL.clearance,
+          y: 0,
+        },
+      ],
       size: CATEGORY_LABEL.largest,
     });
   });
@@ -371,7 +389,7 @@ describe(placeCategoryLabels, () => {
       )
     ).toStrictEqual({
       at: [
-        { x: 996, y: 0 },
+        { x: 1028, y: 0 },
         { x: -560, y: 0 },
       ],
       size: 176.923,

@@ -27,6 +27,7 @@ import {
   cornersOf,
   crossesBox as crossesSizedBox,
   isWithin,
+  pointAt,
 } from "./map-geometry.ts";
 import {
   CATEGORY_GAP,
@@ -725,7 +726,8 @@ describe("layoutGraph's sectors", () => {
     const labelY = -(
       outer +
       CATEGORY_LABEL.offset +
-      CATEGORY_LABEL.largest / 2
+      CATEGORY_LABEL.largest / 2 +
+      CATEGORY_LABEL.clearance
     );
     expect({
       labelAt: sectors.map(({ labelAt }) => ({
@@ -1720,6 +1722,43 @@ describe("layoutGraph's comb blocks", () => {
   });
 });
 
+/**
+ * The lines round a sector's shape: its two straight edges, the lines that
+ * join one track's outer edge to the next one's, and its outer arcs as
+ * chords one degree apart at most.
+ */
+const edgesOfSector = (sector: CategorySector) => {
+  const [first] = sector.steps;
+  const last = sector.steps.at(-1) ?? first;
+  return [
+    {
+      from: pointAt(sector.inner, sector.from),
+      to: pointAt(first.outer, sector.from),
+    },
+    {
+      from: pointAt(sector.inner, sector.to),
+      to: pointAt(last.outer, sector.to),
+    },
+    ...sector.steps.slice(1).map((step, index) => ({
+      from: pointAt(sector.steps[index]?.outer ?? step.outer, step.from),
+      to: pointAt(step.outer, step.from),
+    })),
+    ...sector.steps.flatMap((step) => {
+      const chords = Math.ceil(((step.to - step.from) * 180) / Math.PI);
+      return Array.from({ length: chords }, (_, index) => ({
+        from: pointAt(
+          step.outer,
+          step.from + ((step.to - step.from) * index) / chords
+        ),
+        to: pointAt(
+          step.outer,
+          step.from + ((step.to - step.from) * (index + 1)) / chords
+        ),
+      }));
+    }),
+  ];
+};
+
 describe("layoutGraph's category names", () => {
   it("should set each category's name, with the clearance round it, wholly inside its own sector or wholly outside every sector, and clear of every box, every line, the hub's ring and the other names when the real roadmap is laid out", () => {
     const layout = REAL_LAYOUT;
@@ -1733,9 +1772,13 @@ describe("layoutGraph's category names", () => {
         );
         const corners = cornersOf(at, size);
         const isInside = corners.every((corner) => holds(sector, corner));
-        const isOutside = corners.every((corner) =>
-          layout.sectors.every((other) => !holds(other, corner))
-        );
+        const isOutside =
+          corners.every((corner) =>
+            layout.sectors.every((other) => !holds(other, corner))
+          ) &&
+          layout.sectors
+            .flatMap(edgesOfSector)
+            .every(({ from, to }) => !crossesSizedBox(from, to, at, size));
         return [
           ...[isInside || isOutside]
             .filter((isWhole) => !isWhole)
@@ -1797,7 +1840,12 @@ describe("layoutGraph's category names", () => {
         y: Math.round(labelAt.y) + 0,
       }))
     ).toStrictEqual([
-      { x: Math.round(outer + CATEGORY_LABEL.offset + halfWidth), y: 0 },
+      {
+        x: Math.round(
+          outer + CATEGORY_LABEL.offset + halfWidth + CATEGORY_LABEL.clearance
+        ),
+        y: 0,
+      },
     ]);
   });
 });
