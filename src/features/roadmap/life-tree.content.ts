@@ -581,6 +581,68 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
     ],
   },
   {
+    id: "lf-livelihood",
+    lines: LIFE_LESSON_LINES["lf-livelihood"],
+    summary: `私たちの自由は自分の能力や意思だけでなく生活を支える環境や他者の助けによっても成立していることと、生活を整えることは自分が自分の人生を選べる状態を作ることでもあることを、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
+    timing: "いつでも",
+    title: "生活基盤・自立",
+    under: [
+      {
+        id: "lf-sustaining-life",
+        lines: LIFE_LESSON_LINES["lf-sustaining-life"],
+        summary:
+          "生活には効率だけでは評価できない側面があり、生活は人生で達成したいことを支える基盤であると同時に、それ自体が人生でもあることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "生活を成立させるということ",
+      },
+      {
+        id: "lf-money-and-freedom",
+        lines: LIFE_LESSON_LINES["lf-money-and-freedom"],
+        summary:
+          "お金には何かを得るための価値だけでなく何かを断ることができるという価値もあり、自分が望む人生を選択するための手段の一つであることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "お金と自由の関係",
+      },
+      {
+        id: "lf-family-and-independence",
+        lines: LIFE_LESSON_LINES["lf-family-and-independence"],
+        summary:
+          "支援を受けていることと自分の人生の判断を他者に委ねることは異なり、自立とは誰にも頼らずに生きることではなく、自分の人生について自分で判断できる状態に近づくことであることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "家族との距離・経済的な自立",
+      },
+      {
+        id: "lf-unequal-start",
+        lines: LIFE_LESSON_LINES["lf-unequal-start"],
+        summary:
+          "表面上は同じ機会でもアクセスするための条件は異なり、異なる条件の中で生きている人同士の成果を比べるだけで努力を判断しなくてよいことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "成長できる環境は平等ではない",
+      },
+      {
+        id: "lf-know-living-costs",
+        summary:
+          "住居費や食費、交通費、通信費、趣味に使う費用など、ひと月の生活に何にいくらかかっているのかを書き出してみる。",
+        timing: "いつでも",
+        title: "自分の生活費を把握する",
+      },
+      {
+        id: "lf-know-support",
+        summary:
+          "在籍している学校や自治体、財団などに、どのような奨学金や支援制度があるのかを調べてみる。",
+        timing: "いつでも",
+        title: "奨学金・支援制度を知る",
+      },
+      {
+        id: "lf-try-housework",
+        summary:
+          "料理や洗濯、掃除、支払いや手続きのように、普段は誰かが担っている生活の仕事を、一つ自分でやってみる。",
+        timing: "いつでも",
+        title: "家事や生活管理を経験する",
+      },
+    ],
+  },
+  {
     id: "lf-happiness",
     lines: LIFE_LESSON_LINES["lf-happiness"],
     summary: `未来について不安を感じることとその未来が実際に訪れることは異なること、期待値を調整すること、平和であることも幸福の一つであることを、案内役と話しながら知る。${REFLECTS_BELOW}`,
