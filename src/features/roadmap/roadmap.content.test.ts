@@ -897,8 +897,8 @@ describe("the roadmap content", () => {
     expect(below("tp-team").map(labelOf)).toStrictEqual([
       "ウォーターフォールとアジャイル dialog",
       "スクラム dialog",
-      "カンバン progress",
-      "エクストリームプログラミング（XP） progress",
+      "カンバンを試してみる progress",
+      "XPの実践を試してみる progress",
       "チームを組む progress",
       "開発方針を決める progress",
       "タスクを管理する progress",
