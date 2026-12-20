@@ -17,6 +17,7 @@ import {
   canPressPrevious,
   classifyLineClick,
   classifyLineOnScreen,
+  locateLineClick,
   openScreen,
   pressStep,
   settleLine,
@@ -83,9 +84,8 @@ export const LessonView = ({
   };
   const clickLine = (event: MouseEvent<HTMLDivElement>) => {
     const isSelectingText = window.getSelection()?.isCollapsed === false;
-    const isOnLink =
-      event.target instanceof Element && event.target.closest("a") !== null;
-    if (classifyLineClick(isSelectingText, isOnLink) === "next") {
+    const target = locateLineClick(event.target);
+    if (classifyLineClick(isSelectingText, target) === "next") {
       sayNextLine();
     }
   };

@@ -21,6 +21,7 @@ import { boxPlaceOf } from "./detail-meta.ts";
 import { glideFrame } from "./glide.ts";
 import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
+import { loadLessonDiagrams } from "./lesson-diagram-trees.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
 import type { LessonStage, LineStep } from "./lesson.ts";
@@ -523,6 +524,10 @@ export const RoadmapPage = () => {
   };
 
   const startLesson = (id: string) => {
+    const mode = NODE_BY_ID.get(id)?.mode;
+    if (mode?.kind === "dialog") {
+      void loadLessonDiagrams(mode.lines);
+    }
     dropCelebration();
     progressStore.setStatus(id, statusOnLessonStart(statusOf(progress, id)));
     moveLesson(lastInput.current, () => {

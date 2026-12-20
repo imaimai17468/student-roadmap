@@ -1,5 +1,10 @@
 import { Array, Predicate } from "effect";
-import type { LessonLine, LessonLines, LessonList } from "./graph.ts";
+import type {
+  LessonDiagram,
+  LessonLine,
+  LessonLines,
+  LessonList,
+} from "./graph.ts";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import type { Status } from "./progress.ts";
@@ -55,10 +60,13 @@ export const sayPrevious = (position: LessonPosition): LessonPosition => {
 export const hasSaidBefore = (position: LessonPosition): boolean =>
   Array.isReadonlyArrayNonEmpty(Array.initNonEmpty(position.said));
 
-/** A bubble as it is drawn: one paragraph of text, or a list of items. */
-export type BubbleContent =
+/** A bubble of words: one paragraph of text, or a list of items. */
+export type TextBubble =
   | { readonly kind: "paragraph"; readonly text: string }
   | LessonList;
+
+/** A bubble as it is drawn: words, or a diagram. */
+export type BubbleContent = TextBubble | LessonDiagram;
 
 /** Tell how a line of a lesson is drawn in its bubble. */
 export const classifyLine = (line: LessonLine): BubbleContent => {
@@ -89,6 +97,17 @@ const REVEAL_OF_MOTION = {
   instant: "whole",
   move: "typing",
 } satisfies Record<Motion, Reveal>;
+
+/**
+ * Pick how `line`, said for the first time, comes in with `motion`. A diagram
+ * has no text to type, so it comes in whole.
+ */
+const pickFirstReveal = (line: LessonLine, motion: Motion): Reveal => {
+  if (classifyLine(line).kind === "mermaid") {
+    return "whole";
+  }
+  return REVEAL_OF_MOTION[motion];
+};
 
 /**
  * A piece of a line that appears at once while the line types in, and its
@@ -130,9 +149,7 @@ const markLast = (
  * after the time the items before it would take to type character by
  * character, so a list is read at the pace a paragraph is.
  */
-export const splitIntoPieces = (
-  bubble: BubbleContent
-): readonly TypedPiece[] => {
+export const splitIntoPieces = (bubble: TextBubble): readonly TypedPiece[] => {
   if (bubble.kind === "paragraph") {
     return markLast(
       splitCharacters(bubble.text).map((text, order) => ({ order, text }))
@@ -172,7 +189,8 @@ export interface LessonScreen {
 
 /**
  * A lesson of `lines` as it opens with `motion`. Its first line is already in
- * place, and types in where the lesson opened with a moving motion.
+ * place, and types in where the lesson opened with a moving motion and the
+ * line has text to type.
  */
 export const openScreen = (
   lines: LessonLines,
@@ -180,7 +198,7 @@ export const openScreen = (
 ): LessonScreen => ({
   motion: "instant",
   position: startPosition(lines),
-  reveal: REVEAL_OF_MOTION[motion],
+  reveal: pickFirstReveal(Array.headNonEmpty(lines), motion),
   stage: "shown",
   step: "next",
 });
@@ -202,21 +220,28 @@ const POSITION_AFTER_STEP = {
  * first time comes in as its motion says, and one the reader goes back to has
  * been read already, so it comes in whole.
  */
-const pickRevealAfterStep = (step: LineStep, motion: Motion): Reveal => {
+const pickRevealAfterStep = (
+  step: LineStep,
+  motion: Motion,
+  position: LessonPosition
+): Reveal => {
   if (step === "next") {
-    return REVEAL_OF_MOTION[motion];
+    return pickFirstReveal(Array.lastNonEmpty(position.said), motion);
   }
   return "whole";
 };
 
 /** Take the screen's step, bringing the line it goes to in with `motion`. */
-const takeStep = (screen: LessonScreen, motion: Motion): LessonScreen => ({
-  ...screen,
-  motion,
-  position: POSITION_AFTER_STEP[screen.step](screen.position),
-  reveal: pickRevealAfterStep(screen.step, motion),
-  stage: STAGE_OF_NEW_LINE[motion],
-});
+const takeStep = (screen: LessonScreen, motion: Motion): LessonScreen => {
+  const position = POSITION_AFTER_STEP[screen.step](screen.position);
+  return {
+    ...screen,
+    motion,
+    position,
+    reveal: pickRevealAfterStep(screen.step, motion, position),
+    stage: STAGE_OF_NEW_LINE[motion],
+  };
+};
 
 /** What each step needs to move: a line left to say, or a line said before. */
 const CAN_TAKE_STEP = {
@@ -319,16 +344,34 @@ export const canPressPrevious = (screen: LessonScreen): boolean =>
 /** What a click on the line does: move to the next line, or nothing. */
 export type LineClick = "next" | "none";
 
+/** What a click on the line lands on: its text, a link in it, or a diagram. */
+export type LineClickTarget = "diagram" | "link" | "text";
+
+/** Tell what the element a click on the line started from lands on. */
+export const locateLineClick = (target: EventTarget): LineClickTarget => {
+  if (!(target instanceof Element)) {
+    return "text";
+  }
+  if (Predicate.isNotNullish(target.closest("a"))) {
+    return "link";
+  }
+  if (Predicate.isNotNullish(target.closest("[data-lesson-diagram]"))) {
+    return "diagram";
+  }
+  return "text";
+};
+
 /**
  * Tell what a click on the line does. A click that ends a text selection, or
- * lands on a link, is left to the selection or the link, and any other click
- * moves on as 「次へ」 does.
+ * lands on a link, is left to the selection or the link. One on a diagram is
+ * left to the diagram, which the reader scrolls and touches to read, so only
+ * 「次へ」 moves on from it. Any other click moves on as 「次へ」 does.
  */
 export const classifyLineClick = (
   isSelectingText: boolean,
-  isOnLink: boolean
+  target: LineClickTarget
 ): LineClick => {
-  if (isSelectingText || isOnLink) {
+  if (isSelectingText || target !== "text") {
     return "none";
   }
   return "next";

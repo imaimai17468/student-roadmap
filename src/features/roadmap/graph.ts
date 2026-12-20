@@ -98,8 +98,20 @@ export interface LessonList {
   readonly kind: "list";
 }
 
-/** What one bubble of a lesson holds: a paragraph, or a list of items. */
-export type LessonLine = string | LessonList;
+/**
+ * A diagram the guide shows in one bubble, written in Mermaid. `name` names
+ * the SVG drawn from `source` that sits beside the lessons, and `description`
+ * says in words what the diagram shows, for a reader who cannot see it.
+ */
+export interface LessonDiagram {
+  readonly description: string;
+  readonly kind: "mermaid";
+  readonly name: string;
+  readonly source: string;
+}
+
+/** What one bubble of a lesson holds: a paragraph, a list of items, or a diagram. */
+export type LessonLine = string | LessonList | LessonDiagram;
 
 /** The lines of a lesson, which always has a first line to show. */
 export type LessonLines = Array.NonEmptyReadonlyArray<LessonLine>;
