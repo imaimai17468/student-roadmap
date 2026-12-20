@@ -24,11 +24,7 @@ import { createLayerCatchUp, withLayerView } from "./layer-catch-up.ts";
 import { MapEdgeLayer } from "./map-edge-layer.tsx";
 import { MapLayerBox } from "./map-layer-box.tsx";
 import type { MapLayer } from "./map-layers.ts";
-import {
-  filteredDrawingOf,
-  mapLayersOf,
-  PLANE_OF_LAYER,
-} from "./map-layers.ts";
+import { mapLayersOf, PLANE_OF_LAYER } from "./map-layers.ts";
 import { MapNodes } from "./map-nodes.tsx";
 import type { MapNodesProps } from "./map-nodes.tsx";
 import { MapPlaneBox } from "./map-plane-box.tsx";
@@ -113,7 +109,6 @@ export const RoadmapMap = ({
   );
   const gesture = useRef<Gesture>(IDLE_GESTURE);
   const [screen, setScreen] = useState<MeasuredScreen>(UNMEASURED_SCREEN);
-  const [pixelRatio, setPixelRatio] = useState(1);
   const { bounds } = layout;
   const sharedIds = useMemo(() => sharedIdsOf(layout.nodes), [layout]);
   const layers = useMemo(() => mapLayersOf(layout, MAP_LAYER_COUNTS), [layout]);
@@ -153,22 +148,6 @@ export const RoadmapMap = ({
       setScreen(
         measuredScreenOf({ height: opening.height, width: opening.width })
       );
-      // A window moved to a screen with another pixel ratio keeps its size, so
-      // the ratio is watched apart from the frame's size.
-      const pixelRatioQuery = () =>
-        window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
-      const ratioWatch = { query: pixelRatioQuery() };
-      const handleRatioChange = () => {
-        setPixelRatio(window.devicePixelRatio);
-        ratioWatch.query = pixelRatioQuery();
-        ratioWatch.query.addEventListener("change", handleRatioChange, {
-          once: true,
-        });
-      };
-      setPixelRatio(window.devicePixelRatio);
-      ratioWatch.query.addEventListener("change", handleRatioChange, {
-        once: true,
-      });
       const frames = {
         cancel: (frameId: number) => {
           cancelAnimationFrame(frameId);
@@ -247,7 +226,6 @@ export const RoadmapMap = ({
       return () => {
         stopSettleWatch();
         catchUp.stop();
-        ratioWatch.query.removeEventListener("change", handleRatioChange);
         batch.cancel();
         screenObserver.disconnect();
         element.removeEventListener("touchmove", holdPageStill);
@@ -301,9 +279,7 @@ export const RoadmapMap = ({
                     </MapLayerBox>
                   );
                 }
-                case "edgeMargin":
                 case "edges": {
-                  const filtered = filteredDrawingOf(shown.drawings, drawing);
                   return (
                     <MapLayerBox
                       box={box}
@@ -315,12 +291,8 @@ export const RoadmapMap = ({
                       <MapEdgeLayer
                         celebration={celebration}
                         edges={layer.edges}
-                        filteredBoxScale={filtered.box.scale}
-                        filteredView={filtered.view}
-                        kind={layer.kind}
                         layerView={layerView}
                         locked={locked}
-                        pixelRatio={pixelRatio}
                         screen={screen}
                         selectedId={selectedId}
                         viewBox={bounds}

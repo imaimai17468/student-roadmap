@@ -107,18 +107,29 @@ html:has([data-map-canvas]) {
 }
 
 /*
- * The lines between items are drawn in the strong colour, as if inked by hand.
- * The lines touching the selected item stand out by width alone.
+ * The lines between items are drawn in the strong colour, as if inked by hand:
+ * a roughened stroke over a faint, wider halo of the same colour. The lines
+ * touching the selected item stand out by width alone.
  */
 [data-map-edge] {
   fill: none;
   stroke: var(--strong);
   stroke-width: var(--edge-width);
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 [data-map-edge][data-active="true"] {
   stroke-width: var(--edge-active-width);
+}
+
+[data-map-edge][data-edge-coat="halo"] {
+  stroke-opacity: var(--edge-halo-opacity);
+  stroke-width: calc(var(--edge-width) + 2 * var(--edge-halo-spread));
+}
+
+[data-map-edge][data-edge-coat="halo"][data-active="true"] {
+  stroke-width: calc(var(--edge-active-width) + 2 * var(--edge-halo-spread));
 }
 
 /*
@@ -132,6 +143,10 @@ html:has([data-map-canvas]) {
   stroke-dasharray: var(--edge-locked-dash);
   stroke-linecap: butt;
   stroke-opacity: var(--edge-locked-opacity);
+}
+
+[data-map-edge][data-edge-coat="halo"][data-look="locked"] {
+  stroke-opacity: calc(var(--edge-locked-opacity) * var(--edge-halo-opacity));
 }
 
 [data-map-node] {

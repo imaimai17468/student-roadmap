@@ -4,6 +4,15 @@ import { edgeStrokesOf } from "./edge-stroke.ts";
 import type { PlacedEdge } from "./graph.ts";
 import { edgePath, touchesItem } from "./graph.ts";
 
+/**
+ * The coats each stroke is painted in, bottom first: the ink's faint, wider
+ * halo and the ink. Every halo goes down before any ink, so no line's halo
+ * veils another line's ink.
+ */
+type Coat = "halo" | "ink";
+
+const COATS: readonly Coat[] = ["halo", "ink"];
+
 /** The lines `edges` between items, each drawn as the strokes its state takes. */
 const MapEdgesLayer = ({
   celebration,
@@ -20,14 +29,21 @@ const MapEdgesLayer = ({
     () => new Map(edges.map((edge) => [edge.id, edgePath(edge)])),
     [edges]
   );
-  return edges.flatMap((edge) =>
-    edgeStrokesOf(edge, celebration, locked).map((stroke) => (
+  const strokes = edges.flatMap((edge) =>
+    edgeStrokesOf(edge, celebration, locked).map((stroke) => ({
+      edge,
+      stroke,
+    }))
+  );
+  return COATS.flatMap((coat) =>
+    strokes.map(({ edge, stroke }) => (
       <path
         d={edgePaths.get(edge.id)}
         data-active={touchesItem(edge, selectedId)}
+        data-edge-coat={coat}
         data-edge-part={edge.part}
         data-map-edge={edge.kind}
-        key={stroke.key}
+        key={`${coat}:${stroke.key}`}
         {...stroke.attributes}
       />
     ))
