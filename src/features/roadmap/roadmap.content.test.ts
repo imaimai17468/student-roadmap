@@ -1,4 +1,4 @@
-import { String } from "effect";
+import { Array, String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { MarkedKind, NodeMode } from "./graph.ts";
 import { classifyLine } from "./lesson.ts";
@@ -313,6 +313,28 @@ describe("the roadmap content", () => {
       能力形成: ["技術を学ぶ"],
       自己形成: ["対人・協働能力", "教養・知的能力", "人生経験・自己形成"],
     });
+  });
+
+  it("should give every link an absolute https URL and a label to read when the nodes are listed", () => {
+    const links = NODES.flatMap((node) => node.links ?? []);
+    expect([
+      Array.isReadonlyArrayNonEmpty(links),
+      links.filter(
+        (link) =>
+          !URL.canParse(link.url) ||
+          new URL(link.url).protocol !== "https:" ||
+          String.isEmpty(link.label.trim())
+      ),
+    ]).toStrictEqual([true, []]);
+  });
+
+  it("should list each URL once under an item when the nodes are listed, so each link keeps its own key", () => {
+    expect(
+      NODES.filter((node) => {
+        const urls = (node.links ?? []).map((link) => link.url);
+        return new Set(urls).size !== urls.length;
+      }).map((node) => node.id)
+    ).toStrictEqual([]);
   });
 
   it("should give every node its track's category when the nodes are listed", () => {
