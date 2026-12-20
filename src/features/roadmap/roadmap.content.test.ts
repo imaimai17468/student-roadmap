@@ -751,19 +751,20 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should open the twelve groups of 人生経験・自己形成 from its opening lesson, each group a lesson over its own prompts for experience or reflection or, in 学生生活・青春, 生活基盤・自立, 選択を変えるということ and 自分を守ること, over lessons too, when the track is listed", () => {
+  it("should open the twelve groups of 人生経験・自己形成 from its opening lesson, each group a lesson over its own prompts for experience or reflection or, in 学生生活・青春, 生活基盤・自立, 選択を変えるということ and 自分を守ること, over lessons too, and in 自己理解・自己認識 and 時間・挑戦・失敗, over one lesson, when the track is listed", () => {
     expect(groupsBelow("life-intro")).toStrictEqual([
-      ...asGroupsOf("reflection")([
-        [
-          "自己理解・自己認識",
-          [
-            "自分の得意なことと苦手なことを考える",
-            "自分の優秀さを認識する",
-            "他者から見た自分を知る",
-            "自分が抑圧している側面について考える",
-            "過去と現在の自分を比較する",
-          ],
+      {
+        group: "自己理解・自己認識 dialog",
+        steps: [
+          "自分の得意なことと苦手なことを考える reflection",
+          "自分の優秀さを認識する reflection",
+          "他者から見た自分を知る reflection",
+          "自分が抑圧している側面について考える reflection",
+          "過去と現在の自分を比較する reflection",
+          "自責と他責 dialog",
         ],
+      },
+      ...asGroupsOf("reflection")([
         [
           "価値観・人生観",
           [
@@ -805,17 +806,20 @@ describe("the roadmap content", () => {
             "自分の心身の状態に目を向ける",
           ],
         ],
-        [
-          "時間・挑戦・失敗",
-          [
-            "時間や年齢に対する価値観を考える",
-            "自分で期限を設けて何かに取り組む",
-            "成功・失敗の判断基準を考える",
-            "失敗した経験を振り返る",
-            "挑戦をやめるという選択について考える",
-            "過去の選択を現在の視点で見直す",
-          ],
+      ]),
+      {
+        group: "時間・挑戦・失敗 dialog",
+        steps: [
+          "時間や年齢に対する価値観を考える reflection",
+          "自分で期限を設けて何かに取り組む reflection",
+          "成功・失敗の判断基準を考える reflection",
+          "失敗した経験を振り返る reflection",
+          "挑戦をやめるという選択について考える reflection",
+          "過去の選択を現在の視点で見直す reflection",
+          "現在の能力を超えた挑戦 dialog",
         ],
+      },
+      ...asGroupsOf("reflection")([
         [
           "好奇心・遊び",
           [

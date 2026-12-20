@@ -28,7 +28,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "lf-self",
     lines: LIFE_LESSON_LINES["lf-self"],
-    summary: `自分の未熟さと同じように優秀さも認識すること、悩んでいる自分を恥じなくてよいこと、自分をできる限りありのままに理解することを、案内役と話しながら知る。${REFLECTS_BELOW}`,
+    summary: `自分の未熟さと同じように優秀さも認識すること、悩んでいる自分を恥じなくてよいこと、自分をできる限りありのままに理解することを、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
     timing: "いつでも",
     title: "自己理解・自己認識",
     under: [
@@ -66,6 +66,14 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
           "数年前の自分が何を考え、何に時間を使っていたのかを、写真や昔書いたものを見ながら思い出してみる。今の自分と比べて、変わったところと変わらないところを書き出す。",
         timing: "いつでも",
         title: "過去と現在の自分を比較する",
+      },
+      {
+        id: "lf-self-and-other-blame",
+        lines: LIFE_LESSON_LINES["lf-self-and-other-blame"],
+        summary:
+          "自分に改善できる余地があることと問題の原因が自分にあることは異なり、極端な二つの仮説を持つことで一つの視点では認識できなかった改善の可能性を見つけることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "自責と他責",
       },
     ],
   },
@@ -255,7 +263,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "lf-time",
     lines: LIFE_LESSON_LINES["lf-time"],
-    summary: `時間が過ぎていくことに抱く言葉にしにくい感情、自分で始めた挑戦に判断するための区切りを設けること、失敗を認識することは自分を否定することではないことを、案内役と話しながら知る。${REFLECTS_BELOW}`,
+    summary: `時間が過ぎていくことに抱く言葉にしにくい感情、自分で始めた挑戦に判断するための区切りを設けること、失敗を認識することは自分を否定することではないことを、案内役と話しながら知る。${OPENS_AND_REFLECTS_BELOW}`,
     timing: "いつでも",
     title: "時間・挑戦・失敗",
     under: [
@@ -300,6 +308,14 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
           "進学先や、始めたこと、やめたことのように、これまでの選択を一つ思い出してみる。そのとき何を考えて選んだのか、今の自分ならどう考えるのかを書いてみる。",
         timing: "いつでも",
         title: "過去の選択を現在の視点で見直す",
+      },
+      {
+        id: "lf-beyond-current-ability",
+        lines: LIFE_LESSON_LINES["lf-beyond-current-ability"],
+        summary:
+          "役割を担うことによって能力を獲得するという順序もあり、現在の能力はこれからの自分が何をできるようになるのかを決めるものではないことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "現在の能力を超えた挑戦",
       },
     ],
   },
