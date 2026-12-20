@@ -446,7 +446,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-verification",
     lines: AI_LESSON_LINES["ai-verification"],
-    summary: `「Verification（成果物の検証）」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `AIに安心して仕事を委ねられる範囲は、AIが作れるものの範囲だけでなく、私たちがその正しさを確かめられる範囲によっても決まることと、検証は失敗したときの影響に応じて設計するものであることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "コーディングエージェントを使ったら",
     title: "Verification（成果物の検証）",
     under: [
@@ -454,14 +454,15 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-self-verification",
         lines: AI_LESSON_LINES["ai-self-verification"],
         summary:
-          "「AIが自身の成果を検証できるか」について、案内役と話しながら知る。",
+          "成果物を生成し、振る舞いを観測し、期待する状態との差を認識し、再び修正する循環が成立すると、AIはより自律的に仕事を進められることを、案内役と話しながら知る。",
         timing: "コーディングエージェントを使ったら",
         title: "AIが自身の成果を検証できるか",
       },
       {
         id: "ai-verification-not-self-report",
         lines: AI_LESSON_LINES["ai-verification-not-self-report"],
-        summary: "「検証は自己申告ではない」について、案内役と話しながら知る。",
+        summary:
+          "検証で重要なのは確認したという報告ではなく、何をどのような方法で確認し、どのような結果が得られたのかであり、その主張を支える証拠を確認することを、案内役と話しながら知る。",
         timing: "コーディングエージェントを使ったら",
         title: "検証は自己申告ではない",
       },
@@ -469,7 +470,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-verification-as-platform",
         lines: AI_LESSON_LINES["ai-verification-as-platform"],
         summary:
-          "「検証機構は開発基盤である」について、案内役と話しながら知る。",
+          "繰り返し利用する検証の能力を CLI やツール、Verification Skill、Feature Map として整備することが、未来の実装を任せられるようにするための開発基盤になることを、案内役と話しながら知る。",
         timing: "コーディングエージェントを使ったら",
         title: "検証機構は開発基盤である",
       },
@@ -533,7 +534,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-verification-independence",
         lines: AI_LESSON_LINES["ai-verification-independence"],
-        summary: "「検証機構の独立性」について、案内役と話しながら知る。",
+        summary:
+          "実装とテストが同じ誤った認識に基づくことがあり、AIが変更できるものとAIの変更を評価するものの間に適切な境界が必要であることを、案内役と話しながら知る。",
         timing: "検証の仕組みを作ったら",
         title: "検証機構の独立性",
       },
