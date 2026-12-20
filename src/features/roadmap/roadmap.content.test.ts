@@ -778,6 +778,25 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open ゲーム・グラフィックス over its language, engine, graphics, design, networking and asset lessons and XR, when the track is listed", () => {
+    expect({
+      fields: below("tm-game").map(labelOf),
+      sizes: below("tm-game").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "プログラミング言語 dialog",
+        "ゲームエンジン・フレームワーク dialog",
+        "コンピュータグラフィックス dialog",
+        "グラフィックスAPI dialog",
+        "ゲームの設計と実行 dialog",
+        "リアルタイム通信 dialog",
+        "アセット制作 dialog",
+        "XR（VR・AR・MR） progress",
+      ],
+      sizes: [3, 8, 7, 5, 6, 3, 4, 0],
+    });
+  });
+
   it("should open 形式手法 under 共通技術 as a lesson over its lesson and steps, when the track is listed", () => {
     expect(below("tc-formal").map(labelOf)).toStrictEqual([
       "何を証明したのか dialog",
