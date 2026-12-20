@@ -183,7 +183,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-agents",
     lines: AI_LESSON_LINES["ai-agents"],
-    summary: `「エージェント・開発環境」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `AIに質問をすることと仕事を任せることの違いと、モデルの能力だけでなく、その能力を発揮できる道具や環境を整えることにも価値があることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "エージェント・開発環境",
     under: [
@@ -191,14 +191,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-agent-vs-model",
         lines: AI_LESSON_LINES["ai-agent-vs-model"],
         summary:
-          "「モデルとエージェントの違い」について、案内役と話しながら知る。",
+          "エージェントはモデルを利用しながら環境の観測と操作を繰り返す仕組みであり、AIの知能を高めることと、AIが仕事を完了する能力を高めることは異なる問題であることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "モデルとエージェントの違い",
       },
       {
         id: "ai-coding-agent",
         lines: AI_LESSON_LINES["ai-coding-agent"],
-        summary: `「コーディングエージェント」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `コーディングエージェントによって仕事の単位が変わることと、何を自分で判断し、何を委ね、何を仕組みによって保証するのかを考える必要があることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "プログラムを書き始めたら",
         title: "コーディングエージェント",
         under: [
@@ -242,7 +242,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-ide",
         lines: AI_LESSON_LINES["ai-ide"],
-        summary: `「AI統合開発環境」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `開発環境の違いは人間とAIの仕事の分担の思想の違いでもあり、最も多くの仕事を自動化できる環境が自分にとって最良とは限らないことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "プログラムを書き始めたら",
         title: "AI統合開発環境",
         under: [
