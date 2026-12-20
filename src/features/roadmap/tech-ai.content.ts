@@ -919,6 +919,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         title: "能力獲得の機会を失わない",
       },
       {
+        id: "ai-affirmation-friction",
+        lines: AI_LESSON_LINES["ai-affirmation-friction"],
+        summary:
+          "自分の考えが綺麗に言語化されたことと自分の考えが深まったことは異なり、肯定されることでも否定されることでもなく、自分の考えを異なる前提や事実にさらすことが重要であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "AIによる肯定と思考の摩擦",
+      },
+      {
         id: "ai-sparring",
         summary:
           "自分の考えを AI に話し、反論や見落としを挙げてもらう。答えを出してもらうのではなく、自分の考えを確かめる相手として使ってみる。",
@@ -1003,6 +1011,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
           "仕事を委ねることと結果に対する責任を委ねることは異なり、責任を持つことは自分ですべてを実行することではなく、何を委ね、何を保証し、何を引き受けるのかの境界を考えることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "仕事を委ねることと責任を委ねること",
+      },
+      {
+        id: "ai-love-programming",
+        lines: AI_LESSON_LINES["ai-love-programming"],
+        summary:
+          "自分はプログラミングの何を好きだったのかという問いと、目的地に到達することとそこへ至る過程を楽しむことは必ずしも同じではないことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "プログラミングの何を愛しているのか",
       },
     ],
   },
