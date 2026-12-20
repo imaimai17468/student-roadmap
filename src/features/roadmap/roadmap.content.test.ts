@@ -18,6 +18,21 @@ const groupsBelow = (id: string) =>
     group: labelOf(group),
     steps: below(group).map(labelOf),
   }));
+/** Each diagram in the lessons: its lesson, its name, and the line said before it. */
+const DIAGRAM_PLACES = NODES.flatMap((node) => {
+  if (node.mode.kind !== "dialog") {
+    return [];
+  }
+  const { lines } = node.mode;
+  return lines.flatMap((line, index) => {
+    const bubble = classifyLine(line);
+    if (bubble.kind !== "mermaid") {
+      return [];
+    }
+    return [{ before: lines[index - 1], lesson: node.id, name: bubble.name }];
+  });
+});
+
 /** What `groupsBelow` gives for groups that are lessons over items of the kind `kind`. */
 const asGroupsOf =
   (kind: MarkedKind) =>
@@ -411,6 +426,9 @@ describe("the roadmap content", () => {
           if (bubble.kind === "paragraph") {
             return bubble.text;
           }
+          if (bubble.kind === "mermaid") {
+            return bubble.source;
+          }
           return bubble.items.join("\n");
         });
         return texts.filter((text, index) => texts.indexOf(text) !== index);
@@ -426,7 +444,7 @@ describe("the roadmap content", () => {
         }
         return node.mode.lines.flatMap((line) => {
           const bubble = classifyLine(line);
-          if (bubble.kind === "paragraph") {
+          if (bubble.kind !== "list") {
             return [];
           }
           return bubble.items.filter(
@@ -435,6 +453,41 @@ describe("the roadmap content", () => {
         });
       })
     ).toStrictEqual([]);
+  });
+
+  it("should name each diagram in the lessons once when the diagrams are listed, so each draws from its own file", () => {
+    const names = DIAGRAM_PLACES.map(({ name }) => name);
+    expect(
+      names.filter((name, index) => names.indexOf(name) !== index)
+    ).toStrictEqual([]);
+  });
+
+  it("should show each diagram right after the paragraph it illustrates when the lessons with diagrams are listed, as the owner placed them", () => {
+    expect(DIAGRAM_PLACES).toStrictEqual([
+      {
+        before:
+          "例えば、一覧の件数と一覧そのものが、同じデータを参照しているとします。自動更新の仕組みを利用すれば、それぞれがデータの変化に反応するように設計できます。一方で、明示的な更新を行う場合には、どの処理の後でどの範囲を更新するのかを、自分たちで決めることができます。不要な更新を省くことができる反面、更新を要求し忘れるという問題も考慮する必要があります。",
+        lesson: "tm-fe-reactive",
+        name: "tm-fe-reactive",
+      },
+      {
+        before:
+          "フレームワークが提供する安全性と、アプリケーションが実現しなければならない安全性は異なります。",
+        lesson: "tm-be-web-framework",
+        name: "tm-be-web-framework",
+      },
+      {
+        before: "これが、依存性逆転の原則を利用した設計の一例です。",
+        lesson: "tm-be-layers-dip",
+        name: "tm-be-layers-dip",
+      },
+      {
+        before:
+          "型システムによって表現できる性質、静的解析によって検出できる問題、実行結果から確認できる振る舞い、計測によって判断できる性能など、確認したいものによって適切な検証方法は異なります。",
+        lesson: "ai-verification",
+        name: "ai-verification",
+      },
+    ]);
   });
 
   it("should write each title once in 技術を学ぶ, but for groups whose items differ, when the track is listed", () => {

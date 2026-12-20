@@ -1,0 +1,1015 @@
+{
+  "attributes": {
+    "data-source-sha256": "8f9b5f909841c2e6e11be863675e3083e033239784eee36c68d76a0c3b70dfd5",
+    "viewBox": "4 1 1700 165.59999084472656"
+  },
+  "children": [
+    {
+      "attributes": {},
+      "children": [
+        {
+          "attributes": {
+            "id": "diagram-tm-be-web-framework_flowchart-v2-pointEnd",
+            "className": "marker flowchart-v2",
+            "viewBox": "0 0 10 10",
+            "refX": "5",
+            "refY": "5",
+            "markerUnits": "userSpaceOnUse",
+            "markerWidth": "8",
+            "markerHeight": "8",
+            "orient": "auto"
+          },
+          "children": [
+            {
+              "attributes": {
+                "d": "M 0 0 L 10 5 L 0 10 z",
+                "className": "arrowMarkerPath"
+              },
+              "children": [],
+              "kind": "element",
+              "style": { "strokeWidth": "1", "strokeDasharray": "1, 0" },
+              "tag": "path"
+            }
+          ],
+          "kind": "element",
+          "style": {},
+          "tag": "marker"
+        },
+        {
+          "attributes": { "className": "root" },
+          "children": [
+            {
+              "attributes": { "className": "clusters" },
+              "children": [
+                {
+                  "attributes": {
+                    "className": "cluster",
+                    "id": "diagram-tm-be-web-framework-APP"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "x": "742",
+                        "y": "12",
+                        "width": "724",
+                        "height": "146.5999984741211"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "cluster-label",
+                        "transform": "translate(1000, 12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "アプリケーションが担うもの"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "cluster",
+                    "id": "diagram-tm-be-web-framework-FW"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "x": "242",
+                        "y": "20.799999237060547",
+                        "width": "440",
+                        "height": "129"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "cluster-label",
+                        "transform": "translate(350, 20.799999237060547)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "フレームワークが提供するもの"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "edges edgePaths" },
+              "children": [
+                {
+                  "attributes": {
+                    "d": "M192,98.79999923706055L232,98.79999923706055L262,98.79999923706055",
+                    "id": "diagram-tm-be-web-framework-L_R_F1_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "markerEnd": "url(#diagram-tm-be-web-framework_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M446,98.79999923706055L466,98.79999923706055",
+                    "id": "diagram-tm-be-web-framework-L_F1_F2_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "markerEnd": "url(#diagram-tm-be-web-framework_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M658,98.79999923706055L692,98.79999923706055L732,98.79999923706055L762,98.79999923706055",
+                    "id": "diagram-tm-be-web-framework-L_F2_A1_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "markerEnd": "url(#diagram-tm-be-web-framework_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M1002,98.79999923706055L1022,98.79999923706055",
+                    "id": "diagram-tm-be-web-framework-L_A1_A2_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "markerEnd": "url(#diagram-tm-be-web-framework_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M1230,98.79999923706055L1250,98.79999923706055",
+                    "id": "diagram-tm-be-web-framework-L_A2_A3_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "markerEnd": "url(#diagram-tm-be-web-framework_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M1442,98.79999923706055L1476,98.79999923706055L1512,98.79999923706055",
+                    "id": "diagram-tm-be-web-framework-L_A3_S_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "markerEnd": "url(#diagram-tm-be-web-framework_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "edgeLabels" },
+              "children": [],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "nodes" },
+              "children": [
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-tm-be-web-framework-flowchart-R-0",
+                    "transform": "translate(102, 98.79999923706055)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-90",
+                        "y": "-27",
+                        "width": "180",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "リクエスト" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-tm-be-web-framework-flowchart-F1-1",
+                    "transform": "translate(356, 98.79999923706055)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-90",
+                        "y": "-27",
+                        "width": "180",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "ルーティング"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-tm-be-web-framework-flowchart-F2-3",
+                    "transform": "translate(564, 98.79999923706055)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-94",
+                        "y": "-27",
+                        "width": "188",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "入力の形式の検証"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-tm-be-web-framework-flowchart-A1-5",
+                    "transform": "translate(884, 98.79999923706055)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-118",
+                        "y": "-27",
+                        "width": "236",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "業務上受け付けてよいか"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-tm-be-web-framework-flowchart-A2-7",
+                    "transform": "translate(1128, 98.79999923706055)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-102",
+                        "y": "-35.79999923706055",
+                        "width": "204",
+                        "height": "71.5999984741211"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -20.799999237060547)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "トランザクションと"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "同時実行" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-tm-be-web-framework-flowchart-A3-9",
+                    "transform": "translate(1348, 98.79999923706055)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-94",
+                        "y": "-27",
+                        "width": "188",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "業務上の不変条件"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-tm-be-web-framework-flowchart-S-11",
+                    "transform": "translate(1606, 98.79999923706055)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-90",
+                        "y": "-27",
+                        "width": "180",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "レスポンス" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            }
+          ],
+          "kind": "element",
+          "style": {},
+          "tag": "g"
+        }
+      ],
+      "kind": "element",
+      "style": {},
+      "tag": "g"
+    }
+  ],
+  "kind": "element",
+  "style": { "--diagram-width": "1700px" },
+  "tag": "svg"
+}

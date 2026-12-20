@@ -1,9 +1,31 @@
+import type { ReactElement } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
+import type { LessonDiagram } from "./graph.ts";
 import { LessonBubble } from "./lesson-bubble.tsx";
+import { loadDiagramTree } from "./lesson-diagram-trees.ts";
 import type { BubbleContent, TypedPiece } from "./lesson.ts";
 
 const noop = () => {};
+
+const diagramNamed = (name: string): LessonDiagram => ({
+  description: "図の説明：左では料金計算がデータベースに依存している。",
+  kind: "mermaid",
+  name,
+  source: "flowchart LR\n    a --> b",
+});
+
+/**
+ * Render `element` once the drawing named `name` has loaded. Under the act
+ * environment Testing Library sets, a render that suspends is not retried
+ * when its promise settles, so `waitFor` would wait in vain. The first render
+ * suspends on the drawing, which has React mark the promise with the drawing
+ * once it settles, and the render after the load draws it at once.
+ */
+const renderOnceDrawn = (name: string, element: ReactElement) => {
+  render(element);
+  return loadDiagramTree(name)?.then(() => render(element));
+};
 
 describe(LessonBubble, () => {
   it("should give assistive technology the whole text and type a copy hidden from it a character at a time when the bubble is a paragraph", () => {
@@ -82,4 +104,50 @@ describe(LessonBubble, () => {
       ]).toStrictEqual([["a", "b"], 0]);
     }
   );
+
+  it("should draw the diagram hidden from assistive technology with its description under it, and type nothing, when the bubble is a diagram", () => {
+    expect.hasAssertions();
+    return renderOnceDrawn(
+      "tm-be-layers-dip",
+      <LessonBubble
+        bubble={diagramNamed("tm-be-layers-dip")}
+        onPieceShown={noop}
+        reveal="typing"
+      />
+    )?.then(({ container }) => {
+      expect([
+        container.querySelector("figure figcaption")?.textContent,
+        container
+          .querySelector("[data-lesson-diagram]")
+          ?.getAttribute("aria-hidden"),
+        container
+          .querySelector("[data-lesson-diagram] > svg")
+          ?.getAttribute("viewBox"),
+        container.querySelector("[data-lesson-piece], .sr-only"),
+      ]).toStrictEqual([
+        "図の説明：左では料金計算がデータベースに依存している。",
+        "true",
+        "4 1 1216 239.5",
+        null,
+      ]);
+    });
+  });
+
+  it("should show the description alone when no drawing carries the diagram's name", () => {
+    const { container } = render(
+      <LessonBubble
+        bubble={diagramNamed("no-such-diagram")}
+        onPieceShown={noop}
+        reveal="whole"
+      />
+    );
+
+    expect([
+      container.querySelector("figcaption")?.textContent,
+      container.querySelector("[data-lesson-diagram]")?.childElementCount,
+    ]).toStrictEqual([
+      "図の説明：左では料金計算がデータベースに依存している。",
+      0,
+    ]);
+  });
 });

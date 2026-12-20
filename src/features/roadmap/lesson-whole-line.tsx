@@ -1,7 +1,7 @@
-import type { BubbleContent } from "./lesson.ts";
+import type { TextBubble } from "./lesson.ts";
 
 export interface LessonWholeLineProps {
-  readonly bubble: BubbleContent;
+  readonly bubble: TextBubble;
 }
 
 /** A lesson's line whole, as assistive technology reads it, hidden from view. */

@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
+import type { LessonDiagram } from "./graph.ts";
 import type {
   LessonPosition,
   LessonScreen,
   LessonStage,
+  LineClickTarget,
   LineStage,
   LineStep,
   Reveal,
@@ -17,6 +19,7 @@ import {
   hasSaidBefore,
   hasUnsaid,
   lessonMotionFor,
+  locateLineClick,
   openScreen,
   pressStep,
   sayNext,
@@ -66,6 +69,19 @@ describe(classifyLine, () => {
       items: ["a", "b"],
       kind: "list",
     });
+  });
+});
+
+const DIAGRAM: LessonDiagram = {
+  description: "図の説明：a から b に進む。",
+  kind: "mermaid",
+  name: "a-to-b",
+  source: "flowchart LR\n    a --> b",
+};
+
+describe(classifyLine, () => {
+  it("should draw the diagram as it is written when the line is a diagram", () => {
+    expect(classifyLine(DIAGRAM)).toStrictEqual(DIAGRAM);
   });
 });
 
@@ -174,6 +190,47 @@ describe(openScreen, () => {
       );
     }
   );
+});
+
+describe("a diagram coming in", () => {
+  it("should show the first line whole when the lesson opens moving on a diagram, which has no text to type", () => {
+    expect(openScreen([DIAGRAM, "b"], "move").reveal).toBe("whole");
+  });
+
+  it("should bring the next line in whole when it is a diagram and switches in at once", () => {
+    expect(
+      pressStepNext(
+        screenOf({ position: { said: ["a"], unsaid: [DIAGRAM] } }),
+        "instant"
+      )
+    ).toStrictEqual(
+      screenOf({ position: { said: ["a", DIAGRAM], unsaid: [] } })
+    );
+  });
+
+  it("should bring the next line in whole when it is a diagram coming in moving", () => {
+    expect(
+      settleLine(
+        screenOf({
+          motion: "move",
+          position: { said: ["a"], unsaid: [DIAGRAM] },
+          stage: "leaving",
+        })
+      ).reveal
+    ).toBe("whole");
+  });
+
+  it("should type the next line in after a diagram when it is text and comes in moving", () => {
+    expect(
+      settleLine(
+        screenOf({
+          motion: "move",
+          position: { said: [DIAGRAM], unsaid: ["b"] },
+          stage: "leaving",
+        })
+      ).reveal
+    ).toBe("typing");
+  });
 });
 
 describe("pressStep toward the next line", () => {
@@ -415,16 +472,40 @@ describe(canPressPrevious, () => {
 });
 
 describe(classifyLineClick, () => {
-  it.each<readonly [string, boolean, boolean]>([
-    ["next", false, false],
-    ["none", true, false],
-    ["none", false, true],
+  it.each<readonly [string, boolean, LineClickTarget]>([
+    ["next", false, "text"],
+    ["none", true, "text"],
+    ["none", false, "link"],
+    ["none", false, "diagram"],
   ])(
-    "should %s when text is being selected is %s and the click is on a link is %s",
-    (click, isSelectingText, isOnLink) => {
-      expect(classifyLineClick(isSelectingText, isOnLink)).toBe(click);
+    "should %s when text is being selected is %s and the click lands on %s",
+    (click, isSelectingText, target) => {
+      expect(classifyLineClick(isSelectingText, target)).toBe(click);
     }
   );
+});
+
+/** A line holding a paragraph with a link in it, and a diagram's drawing. */
+const lineWithLinkAndDiagram = () => {
+  const line = document.createElement("div");
+  line.innerHTML =
+    '<p>段落<a href="#x"><span>リンク</span></a></p><div data-lesson-diagram=""><svg><g><text>図</text></g></svg></div>';
+  return line;
+};
+
+describe(locateLineClick, () => {
+  it.each<readonly [LineClickTarget, string]>([
+    ["text", "p"],
+    ["link", "a span"],
+    ["diagram", "[data-lesson-diagram] text"],
+  ])("should land on %s when the click starts on %s", (target, selector) => {
+    const line = lineWithLinkAndDiagram();
+    expect(locateLineClick(line.querySelector(selector) ?? line)).toBe(target);
+  });
+
+  it("should land on the text when the click starts on something that is not an element", () => {
+    expect(locateLineClick(new EventTarget())).toBe("text");
+  });
 });
 
 describe(statusOnLessonStart, () => {

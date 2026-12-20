@@ -1,0 +1,346 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vite-plus/test";
+import type {
+  LessonDiagram,
+  RoadmapNode,
+} from "../../src/features/roadmap/graph.ts";
+import { diagramFileName } from "../../src/features/roadmap/lesson-diagram-file.ts";
+import { NODES } from "../../src/features/roadmap/roadmap.content.ts";
+import {
+  DIAGRAM_DIRECTORY,
+  collectLessonDiagrams,
+  convertDiagramSvg,
+  diagramSvgId,
+  findDiagramProblems,
+  findOrphanDiagramFiles,
+} from "./diagram-tree.ts";
+
+const SOURCE = "flowchart LR\n    a --> b";
+
+const DIAGRAM: LessonDiagram = {
+  description: "図の説明：a から b に進む。",
+  kind: "mermaid",
+  name: "a-to-b",
+  source: SOURCE,
+};
+
+const parseSvg = (svg: string): Element =>
+  new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
+
+/** An SVG shaped as mermaid-cli draws one, cut down to one of each kind of part. */
+const RENDERED = `<svg id="diagram-a-to-b" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 604px;" viewBox="4 2 604 395.6" role="graphics-document document"><style>#diagram-a-to-b{fill:#333;}</style><defs><filter id="shadow"><feDropShadow dx="2"/></filter></defs><g class="root"><!-- a note --><marker id="diagram-a-to-b_pointEnd" class="marker"><path d="M 0 0 L 10 5 z"/></marker><marker id="diagram-a-to-b_crossEnd" class="marker cross"><path d="M 1,1 l 9,9"/></marker><path d="M0,0L10,0" class="flowchart-link" style="stroke-dasharray: 0 0 16 4; stroke-dashoffset: 0;;" data-points="W10=" marker-end="url(#diagram-a-to-b_pointEnd)"/><rect style="stroke:none" data-id="L:a"/><polygon style=""/><g class="label" transform="translate(0, -10)">
+<text text-anchor="middle"><tspan font-weight="normal">料金 &amp; 計算</tspan></text></g></g></svg>`;
+
+/** The drawing `RENDERED` turns into. */
+const CONVERTED = {
+  attributes: {
+    "data-source-sha256":
+      "a54c496353d7de192595ddad999d6ef5598db10d2d2e05556d59741ad378b0ba",
+    viewBox: "4 2 604 395.6",
+  },
+  children: [
+    {
+      attributes: { className: "root" },
+      children: [
+        {
+          attributes: { className: "marker", id: "diagram-a-to-b_pointEnd" },
+          children: [
+            {
+              attributes: { d: "M 0 0 L 10 5 z" },
+              children: [],
+              kind: "element",
+              style: {},
+              tag: "path",
+            },
+          ],
+          kind: "element",
+          style: {},
+          tag: "marker",
+        },
+        {
+          attributes: {
+            className: "flowchart-link",
+            d: "M0,0L10,0",
+            markerEnd: "url(#diagram-a-to-b_pointEnd)",
+          },
+          children: [],
+          kind: "element",
+          style: { strokeDasharray: "0 0 16 4", strokeDashoffset: "0" },
+          tag: "path",
+        },
+        {
+          attributes: {},
+          children: [],
+          kind: "element",
+          style: { stroke: "none" },
+          tag: "rect",
+        },
+        {
+          attributes: {},
+          children: [],
+          kind: "element",
+          style: {},
+          tag: "polygon",
+        },
+        {
+          attributes: { className: "label", transform: "translate(0, -10)" },
+          children: [
+            {
+              attributes: { textAnchor: "middle" },
+              children: [
+                {
+                  attributes: { fontWeight: "normal" },
+                  children: [{ kind: "text", text: "料金 & 計算" }],
+                  kind: "element",
+                  style: {},
+                  tag: "tspan",
+                },
+              ],
+              kind: "element",
+              style: {},
+              tag: "text",
+            },
+          ],
+          kind: "element",
+          style: {},
+          tag: "g",
+        },
+      ],
+      kind: "element",
+      style: {},
+      tag: "g",
+    },
+  ],
+  kind: "element",
+  style: { "--diagram-width": "604px" },
+  tag: "svg",
+};
+
+describe(convertDiagramSvg, () => {
+  it("should keep the elements, text and styles React draws, record the source, and leave mermaid's stylesheet, filters, unused arrowheads and data out when an SVG is drawn", () => {
+    expect(convertDiagramSvg(parseSvg(RENDERED), SOURCE)).toStrictEqual(
+      CONVERTED
+    );
+  });
+
+  it("should refuse the SVG when its root has no view box, which leaves its width unknown", () => {
+    expect(() =>
+      convertDiagramSvg(
+        parseSvg('<svg xmlns="http://www.w3.org/2000/svg"/>'),
+        SOURCE
+      )
+    ).toThrow("no view box");
+  });
+});
+
+/** The text of a drawing whose one element below the root holds `fields`. */
+const drawingWith = (
+  fields: Partial<{
+    attributes: Record<string, string>;
+    style: Record<string, string>;
+    tag: string;
+  }>
+): string =>
+  JSON.stringify({
+    ...CONVERTED,
+    children: [
+      {
+        attributes: {},
+        children: [],
+        kind: "element",
+        style: {},
+        tag: "g",
+        ...fields,
+      },
+    ],
+  });
+
+const CONVERTED_JSON = JSON.stringify(CONVERTED);
+
+describe(findDiagramProblems, () => {
+  it("should find nothing when the drawing was drawn from the source and holds only what a drawing may", () => {
+    expect(findDiagramProblems(CONVERTED_JSON, SOURCE)).toStrictEqual([]);
+  });
+
+  it("should find nothing when a quoted url() in capitals points at an element of the drawing", () => {
+    expect(
+      findDiagramProblems(
+        drawingWith({ attributes: { id: "m", markerEnd: "URL( '#m')" } }),
+        SOURCE
+      )
+    ).toStrictEqual([]);
+  });
+
+  it("should find it missing when no drawing was committed", () => {
+    expect(findDiagramProblems(undefined, SOURCE)).toStrictEqual([
+      { kind: "missing" },
+    ]);
+  });
+
+  it("should find it malformed when the file is not an element tree", () => {
+    expect(findDiagramProblems('{"tag":"svg"}', SOURCE)).toStrictEqual([
+      { kind: "malformed" },
+    ]);
+  });
+
+  it("should find it stale when it was drawn from another source", () => {
+    expect(
+      findDiagramProblems(CONVERTED_JSON, `${SOURCE}\n    b --> c`)
+    ).toStrictEqual([{ kind: "stale" }]);
+  });
+
+  it("should find it malformed when a run of text carries no text", () => {
+    expect(findDiagramProblems('{"kind":"text"}', SOURCE)).toStrictEqual([
+      { kind: "malformed" },
+    ]);
+  });
+
+  it("should find it stale when its root is text rather than an element", () => {
+    expect(
+      findDiagramProblems('{"kind":"text","text":"a"}', SOURCE)
+    ).toStrictEqual([{ kind: "stale" }]);
+  });
+
+  it.each<readonly [string, string, unknown]>([
+    [
+      "a script",
+      drawingWith({ tag: "script" }),
+      { kind: "tag", name: "script" },
+    ],
+    [
+      "a foreignObject",
+      drawingWith({ tag: "foreignObject" }),
+      { kind: "tag", name: "foreignObject" },
+    ],
+    [
+      "an event handler",
+      drawingWith({ attributes: { onClick: "alert(1)" } }),
+      { kind: "attribute", name: "onClick" },
+    ],
+    [
+      "a link",
+      drawingWith({ attributes: { href: "#a" } }),
+      { kind: "attribute", name: "href" },
+    ],
+    [
+      "inner HTML",
+      drawingWith({ attributes: { dangerouslySetInnerHTML: "<b>" } }),
+      { kind: "attribute", name: "dangerouslySetInnerHTML" },
+    ],
+    [
+      "a style property outside the ones a drawing sets",
+      drawingWith({ style: { backgroundImage: "none" } }),
+      { kind: "style", name: "backgroundImage" },
+    ],
+    [
+      "a url() outside the drawing",
+      drawingWith({
+        attributes: { markerEnd: "url(https://example.com/a.svg#m)" },
+      }),
+      { kind: "reference", value: "url(https://example.com/a.svg#m)" },
+    ],
+    [
+      "a class the app's stylesheet does not style",
+      drawingWith({ attributes: { className: "root edge-thickness-thick" } }),
+      { kind: "class", name: "edge-thickness-thick" },
+    ],
+    [
+      "a url() written in capitals outside the drawing",
+      drawingWith({ attributes: { markerEnd: "URL(https://example.com/m)" } }),
+      { kind: "reference", value: "URL(https://example.com/m)" },
+    ],
+    [
+      "a url() to an id no element of the drawing carries",
+      drawingWith({ attributes: { markerEnd: "url(#lesson-title)" } }),
+      { kind: "reference", value: "url(#lesson-title)" },
+    ],
+    [
+      "a url() to a class rather than an id",
+      drawingWith({
+        attributes: { className: "root", markerEnd: "url(#root)" },
+      }),
+      { kind: "reference", value: "url(#root)" },
+    ],
+    [
+      "a backslash, which CSS reads as an escape",
+      drawingWith({ style: { stroke: String.raw`u\72l(a)` } }),
+      { kind: "reference", value: String.raw`u\72l(a)` },
+    ],
+    [
+      "a quoted url() outside the drawing in a style",
+      drawingWith({ style: { stroke: "url('data:image/svg+xml,a')" } }),
+      { kind: "reference", value: "url('data:image/svg+xml,a')" },
+    ],
+  ])("should refuse the drawing when it holds %s", (_part, tree, problem) => {
+    expect(findDiagramProblems(tree, SOURCE)).toStrictEqual([problem]);
+  });
+});
+
+const nodeOf = (id: string, mode: RoadmapNode["mode"]): RoadmapNode => ({
+  category: "start",
+  id,
+  mode,
+  summary: "",
+  tier: 0,
+  timing: "いつでも",
+  title: id,
+  track: "start",
+});
+describe(collectLessonDiagrams, () => {
+  it("should find the diagrams among the lessons' lines when some items have no lesson", () => {
+    const nodes = [
+      nodeOf("marked", { kind: "progress" }),
+      nodeOf("lesson", {
+        kind: "dialog",
+        lines: ["a", { items: ["b"], kind: "list" }, DIAGRAM],
+      }),
+    ];
+    expect(collectLessonDiagrams(nodes)).toStrictEqual([DIAGRAM]);
+  });
+});
+
+describe(findOrphanDiagramFiles, () => {
+  it("should find the drawings no diagram is drawn to when other files sit beside them", () => {
+    expect(
+      findOrphanDiagramFiles(
+        ["a-to-b.diagram.json", "gone.diagram.json", "lesson.ts"],
+        [DIAGRAM]
+      )
+    ).toStrictEqual(["gone.diagram.json"]);
+  });
+});
+
+describe(diagramSvgId, () => {
+  it("should prefix the diagram's name when it names the SVG, so the ids inside two drawings never meet", () => {
+    expect(diagramSvgId("a-to-b")).toBe("diagram-a-to-b");
+  });
+});
+
+describe("the drawings committed beside the lessons", () => {
+  const directory = path.resolve(
+    import.meta.dirname,
+    "../..",
+    DIAGRAM_DIRECTORY
+  );
+  const diagrams = collectLessonDiagrams(NODES);
+  const readDrawing = (name: string): string | undefined => {
+    const file = path.join(directory, diagramFileName(name));
+    return existsSync(file) ? readFileSync(file, "utf-8") : undefined;
+  };
+
+  it("should hold a drawing for every diagram, drawn from its source and holding only what a drawing may, when `bun run diagrams` has run since the sources last changed", () => {
+    expect(
+      diagrams.map(({ name, source }) => ({
+        name,
+        problems: findDiagramProblems(readDrawing(name), source),
+      }))
+    ).toStrictEqual(diagrams.map(({ name }) => ({ name, problems: [] })));
+  });
+
+  it("should hold no drawing when no diagram names it", () => {
+    expect(
+      findOrphanDiagramFiles(readdirSync(directory), diagrams)
+    ).toStrictEqual([]);
+  });
+});

@@ -927,6 +927,123 @@ html:has([data-map-canvas]) {
 }
 
 /*
+ * A diagram takes the card's whole width rather than the line length a
+ * paragraph keeps, up to the width it was drawn at. On a touch screen it
+ * shrinks no further than three quarters of that, so its 16px labels stay at
+ * 12px or more, and past that it scrolls sideways in its own box under a
+ * swipe, which ends there rather than going back a page. With a mouse or a
+ * trackpad, where the reader may scroll with keys alone, it always fits the
+ * card, and the browser's zoom enlarges it. Its labels take the app's face at
+ * 16px with no added tracking, the setting the boxes around them were sized
+ * for.
+ */
+[data-lesson-line]:has([data-lesson-figure]) {
+  max-inline-size: none;
+}
+
+/*
+ * The description under a diagram ranks below it: set at body size in the
+ * muted ink, with the line length body text takes.
+ */
+[data-lesson-figure] figcaption {
+  max-inline-size: 40em;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+[data-lesson-diagram] {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  cursor: auto;
+}
+
+[data-lesson-diagram] svg {
+  display: block;
+  width: 100%;
+  max-width: var(--diagram-width);
+  height: auto;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  letter-spacing: normal;
+}
+
+@media (pointer: coarse) {
+  [data-lesson-diagram] svg {
+    min-width: calc(var(--diagram-width) * 0.75);
+  }
+}
+
+/*
+ * The diagram takes the card's colours, so it follows the theme: a box is the
+ * map's surface outlined in the strong colour, a group is a dashed outline in
+ * muted ink, and a line and its arrowhead are muted ink, with a label on a
+ * line set on the card so the line breaks around it.
+ */
+[data-lesson-diagram] text {
+  fill: var(--card-foreground);
+}
+
+[data-lesson-diagram] .node .label text {
+  text-anchor: middle;
+}
+
+[data-lesson-diagram] .node :is(rect, polygon, circle, ellipse, path) {
+  fill: var(--map-surface);
+  stroke: var(--strong);
+  stroke-width: 1.5px;
+}
+
+[data-lesson-diagram] .node .label rect {
+  fill: none;
+  stroke: none;
+}
+
+[data-lesson-diagram] .cluster rect {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 1px;
+  stroke-dasharray: 6 4;
+}
+
+/*
+ * Mermaid sets a group's label on its top edge when labels are SVG text, so
+ * the label moves down inside the group, clear of the dashed outline.
+ */
+[data-lesson-diagram] .cluster-label text {
+  fill: var(--muted-foreground);
+  transform: translateY(0.75em);
+}
+
+[data-lesson-diagram] .flowchart-link {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 1.5px;
+}
+
+/*
+ * A dotted relation, which Mermaid writes as `-.->`, keeps its dots, set
+ * finer than a group's dashed outline so the two never read alike.
+ */
+[data-lesson-diagram] .flowchart-link.edge-pattern-dotted {
+  stroke-dasharray: 2 4;
+}
+
+/* A link Mermaid writes as `~~~` only places two groups side by side. */
+[data-lesson-diagram] .edge-thickness-invisible {
+  fill: none;
+  stroke: none;
+}
+
+[data-lesson-diagram] .marker {
+  fill: var(--muted-foreground);
+  stroke: none;
+}
+
+[data-lesson-diagram] .edgeLabel rect {
+  fill: var(--map-card);
+}
+
+/*
  * Moving to the next line plays like advancing a slide: the line fades out
  * and drifts up a little, then the next one rises into its place, so two
  * lines are never on screen at once. Going back plays the same steps the

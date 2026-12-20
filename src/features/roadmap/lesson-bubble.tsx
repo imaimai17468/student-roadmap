@@ -1,6 +1,12 @@
 import type { AnimationEvent } from "react";
+import { LessonDiagramFigure } from "./lesson-diagram-figure.tsx";
 import { LessonWholeLine } from "./lesson-whole-line.tsx";
-import type { BubbleContent, Reveal, TypedPiece } from "./lesson.ts";
+import type {
+  BubbleContent,
+  Reveal,
+  TextBubble,
+  TypedPiece,
+} from "./lesson.ts";
 import { splitIntoPieces } from "./lesson.ts";
 import type { MapCustomStyle } from "./map-custom-style.ts";
 
@@ -21,7 +27,7 @@ interface CopyElements {
 const ELEMENTS_OF_KIND = {
   list: { copy: "ul", piece: "li" },
   paragraph: { copy: "span", piece: "span" },
-} satisfies Record<BubbleContent["kind"], CopyElements>;
+} satisfies Record<TextBubble["kind"], CopyElements>;
 
 /**
  * The pieces' own animations end inside the typed copy, so the line's motion
@@ -32,8 +38,9 @@ const keepPieceAnimationsInside = (event: AnimationEvent) => {
 };
 
 /**
- * What one bubble of a lesson shows: a paragraph as it is written, or a list
- * with each item on a line of its own behind a bullet. Assistive technology
+ * What one bubble of a lesson shows: a paragraph as it is written, a list
+ * with each item on a line of its own behind a bullet, or a diagram with its
+ * description, which has no text to type in. For words, assistive technology
  * reads a copy of the whole line, so a screen reader hears it once, in full,
  * and the copy on screen, hidden from it, types in a piece at a time while
  * `reveal` is typing. Every piece is laid out from the start, so the bubble
@@ -44,6 +51,9 @@ export const LessonBubble = ({
   onPieceShown,
   reveal,
 }: LessonBubbleProps) => {
+  if (bubble.kind === "mermaid") {
+    return <LessonDiagramFigure diagram={bubble} />;
+  }
   const { copy: Copy, piece: Piece } = ELEMENTS_OF_KIND[bubble.kind];
   return (
     <>
