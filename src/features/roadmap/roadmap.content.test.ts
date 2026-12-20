@@ -602,6 +602,31 @@ describe("the roadmap content", () => {
     );
   });
 
+  it("should lead from 勉強の始め方 and 自分の興味・関心を知る of 探索駆動 to the lessons and steps under each, when the track is listed", () => {
+    expect({
+      interest: below("te-interest").map(labelOf),
+      start: below("te-start").map(labelOf),
+    }).toStrictEqual({
+      interest: [
+        "面白いと感じたことを振り返る progress",
+        "疑問に思ったことを深掘りする progress",
+        "今まで触れてこなかった技術に触れる progress",
+        "興味のある領域を見つける progress",
+        "他者の興味に便乗する dialog",
+      ],
+      start: [
+        "教材の探し方 dialog",
+        "技術情報の調べ方 dialog",
+        "AIの活用方法 dialog",
+        "分からないこととの向き合い方 dialog",
+        "学習を継続するための考え方 dialog",
+        "上達するということ dialog",
+        "下手である時間 dialog",
+        "学び捨てるということ dialog",
+      ],
+    });
+  });
+
   it("should open the nine groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps or, in 働くということ, over lessons, when the track is listed", () => {
     expect(groupsBelow("career-intro")).toStrictEqual([
       ...asLessonGroups([
