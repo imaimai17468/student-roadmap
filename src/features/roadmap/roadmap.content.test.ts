@@ -672,6 +672,21 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open 形式手法 under 共通技術 as a lesson over its lesson and steps, when the track is listed", () => {
+    expect(below("tc-formal").map(labelOf)).toStrictEqual([
+      "何を証明したのか dialog",
+      "形式仕様・形式検証 progress",
+      "不変条件・安全性・活性 progress",
+      "事前条件・事後条件 progress",
+      "モデル検査 progress",
+      "定理証明 progress",
+      "TLA+ progress",
+      "Alloy progress",
+      "Lean progress",
+      "Dafny progress",
+    ]);
+  });
+
   it("should lead from チーム開発 of 目的駆動 to its lessons on development processes before its steps, when the track is listed", () => {
     expect(below("tp-team").map(labelOf)).toStrictEqual([
       "ウォーターフォールとアジャイル dialog",
