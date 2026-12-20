@@ -10,7 +10,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-stance",
     lines: AI_LESSON_LINES["ai-stance"],
-    summary: "「AIとの向き合い方」について、案内役と話しながら知る。",
+    summary:
+      "AIの活用とは、自分の外側にある知能を自分の目的のために扱うことであり、AIを使うことも使わないことも、それ自体を目的にしなくてよいことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "AIとの向き合い方",
   },
