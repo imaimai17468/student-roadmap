@@ -1,0 +1,10 @@
+---
+description: How the owner's lessons and the map's items may be changed
+paths: src/features/roadmap/*.content.ts
+---
+
+# The owner's writing
+
+A lesson's lines are the owner's text, entered exactly as the owner gave it, one paragraph to a line. A lesson changes only where the owner has supplied its full replacement text. Where an issue asks to remove overlap, tighten, or restructure lessons without giving that text, keep the current lines and ask the owner for the text, even when the overlap looks plain, because a summary or a rewrite by an agent loses the owner's own thinking and voice, which is what the lessons are for.
+
+Items (steps and reflection prompts) are different: their titles and descriptions may be written, merged, or removed by an agent following the policy the issue states. When an item is folded into another, add the pair to `MERGED_ITEMS` in `merged-items.content.ts`, so a status already saved for the folded item carries over to the one that took it over.
