@@ -313,7 +313,7 @@ describe(placeCategoryLabels, () => {
     });
   });
 
-  it("should set the name near the hub, at the room the hub's ring leaves there, when the shortest track ends too close for the name further out", () => {
+  it("should set the name near the hub, at the room the hub's ring leaves there, when its track ends too close for the name further out", () => {
     expect(
       placed(
         placeCategoryLabels(
