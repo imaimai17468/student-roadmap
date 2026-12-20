@@ -6,6 +6,7 @@ import {
   labelHalfSize,
   placeCategoryLabels,
 } from "./category-label.ts";
+import type { SectorStep } from "./graph.ts";
 import { CATEGORY_LABEL } from "./map.tuning.ts";
 import { FIT_VIEW, measuredScreenOf, UNMEASURED_SCREEN } from "./viewport.ts";
 
@@ -23,6 +24,20 @@ const sectorOf = (
   outer,
   steps: [{ from, outer, to }],
   to,
+});
+
+/** A sector made of `steps`, tracks clockwise from the first to the last. */
+const steppedSectorOf = (
+  first: SectorStep,
+  ...rest: readonly SectorStep[]
+): SectorToLabel => ({
+  category: "ability",
+  from: first.from,
+  inner: 160,
+  label: "能力形成",
+  outer: Math.max(first.outer, ...rest.map((step) => step.outer)),
+  steps: [first, ...rest],
+  to: rest.at(-1)?.to ?? first.to,
 });
 
 /**
@@ -152,7 +167,7 @@ describe(placeCategoryLabels, () => {
     });
   });
 
-  it("should keep a spot when the far corners of its clear box just reach the outer edge of the sector's shortest track", () => {
+  it("should keep a spot when the far corners of its clear box just reach the outer edge of its track", () => {
     const half = labelHalfSize("能力形成", 200);
     const outer = Math.hypot(
       640 + (half.width + CATEGORY_LABEL.clearance),
@@ -166,6 +181,47 @@ describe(placeCategoryLabels, () => {
         })
       )
     ).toStrictEqual({ at: [{ x: 640, y: 0 }], size: 200 });
+  });
+
+  it("should set the name in a track reaching further out than the next, at its largest, when the shorter track ends too close for it", () => {
+    // Above the horizontal the track ends 3000 out, and below it 1000 out,
+    // which holds a name only up to 176.923 near the hub.
+    expect(
+      placed(
+        placeCategoryLabels(
+          [
+            steppedSectorOf(
+              { from: -Math.PI / 4, outer: 3000, to: 0 },
+              { from: 0, outer: 1000, to: Math.PI / 4 }
+            ),
+          ],
+          nothing
+        )
+      )
+    ).toStrictEqual({
+      at: [{ x: 1648, y: -328 }],
+      size: CATEGORY_LABEL.largest,
+    });
+  });
+
+  it("should keep the name off the corners of the shorter tracks on either side when its clear box would cover them with every corner of its own inside the tracks", () => {
+    // At its largest on the horizontal 1320 out, the clear box's corners lie
+    // inside the tracks, but it covers the shorter tracks' corners 1000 out,
+    // 15 degrees above and below the horizontal.
+    expect(
+      placed(
+        placeCategoryLabels(
+          [
+            steppedSectorOf(
+              { from: -Math.PI / 4, outer: 1000, to: -Math.PI / 12 },
+              { from: -Math.PI / 12, outer: 3000, to: Math.PI / 12 },
+              { from: Math.PI / 12, outer: 1000, to: Math.PI / 4 }
+            ),
+          ],
+          nothing
+        )
+      )
+    ).toStrictEqual({ at: [{ x: 2000, y: 0 }], size: 459.749 });
   });
 
   it("should set the name further out when the sector's angle is too narrow for it near the hub", () => {
