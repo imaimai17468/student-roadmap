@@ -274,7 +274,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-context",
     lines: AI_LESSON_LINES["ai-context"],
-    summary: `「タスク・コンテキスト設計」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `コンテキストを充実させることと与える情報の量を増やすことは異なり、AIがその時点で必要な判断を行うために適切な情報へ到達できるようにすることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "AI に作業を頼み始めたら",
     title: "タスク・コンテキスト設計",
     under: [
@@ -282,14 +282,15 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-goal-over-steps",
         lines: AI_LESSON_LINES["ai-goal-over-steps"],
         summary:
-          "「手順ではなく目的を伝える」について、案内役と話しながら知る。",
+          "人間が先に解決方法を決めるとAIの問題解決能力を利用する機会を失うことと、目的と制約を明確にすることはAIが自由に問題を解決するための前提を作ることであることを、案内役と話しながら知る。",
         timing: "AI に作業を頼み始めたら",
         title: "手順ではなく目的を伝える",
       },
       {
         id: "ai-done-criteria",
         lines: AI_LESSON_LINES["ai-done-criteria"],
-        summary: "「完了条件を定義する」について、案内役と話しながら知る。",
+        summary:
+          "完了条件は実装によって実現される状態として定義できる場合があることと、仕事が完了したと判断できる仕組みがあってこそ自律的な開発は成立することを、案内役と話しながら知る。",
         timing: "AI に作業を頼み始めたら",
         title: "完了条件を定義する",
       },
