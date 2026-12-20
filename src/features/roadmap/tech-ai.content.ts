@@ -936,14 +936,15 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-making",
     lines: AI_LESSON_LINES["ai-making"],
-    summary: `「AI時代のものづくり」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `ものを作る費用が下がることで実装以外の判断が大きな意味を持つ場面が増える一方、技術を知っていることで新しい目的が生まれることもあり、ものづくりの目的まで技術の進歩によって決められる必要はないことを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "AI時代のものづくり",
     under: [
       {
         id: "ai-amplifier",
         lines: AI_LESSON_LINES["ai-amplifier"],
-        summary: "「AIは増幅器なのか」について、案内役と話しながら知る。",
+        summary:
+          "AIは既存の能力を増幅すると同時に存在しなかった能力を補い、誤った判断の影響範囲も広げることと、人間がどのような能力を持つ必要があるのかを変化させる存在でもあることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "AIは増幅器なのか",
       },
@@ -951,14 +952,15 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-code-as-memory",
         lines: AI_LESSON_LINES["ai-code-as-memory"],
         summary:
-          "「コードそのものがメモリである」について、案内役と話しながら知る。",
+          "型やテスト、依存関係、スキーマなどソースコードそのものに多くの知識が含まれ、知識を蓄積することは知識をより適切な構造へ移すことでもあることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "コードそのものがメモリである",
       },
       {
         id: "ai-implementation-vs-understanding",
         lines: AI_LESSON_LINES["ai-implementation-vs-understanding"],
-        summary: "「実装コストと理解コスト」について、案内役と話しながら知る。",
+        summary:
+          "コードを生成する費用が下がってもそのコードを理解する費用まで下がるとは限らず、減らしたいのはコードの行数ではなく目的の達成に必要のない複雑さであることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "実装コストと理解コスト",
       },
