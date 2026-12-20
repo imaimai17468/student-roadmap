@@ -618,7 +618,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-orchestration",
     lines: AI_LESSON_LINES["ai-orchestration"],
-    summary: `「オーケストレーション・並列化」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `複数のエージェントを動かすことと複数の仕事を成立させることは異なり、オーケストレーションは複数の主体による仕事を一つの成果として成立させるための技術であることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "コーディングエージェントに慣れたら",
     title: "オーケストレーション・並列化",
     under: [
@@ -626,7 +626,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-parallel-after-trust",
         lines: AI_LESSON_LINES["ai-parallel-after-trust"],
         summary:
-          "「信頼できるようになってから並列化する」について、案内役と話しながら知る。",
+          "並列化によって増えるのは正しい成果だけではなく、並列化は信頼を作る手段ではなく、信頼できる仕組みの能力を拡張する手段であることを、案内役と話しながら知る。",
         timing: "コーディングエージェントに慣れたら",
         title: "信頼できるようになってから並列化する",
       },
@@ -634,7 +634,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-bottleneck",
         lines: AI_LESSON_LINES["ai-bottleneck"],
         summary:
-          "「ボトルネックはどこにあるのか」について、案内役と話しながら知る。",
+          "実装が速くなると別のボトルネックが目立つようになり、エンジニアリングの目的は個々の作業を最速にすることではなく、目的の達成を妨げているものを取り除くことであることを、案内役と話しながら知る。",
         timing: "コーディングエージェントに慣れたら",
         title: "ボトルネックはどこにあるのか",
       },
