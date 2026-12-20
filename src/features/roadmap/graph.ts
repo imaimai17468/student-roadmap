@@ -1,4 +1,4 @@
-import { Array, Option, Record } from "effect";
+import { Array, Option, Record, Schema } from "effect";
 import type { SectorToLabel } from "./category-label.ts";
 import { labelHalfSize, placeCategoryLabels } from "./category-label.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
@@ -14,7 +14,7 @@ import {
   LABEL_HALF_WIDTH,
   NODE_SIZE,
   PACKING_SEARCH,
-  RING_RADII,
+  RINGS,
   SECTOR_RADII,
   SEPARATION_BOX,
   SEPARATION_HALF,
@@ -56,23 +56,33 @@ export interface Track {
  * would not fit inside its angle there, and a node a comb holds sits where
  * the comb puts it.
  */
-export type Tier = 0 | 1 | 2 | 3 | 4 | 5;
+export type Tier = typeof TierSchema.Type;
+
+const TierSchema = Schema.Literals([0, 1, 2, 3, 4, 5, 6]);
+
+/** Every tier, from the hub outward, each one more than the last. */
+export const TIERS = TierSchema.literals;
+
+/** Whether `tier` is the hub's, the first of `TIERS`. */
+const isHubTier = (tier: Tier): boolean => tier === TIERS[0];
+
+/**
+ * The least distance a node of `tier` sits from the hub, in graph units: the
+ * hub on the centre, the first tier on the first ring, and each tier
+ * after it one ring's step beyond the tier inside it.
+ */
+const ringRadiusOf = (tier: Tier): number => {
+  if (isHubTier(tier)) {
+    return 0;
+  }
+  return RINGS.first + (tier - 1) * RINGS.step;
+};
 
 /**
  * The part a node plays on the map: the hub, a lesson the guide speaks, or a
  * step whose status the student marks.
  */
 export type NodeRole = "hub" | "lesson" | "step";
-
-/** Only the hub sits on tier 0, at the centre. */
-const IS_HUB_TIER = {
-  0: true,
-  1: false,
-  2: false,
-  3: false,
-  4: false,
-  5: false,
-} satisfies Record<Tier, boolean>;
 
 const ROLE_OF_MODE = {
   dialog: "lesson",
@@ -84,7 +94,7 @@ export const nodeRoleOf = (node: {
   readonly mode: NodeMode;
   readonly tier: Tier;
 }): NodeRole => {
-  if (IS_HUB_TIER[node.tier]) {
+  if (isHubTier(node.tier)) {
     return "hub";
   }
   return ROLE_OF_MODE[node.mode.kind];
@@ -362,9 +372,6 @@ interface PlacedBus {
 }
 
 const CENTRE: Point = { x: 0, y: 0 };
-
-/** How far one ring lies beyond the one inside it. */
-const RING_STEP = RING_RADII[2] - RING_RADII[1];
 
 /** Whether `left` and `right` hold the same ids, in any order. */
 const isSameSet = (
@@ -656,8 +663,8 @@ const placesOf = (
       const angle = (span.from + span.to) / 2;
       const onRing = pointAt(
         Math.max(
-          RING_RADII[node.tier],
-          ...parents.map(({ at }) => Math.hypot(at.x, at.y) + RING_STEP)
+          ringRadiusOf(node.tier),
+          ...parents.map(({ at }) => Math.hypot(at.x, at.y) + RINGS.step)
         ),
         angle
       );

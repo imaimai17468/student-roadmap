@@ -101,7 +101,8 @@ describe(outlineGraph, () => {
     [2, 3],
     [3, 4],
     [4, 5],
-    [5, 5],
+    [5, 6],
+    [6, 6],
   ] satisfies readonly (readonly [Tier, Tier])[])(
     "should write an item one tier out, staying on the outermost, when its root sits on tier %i (giving %i)",
     (from, to) => {
