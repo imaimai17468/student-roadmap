@@ -332,6 +332,213 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         ],
       },
       {
+        id: "tm-be-js-runtime",
+        lines: TECH_LESSON_LINES["tm-be-js-runtime"],
+        summary: `プログラミング言語とその言語を実行する環境は別であり、ランタイムの違いは実行速度だけでなく処理の単位やリソース管理、提供する API といった設計に関わる違いであることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "JavaScript に慣れたら",
+        title: "JavaScriptランタイム",
+        under: [
+          {
+            id: "tm-be-nodejs",
+            summary:
+              "Node.js の公式ドキュメントに沿って、小さな HTTP サーバーを動かしてみる。長い歴史の中で育ったエコシステムと、ブラウザにはないファイルやプロセスを扱う機能に触れる。",
+            timing: "JavaScript に慣れたら",
+            title: "Node.js",
+          },
+          {
+            id: "tm-be-deno",
+            summary:
+              "Deno の公式ドキュメントに沿って、小さな HTTP サーバーを動かしてみる。ファイルやネットワークへのアクセスに許可が要る権限管理と、Web 標準の API を確かめる。",
+            timing: "JavaScript に慣れたら",
+            title: "Deno",
+          },
+          {
+            id: "tm-be-bun",
+            summary:
+              "Bun の公式ドキュメントに沿って、小さな HTTP サーバーを動かしてみる。実行環境にパッケージ管理やテストの道具がまとまっていることを確かめる。",
+            timing: "JavaScript に慣れたら",
+            title: "Bun",
+          },
+          {
+            id: "tm-be-workerd",
+            summary:
+              "Cloudflare Workers の基盤である workerd の上で、リクエストごとに処理を実行するアプリケーションを動かしてみる。長く起動し続けるサーバーとの違いを確かめる。",
+            timing: "JavaScript に慣れたら",
+            title: "workerd",
+          },
+        ],
+      },
+      {
+        id: "tm-be-web-framework",
+        lines: TECH_LESSON_LINES["tm-be-web-framework"],
+        summary: `フレームワークによって提供する機能の範囲や設計上の規律が異なり、フレームワークが設計を制約することにも制約しないことにも価値と責任があることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "プログラミング言語に慣れたら",
+        title: "Webフレームワーク・HTTPライブラリ",
+        under: [
+          {
+            id: "tm-be-express",
+            summary:
+              "Express の公式ガイドに沿って、ルーティングとミドルウェアで小さな API を作ってみる。長く使われてきた JavaScript のフレームワークの書き方に触れる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Express",
+          },
+          {
+            id: "tm-be-fastify",
+            summary:
+              "Fastify の公式ドキュメントに沿って、小さな API を作ってみる。スキーマによる入力の検証と、プラグインで機能を組み合わせる仕組みを確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Fastify",
+          },
+          {
+            id: "tm-be-nestjs",
+            summary:
+              "NestJS の公式ドキュメントに沿って、小さな API を作ってみる。TypeScript で規約、モジュール、依存性注入を使ってアプリケーションを組み立てる考え方を確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "NestJS",
+          },
+          {
+            id: "tm-be-hono",
+            summary:
+              "Hono の公式ドキュメントに沿って、小さな API を作ってみる。Web 標準を土台にして、異なる実行環境で同じコードが動くことを確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Hono",
+          },
+          {
+            id: "tm-be-elysia",
+            summary:
+              "Elysia の公式ドキュメントに沿って、小さな API を作ってみる。サーバーからクライアントまで型がつながるエンドツーエンドの型安全性と、Bun との関係を確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Elysia",
+          },
+          {
+            id: "tm-be-django",
+            summary:
+              "Django の公式チュートリアルで、データベースや管理画面まで含むアプリケーションを作ってみる。必要な機能がはじめからそろっている Batteries Included の考え方を確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Django",
+          },
+          {
+            id: "tm-be-flask",
+            summary:
+              "Flask の公式チュートリアルで、小さなアプリケーションを作ってみる。最小限の機能から始めて、必要なものを組み合わせていく設計を確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Flask",
+          },
+          {
+            id: "tm-be-fastapi",
+            summary:
+              "FastAPI の公式チュートリアルで、小さな API を作ってみる。型情報から入力の検証や API の仕様書が作られることを確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "FastAPI",
+          },
+          {
+            id: "tm-be-spring-boot",
+            summary:
+              "Spring Boot の公式ガイドで、小さな API を作ってみる。依存性注入を中心に大規模なアプリケーションを組み立てる考え方に触れる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Spring Boot",
+          },
+          {
+            id: "tm-be-quarkus",
+            summary:
+              "Quarkus の公式ガイドで、小さな API を作ってみる。コンテナやクラウド環境での起動時間やメモリ消費を意識した Java の開発を確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Quarkus",
+          },
+          {
+            id: "tm-be-ktor",
+            summary:
+              "Ktor の公式ドキュメントに沿って、小さな API を作ってみる。Kotlin のコルーチンを使った非同期処理の書き方を確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Ktor",
+          },
+          {
+            id: "tm-be-aspnet-core",
+            summary:
+              "ASP.NET Core の公式チュートリアルで、小さな API を作ってみる。C# と .NET で Web アプリケーションを組み立てる仕組みに触れる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "ASP.NET Core",
+          },
+          {
+            id: "tm-be-rails",
+            summary:
+              "Ruby on Rails の公式ガイドで、小さなアプリケーションを作ってみる。設定より規約を優先する Convention over Configuration で、決まった形に沿うと書く量が減ることを確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Ruby on Rails",
+          },
+          {
+            id: "tm-be-sinatra",
+            summary:
+              "Sinatra の公式ドキュメントに沿って、小さなアプリケーションを作ってみる。最小限の機能から必要なものを組み合わせる設計を、Rails と比べてみる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Sinatra",
+          },
+          {
+            id: "tm-be-laravel",
+            summary:
+              "Laravel の公式ドキュメントに沿って、小さなアプリケーションを作ってみる。PHP で必要な機能を統合的に提供するフレームワークの構成に触れる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Laravel",
+          },
+          {
+            id: "tm-be-symfony",
+            summary:
+              "Symfony の公式ドキュメントに沿って、小さなアプリケーションを作ってみる。部品として個別にも使えるコンポーネントを組み合わせる構成を確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Symfony",
+          },
+          {
+            id: "tm-be-go-net-http",
+            summary:
+              "Go の標準ライブラリ net/http だけで、小さな HTTP サーバーを作ってみる。フレームワークに頼らずに、ルーティングやミドルウェアをどこまで書けるかを確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "net/http（Go標準ライブラリ）",
+          },
+          {
+            id: "tm-be-gin",
+            summary:
+              "Gin の公式ドキュメントに沿って、小さな API を作ってみる。net/http だけで書いた場合と、何が楽になり何が隠れるのかを比べる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Gin",
+          },
+          {
+            id: "tm-be-echo",
+            summary:
+              "Echo の公式ドキュメントに沿って、小さな API を作ってみる。ルーティングやミドルウェア、入力の検証をどう提供しているかを確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Echo",
+          },
+          {
+            id: "tm-be-chi",
+            summary:
+              "chi の公式ドキュメントに沿って、小さな API を作ってみる。標準ライブラリの net/http と互換性を保ったまま、ミドルウェアを合成する仕組みを確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "chi",
+          },
+          {
+            id: "tm-be-axum",
+            summary:
+              "Axum の公式ドキュメントに沿って、小さな API を作ってみる。Rust の型システムと、Tower を使った処理の合成を確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Axum",
+          },
+          {
+            id: "tm-be-actix-web",
+            summary:
+              "Actix Web の公式ドキュメントに沿って、小さな API を作ってみる。Rust で Web サーバーを書くときの、Axum とは異なる書き方を比べる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Actix Web",
+          },
+          {
+            id: "tm-be-rocket",
+            summary:
+              "Rocket の公式ガイドに沿って、小さな API を作ってみる。属性を使ってルーティングや入力の取り出しを宣言的に書く方法を確かめる。",
+            timing: "プログラミング言語に慣れたら",
+            title: "Rocket",
+          },
+        ],
+      },
+      {
         id: "tm-be-http",
         summary:
           "ブラウザとサーバーがやり取りする HTTP の仕組みを学ぶ。リクエストとレスポンスの中身を実際に見てみる。",

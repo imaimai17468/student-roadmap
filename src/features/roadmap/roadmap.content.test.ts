@@ -623,6 +623,45 @@ describe("the roadmap content", () => {
     ]);
   });
 
+  it("should lead from バックエンド to JavaScriptランタイム and Webフレームワーク・HTTPライブラリ, each a lesson over the tools under it, when the track is listed", () => {
+    expect({
+      frameworks: below("tm-be-web-framework").map(labelOf),
+      runtimes: below("tm-be-js-runtime").map(labelOf),
+    }).toStrictEqual({
+      frameworks: [
+        "Express progress",
+        "Fastify progress",
+        "NestJS progress",
+        "Hono progress",
+        "Elysia progress",
+        "Django progress",
+        "Flask progress",
+        "FastAPI progress",
+        "Spring Boot progress",
+        "Quarkus progress",
+        "Ktor progress",
+        "ASP.NET Core progress",
+        "Ruby on Rails progress",
+        "Sinatra progress",
+        "Laravel progress",
+        "Symfony progress",
+        "net/http（Go標準ライブラリ） progress",
+        "Gin progress",
+        "Echo progress",
+        "chi progress",
+        "Axum progress",
+        "Actix Web progress",
+        "Rocket progress",
+      ],
+      runtimes: [
+        "Node.js progress",
+        "Deno progress",
+        "Bun progress",
+        "workerd progress",
+      ],
+    });
+  });
+
   it("should open ソフトウェア設計, フロントエンドアーキテクチャ and バックエンドアーキテクチャ as lessons over their own lessons and steps, when the track is listed", () => {
     expect({
       backend: below("tm-be-architecture").map(labelOf),
