@@ -102,7 +102,7 @@ export const NodeDetail = ({
       {node.links && (
         <section
           aria-labelledby="node-detail-links"
-          className="flex flex-col gap-1"
+          className="flex flex-col gap-2"
           data-detail-part="links"
         >
           <h3
@@ -111,11 +111,11 @@ export const NodeDetail = ({
           >
             {PAGE_COPY.linksHeading}
           </h3>
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-2 text-sm leading-snug">
             {node.links.map((link) => (
               <li key={link.url}>
                 <a
-                  className="rounded-sm box-decoration-clone py-1 text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                  className="rounded-sm box-decoration-clone font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                   href={link.url}
                   rel="noopener noreferrer"
                   target="_blank"
