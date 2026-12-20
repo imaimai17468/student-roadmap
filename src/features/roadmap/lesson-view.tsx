@@ -6,7 +6,14 @@ import { Button } from "@/shared/ui/button";
 import { BAND_HALFTONE_PATH } from "./band-halftone.ts";
 import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
-import { hasUnsaid, openScreen, pressNext, settleLine } from "./lesson.ts";
+import { LessonBubble } from "./lesson-bubble.tsx";
+import {
+  classifyLineOnScreen,
+  hasUnsaid,
+  openScreen,
+  pressNext,
+  settleLine,
+} from "./lesson.ts";
 import type { Motion } from "./motion.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
@@ -21,7 +28,7 @@ const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
 };
 
 /** Each new line starts at its top, however far the one before it was scrolled. */
-const showLineFromTop = (line: HTMLSpanElement | null) => {
+const showLineFromTop = (line: HTMLDivElement | null) => {
   line?.closest("[data-lesson-line-scroller]")?.scrollTo({ top: 0 });
 };
 
@@ -141,15 +148,14 @@ export const LessonView = ({
                   data-lesson-line-scroller=""
                   role="presentation"
                 >
-                  <p
+                  <div
                     aria-atomic="true"
                     aria-live="polite"
                     className="font-medium tracking-wide"
                     data-lesson-line=""
                     id="lesson-line"
                   >
-                    <span
-                      className="block"
+                    <div
                       data-lesson-line-motion={screen.motion}
                       data-lesson-line-stage={screen.stage}
                       key={said.length}
@@ -158,9 +164,11 @@ export const LessonView = ({
                       }}
                       ref={showLineFromTop}
                     >
-                      {said.at(-1)}
-                    </span>
-                  </p>
+                      <LessonBubble
+                        bubble={classifyLineOnScreen(screen.position)}
+                      />
+                    </div>
+                  </div>
                 </div>
                 <button
                   aria-describedby="lesson-line"

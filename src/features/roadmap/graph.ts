@@ -89,8 +89,20 @@ export const nodeRoleOf = (node: {
   }
   return ROLE_OF_MODE[node.mode.kind];
 };
+/**
+ * Items the guide sets out in one bubble, each on a line of its own, in the
+ * order they are read.
+ */
+export interface LessonList {
+  readonly items: Array.NonEmptyReadonlyArray<string>;
+  readonly kind: "list";
+}
+
+/** What one bubble of a lesson holds: a paragraph, or a list of items. */
+export type LessonLine = string | LessonList;
+
 /** The lines of a lesson, which always has a first line to show. */
-export type LessonLines = Array.NonEmptyReadonlyArray<string>;
+export type LessonLines = Array.NonEmptyReadonlyArray<LessonLine>;
 
 /**
  * How an item is worked through. The student marks a progress item's status

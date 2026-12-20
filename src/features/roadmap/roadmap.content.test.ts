@@ -2,6 +2,7 @@ import { String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { MarkedKind, NodeMode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
+import { classifyLine } from "./lesson.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
 const ids = new Set(NODES.map((node) => node.id));
@@ -319,14 +320,39 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should give every line of a lesson its own text when the dialog items are listed, so each bubble keeps its own key", () => {
+  it("should give every line of a lesson its own text when the dialog items are listed, so no two bubbles of a lesson repeat each other", () => {
     expect(
       NODES.flatMap((node) => {
         if (node.mode.kind !== "dialog") {
           return [];
         }
-        const { lines } = node.mode;
-        return lines.filter((line, index) => lines.indexOf(line) !== index);
+        const texts = node.mode.lines.map((line) => {
+          const bubble = classifyLine(line);
+          if (bubble.kind === "paragraph") {
+            return bubble.text;
+          }
+          return bubble.items.join("\n");
+        });
+        return texts.filter((text, index) => texts.indexOf(text) !== index);
+      })
+    ).toStrictEqual([]);
+  });
+
+  it("should give every item of a list in a lesson its own text when the dialog items are listed, so each item keeps its own key", () => {
+    expect(
+      NODES.flatMap((node) => {
+        if (node.mode.kind !== "dialog") {
+          return [];
+        }
+        return node.mode.lines.flatMap((line) => {
+          const bubble = classifyLine(line);
+          if (bubble.kind === "paragraph") {
+            return [];
+          }
+          return bubble.items.filter(
+            (item, index) => bubble.items.indexOf(item) !== index
+          );
+        });
       })
     ).toStrictEqual([]);
   });
