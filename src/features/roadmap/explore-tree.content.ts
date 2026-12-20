@@ -76,6 +76,42 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     track: "expertise",
   },
   {
+    category: "ability",
+    id: "te-start-improving",
+    mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-start-improving"] },
+    summary:
+      "上達とは以前できなかったことができるようになることだけでなく、以前の自分にはできなかった判断ができるようになり、世界の見え方が変化することでもあることを、案内役と話しながら知る。",
+    tier: 4,
+    timing: "いつでも",
+    title: "上達するということ",
+    track: "expertise",
+  },
+  {
+    category: "ability",
+    id: "te-start-being-bad",
+    mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-start-being-bad"] },
+    summary:
+      "何かができるようになるまでの間、まだ十分にできない状態を受け入れることの意味と、下手であることは現在の自分の状態を示しているに過ぎないことを、案内役と話しながら知る。",
+    tier: 4,
+    timing: "いつでも",
+    title: "下手である時間",
+    track: "expertise",
+  },
+  {
+    category: "ability",
+    id: "te-start-unlearning",
+    mode: {
+      kind: "dialog",
+      lines: EXPLORE_LESSON_LINES["te-start-unlearning"],
+    },
+    summary:
+      "それまで正しいと思っていたものを見直し、場合によっては手放すことも学びの一部であり、専門性とは方法を使う理由と使わない理由を持てることでもあることを、案内役と話しながら知る。",
+    tier: 4,
+    timing: "いつでも",
+    title: "学び捨てるということ",
+    track: "expertise",
+  },
+  {
     branches: "comb",
     category: "ability",
     id: "te-world",
@@ -499,6 +535,17 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     title: "興味のある領域を見つける",
     track: "expertise",
   },
+  {
+    category: "ability",
+    id: "te-interest-ride",
+    mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-interest-ride"] },
+    summary:
+      "他者が面白いと思っていることに触れることで初めて自分の興味に気づくことがあり、自分が何を好きなのかは他者や世界との関わりの中で新しく形成されていくものでもあることを、案内役と話しながら知る。",
+    tier: 4,
+    timing: "いつでも",
+    title: "他者の興味に便乗する",
+    track: "expertise",
+  },
 ];
 
 export const EXPLORE_EDGES: readonly RoadmapEdge[] = [
@@ -508,6 +555,9 @@ export const EXPLORE_EDGES: readonly RoadmapEdge[] = [
   { from: "te-start", kind: "next", to: "te-start-ai" },
   { from: "te-start", kind: "next", to: "te-start-unknown" },
   { from: "te-start", kind: "next", to: "te-start-continue" },
+  { from: "te-start", kind: "next", to: "te-start-improving" },
+  { from: "te-start", kind: "next", to: "te-start-being-bad" },
+  { from: "te-start", kind: "next", to: "te-start-unlearning" },
   { from: "tech-explore", kind: "next", to: "te-world" },
   { from: "te-world", kind: "next", to: "te-world-jobs" },
   { from: "te-world", kind: "next", to: "te-world-software" },
@@ -546,4 +596,5 @@ export const EXPLORE_EDGES: readonly RoadmapEdge[] = [
   { from: "te-interest", kind: "next", to: "te-interest-question" },
   { from: "te-interest", kind: "next", to: "te-interest-new" },
   { from: "te-interest", kind: "next", to: "te-interest-area" },
+  { from: "te-interest", kind: "next", to: "te-interest-ride" },
 ];
