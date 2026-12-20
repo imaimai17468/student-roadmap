@@ -712,6 +712,23 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open モバイル・デスクトップ over iOS, Android, cross-platform, desktop, device and distribution lessons, each over the steps under it, when the track is listed", () => {
+    expect({
+      fields: below("tm-mobile").map(labelOf),
+      sizes: below("tm-mobile").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "iOS dialog",
+        "Android dialog",
+        "クロスプラットフォーム dialog",
+        "デスクトップ dialog",
+        "デバイスAPI・ライフサイクル dialog",
+        "アプリケーション配信 dialog",
+      ],
+      sizes: [4, 4, 7, 9, 8, 5],
+    });
+  });
+
   it("should open ソフトウェア設計, フロントエンドアーキテクチャ and バックエンドアーキテクチャ as lessons over their own lessons and steps, when the track is listed", () => {
     expect({
       backend: below("tm-be-architecture").map(labelOf),

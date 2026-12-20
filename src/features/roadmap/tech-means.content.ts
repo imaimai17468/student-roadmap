@@ -2149,6 +2149,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             timing: "Swift に慣れたら",
             title: "SwiftUI",
           },
+          {
+            id: "tm-mo-uikit",
+            summary:
+              "UIKit で、画面を一つ作って動かしてみる。長く使われてきた命令的な画面の組み立て方を、SwiftUI と比べる。",
+            timing: "Swift に慣れたら",
+            title: "UIKit",
+          },
+          {
+            id: "tm-mo-xcode",
+            summary:
+              "Xcode でプロジェクトを作り、シミュレーターと実機でアプリを動かしてみる。デバッガやプロファイラの使い方に触れる。",
+            timing: "いつでも",
+            title: "Xcode",
+          },
         ],
       },
       {
@@ -2172,6 +2186,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             timing: "Kotlin に慣れたら",
             title: "Jetpack Compose",
           },
+          {
+            id: "tm-mo-android-views",
+            summary:
+              "XML でレイアウトを書く従来の Android Views で、画面を一つ作ってみる。Jetpack Compose と書き方や更新の仕組みを比べる。",
+            timing: "Kotlin に慣れたら",
+            title: "Android Views",
+          },
+          {
+            id: "tm-mo-android-studio",
+            summary:
+              "Android Studio でプロジェクトを作り、エミュレータと実機でアプリを動かしてみる。デバッガやプロファイラの使い方に触れる。",
+            timing: "いつでも",
+            title: "Android Studio",
+          },
         ],
       },
       {
@@ -2194,6 +2222,41 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               "React Native で、React の書き方のままスマートフォンのアプリを作ってみる。Web の画面づくりとどこが同じで、どこが違うのかを比べる。",
             timing: "React に慣れたら",
             title: "React Native",
+          },
+          {
+            id: "tm-mo-kmp",
+            summary:
+              "Kotlin Multiplatform で、業務ロジックなどのコードを iOS と Android で共有してみる。画面は各プラットフォームで作る場合と、何を共有するのかを確かめる。",
+            timing: "Kotlin に慣れたら",
+            title: "Kotlin Multiplatform",
+          },
+          {
+            id: "tm-mo-cmp",
+            summary:
+              "Compose Multiplatform で、画面のコードまで複数のプラットフォームで共有してみる。Kotlin Multiplatform と共有する範囲の違いを比べる。",
+            timing: "Kotlin に慣れたら",
+            title: "Compose Multiplatform",
+          },
+          {
+            id: "tm-mo-maui",
+            summary:
+              ".NET MAUI で、C# から複数のプラットフォームで動くアプリを作ってみる。",
+            timing: "C# に慣れたら",
+            title: ".NET MAUI",
+          },
+          {
+            id: "tm-mo-capacitor",
+            summary:
+              "Capacitor で、Web アプリをスマートフォンのアプリとして包んで動かしてみる。端末の機能を Web のコードから呼ぶ仕組みを確かめる。",
+            timing: "JavaScript に慣れたら",
+            title: "Capacitor",
+          },
+          {
+            id: "tm-mo-pwa",
+            summary:
+              "Web アプリを PWA にして、ホーム画面への追加やオフラインでの表示を試してみる。ネイティブのフレームワークではなく、Web による選択肢であることを確かめる。",
+            timing: "JavaScript に慣れたら",
+            title: "PWA",
           },
         ],
       },
@@ -2232,28 +2295,144 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             timing: "C# に慣れたら",
             title: ".NET",
           },
+          {
+            id: "tm-mo-wpf-winui",
+            summary:
+              "WPF や WinUI で、Windows のアプリを作ってみる。Windows の見た目や操作に沿った画面の作り方に触れる。",
+            timing: "C# に慣れたら",
+            title: "WPF・WinUI",
+          },
+          {
+            id: "tm-mo-appkit",
+            summary:
+              "AppKit で、macOS のアプリを作ってみる。メニューやウィンドウなど、デスクトップ特有の部品の扱い方に触れる。",
+            timing: "Swift に慣れたら",
+            title: "AppKit",
+          },
+          { also: "tm-mo-swiftui" },
+          {
+            id: "tm-mo-avalonia",
+            summary:
+              "Avalonia で、C# から Windows、macOS、Linux で動くアプリを作ってみる。",
+            timing: "C# に慣れたら",
+            title: "Avalonia",
+          },
+          {
+            id: "tm-mo-gtk",
+            summary: "GTK で、Linux のデスクトップで動くアプリを作ってみる。",
+            timing: "いつでも",
+            title: "GTK",
+          },
         ],
       },
       {
-        id: "tm-mo-device",
-        summary:
-          "カメラや位置情報、センサーなど、端末の機能をアプリから使ってみる。利用者に許可を求める仕組みも確かめる。",
+        id: "tm-mo-device-lifecycle",
+        lines: TECH_LESSON_LINES["tm-mo-device-lifecycle"],
+        summary: `端末の機能にアクセスできることといつでも利用できることは異なり、アプリケーションが利用者の生活の中でどう動き続け、あるいは中断されるのかを考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "アプリを一つ作ったら",
-        title: "デバイスAPI",
-      },
-      {
-        id: "tm-mo-offline",
-        summary:
-          "通信がつながらないときにもアプリが使えるよう、データを端末に保存して後でサーバーとそろえる方法を学ぶ。",
-        timing: "アプリを一つ作ったら",
-        title: "オフライン処理",
+        title: "デバイスAPI・ライフサイクル",
+        under: [
+          {
+            id: "tm-mo-device",
+            summary:
+              "カメラや位置情報、センサーなど、端末の機能をアプリから使ってみる。利用者に許可を求める仕組みも確かめる。",
+            timing: "アプリを一つ作ったら",
+            title: "デバイスAPI",
+          },
+          {
+            id: "tm-mo-permissions",
+            summary:
+              "カメラや位置情報などの権限を求め、利用者が拒否したときにもアプリが動き続けるようにしてみる。",
+            timing: "アプリを一つ作ったら",
+            title: "権限管理",
+          },
+          {
+            id: "tm-mo-lifecycle",
+            summary:
+              "アプリが裏に回ったり終了されたりしたときの動きを確かめ、入力途中の内容をどこまで復元できるようにするかを考える。",
+            timing: "アプリを一つ作ったら",
+            title: "ライフサイクル・状態復元",
+          },
+          {
+            id: "tm-mo-background",
+            summary:
+              "アプリが表に出ていないときに処理を動かす仕組みを試す。バッテリーや OS の制約で、何が許されているかを確かめる。",
+            timing: "アプリを一つ作ったら",
+            title: "バックグラウンド処理",
+          },
+          {
+            id: "tm-mo-local-storage",
+            summary:
+              "端末の中にデータを保存し、アプリを再起動しても読み出せるようにしてみる。保存先によって、消えるタイミングがどう違うかを確かめる。",
+            timing: "アプリを一つ作ったら",
+            title: "ローカルデータの永続化",
+          },
+          {
+            id: "tm-mo-offline",
+            summary:
+              "通信がつながらないときにもアプリが使えるよう、データを端末に保存して後でサーバーとそろえる方法を学ぶ。",
+            timing: "アプリを一つ作ったら",
+            title: "オフライン処理",
+          },
+          {
+            id: "tm-mo-sync",
+            summary:
+              "端末とサーバーのデータを同期し、別の端末で同じデータが変更されたときに何を正とするかを決めてみる。",
+            timing: "アプリを一つ作ったら",
+            title: "データ同期・競合解決",
+          },
+          {
+            id: "tm-mo-device-testing",
+            summary:
+              "実機でアプリを動かし、動作の重さや電池の減り方をプロファイラで測ってみる。シミュレーターでは見つからない問題を探す。",
+            timing: "アプリを一つ作ったら",
+            title: "実機テスト・プロファイリング",
+          },
+        ],
       },
       {
         id: "tm-mo-distribution",
-        summary:
-          "作ったアプリをストアで公開したり、更新を届けたりする手順を調べる。公開までに求められる審査や署名の仕組みを知る。",
+        lines: TECH_LESSON_LINES["tm-mo-distribution"],
+        summary: `アプリケーションの配信は開発の最後の手続きではなく、署名や更新、互換性やデータ移行を含めて、利用者との関係を継続するための設計の一部であることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "アプリを一つ作ったら",
         title: "アプリケーション配信",
+        under: [
+          {
+            id: "tm-mo-build-packaging",
+            summary:
+              "アプリをビルドし、配布できる形式にまとめてみる。対応する OS や CPU アーキテクチャの違いを確かめる。",
+            timing: "アプリを一つ作ったら",
+            title: "ビルド・パッケージング",
+          },
+          {
+            id: "tm-mo-code-signing",
+            summary:
+              "アプリにコード署名をして、誰が作り、署名後に改変されていないかを確かめられるようにする。署名が安全性まで保証するわけではないことを知る。",
+            timing: "アプリを一つ作ったら",
+            title: "コード署名",
+          },
+          {
+            id: "tm-mo-stores",
+            summary:
+              "App Store や Google Play に公開するまでの手順と審査の仕組みを調べる。",
+            timing: "アプリを一つ作ったら",
+            title: "App Store・Google Play",
+          },
+          {
+            id: "tm-mo-desktop-distribution",
+            summary:
+              "デスクトップアプリを、インストーラーやパッケージとして配布してみる。OS ごとに求められる手続きを確かめる。",
+            timing: "アプリを一つ作ったら",
+            title: "デスクトップアプリの配布",
+          },
+          {
+            id: "tm-mo-update-migration",
+            summary:
+              "アプリの更新を届け、古い形式のローカルデータを新しい版で読み込めるようにする。古いアプリと新しいサーバーが通信する場合も考える。",
+            timing: "アプリを一つ作ったら",
+            title: "アップデート・データ移行",
+          },
+        ],
       },
     ],
   },
