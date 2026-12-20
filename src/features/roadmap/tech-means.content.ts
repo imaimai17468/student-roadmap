@@ -1100,18 +1100,278 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             title: "SQL",
           },
           {
-            id: "tm-be-rdbms",
+            id: "tm-be-index",
             summary:
-              "PostgreSQL や MySQL などのデータベースを手元で動かしてみる。データを表に分けて保存し、表同士をつないで扱う仕組みを学ぶ。",
+              "検索を速くするためのインデックスの仕組みを学ぶ。インデックスを付ける前と後で検索の速さを比べ、書き込みやストレージへの負担も確かめる。",
+            timing: "SQL を書いたら",
+            title: "インデックス",
+          },
+          {
+            id: "tm-be-query-plan",
+            summary:
+              "データベースがクエリをどの順序で、どのインデックスを使って実行するのかを示す実行計画を読んでみる。同じ結果を返すクエリで、実行コストがどう違うかを比べる。",
+            timing: "SQL を書いたら",
+            title: "クエリ実行計画",
+          },
+          {
+            id: "tm-be-acid",
+            summary:
+              "複数の更新を一つのまとまりとして扱うトランザクションと、原子性・一貫性・独立性・永続性（ACID）を学ぶ。途中で失敗したときに、更新がどう取り消されるかを確かめる。",
+            timing: "SQL を書いたら",
+            title: "トランザクション・ACID",
+          },
+          {
+            id: "tm-be-isolation",
+            summary:
+              "同時に実行されるトランザクションが互いにどこまで影響するのかを決める分離レベルを学ぶ。二つの接続から同じデータを同時に更新し、分離レベルで結果がどう変わるかを確かめる。",
+            timing: "トランザクションを学んだら",
+            title: "トランザクション分離レベル",
+          },
+          {
+            id: "tm-be-replication-sharding",
+            summary:
+              "データを複数のサーバーに複製するレプリケーションと、分けて置くシャーディングを学ぶ。それぞれが何を解決し、どんな問題を新しく生むのかを考える。",
+            timing: "RDBMS に慣れたら",
+            title: "レプリケーション・シャーディング",
+          },
+          {
+            id: "tm-be-consistency",
+            summary:
+              "分散したデータが、いつ、どの程度そろって見えるのかを表す整合性モデルを学ぶ。強い整合性と結果整合性で、利用者に見えるものがどう違うかを考える。",
+            timing: "RDBMS に慣れたら",
+            title: "整合性モデル",
+          },
+          {
+            id: "tm-be-rdbms",
+            lines: TECH_LESSON_LINES["tm-be-rdbms"],
+            summary:
+              "リレーショナルデータベースはデータ同士の関係や満たすべき制約をデータベース自体に表現できることと、コードよりもデータのほうが長い寿命を持つ場合があることを、案内役と話しながら知る。",
             timing: "SQL を書いたら",
             title: "RDBMS",
+            under: [
+              {
+                id: "tm-be-postgresql",
+                summary:
+                  "PostgreSQL の公式チュートリアルで、データベースを手元で動かしてみる。制約や豊富なデータ型、拡張機能でデータの性質を表現できることを確かめる。",
+                timing: "SQL を書いたら",
+                title: "PostgreSQL",
+              },
+              {
+                id: "tm-be-mysql",
+                summary:
+                  "MySQL の公式チュートリアルで、データベースを手元で動かしてみる。広く使われてきたクライアント・サーバー型のデータベースの扱い方に触れる。",
+                timing: "SQL を書いたら",
+                title: "MySQL",
+              },
+              {
+                id: "tm-be-mariadb",
+                summary:
+                  "MariaDB の公式ドキュメントに沿って、データベースを手元で動かしてみる。MySQL から分かれて発展したデータベースで、何が共通し何が異なるのかを確かめる。",
+                timing: "SQL を書いたら",
+                title: "MariaDB",
+              },
+              {
+                id: "tm-be-sqlite",
+                summary:
+                  "SQLite で、サーバーを立てずにアプリケーションに組み込んだデータベースを使ってみる。一つのファイルにデータを保存する仕組みと、向いている場面を確かめる。",
+                timing: "SQL を書いたら",
+                title: "SQLite",
+              },
+              {
+                id: "tm-be-sqlserver",
+                summary:
+                  "SQL Server の公式チュートリアルで、データベースを動かしてみる。Microsoft の製品群と組み合わせて使われるデータベースに触れる。",
+                timing: "SQL を書いたら",
+                title: "SQL Server",
+              },
+              {
+                id: "tm-be-oracle",
+                summary:
+                  "Oracle Database の公式ドキュメントに沿って、データベースを動かしてみる。大規模な業務システムで長く使われてきたデータベースに触れる。",
+                timing: "SQL を書いたら",
+                title: "Oracle Database",
+              },
+              {
+                id: "tm-be-distributed-sql",
+                summary:
+                  "CockroachDB や Spanner など、複数のサーバーに分散しながらリレーショナルモデルとトランザクションを扱うデータベースを学ぶ。分散環境で整合性を保つ仕組みと、その代わりに引き受けるものを考える。",
+                timing: "RDBMS に慣れたら",
+                title: "分散SQL（CockroachDB・Spannerなど）",
+              },
+            ],
           },
           {
             id: "tm-be-nosql",
+            lines: TECH_LESSON_LINES["tm-be-nosql"],
             summary:
-              "表の形を使わずにデータを保存するデータベースを試す。どんなデータや使い方のときに選ばれるのかを、表を使うものと比べる。",
+              "NoSQL という一つの設計思想があるわけではなく、データモデルごとに異なる問題を解決していることと、スキーマを強制しないこととスキーマが存在しないことは異なることを、案内役と話しながら知る。",
             timing: "RDBMS に慣れたら",
             title: "NoSQL",
+            under: [
+              {
+                id: "tm-be-redis",
+                summary:
+                  "Redis の公式ドキュメントに沿って、キーを指定して値やデータ構造を読み書きしてみる。キャッシュとして使うときに、古いデータの扱いをどうするかを考える。",
+                timing: "RDBMS に慣れたら",
+                title: "Redis（キー・バリュー）",
+              },
+              {
+                id: "tm-be-valkey",
+                summary:
+                  "Valkey の公式ドキュメントに沿って、キーを指定して値を読み書きしてみる。Redis から分かれて発展したデータベースで、何が共通しているのかを確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "Valkey（キー・バリュー）",
+              },
+              {
+                id: "tm-be-mongodb",
+                summary:
+                  "MongoDB の公式チュートリアルで、関連する情報を一つのドキュメントにまとめて保存してみる。柔軟なスキーマと、スキーマを検証する仕組みの両方を確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "MongoDB（ドキュメント）",
+              },
+              {
+                id: "tm-be-firestore",
+                summary:
+                  "Firestore の公式ドキュメントに沿って、ドキュメントとコレクションでデータを保存してみる。どのような取り出し方を想定してデータを並べるかを考える。",
+                timing: "RDBMS に慣れたら",
+                title: "Firestore（ドキュメント）",
+              },
+              {
+                id: "tm-be-dynamodb",
+                summary:
+                  "DynamoDB の公式ドキュメントに沿って、キーを中心にデータを保存してみる。先にアクセスパターンを決めてからテーブルを設計する考え方を確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "DynamoDB（キー・バリュー／ドキュメント）",
+              },
+              {
+                id: "tm-be-cassandra",
+                summary:
+                  "Cassandra の公式ドキュメントに沿って、データを保存してみる。分散環境でのデータの配置と、アクセスパターンを前提にしたデータ設計を確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "Cassandra（ワイドカラム）",
+              },
+              {
+                id: "tm-be-neo4j",
+                summary:
+                  "Neo4j の公式ドキュメントに沿って、データ同士の関係をグラフとして保存してみる。関係をたどる検索が、表を結合する場合とどう違うかを比べる。",
+                timing: "RDBMS に慣れたら",
+                title: "Neo4j（グラフ）",
+              },
+            ],
+          },
+          {
+            id: "tm-be-db-analytics",
+            lines: TECH_LESSON_LINES["tm-be-db-analytics"],
+            summary:
+              "同じデータでも利用の仕方によって適した保存方法が異なり、分析の技術は答えを得る費用を小さくしても問いそのものの妥当性は保証しないことを、案内役と話しながら知る。",
+            timing: "SQL を書いたら",
+            title: "分析向けデータベース",
+            under: [
+              {
+                id: "tm-be-duckdb",
+                summary:
+                  "DuckDB で、手元のファイルに対して集計のクエリを実行してみる。リレーショナルデータベースでありながら分析を重視した設計を確かめる。",
+                timing: "SQL を書いたら",
+                title: "DuckDB",
+              },
+              {
+                id: "tm-be-clickhouse",
+                summary:
+                  "ClickHouse の公式チュートリアルで、大量のデータを集計してみる。列指向のストレージで、必要な列だけを読む仕組みを確かめる。",
+                timing: "SQL を書いたら",
+                title: "ClickHouse",
+              },
+              {
+                id: "tm-be-bigquery",
+                summary:
+                  "BigQuery の公式チュートリアルで、公開データセットを集計してみる。サーバーを管理せずに大規模な分析を行うサービスの仕組みと、料金の決まり方を確かめる。",
+                timing: "SQL を書いたら",
+                title: "BigQuery",
+              },
+              {
+                id: "tm-be-snowflake",
+                summary:
+                  "Snowflake の公式チュートリアルで、データを読み込んで集計してみる。保存と計算を分けて扱うデータウェアハウスの仕組みを確かめる。",
+                timing: "SQL を書いたら",
+                title: "Snowflake",
+              },
+            ],
+          },
+          {
+            id: "tm-be-db-timeseries",
+            lines: TECH_LESSON_LINES["tm-be-db-timeseries"],
+            summary:
+              "時間という性質を持つデータに対して、何を保存し、何を集計し、何を失ってもよいのかを判断することを、案内役と話しながら知る。",
+            timing: "RDBMS に慣れたら",
+            title: "時系列データベース",
+            under: [
+              {
+                id: "tm-be-influxdb",
+                summary:
+                  "InfluxDB の公式ドキュメントに沿って、時刻つきのデータを書き込み、期間を指定して集計してみる。",
+                timing: "RDBMS に慣れたら",
+                title: "InfluxDB",
+              },
+              {
+                id: "tm-be-timescaledb",
+                summary:
+                  "TimescaleDB の公式ドキュメントに沿って、PostgreSQL の上で時系列データを扱ってみる。普通のテーブルとの違いと、古いデータを集約して残す方法を確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "TimescaleDB",
+              },
+            ],
+          },
+          {
+            id: "tm-be-db-search",
+            lines: TECH_LESSON_LINES["tm-be-db-search"],
+            summary:
+              "全文検索とベクトル検索の仕組みと、検索の目的は類似した情報ではなく必要な情報を見つけることであり、AI を使うからといって専用のベクトルデータベースが必要なわけではないことを、案内役と話しながら知る。",
+            timing: "RDBMS に慣れたら",
+            title: "検索・ベクトルデータベース",
+            under: [
+              {
+                id: "tm-be-elasticsearch",
+                summary:
+                  "Elasticsearch の公式ドキュメントに沿って、文書を登録して全文検索してみる。転置インデックスと、関連度による並べ替えを確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "Elasticsearch",
+              },
+              {
+                id: "tm-be-opensearch",
+                summary:
+                  "OpenSearch の公式ドキュメントに沿って、文書を登録して検索してみる。Elasticsearch から分かれて発展した検索エンジンで、何が共通しているのかを確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "OpenSearch",
+              },
+              {
+                id: "tm-be-meilisearch",
+                summary:
+                  "Meilisearch の公式ドキュメントに沿って、検索機能を作ってみる。入力の誤りに強い検索や、すぐに結果を返す検索をどう提供しているかを確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "Meilisearch",
+              },
+              {
+                id: "tm-be-pgvector",
+                summary:
+                  "PostgreSQL に pgvector を追加して、ベクトルを保存し、類似度で検索してみる。独立したデータベースではなく、既存のデータベースの拡張であることを確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "pgvector",
+              },
+              {
+                id: "tm-be-qdrant",
+                summary:
+                  "Qdrant の公式ドキュメントに沿って、ベクトルを登録して類似検索してみる。条件による絞り込みと類似検索を組み合わせる方法を確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "Qdrant",
+              },
+              {
+                id: "tm-be-milvus",
+                summary:
+                  "Milvus の公式ドキュメントに沿って、ベクトルを登録して類似検索してみる。近似最近傍探索で、検索の速さと結果の正確さがどう引き換えになるかを確かめる。",
+                timing: "RDBMS に慣れたら",
+                title: "Milvus",
+              },
+            ],
           },
         ],
       },
@@ -4045,6 +4305,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
         ],
       },
+      { also: "tm-be-db-analytics" },
       {
         id: "tm-de-batch-stream",
         lines: TECH_LESSON_LINES["tm-de-batch-stream"],

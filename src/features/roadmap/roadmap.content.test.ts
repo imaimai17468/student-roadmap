@@ -753,7 +753,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should open データエンジニアリング over SQL, データモデリング, its pipeline, platform, processing and quality lessons and データ可視化, when the track is listed", () => {
+  it("should open データエンジニアリング over SQL, データモデリング, its pipeline, platform, analytics database, processing and quality lessons and データ可視化, when the track is listed", () => {
     expect({
       fields: below("tm-data").map(labelOf),
       sizes: below("tm-data").map((id) => below(id).length),
@@ -763,11 +763,12 @@ describe("the roadmap content", () => {
         "データモデリング progress",
         "データパイプライン dialog",
         "データ基盤 dialog",
+        "分析向けデータベース dialog",
         "バッチ・ストリーム処理 dialog",
         "データ品質・ガバナンス dialog",
         "データ可視化 progress",
       ],
-      sizes: [0, 0, 7, 6, 7, 5, 0],
+      sizes: [0, 0, 7, 6, 4, 7, 5, 0],
     });
   });
 
@@ -858,6 +859,67 @@ describe("the roadmap content", () => {
         "アプリケーション配信 dialog",
       ],
       sizes: [4, 4, 7, 9, 8, 5],
+    });
+  });
+
+  it("should open データベース as a lesson over its steps and five lessons on kinds of database, each over the products under it, with 分析向けデータベース also under データエンジニアリング, when the track is listed", () => {
+    expect({
+      analytics: below("tm-be-db-analytics").map(labelOf),
+      db: below("tm-be-db").map(labelOf),
+      nosql: below("tm-be-nosql").map(labelOf),
+      rdbms: below("tm-be-rdbms").map(labelOf),
+      search: below("tm-be-db-search").map(labelOf),
+      timeseries: below("tm-be-db-timeseries").map(labelOf),
+      underData: below("tm-data").includes("tm-be-db-analytics"),
+    }).toStrictEqual({
+      analytics: [
+        "DuckDB progress",
+        "ClickHouse progress",
+        "BigQuery progress",
+        "Snowflake progress",
+      ],
+      db: [
+        "SQL progress",
+        "インデックス progress",
+        "クエリ実行計画 progress",
+        "トランザクション・ACID progress",
+        "トランザクション分離レベル progress",
+        "レプリケーション・シャーディング progress",
+        "整合性モデル progress",
+        "RDBMS dialog",
+        "NoSQL dialog",
+        "分析向けデータベース dialog",
+        "時系列データベース dialog",
+        "検索・ベクトルデータベース dialog",
+      ],
+      nosql: [
+        "Redis（キー・バリュー） progress",
+        "Valkey（キー・バリュー） progress",
+        "MongoDB（ドキュメント） progress",
+        "Firestore（ドキュメント） progress",
+        "DynamoDB（キー・バリュー／ドキュメント） progress",
+        "Cassandra（ワイドカラム） progress",
+        "Neo4j（グラフ） progress",
+      ],
+      rdbms: [
+        "PostgreSQL progress",
+        "MySQL progress",
+        "MariaDB progress",
+        "SQLite progress",
+        "SQL Server progress",
+        "Oracle Database progress",
+        "分散SQL（CockroachDB・Spannerなど） progress",
+      ],
+      search: [
+        "Elasticsearch progress",
+        "OpenSearch progress",
+        "Meilisearch progress",
+        "pgvector progress",
+        "Qdrant progress",
+        "Milvus progress",
+      ],
+      timeseries: ["InfluxDB progress", "TimescaleDB progress"],
+      underData: true,
     });
   });
 
