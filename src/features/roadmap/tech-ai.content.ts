@@ -976,9 +976,9 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-software-factory",
         lines: AI_LESSON_LINES["ai-software-factory"],
         summary:
-          "ソフトウェアを継続的に生み出す仕組みを作る考え方と、ソフトウェア開発には要求そのものを発見する活動が含まれ、効率的に生産できることと価値のあるソフトウェアを生み出せることは異なることを、案内役と話しながら知る。",
+          "ソフトウェアファクトリーという名称が何を最適化するべきだと考えさせるのかと、特別な開発手法の名称を得ることよりもエンジニアリングそのものの質を高めることに価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "ソフトウェアファクトリー",
+        title: "ソフトウェアファクトリーという言葉",
       },
       {
         id: "ai-productivity-vs-value",
