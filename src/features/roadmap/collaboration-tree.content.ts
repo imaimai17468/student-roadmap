@@ -225,6 +225,22 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
         timing: "グループで何かを決めるとき",
         title: "合意形成・意思決定を行う",
       },
+      {
+        id: "cw-right-vs-moving",
+        lines: COLLABORATION_LESSON_LINES["cw-right-vs-moving"],
+        summary:
+          "技術的に正しいことを主張するだけでは他者が従うとは限らず、正しさを手放すことなく、その正しさを他者の意思決定に接続するための能力を身につけることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "正しさと、人を動かすこと",
+      },
+      {
+        id: "cw-why-opinions-differ",
+        lines: COLLABORATION_LESSON_LINES["cw-why-opinions-differ"],
+        summary:
+          "意見が異なることは必ずしも価値観が異なることを意味せず、持っている情報や時間軸、責任の範囲など、意見の違いを生み出しているものを理解することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "意見が異なる理由",
+      },
     ],
   },
   {
@@ -313,6 +329,14 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
         timing: "チームで活動を続けているとき",
         title: "チームの成長を支援する",
       },
+      {
+        id: "cw-point-to-proposal",
+        lines: COLLABORATION_LESSON_LINES["cw-point-to-proposal"],
+        summary:
+          "問題を発見できることとその問題を解決する方向へ物事を進められることは異なり、他者が判断し行動できる状態を作ることにも価値があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "指摘から提案へ",
+      },
     ],
   },
   {
@@ -356,6 +380,14 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
           "活動が一区切りしたら、自分の行動で良かったことと、次に変えたいことを書き出す。振り返りを続けると、同じ失敗を繰り返しにくくなる。",
         timing: "活動が一区切りしたら",
         title: "自身の行動を振り返る",
+      },
+      {
+        id: "cw-bad-news",
+        lines: COLLABORATION_LESSON_LINES["cw-bad-news"],
+        summary:
+          "悪い知らせは早い段階で事実と分かっていないことを区別して伝えることと、受け取る側の反応がその人が次に問題を報告できるかどうかにも影響することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "悪い知らせを伝えること、受け取ること",
       },
     ],
   },
