@@ -48,10 +48,12 @@ export interface LessonViewProps {
   /** The motion a change the reader starts now plays with. */
   readonly currentMotion: () => Motion;
   readonly lines: LessonLines;
-  /** The control focus moves to when the lesson opens. */
+  /** 「次へ」: the control focus moves to when the lesson opens, and the one → presses. */
   readonly nextButtonRef: Ref<HTMLButtonElement>;
   readonly onComplete: () => void;
   readonly onLeave: () => void;
+  /** 「前へ」, which ← presses. */
+  readonly previousButtonRef: Ref<HTMLButtonElement>;
   readonly title: string;
 }
 
@@ -66,6 +68,7 @@ export const LessonView = ({
   nextButtonRef,
   onComplete,
   onLeave,
+  previousButtonRef,
   title,
 }: LessonViewProps) => {
   const [screen, setScreen] = useState(() =>
@@ -213,6 +216,7 @@ export const LessonView = ({
                       "relative z-10 cursor-pointer aria-disabled:cursor-default"
                     )}
                     onClick={sayPreviousLine}
+                    ref={previousButtonRef}
                     type="button"
                   >
                     <ChevronLeftIcon aria-hidden="true" />
