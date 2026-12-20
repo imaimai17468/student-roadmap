@@ -210,7 +210,7 @@ const CAMPUS_TREE = `
 │  ├─ コミュニケーションが苦手なとき [文章]
 │  ├─ サークルとの向き合い方 [文章]
 │  ├─ 飲みニケーションと飯コミュニケーション [文章]
-│  ├─ 技術以外の友人を持つ [ToDo]
+│  ├─ 技術以外の場で人と過ごす [ToDo]
 │  ├─ 友人と食事をする [ToDo]
 │  └─ サークル・部活動に触れる [ToDo]
 │
@@ -220,8 +220,7 @@ const CAMPUS_TREE = `
    ├─ 目的のない時間の価値 [文章]
    ├─ 友人と目的のない時間を過ごす [ToDo]
    ├─ 旅行や遠出をする [ToDo]
-   ├─ 仲間との合宿・共同制作 [ToDo]
-   └─ 学生だからできる経験をする [ToDo]`;
+   └─ 仲間との合宿・共同制作 [ToDo]`;
 /**
  * Each item of a tree drawn with box-drawing branches, three characters a
  * level, as its depth, title and mode: a line ending in `[ToDo]` is the kind
@@ -439,7 +438,7 @@ describe("the roadmap content", () => {
           "傾聴する progress",
           "相手に質問する progress",
           "相手の立場や背景を理解する progress",
-          "自分と異なる価値観に触れる progress",
+          "協働する相手の価値観や背景の違いを知る progress",
           "態度と能力 dialog",
           "専門性に耳を傾ける dialog",
         ],
@@ -475,7 +474,7 @@ describe("the roadmap content", () => {
           "自分の意見と根拠を示す progress",
           "事実と意見を区別する progress",
           "異なる意見を比較する progress",
-          "意見の対立を経験する progress",
+          "意見が食い違ったときに前提を確かめる progress",
           "合意形成・意思決定を行う progress",
           "正しさと、人を動かすこと dialog",
           "意見が異なる理由 dialog",
@@ -485,7 +484,6 @@ describe("the roadmap content", () => {
         [
           "フィードバック",
           [
-            "他者から評価を受ける",
             "他者にフィードバックを行う",
             "指摘の妥当性を考える",
             "フィードバックをもとに改善する",
@@ -548,8 +546,7 @@ describe("the roadmap content", () => {
         [
           "情報リテラシー",
           [
-            "一次情報に触れる",
-            "情報の出典を確認する",
+            "情報の出典を確かめ、一次情報に触れる",
             "複数の情報源を比較する",
             "情報発信者の立場や利害を考える",
             "自身の認知バイアスについて知る",
@@ -1223,10 +1220,9 @@ describe("the roadmap content", () => {
         group: "自己理解・自己認識 dialog",
         steps: [
           "自分の得意なことと苦手なことを考える reflection",
-          "自分の優秀さを認識する reflection",
           "他者から見た自分を知る reflection",
           "自分が抑圧している側面について考える reflection",
-          "過去と現在の自分を比較する reflection",
+          "過去の自分を振り返る reflection",
           "自責と他責 dialog",
         ],
       },
@@ -1247,7 +1243,6 @@ describe("the roadmap content", () => {
             "自分の感情を言語化してみる",
             "劣等感や焦燥感の背景を考える",
             "自分が冷笑する理由を考える",
-            "自分が熱中できるものを振り返る",
             "悩みを誰かに話してみる",
           ],
         ],
@@ -1277,11 +1272,9 @@ describe("the roadmap content", () => {
         group: "時間・挑戦・失敗 dialog",
         steps: [
           "時間や年齢に対する価値観を考える reflection",
-          "自分で期限を設けて何かに取り組む reflection",
-          "成功・失敗の判断基準を考える reflection",
+          "挑戦に判断するための区切りを設ける reflection",
           "失敗した経験を振り返る reflection",
           "挑戦をやめるという選択について考える reflection",
-          "過去の選択を現在の視点で見直す reflection",
           "現在の能力を超えた挑戦 dialog",
         ],
       },
@@ -1292,7 +1285,7 @@ describe("the roadmap content", () => {
             "役に立たないことに没頭する",
             "興味の赴くままに寄り道する",
             "新しい趣味を始めてみる",
-            "子供の頃に好きだったことを振り返る",
+            "夢中になったものを思い出す",
             "成果を求めず何かを作ってみる",
           ],
         ],
