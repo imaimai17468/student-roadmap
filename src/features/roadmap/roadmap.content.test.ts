@@ -517,7 +517,7 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should open the nine groups of 教養・知的能力 from its opening lesson, each group a lesson over its own steps and, in 論理的思考・推論 and 問い・探究, over lessons too, when the track is listed", () => {
+  it("should open the nine groups of 教養・知的能力 from its opening lesson, each group a lesson over its own steps and, in 論理的思考・推論, 問い・探究 and 言語・読解, over lessons too, when the track is listed", () => {
     expect(groupsBelow("intellect-intro")).toStrictEqual([
       {
         group: "論理的思考・推論 dialog",
@@ -564,16 +564,20 @@ describe("the roadmap content", () => {
             "数値では捉えられない価値を考える",
           ],
         ],
-        [
-          "言語・読解",
-          [
-            "普段読まないジャンルの本を読む",
-            "文章の背景や文脈を考える",
-            "自分の知らない概念や言葉を調べる",
-            "外国語の情報に触れる",
-            "読んだ内容を自分の言葉で表現する",
-          ],
+      ]),
+      {
+        group: "言語・読解 dialog",
+        steps: [
+          "普段読まないジャンルの本を読む progress",
+          "文章の背景や文脈を考える progress",
+          "自分の知らない概念や言葉を調べる progress",
+          "外国語の情報に触れる progress",
+          "読んだ内容を自分の言葉で表現する progress",
+          "要約することで失われるもの dialog",
+          "書くことと考えること dialog",
         ],
+      },
+      ...asLessonGroups([
         [
           "人文科学・社会科学",
           [

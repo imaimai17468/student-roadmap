@@ -268,6 +268,22 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         timing: "本や記事を読んだあと",
         title: "読んだ内容を自分の言葉で表現する",
       },
+      {
+        id: "il-lost-in-summary",
+        lines: INTELLECT_LESSON_LINES["il-lost-in-summary"],
+        summary:
+          "文章を読むことと文章に含まれる情報を取得することは必ずしも同じではなく、要約には何を重要とするかの判断が含まれ、読む過程そのものにも価値があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "要約することで失われるもの",
+      },
+      {
+        id: "il-writing-and-thinking",
+        lines: INTELLECT_LESSON_LINES["il-writing-and-thinking"],
+        summary:
+          "書くことは完成している思考を出力するだけでなく思考そのものを形成する行為でもあり、文章としての完成度と思考としての成熟度は異なることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "書くことと考えること",
+      },
     ],
   },
   {
