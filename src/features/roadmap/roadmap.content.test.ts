@@ -517,29 +517,33 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should open the nine groups of 教養・知的能力 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {
-    expect(groupsBelow("intellect-intro")).toStrictEqual(
-      asLessonGroups([
-        [
-          "論理的思考・推論",
-          [
-            "事実と解釈を区別する",
-            "主張の前提と根拠を考える",
-            "因果関係と相関関係を区別する",
-            "自分の主張に対する反例を考える",
-            "異なる推論方法を知る",
-          ],
+  it("should open the nine groups of 教養・知的能力 from its opening lesson, each group a lesson over its own steps and, in 論理的思考・推論 and 問い・探究, over lessons too, when the track is listed", () => {
+    expect(groupsBelow("intellect-intro")).toStrictEqual([
+      {
+        group: "論理的思考・推論 dialog",
+        steps: [
+          "事実と解釈を区別する progress",
+          "主張の前提と根拠を考える progress",
+          "因果関係と相関関係を区別する progress",
+          "自分の主張に対する反例を考える progress",
+          "異なる推論方法を知る progress",
+          "似ていることと、同じであること dialog",
+          "構造によって生まれる問題 dialog",
         ],
-        [
-          "問い・探究",
-          [
-            "日常の疑問を書き留める",
-            "当たり前だと思っていることを疑う",
-            "問いの前提を見直す",
-            "一つの問いを時間をかけて調べる",
-            "答えの出ない問いについて考える",
-          ],
+      },
+      {
+        group: "問い・探究 dialog",
+        steps: [
+          "日常の疑問を書き留める progress",
+          "当たり前だと思っていることを疑う progress",
+          "問いの前提を見直す progress",
+          "一つの問いを時間をかけて調べる progress",
+          "答えの出ない問いについて考える progress",
+          "思考の蓄積 dialog",
+          "問いを獲得するということ dialog",
         ],
+      },
+      ...asLessonGroups([
         [
           "情報リテラシー",
           [
@@ -611,8 +615,8 @@ describe("the roadmap content", () => {
             "自身の判断基準を振り返る",
           ],
         ],
-      ])
-    );
+      ]),
+    ]);
   });
 
   it("should lead from 勉強の始め方 and 自分の興味・関心を知る of 探索駆動 to the lessons and steps under each, when the track is listed", () => {

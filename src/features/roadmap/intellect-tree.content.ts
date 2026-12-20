@@ -60,6 +60,22 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         timing: "いつでも",
         title: "異なる推論方法を知る",
       },
+      {
+        id: "il-similar-vs-same",
+        lines: INTELLECT_LESSON_LINES["il-similar-vs-same"],
+        summary:
+          "ある性質が似ていることは他の性質まで同じであることを保証せず、類推を理解の手段として使っているのか証明の根拠として使っているのかを区別することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "似ていることと、同じであること",
+      },
+      {
+        id: "il-structural-problems",
+        lines: INTELLECT_LESSON_LINES["il-structural-problems"],
+        summary:
+          "個々の人間が合理的に行動した結果として全体では望ましくない状態が生まれることがあり、人間の振る舞いを生み出している条件に目を向けることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "構造によって生まれる問題",
+      },
     ],
   },
   {
@@ -103,6 +119,22 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
           "「働くことの意味は何か」「幸せとは何か」のような、一つの正解がない問いについて、自分の考えを書いたり人と話したりしてみる。結論が出なくても、考えるうちに自分が何を大事にしているのかが分かってくることがある。",
         timing: "いつでも",
         title: "答えの出ない問いについて考える",
+      },
+      {
+        id: "il-accumulated-thinking",
+        lines: INTELLECT_LESSON_LINES["il-accumulated-thinking"],
+        summary:
+          "思考が速く見えることの理由はその場の能力だけでなく、それまでに積み重ねてきた思考の時間にもあることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "思考の蓄積",
+      },
+      {
+        id: "il-acquiring-questions",
+        lines: INTELLECT_LESSON_LINES["il-acquiring-questions"],
+        summary:
+          "学ぶことには、これまで疑問にすら思わなかったことを疑問として認識できるようになる側面があり、自分が何を問えるのかは持っている知識や概念に依存することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "問いを獲得するということ",
       },
     ],
   },
