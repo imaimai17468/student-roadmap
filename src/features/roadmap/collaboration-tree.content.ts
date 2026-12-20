@@ -53,6 +53,22 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
         timing: "いつでも",
         title: "自分と異なる価値観に触れる",
       },
+      {
+        id: "cw-attitude-vs-ability",
+        lines: COLLABORATION_LESSON_LINES["cw-attitude-vs-ability"],
+        summary:
+          "望ましい姿勢を理解していることとその姿勢を行動として表現できることは異なり、人に望ましい姿勢を求めるのであればその姿勢を発揮できる条件についても考える必要があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "態度と能力",
+      },
+      {
+        id: "cw-listen-to-expertise",
+        lines: COLLABORATION_LESSON_LINES["cw-listen-to-expertise"],
+        summary:
+          "問題を自分が認識できていないことはその問題が存在しないことを意味せず、専門性を尊重するとはその専門性によって得られた知見を意思決定に正しく反映することでもあることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "専門性に耳を傾ける",
+      },
     ],
   },
   {
@@ -140,6 +156,30 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
           "学部や専門の違う人と、一つのものを作ったり、一つの課題に取り組んだりする。自分にはない知識や見方が、チームの結果を変えることを経験できる。",
         timing: "専門の違う人と組む機会があったら",
         title: "異なる専門性を持つ人と協働する",
+      },
+      {
+        id: "cw-entrusted-not-alone",
+        lines: COLLABORATION_LESSON_LINES["cw-entrusted-not-alone"],
+        summary:
+          "仕事やチームでの活動は自分の能力を証明するための試験ではなく、誰の力を借りどのような手段を選択すれば任された目的を達成できるのかを考えることも責任を果たすための能力であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "任されることと、一人で解決すること",
+      },
+      {
+        id: "cw-work-between-roles",
+        lines: COLLABORATION_LESSON_LINES["cw-work-between-roles"],
+        summary:
+          "役割を分けることと役割の間に生まれる問題に対処することを別々の設計課題として認識し、自分がいなくなってもチームが同じ問題に対処できる状態を作ることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "役割の境界に落ちる仕事",
+      },
+      {
+        id: "cw-align-expectations",
+        lines: COLLABORATION_LESSON_LINES["cw-align-expectations"],
+        summary:
+          "自分がどのような問題を解決することを期待されているのかを明らかにすること自体が仕事の一部であり、期待される役割は実際の活動を通じてすり合わせ続けるものであることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "期待される役割をすり合わせる",
       },
     ],
   },

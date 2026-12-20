@@ -430,18 +430,20 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should open the seven groups of 対人・協働能力 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {
-    expect(groupsBelow("collaboration-intro")).toStrictEqual(
-      asLessonGroups([
-        [
-          "相互理解",
-          [
-            "傾聴する",
-            "相手に質問する",
-            "相手の立場や背景を理解する",
-            "自分と異なる価値観に触れる",
-          ],
+  it("should open the seven groups of 対人・協働能力 from its opening lesson, each group a lesson over its own steps and, in 相互理解 and 協働・チームワーク, over lessons too, when the track is listed", () => {
+    expect(groupsBelow("collaboration-intro")).toStrictEqual([
+      {
+        group: "相互理解 dialog",
+        steps: [
+          "傾聴する progress",
+          "相手に質問する progress",
+          "相手の立場や背景を理解する progress",
+          "自分と異なる価値観に触れる progress",
+          "態度と能力 dialog",
+          "専門性に耳を傾ける dialog",
         ],
+      },
+      ...asLessonGroups([
         [
           "言語化・伝達",
           [
@@ -452,16 +454,21 @@ describe("the roadmap content", () => {
             "人前で発表する",
           ],
         ],
-        [
-          "協働・チームワーク",
-          [
-            "共通の目的を理解する",
-            "役割と責任を理解する",
-            "他者に助けを求める",
-            "他者の活動を支援する",
-            "異なる専門性を持つ人と協働する",
-          ],
+      ]),
+      {
+        group: "協働・チームワーク dialog",
+        steps: [
+          "共通の目的を理解する progress",
+          "役割と責任を理解する progress",
+          "他者に助けを求める progress",
+          "他者の活動を支援する progress",
+          "異なる専門性を持つ人と協働する progress",
+          "任されることと、一人で解決すること dialog",
+          "役割の境界に落ちる仕事 dialog",
+          "期待される役割をすり合わせる dialog",
         ],
+      },
+      ...asLessonGroups([
         [
           "議論・合意形成",
           [
@@ -502,8 +509,8 @@ describe("the roadmap content", () => {
             "自身の行動を振り返る",
           ],
         ],
-      ])
-    );
+      ]),
+    ]);
   });
 
   it("should open the nine groups of 教養・知的能力 from its opening lesson, each group a lesson over its own steps, when the track is listed", () => {
