@@ -18,14 +18,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "ai-models",
     lines: AI_LESSON_LINES["ai-models"],
-    summary: `「AIモデル・利用環境」について、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary: `AIの能力と、私たちが実際に利用できる能力は必ずしも一致せず、どのモデルを、どこでどのように実行し、どのような情報や道具を与え、どの程度の時間や費用を許容し、どのような品質の成果を必要とするのかは、それぞれ独立した設計上の選択であることを、案内役と話しながら知る。${OPENS_BELOW}`,
     timing: "いつでも",
     title: "AIモデル・利用環境",
     under: [
       {
         id: "ai-cloud",
         lines: AI_LESSON_LINES["ai-cloud"],
-        summary: `「クラウドモデル」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `クラウドモデルを利用すると、自分では保有することが難しい計算資源を必要なときに利用できる代わりに、その一部の決定権を提供者に委ねることになり、モデルもまた目的に応じて選択できる技術の一つであることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "クラウドモデル",
         under: [
@@ -83,7 +83,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-local",
         lines: AI_LESSON_LINES["ai-local"],
-        summary: `「ローカル推論」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `AIは自分のコンピューター上でも動かすことができ、そうすると、モデルのサイズやメモリ容量、量子化といった要素が直接的に利用体験へ影響することを実感でき、AIが物理的な計算資源の上で動作するソフトウェアであると理解することにも価値があることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "クラウドのモデルを使ったら",
         title: "ローカル推論",
         under: [
@@ -120,7 +120,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-api",
         lines: AI_LESSON_LINES["ai-api"],
-        summary: `「API・モデル提供基盤」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `APIを利用するとAIを自分のプログラムの構成要素として扱えるが、生成AIの出力には不確実性があり、その処理結果をシステムとして受け入れるまでの境界を設計することも仕事であることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "プログラムを書けるようになったら",
         title: "API・モデル提供基盤",
         under: [
@@ -150,7 +150,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-choice",
         lines: AI_LESSON_LINES["ai-choice"],
-        summary: `「モデルの選択」について、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary: `最も高性能なモデルを利用することが最も良いAIの活用方法であるとは限らず、必要な品質を、許容できる費用と時間で実現することが目的であることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いくつかのモデルを使ったら",
         title: "モデルの選択",
         under: [
@@ -158,7 +158,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             id: "ai-choice-by-task",
             lines: AI_LESSON_LINES["ai-choice-by-task"],
             summary:
-              "「モデルをタスク単位で評価する」について、案内役と話しながら知る。",
+              "ベンチマークの順位は自分の仕事におけるモデルの優劣をそのまま示しているわけではなく、実際に自分が委ねたい仕事を使って、必要な品質を満たす一つの仕事を完了するためにどの程度の資源が必要になるのかを評価することに価値があることを、案内役と話しながら知る。",
             timing: "いくつかのモデルを使ったら",
             title: "モデルをタスク単位で評価する",
           },
