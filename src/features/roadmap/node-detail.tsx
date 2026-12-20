@@ -106,7 +106,7 @@ export const NodeDetail = ({
           data-detail-part="links"
         >
           <h3
-            className="text-xs font-medium tracking-wide text-muted-foreground"
+            className="text-xs font-semibold tracking-wider text-muted-foreground"
             id="node-detail-links"
           >
             {PAGE_COPY.linksHeading}
