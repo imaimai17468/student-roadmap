@@ -1,7 +1,7 @@
 import { CAREER_LESSON_LINES } from "./career-lessons.content.ts";
 import type { RoadmapNode } from "./graph.ts";
 import type { OutlineEntry } from "./outline.ts";
-import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
+import { TRACK_LESSON_LINES } from "./track-lessons.content.ts";
 
 /** The lesson that opens 「キャリア・社会理解」, whose groups hang on a wide comb below it. */
 export const CAREER_INTRO = {
@@ -9,7 +9,8 @@ export const CAREER_INTRO = {
   category: "society",
   id: "career-intro",
   mode: { kind: "dialog", lines: TRACK_LESSON_LINES.career },
-  summary: `案内役の話を聞いて、就職活動を企業と個人のマッチングとして捉え、自分の能力や価値観と社会が必要としているものをどう結びつけるのかを考える。${OPENS_BELOW}`,
+  summary:
+    "案内役の話を聞いて、就職活動を企業と個人のマッチングとして捉え、自分の能力や価値観と社会が必要としているものをどう結びつけるのかを考える。",
   tier: 1,
   timing: "いつでも",
   title: "社会との接続の仕方",
@@ -21,7 +22,8 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-industry",
     lines: CAREER_LESSON_LINES["cr-industry"],
-    summary: `社会にどのような産業があり、企業がどのように利益を得ているのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "社会にどのような産業があり、企業がどのように利益を得ているのかを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "産業・業界理解",
     under: [
@@ -65,7 +67,8 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-company",
     lines: CAREER_LESSON_LINES["cr-company"],
-    summary: `個人の能力が事業の価値になり、その価値が分配される仕組みと、AIによってそれがどう変わりうるのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "個人の能力が事業の価値になり、その価値が分配される仕組みと、AIによってそれがどう変わりうるのかを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "企業・組織理解",
     under: [
@@ -109,7 +112,8 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-market",
     lines: CAREER_LESSON_LINES["cr-market"],
-    summary: `仕事をAIができることと雇用が減ることの違いや、どんな条件で人材が必要とされるのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "仕事をAIができることと雇用が減ることの違いや、どんな条件で人材が必要とされるのかを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "労働市場・採用の仕組み",
     under: [
@@ -153,7 +157,8 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-choice",
     lines: CAREER_LESSON_LINES["cr-choice"],
-    summary: `職業の将来性だけでなく、それぞれの環境で自分が生み出せる価値や自分の価値観から進路を選ぶ考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "職業の将来性だけでなく、それぞれの環境で自分が生み出せる価値や自分の価値観から進路を選ぶ考え方を、案内役と話しながら知る。",
     timing: "いつでも",
     title: "キャリア選択",
     under: [
@@ -204,7 +209,8 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-presenting",
     lines: CAREER_LESSON_LINES["cr-presenting"],
-    summary: `自分の能力や経験を、企業が知りたいことに沿って伝えるための考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "自分の能力や経験を、企業が知りたいことに沿って伝えるための考え方を、案内役と話しながら知る。",
     timing: "就職活動を始める前に",
     title: "自己提示・選考",
     under: [
@@ -255,7 +261,8 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-strategy",
     lines: CAREER_LESSON_LINES["cr-strategy"],
-    summary: `自分の現在地と相手が求めているものから、自分に合った就職活動の進め方を選ぶ考え方を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "自分の現在地と相手が求めているものから、自分に合った就職活動の進め方を選ぶ考え方を、案内役と話しながら知る。",
     timing: "就職活動を始める前に",
     title: "就職活動の戦略",
     under: [
@@ -306,7 +313,8 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-longterm",
     lines: CAREER_LESSON_LINES["cr-longterm"],
-    summary: `就職したあとも続くキャリアを、どのように見直しながら選んでいくのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "就職したあとも続くキャリアを、どのように見直しながら選んでいくのかを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "長期的なキャリア形成",
     under: [
@@ -358,7 +366,8 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-working",
     lines: CAREER_LESSON_LINES["cr-working"],
-    summary: `企業の中で自分以外の人間の目的を実現するために技術を扱うことと、働くことが自分の人生のどこに位置するのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "企業の中で自分以外の人間の目的を実現するために技術を扱うことと、働くことが自分の人生のどこに位置するのかを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "働くということ",
     under: [
@@ -431,7 +440,8 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cr-work-society",
     lines: CAREER_LESSON_LINES["cr-work-society"],
-    summary: `アーツ・アンド・クラフツ運動とAIを例に、ものづくりへのこだわりの価値と、それで生活できる人の数を分けて考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "アーツ・アンド・クラフツ運動とAIを例に、ものづくりへのこだわりの価値と、それで生活できる人の数を分けて考えることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "働くことと社会",
     under: [

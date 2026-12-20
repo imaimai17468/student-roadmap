@@ -1,7 +1,7 @@
 import { COLLABORATION_LESSON_LINES } from "./collaboration-lessons.content.ts";
 import type { RoadmapNode } from "./graph.ts";
 import type { OutlineEntry } from "./outline.ts";
-import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
+import { TRACK_LESSON_LINES } from "./track-lessons.content.ts";
 
 /** The lesson that opens 「対人・協働能力」, whose groups hang on a wide comb below it. */
 export const COLLABORATION_INTRO = {
@@ -9,7 +9,8 @@ export const COLLABORATION_INTRO = {
   category: "self",
   id: "collaboration-intro",
   mode: { kind: "dialog", lines: TRACK_LESSON_LINES.collaboration },
-  summary: `案内役の話を聞いて、エンジニアとして人と一緒に働くために、どんな力が求められるのかを知る。${OPENS_BELOW}`,
+  summary:
+    "案内役の話を聞いて、エンジニアとして人と一緒に働くために、どんな力が求められるのかを知る。",
   tier: 1,
   timing: "いつでも",
   title: "他者との向き合い方",
@@ -21,7 +22,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-understand",
     lines: COLLABORATION_LESSON_LINES["cw-understand"],
-    summary: `自分とは異なる経験や価値観を持つ相手の考えを、賛同するかどうかとは別に理解しようとすることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "自分とは異なる経験や価値観を持つ相手の考えを、賛同するかどうかとは別に理解しようとすることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "相互理解",
     under: [
@@ -74,7 +76,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-express",
     lines: COLLABORATION_LESSON_LINES["cw-express"],
-    summary: `自分の考えを言葉にし、相手に合わせて伝えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "自分の考えを言葉にし、相手に合わせて伝えることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "言語化・伝達",
     under: [
@@ -118,7 +121,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-team",
     lines: COLLABORATION_LESSON_LINES["cw-team"],
-    summary: `チームで同じ目的に向かって動くために、一人ひとりが何をするのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "チームで同じ目的に向かって動くために、一人ひとりが何をするのかを、案内役と話しながら知る。",
     timing: "チームで活動する前に",
     title: "協働・チームワーク",
     under: [
@@ -186,7 +190,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-discuss",
     lines: COLLABORATION_LESSON_LINES["cw-discuss"],
-    summary: `意見の違う人と話し合い、チームとして結論を出すことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "意見の違う人と話し合い、チームとして結論を出すことを、案内役と話しながら知る。",
     timing: "グループで話し合う前に",
     title: "議論・合意形成",
     under: [
@@ -246,7 +251,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-feedback",
     lines: COLLABORATION_LESSON_LINES["cw-feedback"],
-    summary: `他者の意見を受け取ることと、他者に意見を伝えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "他者の意見を受け取ることと、他者に意見を伝えることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "フィードバック",
     under: [
@@ -276,7 +282,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-lead",
     lines: COLLABORATION_LESSON_LINES["cw-lead"],
-    summary: `役職に関係なく提案や判断をするリーダーシップと、それを支えるフォロワーシップを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "役職に関係なく提案や判断をするリーダーシップと、それを支えるフォロワーシップを、案内役と話しながら知る。",
     timing: "チームで活動するようになったら",
     title: "リーダーシップ・フォロワーシップ",
     under: [
@@ -335,7 +342,8 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "cw-trust",
     lines: COLLABORATION_LESSON_LINES["cw-trust"],
-    summary: `周りの人から安心して任せてもらえるようになるための行動を、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "周りの人から安心して任せてもらえるようになるための行動を、案内役と話しながら知る。",
     timing: "いつでも",
     title: "信頼・責任",
     under: [

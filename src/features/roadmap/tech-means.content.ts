@@ -1,6 +1,5 @@
 import type { OutlineEntry } from "./outline.ts";
 import { TECH_LESSON_LINES } from "./tech-lessons.content.ts";
-import { OPENS_BELOW } from "./track-lessons.content.ts";
 
 /**
  * The fields under 手段駆動, each with the items listed under it. An item
@@ -11,7 +10,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-frontend",
     lines: TECH_LESSON_LINES["tm-frontend"],
-    summary: `ブラウザで動き、利用者が直接操作する部分を作る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "ブラウザで動き、利用者が直接操作する部分を作る分野のことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "フロントエンド",
     under: [
@@ -47,7 +47,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-fe-ui",
         lines: TECH_LESSON_LINES["tm-fe-ui"],
-        summary: `UI ライブラリやフレームワークの使い方より、それがどんな課題を解決するために生まれたのかを意識することと、フレームワークの機能の一部はブラウザが本来持つ機能を抽象化したもので、Web 標準だけで実現できることもあることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "UI ライブラリやフレームワークの使い方より、それがどんな課題を解決するために生まれたのかを意識することと、フレームワークの機能の一部はブラウザが本来持つ機能を抽象化したもので、Web 標準だけで実現できることもあることを、案内役と話しながら知る。",
         timing: "JavaScript に慣れたら",
         title: "UIライブラリ・フレームワーク",
         under: [
@@ -119,7 +120,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-fe-webapp",
         lines: TECH_LESSON_LINES["tm-fe-webapp"],
-        summary: `UI を構築するだけでなくアプリケーション全体の問題を扱うフレームワークと、フレームワークを使うことは他者が行った設計上の意思決定を引き受けることでもあることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "UI を構築するだけでなくアプリケーション全体の問題を扱うフレームワークと、フレームワークを使うことは他者が行った設計上の意思決定を引き受けることでもあることを、案内役と話しながら知る。",
         timing: "UIライブラリ・フレームワークに触れたら",
         title: "Webアプリケーションフレームワーク",
         under: [
@@ -191,7 +193,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-fe-hypermedia",
         lines: TECH_LESSON_LINES["tm-fe-hypermedia"],
-        summary: `リンクやフォーム、サーバーから返す HTML といった Web 本来の仕組みから開発を考えることと、フレームワークが提供しているものとブラウザがもともと提供しているものを区別することを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "リンクやフォーム、サーバーから返す HTML といった Web 本来の仕組みから開発を考えることと、フレームワークが提供しているものとブラウザがもともと提供しているものを区別することを、案内役と話しながら知る。",
         timing: "JavaScript に慣れたら",
         title: "HTML・ハイパーメディア中心の開発",
         under: [
@@ -235,7 +238,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-fe-web-standards",
         lines: TECH_LESSON_LINES["tm-fe-web-standards"],
-        summary: `Web 標準が複数の団体によって策定されていることと、仕様に書かれていること、実装されていること、利用者の環境で使えることがそれぞれ異なることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "Web 標準が複数の団体によって策定されていることと、仕様に書かれていること、実装されていること、利用者の環境で使えることがそれぞれ異なることを、案内役と話しながら知る。",
         timing: "HTML を書いたら",
         title: "Web標準",
         under: [
@@ -307,7 +311,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-fe-a11y",
         lines: TECH_LESSON_LINES["tm-fe-a11y"],
-        summary: `機能が存在することと利用できることは異なり、アクセシビリティは善意ではなくソフトウェアの価値を届けるための品質の一つであることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "機能が存在することと利用できることは異なり、アクセシビリティは善意ではなくソフトウェアの価値を届けるための品質の一つであることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "Webアクセシビリティ",
         under: [
@@ -510,7 +515,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-fe-architecture",
         lines: TECH_LESSON_LINES["tm-fe-architecture"],
-        summary: `フロントエンドの責務をどのような単位で分割するのかという設計思想と、利用するフレームワークの設計思想がアーキテクチャに与える影響を、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "フロントエンドの責務をどのような単位で分割するのかという設計思想と、利用するフレームワークの設計思想がアーキテクチャに与える影響を、案内役と話しながら知る。",
         timing: "ある程度の大きさのものを作ったら",
         title: "フロントエンドアーキテクチャ",
         under: [
@@ -620,14 +626,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-uiux",
     lines: TECH_LESSON_LINES["tm-uiux"],
-    summary: `UI/UX がデザイナーだけでなくエンジニアも学び、互いの専門性を持ち寄って体験を設計する分野であること、個々の画面の美しさに加えてプロダクト全体のトーン＆マナーに目を向け、その判断基準をデザインシステムで共有すること、「直感的」かどうかは誰にとってどんな文脈で使うのかで変わること、モーダルという言葉が画面中央の見た目の名前ではなく他の操作を制限する振る舞いを表すように、UI を役割や振る舞いで理解すること、技術的に正しく動くことと人間にとって適切に機能することは別であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "UI/UX がデザイナーだけでなくエンジニアも学び、互いの専門性を持ち寄って体験を設計する分野であること、個々の画面の美しさに加えてプロダクト全体のトーン＆マナーに目を向け、その判断基準をデザインシステムで共有すること、「直感的」かどうかは誰にとってどんな文脈で使うのかで変わること、モーダルという言葉が画面中央の見た目の名前ではなく他の操作を制限する振る舞いを表すように、UI を役割や振る舞いで理解すること、技術的に正しく動くことと人間にとって適切に機能することは別であることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "UI/UX",
     under: [
       {
         id: "tm-ux-ui",
         lines: TECH_LESSON_LINES["tm-ux-ui"],
-        summary: `UI は情報の重要度や操作できるものを視覚的な構造として表現する仕事であり、見栄えが整っていることと分かりやすいことは同じではなく、静止画では見えない状態まで考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "UI は情報の重要度や操作できるものを視覚的な構造として表現する仕事であり、見栄えが整っていることと分かりやすいことは同じではなく、静止画では見えない状態まで考えることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "UIデザイン",
         under: [
@@ -671,7 +679,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ux-a11y",
         lines: TECH_LESSON_LINES["tm-ux-a11y"],
-        summary: `利用できるかどうかは人の特性だけでなく環境や設計との関係で決まることと、誰を利用者として想定し誰が意思決定に参加できているのかを問い直すことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "利用できるかどうかは人の特性だけでなく環境や設計との関係で決まることと、誰を利用者として想定し誰が意思決定に参加できているのかを問い直すことを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "アクセシビリティとインクルーシブデザイン",
         under: [
@@ -709,7 +718,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ux-research",
         lines: TECH_LESSON_LINES["tm-ux-research"],
-        summary: `作り手が理解できることと利用者が理解できることは異なり、要望をそのまま実装するのではなく、発言と行動の両方を観察して何を解決するべきかを捉えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "作り手が理解できることと利用者が理解できることは異なり、要望をそのまま実装するのではなく、発言と行動の両方を観察して何を解決するべきかを捉えることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "ユーザーリサーチ・評価",
         under: [
@@ -739,7 +749,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ux-design-system",
         lines: TECH_LESSON_LINES["tm-ux-design-system"],
-        summary: `デザインシステムは見た目を統一する部品集というより、複数の作り手が共通の判断を行うための仕組みであり、変更や例外、廃止の運用も設計の一部であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "デザインシステムは見た目を統一する部品集というより、複数の作り手が共通の判断を行うための仕組みであり、変更や例外、廃止の運用も設計の一部であることを、案内役と話しながら知る。",
         timing: "画面を作れるようになったら",
         title: "デザインシステム",
         under: [
@@ -771,14 +782,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-backend",
     lines: TECH_LESSON_LINES["tm-backend"],
-    summary: `利用者から見えない部分で、現実のルールを扱い、異常が起きても正しく処理できる仕組みを作る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "利用者から見えない部分で、現実のルールを扱い、異常が起きても正しく処理できる仕組みを作る分野のことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "バックエンド",
     under: [
       {
         id: "tm-be-lang",
         lines: TECH_LESSON_LINES["tm-be-lang"],
-        summary: `バックエンドの言語を、学習の容易さや実行速度だけでなく型システムや並行処理、デプロイ方法なども見て選ぶことと、言語とフレームワークを切り分け、フレームワークが裏側で何を肩代わりしているのかを理解することを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "バックエンドの言語を、学習の容易さや実行速度だけでなく型システムや並行処理、デプロイ方法なども見て選ぶことと、言語とフレームワークを切り分け、フレームワークが裏側で何を肩代わりしているのかを理解することを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "プログラミング言語",
         under: [
@@ -832,7 +845,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-js-runtime",
         lines: TECH_LESSON_LINES["tm-be-js-runtime"],
-        summary: `プログラミング言語とその言語を実行する環境は別であり、ランタイムの違いは実行速度だけでなく処理の単位やリソース管理、提供する API といった設計に関わる違いであることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "プログラミング言語とその言語を実行する環境は別であり、ランタイムの違いは実行速度だけでなく処理の単位やリソース管理、提供する API といった設計に関わる違いであることを、案内役と話しながら知る。",
         timing: "JavaScript に慣れたら",
         title: "JavaScriptランタイム",
         under: [
@@ -869,7 +883,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-web-framework",
         lines: TECH_LESSON_LINES["tm-be-web-framework"],
-        summary: `フレームワークによって提供する機能の範囲や設計上の規律が異なり、フレームワークが設計を制約することにも制約しないことにも価値と責任があることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "フレームワークによって提供する機能の範囲や設計上の規律が異なり、フレームワークが設計を制約することにも制約しないことにも価値と責任があることを、案内役と話しながら知る。",
         timing: "プログラミング言語に慣れたら",
         title: "Webフレームワーク・HTTPライブラリ",
         under: [
@@ -1053,7 +1068,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-db",
         lines: TECH_LESSON_LINES["tm-be-db"],
-        summary: `データベースがデータを表現し、検索し、変更し、その整合性を維持する技術であることと、アプリケーションの都合だけでデータを設計せず、データの性質やアクセスパターンから適切なデータベースを選ぶことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "データベースがデータを表現し、検索し、変更し、その整合性を維持する技術であることと、アプリケーションの都合だけでデータを設計せず、データの性質やアクセスパターンから適切なデータベースを選ぶことを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "データベース",
         under: [
@@ -1112,7 +1128,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-architecture",
         lines: TECH_LESSON_LINES["tm-be-architecture"],
-        summary: `バックエンドのアーキテクチャが、アプリケーション内部の構造、業務領域のモデル、システムの構成や処理の方法といった異なる粒度の問題を含んでいることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "バックエンドのアーキテクチャが、アプリケーション内部の構造、業務領域のモデル、システムの構成や処理の方法といった異なる粒度の問題を含んでいることを、案内役と話しながら知る。",
         timing: "ある程度の大きさのものを作ったら",
         title: "バックエンドアーキテクチャ",
         under: [
@@ -1217,7 +1234,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-infra",
     lines: TECH_LESSON_LINES["tm-infra"],
-    summary: `アプリケーションを動かすためのサーバーやネットワークのことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "アプリケーションを動かすためのサーバーやネットワークのことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "インフラ・クラウド",
     under: [
@@ -1238,7 +1256,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-network",
         lines: TECH_LESSON_LINES["tm-in-network"],
-        summary: `ネットワークを介した処理は通常の関数呼び出しと同じようには扱えないことと、抽象化されていても通信の仕組みや物理的な制約はなくならないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "ネットワークを介した処理は通常の関数呼び出しと同じようには扱えないことと、抽象化されていても通信の仕組みや物理的な制約はなくならないことを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "ネットワーク",
         under: [
@@ -1317,7 +1336,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-virtualization",
         lines: TECH_LESSON_LINES["tm-in-virtualization"],
-        summary: `仮想化やコンテナが実行環境を分離し再現しやすくする仕組みと、環境を抽象化することは環境の制約を消すことではなくその扱い方を変えることであることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "仮想化やコンテナが実行環境を分離し再現しやすくする仕組みと、環境を抽象化することは環境の制約を消すことではなくその扱い方を変えることであることを、案内役と話しながら知る。",
         timing: "Linux に慣れたら",
         title: "仮想化・コンテナ",
         under: [
@@ -1375,7 +1395,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-cloud",
         lines: TECH_LESSON_LINES["tm-in-cloud"],
-        summary: `クラウドを学ぶときは個々のサービス名を暗記するより各サービスが提供する能力を理解することと、自分の作ったものを公開して運用する経験を通じて、クラウドによって何を実現し、どんな責任を引き受けるのかを理解することを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "クラウドを学ぶときは個々のサービス名を暗記するより各サービスが提供する能力を理解することと、自分の作ったものを公開して運用する経験を通じて、クラウドによって何を実現し、どんな責任を引き受けるのかを理解することを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "クラウドサービス",
         under: [
@@ -1447,7 +1468,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-components",
         lines: TECH_LESSON_LINES["tm-in-components"],
-        summary: `クラウドのサービスを製品名ではなく提供する能力として捉えることと、管理を委ねることとその仕組みに依存しなくなることは異なることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "クラウドのサービスを製品名ではなく提供する能力として捉えることと、管理を委ねることとその仕組みに依存しなくなることは異なることを、案内役と話しながら知る。",
         timing: "クラウドに慣れたら",
         title: "クラウドの構成要素",
         under: [
@@ -1526,7 +1548,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-hosting",
         lines: TECH_LESSON_LINES["tm-in-hosting"],
-        summary: `ホスティングサービスや BaaS に任せることの価値と、作りたいものと自分で管理したいものは必ずしも同じではないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "ホスティングサービスや BaaS に任せることの価値と、作りたいものと自分で管理したいものは必ずしも同じではないことを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "ホスティング・BaaS",
         under: [
@@ -1591,7 +1614,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-cicd",
         lines: TECH_LESSON_LINES["tm-in-cicd"],
-        summary: `CI/CD は既にある検証を継続的かつ再現可能に実行する仕組みであって、何を検証すべきかまでは決めてくれないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "CI/CD は既にある検証を継続的かつ再現可能に実行する仕組みであって、何を検証すべきかまでは決めてくれないことを、案内役と話しながら知る。",
         timing: "コードを公開したら",
         title: "CI/CD",
         under: [
@@ -1656,7 +1680,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-iac",
         lines: TECH_LESSON_LINES["tm-in-iac"],
-        summary: `インフラストラクチャをコードとして扱う目的は、インフラストラクチャに対する意思決定を理解可能で再現可能なものにすることであることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "インフラストラクチャをコードとして扱う目的は、インフラストラクチャに対する意思決定を理解可能で再現可能なものにすることであることを、案内役と話しながら知る。",
         timing: "クラウドに慣れたら",
         title: "Infrastructure as Code",
         under: [
@@ -1714,7 +1739,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-o11y",
         lines: TECH_LESSON_LINES["tm-in-o11y"],
-        summary: `ログ、メトリクス、トレースの役割と、オブザーバビリティの価値は情報を持っていることではなく、その情報を通じてシステムを理解できることにあることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "ログ、メトリクス、トレースの役割と、オブザーバビリティの価値は情報を持っていることではなく、その情報を通じてシステムを理解できることにあることを、案内役と話しながら知る。",
         timing: "公開したものがあれば",
         title: "オブザーバビリティ",
         under: [
@@ -1779,7 +1805,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-security",
         lines: TECH_LESSON_LINES["tm-in-security"],
-        summary: `責任共有モデルと、クラウドでは設定や権限を含むシステム全体の構成がセキュリティに影響し、誤りが重大な被害につながりにくい環境を作ることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "責任共有モデルと、クラウドでは設定や権限を含むシステム全体の構成がセキュリティに影響し、誤りが重大な被害につながりにくい環境を作ることを、案内役と話しながら知る。",
         timing: "クラウドに慣れたら",
         title: "クラウドセキュリティ",
         under: [
@@ -1844,7 +1871,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-sre",
         lines: TECH_LESSON_LINES["tm-in-sre"],
-        summary: `信頼性と費用のトレードオフと、障害を前提として検知・復旧・学習まで設計し、責任追及だけで終わらせないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "信頼性と費用のトレードオフと、障害を前提として検知・復旧・学習まで設計し、責任追及だけで終わらせないことを、案内役と話しながら知る。",
         timing: "公開したものがあれば",
         title: "SRE",
         under: [
@@ -1918,14 +1946,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-ai",
     lines: TECH_LESSON_LINES["tm-ai"],
-    summary: `データから規則性を学び、予測や分類、生成を行う技術の分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "データから規則性を学び、予測や分類、生成を行う技術の分野のことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "AI・機械学習",
     under: [
       {
         id: "tm-ai-math",
         lines: TECH_LESSON_LINES["tm-ai-math"],
-        summary: `線形代数、微分積分、確率・統計、最適化が機械学習のどこで使われるのかと、すべて習得してから始めなくてもよく、モデルを動かしながらそこで使われている数学に立ち返る学び方でもよいことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "線形代数、微分積分、確率・統計、最適化が機械学習のどこで使われるのかと、すべて習得してから始めなくてもよく、モデルを動かしながらそこで使われている数学に立ち返る学び方でもよいことを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "数学的基礎",
         under: [
@@ -1970,7 +2000,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-ml",
         lines: TECH_LESSON_LINES["tm-ai-ml"],
-        summary: `機械学習は深層学習だけではなく単純なモデルにも価値があることと、何を機械に学習させるべきか、そもそも機械学習を使うべきかを判断することを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "機械学習は深層学習だけではなく単純なモデルにも価値があることと、何を機械に学習させるべきか、そもそも機械学習を使うべきかを判断することを、案内役と話しながら知る。",
         timing: "データを扱えるようになったら",
         title: "機械学習",
         under: [
@@ -2042,7 +2073,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-dl",
         lines: TECH_LESSON_LINES["tm-ai-dl"],
-        summary: `深層学習が特徴の表現そのものを学習することと、設計の一部が特徴を学習できる仕組みの設計へ移っただけで、技術を理解する価値は失われないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "深層学習が特徴の表現そのものを学習することと、設計の一部が特徴を学習できる仕組みの設計へ移っただけで、技術を理解する価値は失われないことを、案内役と話しながら知る。",
         timing: "機械学習を試したら",
         title: "深層学習",
         under: [
@@ -2100,7 +2132,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-framework",
         lines: TECH_LESSON_LINES["tm-ai-framework"],
-        summary: `PyTorch などのフレームワークを使えば行列演算や自動微分を自分で実装しなくてよい一方で、データの変換から損失の計算、パラメータの更新までを追えるようになり、抽象化の内側も理解することを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "PyTorch などのフレームワークを使えば行列演算や自動微分を自分で実装しなくてよい一方で、データの変換から損失の計算、パラメータの更新までを追えるようになり、抽象化の内側も理解することを、案内役と話しながら知る。",
         timing: "深層学習を試したら",
         title: "学習フレームワーク",
         under: [
@@ -2137,7 +2170,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-applied",
         lines: TECH_LESSON_LINES["tm-ai-applied"],
-        summary: `機械学習の難しさはモデルの性能だけでなく、何を予測し、何を正解とするのかという問題設定そのものにもあることと、機械学習を使わない方法と比べて導入する価値を評価することを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "機械学習の難しさはモデルの性能だけでなく、何を予測し、何を正解とするのかという問題設定そのものにもあることと、機械学習を使わない方法と比べて導入する価値を評価することを、案内役と話しながら知る。",
         timing: "機械学習を試したら",
         title: "応用領域",
         under: [
@@ -2188,7 +2222,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-genai",
         lines: TECH_LESSON_LINES["tm-ai-genai"],
-        summary: `生成 AI にはモデルを研究・開発する領域と既存のモデルを使ってシステムを作る領域があることと、同じ入力に同じ出力が返るとは限らない生成 AI を組み込んだシステムを、どう評価するのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "生成 AI にはモデルを研究・開発する領域と既存のモデルを使ってシステムを作る領域があることと、同じ入力に同じ出力が返るとは限らない生成 AI を組み込んだシステムを、どう評価するのかを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "生成AI",
         under: [
@@ -2275,7 +2310,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-eval",
         lines: TECH_LESSON_LINES["tm-ai-eval"],
-        summary: `評価指標を選ぶことは何を重要な成果とし、どの失敗を重く扱うかを決めることであり、ベンチマークの数値が現実の価値を示すとは限らないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "評価指標を選ぶことは何を重要な成果とし、どの失敗を重く扱うかを決めることであり、ベンチマークの数値が現実の価値を示すとは限らないことを、案内役と話しながら知る。",
         timing: "機械学習を試したら",
         title: "モデルの評価",
         under: [
@@ -2340,7 +2376,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-inference",
         lines: TECH_LESSON_LINES["tm-ai-inference"],
-        summary: `推論の最適化はモデルを可能な限り速く動かすことではなく、必要な能力を必要な条件の中で利用できるようにすることであり、速度・精度・費用が互いに関係していることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "推論の最適化はモデルを可能な限り速く動かすことではなく、必要な能力を必要な条件の中で利用できるようにすることであり、速度・精度・費用が互いに関係していることを、案内役と話しながら知る。",
         timing: "モデルを動かしたら",
         title: "推論の最適化",
         under: [
@@ -2406,7 +2443,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-mlops",
         lines: TECH_LESSON_LINES["tm-ai-mlops"],
-        summary: `モデルは完成品ではなくデータや利用環境との関係の中で価値が変化する成果物であり、再現性や監視を含めて機械学習システムを維持していくことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "モデルは完成品ではなくデータや利用環境との関係の中で価値が変化する成果物であり、再現性や監視を含めて機械学習システムを維持していくことを、案内役と話しながら知る。",
         timing: "モデルを公開したら",
         title: "MLOps",
         under: [
@@ -2465,14 +2503,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-mobile",
     lines: TECH_LESSON_LINES["tm-mobile"],
-    summary: `スマートフォンやパソコンの上で動くアプリケーションを作る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "スマートフォンやパソコンの上で動くアプリケーションを作る分野のことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "モバイル・デスクトップ",
     under: [
       {
         id: "tm-mo-ios",
         lines: TECH_LESSON_LINES["tm-mo-ios"],
-        summary: `iOS アプリケーションは端末の機能を使える一方で、権限やバッテリー消費のように端末上で動くからこそ考えることが増えることと、Human Interface Guidelines に触れ、シミュレーターだけでなく実際の端末で使ってみることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "iOS アプリケーションは端末の機能を使える一方で、権限やバッテリー消費のように端末上で動くからこそ考えることが増えることと、Human Interface Guidelines に触れ、シミュレーターだけでなく実際の端末で使ってみることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "iOS",
         under: [
@@ -2509,7 +2549,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-android",
         lines: TECH_LESSON_LINES["tm-mo-android"],
-        summary: `Android にはさまざまなメーカーや画面サイズの端末があることと、OS によってプロセスが終了される可能性を踏まえ、どの状態を保持し、どの状態を再構築するのかを考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "Android にはさまざまなメーカーや画面サイズの端末があることと、OS によってプロセスが終了される可能性を踏まえ、どの状態を保持し、どの状態を再構築するのかを考えることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "Android",
         under: [
@@ -2546,7 +2587,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-cross",
         lines: TECH_LESSON_LINES["tm-mo-cross"],
-        summary: `クロスプラットフォームの技術ごとに思想や抽象化の範囲が異なることと、コードをどれだけ共有できるかだけでなく、どこを共有し、どこをプラットフォームごとに分けるのかを考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "クロスプラットフォームの技術ごとに思想や抽象化の範囲が異なることと、コードをどれだけ共有できるかだけでなく、どこを共有し、どこをプラットフォームごとに分けるのかを考えることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "クロスプラットフォーム",
         under: [
@@ -2604,7 +2646,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-desktop",
         lines: TECH_LESSON_LINES["tm-mo-desktop"],
-        summary: `デスクトップアプリケーションがローカルファイルや OS の機能を通じて利用者の作業環境と密接に関わることと、配布やアップデート、UI を表示する領域と OS の機能にアクセスする領域の分け方まで考える必要があることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "デスクトップアプリケーションがローカルファイルや OS の機能を通じて利用者の作業環境と密接に関わることと、配布やアップデート、UI を表示する領域と OS の機能にアクセスする領域の分け方まで考える必要があることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "デスクトップ",
         under: [
@@ -2669,7 +2712,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-device-lifecycle",
         lines: TECH_LESSON_LINES["tm-mo-device-lifecycle"],
-        summary: `端末の機能にアクセスできることといつでも利用できることは異なり、アプリケーションが利用者の生活の中でどう動き続け、あるいは中断されるのかを考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "端末の機能にアクセスできることといつでも利用できることは異なり、アプリケーションが利用者の生活の中でどう動き続け、あるいは中断されるのかを考えることを、案内役と話しながら知る。",
         timing: "アプリを一つ作ったら",
         title: "デバイスAPI・ライフサイクル",
         under: [
@@ -2734,7 +2778,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-distribution",
         lines: TECH_LESSON_LINES["tm-mo-distribution"],
-        summary: `アプリケーションの配信は開発の最後の手続きではなく、署名や更新、互換性やデータ移行を含めて、利用者との関係を継続するための設計の一部であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "アプリケーションの配信は開発の最後の手続きではなく、署名や更新、互換性やデータ移行を含めて、利用者との関係を継続するための設計の一部であることを、案内役と話しながら知る。",
         timing: "アプリを一つ作ったら",
         title: "アプリケーション配信",
         under: [
@@ -2780,14 +2825,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-game",
     lines: TECH_LESSON_LINES["tm-game"],
-    summary: `ゲームや、コンピュータ上の映像と仮想的な世界を作る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "ゲームや、コンピュータ上の映像と仮想的な世界を作る分野のことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "ゲーム・グラフィックス",
     under: [
       {
         id: "tm-ga-lang",
         lines: TECH_LESSON_LINES["tm-ga-lang"],
-        summary: `ゲームでは処理の正しさに加えて 1 フレームの時間内に処理を終えることが重要になり、メモリの扱いやキャッシュ効率への理解が求められる場面があることと、ゲームエンジンを使う場合でもゲームがどう実行されているのかを理解しておくことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "ゲームでは処理の正しさに加えて 1 フレームの時間内に処理を終えることが重要になり、メモリの扱いやキャッシュ効率への理解が求められる場面があることと、ゲームエンジンを使う場合でもゲームがどう実行されているのかを理解しておくことを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "プログラミング言語",
         under: [
@@ -2817,7 +2864,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-engine",
         lines: TECH_LESSON_LINES["tm-ga-engine"],
-        summary: `ゲームエンジンの操作方法だけでなく、シーンやコンポーネント、描画や物理演算がどう処理されているのかに関心を持つことと、技術を使ってプレイヤーにどんな体験を届けたいのかという視点を、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "ゲームエンジンの操作方法だけでなく、シーンやコンポーネント、描画や物理演算がどう処理されているのかに関心を持つことと、技術を使ってプレイヤーにどんな体験を届けたいのかという視点を、案内役と話しながら知る。",
         timing: "いつでも",
         title: "ゲームエンジン・フレームワーク",
         under: [
@@ -2881,7 +2929,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-cg",
         lines: TECH_LESSON_LINES["tm-ga-cg"],
-        summary: `コンピュータグラフィックスでは数学が実際の表現と直接結びつくことと、光や材質、影のような現実の現象を、品質と計算コストの間でどう近似しているのかを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "コンピュータグラフィックスでは数学が実際の表現と直接結びつくことと、光や材質、影のような現実の現象を、品質と計算コストの間でどう近似しているのかを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "コンピュータグラフィックス",
         under: [
@@ -2939,7 +2988,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-api",
         lines: TECH_LESSON_LINES["tm-ga-api"],
-        summary: `ゲームエンジンの内部でグラフィックス API を通じて行われている GPU へのデータ転送やシェーダーの実行と、CPU と GPU の得意な処理の違いや、API ごとに開発者が制御する範囲の違いを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "ゲームエンジンの内部でグラフィックス API を通じて行われている GPU へのデータ転送やシェーダーの実行と、CPU と GPU の得意な処理の違いや、API ごとに開発者が制御する範囲の違いを、案内役と話しながら知る。",
         timing: "コンピュータグラフィックスを学んだら",
         title: "グラフィックスAPI",
         under: [
@@ -2983,7 +3033,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-design",
         lines: TECH_LESSON_LINES["tm-ga-design"],
-        summary: `ゲームが時間の経過の中で状態を更新し続けるソフトウェアであることと、技術的に洗練された実装とゲームとしての楽しさは常に一致するわけではないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "ゲームが時間の経過の中で状態を更新し続けるソフトウェアであることと、技術的に洗練された実装とゲームとしての楽しさは常に一致するわけではないことを、案内役と話しながら知る。",
         timing: "ゲームエンジンに触れたら",
         title: "ゲームの設計と実行",
         under: [
@@ -3034,7 +3085,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-network",
         lines: TECH_LESSON_LINES["tm-ga-network"],
-        summary: `複数の端末が同じ世界で遊んでいるように見せるための予測や補間と、完全な同期を目指すことと遊びとして違和感がない状態を作ることは同じではないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "複数の端末が同じ世界で遊んでいるように見せるための予測や補間と、完全な同期を目指すことと遊びとして違和感がない状態を作ることは同じではないことを、案内役と話しながら知る。",
         timing: "ゲームを一つ作ったら",
         title: "リアルタイム通信",
         under: [
@@ -3064,7 +3116,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-assets",
         lines: TECH_LESSON_LINES["tm-ga-assets"],
-        summary: `モデルや音、アニメーションがどう作られエンジンに取り込まれるのかと、アセットの判断が作品の方向性と実行環境の間で何を優先するかを決める行為であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "モデルや音、アニメーションがどう作られエンジンに取り込まれるのかと、アセットの判断が作品の方向性と実行環境の間で何を優先するかを決める行為であることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "アセット制作",
         under: [
@@ -3110,14 +3163,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-embedded",
     lines: TECH_LESSON_LINES["tm-embedded"],
-    summary: `ソフトウェアと電子回路や機械を組み合わせて、現実世界に働きかける分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "ソフトウェアと電子回路や機械を組み合わせて、現実世界に働きかける分野のことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "組み込み・ハードウェア",
     under: [
       {
         id: "tm-em-lang",
         lines: TECH_LESSON_LINES["tm-em-lang"],
-        summary: `組み込み開発ではメモリ容量や処理速度、消費電力の制約を意識し、OS やランタイムが隠している処理を直接扱うことと、時間内に処理を終えることや長時間安定して動くことが求められる場合もあることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "組み込み開発ではメモリ容量や処理速度、消費電力の制約を意識し、OS やランタイムが隠している処理を直接扱うことと、時間内に処理を終えることや長時間安定して動くことが求められる場合もあることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "プログラミング言語",
         under: [
@@ -3135,7 +3190,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-mcu",
         lines: TECH_LESSON_LINES["tm-em-mcu"],
-        summary: `マイクロコントローラで LED やセンサー、モーターを使った小さな実験から始め、データシートを読んで調べることと、問題の原因がプログラムの外側にあることもあり、計測器で実際に何が起きているのかを観察することを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "マイクロコントローラで LED やセンサー、モーターを使った小さな実験から始め、データシートを読んで調べることと、問題の原因がプログラムの外側にあることもあり、計測器で実際に何が起きているのかを観察することを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "マイクロコントローラ",
         under: [
@@ -3179,7 +3235,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-circuits",
         lines: TECH_LESSON_LINES["tm-em-circuits"],
-        summary: `設計上その値になることと実物がそのように動いていることを区別し、測定によって予想を物理世界に照らして確かめることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "設計上その値になることと実物がそのように動いていることを区別し、測定によって予想を物理世界に照らして確かめることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "電子回路・計測",
         under: [
@@ -3230,7 +3287,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-firmware-rtos",
         lines: TECH_LESSON_LINES["tm-em-firmware-rtos"],
-        summary: `ファームウェアでは処理を完了できるかだけでなくいつ完了するのか、限られた資源の中で何を保証する必要があるのかを考えることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "ファームウェアでは処理を完了できるかだけでなくいつ完了するのか、限られた資源の中で何を保証する必要があるのかを考えることを、案内役と話しながら知る。",
         timing: "マイコンを動かしたら",
         title: "ファームウェア・RTOS",
         under: [
@@ -3295,7 +3353,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-protocol",
         lines: TECH_LESSON_LINES["tm-em-protocol"],
-        summary: `機器同士の通信には信号や情報の単位、失敗したときの動作の約束が必要であり、通信方式ごとに担う層が異なることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "機器同士の通信には信号や情報の単位、失敗したときの動作の約束が必要であり、通信方式ごとに担う層が異なることを、案内役と話しながら知る。",
         timing: "マイクロコントローラを動かしたら",
         title: "通信プロトコル",
         under: [
@@ -3332,7 +3391,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-fpga-design",
         lines: TECH_LESSON_LINES["tm-em-fpga-design"],
-        summary: `FPGA では書き換え可能な論理回路を構成して処理を行い、ハードウェア記述言語は命令を順に実行することだけを表しているわけではないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "FPGA では書き換え可能な論理回路を構成して処理を行い、ハードウェア記述言語は命令を順に実行することだけを表しているわけではないことを、案内役と話しながら知る。",
         timing: "デジタル回路を学んだら",
         title: "FPGA・デジタル設計",
         under: [
@@ -3362,7 +3422,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-pcb-manufacturing",
         lines: TECH_LESSON_LINES["tm-em-pcb-manufacturing"],
-        summary: `基板の設計は部品をつなぐことだけでなく物理的に成立させるための課題を含み、設計ルールを満たすことと望ましい製品になることは異なることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "基板の設計は部品をつなぐことだけでなく物理的に成立させるための課題を含み、設計ルールを満たすことと望ましい製品になることは異なることを、案内役と話しながら知る。",
         timing: "電子回路を組んだら",
         title: "PCB設計・製造",
         under: [
@@ -3434,14 +3495,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-cs",
     lines: TECH_LESSON_LINES["tm-cs"],
-    summary: `計算や処理の理論と仕組みを扱う分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "計算や処理の理論と仕組みを扱う分野のことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "コンピュータサイエンス",
     under: [
       {
         id: "tm-cs-algo-ds",
         lines: TECH_LESSON_LINES["tm-cs-algo-ds"],
-        summary: `アルゴリズムやデータ構造は効率的な手続きを覚えることだけでなく、効率とは何を指し、その性質が成立する条件は何かを理解するための知識であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "アルゴリズムやデータ構造は効率的な手続きを覚えることだけでなく、効率とは何を指し、その性質が成立する条件は何かを理解するための知識であることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "アルゴリズム・データ構造",
         under: [
@@ -3464,7 +3527,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-cs-theory",
         lines: TECH_LESSON_LINES["tm-cs-theory"],
-        summary: `解く手続きが存在することと現実的な時間で解けることは異なり、何が原理的な限界で何が現在の制約による限界なのかを区別することを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "解く手続きが存在することと現実的な時間で解けることは異なり、何が原理的な限界で何が現在の制約による限界なのかを区別することを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "計算の原理",
         under: [
@@ -3594,7 +3658,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-security",
     lines: TECH_LESSON_LINES["tm-security"],
-    summary: `情報やシステムを脅威から守る分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "情報やシステムを脅威から守る分野のことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "セキュリティ",
     under: [
@@ -3608,7 +3673,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-risk",
         lines: TECH_LESSON_LINES["tm-se-risk"],
-        summary: `何を守りたいのか、何によって失われる可能性があるのかを考え、何を優先しどのリスクを引き受けるのかを説明できる状態にすることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "何を守りたいのか、何によって失われる可能性があるのかを考え、何を優先しどのリスクを引き受けるのかを説明できる状態にすることを、案内役と話しながら知る。",
         timing: "セキュリティの基礎を学んだら",
         title: "リスク・脅威モデリング",
         under: [
@@ -3631,7 +3697,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-web",
         lines: TECH_LESSON_LINES["tm-se-web"],
-        summary: `Web アプリケーションの安全性はシステム全体の約束で成り立ち、既知の脆弱性はどの入力を信頼してはいけないのかを理解するための具体例であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "Web アプリケーションの安全性はシステム全体の約束で成り立ち、既知の脆弱性はどの入力を信頼してはいけないのかを理解するための具体例であることを、案内役と話しながら知る。",
         timing: "Web アプリケーションを作ったら",
         title: "Webアプリケーションセキュリティ",
         under: [
@@ -3682,7 +3749,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-crypto",
         lines: TECH_LESSON_LINES["tm-se-crypto"],
-        summary: `暗号化、ハッシュ、署名がそれぞれ異なる性質を保証することと、暗号を鍵の扱いを含む仕組みとして捉え、実運用では確立したプロトコルやライブラリを使うことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "暗号化、ハッシュ、署名がそれぞれ異なる性質を保証することと、暗号を鍵の扱いを含む仕組みとして捉え、実運用では確立したプロトコルやライブラリを使うことを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "暗号技術",
         under: [
@@ -3719,7 +3787,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-vuln",
         lines: TECH_LESSON_LINES["tm-se-vuln"],
-        summary: `脆弱性診断は問題の数を競うものではなく影響を明らかにして減らす活動であり、診断は明示的に許可された範囲で行うことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "脆弱性診断は問題の数を競うものではなく影響を明らかにして減らす活動であり、診断は明示的に許可された範囲で行うことを、案内役と話しながら知る。",
         timing: "セキュリティの基礎を学んだら",
         title: "脆弱性診断・管理",
         under: [
@@ -3757,7 +3826,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-supply",
         lines: TECH_LESSON_LINES["tm-se-supply"],
-        summary: `ソフトウェアは外部のライブラリやビルド環境、CI などへの信頼の上に成り立ち、SBOM や署名があることは依存先が安全であることの証明にはならないことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "ソフトウェアは外部のライブラリやビルド環境、CI などへの信頼の上に成り立ち、SBOM や署名があることは依存先が安全であることの証明にはならないことを、案内役と話しながら知る。",
         timing: "ライブラリを使ったら",
         title: "ソフトウェアサプライチェーン",
         under: [
@@ -3805,7 +3875,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tm-data",
     lines: TECH_LESSON_LINES["tm-data"],
-    summary: `データを集めて整え、使える状態にする分野のことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "データを集めて整え、使える状態にする分野のことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "データエンジニアリング",
     under: [
@@ -3814,7 +3885,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-pipeline",
         lines: TECH_LESSON_LINES["tm-de-pipeline"],
-        summary: `データパイプラインはシステム同士をつなぐ作業というより、利用者が継続的に情報を得られる状態を作るための設計であり、一度正しく処理できることより継続して成立させられることが重要になることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "データパイプラインはシステム同士をつなぐ作業というより、利用者が継続的に情報を得られる状態を作るための設計であり、一度正しく処理できることより継続して成立させられることが重要になることを、案内役と話しながら知る。",
         timing: "SQL を書いたら",
         title: "データパイプライン",
         under: [
@@ -3872,7 +3944,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-platform",
         lines: TECH_LESSON_LINES["tm-de-platform"],
-        summary: `データウェアハウスやデータレイク、レイクハウスが異なる要請から生まれたことと、利用者の問い合わせや許容できる鮮度と費用から技術を選ぶことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "データウェアハウスやデータレイク、レイクハウスが異なる要請から生まれたことと、利用者の問い合わせや許容できる鮮度と費用から技術を選ぶことを、案内役と話しながら知る。",
         timing: "SQL を書いたら",
         title: "データ基盤",
         under: [
@@ -3923,7 +3996,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-batch-stream",
         lines: TECH_LESSON_LINES["tm-de-batch-stream"],
-        summary: `バッチとストリームの違いは処理の頻度だけではなく、到着順や発生時刻、遅延や重複をどう扱うかの設計であることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "バッチとストリームの違いは処理の頻度だけではなく、到着順や発生時刻、遅延や重複をどう扱うかの設計であることを、案内役と話しながら知る。",
         timing: "データパイプラインを作ったら",
         title: "バッチ・ストリーム処理",
         under: [
@@ -3981,7 +4055,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-quality",
         lines: TECH_LESSON_LINES["tm-de-quality"],
-        summary: `データから正しい結果を得るにはデータが何を意味するのかを理解する必要があり、ガバナンスは必要な人が適切なデータを使えるようにする取り決めであることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        summary:
+          "データから正しい結果を得るにはデータが何を意味するのかを理解する必要があり、ガバナンスは必要な人が適切なデータを使えるようにする取り決めであることを、案内役と話しながら知る。",
         timing: "データパイプラインを作ったら",
         title: "データ品質・ガバナンス",
         under: [

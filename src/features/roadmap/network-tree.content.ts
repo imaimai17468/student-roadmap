@@ -1,7 +1,7 @@
 import type { RoadmapNode } from "./graph.ts";
 import { NETWORK_LESSON_LINES } from "./network-lessons.content.ts";
 import type { OutlineEntry } from "./outline.ts";
-import { OPENS_BELOW, TRACK_LESSON_LINES } from "./track-lessons.content.ts";
+import { TRACK_LESSON_LINES } from "./track-lessons.content.ts";
 
 /** The lesson that opens 「人脈・社会的資産」, whose groups hang on a wide comb below it. */
 export const NETWORK_INTRO = {
@@ -9,7 +9,8 @@ export const NETWORK_INTRO = {
   category: "society",
   id: "network-intro",
   mode: { kind: "dialog", lines: TRACK_LESSON_LINES.network },
-  summary: `案内役の話を聞いて、人との関係をキャリアや成長の手段としてだけ捉えず、互いに知識や機会を共有し、新たな可能性を生み出せる関係を築くことについて考える。${OPENS_BELOW}`,
+  summary:
+    "案内役の話を聞いて、人との関係をキャリアや成長の手段としてだけ捉えず、互いに知識や機会を共有し、新たな可能性を生み出せる関係を築くことについて考える。",
   tier: 1,
   timing: "いつでも",
   title: "人とのつながり方",
@@ -21,7 +22,8 @@ export const NETWORK_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "nw-ties",
     lines: NETWORK_LESSON_LINES["nw-ties"],
-    summary: `普段関わる人が自分の知識や価値観に影響を与えること、異なる世代や専門性、人生経験を持つ人と関わると自分の常識を捉え直せること、既に周囲にいる人との関係も大切にすることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "普段関わる人が自分の知識や価値観に影響を与えること、異なる世代や専門性、人生経験を持つ人と関わると自分の常識を捉え直せること、既に周囲にいる人との関係も大切にすることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "人とのつながり",
     under: [
@@ -51,7 +53,8 @@ export const NETWORK_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "nw-community",
     lines: NETWORK_LESSON_LINES["nw-community"],
-    summary: `コミュニティが共通の興味や価値観を持つ人々が知識や経験、機会を共有する場所であること、一つのコミュニティだけに価値観や人間関係を閉じ込めなくてよいこと、場所を作り維持する側として関わる楽しさを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "コミュニティが共通の興味や価値観を持つ人々が知識や経験、機会を共有する場所であること、一つのコミュニティだけに価値観や人間関係を閉じ込めなくてよいこと、場所を作り維持する側として関わる楽しさを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "コミュニティ",
     under: [
@@ -104,7 +107,8 @@ export const NETWORK_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "nw-output",
     lines: NETWORK_LESSON_LINES["nw-output"],
-    summary: `自分が何を知り、何を考えているのかは自分から発信しなければ他者に分からないこと、発信の評価をフォロワー数や閲覧数だけで判断しなくてよいこと、学び始めたばかりの時点での疑問や経験を共有することにも意味があることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "自分が何を知り、何を考えているのかは自分から発信しなければ他者に分からないこと、発信の評価をフォロワー数や閲覧数だけで判断しなくてよいこと、学び始めたばかりの時点での疑問や経験を共有することにも意味があることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "発信・アウトプット",
     under: [
@@ -148,7 +152,8 @@ export const NETWORK_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "nw-credibility",
     lines: NETWORK_LESSON_LINES["nw-credibility"],
-    summary: `自分が持つ能力と他者が認識している能力は必ずしも一致しないこと、社会的な認知を得ることと信用を得ることは異なること、信用は日々の活動や発言、自分の能力と限界を誠実に伝える姿勢などによっても徐々に形成されることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "自分が持つ能力と他者が認識している能力は必ずしも一致しないこと、社会的な認知を得ることと信用を得ることは異なること、信用は日々の活動や発言、自分の能力と限界を誠実に伝える姿勢などによっても徐々に形成されることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "社会的信用・認知",
     under: [
@@ -194,7 +199,8 @@ export const NETWORK_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "nw-opportunity",
     lines: NETWORK_LESSON_LINES["nw-opportunity"],
-    summary: `機会は十分な能力を身につければ必ず自然に与えられるものではなく、興味や挑戦したいことを他者に伝えて初めて生まれる機会もあること、与えられた機会をすべて受け入れなくてよいこと、機会は自ら作ることもできることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "機会は十分な能力を身につければ必ず自然に与えられるものではなく、興味や挑戦したいことを他者に伝えて初めて生まれる機会もあること、与えられた機会をすべて受け入れなくてよいこと、機会は自ら作ることもできることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "機会の獲得・創出",
     under: [
@@ -245,7 +251,8 @@ export const NETWORK_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "nw-give-back",
     lines: NETWORK_LESSON_LINES["nw-give-back"],
-    summary: `学びや挑戦の機会がさまざまな人々の活動によって得られていること、初心者として感じた疑問もこれから学ぶ人にとって価値があること、他者を支援するときは相手が自分で考え選択できる余地を残すこと、還元を義務と感じなくてよいことを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "学びや挑戦の機会がさまざまな人々の活動によって得られていること、初心者として感じた疑問もこれから学ぶ人にとって価値があること、他者を支援するときは相手が自分で考え選択できる余地を残すこと、還元を義務と感じなくてよいことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "他者・社会への還元",
     under: [

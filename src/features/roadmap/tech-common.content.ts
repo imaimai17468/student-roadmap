@@ -1,6 +1,5 @@
 import type { OutlineEntry } from "./outline.ts";
 import { TECH_LESSON_LINES } from "./tech-lessons.content.ts";
-import { OPENS_BELOW } from "./track-lessons.content.ts";
 
 /** The items under 共通技術, which every field uses. */
 export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
@@ -42,7 +41,8 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tc-design",
     lines: TECH_LESSON_LINES["tc-design"],
-    summary: `設計とはどの複雑性をどこで引き受けるのかを決めることでもあり、アーキテクチャは正解となる構造を覚えるためではなくソフトウェアの複雑性と向き合うためのものであることを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "設計とはどの複雑性をどこで引き受けるのかを決めることでもあり、アーキテクチャは正解となる構造を覚えるためではなくソフトウェアの複雑性と向き合うためのものであることを、案内役と話しながら知る。",
     timing: "ある程度の大きさのものを作ったら",
     title: "ソフトウェア設計",
     under: [
@@ -110,7 +110,8 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tc-formal",
     lines: TECH_LESSON_LINES["tc-formal"],
-    summary: `数学や論理学を用いてシステムの仕様を記述し、その性質を厳密に推論・検証する技術と、その価値を保証の範囲と費用対効果の中で評価することを、案内役と話しながら知る。${OPENS_BELOW}`,
+    summary:
+      "数学や論理学を用いてシステムの仕様を記述し、その性質を厳密に推論・検証する技術と、その価値を保証の範囲と費用対効果の中で評価することを、案内役と話しながら知る。",
     timing: "ある程度の大きさのものを作ったら",
     title: "形式手法",
     under: [
