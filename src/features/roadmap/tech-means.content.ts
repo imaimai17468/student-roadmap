@@ -1628,17 +1628,133 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-ai-ml",
-        summary:
-          "用意されたデータで、分類や予測をするモデルを学習させてみる。学習に使っていないデータでの正しさを確かめる。",
+        lines: TECH_LESSON_LINES["tm-ai-ml"],
+        summary: `機械学習は深層学習だけではなく単純なモデルにも価値があることと、何を機械に学習させるべきか、そもそも機械学習を使うべきかを判断することを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "データを扱えるようになったら",
         title: "機械学習",
+        under: [
+          {
+            id: "tm-ai-supervised",
+            summary:
+              "正解のついたデータから、入力と出力の関係を学ぶ教師あり学習を学ぶ。分類と回帰の違いを、簡単なデータで確かめる。",
+            timing: "データを扱えるようになったら",
+            title: "教師あり学習",
+          },
+          {
+            id: "tm-ai-unsupervised",
+            summary:
+              "正解のないデータから、構造やまとまりを見つける教師なし学習を学ぶ。見つかったまとまりに、どんな意味があるかを考える。",
+            timing: "データを扱えるようになったら",
+            title: "教師なし学習",
+          },
+          {
+            id: "tm-ai-self-supervised",
+            summary:
+              "データの一部を隠して残りから当てるなど、データそのものから学習の課題を作る自己教師あり学習を学ぶ。大規模なモデルの事前学習とのつながりを調べる。",
+            timing: "機械学習を試したら",
+            title: "自己教師あり学習",
+          },
+          {
+            id: "tm-ai-rl",
+            summary:
+              "試行錯誤の結果から、よい行動を学ぶ強化学習を、簡単なゲームで試してみる。報酬の決め方で、学ぶ行動が変わることを確かめる。",
+            timing: "いつでも",
+            title: "強化学習",
+          },
+          {
+            id: "tm-ai-linear-logistic",
+            summary:
+              "線形回帰とロジスティック回帰でモデルを作ってみる。それぞれの係数から、何が予測に効いているかを読み取る。",
+            timing: "データを扱えるようになったら",
+            title: "線形回帰・ロジスティック回帰",
+          },
+          {
+            id: "tm-ai-tree-forest",
+            summary:
+              "決定木とランダムフォレストでモデルを作ってみる。木の分かれ方から、予測の根拠をたどれることを確かめる。",
+            timing: "機械学習を試したら",
+            title: "決定木・ランダムフォレスト",
+          },
+          {
+            id: "tm-ai-gbdt",
+            summary:
+              "勾配ブースティングで表形式のデータを学習させてみる。深層学習よりも少ない計算で高い性能が出る場面があることを確かめる。",
+            timing: "機械学習を試したら",
+            title: "勾配ブースティング",
+          },
+          {
+            id: "tm-ai-clustering",
+            summary:
+              "k-means などのクラスタリングで、データを似たもの同士のまとまりに分けてみる。まとまりの数をどう決めるかを考える。",
+            timing: "機械学習を試したら",
+            title: "クラスタリング",
+          },
+          {
+            id: "tm-ai-dim-reduction",
+            summary:
+              "主成分分析などの次元削減で、たくさんの特徴を少ない数にまとめてみる。まとめたデータを図にして、何が見えるかを確かめる。",
+            timing: "機械学習を試したら",
+            title: "次元削減",
+          },
+        ],
       },
       {
         id: "tm-ai-dl",
-        summary:
-          "ニューラルネットワークを作って、画像や文章を学習させてみる。層を重ねたモデルが、何を学習しているのかを調べる。",
+        lines: TECH_LESSON_LINES["tm-ai-dl"],
+        summary: `深層学習が特徴の表現そのものを学習することと、設計の一部が特徴を学習できる仕組みの設計へ移っただけで、技術を理解する価値は失われないことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "機械学習を試したら",
         title: "深層学習",
+        under: [
+          {
+            id: "tm-ai-nn",
+            summary:
+              "小さなニューラルネットワークを自分で組み立て、簡単なデータを学習させてみる。層やユニットの数を変えると結果がどう変わるかを確かめる。",
+            timing: "機械学習を試したら",
+            title: "ニューラルネットワーク",
+          },
+          {
+            id: "tm-ai-activation-loss",
+            summary:
+              "ニューラルネットワークに非線形性を与える活性化関数と、誤差の大きさを測る損失関数を学ぶ。損失関数の選び方で、学習する内容が変わることを確かめる。",
+            timing: "深層学習を試したら",
+            title: "活性化関数・損失関数",
+          },
+          {
+            id: "tm-ai-backprop",
+            summary:
+              "出力の誤差から各パラメータの勾配を求める誤差逆伝播の仕組みを学ぶ。小さなネットワークで、勾配を手で計算してみる。",
+            timing: "深層学習を試したら",
+            title: "誤差逆伝播",
+          },
+          {
+            id: "tm-ai-cnn",
+            summary:
+              "画像の局所的なパターンを捉える畳み込みニューラルネットワーク（CNN）で、画像を分類してみる。",
+            timing: "深層学習を試したら",
+            title: "CNN",
+          },
+          {
+            id: "tm-ai-rnn-lstm",
+            summary:
+              "順番のあるデータを扱う RNN と、長い依存関係を扱いやすくした LSTM を学ぶ。Transformer との違いを比べる。",
+            timing: "深層学習を試したら",
+            title: "RNN・LSTM",
+          },
+          {
+            id: "tm-ai-transformer",
+            summary:
+              "多くの生成AIの土台になっている Transformer の仕組みを学ぶ。文章のどの部分に注目して次の言葉を決めているのかを調べる。",
+            timing: "深層学習を試したら",
+            title: "Transformer",
+          },
+          {
+            id: "tm-ai-transfer",
+            summary:
+              "学習済みのモデルを、別の課題に合わせて使い直す転移学習を試す。最初から学習させる場合と、必要なデータの量を比べる。",
+            timing: "深層学習を試したら",
+            title: "転移学習",
+          },
+        ],
       },
       {
         id: "tm-ai-framework",
@@ -1647,6 +1763,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "深層学習を試したら",
         title: "学習フレームワーク",
         under: [
+          {
+            id: "tm-ai-sklearn",
+            summary:
+              "scikit-learn で、データの分割、学習、評価までを一通り行ってみる。さまざまなアルゴリズムを同じ書き方で試せることを確かめる。",
+            timing: "いつでも",
+            title: "scikit-learn",
+          },
           {
             id: "tm-ai-pytorch",
             summary:
@@ -1706,11 +1829,18 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             title: "推薦システム",
           },
           {
-            id: "tm-ai-rl",
+            id: "tm-ai-forecast",
             summary:
-              "試行錯誤の結果から、よい行動を学ぶ強化学習を、簡単なゲームで試してみる。報酬の決め方で、学ぶ行動が変わることを確かめる。",
+              "過去のデータから将来の値を予測する時系列予測を試す。季節による変動や、予測の不確かさをどう扱うかを考える。",
             timing: "いつでも",
-            title: "強化学習",
+            title: "時系列予測",
+          },
+          {
+            id: "tm-ai-anomaly",
+            summary:
+              "通常とは異なるデータを見つける異常検知を試す。異常がまれにしかないとき、何を基準に評価するかを考える。",
+            timing: "いつでも",
+            title: "異常検知",
           },
         ],
       },
@@ -1721,13 +1851,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "いつでも",
         title: "生成AI",
         under: [
-          {
-            id: "tm-ai-transformer",
-            summary:
-              "多くの生成AIの土台になっている Transformer の仕組みを学ぶ。文章のどの部分に注目して次の言葉を決めているのかを調べる。",
-            timing: "深層学習を試したら",
-            title: "Transformer",
-          },
+          { also: "tm-ai-transformer" },
           {
             id: "tm-ai-llm",
             summary:
@@ -1736,11 +1860,39 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             title: "大規模言語モデル",
           },
           {
+            id: "tm-ai-tokenization",
+            summary:
+              "文章をモデルが扱う単位（トークン）に分けるトークナイゼーションを学ぶ。同じ文章でも、言語によってトークンの数がどう違うかを確かめる。",
+            timing: "いつでも",
+            title: "トークナイゼーション",
+          },
+          {
+            id: "tm-ai-embedding",
+            summary:
+              "文章や画像をベクトルとして表す埋め込み表現を作ってみる。似た意味のものが近いベクトルになるかを確かめる。",
+            timing: "いつでも",
+            title: "埋め込み表現（Embedding）",
+          },
+          {
+            id: "tm-ai-pre-post-training",
+            summary:
+              "大量のデータで一般的な能力を学ぶ事前学習と、その後に用途に合わせて調整する事後学習の違いを学ぶ。モデルの能力がどの段階で身につくのかを調べる。",
+            timing: "深層学習を試したら",
+            title: "事前学習・事後学習",
+          },
+          {
             id: "tm-ai-image",
             summary:
               "文章から画像を作るモデルを動かしてみる。ノイズから少しずつ画像を作り出す仕組みを学ぶ。",
             timing: "いつでも",
             title: "画像生成モデル",
+          },
+          {
+            id: "tm-ai-multimodal",
+            summary:
+              "画像や音声と文章を一緒に扱うマルチモーダルモデルを動かしてみる。画像についての質問にどこまで答えられるかを確かめる。",
+            timing: "いつでも",
+            title: "マルチモーダルモデル",
           },
           {
             id: "tm-ai-rag",
@@ -1754,7 +1906,21 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             summary:
               "学習済みのモデルに、自分で用意したデータを追加で学習させてみる。少ないデータでも、目的に合った答え方に変えられることを確かめる。",
             timing: "大規模言語モデルを使ったら",
-            title: "ファインチューニング",
+            title: "ファインチューニング・LoRA",
+          },
+          {
+            id: "tm-ai-preference",
+            summary:
+              "人間の好みに沿う答えを返すようにモデルを調整する選好最適化（RLHF や DPO など）を学ぶ。何を好ましいとするかを誰が決めているのかを考える。",
+            timing: "大規模言語モデルを使ったら",
+            title: "選好最適化（RLHF・DPOなど）",
+          },
+          {
+            id: "tm-ai-hf-transformers",
+            summary:
+              "Hugging Face Transformers で、公開されている学習済みモデルを読み込んで動かしてみる。モデルカードから、学習データや制約を確かめる。",
+            timing: "いつでも",
+            title: "Hugging Face Transformers",
           },
           {
             id: "tm-ai-agent",
@@ -1767,17 +1933,127 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-ai-eval",
-        summary:
-          "モデルの正しさを、どんなデータと指標で測るのかを学ぶ。測り方によって、同じモデルの評価が変わることを確かめる。",
+        lines: TECH_LESSON_LINES["tm-ai-eval"],
+        summary: `評価指標を選ぶことは何を重要な成果とし、どの失敗を重く扱うかを決めることであり、ベンチマークの数値が現実の価値を示すとは限らないことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "機械学習を試したら",
         title: "モデルの評価",
+        under: [
+          {
+            id: "tm-ai-split",
+            summary:
+              "データを学習用、検証用、テスト用に分け、それぞれの役割を学ぶ。テスト用のデータを何度も見て調整すると何が起きるかを考える。",
+            timing: "機械学習を試したら",
+            title: "学習・検証・テストデータ",
+          },
+          {
+            id: "tm-ai-overfit",
+            summary:
+              "学習データにだけ合いすぎる過学習と、新しいデータへの強さである汎化性能を学ぶ。学習データと検証データの性能の差を確かめる。",
+            timing: "機械学習を試したら",
+            title: "過学習・汎化性能",
+          },
+          {
+            id: "tm-ai-regularization",
+            summary:
+              "過学習を抑える正則化を試す。正則化の強さを変えると、学習データと検証データの性能がどう変わるかを確かめる。",
+            timing: "機械学習を試したら",
+            title: "正則化",
+          },
+          {
+            id: "tm-ai-cv",
+            summary:
+              "データを何通りかに分けて評価を繰り返す交差検証を行ってみる。一度だけ分けた場合と、評価のばらつきを比べる。",
+            timing: "機械学習を試したら",
+            title: "交差検証",
+          },
+          {
+            id: "tm-ai-metrics",
+            summary:
+              "正解率、適合率、再現率、F 値などの評価指標を学ぶ。データの偏りがあるとき、正解率だけでは何が見えなくなるかを確かめる。",
+            timing: "機械学習を試したら",
+            title: "評価指標",
+          },
+          {
+            id: "tm-ai-baseline",
+            summary:
+              "新しいモデルを、機械学習を使わない方法や単純なモデルと比べてみる。差がどれだけあれば導入する価値があるかを考える。",
+            timing: "機械学習を試したら",
+            title: "ベースラインとの比較",
+          },
+          {
+            id: "tm-ai-leak",
+            summary:
+              "予測の時点では使えないはずの情報が学習や評価に混ざるデータリークを学ぶ。時系列のデータで、分け方によって評価がどう変わるかを確かめる。",
+            timing: "機械学習を試したら",
+            title: "データリーク",
+          },
+          {
+            id: "tm-ai-benchmark",
+            summary:
+              "公開されているベンチマークで、何をどう測っているのかを読んでみる。学習データとの重複や、実際の利用環境との違いを考える。",
+            timing: "いつでも",
+            title: "ベンチマーク",
+          },
+        ],
       },
       {
         id: "tm-ai-inference",
-        summary:
-          "学習したモデルを、少ない計算量やメモリで速く動かす方法を学ぶ。速さと正しさの釣り合いを確かめる。",
+        lines: TECH_LESSON_LINES["tm-ai-inference"],
+        summary: `推論の最適化はモデルを可能な限り速く動かすことではなく、必要な能力を必要な条件の中で利用できるようにすることであり、速度・精度・費用が互いに関係していることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "モデルを動かしたら",
         title: "推論の最適化",
+        under: [
+          {
+            id: "tm-ai-quantization",
+            summary:
+              "モデルのパラメータを少ないビット数で表す量子化を試す。メモリの量と、課題での性能がどう変わるかを比べる。",
+            timing: "モデルを動かしたら",
+            title: "量子化",
+          },
+          {
+            id: "tm-ai-distillation",
+            summary:
+              "大きなモデルの出力を手本に小さなモデルを学習させる知識蒸留を学ぶ。小さくしたモデルで、何が保たれ何が失われるかを確かめる。",
+            timing: "モデルを動かしたら",
+            title: "知識蒸留",
+          },
+          {
+            id: "tm-ai-pruning",
+            summary:
+              "影響の小さいパラメータやつながりを取り除くプルーニングを試す。どこまで削ると性能が落ちるかを確かめる。",
+            timing: "モデルを動かしたら",
+            title: "プルーニング",
+          },
+          {
+            id: "tm-ai-batching",
+            summary:
+              "複数のリクエストをまとめて処理するバッチ処理を試す。処理できる量と、一件あたりの待ち時間がどう変わるかを比べる。",
+            timing: "モデルを動かしたら",
+            title: "バッチ処理",
+          },
+          {
+            id: "tm-ai-kv-cache",
+            summary:
+              "言語モデルの推論で、すでに計算した結果を再利用する KV Cache の仕組みを学ぶ。長い文章を扱うときのメモリの使い方を考える。",
+            timing: "モデルを動かしたら",
+            title: "KV Cache",
+          },
+          {
+            id: "tm-ai-onnx",
+            summary:
+              "学習したモデルを ONNX 形式に変換し、ONNX Runtime で動かしてみる。学習したフレームワークと別の環境で動かせることを確かめる。",
+            timing: "モデルを動かしたら",
+            title: "ONNX Runtime",
+          },
+          {
+            id: "tm-ai-vllm",
+            summary:
+              "vLLM で、言語モデルを複数のリクエストに同時に応答させてみる。処理できる量や応答の速さを測る。",
+            timing: "モデルを動かしたら",
+            title: "vLLM",
+          },
+          { also: "ai-llama-cpp" },
+        ],
       },
       {
         id: "tm-ai-safety",
@@ -1788,10 +2064,60 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-ai-mlops",
-        summary:
-          "モデルの学習から公開、運用までを、繰り返し行える仕組みにする方法を学ぶ。データが変わって正しさが落ちたことに気づく方法を知る。",
+        lines: TECH_LESSON_LINES["tm-ai-mlops"],
+        summary: `モデルは完成品ではなくデータや利用環境との関係の中で価値が変化する成果物であり、再現性や監視を含めて機械学習システムを維持していくことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "モデルを公開したら",
         title: "MLOps",
+        under: [
+          {
+            id: "tm-ai-experiment-tracking",
+            summary:
+              "学習の条件、パラメータ、評価結果を記録して、複数の実験を比べられるようにする。",
+            timing: "モデルを学習させたら",
+            title: "実験管理",
+          },
+          {
+            id: "tm-ai-data-model-versioning",
+            summary:
+              "学習に使ったデータとできたモデルに版をつけて管理する。どのデータからどのモデルができたかをたどれるようにする。",
+            timing: "モデルを学習させたら",
+            title: "データ・モデルのバージョン管理",
+          },
+          {
+            id: "tm-ai-reproducibility",
+            summary:
+              "乱数の種や実行環境を固定し、同じ学習を繰り返して同じ結果になるかを確かめる。",
+            timing: "モデルを学習させたら",
+            title: "学習の再現性",
+          },
+          {
+            id: "tm-ai-serving",
+            summary:
+              "学習したモデルを API として公開し、ほかのプログラムから使えるようにする。学習時と同じ前処理が使われているかを確かめる。",
+            timing: "モデルを公開したら",
+            title: "モデルサービング",
+          },
+          {
+            id: "tm-ai-model-monitoring",
+            summary:
+              "公開したモデルの予測の品質を、サーバーの稼働とは別に見張る方法を考える。正解が後から分かる場合と分からない場合で、何を測るかを考える。",
+            timing: "モデルを公開したら",
+            title: "モデルの監視",
+          },
+          {
+            id: "tm-ai-drift",
+            summary:
+              "入力データの分布が変わるデータドリフトと、入力と出力の関係そのものが変わるコンセプトドリフトの違いを学ぶ。それぞれに気づく方法を考える。",
+            timing: "モデルを公開したら",
+            title: "データドリフト・コンセプトドリフト",
+          },
+          {
+            id: "tm-ai-mlflow",
+            summary: "MLflow で、実験の記録やモデルの管理を試してみる。",
+            timing: "モデルを学習させたら",
+            title: "MLflow",
+          },
+        ],
       },
     ],
   },
