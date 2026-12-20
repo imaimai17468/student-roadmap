@@ -684,6 +684,28 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open セキュリティ over its basics, risk, Web, crypto, assessment and supply-chain lessons, with 認証・認可 from the backend and インシデント対応 and クラウドセキュリティ from インフラ・クラウド, when the track is listed", () => {
+    expect({
+      fields: below("tm-security").map(labelOf),
+      sizes: below("tm-security").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "セキュリティの基礎 progress",
+        "リスク・脅威モデリング dialog",
+        "Webアプリケーションセキュリティ dialog",
+        "ネットワークセキュリティ progress",
+        "暗号技術 dialog",
+        "脆弱性診断・管理 dialog",
+        "CTF progress",
+        "ソフトウェアサプライチェーン dialog",
+        "デジタルフォレンジック progress",
+        "インシデント対応 progress",
+        "クラウドセキュリティ dialog",
+      ],
+      sizes: [0, 2, 5, 0, 4, 4, 0, 4, 0, 0, 8],
+    });
+  });
+
   it("should open インフラ・クラウド over Linux, シェルスクリプト and ten lessons, each over the steps under it, with ロールバック and 最小権限 also under 「AIの扱い方」, when the track is listed", () => {
     expect({
       lessons: below("tm-infra").map(labelOf),

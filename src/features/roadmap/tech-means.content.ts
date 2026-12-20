@@ -817,13 +817,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
         ],
       },
-      {
-        id: "tm-be-auth",
-        summary:
-          "利用者が誰かを確かめる認証と、何をしてよいかを決める認可の仕組みを学ぶ。安全に作るために気をつける点を知る。",
-        timing: "API を作れるようになったら",
-        title: "認証・認可",
-      },
+      { also: "tm-be-auth" },
       {
         id: "tm-be-modeling",
         summary:
@@ -3303,11 +3297,71 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         title: "セキュリティの基礎",
       },
       {
+        id: "tm-se-risk",
+        lines: TECH_LESSON_LINES["tm-se-risk"],
+        summary: `何を守りたいのか、何によって失われる可能性があるのかを考え、何を優先しどのリスクを引き受けるのかを説明できる状態にすることを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "セキュリティの基礎を学んだら",
+        title: "リスク・脅威モデリング",
+        under: [
+          {
+            id: "tm-se-assets-threats",
+            summary:
+              "自分のサービスで、守りたい資産、それを脅かす相手や事故、データの流れと信頼境界を図に書き出してみる。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "資産・脅威・信頼境界",
+          },
+          {
+            id: "tm-se-stride",
+            summary:
+              "なりすまし、改ざん、否認、情報漏洩、サービス妨害、権限昇格の六つの観点で脅威を洗い出す STRIDE を、自分のサービスに当てはめてみる。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "STRIDE",
+          },
+        ],
+      },
+      {
         id: "tm-se-web",
-        summary:
-          "Web アプリケーションで起こりやすい脆弱性の種類と、その原因を学ぶ。練習用に作られたアプリケーションで、実際に確かめてみる。",
+        lines: TECH_LESSON_LINES["tm-se-web"],
+        summary: `Web アプリケーションの安全性はシステム全体の約束で成り立ち、既知の脆弱性はどの入力を信頼してはいけないのかを理解するための具体例であることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "Web アプリケーションを作ったら",
         title: "Webアプリケーションセキュリティ",
+        under: [
+          {
+            id: "tm-se-owasp-top10",
+            summary:
+              "OWASP Top 10 を読み、よく起きる脆弱性の種類と、それぞれがどの入力や境界の扱いから生まれるのかを学ぶ。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "OWASP Top 10",
+          },
+          {
+            id: "tm-be-auth",
+            summary:
+              "利用者が誰かを確かめる認証と、何をしてよいかを決める認可の仕組みを学ぶ。安全に作るために気をつける点を知る。",
+            timing: "API を作れるようになったら",
+            title: "認証・認可",
+          },
+          {
+            id: "tm-se-injection",
+            summary:
+              "インジェクション、XSS、CSRF、SSRF が起きる仕組みを、自分の管理する環境で再現して確かめる。データが命令として解釈されていないかを考える。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "インジェクション・XSS・CSRF・SSRF",
+          },
+          {
+            id: "tm-se-cookie-csp",
+            summary:
+              "Cookie の属性やセッションの管理、Content Security Policy で、ブラウザ側の守りを設定してみる。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "Cookie・セッション・CSP",
+          },
+          {
+            id: "tm-se-coding",
+            summary:
+              "入力の確かめ方や、秘密の情報の扱い方など、脆弱性を作り込まないための書き方を学ぶ。自分の書いたコードを見直してみる。",
+            timing: "プログラムを書けるようになったら",
+            title: "セキュアコーディング",
+          },
+        ],
       },
       {
         id: "tm-se-network",
@@ -3318,32 +3372,115 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-se-crypto",
-        summary:
-          "暗号化、署名、ハッシュなどを、目的に応じて正しく使う方法を学ぶ。使い方を誤ると、強い暗号でも守れなくなることを知る。",
+        lines: TECH_LESSON_LINES["tm-se-crypto"],
+        summary: `暗号化、ハッシュ、署名がそれぞれ異なる性質を保証することと、暗号を鍵の扱いを含む仕組みとして捉え、実運用では確立したプロトコルやライブラリを使うことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "いつでも",
         title: "暗号技術",
+        under: [
+          {
+            id: "tm-se-sym-pub",
+            summary:
+              "共通鍵暗号と公開鍵暗号の仕組みと、それぞれが向いている場面を学ぶ。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "共通鍵・公開鍵暗号",
+          },
+          {
+            id: "tm-se-hash-sig",
+            summary:
+              "ハッシュ関数とデジタル署名が、それぞれ何を保証するのかを学ぶ。暗号化との違いを確かめる。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "ハッシュ・デジタル署名",
+          },
+          {
+            id: "tm-se-keys-random",
+            summary:
+              "鍵の生成、保管、更新、廃棄と、安全な乱数の作り方を学ぶ。暗号の強さが鍵の扱いに左右されることを確かめる。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "鍵管理・乱数",
+          },
+          {
+            id: "tm-se-tls-pki",
+            summary:
+              "TLS の通信がどう始まり、証明書と認証局（PKI）で接続先をどう確かめているのかを学ぶ。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "TLS・PKI",
+          },
+        ],
       },
       {
-        id: "tm-se-assessment",
-        summary:
-          "システムに脆弱性がないかを、決められた手順で調べる方法を学ぶ。許可を得たものだけを調べるという決まりも知る。",
-        timing: "Webアプリケーションセキュリティを学んだら",
-        title: "脆弱性診断",
+        id: "tm-se-vuln",
+        lines: TECH_LESSON_LINES["tm-se-vuln"],
+        summary: `脆弱性診断は問題の数を競うものではなく影響を明らかにして減らす活動であり、診断は明示的に許可された範囲で行うことを、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "セキュリティの基礎を学んだら",
+        title: "脆弱性診断・管理",
+        under: [
+          {
+            id: "tm-se-assessment",
+            summary:
+              "システムに脆弱性がないかを、決められた手順で調べる方法を学ぶ。許可を得たものだけを調べるという決まりも知る。",
+            timing: "Webアプリケーションセキュリティを学んだら",
+            title: "脆弱性診断",
+          },
+          {
+            id: "tm-se-zap-burp",
+            summary:
+              "OWASP ZAP や Burp Suite で、自分の管理する環境や明示的に許可された演習環境のアプリケーションを診断してみる。",
+            timing: "脆弱性診断を学んだら",
+            title: "OWASP ZAP・Burp Suite",
+          },
+          {
+            id: "tm-se-cve-cvss",
+            summary:
+              "公開された脆弱性の識別番号（CVE）と深刻度の指標（CVSS）を読んでみる。数値だけで優先順位が決まらない理由を考える。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "CVE・CVSS",
+          },
+          {
+            id: "tm-se-disclosure",
+            summary:
+              "見つけた脆弱性を、安全に報告し、修正と再確認まで進める流れを学ぶ。公開されている脆弱性報告の窓口や方針を読んでみる。",
+            timing: "脆弱性診断を学んだら",
+            title: "脆弱性の報告・修正",
+          },
+        ],
       },
       { also: "ctf" },
       {
-        id: "tm-se-coding",
-        summary:
-          "入力の確かめ方や、秘密の情報の扱い方など、脆弱性を作り込まないための書き方を学ぶ。自分の書いたコードを見直してみる。",
-        timing: "プログラムを書けるようになったら",
-        title: "セキュアコーディング",
-      },
-      {
         id: "tm-se-supply",
-        summary:
-          "自分のソフトウェアが使っているライブラリや道具が、攻撃の入り口になる仕組みを学ぶ。使っているライブラリに知られた脆弱性がないかを調べてみる。",
+        lines: TECH_LESSON_LINES["tm-se-supply"],
+        summary: `ソフトウェアは外部のライブラリやビルド環境、CI などへの信頼の上に成り立ち、SBOM や署名があることは依存先が安全であることの証明にはならないことを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "ライブラリを使ったら",
         title: "ソフトウェアサプライチェーン",
+        under: [
+          {
+            id: "tm-se-deps-lockfile",
+            summary:
+              "依存関係とロックファイルの役割を学ぶ。自分のプロジェクトが何にどの版で依存しているかを確かめる。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "依存関係・ロックファイル",
+          },
+          {
+            id: "tm-se-sca-sbom",
+            summary:
+              "依存関係の既知の脆弱性を調べる SCA と、構成要素の一覧である SBOM を作ってみる。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "SCA・SBOM",
+          },
+          {
+            id: "tm-se-slsa",
+            summary:
+              "成果物の出所や生成過程を確かめる SLSA、来歴、署名の考え方を学ぶ。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "SLSA・来歴・署名",
+          },
+          {
+            id: "tm-se-cicd-secrets",
+            summary:
+              "CI/CD に与えている権限と、使っている秘密情報を洗い出し、必要な分だけに絞ってみる。",
+            timing: "セキュリティの基礎を学んだら",
+            title: "CI/CDの権限と秘密情報",
+          },
+        ],
       },
       {
         id: "tm-se-forensics",
@@ -3352,6 +3489,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "セキュリティの基礎を学んだら",
         title: "デジタルフォレンジック",
       },
+      { also: "tm-in-incident" },
+      { also: "tm-in-security" },
     ],
   },
   {
