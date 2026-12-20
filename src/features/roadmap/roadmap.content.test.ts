@@ -2,6 +2,7 @@ import { String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { MarkedKind, NodeMode } from "./graph.ts";
 import { classifyLine } from "./lesson.ts";
+import { MERGED_ITEMS } from "./merged-items.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 
 const ids = new Set(NODES.map((node) => node.id));
@@ -353,6 +354,15 @@ describe("the roadmap content", () => {
           categoryOfNode.get(edge.from) !== categoryOfNode.get(edge.to)
       ).map((edge) => `${edge.from} -> ${edge.to}`)
     ).toStrictEqual(["nw-community -> te-community-students"]);
+  });
+
+  it("should carry each folded item over to an item on the map and keep no folded item on it, when the merged items are listed", () => {
+    const onMap = new Set(NODES.map((node) => node.id));
+    expect(
+      [...MERGED_ITEMS].filter(
+        ([folded, kept]) => onMap.has(folded) || !onMap.has(kept)
+      )
+    ).toStrictEqual([]);
   });
 
   it("should give every item hung on a comb a comb of its own when it leads on to items in its track, since the map lays such items out on combs alone", () => {
@@ -1162,7 +1172,7 @@ describe("the roadmap content", () => {
             "自身の選択基準を整理する",
             "複数の企業や選考に触れる",
             "選考結果やフィードバックを振り返る",
-            "内定先の労働条件を比較する",
+            "内定先の労働条件を確かめる",
             "就職活動の終わり方を考える",
           ],
         ],
@@ -1174,7 +1184,7 @@ describe("the roadmap content", () => {
           "異なるキャリアを歩む人の話を聞く progress",
           "スペシャリストとマネジメントの違いを知る progress",
           "転職・独立・起業について知る progress",
-          "キャリア選択を見直す機会を設ける progress",
+          "キャリア選択を見直す progress",
           "専門性の向こう側 dialog",
         ],
       },
@@ -1366,8 +1376,6 @@ describe("the roadmap content", () => {
             "異なる世代の人と関わる",
             "異なる専門性を持つ人と関わる",
             "興味や価値観を共有する",
-            "尊敬できる人を見つける",
-            "既存の人間関係を大切にする",
           ],
         ],
       ]),
@@ -1377,7 +1385,7 @@ describe("the roadmap content", () => {
           "学生コミュニティに参加する progress",
           "技術コミュニティに参加する progress",
           "オンラインコミュニティに参加する progress",
-          "イベントに参加する progress",
+          "イベントで人と話してみる progress",
           "イベントの運営に関わる progress",
           "自らコミュニティを立ち上げる progress",
           "技術コミュニティというお祭り dialog",
@@ -1387,11 +1395,10 @@ describe("the roadmap content", () => {
         [
           "発信・アウトプット",
           [
-            "SNSで発信する",
+            "自分の考えや取り組みを発信する",
             "技術記事を書く",
             "成果物を公開する",
             "LT・技術登壇を経験する",
-            "自身の考えや価値観を発信する",
             "他者の発信に反応する",
           ],
         ],
@@ -1400,9 +1407,7 @@ describe("the roadmap content", () => {
         group: "社会的信用・認知 dialog",
         steps: [
           "自身の活動を記録する progress",
-          "自身の専門性を公開する progress",
           "ポートフォリオを公開する progress",
-          "継続的に活動する progress",
           "自身に対する他者の認識を知る progress",
           "知名度と能力は異なる dialog",
           "飾らないことによって得られる信頼 dialog",
@@ -1414,7 +1419,7 @@ describe("the roadmap content", () => {
           [
             "興味のある活動を探す",
             "自ら機会を求める",
-            "興味や希望を他者に伝える",
+            "できることと挑戦したいことを伝える",
             "他者からの誘いに応じる",
             "自ら新しい活動を企画する",
             "人と人をつなぐ",
@@ -1428,7 +1433,6 @@ describe("the roadmap content", () => {
             "後輩の相談に乗る",
             "他者に機会を提供する",
             "OSS・コミュニティに貢献する",
-            "自身が受けた支援を振り返る",
           ],
         ],
       ]),
