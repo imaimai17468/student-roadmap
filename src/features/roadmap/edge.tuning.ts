@@ -1,4 +1,4 @@
-import type { LineWave } from "./hand-line.shape.ts";
+import type { LineRoughness, LineWave } from "./hand-line.shape.ts";
 
 /**
  * How the map's lines bend, in graph units: the largest sideways offset, and
@@ -9,7 +9,7 @@ export const EDGE_WAVE = {
   lengthShare: 1 / 30,
   /** The largest sideways offset on a long edge. */
   maxOffset: 8,
-  /** How many straight-line steps the edge is sampled at before smoothing. */
+  /** The fewest straight steps an edge is drawn in, so a short edge still bends smoothly. */
   segments: 12,
   /**
    * The two sine waves summed for the offset, each as a weight and the range
@@ -23,22 +23,28 @@ export const EDGE_WAVE = {
 } satisfies LineWave;
 
 /**
- * The ink bleed on the map's lines, in graph units: a noise that roughens the
- * stroke's edge, and a blurred copy of the roughened stroke laid under it.
+ * How the map's inked strokes are roughened, in graph units, so the edge
+ * wavers the way ink on paper does. The waves are short beside a line's bend,
+ * and their weights add up to one.
  */
-export const EDGE_BLEED = {
-  /** How fine the roughening noise is, in cycles per graph unit. */
-  baseFrequency: 0.09,
-  /** How far a little of the blur spreads past the stroke. */
-  blurDeviation: 1.8,
-  /** How strong the blurred copy is, as its alpha. */
-  blurOpacity: 0.45,
-  /** How far the noise pushes the stroke's edge. */
-  displacement: 3.5,
-  /** The noise's detail layers. */
-  octaves: 2,
-  /** The noise's seed, fixed so the edges look the same on every load. */
-  seed: 3,
+export const EDGE_ROUGHNESS = {
+  /** The largest sideways shift of the stroke. */
+  amplitude: 0.9,
+  /** The most distance between two points the stroke is drawn through. */
+  step: 2.5,
+  waves: [
+    { wavelength: 19, weight: 0.6 },
+    { wavelength: 8, weight: 0.4 },
+  ],
+} satisfies LineRoughness;
+
+/**
+ * The faint halo the ink spreads under each line, in graph units: how far it
+ * reaches past each side of the stroke, and its opacity.
+ */
+export const EDGE_HALO = {
+  opacity: 0.07,
+  spread: 1.6,
 };
 
 /**
@@ -71,11 +77,3 @@ export const EDGE_MIN_PIXELS = {
   gap: 3,
   line: 1,
 };
-
-/**
- * The most device pixels the lines' ink filter may cover. WebKit draws
- * nothing for a filter over more than 4096 × 4096 of them, measured in
- * headless WebKit at pixel ratios 1, 2 and 3; the filter stays a tenth under
- * that.
- */
-export const EDGE_FILTER_MAX_DEVICE_PIXELS = 4096 * 4096 * 0.9;

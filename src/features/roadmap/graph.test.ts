@@ -807,10 +807,15 @@ describe(edgePath, () => {
       targetIds: ["b"],
       to: { x: 310, y: -80 },
     });
-    expect([
-      path.startsWith("M 10.0 20.0 "),
-      path.endsWith(" 310.0 -80.0"),
-    ]).toStrictEqual([true, true]);
+    const [move = "", steps = ""] = path.split("l");
+    const numbers = steps.split(" ").map(Number);
+    const sumOf = (parity: number) =>
+      Math.round(
+        numbers
+          .filter((_, index) => index % 2 === parity)
+          .reduce((sum, value) => sum + value, 0) * 10
+      ) / 10;
+    expect([move, sumOf(0), sumOf(1)]).toStrictEqual(["M10 20", 300, -100]);
   });
 });
 
