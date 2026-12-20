@@ -371,14 +371,16 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-constraints-vs-steps",
         lines: AI_LESSON_LINES["ai-constraints-vs-steps"],
-        summary: "「制約と手順は異なる」について、案内役と話しながら知る。",
+        summary:
+          "制約は成果物が満たすべき条件で、手順はそこにたどり着く方法であり、その手順が何らかの性質を保証するために必要なのかを区別することを、案内役と話しながら知る。",
         timing: "コーディングエージェントを使ったら",
         title: "制約と手順は異なる",
       },
       {
         id: "ai-fewer-constraints",
         lines: AI_LESSON_LINES["ai-fewer-constraints"],
-        summary: "「制約を増やしすぎない」について、案内役と話しながら知る。",
+        summary:
+          "モデルの能力不足を補うための制約とシステムの性質を保証するための制約を区別し、制約を作る能力と同じくらい、制約を疑い取り除く能力が必要であることを、案内役と話しながら知る。",
         timing: "コーディングエージェントを使ったら",
         title: "制約を増やしすぎない",
       },
@@ -386,7 +388,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-hard-soft-constraints",
         lines: AI_LESSON_LINES["ai-hard-soft-constraints"],
         summary:
-          "「Hard Constraints・Soft Constraints」について、案内役と話しながら知る。",
+          "文章で判断を誘導する Soft Constraints と、構造によって反する行動や成果物を拒否する Hard Constraints の違いと、何を強制し、何を委ね、何を例外として認めるのかの境界を決めることを、案内役と話しながら知る。",
         timing: "コーディングエージェントを使ったら",
         title: "Hard Constraints・Soft Constraints",
       },
