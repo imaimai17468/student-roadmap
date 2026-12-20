@@ -8,8 +8,7 @@ const REFLECTS_BELOW =
   "話し終えて「完了」を押すと、この下の項目に「触れた・考えた」の印をつけられるようになる。印は、つけてもつけなくてもよい。";
 
 /** The ending of a group's summary whose items below are lessons and prompts both. */
-const OPENS_AND_REFLECTS_BELOW =
-  "話し終えて「完了」を押すと、この下の授業を始められるようになり、この下の項目に「触れた・考えた」の印をつけられるようになる。印は、つけてもつけなくてもよい。";
+const OPENS_AND_REFLECTS_BELOW = `${OPENS_BELOW}「触れた・考えた」の印をつける項目は、印をつけてもつけなくてもよい。`;
 
 /** A lesson under 「学生生活・青春」 whose text the owner has not written yet, with nothing below it. */
 const pendingLesson = (
