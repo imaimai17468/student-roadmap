@@ -5,4 +5,10 @@
 export const MERGED_ITEMS: ReadonlyMap<string, string> = new Map([
   ["nw-own-views", "nw-sns"],
   ["nw-show-expertise", "nw-tell-interests"],
+  ["cw-receive", "cw-judge"],
+  ["il-primary", "il-check-source"],
+  ["lf-own-strength", "lf-strengths-weaknesses"],
+  ["lf-absorbing", "lf-childhood-likes"],
+  ["lf-past-choices", "lf-then-and-now"],
+  ["lf-success-criteria", "lf-own-deadline"],
 ]);
