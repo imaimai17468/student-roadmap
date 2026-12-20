@@ -117,6 +117,58 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         title: "フロントエンドテスト",
       },
       {
+        id: "tm-fe-architecture",
+        lines: TECH_LESSON_LINES["tm-fe-architecture"],
+        summary: `フロントエンドの責務をどのような単位で分割するのかという設計思想と、利用するフレームワークの設計思想がアーキテクチャに与える影響を、案内役と話しながら知る。${OPENS_BELOW}`,
+        timing: "ある程度の大きさのものを作ったら",
+        title: "フロントエンドアーキテクチャ",
+        under: [
+          {
+            id: "tm-fe-package-by-layer",
+            summary:
+              "components、hooks、api のように、コードを技術的な役割ごとにディレクトリへ分ける構成を学ぶ。一つの機能を変更するとき、いくつのディレクトリを触ることになるかを確かめる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "Package by Layer",
+          },
+          {
+            id: "tm-fe-package-by-feature",
+            summary:
+              "注文や検索のように、機能ごとにコードをまとめる構成を学ぶ。複数の機能が使う部品をどこに置くかを考えてみる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "Package by Feature",
+          },
+          {
+            id: "tm-fe-vsa",
+            summary:
+              "Jimmy Bogard が提唱した、ユースケースごとに入力から出力までの処理を縦に切り出してまとめる構成を学ぶ。レイヤーごとに分けた場合と、変更の単位がどう変わるかを比べる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "Vertical Slice Architecture",
+          },
+          {
+            id: "tm-fe-fsd",
+            summary:
+              "レイヤーとスライスによる分割、公開 API、依存方向の制約を組み合わせたフロントエンドの方法論を学ぶ。公式ドキュメントのレイヤーの規則を読み、小さなアプリで試してみる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "Feature-Sliced Design",
+          },
+          {
+            id: "tm-fe-fvsa",
+            lines: TECH_LESSON_LINES["tm-fe-fvsa"],
+            summary:
+              "配置はColocation、依存関係はLayering、振る舞いはFunctional Core, Imperative Shellという異なる原則を組み合わせた設計と、既存のアーキテクチャを組み合わせたり捨てたりする選択肢があることを、案内役と話しながら知る。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "Functional Vertical Slice Architecture",
+          },
+          {
+            id: "tm-fe-mvc-mvvm",
+            summary:
+              "画面の表示、状態、操作の処理を分けるMVCとMVVMのパターンを学ぶ。使っているフレームワークのどの仕組みが、どの役割に当たるのかを考えてみる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "MVC・MVVM",
+          },
+        ],
+      },
+      {
         id: "tm-fe-mechanism",
         lines: TECH_LESSON_LINES["tm-fe-mechanism"],
         summary:
@@ -360,10 +412,99 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-be-architecture",
-        summary:
-          "プログラムをどんな単位に分け、どうつなぐかという全体の構成を学ぶ。変更しやすさや、分担のしやすさが構成で変わることを知る。",
+        lines: TECH_LESSON_LINES["tm-be-architecture"],
+        summary: `バックエンドのアーキテクチャが、アプリケーション内部の構造、業務領域のモデル、システムの構成や処理の方法といった異なる粒度の問題を含んでいることを、案内役と話しながら知る。${OPENS_BELOW}`,
         timing: "ある程度の大きさのものを作ったら",
-        title: "ソフトウェアアーキテクチャ",
+        title: "バックエンドアーキテクチャ",
+        under: [
+          {
+            id: "tm-be-layers-dip",
+            lines: TECH_LESSON_LINES["tm-be-layers-dip"],
+            summary:
+              "責務をレイヤーに分けることと依存関係を制御することは異なり、依存性逆転は何を安定させ何の変化から守りたいのかを考えるための原則であることを、案内役と話しながら知る。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "レイヤーと依存性逆転",
+          },
+          {
+            id: "tm-be-layered",
+            summary:
+              "受け付け、業務上のルール、データの操作のように、アプリケーションを責務ごとのレイヤーに分ける構成を学ぶ。各レイヤーがどのレイヤーに依存してよいのかを確かめる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "レイヤードアーキテクチャ",
+          },
+          {
+            id: "tm-be-clean",
+            summary:
+              "Robert C. Martin が提唱した、業務上のルールを中心に置き、依存の向きを外側から内側へそろえる構成を学ぶ。小さな機能で、外側の詳細を入れ替えられるかを試してみる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "Clean Architecture",
+          },
+          {
+            id: "tm-be-onion",
+            summary:
+              "Jeffrey Palermo が提唱した、ドメインモデルを中心に同心円状のレイヤーを重ねる構成を学ぶ。Clean Architecture と何が共通し、何が異なるのかを比べる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "Onion Architecture",
+          },
+          {
+            id: "tm-be-hexagonal",
+            summary:
+              "Alistair Cockburn が提唱した、アプリケーションをポートとアダプターで外部から切り離す構成を学ぶ。データベースや外部 API をアダプターとして差し替えられるかを試してみる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "Hexagonal Architecture",
+          },
+          {
+            id: "tm-be-ddd",
+            lines: TECH_LESSON_LINES["tm-be-ddd"],
+            summary:
+              "ドメイン駆動設計は対象となる業務領域への理解を設計の中心に据える考え方であり、実装パターンを作ること自体ではなく、その理解がソフトウェアに反映されていることが大切であることを、案内役と話しながら知る。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "ドメイン駆動設計（DDD）",
+          },
+          {
+            id: "tm-be-monolith-distributed",
+            lines: TECH_LESSON_LINES["tm-be-monolith-distributed"],
+            summary:
+              "コードを分割することと実行環境やデプロイの単位まで分割することは異なり、分散によって複雑性の一部がコードの内部からサービス間の関係へ移動することを、案内役と話しながら知る。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "モノリスと分散",
+          },
+          {
+            id: "tm-be-modular-monolith",
+            summary:
+              "一つのデプロイ単位のまま、アプリケーションの中に明確なモジュールの境界を設ける構成を学ぶ。モジュール同士が公開した部分だけを通して関わっているかを確かめる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "モジュラーモノリス",
+          },
+          {
+            id: "tm-be-microservices",
+            summary:
+              "異なる責務を持つサービスを、独立して開発、デプロイ、運用できるようにする構成を学ぶ。サービス間の通信が失敗したときに何が起こるのかを考えてみる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "マイクロサービス",
+          },
+          {
+            id: "tm-be-eda",
+            summary:
+              "処理の結果をイベントとして発行し、それを受け取った別の処理が動く構成を学ぶ。処理の順番や失敗をどう扱うのかを考えてみる。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "Event-Driven Architecture",
+          },
+          {
+            id: "tm-be-cqrs",
+            summary:
+              "データを更新する処理と読み取る処理を、別のモデルとして分ける考え方を学ぶ。読み取りと書き込みで求められるものがどう違うのかを考える。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "CQRS",
+          },
+          {
+            id: "tm-be-event-sourcing",
+            summary:
+              "現在の状態ではなく、状態を変えた出来事を順に記録し、その記録から状態を組み立てる方法を学ぶ。過去のある時点の状態をどう再現できるかを考える。",
+            timing: "ある程度の大きさのものを作ったら",
+            title: "Event Sourcing",
+          },
+        ],
       },
       {
         id: "tm-be-test",
