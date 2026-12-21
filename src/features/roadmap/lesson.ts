@@ -7,6 +7,7 @@ import type {
   LessonLine,
   LessonLines,
   LessonList,
+  LessonInteractive,
   LessonQuestion,
   LessonQuote,
   LessonStatement,
@@ -94,12 +95,14 @@ export type TextBubble = RunningBubble | LessonList;
 
 /**
  * A bubble that stands whole rather than typing in: a comparison, code, a
- * question with the owner's thinking folded under it, or a diagram.
+ * question with the owner's thinking folded under it, a material to work
+ * with, or a diagram.
  */
 export type StandingBubble =
   | LessonComparison
   | LessonCode
   | LessonQuestion
+  | LessonInteractive
   | LessonDiagram;
 
 /** A bubble as it is drawn: words, or one that stands whole. */
@@ -138,13 +141,14 @@ const REVEAL_OF_MOTION = {
 /**
  * Whether a bubble of each kind can type in, or always comes in whole. A
  * comparison and code are read as a whole, side by side or line by line, a
- * question stands whole so its thinking can be opened at once, and a diagram
- * has no text to type.
+ * question stands whole so its thinking can be opened at once, a material is
+ * there to be worked with, and a diagram has no text to type.
  */
 const TYPING_OF_KIND = {
   code: "whole",
   comparison: "whole",
   example: "typing",
+  interactive: "whole",
   list: "typing",
   mermaid: "whole",
   paragraph: "typing",
@@ -513,8 +517,8 @@ export type LineClick = "next" | "none";
 
 /**
  * What a click on the line lands on: its text, a link in it, a control in it
- * such as a button or a field, or a box that scrolls on its own, a diagram's
- * or code's.
+ * such as a button, a field or anywhere in a material, or a box that scrolls
+ * on its own, a diagram's or code's.
  */
 export type LineClickTarget = "control" | "link" | "scroller" | "text";
 
@@ -528,7 +532,9 @@ export const locateLineClick = (target: EventTarget): LineClickTarget => {
   }
   if (
     Predicate.isNotNullish(
-      target.closest("button, input, select, textarea, label, summary")
+      target.closest(
+        "button, input, select, textarea, label, summary, [data-lesson-interactive]"
+      )
     )
   ) {
     return "control";

@@ -301,6 +301,9 @@ const requiredWordsOf = (bubble: BubbleContent): readonly string[] => {
   if (bubble.kind === "question") {
     return [bubble.question, ...bubble.answer];
   }
+  if (bubble.kind === "interactive") {
+    return [bubble.description];
+  }
   return [];
 };
 
@@ -500,6 +503,9 @@ describe("the roadmap content", () => {
           const bubble = classifyLine(line);
           if (bubble.kind === "mermaid" || bubble.kind === "code") {
             return bubble.source;
+          }
+          if (bubble.kind === "interactive") {
+            return bubble.description;
           }
           if (bubble.kind === "comparison") {
             return bubble.sides
