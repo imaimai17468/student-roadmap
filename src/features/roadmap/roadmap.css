@@ -1073,6 +1073,34 @@ html:has([data-map-canvas]) {
   font-weight: 400;
 }
 
+/*
+ * A material keeps body size whatever size the line is at, at body weight,
+ * because it is worked with rather than read aloud, and takes the card's
+ * whole width. Its sample shows the colours the reader picked, which the
+ * material hands over through custom properties; its criteria say in words
+ * whether each is met, so no colour carries that alone.
+ */
+[data-lesson-interactive] {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+[data-lesson-line]:has([data-lesson-interactive]),
+[data-lesson-whole-line]:has([data-lesson-interactive]) {
+  max-inline-size: none;
+}
+
+[data-lesson-contrast-sample] {
+  color: var(--sample-text);
+  background-color: var(--sample-background);
+}
+
+[data-lesson-contrast] input[type="color"] {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  cursor: pointer;
+}
+
 [data-lesson-source] {
   margin-block-start: 0.5em;
   color: var(--muted-foreground);
@@ -1139,7 +1167,8 @@ html:has([data-map-canvas]) {
  * The description under a diagram or code ranks below it: set at body size
  * in the muted ink, with the line length body text takes.
  */
-:is([data-lesson-figure], [data-lesson-code]) figcaption {
+:is([data-lesson-figure], [data-lesson-code], [data-lesson-interactive])
+  figcaption {
   max-inline-size: 40em;
   font-size: 1rem;
   line-height: 1.8;

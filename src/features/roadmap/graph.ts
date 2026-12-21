@@ -190,9 +190,27 @@ export interface LessonQuestion {
 }
 
 /**
+ * The materials a lesson can hand the reader to work with, each one built
+ * into the app: `contrast` lets the reader pick a text and a background
+ * colour and see their contrast against the WCAG criteria.
+ */
+export type InteractiveName = "contrast";
+
+/**
+ * A material the reader works with inside the lesson, named from the ones
+ * built into the app, with `description` saying in words what it lets them
+ * try.
+ */
+export interface LessonInteractive {
+  readonly description: string;
+  readonly kind: "interactive";
+  readonly name: InteractiveName;
+}
+
+/**
  * What one bubble of a lesson holds: a paragraph, a sentence set apart, a
  * quotation, an example, a list of items, a comparison, code, a question
- * with the owner's thinking on it, or a diagram.
+ * with the owner's thinking on it, a material to work with, or a diagram.
  */
 export type LessonLine =
   | string
@@ -203,6 +221,7 @@ export type LessonLine =
   | LessonComparison
   | LessonCode
   | LessonQuestion
+  | LessonInteractive
   | LessonDiagram;
 
 /** The lines of a lesson, which always has a first line to show. */

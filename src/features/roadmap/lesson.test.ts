@@ -234,6 +234,15 @@ describe("each kind of line coming in", () => {
     [
       "whole",
       {
+        description: "色を選んで比を見る。",
+        kind: "interactive",
+        name: "contrast",
+      },
+      "whole",
+    ],
+    [
+      "whole",
+      {
         answer: ["見た目と変更理由は違う。"],
         kind: "question",
         question: "共通化すべきか？",
@@ -546,7 +555,7 @@ describe(classifyLineClick, () => {
 const lineWithLinkAndDiagram = () => {
   const line = document.createElement("div");
   line.innerHTML =
-    '<p>段落<a href="#x"><span>リンク</span></a></p><button type="button"><span>コピー</span></button><details><summary><span>考えを見る</span></summary></details><div data-lesson-diagram=""><svg><g><text>図</text></g></svg></div><pre data-lesson-code-source=""><code>log(1)</code></pre>';
+    '<p>段落<a href="#x"><span>リンク</span></a></p><button type="button"><span>コピー</span></button><details><summary><span>考えを見る</span></summary></details><figure data-lesson-interactive=""><p>コントラスト比</p></figure><div data-lesson-diagram=""><svg><g><text>図</text></g></svg></div><pre data-lesson-code-source=""><code>log(1)</code></pre>';
   return line;
 };
 
@@ -556,6 +565,7 @@ describe(locateLineClick, () => {
     ["link", "a span"],
     ["control", "button span"],
     ["control", "summary span"],
+    ["control", "[data-lesson-interactive] p"],
     ["scroller", "[data-lesson-diagram] text"],
     ["scroller", "[data-lesson-code-source] code"],
   ])("should land on %s when the click starts on %s", (target, selector) => {

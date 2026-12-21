@@ -162,6 +162,29 @@ describe(LessonBubble, () => {
     ]).toStrictEqual(["考えを見る", 0]);
   });
 
+  it("should draw the material its name picks with its description under it, typing nothing, when the bubble is a material", () => {
+    const { container } = render(
+      <LessonBubble
+        bubble={{
+          description: "色を選んで比を見る。",
+          kind: "interactive",
+          name: "contrast",
+        }}
+        onPieceShown={noop}
+        reveal="whole"
+      />
+    );
+
+    expect([
+      container.querySelector(
+        "[data-lesson-interactive] [data-lesson-contrast]"
+      )?.tagName,
+      container.querySelector("[data-lesson-interactive] figcaption")
+        ?.textContent,
+      container.querySelectorAll("[data-lesson-piece]").length,
+    ]).toStrictEqual(["DIV", "色を選んで比を見る。", 0]);
+  });
+
   it("should show code whole, typing nothing, when the bubble is code", () => {
     const { container } = render(
       <LessonBubble

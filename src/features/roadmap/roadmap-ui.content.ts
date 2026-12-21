@@ -60,6 +60,21 @@ export const PAGE_COPY = {
   underEnding: "の下",
 };
 
+/** The words of the contrast material: its colour inputs, its samples and the criteria it checks. */
+export const CONTRAST_COPY = {
+  atLeast: "以上",
+  backgroundColor: "背景の色",
+  fails: "満たさない",
+  largeAa: "大きな文字 AA",
+  largeSample: "大きな文字の見本",
+  meets: "満たす",
+  normalAa: "通常の文字 AA",
+  normalAaa: "通常の文字 AAA",
+  ratio: "コントラスト比",
+  sample: "この文字は読みやすいでしょうか。",
+  textColor: "文字の色",
+};
+
 export const LESSON_COPY = {
   backToMenu: "メニューに戻る",
   complete: "完了",
