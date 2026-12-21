@@ -5665,6 +5665,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-mo-swift",
+            links: [
+              {
+                label: "The Swift Programming Language（日本語版）",
+                url: "https://www.swiftlangjp.com/",
+              },
+              {
+                label: "Swift 公式「Getting Started」",
+                url: "https://www.swift.org/getting-started/",
+              },
+            ],
             summary:
               "Swift で小さなプログラムを書いてみる。値がないかもしれない場合を、書き方で区別する考え方に触れられる。",
             timing: "いつでも",
@@ -5672,6 +5682,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-swiftui",
+            links: [
+              {
+                label: "Apple「SwiftUI Tutorials」",
+                url: "https://developer.apple.com/tutorials/swiftui",
+              },
+            ],
             summary:
               "SwiftUI で、画面を一つ作ってシミュレータで動かしてみる。データが変わると画面がどう更新されるのかを確かめる。",
             timing: "Swift に慣れたら",
@@ -5679,6 +5695,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-uikit",
+            links: [
+              {
+                label: "Apple「About app development with UIKit」",
+                url: "https://developer.apple.com/documentation/uikit/about-app-development-with-uikit",
+              },
+              {
+                label: "Apple「UIKit」ドキュメント",
+                url: "https://developer.apple.com/documentation/uikit",
+              },
+            ],
             summary:
               "UIKit で、画面を一つ作って動かしてみる。長く使われてきた命令的な画面の組み立て方を、SwiftUI と比べる。",
             timing: "Swift に慣れたら",
@@ -5686,6 +5712,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-xcode",
+            links: [
+              {
+                label: "Apple「Xcode」ドキュメント",
+                url: "https://developer.apple.com/documentation/xcode",
+              },
+              {
+                label:
+                  "Apple「Running your app on simulated or physical devices」",
+                url: "https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices",
+              },
+            ],
             summary:
               "Xcode でプロジェクトを作り、シミュレーターと実機でアプリを動かしてみる。デバッガやプロファイラの使い方に触れる。",
             timing: "いつでも",
@@ -5720,6 +5757,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-compose",
+            links: [
+              {
+                label: "Android Developers「Jetpack Compose のチュートリアル」",
+                url: "https://developer.android.com/develop/ui/compose/tutorial?hl=ja",
+              },
+              {
+                label: "Android Developers「Compose の状態」",
+                url: "https://developer.android.com/develop/ui/compose/state?hl=ja",
+              },
+            ],
             summary:
               "Jetpack Compose で、画面を一つ作ってエミュレータで動かしてみる。データが変わると画面がどう更新されるのかを確かめる。",
             timing: "Kotlin に慣れたら",
@@ -5727,6 +5774,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-android-views",
+            links: [
+              {
+                label: "Android Developers「レイアウト（ビュー）」",
+                url: "https://developer.android.com/develop/ui/views/layout/declaring-layout?hl=ja",
+              },
+            ],
             summary:
               "XML でレイアウトを書く従来の Android Views で、画面を一つ作ってみる。Jetpack Compose と書き方や更新の仕組みを比べる。",
             timing: "Kotlin に慣れたら",
@@ -5734,6 +5787,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-android-studio",
+            links: [
+              {
+                label: "Android Developers「Android Studio を知る」",
+                url: "https://developer.android.com/studio/intro?hl=ja",
+              },
+              {
+                label: "Android Developers「アプリをビルドして実行する」",
+                url: "https://developer.android.com/studio/run?hl=ja",
+              },
+            ],
             summary:
               "Android Studio でプロジェクトを作り、エミュレータと実機でアプリを動かしてみる。デバッガやプロファイラの使い方に触れる。",
             timing: "いつでも",
@@ -5751,6 +5814,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-mo-flutter",
+            links: [
+              {
+                label: "Flutter 公式「Flutter learning pathway」",
+                url: "https://docs.flutter.dev/learn/pathway",
+              },
+              {
+                label:
+                  "Flutter 公式「Platform-specific behaviors and adaptations」",
+                url: "https://docs.flutter.dev/ui/adaptive-responsive/platform-adaptations",
+              },
+            ],
             summary:
               "Flutter で、一つのコードから iOS と Android の両方で動くアプリを作ってみる。OS ごとの見た目や動きの違いをどう扱っているのかを確かめる。",
             timing: "いつでも",
@@ -5758,6 +5832,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-rn",
+            links: [
+              {
+                label: "React Native 公式ドキュメント「Introduction」",
+                url: "https://reactnative.dev/docs/getting-started",
+              },
+              {
+                label: "Expo 公式チュートリアル",
+                url: "https://docs.expo.dev/tutorial/introduction/",
+              },
+            ],
             summary:
               "React Native で、React の書き方のままスマートフォンのアプリを作ってみる。Web の画面づくりとどこが同じで、どこが違うのかを比べる。",
             timing: "React に慣れたら",
@@ -5765,6 +5849,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-kmp",
+            links: [
+              {
+                label: "Kotlin Multiplatform 公式ドキュメント「Get started」",
+                url: "https://kotlinlang.org/docs/multiplatform/get-started.html",
+              },
+            ],
             summary:
               "Kotlin Multiplatform で、業務ロジックなどのコードを iOS と Android で共有してみる。画面は各プラットフォームで作る場合と、何を共有するのかを確かめる。",
             timing: "Kotlin に慣れたら",
@@ -5772,6 +5862,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-cmp",
+            links: [
+              {
+                label: "Compose Multiplatform 公式ドキュメント",
+                url: "https://kotlinlang.org/docs/multiplatform/compose-multiplatform.html",
+              },
+            ],
             summary:
               "Compose Multiplatform で、画面のコードまで複数のプラットフォームで共有してみる。Kotlin Multiplatform と共有する範囲の違いを比べる。",
             timing: "Kotlin に慣れたら",
@@ -5779,6 +5875,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-maui",
+            links: [
+              {
+                label: "Microsoft Learn「最初の .NET MAUI アプリを構築する」",
+                url: "https://learn.microsoft.com/ja-jp/dotnet/maui/get-started/first-app",
+              },
+              {
+                label: "Microsoft Learn「.NET MAUI とは」",
+                url: "https://learn.microsoft.com/ja-jp/dotnet/maui/what-is-maui",
+              },
+            ],
             summary:
               ".NET MAUI で、C# から複数のプラットフォームで動くアプリを作ってみる。",
             timing: "C# に慣れたら",
@@ -5786,6 +5892,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-capacitor",
+            links: [
+              {
+                label: "Capacitor 公式ドキュメント",
+                url: "https://capacitorjs.com/docs",
+              },
+            ],
             summary:
               "Capacitor で、Web アプリをスマートフォンのアプリとして包んで動かしてみる。端末の機能を Web のコードから呼ぶ仕組みを確かめる。",
             timing: "JavaScript に慣れたら",
@@ -5793,6 +5905,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-pwa",
+            links: [
+              {
+                label: "web.dev「Learn PWA」",
+                url: "https://web.dev/learn/pwa",
+              },
+              {
+                label: "MDN「プログレッシブウェブアプリ」",
+                url: "https://developer.mozilla.org/ja/docs/Web/Progressive_web_apps",
+              },
+            ],
             summary:
               "Web アプリを PWA にして、ホーム画面への追加やオフラインでの表示を試してみる。ネイティブのフレームワークではなく、Web による選択肢であることを確かめる。",
             timing: "JavaScript に慣れたら",
@@ -5810,6 +5932,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-mo-electron",
+            links: [
+              {
+                label: "Electron 公式ドキュメント（日本語）「チュートリアル」",
+                url: "https://www.electronjs.org/ja/docs/latest/tutorial/tutorial-prerequisites",
+              },
+            ],
             summary:
               "Electron で、HTML と JavaScript を使ってパソコンのアプリを作ってみる。Web の技術でファイルや OS の機能を扱う方法を知る。",
             timing: "JavaScript に慣れたら",
@@ -5817,6 +5945,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-tauri",
+            links: [
+              {
+                label: "Tauri 公式ドキュメント（日本語）",
+                url: "https://v2.tauri.app/ja/start/",
+              },
+            ],
             summary:
               "Tauri で、Web の技術を使った小さなパソコンのアプリを作ってみる。Electron と比べて、アプリの大きさやメモリの使い方がどう違うのかを確かめる。",
             timing: "JavaScript に慣れたら",
@@ -5824,6 +5958,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-qt",
+            links: [
+              {
+                label: "Qt 公式ドキュメント「Getting Started with Qt」",
+                url: "https://doc.qt.io/qt-6/gettingstarted.html",
+              },
+              {
+                label: "Qt for Python 公式ドキュメント",
+                url: "https://doc.qt.io/qtforpython-6/",
+              },
+            ],
             summary:
               "Qt で、Windows、macOS、Linux で動くアプリを作ってみる。C++ や Python から画面を組み立てる方法に触れられる。",
             timing: "いつでも",
@@ -5831,6 +5975,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-dotnet",
+            links: [
+              {
+                label: "Microsoft Learn「Windows デスクトップ アプリの開発」",
+                url: "https://learn.microsoft.com/ja-jp/windows/apps/get-started/",
+              },
+            ],
             summary:
               ".NET で、C# を使ったパソコンのアプリを作ってみる。Windows の機能と連携するアプリの作り方に触れられる。",
             timing: "C# に慣れたら",
@@ -5838,6 +5988,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-wpf-winui",
+            links: [
+              {
+                label: "Microsoft Learn「WinUI 3」",
+                url: "https://learn.microsoft.com/ja-jp/windows/apps/winui/winui3/",
+              },
+              {
+                label: "Microsoft Learn「WPF のドキュメント」",
+                url: "https://learn.microsoft.com/ja-jp/dotnet/desktop/wpf/",
+              },
+            ],
             summary:
               "WPF や WinUI で、Windows のアプリを作ってみる。Windows の見た目や操作に沿った画面の作り方に触れる。",
             timing: "C# に慣れたら",
@@ -5845,6 +6005,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-appkit",
+            links: [
+              {
+                label: "Apple「AppKit」ドキュメント",
+                url: "https://developer.apple.com/documentation/appkit",
+              },
+            ],
             summary:
               "AppKit で、macOS のアプリを作ってみる。メニューやウィンドウなど、デスクトップ特有の部品の扱い方に触れる。",
             timing: "Swift に慣れたら",
@@ -5853,6 +6019,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           { also: "tm-mo-swiftui" },
           {
             id: "tm-mo-avalonia",
+            links: [
+              {
+                label: "Avalonia 公式ドキュメント「Get Started」",
+                url: "https://docs.avaloniaui.net/docs/get-started/",
+              },
+            ],
             summary:
               "Avalonia で、C# から Windows、macOS、Linux で動くアプリを作ってみる。",
             timing: "C# に慣れたら",
@@ -5860,6 +6032,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-gtk",
+            links: [
+              {
+                label: "GTK 公式「Getting Started with GTK」",
+                url: "https://docs.gtk.org/gtk4/getting_started.html",
+              },
+            ],
             summary: "GTK で、Linux のデスクトップで動くアプリを作ってみる。",
             timing: "いつでも",
             title: "GTK",
@@ -5876,6 +6054,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-mo-device",
+            links: [
+              {
+                label: "Android Developers「カメラ」",
+                url: "https://developer.android.com/media/camera/choose-camera-library?hl=ja",
+              },
+              {
+                label: "Apple「Core Location」",
+                url: "https://developer.apple.com/documentation/corelocation",
+              },
+            ],
             summary:
               "カメラや位置情報、センサーなど、端末の機能をアプリから使ってみる。利用者に許可を求める仕組みも確かめる。",
             timing: "アプリを一つ作ったら",
@@ -5883,6 +6071,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-permissions",
+            links: [
+              {
+                label: "Android Developers「実行時の権限をリクエストする」",
+                url: "https://developer.android.com/training/permissions/requesting?hl=ja",
+              },
+              {
+                label: "Apple「Requesting access to protected resources」",
+                url: "https://developer.apple.com/documentation/uikit/requesting-access-to-protected-resources",
+              },
+            ],
             summary:
               "カメラや位置情報などの権限を求め、利用者が拒否したときにもアプリが動き続けるようにしてみる。",
             timing: "アプリを一つ作ったら",
@@ -5890,6 +6088,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-lifecycle",
+            links: [
+              {
+                label: "Android Developers「アクティビティのライフサイクル」",
+                url: "https://developer.android.com/guide/components/activities/activity-lifecycle?hl=ja",
+              },
+              {
+                label: "Apple「Managing your app's life cycle」",
+                url: "https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle",
+              },
+            ],
             summary:
               "アプリが裏に回ったり終了されたりしたときの動きを確かめ、入力途中の内容をどこまで復元できるようにするかを考える。",
             timing: "アプリを一つ作ったら",
@@ -5897,6 +6105,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-background",
+            links: [
+              {
+                label: "Android Developers「バックグラウンド処理の概要」",
+                url: "https://developer.android.com/develop/background-work/background-tasks?hl=ja",
+              },
+              {
+                label: "Apple「Background Tasks」",
+                url: "https://developer.apple.com/documentation/backgroundtasks",
+              },
+            ],
             summary:
               "アプリが表に出ていないときに処理を動かす仕組みを試す。バッテリーや OS の制約で、何が許されているかを確かめる。",
             timing: "アプリを一つ作ったら",
@@ -5904,6 +6122,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-local-storage",
+            links: [
+              {
+                label:
+                  "Android Developers「データとファイル ストレージの概要」",
+                url: "https://developer.android.com/training/data-storage?hl=ja",
+              },
+              {
+                label: "Apple「SwiftData」",
+                url: "https://developer.apple.com/documentation/swiftdata",
+              },
+            ],
             summary:
               "端末の中にデータを保存し、アプリを再起動しても読み出せるようにしてみる。保存先によって、消えるタイミングがどう違うかを確かめる。",
             timing: "アプリを一つ作ったら",
@@ -5911,6 +6140,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-offline",
+            links: [
+              {
+                label:
+                  "Android Developers「オフライン ファースト アプリを作成する」",
+                url: "https://developer.android.com/topic/architecture/data-layer/offline-first?hl=ja",
+              },
+              {
+                label: "Local-first software（Ink & Switch）",
+                url: "https://www.inkandswitch.com/essay/local-first/",
+              },
+            ],
             summary:
               "通信がつながらないときにもアプリが使えるよう、データを端末に保存して後でサーバーとそろえる方法を学ぶ。",
             timing: "アプリを一つ作ったら",
@@ -5918,6 +6158,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-sync",
+            links: [
+              {
+                label: "Local-first software（Ink & Switch）",
+                url: "https://www.inkandswitch.com/essay/local-first/",
+              },
+              { label: "crdt.tech", url: "https://crdt.tech/" },
+            ],
             summary:
               "端末とサーバーのデータを同期し、別の端末で同じデータが変更されたときに何を正とするかを決めてみる。",
             timing: "アプリを一つ作ったら",
@@ -5925,6 +6172,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-device-testing",
+            links: [
+              {
+                label: "Android Developers「アプリのパフォーマンスを検査する」",
+                url: "https://developer.android.com/studio/profile?hl=ja",
+              },
+              {
+                label: "Apple「Improving your app's performance」",
+                url: "https://developer.apple.com/documentation/xcode/improving-your-app-s-performance",
+              },
+            ],
             summary:
               "実機でアプリを動かし、動作の重さや電池の減り方をプロファイラで測ってみる。シミュレーターでは見つからない問題を探す。",
             timing: "アプリを一つ作ったら",
@@ -5942,6 +6199,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-mo-build-packaging",
+            links: [
+              {
+                label: "Android Developers「リリース用アプリを準備する」",
+                url: "https://developer.android.com/studio/publish/preparing?hl=ja",
+              },
+              {
+                label: "Android Developers「Android App Bundle について」",
+                url: "https://developer.android.com/guide/app-bundle?hl=ja",
+              },
+              {
+                label: "Electron Forge 公式ドキュメント",
+                url: "https://www.electronforge.io/",
+              },
+            ],
             summary:
               "アプリをビルドし、配布できる形式にまとめてみる。対応する OS や CPU アーキテクチャの違いを確かめる。",
             timing: "アプリを一つ作ったら",
@@ -5949,6 +6220,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-code-signing",
+            links: [
+              {
+                label: "Apple「About Code Signing」",
+                url: "https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Introduction/Introduction.html",
+              },
+              {
+                label: "Android Developers「アプリへの署名」",
+                url: "https://developer.android.com/studio/publish/app-signing?hl=ja",
+              },
+            ],
             summary:
               "アプリにコード署名をして、誰が作り、署名後に改変されていないかを確かめられるようにする。署名が安全性まで保証するわけではないことを知る。",
             timing: "アプリを一つ作ったら",
@@ -5956,6 +6237,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-stores",
+            links: [
+              {
+                label: "App Store Review Guidelines（日本語）",
+                url: "https://developer.apple.com/jp/app-store/review/guidelines/",
+              },
+              {
+                label: "Play Console ヘルプ「アプリを公開する」",
+                url: "https://support.google.com/googleplay/android-developer/answer/9859751?hl=ja",
+              },
+            ],
             summary:
               "App Store や Google Play に公開するまでの手順と審査の仕組みを調べる。",
             timing: "アプリを一つ作ったら",
@@ -5963,6 +6254,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-desktop-distribution",
+            links: [
+              {
+                label: "Apple「Notarizing macOS software before distribution」",
+                url: "https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution",
+              },
+              {
+                label: "Microsoft Learn「MSIX とは」",
+                url: "https://learn.microsoft.com/ja-jp/windows/msix/overview",
+              },
+            ],
             summary:
               "デスクトップアプリを、インストーラーやパッケージとして配布してみる。OS ごとに求められる手続きを確かめる。",
             timing: "アプリを一つ作ったら",
@@ -5970,6 +6271,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-mo-update-migration",
+            links: [
+              {
+                label: "Android Developers「Room データベースを移行する」",
+                url: "https://developer.android.com/training/data-storage/room/migrating-db-versions?hl=ja",
+              },
+              {
+                label: "Apple「SchemaMigrationPlan」",
+                url: "https://developer.apple.com/documentation/swiftdata/schemamigrationplan",
+              },
+            ],
             summary:
               "アプリの更新を届け、古い形式のローカルデータを新しい版で読み込めるようにする。古いアプリと新しいサーバーが通信する場合も考える。",
             timing: "アプリを一つ作ったら",
@@ -6053,6 +6364,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ga-cpp",
+            links: [
+              {
+                label: "cpprefjp（C++ 日本語リファレンス）",
+                url: "https://cpprefjp.github.io/",
+              },
+              { label: "Learn C++", url: "https://www.learncpp.com/" },
+            ],
             summary:
               "C++ で小さなプログラムを書いてみる。メモリを自分で管理しながら、速く動くプログラムを書く方法に触れられる。",
             timing: "いつでも",
@@ -6100,6 +6418,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ga-unity",
+            links: [
+              { label: "Unity Learn", url: "https://learn.unity.com/" },
+              {
+                label: "Unity マニュアル（日本語）",
+                url: "https://docs.unity3d.com/ja/current/Manual/index.html",
+              },
+            ],
             summary:
               "Unity で、キャラクターを動かせる小さなゲームを作ってみる。C# のスクリプトで動きを付ける方法を学ぶ。",
             timing: "いつでも",
@@ -6107,6 +6432,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-unreal",
+            links: [
+              {
+                label: "Unreal Engine ドキュメント（日本語）",
+                url: "https://dev.epicgames.com/documentation/ja-jp/unreal-engine",
+              },
+              {
+                label: "Epic Developer Community「Learning」",
+                url: "https://dev.epicgames.com/community/unreal-engine/learning",
+              },
+            ],
             summary:
               "Unreal Engine で、小さな3Dの場面を作って動かしてみる。ノードをつないで動きを組み立てる仕組みにも触れられる。",
             timing: "いつでも",
@@ -6114,6 +6449,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-godot",
+            links: [
+              {
+                label:
+                  "Godot 公式ドキュメント（日本語）「はじめての 2D ゲーム」",
+                url: "https://docs.godotengine.org/ja/4.x/getting_started/first_2d_game/index.html",
+              },
+            ],
             summary:
               "Godot で、小さな2Dのゲームを作ってみる。ソースコードが公開されたエンジンで、中の仕組みを読むこともできる。",
             timing: "いつでも",
@@ -6121,6 +6463,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-bevy",
+            links: [
+              {
+                label: "Bevy 公式「Quick Start」",
+                url: "https://bevy.org/learn/quick-start/introduction/",
+              },
+            ],
             summary:
               "Rust の Bevy で、小さなゲームを作ってみる。ECS を中心にゲームの状態と処理を組み立てる書き方に触れる。",
             timing: "いつでも",
@@ -6128,6 +6476,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-raylib",
+            links: [
+              { label: "raylib 公式サイト", url: "https://www.raylib.com/" },
+              {
+                label: "raylib examples",
+                url: "https://www.raylib.com/examples.html",
+              },
+            ],
             summary:
               "raylib で、描画と入力だけを使って小さなゲームを作ってみる。エディタのないライブラリで、何を自分で書く必要があるかを確かめる。",
             timing: "いつでも",
@@ -6135,6 +6490,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-sdl",
+            links: [
+              {
+                label: "SDL 公式 Wiki",
+                url: "https://wiki.libsdl.org/SDL3/FrontPage",
+              },
+              {
+                label: "SDL examples",
+                url: "https://examples.libsdl.org/SDL3/",
+              },
+            ],
             summary:
               "SDL で、ウィンドウ、描画、入力、音声を扱ってみる。多くのエンジンやゲームの土台にもなっている低レベルなライブラリに触れる。",
             timing: "いつでも",
@@ -6142,6 +6507,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-monogame",
+            links: [
+              {
+                label: "MonoGame 公式ドキュメント「Getting Started」",
+                url: "https://docs.monogame.net/articles/getting_started/",
+              },
+            ],
             summary:
               "C# の MonoGame で、小さなゲームを作ってみる。ゲームループや描画を自分で組み立てるフレームワークに触れる。",
             timing: "いつでも",
@@ -6149,6 +6520,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-phaser",
+            links: [
+              {
+                label: "Phaser 公式「Making your first Phaser Game」",
+                url: "https://phaser.io/oss/docs/phaser/getting-started/making-your-first-phaser-game",
+              },
+            ],
             summary: "Phaser で、ブラウザで動く 2D ゲームを作ってみる。",
             timing: "JavaScript に慣れたら",
             title: "Phaser",
@@ -6165,6 +6542,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ga-math",
+            links: [
+              {
+                label: "Essence of linear algebra（3Blue1Brown）",
+                url: "https://www.3blue1brown.com/topics/linear-algebra",
+              },
+              {
+                label: "LearnOpenGL「Transformations」",
+                url: "https://learnopengl.com/Getting-started/Transformations",
+              },
+            ],
             summary:
               "ベクトルや行列を使って、3D空間で物体を動かしたり回したりする計算を学ぶ。カメラから見た画面の位置を求めてみる。",
             timing: "いつでも",
@@ -6172,6 +6559,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-pipeline",
+            links: [
+              {
+                label: "LearnOpenGL「Hello Triangle」",
+                url: "https://learnopengl.com/Getting-started/Hello-Triangle",
+              },
+            ],
             summary:
               "3Dの形のデータが、画面の点の色になるまでに通る処理の順番を学ぶ。それぞれの段階で何が計算されているのかを知る。",
             timing: "3D数学を学んだら",
@@ -6179,6 +6572,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-shader",
+            links: [
+              {
+                label: "The Book of Shaders（日本語）",
+                url: "https://thebookofshaders.com/?lan=jp",
+              },
+            ],
             summary:
               "画面の点の色や物体の形を決める小さなプログラム、シェーダーを書いてみる。少しの式の違いで見た目が大きく変わることを確かめる。",
             timing: "レンダリングパイプラインを学んだら",
@@ -6186,6 +6585,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-lighting",
+            links: [
+              {
+                label: "LearnOpenGL「Basic Lighting」",
+                url: "https://learnopengl.com/Lighting/Basic-Lighting",
+              },
+            ],
             summary:
               "光が物体に当たって反射する様子を、計算で表す方法を学ぶ。光の向きや材質を変えて、見え方の違いを確かめる。",
             timing: "シェーダーを書いたら",
@@ -6193,6 +6598,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-raytracing",
+            links: [
+              {
+                label: "Ray Tracing in One Weekend",
+                url: "https://raytracing.github.io/books/RayTracingInOneWeekend.html",
+              },
+            ],
             summary:
               "光の道筋を一本ずつたどって画像を作るレイトレーシングを、小さなプログラムで書いてみる。影や映り込みが自然に表れることを確かめる。",
             timing: "3D数学を学んだら",
@@ -6200,6 +6611,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-pbr",
+            links: [
+              {
+                label: "LearnOpenGL「PBR Theory」",
+                url: "https://learnopengl.com/PBR/Theory",
+              },
+              {
+                label:
+                  "Physically Based Rendering: From Theory To Implementation",
+                url: "https://pbr-book.org/",
+              },
+            ],
             summary:
               "テクスチャとマテリアルで物の質感を表し、物理に基づいて光の反射を計算する PBR を試す。同じ形でも、パラメータで見え方がどう変わるかを確かめる。",
             timing: "シェーダーを書いたら",
@@ -6207,6 +6629,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-gpu-profiling",
+            links: [
+              {
+                label: "RenderDoc 公式ドキュメント",
+                url: "https://renderdoc.org/docs/index.html",
+              },
+            ],
             summary:
               "GPU のプロファイラで、一フレームの描画にどこで時間がかかっているかを測ってみる。",
             timing: "シェーダーを書いたら",
@@ -6224,6 +6652,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ga-opengl",
+            links: [{ label: "LearnOpenGL", url: "https://learnopengl.com/" }],
             summary:
               "OpenGL で、三角形を一つ画面に描いてみる。多くの環境で動き、資料も多い描画の仕組みに触れられる。",
             timing: "いつでも",
@@ -6231,6 +6660,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-vulkan",
+            links: [
+              { label: "Vulkan Tutorial", url: "https://vulkan-tutorial.com/" },
+              {
+                label: "Vulkan Guide（Khronos）",
+                url: "https://docs.vulkan.org/guide/latest/index.html",
+              },
+            ],
             summary:
               "Vulkan で、三角形を一つ画面に描いてみる。GPU に何をさせるかを細かく指定する代わりに、書く量が多くなることを確かめる。",
             timing: "OpenGL に慣れたら",
@@ -6238,6 +6674,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-directx",
+            links: [
+              {
+                label: "Microsoft Learn「Direct3D 12 グラフィックス」",
+                url: "https://learn.microsoft.com/ja-jp/windows/win32/direct3d12/direct3d-12-graphics",
+              },
+              {
+                label: "DirectX-Graphics-Samples（GitHub）",
+                url: "https://github.com/microsoft/DirectX-Graphics-Samples",
+              },
+            ],
             summary:
               "DirectX で、三角形を一つ画面に描いてみる。Windows やゲーム機で使われている描画の仕組みに触れられる。",
             timing: "いつでも",
@@ -6245,6 +6691,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-webgpu",
+            links: [
+              {
+                label: "WebGPU Fundamentals（日本語）",
+                url: "https://webgpufundamentals.org/webgpu/lessons/ja/",
+              },
+              {
+                label: "MDN「WebGPU API」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/WebGPU_API",
+              },
+            ],
             summary:
               "WebGPU で、ブラウザの中で三角形を描いてみる。インストールなしで、GPU を使った描画や計算を試せることが分かる。",
             timing: "JavaScript に慣れたら",
@@ -6252,6 +6708,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-metal",
+            links: [
+              {
+                label: "Apple「Metal」ドキュメント",
+                url: "https://developer.apple.com/documentation/metal",
+              },
+              {
+                label: "Apple「Drawing a triangle with Metal 4」",
+                url: "https://developer.apple.com/documentation/metal/drawing-a-triangle-with-metal-4",
+              },
+            ],
             summary:
               "Apple のプラットフォームで使われるグラフィックス API の Metal で、三角形を描いてみる。",
             timing: "グラフィックスAPIに触れたら",
@@ -6269,6 +6735,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ga-loop",
+            links: [
+              {
+                label: "Game Programming Patterns「Game Loop」",
+                url: "https://gameprogrammingpatterns.com/game-loop.html",
+              },
+              {
+                label: "Fix Your Timestep!（Glenn Fiedler）",
+                url: "https://gafferongames.com/post/fix_your_timestep/",
+              },
+            ],
             summary:
               "入力を受け取り、状態を更新し、画面を描く処理を、一秒間に何十回も繰り返すゲームループを書いてみる。処理が遅れたときに動きがどう変わるのかを確かめる。",
             timing: "ゲームを一つ作ったら",
@@ -6276,6 +6752,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-ai",
+            links: [
+              {
+                label: "Red Blob Games「Introduction to A*」",
+                url: "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+              },
+              {
+                label: "Game Programming Patterns「State」",
+                url: "https://gameprogrammingpatterns.com/state.html",
+              },
+            ],
             summary:
               "敵や仲間のキャラクターが、状況に応じて動きを選ぶ仕組みを作ってみる。経路の探し方や、行動の切り替え方を学ぶ。",
             timing: "ゲームを一つ作ったら",
@@ -6283,6 +6769,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-physics",
+            links: [
+              {
+                label: "Gaffer On Games「Integration Basics」",
+                url: "https://gafferongames.com/post/integration_basics/",
+              },
+              {
+                label: "Box2D 公式ドキュメント",
+                url: "https://box2d.org/documentation/",
+              },
+            ],
             summary:
               "物体の落下や衝突を、計算で再現する方法を学ぶ。計算を簡単にすると、すり抜けや揺れが起きることを確かめる。",
             timing: "ゲームを一つ作ったら",
@@ -6290,6 +6786,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-ecs",
+            links: [
+              {
+                label: "Bevy 公式「Quick Start: ECS」",
+                url: "https://bevy.org/learn/quick-start/getting-started/ecs/",
+              },
+              {
+                label: "Game Programming Patterns「Component」",
+                url: "https://gameprogrammingpatterns.com/component.html",
+              },
+            ],
             summary:
               "ゲームの状態を構成する要素（Entity と Component）と、それを処理する仕組み（System）を分ける ECS を学ぶ。小さなゲームで、オブジェクト指向で書いた場合と比べる。",
             timing: "ゲームエンジンに触れたら",
@@ -6297,6 +6803,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-state-machine",
+            links: [
+              {
+                label: "Game Programming Patterns「State」",
+                url: "https://gameprogrammingpatterns.com/state.html",
+              },
+            ],
             summary:
               "キャラクターや画面の状態と、その移り変わりをステートマシンとして書いてみる。状態が増えたときに見通しがどう変わるかを確かめる。",
             timing: "ゲームエンジンに触れたら",
@@ -6304,6 +6816,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-frame-time",
+            links: [
+              {
+                label: "Fix Your Timestep!（Glenn Fiedler）",
+                url: "https://gafferongames.com/post/fix_your_timestep/",
+              },
+            ],
             summary:
               "フレームの時間を測り、移動量を時間に基づいて計算するようにしてみる。処理速度の違う環境でも同じ速さで動くかを確かめる。",
             timing: "ゲームエンジンに触れたら",
@@ -6321,6 +6839,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ga-client-server",
+            links: [
+              {
+                label: "Gabriel Gambetta「Fast-Paced Multiplayer」",
+                url: "https://www.gabrielgambetta.com/client-server-game-architecture.html",
+              },
+            ],
             summary:
               "サーバーの状態を正とするクライアント・サーバーモデルで、複数人で遊べる小さなゲームを作ってみる。",
             timing: "ゲームエンジンに触れたら",
@@ -6328,6 +6852,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-sync",
+            links: [
+              {
+                label:
+                  "Gabriel Gambetta「Client-Side Prediction and Server Reconciliation」",
+                url: "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html",
+              },
+              {
+                label: "Gabriel Gambetta「Entity Interpolation」",
+                url: "https://www.gabrielgambetta.com/entity-interpolation.html",
+              },
+            ],
             summary:
               "操作結果の予測や、過去の状態の補間で、遅延があっても滑らかに見せる仕組みを学ぶ。食い違いが起きたときに誰の判断を採用するかを考える。",
             timing: "ゲームエンジンに触れたら",
@@ -6335,6 +6870,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-latency",
+            links: [
+              {
+                label: "Gaffer On Games「Networked Physics」",
+                url: "https://gafferongames.com/categories/networked-physics/",
+              },
+              {
+                label: "Gabriel Gambetta「Lag Compensation」",
+                url: "https://www.gabrielgambetta.com/lag-compensation.html",
+              },
+            ],
             summary:
               "通信の遅延やパケットロスをわざと起こし、ゲームの遊び心地がどう変わるかを確かめる。",
             timing: "ゲームエンジンに触れたら",
@@ -6352,6 +6897,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ga-modeling",
+            links: [
+              {
+                label: "Blender マニュアル（日本語）「モデリング」",
+                url: "https://docs.blender.org/manual/ja/latest/modeling/index.html",
+              },
+              {
+                label: "Blender Studio「Training」",
+                url: "https://studio.blender.org/training/",
+              },
+            ],
             summary:
               "Blender などの道具で、簡単な物体の3Dモデルを作ってみる。形のデータが、点と面の集まりでできていることを確かめる。",
             timing: "いつでも",
@@ -6359,6 +6914,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-blender",
+            links: [
+              {
+                label: "Blender マニュアル（日本語）",
+                url: "https://docs.blender.org/manual/ja/latest/",
+              },
+              {
+                label:
+                  "Godot 公式ドキュメント（日本語）「3Dシーンのインポート」",
+                url: "https://docs.godotengine.org/ja/4.x/tutorials/assets_pipeline/importing_3d_scenes/index.html",
+              },
+            ],
             summary:
               "Blender で簡単なモデルを作り、ゲームエンジンに取り込んでみる。",
             timing: "いつでも",
@@ -6366,6 +6932,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-rigging",
+            links: [
+              {
+                label: "Blender マニュアル（日本語）「リギング」",
+                url: "https://docs.blender.org/manual/ja/latest/animation/armatures/index.html",
+              },
+            ],
             summary:
               "モデルに骨を入れて動かすリギングと、動きを付けるアニメーションを試す。",
             timing: "3Dモデリングを試したら",
@@ -6373,6 +6945,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ga-sound-assets",
+            links: [
+              {
+                label: "Godot 公式ドキュメント（日本語）「オーディオ」",
+                url: "https://docs.godotengine.org/ja/4.x/tutorials/audio/index.html",
+              },
+              {
+                label: "クリエイティブ・コモンズ・ライセンスとは",
+                url: "https://creativecommons.jp/licenses/",
+              },
+            ],
             summary:
               "効果音や音楽をゲームに組み込み、素材のファイルや権利、利用条件を整理して管理してみる。",
             timing: "いつでも",
@@ -6382,6 +6964,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-ga-xr",
+        links: [
+          {
+            label: "WebXR Device API（MDN）",
+            url: "https://developer.mozilla.org/ja/docs/Web/API/WebXR_Device_API",
+          },
+          {
+            label: "Unity「XR」マニュアル",
+            url: "https://docs.unity3d.com/ja/current/Manual/XR.html",
+          },
+        ],
         summary:
           "VR や AR の機器、またはスマートフォンで、仮想の物体を現実の空間に重ねる体験を作ってみる。頭や手の動きをどう読み取っているのかを調べる。",
         timing: "ゲームエンジンに慣れたら",
