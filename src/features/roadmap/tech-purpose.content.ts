@@ -167,6 +167,12 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-product-requirements",
+    links: [
+      {
+        label: "Atlassian「ユーザーストーリー」",
+        url: "https://www.atlassian.com/ja/agile/project-management/user-stories",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "誰が何のために使うのかと、最初に作る機能を書き出す。作らない機能も決めておくと、作る範囲がはっきりする。",
@@ -178,6 +184,13 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-product-stack",
+    links: [
+      {
+        label: "Technology Radar（Thoughtworks）",
+        url: "https://www.thoughtworks.com/radar",
+      },
+      { label: "State of JavaScript", url: "https://stateofjs.com/" },
+    ],
     mode: PROGRESS,
     summary:
       "作るものに合う言語やサービスを調べて選ぶ。自分が学びたいものと、作りやすいものの両方から考える。",
@@ -189,6 +202,13 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-product-build",
+    links: [
+      {
+        label:
+          "UX Prototypes: Low Fidelity vs. High Fidelity（Nielsen Norman Group）",
+        url: "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "作るものの中心になる機能を、まず動く形にして試してみる。考えていた作り方や使い方が合っているかを、早いうちに確かめられる。",
@@ -200,6 +220,16 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-product-release",
+    links: [
+      {
+        label: "Vercel 公式ドキュメント「Getting Started」",
+        url: "https://vercel.com/docs/getting-started-with-vercel",
+      },
+      {
+        label: "Cloudflare Workers「Get started」",
+        url: "https://developers.cloudflare.com/workers/get-started/guide/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "作ったものを、ほかの人が使える場所に公開する。公開に必要な手順や費用もこのとき確かめる。",
@@ -211,6 +241,16 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-product-feedback",
+    links: [
+      {
+        label: "User Interviews 101（Nielsen Norman Group）",
+        url: "https://www.nngroup.com/articles/user-interviews/",
+      },
+      {
+        label: "Google フォーム ヘルプ",
+        url: "https://support.google.com/docs/topic/9055404?hl=ja",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "使った人に感想や困ったことを聞く。直接聞くほか、問い合わせの窓口やアンケートを用意する方法もある。",
@@ -222,6 +262,12 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-product-operate",
+    links: [
+      {
+        label: "Google SRE Book「Monitoring Distributed Systems」",
+        url: "https://sre.google/sre-book/monitoring-distributed-systems/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "公開したものを利用できる状態に保ち、不具合や利用者の反応をもとに一度改善してみる。継続期間を決めたり、運用を続けることを義務にしたりする必要はない。",
@@ -256,6 +302,12 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-solve-cause",
+    links: [
+      {
+        label: "Wikipedia「なぜなぜ分析」",
+        url: "https://ja.wikipedia.org/wiki/%E3%81%AA%E3%81%9C%E3%81%AA%E3%81%9C%E5%88%86%E6%9E%90",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "その作業がなぜ必要で、なぜ手間がかかっているのかを、関わっている人に聞いて調べる。",
@@ -267,6 +319,13 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-solve-means",
+    links: [
+      {
+        label: "Google Apps Script のドキュメント",
+        url: "https://developers.google.com/apps-script?hl=ja",
+      },
+      { label: "Zapier「Guides」", url: "https://zapier.com/resources/guides" },
+    ],
     mode: PROGRESS,
     summary:
       "既存のサービス、表計算ソフトの機能、自作のプログラムなど、いくつかの手段を比べて選ぶ。手順を変えるだけで済むこともある。",
@@ -278,6 +337,16 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-solve-automate",
+    links: [
+      {
+        label: "Automate the Boring Stuff with Python",
+        url: "https://automatetheboringstuff.com/",
+      },
+      {
+        label: "Google Apps Script のドキュメント",
+        url: "https://developers.google.com/apps-script?hl=ja",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "自動化、既存のサービス、作業手順の見直しなど、課題に適した方法を試す。調べた結果、自動化や変更を行わない判断に至った場合も、その理由を整理してみる。",
@@ -377,6 +446,14 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-team-policy",
+    links: [
+      {
+        label:
+          "GitHub「プロジェクトのコントリビューター向けガイドラインを設定する」",
+        url: "https://docs.github.com/ja/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
+      },
+      { label: "Architecture Decision Records", url: "https://adr.github.io/" },
+    ],
     mode: PROGRESS,
     summary:
       "何を作るか、いつまでに作るか、どの技術を使い、コードをどう書くかを、チームで決めて書き残す。",
@@ -388,6 +465,12 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-team-tasks",
+    links: [
+      {
+        label: "GitHub「Projects について」",
+        url: "https://docs.github.com/ja/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "やることを小さく分けて書き出し、担当者と期限を決める。進み具合をチームの全員が見られる場所で管理する。",
@@ -399,6 +482,16 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-team-build",
+    links: [
+      {
+        label: "GitHub「GitHub フロー」",
+        url: "https://docs.github.com/ja/get-started/using-github/github-flow",
+      },
+      {
+        label: "GitHub「マージ コンフリクトについて」",
+        url: "https://docs.github.com/ja/pull-requests/reference/merge-conflicts",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "Git と GitHub などでコードを共有しながら、分担して実装する。ほかの人の変更とぶつかったときの直し方も経験する。",
@@ -410,6 +503,16 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-team-review",
+    links: [
+      {
+        label: "Google「Engineering Practices: Code Review」",
+        url: "https://google.github.io/eng-practices/review/",
+      },
+      {
+        label: "GitHub「プルリクエストのレビューについて」",
+        url: "https://docs.github.com/ja/pull-requests/reference/pull-request-reviews",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "ほかのメンバーが書いたコードを読み、気づいたことを伝える。自分のコードにも意見をもらう。",
@@ -421,6 +524,12 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-team-retro",
+    links: [
+      {
+        label: "Atlassian「振り返り」",
+        url: "https://www.atlassian.com/ja/team-playbook/plays/retrospective",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "開発が一区切りついたら、うまくいったことと次に変えたいことを、チームで話し合って書き残す。",
@@ -444,6 +553,10 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-hackathon-find",
+    links: [
+      { label: "connpass", url: "https://connpass.com/" },
+      { label: "Devpost", url: "https://devpost.com/hackathons" },
+    ],
     mode: PROGRESS,
     summary:
       "開催の目的や審査の基準を確かめながら、自分が経験したいことに合うハッカソンを探す。",
@@ -455,6 +568,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-hackathon-join",
+    links: [{ label: "Devpost", url: "https://devpost.com/hackathons" }],
     mode: PROGRESS,
     summary:
       "申し込んで参加し、作るものを決める。普段は選ばない技術に挑戦する機会にもできる。",
@@ -500,6 +614,10 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-contest-cp",
+    links: [
+      { label: "AtCoder", url: "https://atcoder.jp/" },
+      { label: "AtCoder Problems", url: "https://kenkoooo.com/atcoder/" },
+    ],
     mode: PROGRESS,
     summary:
       "与えられた問題を解くプログラムを、決められた時間内に書いて正しさと速さを競う。オンラインで定期的に開かれる大会がある。",
@@ -529,6 +647,10 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-contest-gamejam",
+    links: [
+      { label: "unityroom", url: "https://unityroom.com/" },
+      { label: "itch.io「Game Jams」", url: "https://itch.io/jams" },
+    ],
     mode: PROGRESS,
     summary:
       "決められたテーマに沿って、数日ほどでゲームを作って公開する。一人でもチームでも参加できるものが多い。",
@@ -540,6 +662,10 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-contest-ml",
+    links: [
+      { label: "Kaggle", url: "https://www.kaggle.com/" },
+      { label: "SIGNATE", url: "https://service.signate.jp/" },
+    ],
     mode: PROGRESS,
     summary:
       "配られたデータを使って予測のモデルを作り、その精度を競う。上位者の手法が公開されることが多く、読んで学べる。",
@@ -551,6 +677,16 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-contest-robot",
+    links: [
+      {
+        label: "学生ロボコン（ロボコン公式サイト）",
+        url: "https://official-robocon.com/gakusei/",
+      },
+      {
+        label: "ロボカップ日本委員会（ジャパンオープンなど）",
+        url: "https://www.robocup.or.jp/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "決められた競技のためにロボットを設計して作り、動かして競う。機械や電子回路と、それを動かすプログラムの両方に関わる。",
@@ -574,6 +710,12 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-oss-read",
+    links: [
+      {
+        label: "How to Contribute to Open Source（Open Source Guides）",
+        url: "https://opensource.guide/ja/how-to-contribute/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "普段使っている OSS のリポジトリを開き、気になる機能がどこでどう書かれているのかを読んでみる。",
@@ -596,6 +738,16 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-oss-issue",
+    links: [
+      {
+        label: "GitHub「Issue の作成」",
+        url: "https://docs.github.com/ja/issues/tracking-your-work-with-issues/using-issues/creating-an-issue",
+      },
+      {
+        label: "How to Contribute to Open Source（Open Source Guides）",
+        url: "https://opensource.guide/ja/how-to-contribute/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "利用しているOSSで実際に問題や改善点を見つけた場合、既存Issueと貢献ガイドを確認し、必要なら再現手順や期待する動作を添えて報告する。報告件数を目的にしない。",
@@ -607,6 +759,16 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-oss-pr",
+    links: [
+      {
+        label: "GitHub「プル リクエストの作成」",
+        url: "https://docs.github.com/ja/pull-requests/how-tos/create-pull-requests/creating-a-pull-request",
+      },
+      {
+        label: "First Contributions",
+        url: "https://github.com/firstcontributions/first-contributions",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "必要な修正やドキュメントの改善等がある場合に、プロジェクトの方針に沿って変更を提案する。受理・マージされることを達成条件にせず、必要のないPRは送らない。",
@@ -618,6 +780,13 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-oss-publish",
+    links: [
+      { label: "Choose a License", url: "https://choosealicense.com/" },
+      {
+        label: "Starting an Open Source Project（Open Source Guides）",
+        url: "https://opensource.guide/ja/starting-a-project/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "自分で作ったものを、使い方の説明とライセンスを付けて公開し、ほかの人が使ったり直したりできるようにする。",
@@ -629,6 +798,16 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-oss-maintain",
+    links: [
+      {
+        label: "Best Practices for Maintainers（Open Source Guides）",
+        url: "https://opensource.guide/ja/best-practices/",
+      },
+      {
+        label: "GitHub「サプライ チェーンのセキュリティ保護」",
+        url: "https://docs.github.com/ja/code-security/how-tos/secure-your-supply-chain",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "自作または管理に関わるOSSに対して、問い合わせ対応、依存関係の更新、不具合修正、ドキュメント改善などの維持作業を経験する。無期限に活動を続けることは求めない。",
@@ -652,6 +831,11 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-research-survey",
+    links: [
+      { label: "Google Scholar", url: "https://scholar.google.com/" },
+      { label: "CiNii Research", url: "https://cir.nii.ac.jp/" },
+      { label: "arXiv", url: "https://arxiv.org/" },
+    ],
     mode: PROGRESS,
     summary:
       "確かめたいテーマについて、論文や技術記事、公式の資料を読み、すでに分かっていることを整理する。",
@@ -674,6 +858,16 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-research-reproduce",
+    links: [
+      {
+        label: "Hugging Face Papers（旧 Papers with Code）",
+        url: "https://huggingface.co/papers/trending",
+      },
+      {
+        label: "ACM「Artifact Review and Badging」",
+        url: "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "論文や記事に書かれた手法を自分の手で動かし、同じ結果が出るかを確かめる。",
@@ -707,6 +901,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-research-publish",
+    links: [{ label: "Zenn", url: "https://zenn.dev/" }],
     mode: PROGRESS,
     summary:
       "確かめた結果を、条件や手順と一緒に、記事や発表、論文としてまとめて公開する。",
