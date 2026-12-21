@@ -112,6 +112,16 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "ai-llama-cpp",
+            links: [
+              {
+                label: "llama.cpp（GitHub）",
+                url: "https://github.com/ggml-org/llama.cpp",
+              },
+              {
+                label: "llama.cpp「quantize」（GitHub）",
+                url: "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+              },
+            ],
             summary:
               "llama.cpp でモデルを動かし、量子化の度合いが違うモデルファイルに替えてみる。度合いによって、使うメモリと答えの質がどう変わるのかを確かめる。",
             timing: "Ollama や LM Studio を使ったら",

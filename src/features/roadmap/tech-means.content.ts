@@ -4440,6 +4440,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ai-linear",
+            links: [
+              {
+                label:
+                  "Mathematics for Machine Learning（Deisenroth, Faisal, Ong）",
+                url: "https://mml-book.github.io/",
+              },
+              {
+                label: "Essence of linear algebra（3Blue1Brown）",
+                url: "https://www.3blue1brown.com/topics/linear-algebra",
+              },
+            ],
             summary:
               "ベクトルと行列の計算を学ぶ。たくさんの数値をまとめて扱う機械学習の計算が、行列で書けることを確かめる。",
             timing: "いつでも",
@@ -4447,6 +4458,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-calculus",
+            links: [
+              {
+                label: "Essence of calculus（3Blue1Brown）",
+                url: "https://www.3blue1brown.com/topics/calculus",
+              },
+              {
+                label:
+                  "Mathematics for Machine Learning（Deisenroth, Faisal, Ong）",
+                url: "https://mml-book.github.io/",
+              },
+            ],
             summary:
               "微分を使って、値を少し変えたときに結果がどれだけ変わるのかを求める。モデルが誤差を小さくする方向を、どう見つけているのかが分かる。",
             timing: "いつでも",
@@ -4454,6 +4476,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-stats",
+            links: [
+              {
+                label: "統計学の時間（統計WEB）",
+                url: "https://bellcurve.jp/statistics/course/",
+              },
+              {
+                label: "Seeing Theory",
+                url: "https://seeing-theory.brown.edu/",
+              },
+            ],
             summary:
               "平均やばらつき、確率分布、一部のデータから全体を推し量る考え方のような、確率と統計の基本を、入門書や講義で学ぶ。機械学習では、最尤推定やベイズ推定、統計モデルとして使われる。調査結果やデータを読むときには、サンプルサイズや偏り、統計的に有意な差が実際に意味のある差なのかを確かめ、不確かさを踏まえて判断する手がかりになる。",
             timing: "いつでも",
@@ -4461,6 +4493,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-optimization",
+            links: [
+              {
+                label: "Convex Optimization（Boyd, Vandenberghe）",
+                url: "https://web.stanford.edu/~boyd/cvxbook/",
+              },
+              {
+                label: "Dive into Deep Learning「Optimization Algorithms」",
+                url: "https://d2l.ai/chapter_optimization/index.html",
+              },
+            ],
             summary:
               "条件を満たす中で、一番よい値を探す方法を学ぶ。モデルの学習が、誤差を最も小さくする値を探す問題として書けることを確かめる。",
             timing: "微分積分を学んだら",
@@ -4471,6 +4513,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       { also: "tm-be-python" },
       {
         id: "tm-ai-data",
+        links: [
+          {
+            label: "pandas 公式「Getting started tutorials」",
+            url: "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+          },
+          {
+            label: "Kaggle Learn「Data Cleaning」",
+            url: "https://www.kaggle.com/learn/data-cleaning",
+          },
+        ],
         summary:
           "表のデータを読み込み、欠けた値や形式の違いを整えて、グラフにしてみる。データの癖を知ることが、学習の結果を左右することが分かる。",
         timing: "Python に慣れたら",
@@ -4486,6 +4538,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ai-supervised",
+            links: [
+              {
+                label: "Google「機械学習集中講座」",
+                url: "https://developers.google.com/machine-learning/crash-course?hl=ja",
+              },
+              {
+                label: "scikit-learn「Supervised learning」",
+                url: "https://scikit-learn.org/stable/supervised_learning.html",
+              },
+            ],
             summary:
               "正解のついたデータから、入力と出力の関係を学ぶ教師あり学習を学ぶ。分類と回帰の違いを、簡単なデータで確かめる。",
             timing: "データを扱えるようになったら",
@@ -4493,6 +4555,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-unsupervised",
+            links: [
+              {
+                label: "scikit-learn「Unsupervised learning」",
+                url: "https://scikit-learn.org/stable/unsupervised_learning.html",
+              },
+            ],
             summary:
               "正解のないデータから、構造やまとまりを見つける教師なし学習を学ぶ。見つかったまとまりに、どんな意味があるかを考える。",
             timing: "データを扱えるようになったら",
@@ -4500,6 +4568,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-self-supervised",
+            links: [
+              {
+                label:
+                  "Self-supervised learning: The dark matter of intelligence（Meta AI）",
+                url: "https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/",
+              },
+              {
+                label: "Dive into Deep Learning「Pretraining」",
+                url: "https://d2l.ai/chapter_natural-language-processing-pretraining/index.html",
+              },
+            ],
             summary:
               "データの一部を隠して残りから当てるなど、データそのものから学習の課題を作る自己教師あり学習を学ぶ。大規模なモデルの事前学習とのつながりを調べる。",
             timing: "機械学習を試したら",
@@ -4507,6 +4586,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-rl",
+            links: [
+              {
+                label: "Hugging Face Deep RL Course",
+                url: "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+              },
+              {
+                label: "Gymnasium 公式ドキュメント",
+                url: "https://gymnasium.farama.org/",
+              },
+            ],
             summary:
               "試行錯誤の結果から、よい行動を学ぶ強化学習を、簡単なゲームで試してみる。報酬の決め方で、学ぶ行動が変わることを確かめる。",
             timing: "いつでも",
@@ -4514,6 +4603,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-linear-logistic",
+            links: [
+              {
+                label: "Google 機械学習集中講座「線形回帰」",
+                url: "https://developers.google.com/machine-learning/crash-course/linear-regression?hl=ja",
+              },
+              {
+                label: "Google 機械学習集中講座「ロジスティック回帰」",
+                url: "https://developers.google.com/machine-learning/crash-course/logistic-regression?hl=ja",
+              },
+            ],
             summary:
               "線形回帰とロジスティック回帰でモデルを作ってみる。それぞれの係数から、何が予測に効いているかを読み取る。",
             timing: "データを扱えるようになったら",
@@ -4521,6 +4620,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-tree-forest",
+            links: [
+              {
+                label: "Google「Decision Forests」コース",
+                url: "https://developers.google.com/machine-learning/decision-forests?hl=ja",
+              },
+              {
+                label: "scikit-learn「Decision Trees」",
+                url: "https://scikit-learn.org/stable/modules/tree.html",
+              },
+            ],
             summary:
               "決定木とランダムフォレストでモデルを作ってみる。木の分かれ方から、予測の根拠をたどれることを確かめる。",
             timing: "機械学習を試したら",
@@ -4528,6 +4637,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-gbdt",
+            links: [
+              {
+                label:
+                  "Google Decision Forests「Gradient boosted decision trees」",
+                url: "https://developers.google.com/machine-learning/decision-forests/intro-to-gbdt?hl=ja",
+              },
+              {
+                label: "LightGBM 公式ドキュメント",
+                url: "https://lightgbm.readthedocs.io/",
+              },
+            ],
             summary:
               "勾配ブースティングで表形式のデータを学習させてみる。深層学習よりも少ない計算で高い性能が出る場面があることを確かめる。",
             timing: "機械学習を試したら",
@@ -4535,6 +4655,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-clustering",
+            links: [
+              {
+                label: "Google「クラスタリング」コース",
+                url: "https://developers.google.com/machine-learning/clustering?hl=ja",
+              },
+              {
+                label: "scikit-learn「Clustering」",
+                url: "https://scikit-learn.org/stable/modules/clustering.html",
+              },
+            ],
             summary:
               "k-means などのクラスタリングで、データを似たもの同士のまとまりに分けてみる。まとまりの数をどう決めるかを考える。",
             timing: "機械学習を試したら",
@@ -4542,6 +4672,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-dim-reduction",
+            links: [
+              {
+                label: "scikit-learn「Decomposing signals in components」",
+                url: "https://scikit-learn.org/stable/modules/decomposition.html",
+              },
+              {
+                label:
+                  "Setosa「Principal Component Analysis Explained Visually」",
+                url: "https://setosa.io/ev/principal-component-analysis/",
+              },
+            ],
             summary:
               "主成分分析などの次元削減で、たくさんの特徴を少ない数にまとめてみる。まとめたデータを図にして、何が見えるかを確かめる。",
             timing: "機械学習を試したら",
@@ -4559,6 +4700,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ai-nn",
+            links: [
+              {
+                label: "Neural networks（3Blue1Brown）",
+                url: "https://www.3blue1brown.com/topics/neural-networks",
+              },
+              {
+                label: "TensorFlow Playground",
+                url: "https://playground.tensorflow.org/",
+              },
+            ],
             summary:
               "小さなニューラルネットワークを自分で組み立て、簡単なデータを学習させてみる。層やユニットの数を変えると結果がどう変わるかを確かめる。",
             timing: "機械学習を試したら",
@@ -4566,6 +4717,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-activation-loss",
+            links: [
+              {
+                label: "Dive into Deep Learning「Multilayer Perceptrons」",
+                url: "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+              },
+              {
+                label: "PyTorch「Loss Functions」",
+                url: "https://docs.pytorch.org/docs/stable/nn.html#loss-functions",
+              },
+            ],
             summary:
               "ニューラルネットワークに非線形性を与える活性化関数と、誤差の大きさを測る損失関数を学ぶ。損失関数の選び方で、学習する内容が変わることを確かめる。",
             timing: "深層学習を試したら",
@@ -4573,6 +4734,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-backprop",
+            links: [
+              {
+                label: "Neural Networks: Zero to Hero（Andrej Karpathy）",
+                url: "https://karpathy.ai/zero-to-hero.html",
+              },
+              {
+                label: "CS231n「Backpropagation, Intuitions」",
+                url: "https://cs231n.github.io/optimization-2/",
+              },
+            ],
             summary:
               "出力の誤差から各パラメータの勾配を求める誤差逆伝播の仕組みを学ぶ。小さなネットワークで、勾配を手で計算してみる。",
             timing: "深層学習を試したら",
@@ -4580,6 +4751,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-cnn",
+            links: [
+              {
+                label: "CS231n「Convolutional Neural Networks」",
+                url: "https://cs231n.github.io/convolutional-networks/",
+              },
+              {
+                label: "CNN Explainer",
+                url: "https://poloclub.github.io/cnn-explainer/",
+              },
+            ],
             summary:
               "画像の局所的なパターンを捉える畳み込みニューラルネットワーク（CNN）で、画像を分類してみる。",
             timing: "深層学習を試したら",
@@ -4587,6 +4768,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-rnn-lstm",
+            links: [
+              {
+                label: "Understanding LSTM Networks（Christopher Olah）",
+                url: "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+              },
+              {
+                label: "Dive into Deep Learning「Recurrent Neural Networks」",
+                url: "https://d2l.ai/chapter_recurrent-neural-networks/index.html",
+              },
+            ],
             summary:
               "順番のあるデータを扱う RNN と、長い依存関係を扱いやすくした LSTM を学ぶ。Transformer との違いを比べる。",
             timing: "深層学習を試したら",
@@ -4594,6 +4785,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-transformer",
+            links: [
+              {
+                label: "The Illustrated Transformer（Jay Alammar）",
+                url: "https://jalammar.github.io/illustrated-transformer/",
+              },
+              {
+                label: "Transformer Explainer",
+                url: "https://poloclub.github.io/transformer-explainer/",
+              },
+            ],
             summary:
               "多くの生成AIの土台になっている Transformer の仕組みを学ぶ。文章のどの部分に注目して次の言葉を決めているのかを調べる。",
             timing: "深層学習を試したら",
@@ -4601,6 +4802,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-transfer",
+            links: [
+              {
+                label:
+                  "PyTorch「Transfer Learning for Computer Vision Tutorial」",
+                url: "https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html",
+              },
+              {
+                label: "Hugging Face「ファインチューニング」",
+                url: "https://huggingface.co/docs/transformers/ja/training",
+              },
+            ],
             summary:
               "学習済みのモデルを、別の課題に合わせて使い直す転移学習を試す。最初から学習させる場合と、必要なデータの量を比べる。",
             timing: "深層学習を試したら",
@@ -4618,6 +4830,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ai-sklearn",
+            links: [
+              {
+                label: "scikit-learn「Getting Started」",
+                url: "https://scikit-learn.org/stable/getting_started.html",
+              },
+              {
+                label: "scikit-learn MOOC",
+                url: "https://inria.github.io/scikit-learn-mooc/",
+              },
+            ],
             summary:
               "scikit-learn で、データの分割、学習、評価までを一通り行ってみる。さまざまなアルゴリズムを同じ書き方で試せることを確かめる。",
             timing: "いつでも",
@@ -4625,6 +4847,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-pytorch",
+            links: [
+              {
+                label: "PyTorch 公式チュートリアル「Learn the Basics」",
+                url: "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+              },
+            ],
             summary:
               "PyTorch で、小さなニューラルネットワークを作って学習させてみる。計算を一行ずつ確かめながら書ける作りに触れられる。",
             timing: "いつでも",
@@ -4632,6 +4860,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-tensorflow",
+            links: [
+              {
+                label: "TensorFlow 公式チュートリアル",
+                url: "https://www.tensorflow.org/tutorials?hl=ja",
+              },
+              {
+                label: "LiteRT（旧 TensorFlow Lite）",
+                url: "https://developers.google.com/edge/litert",
+              },
+              {
+                label: "TensorFlow.js",
+                url: "https://www.tensorflow.org/js?hl=ja",
+              },
+            ],
             summary:
               "TensorFlow で、小さなニューラルネットワークを作って学習させてみる。学習したモデルを、スマートフォンやブラウザで動かす道具もそろっていることを確かめる。",
             timing: "いつでも",
@@ -4639,6 +4881,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-jax",
+            links: [
+              {
+                label: "JAX 公式ドキュメント「Quickstart」",
+                url: "https://docs.jax.dev/en/latest/quickstart.html",
+              },
+            ],
             summary:
               "JAX で、関数の微分や計算の高速化を試してみる。数式に近い書き方で、学習の仕組みを自分で組み立てられることが分かる。",
             timing: "いつでも",
@@ -4656,6 +4904,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ai-vision",
+            links: [
+              {
+                label: "CS231n: Deep Learning for Computer Vision",
+                url: "https://cs231n.stanford.edu/",
+              },
+              {
+                label: "Ultralytics YOLO 公式ドキュメント（日本語）",
+                url: "https://docs.ultralytics.com/ja/",
+              },
+            ],
             summary:
               "画像に写っている物を見分けたり、位置を見つけたりするモデルを動かしてみる。写り方が変わると結果がどう変わるのかを確かめる。",
             timing: "いつでも",
@@ -4663,6 +4921,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-nlp",
+            links: [
+              {
+                label: "Hugging Face LLM Course「Transformersで何ができる？」",
+                url: "https://huggingface.co/learn/llm-course/ja/chapter1/3",
+              },
+              {
+                label: "CS224N: Natural Language Processing with Deep Learning",
+                url: "https://web.stanford.edu/class/cs224n/",
+              },
+            ],
             summary:
               "文章を分類したり、要約したりするモデルを動かしてみる。コンピュータが言葉をどのように数値として扱っているのかを調べる。",
             timing: "いつでも",
@@ -4670,6 +4938,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-speech",
+            links: [
+              {
+                label: "Hugging Face Audio Course",
+                url: "https://huggingface.co/learn/audio-course/chapter0/introduction",
+              },
+              {
+                label: "Whisper（GitHub）",
+                url: "https://github.com/openai/whisper",
+              },
+            ],
             summary:
               "音声を文字に起こすモデルと、文字から音声を作るモデルを動かしてみる。雑音や話し方の違いで結果がどう変わるのかを確かめる。",
             timing: "いつでも",
@@ -4677,6 +4955,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-recommend",
+            links: [
+              {
+                label: "Google「レコメンデーション システム」コース",
+                url: "https://developers.google.com/machine-learning/recommendation?hl=ja",
+              },
+            ],
             summary:
               "利用者の行動の記録から、好みに合いそうな商品や記事を選ぶ仕組みを作ってみる。普段使っているサービスのおすすめが、どう決まっているのかを考える。",
             timing: "いつでも",
@@ -4684,6 +4968,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-forecast",
+            links: [
+              {
+                label:
+                  "Forecasting: Principles and Practice（Hyndman, Athanasopoulos）",
+                url: "https://otexts.com/fpp3/",
+              },
+            ],
             summary:
               "過去のデータから将来の値を予測する時系列予測を試す。季節による変動や、予測の不確かさをどう扱うかを考える。",
             timing: "いつでも",
@@ -4691,6 +4982,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-anomaly",
+            links: [
+              {
+                label: "scikit-learn「Novelty and Outlier Detection」",
+                url: "https://scikit-learn.org/stable/modules/outlier_detection.html",
+              },
+            ],
             summary:
               "通常とは異なるデータを見つける異常検知を試す。異常がまれにしかないとき、何を基準に評価するかを考える。",
             timing: "いつでも",
@@ -4709,6 +5006,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           { also: "tm-ai-transformer" },
           {
             id: "tm-ai-llm",
+            links: [
+              {
+                label: "Intro to Large Language Models（Andrej Karpathy）",
+                url: "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+              },
+              {
+                label: "Prompt Engineering Guide（日本語）",
+                url: "https://www.promptingguide.ai/jp",
+              },
+              {
+                label: "Gemini API「Getting started」",
+                url: "https://aistudio.google.com/docs/get-started?hl=ja",
+              },
+            ],
             summary:
               "大規模言語モデルを API や手元の環境で動かしてみる。指示の書き方によって、答えがどう変わるのかを確かめる。",
             timing: "いつでも",
@@ -4716,6 +5027,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-tokenization",
+            links: [
+              {
+                label: "Hugging Face LLM Course「トークナイザ」",
+                url: "https://huggingface.co/learn/llm-course/ja/chapter2/4",
+              },
+              {
+                label: "Tiktokenizer",
+                url: "https://tiktokenizer.vercel.app/",
+              },
+            ],
             summary:
               "文章をモデルが扱う単位（トークン）に分けるトークナイゼーションを学ぶ。同じ文章でも、言語によってトークンの数がどう違うかを確かめる。",
             timing: "いつでも",
@@ -4723,6 +5044,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-embedding",
+            links: [
+              {
+                label: "Google 機械学習集中講座「エンベディング」",
+                url: "https://developers.google.com/machine-learning/crash-course/embeddings?hl=ja",
+              },
+              {
+                label: "Sentence Transformers 公式ドキュメント",
+                url: "https://sbert.net/",
+              },
+            ],
             summary:
               "文章や画像をベクトルとして表す埋め込み表現を作ってみる。似た意味のものが近いベクトルになるかを確かめる。",
             timing: "いつでも",
@@ -4730,6 +5061,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-pre-post-training",
+            links: [
+              {
+                label: "State of GPT（Andrej Karpathy）",
+                url: "https://www.youtube.com/watch?v=bZQun8Y4L2A",
+              },
+              {
+                label:
+                  "Hugging Face LLM Course「Transformersの仕組みについて」",
+                url: "https://huggingface.co/learn/llm-course/ja/chapter1/4",
+              },
+            ],
             summary:
               "大量のデータで一般的な能力を学ぶ事前学習と、その後に用途に合わせて調整する事後学習の違いを学ぶ。モデルの能力がどの段階で身につくのかを調べる。",
             timing: "深層学習を試したら",
@@ -4737,6 +5079,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-image",
+            links: [
+              {
+                label: "Hugging Face Diffusion Models Course",
+                url: "https://huggingface.co/learn/diffusion-course/unit0/1",
+              },
+              {
+                label: "Diffusers 公式ドキュメント（日本語）",
+                url: "https://huggingface.co/docs/diffusers/ja/index",
+              },
+            ],
             summary:
               "文章から画像を作るモデルを動かしてみる。ノイズから少しずつ画像を作り出す仕組みを学ぶ。",
             timing: "いつでも",
@@ -4744,6 +5096,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-multimodal",
+            links: [
+              {
+                label: "Hugging Face「画像・テキストからテキストへ」",
+                url: "https://huggingface.co/docs/transformers/ja/tasks/image_text_to_text",
+              },
+            ],
             summary:
               "画像や音声と文章を一緒に扱うマルチモーダルモデルを動かしてみる。画像についての質問にどこまで答えられるかを確かめる。",
             timing: "いつでも",
@@ -4751,6 +5109,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-rag",
+            links: [
+              {
+                label: "Hugging Face Cookbook「Advanced RAG」",
+                url: "https://huggingface.co/learn/cookbook/advanced_rag",
+              },
+              {
+                label: "Prompt Engineering Guide「RAG」",
+                url: "https://www.promptingguide.ai/jp/techniques/rag",
+              },
+            ],
             summary:
               "手元の文書から関係する部分を探し、言語モデルに渡して答えさせる RAG を作ってみる。根拠のある答えを返させる工夫を知る。",
             timing: "大規模言語モデルを使ったら",
@@ -4758,6 +5126,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-finetune",
+            links: [
+              {
+                label: "Hugging Face PEFT「クイックツアー」",
+                url: "https://huggingface.co/docs/peft/ja/quicktour",
+              },
+              {
+                label:
+                  "LoRA: Low-Rank Adaptation of Large Language Models（論文）",
+                url: "https://arxiv.org/abs/2106.09685",
+              },
+            ],
             summary:
               "学習済みのモデルに、自分で用意したデータを追加で学習させてみる。少ないデータでも、目的に合った答え方に変えられることを確かめる。",
             timing: "大規模言語モデルを使ったら",
@@ -4765,6 +5144,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-preference",
+            links: [
+              {
+                label:
+                  "Illustrating Reinforcement Learning from Human Feedback（Hugging Face）",
+                url: "https://huggingface.co/blog/rlhf",
+              },
+              {
+                label: "Direct Preference Optimization（論文）",
+                url: "https://arxiv.org/abs/2305.18290",
+              },
+            ],
             summary:
               "人間の好みに沿う答えを返すようにモデルを調整する選好最適化（RLHF や DPO など）を学ぶ。何を好ましいとするかを誰が決めているのかを考える。",
             timing: "大規模言語モデルを使ったら",
@@ -4772,6 +5162,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-hf-transformers",
+            links: [
+              {
+                label: "Hugging Face Transformers 公式ドキュメント（日本語）",
+                url: "https://huggingface.co/docs/transformers/ja/index",
+              },
+              {
+                label: "Hugging Face「Model Cards」（日本語）",
+                url: "https://huggingface.co/docs/hub/ja/model-cards",
+              },
+            ],
             summary:
               "Hugging Face Transformers で、公開されている学習済みモデルを読み込んで動かしてみる。モデルカードから、学習データや制約を確かめる。",
             timing: "いつでも",
@@ -4779,6 +5179,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-agent",
+            links: [
+              {
+                label: "Building effective agents（Anthropic）",
+                url: "https://www.anthropic.com/research/building-effective-agents",
+              },
+              {
+                label: "Hugging Face Agents Course",
+                url: "https://huggingface.co/learn/agents-course/unit0/introduction",
+              },
+            ],
             summary:
               "言語モデルに道具を使わせ、調べものや作業を何段階も進めさせる仕組みを作ってみる。どこで失敗しやすいのかを確かめる。",
             timing: "大規模言語モデルを使ったら",
@@ -4796,6 +5206,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ai-split",
+            links: [
+              {
+                label: "Google 機械学習集中講座「データセットの分割」",
+                url: "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=ja",
+              },
+            ],
             summary:
               "データを学習用、検証用、テスト用に分け、それぞれの役割を学ぶ。テスト用のデータを何度も見て調整すると何が起きるかを考える。",
             timing: "機械学習を試したら",
@@ -4803,6 +5219,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-overfit",
+            links: [
+              {
+                label: "Google 機械学習集中講座「過学習」",
+                url: "https://developers.google.com/machine-learning/crash-course/overfitting?hl=ja",
+              },
+            ],
             summary:
               "学習データにだけ合いすぎる過学習と、新しいデータへの強さである汎化性能を学ぶ。学習データと検証データの性能の差を確かめる。",
             timing: "機械学習を試したら",
@@ -4810,6 +5232,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-regularization",
+            links: [
+              {
+                label: "Google 機械学習集中講座「L2 正則化」",
+                url: "https://developers.google.com/machine-learning/crash-course/overfitting/regularization?hl=ja",
+              },
+              {
+                label:
+                  "scikit-learn「Effect of model regularization on training and test error」",
+                url: "https://scikit-learn.org/stable/auto_examples/model_selection/plot_train_error_vs_test_error.html",
+              },
+            ],
             summary:
               "過学習を抑える正則化を試す。正則化の強さを変えると、学習データと検証データの性能がどう変わるかを確かめる。",
             timing: "機械学習を試したら",
@@ -4817,6 +5250,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-cv",
+            links: [
+              {
+                label: "scikit-learn「Cross-validation」",
+                url: "https://scikit-learn.org/stable/modules/cross_validation.html",
+              },
+            ],
             summary:
               "データを何通りかに分けて評価を繰り返す交差検証を行ってみる。一度だけ分けた場合と、評価のばらつきを比べる。",
             timing: "機械学習を試したら",
@@ -4824,6 +5263,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-metrics",
+            links: [
+              {
+                label: "Google 機械学習集中講座「分類: 精度、再現率、適合率」",
+                url: "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=ja",
+              },
+              {
+                label: "scikit-learn「Metrics and scoring」",
+                url: "https://scikit-learn.org/stable/modules/model_evaluation.html",
+              },
+            ],
             summary:
               "正解率、適合率、再現率、F 値などの評価指標を学ぶ。データの偏りがあるとき、正解率だけでは何が見えなくなるかを確かめる。",
             timing: "機械学習を試したら",
@@ -4831,6 +5280,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-baseline",
+            links: [
+              {
+                label: "Rules of Machine Learning（Google）",
+                url: "https://developers.google.com/machine-learning/guides/rules-of-ml?hl=ja",
+              },
+              {
+                label: "scikit-learn「Dummy estimators」",
+                url: "https://scikit-learn.org/stable/modules/model_evaluation.html#dummy-estimators",
+              },
+            ],
             summary:
               "新しいモデルを、機械学習を使わない方法や単純なモデルと比べてみる。差がどれだけあれば導入する価値があるかを考える。",
             timing: "機械学習を試したら",
@@ -4838,6 +5297,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-leak",
+            links: [
+              {
+                label: "Kaggle Learn「Data Leakage」",
+                url: "https://www.kaggle.com/code/alexisbcook/data-leakage",
+              },
+              {
+                label: "scikit-learn「Time Series Split」",
+                url: "https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split",
+              },
+            ],
             summary:
               "予測の時点では使えないはずの情報が学習や評価に混ざるデータリークを学ぶ。時系列のデータで、分け方によって評価がどう変わるかを確かめる。",
             timing: "機械学習を試したら",
@@ -4845,6 +5314,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-benchmark",
+            links: [
+              {
+                label: "Holistic Evaluation of Language Models（HELM）",
+                url: "https://crfm.stanford.edu/helm/",
+              },
+              {
+                label: "LLM Evaluation Guidebook（Hugging Face）",
+                url: "https://huggingface.co/spaces/OpenEvals/evaluation-guidebook",
+              },
+            ],
             summary:
               "公開されているベンチマークで、何をどう測っているのかを読んでみる。学習データとの重複や、実際の利用環境との違いを考える。",
             timing: "いつでも",
@@ -4862,6 +5341,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ai-quantization",
+            links: [
+              {
+                label: "Hugging Face「量子化」",
+                url: "https://huggingface.co/docs/transformers/ja/quantization/overview",
+              },
+              {
+                label: "A Visual Guide to Quantization（Maarten Grootendorst）",
+                url: "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization",
+              },
+            ],
             summary:
               "モデルのパラメータを少ないビット数で表す量子化を試す。メモリの量と、課題での性能がどう変わるかを比べる。",
             timing: "モデルを動かしたら",
@@ -4869,6 +5358,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-distillation",
+            links: [
+              {
+                label: "Distilling the Knowledge in a Neural Network（論文）",
+                url: "https://arxiv.org/abs/1503.02531",
+              },
+              {
+                label: "PyTorch「Knowledge Distillation Tutorial」",
+                url: "https://docs.pytorch.org/tutorials/beginner/knowledge_distillation_tutorial.html",
+              },
+            ],
             summary:
               "大きなモデルの出力を手本に小さなモデルを学習させる知識蒸留を学ぶ。小さくしたモデルで、何が保たれ何が失われるかを確かめる。",
             timing: "モデルを動かしたら",
@@ -4876,6 +5375,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-pruning",
+            links: [
+              {
+                label: "PyTorch「Pruning Tutorial」",
+                url: "https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html",
+              },
+              {
+                label: "The Lottery Ticket Hypothesis（論文）",
+                url: "https://arxiv.org/abs/1803.03635",
+              },
+            ],
             summary:
               "影響の小さいパラメータやつながりを取り除くプルーニングを試す。どこまで削ると性能が落ちるかを確かめる。",
             timing: "モデルを動かしたら",
@@ -4883,6 +5392,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-batching",
+            links: [
+              {
+                label:
+                  "How continuous batching enables 23x throughput in LLM inference（Anyscale）",
+                url: "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+              },
+            ],
             summary:
               "複数のリクエストをまとめて処理するバッチ処理を試す。処理できる量と、一件あたりの待ち時間がどう変わるかを比べる。",
             timing: "モデルを動かしたら",
@@ -4890,6 +5406,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-kv-cache",
+            links: [
+              {
+                label: "Hugging Face「キャッシュ戦略」",
+                url: "https://huggingface.co/docs/transformers/ja/kv_cache",
+              },
+            ],
             summary:
               "言語モデルの推論で、すでに計算した結果を再利用する KV Cache の仕組みを学ぶ。長い文章を扱うときのメモリの使い方を考える。",
             timing: "モデルを動かしたら",
@@ -4897,6 +5419,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-onnx",
+            links: [
+              {
+                label: "ONNX Runtime 公式ドキュメント「Get Started」",
+                url: "https://onnxruntime.ai/docs/get-started/",
+              },
+              {
+                label: "PyTorch「Export a PyTorch model to ONNX」",
+                url: "https://docs.pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html",
+              },
+            ],
             summary:
               "学習したモデルを ONNX 形式に変換し、ONNX Runtime で動かしてみる。学習したフレームワークと別の環境で動かせることを確かめる。",
             timing: "モデルを動かしたら",
@@ -4904,6 +5436,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-vllm",
+            links: [
+              {
+                label: "vLLM 公式ドキュメント「Quickstart」",
+                url: "https://docs.vllm.ai/en/latest/getting_started/quickstart/",
+              },
+              {
+                label:
+                  "Efficient Memory Management for LLM Serving with PagedAttention（論文）",
+                url: "https://arxiv.org/abs/2309.06180",
+              },
+            ],
             summary:
               "vLLM で、言語モデルを複数のリクエストに同時に応答させてみる。処理できる量や応答の速さを測る。",
             timing: "モデルを動かしたら",
@@ -4914,6 +5457,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-ai-safety",
+        links: [
+          {
+            label: "AI事業者ガイドライン（総務省・経済産業省）",
+            url: "https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html",
+          },
+          {
+            label: "NIST AI Risk Management Framework",
+            url: "https://www.nist.gov/itl/ai-risk-management-framework",
+          },
+        ],
         summary:
           "AI の判断に含まれる偏りや、誤った答え、悪用のされ方を知る。作る側が何に気をつけるべきかを考える。",
         timing: "いつでも",
@@ -4929,6 +5482,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ai-experiment-tracking",
+            links: [
+              {
+                label: "MLflow Tracking",
+                url: "https://mlflow.org/docs/latest/ml/tracking/",
+              },
+              {
+                label: "Weights & Biases「Experiments overview」",
+                url: "https://docs.coreweave.com/products/wandb/track",
+              },
+            ],
             summary:
               "学習の条件、パラメータ、評価結果を記録して、複数の実験を比べられるようにする。",
             timing: "モデルを学習させたら",
@@ -4936,6 +5499,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-data-model-versioning",
+            links: [
+              {
+                label: "DVC 公式ドキュメント「Get Started」",
+                url: "https://doc.dvc.org/start",
+              },
+              {
+                label: "MLflow Model Registry",
+                url: "https://mlflow.org/docs/latest/ml/model-registry/",
+              },
+            ],
             summary:
               "学習に使ったデータとできたモデルに版をつけて管理する。どのデータからどのモデルができたかをたどれるようにする。",
             timing: "モデルを学習させたら",
@@ -4943,6 +5516,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-reproducibility",
+            links: [
+              {
+                label: "PyTorch「Reproducibility」",
+                url: "https://docs.pytorch.org/docs/stable/notes/randomness.html",
+              },
+            ],
             summary:
               "乱数の種や実行環境を固定し、同じ学習を繰り返して同じ結果になるかを確かめる。",
             timing: "モデルを学習させたら",
@@ -4950,6 +5529,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-serving",
+            links: [
+              {
+                label: "Rules of Machine Learning（Google）",
+                url: "https://developers.google.com/machine-learning/guides/rules-of-ml?hl=ja",
+              },
+            ],
             summary:
               "学習したモデルを API として公開し、ほかのプログラムから使えるようにする。学習時と同じ前処理が使われているかを確かめる。",
             timing: "モデルを公開したら",
@@ -4957,6 +5542,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-model-monitoring",
+            links: [
+              {
+                label:
+                  "Google Cloud「MLOps: 機械学習における継続的デリバリーと自動化のパイプライン」",
+                url: "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning?hl=ja",
+              },
+              {
+                label: "Evidently AI「ML in production」ガイド",
+                url: "https://www.evidentlyai.com/ml-in-production/model-monitoring",
+              },
+            ],
             summary:
               "公開したモデルの予測の品質を、サーバーの稼働とは別に見張る方法を考える。正解が後から分かる場合と分からない場合で、何を測るかを考える。",
             timing: "モデルを公開したら",
@@ -4964,6 +5560,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-drift",
+            links: [
+              {
+                label: "Evidently AI「What is data drift」",
+                url: "https://www.evidentlyai.com/ml-in-production/data-drift",
+              },
+              {
+                label: "Evidently AI「What is concept drift」",
+                url: "https://www.evidentlyai.com/ml-in-production/concept-drift",
+              },
+            ],
             summary:
               "入力データの分布が変わるデータドリフトと、入力と出力の関係そのものが変わるコンセプトドリフトの違いを学ぶ。それぞれに気づく方法を考える。",
             timing: "モデルを公開したら",
@@ -4971,6 +5577,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ai-mlflow",
+            links: [
+              {
+                label: "MLflow 公式ドキュメント「Getting Started」",
+                url: "https://mlflow.org/docs/latest/ml/getting-started/",
+              },
+            ],
             summary: "MLflow で、実験の記録やモデルの管理を試してみる。",
             timing: "モデルを学習させたら",
             title: "MLflow",
