@@ -1059,7 +1059,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should open ゲーム・グラフィックス over its language, engine, graphics, design, networking and asset lessons and XR, when the track is listed", () => {
+  it("should open ゲーム・グラフィックス over its language, engine, graphics, design, networking and asset lessons, XR and eight lessons on designing play, when the track is listed", () => {
     expect({
       fields: below("tm-game").map(labelOf),
       sizes: below("tm-game").map((id) => below(id).length),
@@ -1073,8 +1073,16 @@ describe("the roadmap content", () => {
         "リアルタイム通信 dialog",
         "アセット制作 dialog",
         "XR（VR・AR・MR） progress",
+        "選択肢を増やすことと、選ぶ意味を増やすことは異なる dialog",
+        "勝率を揃えることと、遊びを成立させることは異なる dialog",
+        "世界を自動生成することと、世界を表現することは異なる dialog",
+        "平均FPSでは、遊びの滑らかさは分からない dialog",
+        "通信の遅延を減らすことと、公平に遊べることは異なる dialog",
+        "ゲームを作る道具も、ゲームの一部である dialog",
+        "難しいゲームと、遊べないゲームは異なる dialog",
+        "運営を終えることと、作品を終わらせることは異なる dialog",
       ],
-      sizes: [3, 8, 7, 5, 6, 3, 4, 0],
+      sizes: [3, 8, 7, 5, 6, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     });
   });
 

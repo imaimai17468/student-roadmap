@@ -3997,6 +3997,166 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "ゲームエンジンに慣れたら",
         title: "XR（VR・AR・MR）",
       },
+      {
+        id: "tm-ga-meaningful-choice",
+        lines: TECH_LESSON_LINES["tm-ga-meaningful-choice"],
+        links: [
+          {
+            label:
+              "桜井政博, B: ゲーム性2（まとめ動画） #07〜#15（2024-11-08、リスクとリターンの定義、報酬、対戦の複雑さ、リトライ等に関する本人の解説）",
+            url: "https://www.youtube.com/watch?v=bFS5BHu1n5A",
+          },
+          {
+            label:
+              "桜井政博, カービィのエアライダー：一問一答！（2026-03-13掲載「遊び方の正解をひとつにしない」、2026-03-17掲載「走りの個性を増やすために」。前者は地形と駆け引き、後者は選択するキャラクターの特性と理解しやすさについて）",
+            url: "https://www.nintendo.com/jp/games/switch2/aaaba/director/index.html",
+          },
+        ],
+        summary:
+          "プレイヤーに与える選択肢の数が増えることと、何を選ぶのかについて考える余地が増えることは異なり、何を感じ、何を考え、どんな理由で次の行動を選ぶのかという関係を作ることにゲームデザインの専門性があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "選択肢を増やすことと、選ぶ意味を増やすことは異なる",
+      },
+      {
+        id: "tm-ga-balance",
+        lines: TECH_LESSON_LINES["tm-ga-balance"],
+        links: [
+          {
+            label:
+              "Kevin “Captain Gameplay” Huang, Riot Games: /dev: Mel Midscope（2026-10-20、勝率・選択率・禁止率と対戦相手の不満、複数の調整案が成立しなかった理由、キャラクターの能力と体験の見直し。Patch 26.22に向けた開発者の報告）",
+            url: "https://www.leagueoflegends.com/en-us/news/dev/dev-mel-midscope/",
+          },
+        ],
+        summary:
+          "勝率がほぼ揃ったことでバランスの問題がすべて解決したとは限らず、異なる選択をする人同士にどんな関係や経験が生まれるのかも設計の対象であり、負けたときに何を理解し次に何を試したいと思えるのかも遊びが続くための重要な性質であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "勝率を揃えることと、遊びを成立させることは異なる",
+      },
+      {
+        id: "tm-ga-procedural",
+        lines: TECH_LESSON_LINES["tm-ga-procedural"],
+        links: [
+          {
+            label:
+              "Brian Bucklew, Jason Grinblat, Tapping into the potential of procedural generation in Caves of Qud（2022-03-10、本人たちへのインタビュー。手作りの場所と自動生成の組み合わせ、文化・歴史・世界の表現についての原典）",
+            url: "https://www.gamedeveloper.com/design/tapping-into-the-potential-of-procedural-generation-in-caves-of-qud",
+          },
+          {
+            label:
+              "Freehold Games, Systems-driven design in Caves of Qud（2025-06-18、Unity公式の開発者紹介。2:57以降、手続き型生成と物語。公開されている概要・構成を補足資料として参照）",
+            url: "https://www.youtube.com/watch?v=94oEb0ab_MU",
+          },
+          {
+            label:
+              "Brian Bucklew, RPG Site: Interview on Caves of Qud's Development（2026-04-26、本人インタビュー、既存の形式に収まらない体験を作ることと、長期にわたる開発経験）",
+            url: "https://www.rpgsite.net/interview/20000-brian-bucklew-caves-of-qud-interview-expansions-switch-port-unity-controller-support-coffee",
+          },
+        ],
+        summary:
+          "手続き型生成で作られたものの量と、その世界を体験して得られる価値は別であり、生成されるものが何で、どんな関係を持ち、何を人間が意図して残すのかを設計することにも創造性があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "世界を自動生成することと、世界を表現することは異なる",
+      },
+      {
+        id: "tm-ga-frame-timing",
+        lines: TECH_LESSON_LINES["tm-ga-frame-timing"],
+        links: [
+          {
+            label:
+              "Kenzo ter Elst, Daniele Vettorel, Allan Bentham, Mihnea Balta, Game engines and shader stuttering: Unreal Engine's solution to the problem（2025-02-04、PSO、事前準備、組み合わせの増大、ドライバーキャッシュ、初回の問題、当時の未対応ケースと読み込み時間・メモリとのトレードオフ。特定のエンジンがあらゆる処理落ちを解決したと解釈しない）",
+            url: "https://www.unrealengine.com/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem",
+          },
+          {
+            label:
+              "Godot Engine, Reducing stutter from shader (pipeline) compilations（原理と別のエンジンにおける対策を補足する公式資料、latest版であることに留意）",
+            url: "https://docs.godotengine.org/en/latest/tutorials/performance/pipeline_compilations.html",
+          },
+        ],
+        summary:
+          "平均FPSが高いことと違和感なく操作できることは必ずしも一致せず、いつ、どの程度描画が遅れるのかも重要であり、どの時間にどの仕事を割り当てるのかを理解することにも性能の専門性があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "平均FPSでは、遊びの滑らかさは分からない",
+      },
+      {
+        id: "tm-ga-netcode-fairness",
+        lines: TECH_LESSON_LINES["tm-ga-netcode-fairness"],
+        links: [
+          {
+            label:
+              "Tony “Riot Pond3r” Cannon, How 2XKO Handles Online Play（2025-10-16、オンラインを前提にした開発・プレイテスト、サーバーによる時間の調整、入力遅延、Fair Play Mode、対戦結果の検証。当時の実験的機能・製品固有の設計と一般的な原理を区別する）",
+            url: "https://2xko.riotgames.com/en-us/news/dev/how-2xko-handles-online-play/",
+          },
+          {
+            label:
+              "Rseding, Factorio: Friday Facts #415 – Fix, Improve, Optimize（2024-06-14、決定論的なシミュレーションにおける並行処理と再現性の問題を補足する別製品の実装事例）",
+            url: "https://www.factorio.com/blog/post/fff-415",
+          },
+        ],
+        summary:
+          "通信の遅延を小さくするだけでは、すべてのプレイヤーが同じ条件で遊べることは実現できず、どの操作をいつ成立させ、どんな食い違いを許し、誰にどの負担を求めるのかというネットワークの設計がゲームの規則の一部になることがあると、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "通信の遅延を減らすことと、公平に遊べることは異なる",
+      },
+      {
+        id: "tm-ga-dev-tools",
+        lines: TECH_LESSON_LINES["tm-ga-dev-tools"],
+        links: [
+          {
+            label:
+              "Carter Anderson, Bevy's Sixth Birthday（2026-08-10、特にBSN、Bevy UI、Jackdaw、Bevy Metrics。エンジンの実行基盤とシーンの記述・編集環境の関係、当時の開発中の機能）",
+            url: "https://bevy.org/news/bevys-sixth-birthday/",
+          },
+          {
+            label:
+              "Unity開発チーム, Skipping domain reload: faster iteration using the MethodReload feature（2026-10-22、実験的パッケージ、メソッド本体を差し替える設計、変更可能な範囲、開発中と製品の実行の違い、既存のHot Reload手段との比較）",
+            url: "https://unity.com/blog/skipping-domain-reload-faster-iteration-using-the-methodreload-feature",
+          },
+          {
+            label:
+              "Matt Edmondson, Tools That Share the Runtime（2025-12-04、実務・個人開発の経験に基づく、制作ツールとランタイムの型や描画基盤の共有、制作速度と保守のトレードオフに関する補足）",
+            url: "https://matthewedmondson.com/blog/tools-that-share-the-runtime/",
+          },
+        ],
+        summary:
+          "地形の編集やキャラクターの性能の調整に使う制作の道具は、最終的な画面には存在しないかもしれないが、作る人がどれだけ仮説を試し、発見を作品へ反映できるのかに関わり、良いゲームが生まれる制作環境を整えることにもエンジニアリングの価値があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "ゲームを作る道具も、ゲームの一部である",
+      },
+      {
+        id: "tm-ga-accessibility",
+        lines: TECH_LESSON_LINES["tm-ga-accessibility"],
+        links: [
+          {
+            label:
+              "桜井政博, カービィのエアライダー：一問一答！（2026-03-24掲載「『遊べない』理由をなるべく減らすために」。画面酔い対策の企画・実際に影響を受ける人を含めた検証と、ゲームの魅力との両立）",
+            url: "https://www.nintendo.com/jp/games/switch2/aaaba/director/index.html",
+          },
+          {
+            label:
+              "Philip Crabtree, How Promise Mascot Agency is Being Built with Accessibility in Mind（2025-03-20、Xbox Wireの本人インタビュー。操作の代替、時間制限、Adaptive Controller、ゲーム全体での利用を考慮。特定の対応によってすべての人が遊べると一般化しない）",
+            url: "https://news.xbox.com/en-us/2025/03/20/how-promise-mascot-agency-built-with-accessibility/",
+          },
+        ],
+        summary:
+          "作品として意図した困難と、楽しむための操作や情報を利用できないことは必ずしも同じではなく、アクセシビリティを考えるうえでも、ゲームを簡単にするか難しくするかの二択ではなく、プレイヤーにどんな困難に向き合ってほしいのかを理解することが重要であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "難しいゲームと、遊べないゲームは異なる",
+      },
+      {
+        id: "tm-ga-end-of-service",
+        lines: TECH_LESSON_LINES["tm-ga-end-of-service"],
+        links: [
+          {
+            label:
+              "Seph Newman, Offlining a Live Game With .NET Native AOT（2026-02-26、Towerborneのバックエンド責任者本人による移行記録。サーバーに存在したゲームルール、既存コード・テストの再利用、.NET Native AOT、端末内の保存、複数プラットフォームへの対応、運営終了後の遊びに関する考え。個別の移行方法があらゆる作品に適用可能とはしない）",
+            url: "https://sephnewman.substack.com/p/offlining-a-live-game-with-net-native",
+          },
+        ],
+        summary:
+          "オンラインのゲームの運営終了は、事業や組織の都合で起きることがあり、作品の価値がなくなったことを必ずしも意味せず、運営を終えた後に何が残り、作品を長く楽しめる可能性をどう作れるのかを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "運営を終えることと、作品を終わらせることは異なる",
+      },
     ],
   },
   {
