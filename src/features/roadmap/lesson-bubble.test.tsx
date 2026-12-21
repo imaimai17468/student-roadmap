@@ -49,6 +49,59 @@ describe(LessonBubble, () => {
     ]).toStrictEqual(["一つ目", "typing", ["一", "つ", "目"], null]);
   });
 
+  it("should type a sentence set apart a character at a time, marked as a statement, when the bubble is a statement", () => {
+    const { container } = render(
+      <LessonBubble
+        bubble={{ kind: "statement", text: "急がない" }}
+        onPieceShown={noop}
+        reveal="typing"
+      />
+    );
+
+    expect([
+      container.querySelector(".sr-only")?.textContent,
+      container.querySelector<HTMLElement>("[data-lesson-copy]")?.dataset
+        .lessonCopy,
+      container.querySelectorAll("[data-lesson-piece]").length,
+      container.querySelector("[data-lesson-source]"),
+    ]).toStrictEqual(["急がない", "statement", 4, null]);
+  });
+
+  it("should type a quotation in 「」 with 」 after its last character, speak it in 「」, and show who it is from whole, readable by assistive technology, when the bubble is a quote", () => {
+    const { container } = render(
+      <LessonBubble
+        bubble={{ kind: "quote", source: "ある設計者", text: "引く" }}
+        onPieceShown={noop}
+        reveal="typing"
+      />
+    );
+    const source = container.querySelector("[data-lesson-source]");
+
+    expect([
+      container.querySelector(".sr-only")?.textContent,
+      container.querySelector<HTMLElement>("[data-lesson-copy]")?.textContent,
+      Array.from(
+        container.querySelectorAll<HTMLElement>("[data-lesson-piece]"),
+        (piece) => [
+          piece.textContent,
+          piece.style.getPropertyValue("--piece-order"),
+        ]
+      ),
+      source?.textContent,
+      source?.closest("[aria-hidden]"),
+    ]).toStrictEqual([
+      "「引く」",
+      "「引く」",
+      [
+        ["引", "0"],
+        ["く", "1"],
+        ["」", "2"],
+      ],
+      "ある設計者",
+      null,
+    ]);
+  });
+
   it("should give assistive technology the whole list and show each item on a list line of its own, in order, when the bubble is a list", () => {
     const { container } = render(
       <LessonBubble

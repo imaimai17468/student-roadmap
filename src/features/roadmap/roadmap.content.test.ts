@@ -338,6 +338,22 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should name who every quotation in a lesson is from when the dialog items are listed", () => {
+    expect(
+      NODES.flatMap((node) => {
+        if (node.mode.kind !== "dialog") {
+          return [];
+        }
+        return node.mode.lines
+          .map(classifyLine)
+          .filter(
+            (bubble) =>
+              bubble.kind === "quote" && String.isEmpty(bubble.source.trim())
+          );
+      })
+    ).toStrictEqual([]);
+  });
+
   it("should give every link an absolute https URL and a label to read when the nodes are listed", () => {
     const links = NODES.flatMap((node) => node.links ?? []);
     expect([
@@ -431,13 +447,13 @@ describe("the roadmap content", () => {
         }
         const texts = node.mode.lines.map((line) => {
           const bubble = classifyLine(line);
-          if (bubble.kind === "paragraph") {
-            return bubble.text;
-          }
           if (bubble.kind === "mermaid") {
             return bubble.source;
           }
-          return bubble.items.join("\n");
+          if (bubble.kind === "list") {
+            return bubble.items.join("\n");
+          }
+          return bubble.text;
         });
         return texts.filter((text, index) => texts.indexOf(text) !== index);
       })

@@ -4,6 +4,8 @@ import type {
   LessonLine,
   LessonLines,
   LessonList,
+  LessonQuote,
+  LessonStatement,
 } from "./graph.ts";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
@@ -73,10 +75,14 @@ export const sayPrevious = (position: LessonPosition): LessonPosition => {
 export const hasSaidBefore = (position: LessonPosition): boolean =>
   Array.isReadonlyArrayNonEmpty(Array.initNonEmpty(position.said));
 
-/** A bubble of words: one paragraph of text, or a list of items. */
-export type TextBubble =
+/** A bubble of words that types in a character at a time: a paragraph, a sentence set apart, or a quotation. */
+export type RunningBubble =
   | { readonly kind: "paragraph"; readonly text: string }
-  | LessonList;
+  | LessonStatement
+  | LessonQuote;
+
+/** A bubble of words: running text, or a list of items. */
+export type TextBubble = RunningBubble | LessonList;
 
 /** A bubble as it is drawn: words, or a diagram. */
 export type BubbleContent = TextBubble | LessonDiagram;
@@ -157,13 +163,14 @@ const markLast = (
 };
 
 /**
- * Split a bubble into the pieces it types in by. A paragraph types in a
- * character at a time. A list types in an item at a time, each item whole,
- * after the time the items before it would take to type character by
- * character, so a list is read at the pace a paragraph is.
+ * Split a bubble into the pieces it types in by. Running text, a sentence set
+ * apart and a quotation included, types in a character at a time. A list
+ * types in an item at a time, each item whole, after the time the items
+ * before it would take to type character by character, so a list is read at
+ * the pace a paragraph is.
  */
 export const splitIntoPieces = (bubble: TextBubble): readonly TypedPiece[] => {
-  if (bubble.kind === "paragraph") {
+  if (bubble.kind !== "list") {
     return markLast(
       splitCharacters(bubble.text).map((text, order) => ({ order, text }))
     );

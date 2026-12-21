@@ -927,6 +927,66 @@ html:has([data-map-canvas]) {
 }
 
 /*
+ * A sentence the owner set apart stands alone in the middle of the card,
+ * a step larger and heavier than a paragraph with its lines balanced, so the
+ * change in rhythm marks it as a sentence to remember. Read whole, it keeps the
+ * body size and only takes the heavier weight.
+ */
+[data-lesson-line-scroller]:has([data-lesson-copy="statement"]) {
+  display: grid;
+  place-items: center;
+}
+
+[data-lesson-line] [data-lesson-copy="statement"] {
+  display: block;
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+[data-lesson-whole] [data-lesson-copy="statement"] {
+  font-weight: 700;
+}
+
+/*
+ * A quotation is set inside 「」 in the muted ink, which tells the reader the
+ * words are someone else's as Japanese text marks a quotation, and who it is
+ * from follows under it, smaller and muted, after a dash. On the card the
+ * brackets are pieces of the typed copy, so 」 comes in after the last
+ * character; read whole, they are drawn around the words.
+ */
+[data-lesson-line] [data-lesson-copy="quote"] {
+  display: block;
+}
+
+[data-lesson-quote-mark],
+[data-lesson-whole] [data-lesson-copy="quote"] > p:first-child::before,
+[data-lesson-whole] [data-lesson-copy="quote"] > p:first-child::after {
+  color: var(--muted-foreground);
+}
+
+[data-lesson-whole] [data-lesson-copy="quote"] > p:first-child::before {
+  content: "「";
+}
+
+[data-lesson-whole] [data-lesson-copy="quote"] > p:first-child::after {
+  content: "」";
+}
+
+[data-lesson-source] {
+  margin-block-start: 0.5em;
+  color: var(--muted-foreground);
+  font-size: 0.75em;
+  font-weight: 400;
+}
+
+[data-lesson-source]::before {
+  content: "\2014\2002";
+}
+
+/*
  * Read whole, the lesson is set as running text rather than as slides: at
  * body size with open leading, at most 40 characters to a line, and a step of
  * space between lines. A bar in the strong colour beside the line the reader

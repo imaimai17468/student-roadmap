@@ -141,6 +141,13 @@ describe(splitIntoPieces, () => {
     ]);
   });
 
+  it("should type a character at a time when the bubble is a sentence set apart or a quotation", () => {
+    expect([
+      splitIntoPieces({ kind: "statement", text: "急ぐ" }).length,
+      splitIntoPieces({ kind: "quote", source: "誰か", text: "引く" }).length,
+    ]).toStrictEqual([2, 2]);
+  });
+
   it("should type nothing when the paragraph is empty", () => {
     expect(splitIntoPieces({ kind: "paragraph", text: "" })).toStrictEqual([]);
   });
