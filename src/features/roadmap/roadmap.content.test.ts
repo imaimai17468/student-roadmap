@@ -757,7 +757,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should open セキュリティ over its basics, risk, Web, crypto, assessment and supply-chain lessons, with 認証・認可 from the backend and インシデント対応 and クラウドセキュリティ from インフラ・クラウド, when the track is listed", () => {
+  it("should open セキュリティ over its basics, risk, Web, crypto, assessment and supply-chain lessons, with 認証・認可 from the backend and インシデント対応 and クラウドセキュリティ from インフラ・クラウド, and seven lessons on designing for people and evidence, when the track is listed", () => {
     expect({
       fields: below("tm-security").map(labelOf),
       sizes: below("tm-security").map((id) => below(id).length),
@@ -774,8 +774,15 @@ describe("the roadmap content", () => {
         "デジタルフォレンジック progress",
         "インシデント対応 progress",
         "クラウドセキュリティ dialog",
+        "利用者の安全を、利用者の努力に委ねない dialog",
+        "脆弱性を修正することと、脆弱性の種類をなくすことは異なる dialog",
+        "人間は、常に正しい判断ができるわけではない dialog",
+        "暗号化によって、誰を信頼しなくて済むのか？ dialog",
+        "修正を公開しただけでは、利用者は守られない dialog",
+        "脆弱性を見つけることが容易になった先に dialog",
+        "アラートが鳴らないことと、攻撃がないことは異なる dialog",
       ],
-      sizes: [0, 2, 5, 0, 4, 4, 0, 4, 0, 0, 8],
+      sizes: [0, 2, 5, 0, 4, 4, 0, 4, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0],
     });
   });
 
