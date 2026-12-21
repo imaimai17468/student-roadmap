@@ -3519,6 +3519,146 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
         ],
       },
+      {
+        id: "tm-mo-why-share-code",
+        lines: TECH_LESSON_LINES["tm-mo-why-share-code"],
+        links: [
+          {
+            label:
+              "Mustafa Ali, Five Years of React Native at Shopify（2025-01-13、React Nativeの成果、開発速度、プラットフォームの専門性について）",
+            url: "https://shopify.engineering/five-years-of-react-native-at-shopify",
+          },
+          {
+            label:
+              "Mustafa Ali, Back to Native（2026-09-10、コーディングエージェントによる費用構造の変化と、技術選定の再評価）",
+            url: "https://shopify.engineering/back-to-native",
+          },
+          {
+            label:
+              "Max Da Silva, Jason Kim, Quique Fagoaga, Shop App Migration（2026-09-10、既存製品の移行、比較と検証、プラットフォームごとの実装。12週間は当該プロジェクトの実績であり、一般的な期間ではない）",
+            url: "https://shopify.engineering/shop-app-migration",
+          },
+        ],
+        summary:
+          "iOSとAndroidでコードを共通化する価値はそれぞれの実装を維持する費用にも左右され、共通化で何を維持しやすくしたかったのか、何を諦めていたのか、その前提が今も成り立つのかを理解することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "共通化する理由は、時代によって変わる",
+      },
+      {
+        id: "tm-mo-async-concurrency",
+        lines: TECH_LESSON_LINES["tm-mo-async-concurrency"],
+        links: [
+          {
+            label:
+              "Swift.org, Swift 6.2 Released（2025-09-15、Main Actorへのデフォルト隔離の選択、nonisolated asyncの実行コンテキストに関する新しい設定、@concurrent）",
+            url: "https://www.swift.org/blog/swift-6.2-released/",
+          },
+          {
+            label:
+              "Apple WWDC25, Embracing Swift concurrency（2025年、UIと非同期処理、必要な箇所に並行性を導入する考え方）",
+            url: "https://developer.apple.com/videos/play/wwdc2025/268/",
+          },
+        ],
+        summary:
+          "通信を待つこと、画像を展開すること、画面を更新することはそれぞれ性質が異なり、まとめて非同期処理と呼ぶと何が操作を妨げているのか分からなくなることがあると、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "非同期にすることと、並行して実行することは異なる",
+      },
+      {
+        id: "tm-mo-critical-path",
+        lines: TECH_LESSON_LINES["tm-mo-critical-path"],
+        links: [
+          {
+            label:
+              "Jimmy Cleary, Hyun Jun Jin, Andreas Gampe, Minjang Kim, Shane Nay, Accelerating our Android apps with Baseline Profiles（2025-10-01、ARTの実行時の費用、利用経路ごとの実測、Baseline Profilesの生成と調整。Metaの測定結果を他のアプリにそのまま適用しない）",
+            url: "https://engineering.fb.com/2025/10/01/android/accelerating-our-android-apps-with-baseline-profiles/",
+          },
+          {
+            label:
+              "Android Developers, Measuring app performance（計測の観点を補う公式資料）",
+            url: "https://developer.android.com/topic/performance/measuring-performance",
+          },
+        ],
+        summary:
+          "ある処理が速くなっても使い心地が同じだけ良くなるとは限らず、利用者が通る経路のどこで待つ必要があるのかを理解して、必要な仕事を必要なときに適切な費用で行えるようにすることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "利用者が通る経路を、速くする",
+      },
+      {
+        id: "tm-mo-local-data",
+        lines: TECH_LESSON_LINES["tm-mo-local-data"],
+        links: [
+          {
+            label:
+              "Martin Kleppmann, Increasing Users' Data Agency: from BlueSky's AT Protocol to the Local-First Software Movement（2026-06-15、本人インタビュー。データの主体性、サービスへの依存、端末を中心にしたデータ管理と共同作業）",
+            url: "https://www.infoq.com/podcasts/increasing-users-data-agency/",
+          },
+          {
+            label:
+              "Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, Mark McGranaghan, Local-first software（2019年、原典。利用の自由、長期的な保存、オフラインと協働、CRDTの可能性と課題）",
+            url: "https://www.inkandswitch.com/essay/local-first/",
+          },
+        ],
+        summary:
+          "端末にデータがあることと、利用者がそのデータを自由に利用できることは必ずしも同じではなく、その仕組みで利用者が何を自由にでき、何を自分で引き受けることになるのかを理解することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "端末にデータがあることと、利用者がデータを持つことは異なる",
+      },
+      {
+        id: "tm-mo-native-behavior",
+        lines: TECH_LESSON_LINES["tm-mo-native-behavior"],
+        links: [
+          {
+            label:
+              "Paulo Andrade, Using SwiftUI to Build a Mac-assed App in 2026（2026-05-06、選択・フォーカス・コンテキストメニュー、ドラッグ＆ドロップ、キーボード操作などの具体的な移植経験。各APIについての評価は記事執筆時点のもの）",
+            url: "https://pfandrade.me/blog/mac-assed-swiftui-app/",
+          },
+          {
+            label:
+              "John Gruber, SwiftUI-Only Makes It Easy to Develop Bad Apps（2026-06-07、従来の操作上の保証と、macOS 26のJournalで本人が経験したUndoの問題。個別事例からSwiftUIのすべての実装について結論を出さない）",
+            url: "https://daringfireball.net/2026/06/swiftui_only_makes_it_easy_to_develop_bad_apps",
+          },
+        ],
+        summary:
+          "OSの部品で見た目を揃えても、利用者が期待する操作ができるとは限らず、外観に加えて状態や操作の意味をプラットフォームと揃えることもアプリケーションの品質を支えることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "ネイティブの見た目と、ネイティブの振る舞いは異なる",
+      },
+      {
+        id: "tm-mo-ffi-boundaries",
+        lines: TECH_LESSON_LINES["tm-mo-ffi-boundaries"],
+        links: [
+          {
+            label:
+              "Mitchell Hashimoto, We Rewrote the Ghostty GTK Application（2025-08-14、Ghosttyの共通コアとプラットフォーム実装、GObjectの寿命管理・変更通知への統合、ValgrindによるFFI境界の検証）",
+            url: "https://mitchellh.com/writing/ghostty-gtk-rewrite",
+          },
+        ],
+        summary:
+          "FFIなどでOSの機能を呼び出せるようになっても、呼び出した先の仕組みが期待する規則まで理解できているとは限らず、境界の両側の規則を理解し、寿命と責務を整合させることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "OSの機能を呼び出せることと、その仕組みに参加できることは異なる",
+      },
+      {
+        id: "tm-mo-less-rendering",
+        lines: TECH_LESSON_LINES["tm-mo-less-rendering"],
+        links: [
+          {
+            label:
+              "Nathan Sobo, Zed 1.0（2026-04-29、Atom・Electronの経験を踏まえた独自のUI基盤への投資と、複数OSのエディタ機能を実現するための長期的な開発）",
+            url: "https://zed.dev/blog/zed-1-0",
+          },
+          {
+            label:
+              "Anthony Eid, This Month in GPUI: November 2026（2026-12-17、特にGPU Pipeline・Retained mode・Frame timing on macOS。描画基盤の維持費、消費電力、時刻に基づくアニメーション、レイアウトキャッシュ、overdrawの削減。測定結果は対象やハードウェア、同時期の変更に依存する）",
+            url: "https://zed.dev/blog/this-month-in-gpui-2026-11",
+          },
+        ],
+        summary:
+          "描画を速く実行できるようにすることと、不要な描画の仕事を行わないようにすることは異なり、画面が変化しない時間や長時間の利用で使う端末の資源まで設計の対象にすることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "速く描画することと、描画する仕事を減らすことは異なる",
+      },
     ],
   },
   {
