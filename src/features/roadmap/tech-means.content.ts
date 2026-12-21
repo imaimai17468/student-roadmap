@@ -1444,6 +1444,70 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
         ],
       },
+      {
+        id: "tm-ux-friction",
+        lines: TECH_LESSON_LINES["tm-ux-friction"],
+        summary:
+          "操作の回数や手間を減らすことがそのまま使いやすさになるとは限らず、摩擦が何を守り、誰に利益をもたらしているのかを説明できることが設計の判断になることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "摩擦にも意味がある",
+      },
+      {
+        id: "tm-ux-motion",
+        lines: TECH_LESSON_LINES["tm-ux-motion"],
+        summary:
+          "動きの多さや滑らかさがUIの完成度になるわけではなく、アニメーションは状態の変化を伝える手段にもなり、その意味と頻度、操作への影響を区別して、動かさない方がよい場面も判断することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "動きで変化を伝える",
+      },
+      {
+        id: "tm-ux-context",
+        lines: TECH_LESSON_LINES["tm-ux-context"],
+        summary:
+          "検索や生成で情報に直接たどり着けることと、その情報が何と関係し、今どこにいて次に何ができるのかが分かることは異なり、情報に意味と関係を与えることが情報設計の役割であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "情報に文脈を与える",
+      },
+      {
+        id: "tm-ux-synthetic-users",
+        lines: TECH_LESSON_LINES["tm-ux-synthetic-users"],
+        summary:
+          "AIから利用者らしい回答を得られることと、設計者の想像の外にいる現実の利用者から学ぶことは異なり、調査が自分の想像の範囲で完結していないかを問い続けることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "AIは利用者になれるか？",
+      },
+      {
+        id: "tm-ux-metrics",
+        lines: TECH_LESSON_LINES["tm-ux-metrics"],
+        summary:
+          "指標が改善したことと体験が良くなったことは同じではなく、何を良い体験と呼ぶのか、指標がその体験についてどんな証拠を与え、何がまだ分かっていないのかを区別して考えることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "指標は体験ではない",
+      },
+      {
+        id: "tm-ux-service",
+        lines: TECH_LESSON_LINES["tm-ux-service"],
+        summary:
+          "一つの画面が使いやすいことと、目的を達成するまでに人がサービス全体をどう経験するかは異なり、画面で解決できる問題とその外側で解決すべき問題を区別しながら全体を視野に入れることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "画面の外まで設計する",
+      },
+      {
+        id: "tm-ux-agency",
+        lines: TECH_LESSON_LINES["tm-ux-agency"],
+        summary:
+          "AIに操作を任せられることと、利用者が主導権を持てることは異なり、利用者が何を自分で判断したいのか、何を安心して委ねられるのか、それをどう知り変更できるのかから設計することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "主導権は誰にある？",
+      },
+      {
+        id: "tm-ux-design-output",
+        lines: TECH_LESSON_LINES["tm-ux-design-output"],
+        summary:
+          "AIで整った画面を安く作れるようになっても、その画面が置かれた文脈と製品の目的に合った体験を成立させることは別の問題であり、成果物を作ることとデザインすることの違いを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "デザインは出力ではない",
+      },
     ],
   },
   {
