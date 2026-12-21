@@ -4689,6 +4689,161 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       { also: "tm-in-incident" },
       { also: "tm-in-security" },
+      {
+        id: "tm-se-secure-by-default",
+        lines: TECH_LESSON_LINES["tm-se-secure-by-default"],
+        links: [
+          {
+            label:
+              "Jen Easterly, Jack Cable, Advancing Secure by Design Through Security Research（2025-04-25、両名による政策提言。法制度に関する記述は米国についての提案であり、日本の法的な運用について述べたものではない）",
+            url: "https://www.lawfaremedia.org/article/advancing-secure-by-design-through-security-research",
+          },
+          {
+            label:
+              "Jack Cable, A CISA secure-by-design guru makes the case for the future of the initiative（2025-01-16、本人へのインタビュー）",
+            url: "https://cyberscoop.com/jack-cable-cisa-secure-by-design-exit-interview/",
+          },
+          {
+            label:
+              "CISA, Secure by Design Pledge（自主的な誓約と目標の原資料）",
+            url: "https://www.cisa.gov/sites/default/files/2024-05/CISA%20Secure%20by%20Design%20Pledge_508c.pdf",
+          },
+        ],
+        summary:
+          "安全な設定を選べることと多くの利用者が安全に使えていることは異なり、利用する側の役割は残りつつも、利用者の能力や環境によって安全性に大きな差が生まれないようにすることもセキュリティに関わる設計の一つであることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "利用者の安全を、利用者の努力に委ねない",
+      },
+      {
+        id: "tm-se-vulnerability-classes",
+        lines: TECH_LESSON_LINES["tm-se-vulnerability-classes"],
+        links: [
+          {
+            label:
+              "Jeff Vander Stoep, Rust in Android: move fast and fix things（2025-11-13、Androidの開発者本人による観測データと事例。本文は2025年のブログ一覧でも確認できる）",
+            url: "https://security.googleblog.com/2025/11/rust-in-android-move-fast-fix-things.html",
+          },
+          {
+            label:
+              "2025年のブログ一覧（Rust in Android: move fast and fix things）",
+            url: "https://security.googleblog.com/2025",
+          },
+          {
+            label:
+              "Alex Rebert, Ben Laurie, Murali Vijayaraghavan, Alex Richardson, Securing tomorrow's software: the need for memory safety standards（2025-02-25、メモリ安全性を標準化するための提案）",
+            url: "https://blog.google/security/securing-tomorrows-software-need-for/",
+          },
+        ],
+        summary:
+          "見つかった脆弱性を修正し続けることとは別に、似た種類の問題が発生する仕組みそのものを変えられることがあり、将来同じ問題を修正しなくて済むようにする能力にもセキュリティの専門性があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "脆弱性を修正することと、脆弱性の種類をなくすことは異なる",
+      },
+      {
+        id: "tm-se-human-error",
+        lines: TECH_LESSON_LINES["tm-se-human-error"],
+        links: [
+          {
+            label:
+              "Troy Hunt, A Sneaky Phish Just Grabbed my Mailchimp Mailing List（2025-03-25、本人によるインシデント報告と振り返り）",
+            url: "https://www.troyhunt.com/a-sneaky-phish-just-grabbed-my-mailchimp-mailing-list/",
+          },
+          {
+            label:
+              "Troy Hunt, Passkeys for Normal People（2025-05-05、パスキーの性質、利用体験、制約についての本人の解説）",
+            url: "https://www.troyhunt.com/passkeys-for-normal-people/",
+          },
+          {
+            label:
+              "Troy Hunt, HIBP Mega Update: Passkeys, k-Anonymity Searches, Massive Speed Enhancements and a Bulk Domain Verification API（2026年、サービス提供者本人による導入事例）",
+            url: "https://www.troyhunt.com/passkeys-k-anonymity-searches-massive-speed-enhancements-bulk-domain-verification-api/",
+          },
+        ],
+        summary:
+          "知識があり普段から気をつけている人でも判断を誤ることはあり、誤った利用者を責めるのではなく、人間が誤ることを前提に被害につながりにくい仕組みを作るという見方を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "人間は、常に正しい判断ができるわけではない",
+      },
+      {
+        id: "tm-se-whom-encryption-protects",
+        lines: TECH_LESSON_LINES["tm-se-whom-encryption-protects"],
+        links: [
+          {
+            label:
+              "Matthew Green, A bit more on Twitter/X’s new encrypted messaging（2025-06-09、翌日に追記。暗号学者本人による当時のキー管理・信頼モデルの分析）",
+            url: "https://blog.cryptographyengineering.com/2025/06/09/a-bit-more-on-twitter-xs-new-encrypted-messaging/",
+          },
+          {
+            label:
+              "Signal開発チーム（jimio名義）, Introducing Signal Secure Backups（2025-09-08、当初の公開時点における暗号化バックアップの設計説明）",
+            url: "https://signal.org/blog/introducing-secure-backups/",
+          },
+        ],
+        summary:
+          "暗号化されていると知っただけでは誰から情報を守れるのかは分からず、鍵を誰が使えるのかで安全性の性質が変わり、提供者が中身を読めないことは提供者が復旧できないことでもあるという点と、善意に頼らずに約束を仕組みで実現するという暗号技術の意味を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "暗号化によって、誰を信頼しなくて済むのか？",
+      },
+      {
+        id: "tm-se-patch-delivery",
+        lines: TECH_LESSON_LINES["tm-se-patch-delivery"],
+        links: [
+          {
+            label:
+              "Natalie Silvanovich, Policy and Disclosure: 2026 Edition（2026-11-13、Google Project Zeroの研究者本人による公開方針の変更と背景。将来の方針移行は発表時点の計画として扱う）",
+            url: "https://projectzero.google/2026/11/disclosure-policy.html",
+          },
+        ],
+        summary:
+          "脆弱性の修正版を公開しても古いバージョンを使い続ける人にはまだ問題が残り、修正によっていつ、どの利用者が実際に守られるようになったのかまでがセキュリティの問題であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "修正を公開しただけでは、利用者は守られない",
+      },
+      {
+        id: "tm-se-after-easy-discovery",
+        lines: TECH_LESSON_LINES["tm-se-after-easy-discovery"],
+        links: [
+          {
+            label:
+              "Daniel Stenberg, The end of the curl bug-bounty（2026-01-26、報奨金の終了とその背景についての本人の説明）",
+            url: "https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/",
+          },
+          {
+            label:
+              "Daniel Stenberg, High-Quality Chaos（2026-04-22、報告量と品質の変化についての本人の観測）",
+            url: "https://daniel.haxx.se/blog/2026/04/22/high-quality-chaos/",
+          },
+          {
+            label:
+              "Daniel Stenberg, “ignore the slop”（2026-10-22、AIが関与した正しい報告を無視できない理由と報告の質についての本人の見解）",
+            url: "https://daniel.haxx.se/blog/2026/10/22/ignore-the-slop/",
+          },
+        ],
+        summary:
+          "AIで脆弱性を見つけやすくなっても、それだけで安全な社会が実現するわけではなく、発見した問題を確認し、対応し、修正を届ける人や仕組みも必要で、発見した人とその情報を受け取って改善する人の協力が問われることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "脆弱性を見つけることが容易になった先に",
+      },
+      {
+        id: "tm-se-silent-alerts",
+        lines: TECH_LESSON_LINES["tm-se-silent-alerts"],
+        links: [
+          {
+            label:
+              "Ron Scott-Adams, Hypotheses, telemetry, and human judgment: Inside Cisco Talos Threat Hunting（2026-06-04、実務家本人による仮説駆動の脅威ハンティングの解説）",
+            url: "https://blog.talosintelligence.com/hypotheses-telemetry-and-human-judgment-inside-cisco-talos-threat-hunting/",
+          },
+          {
+            label:
+              "Anton Chuvakin, The SOC Metrics that Matter…or Do They?（2025-02-20、SOCの評価についての考察）",
+            url: "https://www.googlecloudcommunity.com/gc/Community-Blog/The-SOC-Metrics-that-Matter-or-Do-They/ba-p/873173",
+          },
+        ],
+        summary:
+          "警告が一つも出ていないことは攻撃がないことを意味するとは限らず、得られた証拠から何を主張でき、別の説明が成り立たないか、何がまだ判断できないのかを扱うこともセキュリティの検知であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "アラートが鳴らないことと、攻撃がないことは異なる",
+      },
     ],
   },
   {
