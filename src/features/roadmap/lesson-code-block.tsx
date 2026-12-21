@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { cn } from "@/shared/lib/utils";
 import type { CopyState } from "./code-copy.ts";
 import { copyToClipboard } from "./code-copy.ts";
 import type { LessonCode } from "./graph.ts";
+import { LESSON_LINE_CONTROL } from "./lesson-control.tuning.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
 /** What the copy button says in each state. */
@@ -39,7 +41,7 @@ export const LessonCodeBlock = ({ code }: LessonCodeBlockProps) => {
         </span>
         <button
           aria-label={LESSON_COPY.copyCode}
-          className="rounded-md bg-muted px-3 py-1 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={cn(LESSON_LINE_CONTROL, "text-foreground")}
           data-lesson-code-copy=""
           onClick={copy}
           type="button"

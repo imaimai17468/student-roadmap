@@ -72,6 +72,7 @@ export const LESSON_COPY = {
   next: "次へ",
   previous: "前へ",
   readingMode: "読み方",
+  revealThought: "考えを見る",
   slide: "スライド",
   start: "はじめる",
   whole: "全文",

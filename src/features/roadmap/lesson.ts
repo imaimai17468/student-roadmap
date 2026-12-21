@@ -7,6 +7,7 @@ import type {
   LessonLine,
   LessonLines,
   LessonList,
+  LessonQuestion,
   LessonQuote,
   LessonStatement,
 } from "./graph.ts";
@@ -91,8 +92,15 @@ export type RunningBubble =
 /** A bubble of words: running text, or a list of items. */
 export type TextBubble = RunningBubble | LessonList;
 
-/** A bubble that stands whole rather than typing in: a comparison, code, or a diagram. */
-export type StandingBubble = LessonComparison | LessonCode | LessonDiagram;
+/**
+ * A bubble that stands whole rather than typing in: a comparison, code, a
+ * question with the owner's thinking folded under it, or a diagram.
+ */
+export type StandingBubble =
+  | LessonComparison
+  | LessonCode
+  | LessonQuestion
+  | LessonDiagram;
 
 /** A bubble as it is drawn: words, or one that stands whole. */
 export type BubbleContent = TextBubble | StandingBubble;
@@ -129,8 +137,9 @@ const REVEAL_OF_MOTION = {
 
 /**
  * Whether a bubble of each kind can type in, or always comes in whole. A
- * comparison and code are read as a whole, side by side or line by line, and
- * a diagram has no text to type.
+ * comparison and code are read as a whole, side by side or line by line, a
+ * question stands whole so its thinking can be opened at once, and a diagram
+ * has no text to type.
  */
 const TYPING_OF_KIND = {
   code: "whole",
@@ -139,6 +148,7 @@ const TYPING_OF_KIND = {
   list: "typing",
   mermaid: "whole",
   paragraph: "typing",
+  question: "whole",
   quote: "typing",
   statement: "typing",
 } satisfies {
@@ -518,7 +528,7 @@ export const locateLineClick = (target: EventTarget): LineClickTarget => {
   }
   if (
     Predicate.isNotNullish(
-      target.closest("button, input, select, textarea, label")
+      target.closest("button, input, select, textarea, label, summary")
     )
   ) {
     return "control";

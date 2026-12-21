@@ -281,6 +281,9 @@ const keyedGroupsOf = (
       ...bubble.sides.map((side) => side.items),
     ];
   }
+  if (bubble.kind === "question") {
+    return [bubble.answer];
+  }
   return [];
 };
 
@@ -294,6 +297,9 @@ const requiredWordsOf = (bubble: BubbleContent): readonly string[] => {
   }
   if (bubble.kind === "code") {
     return [bubble.language, bubble.description, bubble.source];
+  }
+  if (bubble.kind === "question") {
+    return [bubble.question, ...bubble.answer];
   }
   return [];
 };
@@ -369,7 +375,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should give every example, comparison heading and piece of code in a lesson its words when the dialog items are listed", () => {
+  it("should give every example, comparison heading, piece of code, question and its thinking in a lesson its words when the dialog items are listed", () => {
     expect(
       NODES.flatMap((node) => {
         if (node.mode.kind !== "dialog") {
@@ -503,6 +509,9 @@ describe("the roadmap content", () => {
           if (bubble.kind === "list") {
             return bubble.items.join("\n");
           }
+          if (bubble.kind === "question") {
+            return [bubble.question, ...bubble.answer].join("\n");
+          }
           return bubble.text;
         });
         return texts.filter((text, index) => texts.indexOf(text) !== index);
@@ -510,7 +519,7 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should give every item of a list, every side of a comparison and every item of a side its own text when the dialog items are listed, so each keeps its own key", () => {
+  it("should give every item of a list, every side of a comparison, every item of a side and every paragraph of a question's thinking its own text when the dialog items are listed, so each keeps its own key", () => {
     expect(
       NODES.flatMap((node) => {
         if (node.mode.kind !== "dialog") {

@@ -1025,8 +1025,7 @@ html:has([data-map-canvas]) {
  * size whatever size the line is at, and the code itself sits a step under
  * it in the monospace face, with the leading code takes so its lines stay
  * apart without drifting. Code is wider than prose, so it takes the card's
- * whole width as a diagram does. The copy button's fill darkens a step under
- * a pointer that can hover.
+ * whole width as a diagram does.
  */
 [data-lesson-code] {
   font-size: 1rem;
@@ -1040,8 +1039,12 @@ html:has([data-map-canvas]) {
   overscroll-behavior-x: contain;
 }
 
+/*
+ * A small control inside the line, code's copy button or a question's
+ * 「考えを見る」, darkens its fill a step under a pointer that can hover.
+ */
 @media (hover: hover) and (pointer: fine) {
-  [data-lesson-code-copy]:hover {
+  :is([data-lesson-code-copy], [data-lesson-reveal] > summary):hover {
     background-color: var(--accent);
   }
 }
@@ -1049,6 +1052,25 @@ html:has([data-map-canvas]) {
 [data-lesson-line]:has([data-lesson-code]),
 [data-lesson-whole-line]:has([data-lesson-code]) {
   max-inline-size: none;
+}
+
+/*
+ * A question keeps the line's size and takes the heavier weight. 「考えを見る」
+ * is set at body size like the copy button. The owner's thinking under it is
+ * longer than a line, so on the card it steps down from the line's size at
+ * body weight.
+ */
+[data-lesson-reveal] > summary {
+  font-size: 1rem;
+}
+
+[data-lesson-reveal] > summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-lesson-line] [data-lesson-thought] {
+  font-size: 0.8em;
+  font-weight: 400;
 }
 
 [data-lesson-source] {

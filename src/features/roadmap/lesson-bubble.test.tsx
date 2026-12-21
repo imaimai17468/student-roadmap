@@ -143,6 +143,25 @@ describe(LessonBubble, () => {
     ]).toStrictEqual([["目的駆動", "手段駆動"], 0]);
   });
 
+  it("should show a question whole with its thinking folded, typing nothing, when the bubble is a question", () => {
+    const { container } = render(
+      <LessonBubble
+        bubble={{
+          answer: ["変更理由で分ける。"],
+          kind: "question",
+          question: "共通化すべきか？",
+        }}
+        onPieceShown={noop}
+        reveal="whole"
+      />
+    );
+
+    expect([
+      container.querySelector("details summary")?.textContent,
+      container.querySelectorAll("[data-lesson-piece]").length,
+    ]).toStrictEqual(["考えを見る", 0]);
+  });
+
   it("should show code whole, typing nothing, when the bubble is code", () => {
     const { container } = render(
       <LessonBubble
