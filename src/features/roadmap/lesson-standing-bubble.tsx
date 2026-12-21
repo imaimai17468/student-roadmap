@@ -1,3 +1,4 @@
+import type { DiagramBefore } from "./diagram-step.ts";
 import { LessonCodeBlock } from "./lesson-code-block.tsx";
 import { LessonComparisonSides } from "./lesson-comparison-sides.tsx";
 import { LessonDiagramFigure } from "./lesson-diagram-figure.tsx";
@@ -7,6 +8,8 @@ import type { StandingBubble } from "./lesson.ts";
 
 export interface LessonStandingBubbleProps {
   readonly bubble: StandingBubble;
+  /** For a diagram, what the line before showed of it. */
+  readonly diagramBefore: DiagramBefore;
 }
 
 /**
@@ -15,7 +18,10 @@ export interface LessonStandingBubbleProps {
  * with the owner's thinking folded under it, a material to work with, or a
  * diagram with its description.
  */
-export const LessonStandingBubble = ({ bubble }: LessonStandingBubbleProps) => {
+export const LessonStandingBubble = ({
+  bubble,
+  diagramBefore,
+}: LessonStandingBubbleProps) => {
   if (bubble.kind === "comparison") {
     return <LessonComparisonSides comparison={bubble} />;
   }
@@ -28,5 +34,5 @@ export const LessonStandingBubble = ({ bubble }: LessonStandingBubbleProps) => {
   if (bubble.kind === "interactive") {
     return <LessonInteractiveFigure interactive={bubble} />;
   }
-  return <LessonDiagramFigure diagram={bubble} />;
+  return <LessonDiagramFigure before={diagramBefore} diagram={bubble} />;
 };

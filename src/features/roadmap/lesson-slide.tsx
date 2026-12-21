@@ -1,6 +1,7 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import type { AnimationEvent, MouseEvent, Ref } from "react";
 import { cn } from "@/shared/lib/utils";
+import { readDiagramBeforeOnScreen } from "./diagram-step.ts";
 import { LessonBubble } from "./lesson-bubble.tsx";
 import type { LessonScreen, LineStep, TypedPiece } from "./lesson.ts";
 import {
@@ -123,6 +124,7 @@ export const LessonSlide = ({
           >
             <LessonBubble
               bubble={classifyLineOnScreen(screen.position)}
+              diagramBefore={readDiagramBeforeOnScreen(screen.position)}
               onPieceShown={onPieceShown}
               reveal={screen.reveal}
             />

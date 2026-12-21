@@ -22,14 +22,16 @@ import path from "node:path";
 import { renderMermaid } from "@mermaid-js/mermaid-cli";
 import { JSDOM } from "jsdom";
 import { launch } from "puppeteer";
-import { diagramFileName } from "../../src/features/roadmap/lesson-diagram-file.ts";
+import {
+  diagramFileName,
+  diagramSvgId,
+} from "../../src/features/roadmap/lesson-diagram-file.ts";
 import { NODES } from "../../src/features/roadmap/roadmap.content.ts";
 import {
   DIAGRAM_DIRECTORY,
   DIAGRAM_MERMAID_CONFIG,
   collectLessonDiagrams,
   convertDiagramSvg,
-  diagramSvgId,
   findOrphanDiagramFiles,
 } from "./diagram-tree.ts";
 

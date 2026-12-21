@@ -1361,13 +1361,14 @@ html:has([data-map-canvas]) {
  * the motion rather than on the line coming in, so it runs to its end
  * however soon the line settles, and it is dropped as the line goes away,
  * so a figure on a line leaving fades with its words rather than popping
- * again. A line moved to from the keyboard switches at once and a reader who
- * asked for reduced motion gets the fade, so neither pops.
+ * again. A further step of the diagram on the line before brings in only
+ * its new parts, below. A line moved to from the keyboard switches at once
+ * and a reader who asked for reduced motion gets the fade, so neither pops.
  */
 [data-lesson-line-motion="move"]:not([data-lesson-line-stage="leaving"]) {
   &
     :is(
-      [data-lesson-figure],
+      [data-lesson-figure]:not([data-diagram-arrival="step"]),
       [data-lesson-code],
       [data-lesson-interactive],
       [data-lesson-example],
@@ -1379,6 +1380,48 @@ html:has([data-map-canvas]) {
 
   & [data-lesson-comparison] > section + section {
     animation-delay: 60ms;
+  }
+
+  & :is(path[data-diagram-part="added"], [data-diagram-part="added"] > *) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lesson-part-pop 250ms var(--motion-ease-out) both;
+  }
+}
+
+/*
+ * A diagram shown a step at a time keeps the whole diagram's layout, so
+ * nothing moves from one step to the next: a part a step does not show yet
+ * is there but clear, and one it shows for the first time pops in on its own
+ * where the reader moved by pointer, the rest of the diagram standing still,
+ * so the eye goes to what the step adds. The figure itself does not pop
+ * again for a further step.
+ */
+[data-diagram-part="hidden"] {
+  opacity: 0;
+}
+
+/*
+ * A node or a label sits where its group's transform attribute puts it,
+ * which the transform property would replace and a scale on the group would
+ * slide, so the shape and text inside the group pop, around their own
+ * centres, through scale; an edge, which has no such attribute, pops itself.
+ */
+@keyframes lesson-part-pop {
+  0% {
+    opacity: 0;
+    scale: 0.9;
+  }
+
+  60% {
+    opacity: 1;
+    scale: 1.02;
+    animation-timing-function: var(--motion-ease-in-out);
+  }
+
+  100% {
+    opacity: 1;
+    scale: 1;
   }
 }
 
