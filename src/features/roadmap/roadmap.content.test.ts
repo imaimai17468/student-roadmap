@@ -268,6 +268,14 @@ const itemsBelow = (
 ];
 
 describe("the roadmap content", () => {
+  it("should list reading under steps alone and under no lesson when the nodes are listed", () => {
+    expect(
+      NODES.filter(
+        (node) => node.mode.kind === "dialog" && "links" in node
+      ).map((node) => node.id)
+    ).toStrictEqual([]);
+  });
+
   it("should split the map into ability, society and self when the categories are listed", () => {
     expect(CATEGORIES.map((category) => category.id)).toStrictEqual([
       "start",

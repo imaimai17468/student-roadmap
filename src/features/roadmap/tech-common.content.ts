@@ -49,13 +49,6 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tc-no-silver-bullet",
         lines: TECH_LESSON_LINES["tc-no-silver-bullet"],
-        links: [
-          {
-            label:
-              "No Silver Bullet — Essence and Accidents of Software Engineering（Fred Brooks）",
-            url: "https://cin.ufpe.br/~java/graduacao/referencias/BrooksNoSilverBullet.html",
-          },
-        ],
         summary:
           "Fred Brooks の『No Silver Bullet』が分けた本質的な複雑性と偶発的な複雑性と、一つの技術にあらゆる問題の解決を期待するべきではないことを、案内役と話しながら知る。",
         timing: "ある程度の大きさのものを作ったら",
@@ -100,12 +93,6 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tc-tdd",
         lines: TECH_LESSON_LINES["tc-tdd"],
-        links: [
-          {
-            label: "Test Driven Development（Martin Fowler）",
-            url: "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
-          },
-        ],
         summary:
           "テスト駆動開発は、何を実現するのかを検証可能な形で表現し、その基準をもとに実装し設計を改善していくための方法であり、テストが通ることとソフトウェアが正しいことは異なることを、案内役と話しながら知る。",
         timing: "ある程度の大きさのものを作ったら",

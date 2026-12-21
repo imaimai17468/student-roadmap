@@ -563,13 +563,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-fe-fvsa",
             lines: TECH_LESSON_LINES["tm-fe-fvsa"],
-            links: [
-              {
-                label:
-                  "Functional Vertical Slice Architecture というフロントエンドアーキテクチャのすすめ",
-                url: "https://zenn.dev/imaimai17468/articles/c786a7991bc272",
-              },
-            ],
             summary:
               "配置はColocation、依存関係はLayering、振る舞いはFunctional Core, Imperative Shellという異なる原則を組み合わせた設計と、既存のアーキテクチャを組み合わせたり捨てたりする選択肢があることを、案内役と話しながら知る。",
             timing: "ある程度の大きさのものを作ったら",
@@ -1407,17 +1400,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-architecture",
         lines: TECH_LESSON_LINES["tm-be-architecture"],
-        links: [
-          {
-            label:
-              "Patterns of Enterprise Application Architecture（Martin Fowler）",
-            url: "https://www.martinfowler.com/eaaCatalog/",
-          },
-          {
-            label: "Architecture styles（Microsoft）",
-            url: "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/",
-          },
-        ],
         summary:
           "バックエンドのアーキテクチャが、アプリケーション内部の構造、業務領域のモデル、システムの構成や処理の方法といった異なる粒度の問題を含んでいることを、案内役と話しながら知る。",
         timing: "ある程度の大きさのものを作ったら",
@@ -1474,16 +1456,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-be-ddd",
             lines: TECH_LESSON_LINES["tm-be-ddd"],
-            links: [
-              {
-                label: "Domain-Driven Design Reference（Eric Evans）",
-                url: "https://www.domainlanguage.com/ddd/reference/",
-              },
-              {
-                label: "Bounded Context（Martin Fowler）",
-                url: "https://martinfowler.com/bliki/BoundedContext.html",
-              },
-            ],
             summary:
               "ドメイン駆動設計は対象となる業務領域への理解を設計の中心に据える考え方であり、実装パターンを作ること自体ではなく、その理解がソフトウェアに反映されていることが大切であることを、案内役と話しながら知る。",
             timing: "ある程度の大きさのものを作ったら",
@@ -1544,12 +1516,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-constraints",
         lines: TECH_LESSON_LINES["tm-be-constraints"],
-        links: [
-          {
-            label: "曽根壮大「制約を設計する - 非決定性との境界線」（2026年）",
-            url: "https://speakerdeck.com/soudai/designing-constraints",
-          },
-        ],
         summary:
           "何ができないようになっているかもソフトウェアの性質であり、型・API・データベースの制約がそれぞれ何を保証しているのかを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -1558,12 +1524,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-consistency-cost",
         lines: TECH_LESSON_LINES["tm-be-consistency-cost"],
-        links: [
-          {
-            label: "Marc Brooker, Why Strong Consistency?（2025-11-18）",
-            url: "https://brooker.co.za/blog/2025/11/18/consistency.html",
-          },
-        ],
         summary:
           "データベースが整合性の保証を手放したとき、その代償をアプリケーションや利用者の誰が引き受けているのかを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -1572,18 +1532,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-unknown-outcome",
         lines: TECH_LESSON_LINES["tm-be-unknown-outcome"],
-        links: [
-          {
-            label:
-              "Brandur Leach, メール送信APIと安全な再試行についての発信（2025-03-25）",
-            url: "https://brandur.org/atoms/gzlhtcs",
-          },
-          {
-            label:
-              "Brandur Leach, Implementing Stripe-like Idempotency Keys in Postgres（2017年、実装面の補足）",
-            url: "https://brandur.org/idempotency-keys",
-          },
-        ],
         summary:
           "タイムアウトした呼び出しは失敗したとは限らず、結果が分からない状態をAPIがどう扱うべきかを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -1592,13 +1540,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-error-handling",
         lines: TECH_LESSON_LINES["tm-be-error-handling"],
-        links: [
-          {
-            label:
-              "Marc Brooker, What Now? Handling Errors in Large Systems（2025-11-20）",
-            url: "https://brooker.co.za/blog/2025/11/20/what-now.html",
-          },
-        ],
         summary:
           "エラーで止まるか処理を続けるかは、エラーが起きた箇所だけでは決められず、システム全体の振る舞いで判断することを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -1607,18 +1548,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-safety-liveness",
         lines: TECH_LESSON_LINES["tm-be-safety-liveness"],
-        links: [
-          {
-            label:
-              "Marc Brooker, A Correctness Approach for Modern Systems Software（2026-11-30）",
-            url: "https://brooker.co.za/blog/2026/11/30/correctness.html",
-          },
-          {
-            label:
-              "Marc Brooker, Correct Software II: What Went Wrong（2026-12-08）",
-            url: "https://brooker.co.za/blog/2026/12/08/incorrectness.html",
-          },
-        ],
         summary:
           "不正な状態を作らないことと、利用者が目的を達成できることは別の性質であり、その両方を設計で扱うことを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -1627,16 +1556,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-performance",
         lines: TECH_LESSON_LINES["tm-be-performance"],
-        links: [
-          {
-            label: "Marc Brooker, Good Performance for Bad Days（2025-05-20）",
-            url: "https://brooker.co.za/blog/2025/05/20/icpe.html",
-          },
-          {
-            label: "Marc Brooker, Traffic mix matters（2026-11-18）",
-            url: "https://brooker.co.za/blog/2026/11/18/workload-mix.html",
-          },
-        ],
         summary:
           "ベンチマークの数字だけでは自分たちのサービスの速さは決まらず、性能は仕事・成功の定義・悪い状況での振る舞いとともに語られることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -1645,13 +1564,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-api-contract",
         lines: TECH_LESSON_LINES["tm-be-api-contract"],
-        links: [
-          {
-            label:
-              "Phil Sturgeon, Breaking Change Detection in OpenAPI（2026-10-19）",
-            url: "https://apisyouwonthate.com/blog/breaking-change-detection-in-openapi/",
-          },
-        ],
         summary:
           "APIは使う人が現れた時点で実装者だけでは自由に決められない部分が生まれ、変更する自由と責任を分ける境界になることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -1660,13 +1572,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-be-observability",
         lines: TECH_LESSON_LINES["tm-be-observability"],
-        links: [
-          {
-            label:
-              "Charity Majors, Have you heard? Clickhouse is winning the observability wars!（2026-07-08）",
-            url: "https://charity.wtf/p/have-you-heard-clickhouse-is-winning",
-          },
-        ],
         summary:
           "ログを出力していることと、システムで何が起きているのかを後から問えることは異なり、観測できるように作ることも実装の仕事であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -2387,22 +2292,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-cloud-reasons",
         lines: TECH_LESSON_LINES["tm-in-cloud-reasons"],
-        links: [
-          {
-            label:
-              "David Heinemeier Hansson, It's five grand a day to miss our S3 exit（2025-03-26）",
-            url: "https://world.hey.com/dhh/it-s-five-grand-a-day-to-miss-our-s3-exit-b8293563",
-          },
-          {
-            label:
-              "David Heinemeier Hansson, The Big Cloud Exit FAQ（2023年、移行を成立させた条件の補足）",
-            url: "https://world.hey.com/dhh/the-big-cloud-exit-faq-20274010",
-          },
-          {
-            label: "FinOps Foundation, Introduction to Cloud Unit Economics",
-            url: "https://www.finops.org/wg/introduction-cloud-unit-economics/",
-          },
-        ],
         summary:
           "クラウドを使い始めた理由と使い続ける理由は同じとは限らず、技術選定を変化する条件の中で見直すことを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -2411,22 +2300,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-fewer-failover-parts",
         lines: TECH_LESSON_LINES["tm-in-fewer-failover-parts"],
-        links: [
-          {
-            label:
-              "Becky Weiss, Mike Furr, Static stability using Availability Zones（2019年、考え方の原典）",
-            url: "https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones",
-          },
-          {
-            label: "AWS, Static stability — AWS Fault Isolation Boundaries",
-            url: "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/static-stability.html",
-          },
-          {
-            label:
-              "AWS, Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region（2025年10月の障害報告）",
-            url: "https://aws.amazon.com/message/101925/",
-          },
-        ],
         summary:
           "障害のときにだけ動かす仕組みを足すことだけでなく、障害のあとに動かさなければならないもの自体を減らすことにも価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -2435,18 +2308,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-fail-small",
         lines: TECH_LESSON_LINES["tm-in-fail-small"],
-        links: [
-          {
-            label:
-              "Dane Knecht, Cloudflare outage on December 5, 2025（2025-12-05）",
-            url: "https://blog.cloudflare.com/5-december-2025-outage/",
-          },
-          {
-            label:
-              "Jeremy Hartman, Code Orange: Fail Small is complete. The result is a stronger Cloudflare network（2026-05-01）",
-            url: "https://blog.cloudflare.com/code-orange-fail-small-complete/",
-          },
-        ],
         summary:
           "変更を速く届けられる仕組みは誤った変更も速く届けることと、失敗の影響を小さな範囲に留める構造の考え方を、案内役と話しながら知る。",
         timing: "いつでも",
@@ -2455,18 +2316,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-recovery-reliability",
         lines: TECH_LESSON_LINES["tm-in-recovery-reliability"],
-        links: [
-          {
-            label:
-              "foostan, AI-native時代の信頼性を育てる、インシデント学習と改善ループの実践（2026-07-09）",
-            url: "https://speakerdeck.com/foostan/ai-nativeshi-dai-noxin-lai-xing-woyu-teru-insidentoxue-xi-togai-shan-rupunoshi-jian",
-          },
-          {
-            label:
-              "John Allspaw, Stuart Rimell, Incident Response & AI - The Hard Parts（2026年、関連する問題意識。公開されている講演概要を補足資料とする）",
-            url: "https://www.usenix.org/conference/srecon26emea/presentation/allspaw",
-          },
-        ],
         summary:
           "障害から復旧できたことと同じ障害に耐えられるようになったことは異なり、仕組みや資源の配分を変えてその結果まで確かめることが障害から学ぶことであることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -2475,13 +2324,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-ownership",
         lines: TECH_LESSON_LINES["tm-in-ownership"],
-        links: [
-          {
-            label:
-              "joe（@joooee0000）, SRE依存からの脱却 運用を開発チームへ移す、フルサイクル開発体制の実践（SRE NEXT 2026、2026-07-11）",
-            url: "https://speakerdeck.com/joooee0000/sreyi-cun-karanotuo-que-yun-yong-wokai-fa-timuheyi-su-hurusai-kurukai-fa-ti-zhi-noshi-jian",
-          },
-        ],
         summary:
           "運用を専門家に任せる分業が、変更した人が変更の結果を知る機会を失わせることがあり、変更の結果を次の設計に反映できる立場が要ることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -2490,17 +2332,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-in-platform-users",
         lines: TECH_LESSON_LINES["tm-in-platform-users"],
-        links: [
-          {
-            label:
-              "Abby Bangser, Scaling Platform Building: Balancing What is Unique to Your Org and Common Across Teams（2025-02-03）",
-            url: "https://www.syntasso.io/post/scaling-platform-building-balancing-what-is-unique-to-your-org-and-common-across-teams",
-          },
-          {
-            label: "DORA, Platform engineering（補足資料）",
-            url: "https://dora.dev/capabilities/platform-engineering/",
-          },
-        ],
         summary:
           "プラットフォームエンジニアリングでは、基盤の高度さではなく、その上で働く開発者の仕事がどう変わったかで価値を判断することを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3066,13 +2897,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-training-design",
         lines: TECH_LESSON_LINES["tm-ai-training-design"],
-        links: [
-          {
-            label:
-              "Allen Institute for AI（Olmo開発チーム）, Olmo 3: Charting a path through the model flow to lead open-source AI（2025-11-20）",
-            url: "https://allenai.org/blog/olmo3",
-          },
-        ],
         summary:
           "データの量だけではモデルが何を学ぶ機会を得たのかは分からず、データの選び方や与え方もモデルの性質を形作ることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3081,17 +2905,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-what-changed",
         lines: TECH_LESSON_LINES["tm-ai-what-changed"],
-        links: [
-          {
-            label: "Andrej Karpathy, 2025 LLM Year in Review（2025-12-19）",
-            url: "https://karpathy.bearblog.dev/year-in-review-2025/",
-          },
-          {
-            label:
-              "Nathan Lambert, Reinforcement learning with random rewards actually works with Qwen 2.5（2025-05-27、本人が研究に参加した事例とその解釈）",
-            url: "https://www.interconnects.ai/p/reinforcement-learning-with-random",
-          },
-        ],
         summary:
           "学習後に解けるようになった問題を見て、新しい解き方を獲得したのか、既にあった解き方を多く使うようになったのかなど、何が変わったのかを区別して調べることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3100,18 +2913,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-abstain",
         lines: TECH_LESSON_LINES["tm-ai-abstain"],
-        links: [
-          {
-            label:
-              "Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang, Why Language Models Hallucinate（2025-09-04）",
-            url: "https://arxiv.org/abs/2509.04664",
-          },
-          {
-            label:
-              "OpenAI（論文著者らによる解説）, Why language models hallucinate（2025-09-05）",
-            url: "https://openai.com/index/why-language-models-hallucinate/",
-          },
-        ],
         summary:
           "どんな質問にも答えるAIと分からないと伝えられるAIのどちらが望ましいかは用途で変わり、必要な情報がないことを扱えることもモデルの能力であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3120,23 +2921,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-predict-vs-change",
         lines: TECH_LESSON_LINES["tm-ai-predict-vs-change"],
-        links: [
-          {
-            label:
-              "Susan Athey, Niall Keleher, Jann Spiess, Machine Learning Who to Nudge: Causal vs Predictive Targeting in a Field Experiment on Student Financial Aid Renewal（Journal of Econometrics、2025年。著者による公開プレプリントは2023年）",
-            url: "https://www.gsb.stanford.edu/faculty-research/publications/machine-learning-who-nudge-causal-vs-predictive-targeting-field",
-          },
-          {
-            label:
-              "公開プレプリント（Machine Learning Who to Nudge: Causal vs Predictive Targeting in a Field Experiment on Student Financial Aid Renewal）",
-            url: "https://arxiv.org/abs/2310.08672",
-          },
-          {
-            label:
-              "Lydia T. Liu et al., Bridging Prediction and Intervention Problems in Social Systems（2025-07-07初版、研究者らによるワーキングペーパー）",
-            url: "https://arxiv.org/abs/2507.05216",
-          },
-        ],
         summary:
           "結果を正確に予測することと、働きかけによって結果を変えることは異なり、予測したいのか選びたいのか結果を変えたいのかを区別することを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3145,18 +2929,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-skill-acquisition",
         lines: TECH_LESSON_LINES["tm-ai-skill-acquisition"],
-        links: [
-          {
-            label:
-              "Greg Kamradt, ARC-AGI-2: A New Challenge for Frontier AI Reasoning Systems（2025-05-20）",
-            url: "https://arcprize.org/blog/arc-agi-2-technical-report",
-          },
-          {
-            label:
-              "ARC Prize Foundation, ARC-AGI-3: A New Challenge for Frontier Agentic Intelligence（2026-04-22。Cholletによる知能の評価の問題意識を引き継ぐ技術報告）",
-            url: "https://arcprize.org/media/ARC_AGI_3_Technical_Report.pdf",
-          },
-        ],
         summary:
           "ある問題を解ける能力と、新しく出会った問題の解き方を獲得する能力を分けて、AIの進化を捉えることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3165,13 +2937,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-compute-cost",
         lines: TECH_LESSON_LINES["tm-ai-compute-cost"],
-        links: [
-          {
-            label:
-              "Tri Daoら, FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling（2026年、開発者による技術解説）",
-            url: "https://tridao.me/blog/2026/flash4/",
-          },
-        ],
         summary:
           "GPUの演算性能だけでは計算の速さや費用は決まらず、計算を現実の時間と資源で成立させる技術も機械学習を支えてきたことを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3180,18 +2945,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ai-research",
         lines: TECH_LESSON_LINES["tm-ai-research"],
-        links: [
-          {
-            label:
-              "Andrej Karpathy, autoresearch（2026年、実験設計のREADMEと公開コード）",
-            url: "https://github.com/karpathy/autoresearch",
-          },
-          {
-            label:
-              "Nathan Lambert, Lossy self-improvement（2026-03-22、研究自動化と継続的なモデル改善についての本人の見解）",
-            url: "https://www.interconnects.ai/p/lossy-self-improvement",
-          },
-        ],
         summary:
           "多くの実験を回せることと新しい知識を得られることは必ずしも同じではなく、実験を回せる力によってどんな問いを扱えるようになったかという視点も研究では大切になることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3522,23 +3275,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-why-share-code",
         lines: TECH_LESSON_LINES["tm-mo-why-share-code"],
-        links: [
-          {
-            label:
-              "Mustafa Ali, Five Years of React Native at Shopify（2025-01-13、React Nativeの成果、開発速度、プラットフォームの専門性について）",
-            url: "https://shopify.engineering/five-years-of-react-native-at-shopify",
-          },
-          {
-            label:
-              "Mustafa Ali, Back to Native（2026-09-10、コーディングエージェントによる費用構造の変化と、技術選定の再評価）",
-            url: "https://shopify.engineering/back-to-native",
-          },
-          {
-            label:
-              "Max Da Silva, Jason Kim, Quique Fagoaga, Shop App Migration（2026-09-10、既存製品の移行、比較と検証、プラットフォームごとの実装。12週間は当該プロジェクトの実績であり、一般的な期間ではない）",
-            url: "https://shopify.engineering/shop-app-migration",
-          },
-        ],
         summary:
           "iOSとAndroidでコードを共通化する価値はそれぞれの実装を維持する費用にも左右され、共通化で何を維持しやすくしたかったのか、何を諦めていたのか、その前提が今も成り立つのかを理解することを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3547,18 +3283,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-async-concurrency",
         lines: TECH_LESSON_LINES["tm-mo-async-concurrency"],
-        links: [
-          {
-            label:
-              "Swift.org, Swift 6.2 Released（2025-09-15、Main Actorへのデフォルト隔離の選択、nonisolated asyncの実行コンテキストに関する新しい設定、@concurrent）",
-            url: "https://www.swift.org/blog/swift-6.2-released/",
-          },
-          {
-            label:
-              "Apple WWDC25, Embracing Swift concurrency（2025年、UIと非同期処理、必要な箇所に並行性を導入する考え方）",
-            url: "https://developer.apple.com/videos/play/wwdc2025/268/",
-          },
-        ],
         summary:
           "通信を待つこと、画像を展開すること、画面を更新することはそれぞれ性質が異なり、まとめて非同期処理と呼ぶと何が操作を妨げているのか分からなくなることがあると、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3567,18 +3291,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-critical-path",
         lines: TECH_LESSON_LINES["tm-mo-critical-path"],
-        links: [
-          {
-            label:
-              "Jimmy Cleary, Hyun Jun Jin, Andreas Gampe, Minjang Kim, Shane Nay, Accelerating our Android apps with Baseline Profiles（2025-10-01、ARTの実行時の費用、利用経路ごとの実測、Baseline Profilesの生成と調整。Metaの測定結果を他のアプリにそのまま適用しない）",
-            url: "https://engineering.fb.com/2025/10/01/android/accelerating-our-android-apps-with-baseline-profiles/",
-          },
-          {
-            label:
-              "Android Developers, Measuring app performance（計測の観点を補う公式資料）",
-            url: "https://developer.android.com/topic/performance/measuring-performance",
-          },
-        ],
         summary:
           "ある処理が速くなっても使い心地が同じだけ良くなるとは限らず、利用者が通る経路のどこで待つ必要があるのかを理解して、必要な仕事を必要なときに適切な費用で行えるようにすることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3587,18 +3299,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-local-data",
         lines: TECH_LESSON_LINES["tm-mo-local-data"],
-        links: [
-          {
-            label:
-              "Martin Kleppmann, Increasing Users' Data Agency: from BlueSky's AT Protocol to the Local-First Software Movement（2026-06-15、本人インタビュー。データの主体性、サービスへの依存、端末を中心にしたデータ管理と共同作業）",
-            url: "https://www.infoq.com/podcasts/increasing-users-data-agency/",
-          },
-          {
-            label:
-              "Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, Mark McGranaghan, Local-first software（2019年、原典。利用の自由、長期的な保存、オフラインと協働、CRDTの可能性と課題）",
-            url: "https://www.inkandswitch.com/essay/local-first/",
-          },
-        ],
         summary:
           "端末にデータがあることと、利用者がそのデータを自由に利用できることは必ずしも同じではなく、その仕組みで利用者が何を自由にでき、何を自分で引き受けることになるのかを理解することを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3607,18 +3307,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-native-behavior",
         lines: TECH_LESSON_LINES["tm-mo-native-behavior"],
-        links: [
-          {
-            label:
-              "Paulo Andrade, Using SwiftUI to Build a Mac-assed App in 2026（2026-05-06、選択・フォーカス・コンテキストメニュー、ドラッグ＆ドロップ、キーボード操作などの具体的な移植経験。各APIについての評価は記事執筆時点のもの）",
-            url: "https://pfandrade.me/blog/mac-assed-swiftui-app/",
-          },
-          {
-            label:
-              "John Gruber, SwiftUI-Only Makes It Easy to Develop Bad Apps（2026-06-07、従来の操作上の保証と、macOS 26のJournalで本人が経験したUndoの問題。個別事例からSwiftUIのすべての実装について結論を出さない）",
-            url: "https://daringfireball.net/2026/06/swiftui_only_makes_it_easy_to_develop_bad_apps",
-          },
-        ],
         summary:
           "OSの部品で見た目を揃えても、利用者が期待する操作ができるとは限らず、外観に加えて状態や操作の意味をプラットフォームと揃えることもアプリケーションの品質を支えることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3627,13 +3315,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-ffi-boundaries",
         lines: TECH_LESSON_LINES["tm-mo-ffi-boundaries"],
-        links: [
-          {
-            label:
-              "Mitchell Hashimoto, We Rewrote the Ghostty GTK Application（2025-08-14、Ghosttyの共通コアとプラットフォーム実装、GObjectの寿命管理・変更通知への統合、ValgrindによるFFI境界の検証）",
-            url: "https://mitchellh.com/writing/ghostty-gtk-rewrite",
-          },
-        ],
         summary:
           "FFIなどでOSの機能を呼び出せるようになっても、呼び出した先の仕組みが期待する規則まで理解できているとは限らず、境界の両側の規則を理解し、寿命と責務を整合させることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -3642,18 +3323,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-mo-less-rendering",
         lines: TECH_LESSON_LINES["tm-mo-less-rendering"],
-        links: [
-          {
-            label:
-              "Nathan Sobo, Zed 1.0（2026-04-29、Atom・Electronの経験を踏まえた独自のUI基盤への投資と、複数OSのエディタ機能を実現するための長期的な開発）",
-            url: "https://zed.dev/blog/zed-1-0",
-          },
-          {
-            label:
-              "Anthony Eid, This Month in GPUI: November 2026（2026-12-17、特にGPU Pipeline・Retained mode・Frame timing on macOS。描画基盤の維持費、消費電力、時刻に基づくアニメーション、レイアウトキャッシュ、overdrawの削減。測定結果は対象やハードウェア、同時期の変更に依存する）",
-            url: "https://zed.dev/blog/this-month-in-gpui-2026-11",
-          },
-        ],
         summary:
           "描画を速く実行できるようにすることと、不要な描画の仕事を行わないようにすることは異なり、画面が変化しない時間や長時間の利用で使う端末の資源まで設計の対象にすることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4000,18 +3669,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-meaningful-choice",
         lines: TECH_LESSON_LINES["tm-ga-meaningful-choice"],
-        links: [
-          {
-            label:
-              "桜井政博, B: ゲーム性2（まとめ動画） #07〜#15（2024-11-08、リスクとリターンの定義、報酬、対戦の複雑さ、リトライ等に関する本人の解説）",
-            url: "https://www.youtube.com/watch?v=bFS5BHu1n5A",
-          },
-          {
-            label:
-              "桜井政博, カービィのエアライダー：一問一答！（2026-03-13掲載「遊び方の正解をひとつにしない」、2026-03-17掲載「走りの個性を増やすために」。前者は地形と駆け引き、後者は選択するキャラクターの特性と理解しやすさについて）",
-            url: "https://www.nintendo.com/jp/games/switch2/aaaba/director/index.html",
-          },
-        ],
         summary:
           "プレイヤーに与える選択肢の数が増えることと、何を選ぶのかについて考える余地が増えることは異なり、何を感じ、何を考え、どんな理由で次の行動を選ぶのかという関係を作ることにゲームデザインの専門性があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4020,13 +3677,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-balance",
         lines: TECH_LESSON_LINES["tm-ga-balance"],
-        links: [
-          {
-            label:
-              "Kevin “Captain Gameplay” Huang, Riot Games: /dev: Mel Midscope（2026-10-20、勝率・選択率・禁止率と対戦相手の不満、複数の調整案が成立しなかった理由、キャラクターの能力と体験の見直し。Patch 26.22に向けた開発者の報告）",
-            url: "https://www.leagueoflegends.com/en-us/news/dev/dev-mel-midscope/",
-          },
-        ],
         summary:
           "勝率がほぼ揃ったことでバランスの問題がすべて解決したとは限らず、異なる選択をする人同士にどんな関係や経験が生まれるのかも設計の対象であり、負けたときに何を理解し次に何を試したいと思えるのかも遊びが続くための重要な性質であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4035,23 +3685,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-procedural",
         lines: TECH_LESSON_LINES["tm-ga-procedural"],
-        links: [
-          {
-            label:
-              "Brian Bucklew, Jason Grinblat, Tapping into the potential of procedural generation in Caves of Qud（2022-03-10、本人たちへのインタビュー。手作りの場所と自動生成の組み合わせ、文化・歴史・世界の表現についての原典）",
-            url: "https://www.gamedeveloper.com/design/tapping-into-the-potential-of-procedural-generation-in-caves-of-qud",
-          },
-          {
-            label:
-              "Freehold Games, Systems-driven design in Caves of Qud（2025-06-18、Unity公式の開発者紹介。2:57以降、手続き型生成と物語。公開されている概要・構成を補足資料として参照）",
-            url: "https://www.youtube.com/watch?v=94oEb0ab_MU",
-          },
-          {
-            label:
-              "Brian Bucklew, RPG Site: Interview on Caves of Qud's Development（2026-04-26、本人インタビュー、既存の形式に収まらない体験を作ることと、長期にわたる開発経験）",
-            url: "https://www.rpgsite.net/interview/20000-brian-bucklew-caves-of-qud-interview-expansions-switch-port-unity-controller-support-coffee",
-          },
-        ],
         summary:
           "手続き型生成で作られたものの量と、その世界を体験して得られる価値は別であり、生成されるものが何で、どんな関係を持ち、何を人間が意図して残すのかを設計することにも創造性があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4060,18 +3693,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-frame-timing",
         lines: TECH_LESSON_LINES["tm-ga-frame-timing"],
-        links: [
-          {
-            label:
-              "Kenzo ter Elst, Daniele Vettorel, Allan Bentham, Mihnea Balta, Game engines and shader stuttering: Unreal Engine's solution to the problem（2025-02-04、PSO、事前準備、組み合わせの増大、ドライバーキャッシュ、初回の問題、当時の未対応ケースと読み込み時間・メモリとのトレードオフ。特定のエンジンがあらゆる処理落ちを解決したと解釈しない）",
-            url: "https://www.unrealengine.com/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem",
-          },
-          {
-            label:
-              "Godot Engine, Reducing stutter from shader (pipeline) compilations（原理と別のエンジンにおける対策を補足する公式資料、latest版であることに留意）",
-            url: "https://docs.godotengine.org/en/latest/tutorials/performance/pipeline_compilations.html",
-          },
-        ],
         summary:
           "平均FPSが高いことと違和感なく操作できることは必ずしも一致せず、いつ、どの程度描画が遅れるのかも重要であり、どの時間にどの仕事を割り当てるのかを理解することにも性能の専門性があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4080,18 +3701,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-netcode-fairness",
         lines: TECH_LESSON_LINES["tm-ga-netcode-fairness"],
-        links: [
-          {
-            label:
-              "Tony “Riot Pond3r” Cannon, How 2XKO Handles Online Play（2025-10-16、オンラインを前提にした開発・プレイテスト、サーバーによる時間の調整、入力遅延、Fair Play Mode、対戦結果の検証。当時の実験的機能・製品固有の設計と一般的な原理を区別する）",
-            url: "https://2xko.riotgames.com/en-us/news/dev/how-2xko-handles-online-play/",
-          },
-          {
-            label:
-              "Rseding, Factorio: Friday Facts #415 – Fix, Improve, Optimize（2024-06-14、決定論的なシミュレーションにおける並行処理と再現性の問題を補足する別製品の実装事例）",
-            url: "https://www.factorio.com/blog/post/fff-415",
-          },
-        ],
         summary:
           "通信の遅延を小さくするだけでは、すべてのプレイヤーが同じ条件で遊べることは実現できず、どの操作をいつ成立させ、どんな食い違いを許し、誰にどの負担を求めるのかというネットワークの設計がゲームの規則の一部になることがあると、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4100,23 +3709,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-dev-tools",
         lines: TECH_LESSON_LINES["tm-ga-dev-tools"],
-        links: [
-          {
-            label:
-              "Carter Anderson, Bevy's Sixth Birthday（2026-08-10、特にBSN、Bevy UI、Jackdaw、Bevy Metrics。エンジンの実行基盤とシーンの記述・編集環境の関係、当時の開発中の機能）",
-            url: "https://bevy.org/news/bevys-sixth-birthday/",
-          },
-          {
-            label:
-              "Unity開発チーム, Skipping domain reload: faster iteration using the MethodReload feature（2026-10-22、実験的パッケージ、メソッド本体を差し替える設計、変更可能な範囲、開発中と製品の実行の違い、既存のHot Reload手段との比較）",
-            url: "https://unity.com/blog/skipping-domain-reload-faster-iteration-using-the-methodreload-feature",
-          },
-          {
-            label:
-              "Matt Edmondson, Tools That Share the Runtime（2025-12-04、実務・個人開発の経験に基づく、制作ツールとランタイムの型や描画基盤の共有、制作速度と保守のトレードオフに関する補足）",
-            url: "https://matthewedmondson.com/blog/tools-that-share-the-runtime/",
-          },
-        ],
         summary:
           "地形の編集やキャラクターの性能の調整に使う制作の道具は、最終的な画面には存在しないかもしれないが、作る人がどれだけ仮説を試し、発見を作品へ反映できるのかに関わり、良いゲームが生まれる制作環境を整えることにもエンジニアリングの価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4125,18 +3717,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-accessibility",
         lines: TECH_LESSON_LINES["tm-ga-accessibility"],
-        links: [
-          {
-            label:
-              "桜井政博, カービィのエアライダー：一問一答！（2026-03-24掲載「『遊べない』理由をなるべく減らすために」。画面酔い対策の企画・実際に影響を受ける人を含めた検証と、ゲームの魅力との両立）",
-            url: "https://www.nintendo.com/jp/games/switch2/aaaba/director/index.html",
-          },
-          {
-            label:
-              "Philip Crabtree, How Promise Mascot Agency is Being Built with Accessibility in Mind（2025-03-20、Xbox Wireの本人インタビュー。操作の代替、時間制限、Adaptive Controller、ゲーム全体での利用を考慮。特定の対応によってすべての人が遊べると一般化しない）",
-            url: "https://news.xbox.com/en-us/2025/03/20/how-promise-mascot-agency-built-with-accessibility/",
-          },
-        ],
         summary:
           "作品として意図した困難と、楽しむための操作や情報を利用できないことは必ずしも同じではなく、アクセシビリティを考えるうえでも、ゲームを簡単にするか難しくするかの二択ではなく、プレイヤーにどんな困難に向き合ってほしいのかを理解することが重要であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4145,13 +3725,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ga-end-of-service",
         lines: TECH_LESSON_LINES["tm-ga-end-of-service"],
-        links: [
-          {
-            label:
-              "Seph Newman, Offlining a Live Game With .NET Native AOT（2026-02-26、Towerborneのバックエンド責任者本人による移行記録。サーバーに存在したゲームルール、既存コード・テストの再利用、.NET Native AOT、端末内の保存、複数プラットフォームへの対応、運営終了後の遊びに関する考え。個別の移行方法があらゆる作品に適用可能とはしない）",
-            url: "https://sephnewman.substack.com/p/offlining-a-live-game-with-net-native",
-          },
-        ],
         summary:
           "オンラインのゲームの運営終了は、事業や組織の都合で起きることがあり、作品の価値がなくなったことを必ずしも意味せず、運営を終えた後に何が残り、作品を長く楽しめる可能性をどう作れるのかを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4492,18 +4065,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-design-automation",
         lines: TECH_LESSON_LINES["tm-em-design-automation"],
-        links: [
-          {
-            label:
-              "atopile開発チーム, atopile can now lay out your board（2026-10-13、エージェントによるPCB編集、検証規則、未対応の物理的評価、コードから生成される設計ビュー。公開時点の機能と将来計画を区別する）",
-            url: "https://atopile.io/blog/atopile-0-16-15",
-          },
-          {
-            label:
-              "Cody Stetzel, PCB Applications and Constraint Literacy: Why Automated PCB Layout Has to Learn Physics First（2026-04-28、QuilterのBen、Fayaz、Danら開発者の考え、物理評価を組み込んだ探索、配置・配線の制約の相互作用。自社技術を紹介する発信であることに留意）",
-            url: "https://www.quilter.ai/blog/pcb-applications-automated",
-          },
-        ],
         summary:
           "人間が配線を一本ずつ引けることだけが基板設計の専門性ではなく、より多くの設計を試せるようになったとき、何を実現するためにどんな制約を設け、どの証拠で設計の妥当性を判断するのかという関係を理解することにハードウェア設計を学ぶ意味があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4512,18 +4073,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-datasheet",
         lines: TECH_LESSON_LINES["tm-em-datasheet"],
-        links: [
-          {
-            label:
-              "Eben Upton, RP2350 A4, RP2354, and a new Hacking Challenge（2025-07-29、発売時のA2ステッピング、GPIOのErratum 9、A4での修正、残る既知の問題）",
-            url: "https://www.raspberrypi.com/news/rp2350-a4-rp2354-and-a-new-hacking-challenge/",
-          },
-          {
-            label:
-              "Raspberry Pi, PCN 28 – A4 stepping（2025-06-01発行、2025-07-29改訂、製造変更の公式通知。改訂版の識別、Errata、SDKと移行条件）",
-            url: "https://pip-assets.raspberrypi.com/categories/1263-pcn/documents/RP-008771-CC-2-RP235x%20A4%20stepping%20PCN.pdf",
-          },
-        ],
         summary:
           "データシートに書かれた値を知ることと、手元の部品がどんな条件でどう動くのかを知ることは同じではなく、仕様がどの条件で成り立ち、どこに例外があり、実物とどう対応しているのかを理解することを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4532,13 +4081,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-measurement",
         lines: TECH_LESSON_LINES["tm-em-measurement"],
-        links: [
-          {
-            label:
-              "Eric Bogatin, Signal and Power Integrity Tutorial: How PDN Design Affects Board-level Noise（2026-04-23、プローブによる測定への影響、基板上とチップ内部の電源ノイズの違い、周波数に応じたPDNの振る舞い）",
-            url: "https://www.teledynelecroy.com/oscilloscope/blog/how-pdn-design-affects-board-level-noise/",
-          },
-        ],
         summary:
           "測定器に数値や波形が表示されたことと、知りたい現象を正しく観察できたことは同じではなく、数字を得る能力とその数字が何を表しているのかを理解する能力は別であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4547,13 +4089,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-timing",
         lines: TECH_LESSON_LINES["tm-em-timing"],
-        links: [
-          {
-            label:
-              "Andrei Gorine, Engineering Real-Time: Lessons Learned While Chasing Determinism, Part 2（2025-11-25、リアルタイムDBのスケジューリング、時間予算、実行中の検証点、ロールバックに必要な時間、実環境での計測。DB固有の方法をすべての組み込み機器に推奨するものではない）",
-            url: "https://embeddedcomputing.com/technology/software-and-os/engineering-real-time-lessons-learned-while-chasing-determinism-part-2",
-          },
-        ],
         summary:
           "機器の利用目的によっては、平均してどれだけ速く動くかよりも、必要な処理を定められた時間内に実行できるかの方が重要になり、出力される値だけでなく、その値が得られる時刻も機能の一部になることがあると、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4562,13 +4097,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-battery-life",
         lines: TECH_LESSON_LINES["tm-em-battery-life"],
-        links: [
-          {
-            label:
-              "Joel Kauppo, Introducing the nRF54L15 Tag: Tiny, dual-antenna prototyping platform（2026-06-16、特にBattery lifeの章。広告間隔・データ量・送信電力、平均電流とピーク電流、CPUの処理負荷。記事の試算は特定の電池・通信条件に依存する）",
-            url: "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/introducing-the-nrf54l15-tag-tiny-dual-antenna-prototyping-platform?pifragment-875=1",
-          },
-        ],
         summary:
           "部品単体の消費電力が小さいことと、実際の機器が電池で長く安定して動くことは異なり、利用者に必要なことを実現しながら、使える電力をいつ、何のために割り当てるのかを決めることが低消費電力の設計であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4577,18 +4105,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-hardware-in-loop",
         lines: TECH_LESSON_LINES["tm-em-hardware-in-loop"],
-        links: [
-          {
-            label:
-              "Christian Walter, QEMU to Hardware: Our Testing Approach（2026-04-16、Canopyの実機・QEMUによるCI、プラットフォームに依存する問題と依存しない問題の分離、実機の自動検証）",
-            url: "https://canopybmc.org/blog/qemu-to-hardware-testing-approach/",
-          },
-          {
-            label:
-              "Antmicro開発チーム, Improved simulation-based testing of Google's ChromiumOS FPMCU with Renode support for the RISC-V Andes D25F core and the related Egis ET171 SoC（2026-05-05、ChromeOSのファームウェアCI、CPUと周辺機器のモデル化、検証対象の拡張）",
-            url: "https://antmicro.com/blog/2026/05/andes-d25f-based-egis-et171-in-renode",
-          },
-        ],
         summary:
           "実機を必要とする開発でも、あらゆる変更を実機でしか検証できないわけではなく、実機への依存が必要な場所と必要でない場所を見極めることも組み込みの開発環境を設計する能力であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4597,13 +4113,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-safe-updates",
         lines: TECH_LESSON_LINES["tm-em-safe-updates"],
-        links: [
-          {
-            label:
-              "Konstantin Kondrashov, Recovery Bootloader（2026-07-27、アプリケーションとブートローダーのOTA更新の違い、復旧用イメージ、更新結果の確認、アンチロールバック。対象チップのROMによる対応が必要であり、全機器に同じ方法が利用できるとはしない）",
-            url: "https://developer.espressif.com/blog/2026/07/esp-idf-bootloader-recovery/",
-          },
-        ],
         summary:
           "OTAで更新できる仕組みを作ることと、更新に失敗しても利用者が機器を使い続けられるようにすることは別であり、失敗を避けることに加えて、失敗が起きても利用者が著しい不利益を受けない構造を作ることが、機器を届けた後まで含めた設計であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4612,18 +4121,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-em-manufacturing",
         lines: TECH_LESSON_LINES["tm-em-manufacturing"],
-        links: [
-          {
-            label:
-              "Nirav Patel, One Key Module Developer Program Recap（2026-09-10、Frameworkの創業者本人による商品化中止の説明。材料・組み立て費用・歩留まり、開発者による実際の試作、部品の壊れやすさと寸法制約の衝突）",
-            url: "https://frame.work/blog/one-key-module-developer-program-recap",
-          },
-          {
-            label:
-              "Richard Hammerl, EVT vs. DVT vs. PVT: How to Validate Consumer Electronics Before Production（2026-12-04、技術・製品・製造工程で検証する内容の違い、設計リビジョンと検証結果の対応）",
-            url: "https://www.autodesk.com/products/fusion-360/blog/learn-what-to-test-during-evt-dvt-and-pvt-which-results-to-document-and-how-connected-design-workflows-support-the-move-into-production/",
-          },
-        ],
         summary:
           "一台の試作品を動かすことと、同じ機器を多くの人に届けることは異なる問題であり、作ったものを使う人、製造する人、検査する人、修理する人にとってどんな構造が成り立つのかを想像することにも価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4795,23 +4292,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-cs-limits-of-computation",
         lines: TECH_LESSON_LINES["tm-cs-limits-of-computation"],
-        links: [
-          {
-            label:
-              "Ryan Williams, Projects and Theorems — Simulating Time With Square-Root Space（2025年の本人による研究解説、STOC 2025 Best Paper Award）",
-            url: "https://people.csail.mit.edu/rrw/projects.html",
-          },
-          {
-            label:
-              "Ryan Williams, Simulating Time With Square-Root Space（2025年、研究論文）",
-            url: "https://eccc.weizmann.ac.il/report/2025/017/",
-          },
-          {
-            label:
-              "Ryan Williams, Simulating Time With Square-Root Space（2025-03-10、Institute for Advanced Studyでの本人の講演・公開要旨）",
-            url: "https://www.ias.edu/video/simulating-time-square-root-space",
-          },
-        ],
         summary:
           "計算量や計算可能性には基本的な関係でさえまだ分かっていないことが多く、当然と思われていた制約が覆ることもあることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4820,18 +4300,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-cs-meaning-of-optimal",
         lines: TECH_LESSON_LINES["tm-cs-meaning-of-optimal"],
-        links: [
-          {
-            label:
-              "Martin Farach-Colton, Andrew Krapivin, William Kuszmaul, Optimal Bounds for Open Addressing Without Reordering（2025-01-04公開、論文のTheorem 1・2およびIntroduction。FOCS 2024発表）",
-            url: "https://arxiv.org/abs/2501.02305",
-          },
-          {
-            label:
-              "Andrew Krapivin, Optimal Bounds for Open Addressing Without Reordering（著者本人の研究紹介）",
-            url: "https://andrewkrapivin.net/publication/optimal-bounds-for-open-addressing-without-reordering",
-          },
-        ],
         summary:
           "長く使われているデータ構造でも効率の限界がすべて分かっているわけではなく、最良の計算量を覚えるだけでなく、「最適」が何を効率と定義し、どの条件のもとで成り立つのかを知ることにも価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4840,13 +4308,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-cs-language-machine",
         lines: TECH_LESSON_LINES["tm-cs-language-machine"],
-        links: [
-          {
-            label:
-              "Ralf Jung, How to use storytelling to fit inline assembly into Rust（2026-03-13、本人による研究上の提案と具体例）",
-            url: "https://www.ralfj.de/blog/2026/03/13/inline-asm.html",
-          },
-        ],
         summary:
           "プログラミング言語は物理的な機械の上に別の機械を定義していると考えられ、構文やライブラリの使い方を知ることと、言語が何を保証し、どういう意味でプログラムを実行しているのかを知ることは異なることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4855,13 +4316,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-cs-numerical-computing",
         lines: TECH_LESSON_LINES["tm-cs-numerical-computing"],
-        links: [
-          {
-            label:
-              "John D. Cook, Numerical problem with an interest calculation（2025-07-20、本人が遭遇した数値計算の例。コメント欄のThomas Moertelによる補足およびCookによる応答も参照。平方根の例は本レッスン独自の説明）",
-            url: "https://www.johndcook.com/blog/2025/07/20/interest-tech-note/",
-          },
-        ],
         summary:
           "数学では同じ結果になる式がコンピュータの上では異なる結果になることがあり、数学の対象と有限の表現との差を扱う数値計算という分野を、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4870,13 +4324,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-cs-information-discard",
         lines: TECH_LESSON_LINES["tm-cs-information-discard"],
-        links: [
-          {
-            label:
-              "Henry Conklin, I am, myself, a lossy compression（2026-05-15、Princeton Laboratory for Artificial Intelligence Research Blog。ICLR 2026論文Learning is Forgetting: LLM Training As Lossy Compressionの著者本人による解説。Lossless vs. lossy、Rate-distortion theory & the information bottleneckなど）",
-            url: "https://blog.ai.princeton.edu/2026/05/15/i-am-myself-a-lossy-compression/",
-          },
-        ],
         summary:
           "圧縮は保存の費用を減らすだけでなく、情報の何が重要で何を省いてよいかを扱うことでもあり、ある世界をどんな表現へ写し取り、何を同じものとして扱うかが、情報を利用する可能性と限界を形作ることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4885,13 +4332,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-cs-prove-without-revealing",
         lines: TECH_LESSON_LINES["tm-cs-prove-without-revealing"],
-        links: [
-          {
-            label:
-              "Justin Thaler, Recent Advances in Zero-Knowledge Proofs and SNARKs: Faster Provers, Shorter Proofs, and Post-Quantum Security（2026-10-28、NIST Workshop on Privacy-Enhancing Cryptographyでの本人の講演・公開要旨）",
-            url: "https://csrc.nist.gov/presentations/2026/wpec2026-3a1",
-          },
-        ],
         summary:
           "学生であることを示すために学生証のすべてを見せる必要があるとは限らず、暗号学では、ある人が何を知り、何を知る必要がなく、何を根拠に相手の主張を信頼できるのかという関係を数学的な対象として扱えることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -4900,13 +4340,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-cs-programming-for-whom",
         lines: TECH_LESSON_LINES["tm-cs-programming-for-whom"],
-        links: [
-          {
-            label:
-              "Mark Guzdial, CS doesn't have a monopoly on computing education: Programming is for everyone（2025-03-05、コンピュータサイエンス教育研究者本人による、非専攻学生の計算教育についての発信）",
-            url: "https://computinged.wordpress.com/2025/03/05/cs-doesnt-have-a-monopoly-on-computing-education-programming-is-for-everyone/",
-          },
-        ],
         summary:
           "コンピュータで表現したり考えたりする人のすべてがエンジニアを目指すわけではなく、エンジニアではない人が計算を使えるようにする研究にも独立した価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5132,23 +4565,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-secure-by-default",
         lines: TECH_LESSON_LINES["tm-se-secure-by-default"],
-        links: [
-          {
-            label:
-              "Jen Easterly, Jack Cable, Advancing Secure by Design Through Security Research（2025-04-25、両名による政策提言。法制度に関する記述は米国についての提案であり、日本の法的な運用について述べたものではない）",
-            url: "https://www.lawfaremedia.org/article/advancing-secure-by-design-through-security-research",
-          },
-          {
-            label:
-              "Jack Cable, A CISA secure-by-design guru makes the case for the future of the initiative（2025-01-16、本人へのインタビュー）",
-            url: "https://cyberscoop.com/jack-cable-cisa-secure-by-design-exit-interview/",
-          },
-          {
-            label:
-              "CISA, Secure by Design Pledge（自主的な誓約と目標の原資料）",
-            url: "https://www.cisa.gov/sites/default/files/2024-05/CISA%20Secure%20by%20Design%20Pledge_508c.pdf",
-          },
-        ],
         summary:
           "安全な設定を選べることと多くの利用者が安全に使えていることは異なり、利用する側の役割は残りつつも、利用者の能力や環境によって安全性に大きな差が生まれないようにすることもセキュリティに関わる設計の一つであることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5157,23 +4573,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-vulnerability-classes",
         lines: TECH_LESSON_LINES["tm-se-vulnerability-classes"],
-        links: [
-          {
-            label:
-              "Jeff Vander Stoep, Rust in Android: move fast and fix things（2025-11-13、Androidの開発者本人による観測データと事例。本文は2025年のブログ一覧でも確認できる）",
-            url: "https://security.googleblog.com/2025/11/rust-in-android-move-fast-fix-things.html",
-          },
-          {
-            label:
-              "2025年のブログ一覧（Rust in Android: move fast and fix things）",
-            url: "https://security.googleblog.com/2025",
-          },
-          {
-            label:
-              "Alex Rebert, Ben Laurie, Murali Vijayaraghavan, Alex Richardson, Securing tomorrow's software: the need for memory safety standards（2025-02-25、メモリ安全性を標準化するための提案）",
-            url: "https://blog.google/security/securing-tomorrows-software-need-for/",
-          },
-        ],
         summary:
           "見つかった脆弱性を修正し続けることとは別に、似た種類の問題が発生する仕組みそのものを変えられることがあり、将来同じ問題を修正しなくて済むようにする能力にもセキュリティの専門性があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5182,23 +4581,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-human-error",
         lines: TECH_LESSON_LINES["tm-se-human-error"],
-        links: [
-          {
-            label:
-              "Troy Hunt, A Sneaky Phish Just Grabbed my Mailchimp Mailing List（2025-03-25、本人によるインシデント報告と振り返り）",
-            url: "https://www.troyhunt.com/a-sneaky-phish-just-grabbed-my-mailchimp-mailing-list/",
-          },
-          {
-            label:
-              "Troy Hunt, Passkeys for Normal People（2025-05-05、パスキーの性質、利用体験、制約についての本人の解説）",
-            url: "https://www.troyhunt.com/passkeys-for-normal-people/",
-          },
-          {
-            label:
-              "Troy Hunt, HIBP Mega Update: Passkeys, k-Anonymity Searches, Massive Speed Enhancements and a Bulk Domain Verification API（2026年、サービス提供者本人による導入事例）",
-            url: "https://www.troyhunt.com/passkeys-k-anonymity-searches-massive-speed-enhancements-bulk-domain-verification-api/",
-          },
-        ],
         summary:
           "知識があり普段から気をつけている人でも判断を誤ることはあり、誤った利用者を責めるのではなく、人間が誤ることを前提に被害につながりにくい仕組みを作るという見方を、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5207,18 +4589,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-whom-encryption-protects",
         lines: TECH_LESSON_LINES["tm-se-whom-encryption-protects"],
-        links: [
-          {
-            label:
-              "Matthew Green, A bit more on Twitter/X’s new encrypted messaging（2025-06-09、翌日に追記。暗号学者本人による当時のキー管理・信頼モデルの分析）",
-            url: "https://blog.cryptographyengineering.com/2025/06/09/a-bit-more-on-twitter-xs-new-encrypted-messaging/",
-          },
-          {
-            label:
-              "Signal開発チーム（jimio名義）, Introducing Signal Secure Backups（2025-09-08、当初の公開時点における暗号化バックアップの設計説明）",
-            url: "https://signal.org/blog/introducing-secure-backups/",
-          },
-        ],
         summary:
           "暗号化されていると知っただけでは誰から情報を守れるのかは分からず、鍵を誰が使えるのかで安全性の性質が変わり、提供者が中身を読めないことは提供者が復旧できないことでもあるという点と、善意に頼らずに約束を仕組みで実現するという暗号技術の意味を、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5227,13 +4597,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-patch-delivery",
         lines: TECH_LESSON_LINES["tm-se-patch-delivery"],
-        links: [
-          {
-            label:
-              "Natalie Silvanovich, Policy and Disclosure: 2026 Edition（2026-11-13、Google Project Zeroの研究者本人による公開方針の変更と背景。将来の方針移行は発表時点の計画として扱う）",
-            url: "https://projectzero.google/2026/11/disclosure-policy.html",
-          },
-        ],
         summary:
           "脆弱性の修正版を公開しても古いバージョンを使い続ける人にはまだ問題が残り、修正によっていつ、どの利用者が実際に守られるようになったのかまでがセキュリティの問題であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5242,23 +4605,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-after-easy-discovery",
         lines: TECH_LESSON_LINES["tm-se-after-easy-discovery"],
-        links: [
-          {
-            label:
-              "Daniel Stenberg, The end of the curl bug-bounty（2026-01-26、報奨金の終了とその背景についての本人の説明）",
-            url: "https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/",
-          },
-          {
-            label:
-              "Daniel Stenberg, High-Quality Chaos（2026-04-22、報告量と品質の変化についての本人の観測）",
-            url: "https://daniel.haxx.se/blog/2026/04/22/high-quality-chaos/",
-          },
-          {
-            label:
-              "Daniel Stenberg, “ignore the slop”（2026-10-22、AIが関与した正しい報告を無視できない理由と報告の質についての本人の見解）",
-            url: "https://daniel.haxx.se/blog/2026/10/22/ignore-the-slop/",
-          },
-        ],
         summary:
           "AIで脆弱性を見つけやすくなっても、それだけで安全な社会が実現するわけではなく、発見した問題を確認し、対応し、修正を届ける人や仕組みも必要で、発見した人とその情報を受け取って改善する人の協力が問われることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5267,18 +4613,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-se-silent-alerts",
         lines: TECH_LESSON_LINES["tm-se-silent-alerts"],
-        links: [
-          {
-            label:
-              "Ron Scott-Adams, Hypotheses, telemetry, and human judgment: Inside Cisco Talos Threat Hunting（2026-06-04、実務家本人による仮説駆動の脅威ハンティングの解説）",
-            url: "https://blog.talosintelligence.com/hypotheses-telemetry-and-human-judgment-inside-cisco-talos-threat-hunting/",
-          },
-          {
-            label:
-              "Anton Chuvakin, The SOC Metrics that Matter…or Do They?（2025-02-20、SOCの評価についての考察）",
-            url: "https://www.googlecloudcommunity.com/gc/Community-Blog/The-SOC-Metrics-that-Matter-or-Do-They/ba-p/873173",
-          },
-        ],
         summary:
           "警告が一つも出ていないことは攻撃がないことを意味するとは限らず、得られた証拠から何を主張でき、別の説明が成り立たないか、何がまだ判断できないのかを扱うこともセキュリティの検知であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5522,18 +4856,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-modeling-with-ai",
         lines: TECH_LESSON_LINES["tm-de-modeling-with-ai"],
-        links: [
-          {
-            label:
-              "Joe Reis, Data Modeling is Dead (Again), 2026 Edition. Part 1（2025-12-23、AIを根拠とするモデル不要論の整理）",
-            url: "https://practicaldatamodeling.substack.com/p/data-modeling-is-dead-again-2026",
-          },
-          {
-            label:
-              "Joe Reis, Data Modeling is Dead (Again), 2026 Edition. Part 2（2026-02-04、抽象化の漏れ、業務の理解、モデリングの水準、試作と本番の区別についての反論）",
-            url: "https://practicaldatamodeling.substack.com/p/data-modeling-is-dead-again-2026-df6",
-          },
-        ],
         summary:
           "AIがテーブルの定義やSQLを生成できるようになっても、現実をどう理解し、どんな前提を共有し、誤っていたときにどこを変えるのかという判断をデータの構造として残すことにもモデリングの価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5542,13 +4864,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-data-contracts",
         lines: TECH_LESSON_LINES["tm-de-data-contracts"],
-        links: [
-          {
-            label:
-              "Chad Sanderson, Why You Can't Seem to Adopt Data Contracts, No Matter How Hard You Try（2026-07-21、本人によるコントラクト中心の見方の再考。Gableの事業に関連する立場からの発信であることにも留意）",
-            url: "https://www.gable.ai/blog/why-you-cant-seem-to-adopt-data-contracts-no-matter-how-hard-you-try",
-          },
-        ],
         summary:
           "データコントラクトの数を増やしても、それだけでデータを信頼できるとは限らず、守る価値のある約束を理解し、仕組みとして維持できるようにすることも設計であることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5557,22 +4872,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-scale-of-compute",
         lines: TECH_LESSON_LINES["tm-de-scale-of-compute"],
-        links: [
-          {
-            label: "Jordan Tigani, Big Data is Dead（2023年、問題提起の原典）",
-            url: "https://motherduck.com/blog/big-data-is-dead/",
-          },
-          {
-            label:
-              "Jordan Tigani, Bringing the Big Ducks（2026-10-28、単一ノードの計算能力とMotherDuck上の測定事例。異なる時期や条件で得た測定結果を用いており、普遍的な製品ランキングとしては扱わない）",
-            url: "https://motherduck.com/blog/bigger-ducks/",
-          },
-          {
-            label:
-              "Hannes Mühleisenら, Saving Private Hash Join（2025-09-01、メモリの限界を超えるハッシュ結合の処理に関する研究。単一ノードでの処理可能性を補足する技術資料）",
-            url: "https://www.duckdb.org/library/saving-private-hash-join-vldb/",
-          },
-        ],
         summary:
           "たくさんのデータを保存していることは、処理に必ずたくさんのコンピュータが要ることを意味せず、分散技術を扱えることに価値があるのと同じように、分散させずに要求を満たせる条件を見つけられることにも専門性があることを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5581,13 +4880,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-delivering-data",
         lines: TECH_LESSON_LINES["tm-de-delivering-data"],
-        links: [
-          {
-            label:
-              "Simon Späti, The Dagster Almanack: From Complexity to Composability（2026-05-19、長期利用者本人の実務経験と、タスク中心からデータアセット中心への転換、パーティション、依存関係、初期の学習コストについての解説）",
-            url: "https://dagster.io/blog/the-dagster-almanack-from-complexity-to-composability",
-          },
-        ],
         summary:
           "処理が成功したと表示されることと、利用者が必要なデータを必要なときに使える状態にあることは異なり、何をもって正常や完了とするのかを利用者の視点から定義することを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5596,13 +4888,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-bitemporal",
         lines: TECH_LESSON_LINES["tm-de-bitemporal"],
-        links: [
-          {
-            label:
-              "James Henderson, XTDB meets kdb+（2026-10-08、開発者本人による時系列データと二時点の履歴管理・訂正の違いの解説）",
-            url: "https://www.xtdb.com/blog/xtdb-meets-kdb",
-          },
-        ],
         summary:
           "ある時点で実際に成り立っていたことと、その時点で私たちが知っていたことを区別する必要がある場合があり、何を後から知ることができる状態にするのかを設計することを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5611,22 +4896,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-open-formats",
         lines: TECH_LESSON_LINES["tm-de-open-formats"],
-        links: [
-          {
-            label:
-              "Jason Reid, Ryan Blue, Daniel Weeks, Michelle Leon, Advancing Apache Iceberg on Databricks: Iceberg v3 GA, Open Sharing, and Unified Governance（2026-05-28、Iceberg開発に携わる著者らによる製品発表。製品の優位性を一般化しない）",
-            url: "https://www.databricks.com/blog/unity-catalog-and-next-era-apache-icebergtm",
-          },
-          {
-            label:
-              "Apache Iceberg, Table Spec・REST Catalog Spec（テーブルのメタデータとカタログ操作の責務の確認に用いた原仕様）",
-            url: "https://iceberg.apache.org/spec/",
-          },
-          {
-            label: "Apache Iceberg, REST Catalog Spec",
-            url: "https://iceberg.apache.org/rest-catalog-spec/",
-          },
-        ],
         summary:
           "オープンな形式で保存していることと、別の仕組みへ移っても同じようにデータを扱えることは必ずしも同じではなく、どの情報が標準の仕様で保たれ、どの機能が特定のサービスに委ねられているのかを把握することを、案内役と話しながら知る。",
         timing: "いつでも",
@@ -5635,18 +4904,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-de-semantic-metrics",
         lines: TECH_LESSON_LINES["tm-de-semantic-metrics"],
-        links: [
-          {
-            label:
-              "Pramod Sadalage, Prem Chandrasekaran, Making Your Data Ready for Agentic AI（2026-08-27、特にThe Context Layerおよびその下のMetrics as code。Martin Fowler本人の著述ではなく、上記二名による記事）",
-            url: "https://martinfowler.com/articles/making-data-ready-for-agentic-ai.html",
-          },
-          {
-            label:
-              "Dave Connors, Modernizing the Semantic Layer Spec（2026-01-21、dbtのセマンティックレイヤーの指標定義の見直しとその背景）",
-            url: "https://docs.getdbt.com/blog/modernizing-the-semantic-layer-spec",
-          },
-        ],
         summary:
           "自然言語の問い合わせからSQLを生成して数値を返せるだけでは、知りたかったことに答えられているとは限らず、指標の意味を問い合わせのたびに作り直さずに共有できる状態にすることを、案内役と話しながら知る。",
         timing: "いつでも",
