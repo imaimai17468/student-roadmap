@@ -179,8 +179,20 @@ export interface LessonCode {
 }
 
 /**
+ * A question the guide puts to the reader, with the owner's own thinking on
+ * it, `answer`, a paragraph to a line, which the reader opens if they want
+ * to. Nothing marks a reply right or wrong, and none is asked for.
+ */
+export interface LessonQuestion {
+  readonly answer: Array.NonEmptyReadonlyArray<string>;
+  readonly kind: "question";
+  readonly question: string;
+}
+
+/**
  * What one bubble of a lesson holds: a paragraph, a sentence set apart, a
- * quotation, an example, a list of items, a comparison, code, or a diagram.
+ * quotation, an example, a list of items, a comparison, code, a question
+ * with the owner's thinking on it, or a diagram.
  */
 export type LessonLine =
   | string
@@ -190,6 +202,7 @@ export type LessonLine =
   | LessonList
   | LessonComparison
   | LessonCode
+  | LessonQuestion
   | LessonDiagram;
 
 /** The lines of a lesson, which always has a first line to show. */

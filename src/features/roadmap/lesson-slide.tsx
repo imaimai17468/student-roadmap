@@ -17,6 +17,20 @@ import { LESSON_COPY } from "./roadmap-ui.content.ts";
 const LESSON_STEP_BUTTON =
   "inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-base font-medium text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 sm:h-10 [&_svg]:size-5";
 
+/**
+ * Where focus sits on a control inside the line on screen, such as
+ * 「考えを見る」 or a copy button, it moves to `button`, the step button
+ * pressed, before the line is replaced, so it is not lost with the line.
+ */
+const holdFocusOnStep = (button: HTMLButtonElement) => {
+  const line = button
+    .closest("[data-lesson-card]")
+    ?.querySelector("#lesson-line");
+  if (line?.contains(document.activeElement) === true) {
+    button.focus();
+  }
+};
+
 /** Each new line starts at its top, however far the one before it was scrolled. */
 const showLineFromTop = (line: HTMLDivElement | null) => {
   line?.closest("[data-lesson-line-scroller]")?.scrollTo({ top: 0 });
@@ -117,7 +131,8 @@ export const LessonSlide = ({
             LESSON_STEP_BUTTON,
             "relative z-10 cursor-pointer aria-disabled:cursor-default"
           )}
-          onClick={() => {
+          onClick={(event) => {
+            holdFocusOnStep(event.currentTarget);
             onStep("previous");
           }}
           ref={previousButtonRef}
@@ -134,7 +149,8 @@ export const LessonSlide = ({
             LESSON_STEP_BUTTON,
             "after:absolute after:inset-0 after:cursor-pointer aria-disabled:after:cursor-default"
           )}
-          onClick={() => {
+          onClick={(event) => {
+            holdFocusOnStep(event.currentTarget);
             onStep("next");
           }}
           ref={nextButtonRef}

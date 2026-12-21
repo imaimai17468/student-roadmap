@@ -13,8 +13,9 @@ export interface LessonBubbleProps {
 
 /**
  * What one bubble of a lesson shows: words, an example in its box, a
- * comparison of two sides, code with its description, or a diagram with its
- * description. A comparison, code and a diagram stand whole and type nothing.
+ * comparison of two sides, code with its description, a question with the
+ * owner's thinking folded under it, or a diagram with its description. A
+ * comparison, code, a question and a diagram stand whole and type nothing.
  */
 export const LessonBubble = ({
   bubble,

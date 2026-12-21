@@ -204,7 +204,7 @@ describe(openScreen, () => {
   );
 });
 
-describe("a comparison, code or an example coming in", () => {
+describe("each kind of line coming in", () => {
   it.each<readonly [string, LessonLine, Reveal]>([
     [
       "whole",
@@ -231,6 +231,15 @@ describe("a comparison, code or an example coming in", () => {
     ["typing", { items: ["一", "二"], kind: "list" }, "typing"],
     ["typing", { kind: "quote", source: "誰か", text: "引く" }, "typing"],
     ["typing", { kind: "statement", text: "急がない" }, "typing"],
+    [
+      "whole",
+      {
+        answer: ["見た目と変更理由は違う。"],
+        kind: "question",
+        question: "共通化すべきか？",
+      },
+      "whole",
+    ],
   ])(
     "should come in %s when the lesson opens moving on %o",
     (_, line, reveal) => {
@@ -533,11 +542,11 @@ describe(classifyLineClick, () => {
   );
 });
 
-/** A line holding a paragraph with a link in it, a button, a diagram's drawing, and code. */
+/** A line holding a paragraph with a link in it, a button, a disclosure, a diagram's drawing, and code. */
 const lineWithLinkAndDiagram = () => {
   const line = document.createElement("div");
   line.innerHTML =
-    '<p>段落<a href="#x"><span>リンク</span></a></p><button type="button"><span>コピー</span></button><div data-lesson-diagram=""><svg><g><text>図</text></g></svg></div><pre data-lesson-code-source=""><code>log(1)</code></pre>';
+    '<p>段落<a href="#x"><span>リンク</span></a></p><button type="button"><span>コピー</span></button><details><summary><span>考えを見る</span></summary></details><div data-lesson-diagram=""><svg><g><text>図</text></g></svg></div><pre data-lesson-code-source=""><code>log(1)</code></pre>';
   return line;
 };
 
@@ -546,6 +555,7 @@ describe(locateLineClick, () => {
     ["text", "p"],
     ["link", "a span"],
     ["control", "button span"],
+    ["control", "summary span"],
     ["scroller", "[data-lesson-diagram] text"],
     ["scroller", "[data-lesson-code-source] code"],
   ])("should land on %s when the click starts on %s", (target, selector) => {

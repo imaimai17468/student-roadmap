@@ -127,6 +127,40 @@ describe(LessonView, () => {
     ]);
   });
 
+  it.each(["次へ", "前へ"])(
+    "should move focus from 考えを見る to %s when the reader steps from a question with focus inside it",
+    (label) => {
+      giveElementsScrollTo();
+      const { container, getByRole } = renderLesson([
+        "前の段落",
+        {
+          answer: ["変更理由で分ける。"],
+          kind: "question",
+          question: "共通化すべきか？",
+        },
+        "次の段落",
+      ]);
+      fireEvent.click(getByRole("button", { name: "次へ" }));
+      container.querySelector<HTMLElement>("details summary")?.focus();
+      const button = getByRole("button", { name: label });
+
+      fireEvent.click(button);
+
+      expect(document.activeElement).toBe(button);
+    }
+  );
+
+  it("should leave focus where it was when the reader steps with focus outside the line", () => {
+    giveElementsScrollTo();
+    const { getByRole } = renderLesson(["前の段落", "次の段落"]);
+    const previous = getByRole("button", { name: "前へ" });
+    previous.focus();
+
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+
+    expect(document.activeElement).toBe(previous);
+  });
+
   it("should show which line is on screen out of every line when the reader steps through the lesson", () => {
     giveElementsScrollTo();
     const { container, getByRole } = renderLesson(["一", "二", "三"]);
