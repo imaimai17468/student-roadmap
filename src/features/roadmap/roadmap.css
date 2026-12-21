@@ -1068,6 +1068,80 @@ html:has([data-map-canvas]) {
   display: none;
 }
 
+/*
+ * A small control inside the line, code's copy button or a question's
+ * 「考えを見る」, gives under a press as a button does.
+ */
+:is([data-lesson-code-copy], [data-lesson-reveal] > summary) {
+  transition: transform 160ms ease-out;
+}
+
+:is([data-lesson-code-copy], [data-lesson-reveal] > summary):active {
+  transform: scale(0.97);
+}
+
+/*
+ * The owner's thinking pops in when a pointer opens it: each paragraph grows
+ * from its own top-left corner, under the button, dips a little below where
+ * it rests and springs back, one after another, so opening it feels like a
+ * small reward rather than text switching on. It grows no wider than its
+ * place, so the line's clip never cuts a glyph. Opened from the keyboard, it
+ * appears at once, as a key's action does. Under reduced motion the
+ * paragraphs only fade in.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-lesson-reveal][data-lesson-reveal-input="pointer"][open]
+    [data-lesson-thought]
+    > p {
+    transform-origin: top left;
+    animation: lesson-thought-pop 250ms var(--motion-ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-lesson-reveal][data-lesson-reveal-input="pointer"][open]
+    [data-lesson-thought]
+    > p {
+    animation: lesson-thought-fade 200ms ease both;
+  }
+}
+
+[data-lesson-reveal][open] [data-lesson-thought] > p:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+[data-lesson-reveal][open] [data-lesson-thought] > p:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+[data-lesson-reveal][open] [data-lesson-thought] > p:nth-child(n + 4) {
+  animation-delay: 180ms;
+}
+
+@keyframes lesson-thought-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.94);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(0.125rem) scale(1);
+    animation-timing-function: var(--motion-ease-in-out);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lesson-thought-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 [data-lesson-line] [data-lesson-thought] {
   font-size: 0.8em;
   font-weight: 400;
