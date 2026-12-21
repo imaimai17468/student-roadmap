@@ -1,6 +1,9 @@
 import { Array, Predicate } from "effect";
 import type {
+  LessonCode,
+  LessonComparison,
   LessonDiagram,
+  LessonExample,
   LessonLine,
   LessonLines,
   LessonList,
@@ -75,17 +78,24 @@ export const sayPrevious = (position: LessonPosition): LessonPosition => {
 export const hasSaidBefore = (position: LessonPosition): boolean =>
   Array.isReadonlyArrayNonEmpty(Array.initNonEmpty(position.said));
 
-/** A bubble of words that types in a character at a time: a paragraph, a sentence set apart, or a quotation. */
+/**
+ * A bubble of words that types in a character at a time: a paragraph, a
+ * sentence set apart, a quotation, or an example.
+ */
 export type RunningBubble =
   | { readonly kind: "paragraph"; readonly text: string }
   | LessonStatement
-  | LessonQuote;
+  | LessonQuote
+  | LessonExample;
 
 /** A bubble of words: running text, or a list of items. */
 export type TextBubble = RunningBubble | LessonList;
 
-/** A bubble as it is drawn: words, or a diagram. */
-export type BubbleContent = TextBubble | LessonDiagram;
+/** A bubble that stands whole rather than typing in: a comparison, code, or a diagram. */
+export type StandingBubble = LessonComparison | LessonCode | LessonDiagram;
+
+/** A bubble as it is drawn: words, or one that stands whole. */
+export type BubbleContent = TextBubble | StandingBubble;
 
 /** Tell how a line of a lesson is drawn in its bubble. */
 export const classifyLine = (line: LessonLine): BubbleContent => {
@@ -118,14 +128,41 @@ const REVEAL_OF_MOTION = {
 } satisfies Record<Motion, Reveal>;
 
 /**
- * Pick how `line`, said for the first time, comes in with `motion`. A diagram
- * has no text to type, so it comes in whole.
+ * Whether a bubble of each kind can type in, or always comes in whole. A
+ * comparison and code are read as a whole, side by side or line by line, and
+ * a diagram has no text to type.
+ */
+const TYPING_OF_KIND = {
+  code: "whole",
+  comparison: "whole",
+  example: "typing",
+  list: "typing",
+  mermaid: "whole",
+  paragraph: "typing",
+  quote: "typing",
+  statement: "typing",
+} satisfies {
+  readonly [Kind in BubbleContent["kind"]]: Kind extends StandingBubble["kind"]
+    ? "whole"
+    : "typing";
+};
+
+/** Whether `bubble` stands whole rather than typing in. */
+export const isStandingBubble = (
+  bubble: BubbleContent
+): bubble is StandingBubble => TYPING_OF_KIND[bubble.kind] === "whole";
+
+/**
+ * Pick how `line`, said for the first time, comes in with `motion`. A kind
+ * that can type in does as the motion says, and one that always comes in
+ * whole does so whatever the motion.
  */
 const pickFirstReveal = (line: LessonLine, motion: Motion): Reveal => {
-  if (classifyLine(line).kind === "mermaid") {
-    return "whole";
+  const reveal = TYPING_OF_KIND[classifyLine(line).kind];
+  if (reveal === "typing") {
+    return REVEAL_OF_MOTION[motion];
   }
-  return REVEAL_OF_MOTION[motion];
+  return reveal;
 };
 
 /**
@@ -464,8 +501,12 @@ export const pickLineToResume = (scroll: WholeTextScroll): number => {
 /** What a click on the line does: move to the next line, or nothing. */
 export type LineClick = "next" | "none";
 
-/** What a click on the line lands on: its text, a link in it, or a diagram. */
-export type LineClickTarget = "diagram" | "link" | "text";
+/**
+ * What a click on the line lands on: its text, a link in it, a control in it
+ * such as a button or a field, or a box that scrolls on its own, a diagram's
+ * or code's.
+ */
+export type LineClickTarget = "control" | "link" | "scroller" | "text";
 
 /** Tell what the element a click on the line started from lands on. */
 export const locateLineClick = (target: EventTarget): LineClickTarget => {
@@ -475,16 +516,28 @@ export const locateLineClick = (target: EventTarget): LineClickTarget => {
   if (Predicate.isNotNullish(target.closest("a"))) {
     return "link";
   }
-  if (Predicate.isNotNullish(target.closest("[data-lesson-diagram]"))) {
-    return "diagram";
+  if (
+    Predicate.isNotNullish(
+      target.closest("button, input, select, textarea, label")
+    )
+  ) {
+    return "control";
+  }
+  if (
+    Predicate.isNotNullish(
+      target.closest("[data-lesson-diagram], [data-lesson-code-source]")
+    )
+  ) {
+    return "scroller";
   }
   return "text";
 };
 
 /**
  * Tell what a click on the line does. A click that ends a text selection, or
- * lands on a link, is left to the selection or the link. One on a diagram is
- * left to the diagram, which the reader scrolls and touches to read, so only
+ * lands on a link or a control, is left to the selection, the link or the
+ * control. One on a box that scrolls on its own, a diagram's or code's, is
+ * left to the box, which the reader scrolls and touches to read, so only
  * 「次へ」 moves on from it. Any other click moves on as 「次へ」 does.
  */
 export const classifyLineClick = (

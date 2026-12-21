@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { LessonDiagram } from "./graph.ts";
+import type { LessonDiagram, LessonLine } from "./graph.ts";
 import type {
   LessonPosition,
   LessonScreen,
@@ -200,6 +200,41 @@ describe(openScreen, () => {
       expect(openScreen(["a", "b"], motion)).toStrictEqual(
         screenOf({ reveal })
       );
+    }
+  );
+});
+
+describe("a comparison, code or an example coming in", () => {
+  it.each<readonly [string, LessonLine, Reveal]>([
+    [
+      "whole",
+      {
+        kind: "comparison",
+        sides: [
+          { heading: "目的駆動", items: ["作りたいもの"] },
+          { heading: "手段駆動", items: ["使いたい技術"] },
+        ],
+      },
+      "whole",
+    ],
+    [
+      "whole",
+      {
+        description: "1 を出す",
+        kind: "code",
+        language: "TypeScript",
+        source: "log(1)",
+      },
+      "whole",
+    ],
+    ["typing", { kind: "example", text: "たとえば" }, "typing"],
+    ["typing", { items: ["一", "二"], kind: "list" }, "typing"],
+    ["typing", { kind: "quote", source: "誰か", text: "引く" }, "typing"],
+    ["typing", { kind: "statement", text: "急がない" }, "typing"],
+  ])(
+    "should come in %s when the lesson opens moving on %o",
+    (_, line, reveal) => {
+      expect(openScreen([line, "b"], "move").reveal).toBe(reveal);
     }
   );
 });
@@ -488,7 +523,8 @@ describe(classifyLineClick, () => {
     ["next", false, "text"],
     ["none", true, "text"],
     ["none", false, "link"],
-    ["none", false, "diagram"],
+    ["none", false, "scroller"],
+    ["none", false, "control"],
   ])(
     "should %s when text is being selected is %s and the click lands on %s",
     (click, isSelectingText, target) => {
@@ -497,11 +533,11 @@ describe(classifyLineClick, () => {
   );
 });
 
-/** A line holding a paragraph with a link in it, and a diagram's drawing. */
+/** A line holding a paragraph with a link in it, a button, a diagram's drawing, and code. */
 const lineWithLinkAndDiagram = () => {
   const line = document.createElement("div");
   line.innerHTML =
-    '<p>段落<a href="#x"><span>リンク</span></a></p><div data-lesson-diagram=""><svg><g><text>図</text></g></svg></div>';
+    '<p>段落<a href="#x"><span>リンク</span></a></p><button type="button"><span>コピー</span></button><div data-lesson-diagram=""><svg><g><text>図</text></g></svg></div><pre data-lesson-code-source=""><code>log(1)</code></pre>';
   return line;
 };
 
@@ -509,7 +545,9 @@ describe(locateLineClick, () => {
   it.each<readonly [LineClickTarget, string]>([
     ["text", "p"],
     ["link", "a span"],
-    ["diagram", "[data-lesson-diagram] text"],
+    ["control", "button span"],
+    ["scroller", "[data-lesson-diagram] text"],
+    ["scroller", "[data-lesson-code-source] code"],
   ])("should land on %s when the click starts on %s", (target, selector) => {
     const line = lineWithLinkAndDiagram();
     expect(locateLineClick(line.querySelector(selector) ?? line)).toBe(target);

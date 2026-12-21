@@ -975,6 +975,82 @@ html:has([data-map-canvas]) {
   content: "」";
 }
 
+/*
+ * A comparison steps down from the line's size, because two columns of it
+ * share the line's width. On a narrow card the second side follows the
+ * first. From a tablet the two share one grid of a heading row and an items
+ * row, so the headings sit on one line and the items start on one line under
+ * them, however long either heading is.
+ */
+[data-lesson-comparison] {
+  display: grid;
+  gap: 1.5rem;
+}
+
+[data-lesson-line] [data-lesson-comparison] {
+  font-size: 0.8em;
+}
+
+[data-lesson-comparison] > section {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  [data-lesson-comparison] {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 2rem;
+    row-gap: 0.75rem;
+  }
+
+  [data-lesson-comparison] > section {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+/*
+ * An example's label ranks below the example, as a caption does, at body
+ * size in the muted ink. On the card the example keeps the line's size.
+ */
+[data-lesson-example-label] {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/*
+ * Around code, the language, the copy button and the description take body
+ * size whatever size the line is at, and the code itself sits a step under
+ * it in the monospace face, with the leading code takes so its lines stay
+ * apart without drifting. Code is wider than prose, so it takes the card's
+ * whole width as a diagram does. The copy button's fill darkens a step under
+ * a pointer that can hover.
+ */
+[data-lesson-code] {
+  font-size: 1rem;
+}
+
+[data-lesson-code-source] {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.7;
+  tab-size: 2;
+  overscroll-behavior-x: contain;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-lesson-code-copy]:hover {
+    background-color: var(--accent);
+  }
+}
+
+[data-lesson-line]:has([data-lesson-code]),
+[data-lesson-whole-line]:has([data-lesson-code]) {
+  max-inline-size: none;
+}
+
 [data-lesson-source] {
   margin-block-start: 0.5em;
   color: var(--muted-foreground);
@@ -1038,10 +1114,10 @@ html:has([data-map-canvas]) {
 }
 
 /*
- * The description under a diagram ranks below it: set at body size in the
- * muted ink, with the line length body text takes.
+ * The description under a diagram or code ranks below it: set at body size
+ * in the muted ink, with the line length body text takes.
  */
-[data-lesson-figure] figcaption {
+:is([data-lesson-figure], [data-lesson-code]) figcaption {
   max-inline-size: 40em;
   font-size: 1rem;
   line-height: 1.8;

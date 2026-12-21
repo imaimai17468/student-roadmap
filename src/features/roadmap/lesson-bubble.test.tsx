@@ -102,6 +102,67 @@ describe(LessonBubble, () => {
     ]);
   });
 
+  it("should type an example a character at a time inside its box, under its label, when the bubble is an example", () => {
+    const { container } = render(
+      <LessonBubble
+        bubble={{ kind: "example", text: "家計簿" }}
+        onPieceShown={noop}
+        reveal="typing"
+      />
+    );
+
+    expect([
+      container.querySelector("[data-lesson-example-label]")?.textContent,
+      container.querySelector("[data-lesson-example] .sr-only")?.textContent,
+      container.querySelectorAll("[data-lesson-example] [data-lesson-piece]")
+        .length,
+    ]).toStrictEqual(["たとえば", "家計簿", 3]);
+  });
+
+  it("should show both sides of a comparison whole, typing nothing, when the bubble is a comparison", () => {
+    const { container } = render(
+      <LessonBubble
+        bubble={{
+          kind: "comparison",
+          sides: [
+            { heading: "目的駆動", items: ["作りたいもの"] },
+            { heading: "手段駆動", items: ["使いたい技術"] },
+          ],
+        }}
+        onPieceShown={noop}
+        reveal="whole"
+      />
+    );
+
+    expect([
+      Array.from(
+        container.querySelectorAll("[data-lesson-comparison-heading]"),
+        (heading) => heading.textContent
+      ),
+      container.querySelectorAll("[data-lesson-piece]").length,
+    ]).toStrictEqual([["目的駆動", "手段駆動"], 0]);
+  });
+
+  it("should show code whole, typing nothing, when the bubble is code", () => {
+    const { container } = render(
+      <LessonBubble
+        bubble={{
+          description: "1 を出す",
+          kind: "code",
+          language: "TypeScript",
+          source: "log(1)",
+        }}
+        onPieceShown={noop}
+        reveal="whole"
+      />
+    );
+
+    expect([
+      container.querySelector("pre code")?.textContent,
+      container.querySelectorAll("[data-lesson-piece]").length,
+    ]).toStrictEqual(["log(1)", 0]);
+  });
+
   it("should give assistive technology the whole list and show each item on a list line of its own, in order, when the bubble is a list", () => {
     const { container } = render(
       <LessonBubble
