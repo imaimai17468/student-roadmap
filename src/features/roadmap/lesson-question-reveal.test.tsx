@@ -1,3 +1,4 @@
+import { fireEvent } from "@testing-library/react";
 import { describe, expect, it } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
 import type { LessonQuestion } from "./graph.ts";
@@ -33,5 +34,27 @@ describe(LessonQuestionReveal, () => {
         (paragraph) => paragraph.textContent
       )
     ).toStrictEqual(QUESTION.answer);
+  });
+
+  it("should record key as what worked the disclosure when the reader works it from the keyboard", () => {
+    const { container } = render(<LessonQuestionReveal question={QUESTION} />);
+
+    fireEvent.keyDown(container.querySelector("summary") ?? container);
+
+    expect(
+      container.querySelector<HTMLElement>("details")?.dataset.lessonRevealInput
+    ).toBe("key");
+  });
+
+  it("should record pointer again when the reader works the disclosure by pointer after a key", () => {
+    const { container } = render(<LessonQuestionReveal question={QUESTION} />);
+    const summary = container.querySelector("summary") ?? container;
+
+    fireEvent.keyDown(summary);
+    fireEvent.pointerDown(summary);
+
+    expect(
+      container.querySelector<HTMLElement>("details")?.dataset.lessonRevealInput
+    ).toBe("pointer");
   });
 });
