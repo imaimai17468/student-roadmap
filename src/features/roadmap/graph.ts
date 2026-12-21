@@ -123,8 +123,35 @@ export interface LessonDiagram {
   readonly source: string;
 }
 
-/** What one bubble of a lesson holds: a paragraph, a list of items, or a diagram. */
-export type LessonLine = string | LessonList | LessonDiagram;
+/**
+ * A paragraph the owner chose to set apart as a sentence to remember, shown
+ * large in the middle of the card.
+ */
+export interface LessonStatement {
+  readonly kind: "statement";
+  readonly text: string;
+}
+
+/**
+ * A paragraph that quotes someone, shown as a quotation with `source` naming
+ * who said or wrote it.
+ */
+export interface LessonQuote {
+  readonly kind: "quote";
+  readonly source: string;
+  readonly text: string;
+}
+
+/**
+ * What one bubble of a lesson holds: a paragraph, a sentence set apart, a
+ * quotation, a list of items, or a diagram.
+ */
+export type LessonLine =
+  | string
+  | LessonStatement
+  | LessonQuote
+  | LessonList
+  | LessonDiagram;
 
 /** The lines of a lesson, which always has a first line to show. */
 export type LessonLines = Array.NonEmptyReadonlyArray<LessonLine>;
