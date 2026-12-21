@@ -925,7 +925,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should open モバイル・デスクトップ over iOS, Android, cross-platform, desktop, device and distribution lessons, each over the steps under it, when the track is listed", () => {
+  it("should open モバイル・デスクトップ over iOS, Android, cross-platform, desktop, device and distribution lessons, each over the steps under it, and seven lessons on building for the device, when the track is listed", () => {
     expect({
       fields: below("tm-mobile").map(labelOf),
       sizes: below("tm-mobile").map((id) => below(id).length),
@@ -937,8 +937,15 @@ describe("the roadmap content", () => {
         "デスクトップ dialog",
         "デバイスAPI・ライフサイクル dialog",
         "アプリケーション配信 dialog",
+        "共通化する理由は、時代によって変わる dialog",
+        "非同期にすることと、並行して実行することは異なる dialog",
+        "利用者が通る経路を、速くする dialog",
+        "端末にデータがあることと、利用者がデータを持つことは異なる dialog",
+        "ネイティブの見た目と、ネイティブの振る舞いは異なる dialog",
+        "OSの機能を呼び出せることと、その仕組みに参加できることは異なる dialog",
+        "速く描画することと、描画する仕事を減らすことは異なる dialog",
       ],
-      sizes: [4, 4, 7, 9, 8, 5],
+      sizes: [4, 4, 7, 9, 8, 5, 0, 0, 0, 0, 0, 0, 0],
     });
   });
 
