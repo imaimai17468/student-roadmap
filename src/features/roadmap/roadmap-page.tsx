@@ -49,6 +49,7 @@ import type { ProgressStorage } from "./progress-store.ts";
 import { createProgressStore } from "./progress-store.ts";
 import type { Status } from "./progress.ts";
 import { EMPTY_PROGRESS, statusOf } from "./progress.ts";
+import { createReadingPlaceStore } from "./reading-place-store.ts";
 import { RoadmapMap } from "./roadmap-map.tsx";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
@@ -120,6 +121,8 @@ const progressStore = createProgressStore(browserStorage, {
 const serverProgress = () => EMPTY_PROGRESS;
 
 const tourSeenStore = createTourSeenStore(browserStorage);
+
+const readingPlaceStore = createReadingPlaceStore(browserStorage);
 
 const viewStore = createViewStore(FIT_VIEW);
 
@@ -563,6 +566,7 @@ export const RoadmapPage = () => {
   // Plays the animation a drawn frame after the lesson has closed, so it
   // starts afresh even where a lesson left from the keyboard closed at once.
   const completeLesson = (id: string) => {
+    readingPlaceStore.forget(id);
     const shown = changeStatus(id, "done");
     holdCelebration(id, shown);
     leaveLesson(() => {
@@ -731,6 +735,10 @@ export const RoadmapPage = () => {
           onLeave={() => {
             leaveLesson();
           }}
+          onPlaceChange={(place) => {
+            readingPlaceStore.keep(shownNode.id, place);
+          }}
+          startPlace={readingPlaceStore.placeOf(shownNode.id)}
           title={shownNode.title}
         />
       )}

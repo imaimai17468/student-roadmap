@@ -49,7 +49,9 @@ const renderLesson = (lines: LessonLines) =>
       nextButtonRef={createRef()}
       onComplete={noop}
       onLeave={noop}
+      onPlaceChange={noop}
       previousButtonRef={createRef()}
+      startPlace={1}
       title="UIライブラリ・フレームワーク"
     />
   );
@@ -106,7 +108,9 @@ describe(LessonView, () => {
         nextButtonRef={createRef()}
         onComplete={noop}
         onLeave={noop}
+        onPlaceChange={noop}
         previousButtonRef={createRef()}
+        startPlace={1}
         title="レイヤーと依存性逆転"
       />
     );
@@ -159,6 +163,62 @@ describe(LessonView, () => {
     fireEvent.click(getByRole("button", { name: "次へ" }));
 
     expect(document.activeElement).toBe(previous);
+  });
+
+  it("should open on the line the reader left and report each line the card moves to when the reader comes back to a lesson read partway", () => {
+    giveElementsScrollTo();
+    const places: number[] = [];
+    const { container, getByRole } = render(
+      <LessonView
+        currentMotion={() => "instant"}
+        lines={["一", "二", "三", "四"]}
+        nextButtonRef={createRef()}
+        onComplete={noop}
+        onLeave={noop}
+        onPlaceChange={(place) => {
+          places.push(place);
+        }}
+        previousButtonRef={createRef()}
+        startPlace={3}
+        title="続きから"
+      />
+    );
+    const openedOn = container.querySelector(
+      "[data-lesson-place]"
+    )?.textContent;
+
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+    fireEvent.click(getByRole("button", { name: "前へ" }));
+    fireEvent.click(getByRole("button", { name: "前へ" }));
+
+    expect([openedOn, places]).toStrictEqual(["3 / 4", [4, 3, 2]]);
+  });
+
+  it("should report the line a moving step heads to before the line has gone when the reader steps by pointer", () => {
+    giveElementsScrollTo();
+    const places: number[] = [];
+    const { getByRole } = render(
+      <LessonView
+        currentMotion={() => "move"}
+        lines={["一", "二", "三"]}
+        nextButtonRef={createRef()}
+        onComplete={noop}
+        onLeave={noop}
+        onPlaceChange={(place) => {
+          places.push(place);
+        }}
+        previousButtonRef={createRef()}
+        startPlace={1}
+        title="動く一歩"
+      />
+    );
+
+    // The first press shows the typing line whole, and the second sends it
+    // away toward the second line, which has not come in yet.
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+
+    expect(places).toStrictEqual([1, 2]);
   });
 
   it("should show which line is on screen out of every line when the reader steps through the lesson", () => {

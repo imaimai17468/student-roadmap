@@ -12,6 +12,7 @@ import type { LineStep, ReadingMode } from "./lesson.ts";
 import {
   openScreen,
   pickLineToResume,
+  placeHeadingTo,
   placeOnScreen,
   pressStep,
   resumeScreen,
@@ -39,8 +40,17 @@ export interface LessonViewProps {
   readonly nextButtonRef: Ref<HTMLButtonElement>;
   readonly onComplete: () => void;
   readonly onLeave: () => void;
+  /**
+   * Called with the line, counted from 1, the card is on or heading to
+   * whenever a step or a return from the whole text changes it, for the
+   * reading position. A place scrolled to in the whole text counts once the
+   * reader is back on the card.
+   */
+  readonly onPlaceChange: (place: number) => void;
   /** 「前へ」, which ← presses. */
   readonly previousButtonRef: Ref<HTMLButtonElement>;
+  /** The line, counted from 1, the lesson opens on: where the reader left it. */
+  readonly startPlace: number;
   readonly title: string;
 }
 
@@ -48,7 +58,8 @@ export interface LessonViewProps {
  * A dialog item's lesson over the whole screen: a card the guide speaks from,
  * with the guide at its top left, the title in its top band, and only the
  * line said last in its body, or, once the reader switches to 「全文」,
- * every line at once. 「完了」 can be pressed from the first line on.
+ * every line at once. 「完了」 can be pressed from the first line on. It opens
+ * on the line the reader left it on, and reports each line the card moves to.
  */
 export const LessonView = ({
   currentMotion,
@@ -56,17 +67,20 @@ export const LessonView = ({
   nextButtonRef,
   onComplete,
   onLeave,
+  onPlaceChange,
   previousButtonRef,
+  startPlace,
   title,
 }: LessonViewProps) => {
   const [screen, setScreen] = useState(() =>
-    openScreen(lines, currentMotion())
+    openScreen(lines, currentMotion(), startPlace)
   );
   const [mode, setMode] = useState<ReadingMode>("slide");
   const viewRef = useRef<HTMLElement>(null);
   const here = placeOnScreen(screen.position).at;
   const step = (lineStep: LineStep) => {
     const motion = currentMotion();
+    onPlaceChange(placeHeadingTo(pressStep(screen, lineStep, motion)));
     setScreen((current) => pressStep(current, lineStep, motion));
   };
   const readWhole = () => {
@@ -94,6 +108,7 @@ export const LessonView = ({
       scrollTop: scroller.scrollTop,
     });
     setScreen(resumeScreen(lines, count));
+    onPlaceChange(count);
     setMode("slide");
   };
   return (
