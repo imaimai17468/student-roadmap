@@ -696,7 +696,7 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should open 組み込み・ハードウェア over its language, microcontroller, circuit, firmware, protocol, FPGA and PCB lessons and its steps, when the track is listed", () => {
+  it("should open 組み込み・ハードウェア over its language, microcontroller, circuit, firmware, protocol, FPGA and PCB lessons, its steps and eight lessons on designing for the physical world, when the track is listed", () => {
     expect({
       fields: below("tm-embedded").map(labelOf),
       sizes: below("tm-embedded").map((id) => below(id).length),
@@ -713,8 +713,16 @@ describe("the roadmap content", () => {
         "IoT progress",
         "制御工学 progress",
         "ロボティクス progress",
+        "配線を自動化することと、設計を自動化することは異なる dialog",
+        "データシートと、手元にある部品は同じではない dialog",
+        "測定値は、測りたかったものの値とは限らない dialog",
+        "速く動くことと、必要な時刻に動くことは異なる dialog",
+        "電池の寿命は、平均消費電力だけでは決まらない dialog",
+        "実機でしか分からないことと、実機でなくても分かること dialog",
+        "更新できることと、更新に失敗しても使えることは異なる dialog",
+        "一台作れることと、同じものを作り続けられることは異なる dialog",
       ],
-      sizes: [3, 5, 6, 8, 4, 3, 5, 0, 0, 0, 0],
+      sizes: [3, 5, 6, 8, 4, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     });
   });
 
