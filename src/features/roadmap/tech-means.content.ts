@@ -1161,6 +1161,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ux-hierarchy",
+            links: [
+              {
+                label: "Visual Hierarchy in UX（Nielsen Norman Group）",
+                url: "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+              },
+              {
+                label: "web.dev「Learn Responsive Design」",
+                url: "https://web.dev/learn/design",
+              },
+            ],
             summary:
               "余白や大きさ、並び順で、どの情報を先に認識してほしいのかを表す視覚階層とレイアウトを学ぶ。自分の画面で、最初に目に入るものが意図どおりかを確かめる。",
             timing: "いつでも",
@@ -1168,6 +1178,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ux-type-color",
+            links: [
+              {
+                label: "Material Design 3「Typography」",
+                url: "https://m3.material.io/styles/typography/overview",
+              },
+              {
+                label: "Material Design 3「Color」",
+                url: "https://m3.material.io/styles/color/system/overview",
+              },
+              {
+                label: "WebAIM Contrast Checker",
+                url: "https://webaim.org/resources/contrastchecker/",
+              },
+            ],
             summary:
               "文字の大きさや太さ、行間、色の組み合わせで、情報の関係や重要度を伝える方法を学ぶ。文字の読みやすさと色のコントラストを確かめる。",
             timing: "いつでも",
@@ -1175,6 +1199,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ux-figma",
+            links: [
+              {
+                label: "Figma Learn「初心者向けFigma Design」",
+                url: "https://help.figma.com/hc/ja/sections/30880632542743",
+              },
+            ],
             summary:
               "Figma で、画面の構成を作ってみる。操作中や失敗時、空の状態など、静止画の一枚では見えない状態も描いてみる。",
             timing: "いつでも",
@@ -1184,6 +1214,18 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-ux-ux",
+        links: [
+          {
+            label:
+              "When to Use Which User-Experience Research Methods（Nielsen Norman Group）",
+            url: "https://www.nngroup.com/articles/which-ux-research-methods/",
+          },
+          {
+            label:
+              "Thinking Aloud: The #1 Usability Tool（Nielsen Norman Group）",
+            url: "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/",
+          },
+        ],
         summary:
           "使う人が何をしたくて、どんな場面で使うのかを調べてから画面を考える。身近な人に自分の作った画面を使ってもらい、どこで迷ったのかを聞いてみる。",
         timing: "いつでも",
@@ -1191,6 +1233,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-ux-ia",
+        links: [
+          {
+            label:
+              "Information Architecture: Study Guide（Nielsen Norman Group）",
+            url: "https://www.nngroup.com/articles/ia-study-guide/",
+          },
+          {
+            label: "Card Sorting（Nielsen Norman Group）",
+            url: "https://www.nngroup.com/articles/card-sorting-definition/",
+          },
+        ],
         summary:
           "画面に載せる情報を分類し、どの順に並べ、どこから辿れるようにするのかを決める。よく使うサイトのメニューを書き出して、情報がどう分けられているのかを調べてみる。",
         timing: "いつでも",
@@ -1206,6 +1259,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ux-universal",
+            links: [
+              {
+                label:
+                  "The 7 Principles（Centre for Excellence in Universal Design）",
+                url: "https://universaldesign.ie/about-universal-design/the-7-principles",
+              },
+            ],
             summary:
               "年齢や能力、状況にかかわらず使いやすいことを目指すユニバーサルデザインの原則を学ぶ。",
             timing: "いつでも",
@@ -1213,6 +1273,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ux-inclusive",
+            links: [
+              {
+                label: "Microsoft Inclusive Design",
+                url: "https://inclusive.microsoft.design/",
+              },
+            ],
             summary:
               "これまで想定されてこなかった人を設計の過程に含めるインクルーシブデザインの考え方を学ぶ。自分の設計の前提になっている利用者像を書き出してみる。",
             timing: "いつでも",
@@ -1220,6 +1286,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ux-participatory",
+            links: [
+              {
+                label:
+                  "Involving Users in Web Projects for Better, Easier Accessibility（W3C WAI）",
+                url: "https://www.w3.org/WAI/planning/involving-users/",
+              },
+              {
+                label: "Usability Testing 101（Nielsen Norman Group）",
+                url: "https://www.nngroup.com/articles/usability-testing-101/",
+              },
+            ],
             summary:
               "当事者に設計や評価へ参加してもらい、ユーザビリティを評価する方法を学ぶ。",
             timing: "いつでも",
@@ -1230,6 +1307,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       { also: "tm-fe-a11y" },
       {
         id: "tm-ux-interaction",
+        links: [
+          { label: "Laws of UX", url: "https://lawsofux.com/" },
+          {
+            label: "APG「Dialog (Modal) Pattern」",
+            url: "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+          },
+        ],
         summary:
           "ボタンを押したときの反応や、画面の切り替わり方など、操作と結果のつながりを設計する。モーダルのように、見た目ではなく振る舞いで部品を見分けて、使う場面を考えてみる。",
         timing: "画面を作れるようになったら",
@@ -1245,6 +1329,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ux-interview",
+            links: [
+              {
+                label: "User Interviews 101（Nielsen Norman Group）",
+                url: "https://www.nngroup.com/articles/user-interviews/",
+              },
+              {
+                label: "Field Studies（Nielsen Norman Group）",
+                url: "https://www.nngroup.com/articles/field-studies/",
+              },
+            ],
             summary:
               "利用者に話を聞き、実際に使っている様子を観察してみる。発言と行動の違いから、何を解決するべきかを考える。",
             timing: "いつでも",
@@ -1252,6 +1346,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ux-prototyping",
+            links: [
+              {
+                label:
+                  "UX Prototypes: Low Fidelity vs. High Fidelity（Nielsen Norman Group）",
+                url: "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/",
+              },
+              {
+                label: "Paper Prototyping（Nielsen Norman Group）",
+                url: "https://www.nngroup.com/articles/paper-prototyping/",
+              },
+            ],
             summary:
               "作り込む前に、紙や簡単な画面で試作品を作り、使ってもらって確かめる。仮説を安く確かめ直せる方法を考える。",
             timing: "いつでも",
@@ -1259,6 +1364,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ux-usability-test",
+            links: [
+              {
+                label: "Usability Testing 101（Nielsen Norman Group）",
+                url: "https://www.nngroup.com/articles/usability-testing-101/",
+              },
+              {
+                label:
+                  "Why You Only Need to Test with 5 Users（Nielsen Norman Group）",
+                url: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+              },
+            ],
             summary:
               "利用者に課題を渡して画面を使ってもらい、どこで迷うのかを観察するユーザビリティテストを行ってみる。",
             timing: "画面を作れるようになったら",
@@ -1276,6 +1392,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ux-tokens",
+            links: [
+              {
+                label: "Design Tokens Format Module（W3C Community Group）",
+                url: "https://www.designtokens.org/tr/drafts/format/",
+              },
+              {
+                label: "Material Design 3「Design tokens」",
+                url: "https://m3.material.io/foundations/design-tokens/overview",
+              },
+            ],
             summary:
               "色や余白、文字の大きさを、意味を持った名前の値（デザイントークン）として定義してみる。値ではなく意味を共通化すると、変更がどう楽になるかを確かめる。",
             timing: "画面を作れるようになったら",
@@ -1283,6 +1409,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ux-components",
+            links: [
+              {
+                label: "Figma Learn「Create and use variants」",
+                url: "https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants",
+              },
+              {
+                label: "Component Driven User Interfaces",
+                url: "https://www.componentdriven.org/",
+              },
+            ],
             summary:
               "ボタンなどの部品を、用途に応じたバリアントを持つコンポーネントとして作ってみる。設定を増やしすぎると理解する費用が増えることを確かめる。",
             timing: "画面を作れるようになったら",
@@ -1290,6 +1426,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-ux-storybook",
+            links: [
+              {
+                label:
+                  "Storybook 公式チュートリアル「Intro to Storybook」（日本語）",
+                url: "https://storybook.js.org/tutorials/intro-to-storybook/react/ja/get-started/",
+              },
+              {
+                label: "Storybook 公式ドキュメント「How to write stories」",
+                url: "https://storybook.js.org/docs/writing-stories",
+              },
+            ],
             summary:
               "Storybook で、部品をさまざまな状態ごとに並べて確かめられるようにしてみる。",
             timing: "画面を作れるようになったら",
@@ -4668,6 +4815,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-cs-algo",
+            links: [
+              {
+                label: "VisuAlgo「Sorting」",
+                url: "https://visualgo.net/en/sorting",
+              },
+              {
+                label: "AtCoder Beginners Selection",
+                url: "https://atcoder.jp/contests/abs",
+              },
+              {
+                label: "MIT 6.006 Introduction to Algorithms（OpenCourseWare）",
+                url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+              },
+            ],
             summary:
               "探索や並べ替えなどの手順を学び、自分で書いてみる。同じ結果でも、手順の選び方で処理の速さが大きく変わることが分かる。",
             timing: "プログラムを書けるようになったら",
@@ -4675,6 +4836,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-cs-ds",
+            links: [
+              { label: "VisuAlgo", url: "https://visualgo.net/en" },
+              {
+                label: "Open Data Structures（日本語訳）",
+                url: "https://sites.google.com/view/open-data-structures-ja/home",
+              },
+            ],
             summary:
               "配列、リスト、木、ハッシュ表など、データのしまい方を学ぶ。しまい方によって、探す速さや追加する速さが変わることを確かめる。",
             timing: "プログラムを書けるようになったら",
@@ -4692,6 +4860,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-cs-discrete",
+            links: [
+              {
+                label:
+                  "MIT 6.1200J Mathematics for Computer Science（OpenCourseWare）",
+                url: "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/",
+              },
+            ],
             summary:
               "集合、論理、グラフなど、とびとびの値を扱う数学を学ぶ。アルゴリズムやデータベースを説明するときの言葉になる。",
             timing: "いつでも",
@@ -4699,6 +4874,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-cs-automata",
+            links: [
+              {
+                label: "Theory of Computation（MIT 18.404J OpenCourseWare）",
+                url: "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+              },
+              { label: "regex101", url: "https://regex101.com/" },
+            ],
             summary:
               "有限オートマトンや正規表現、文脈自由文法など、言語を扱う計算のモデルを学ぶ。正規表現で表せるものと表せないものを確かめる。",
             timing: "離散数学を学んだら",
@@ -4706,6 +4888,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-cs-computability",
+            links: [
+              {
+                label: "Theory of Computation（MIT 18.404J OpenCourseWare）",
+                url: "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+              },
+            ],
             summary:
               "どんなプログラムでも解けない問題があることを、計算のモデルを使って学ぶ。プログラムが止まるかどうかを判定できない理由を追ってみる。",
             timing: "離散数学を学んだら",
@@ -4713,6 +4901,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-cs-complexity",
+            links: [
+              {
+                label: "Theory of Computation（MIT 18.404J OpenCourseWare）",
+                url: "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+              },
+              {
+                label: "MIT 6.006 Introduction to Algorithms（OpenCourseWare）",
+                url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+              },
+            ],
             summary:
               "問題を解くのに必要な時間や記憶の量が、入力の大きさに応じてどう増えるのかを学ぶ。効率よく解く方法が知られていない問題があることを知る。",
             timing: "アルゴリズムを学んだら",
@@ -4722,6 +4920,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-arch",
+        links: [
+          { label: "Nand2Tetris", url: "https://www.nand2tetris.org/" },
+          {
+            label: "Computation Structures（MIT 6.004 OpenCourseWare）",
+            url: "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+          },
+        ],
         summary:
           "CPU やメモリがどのように命令を実行しているのかを学ぶ。書いたプログラムが実際にどう動くのかの見通しが立つ。",
         timing: "いつでも",
@@ -4729,6 +4934,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-os",
+        links: [
+          {
+            label: "Operating Systems: Three Easy Pieces",
+            url: "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+          },
+          {
+            label: "MIT 6.1810 Operating System Engineering（xv6 を使う講義）",
+            url: "https://pdos.csail.mit.edu/6.1810/2026/",
+          },
+        ],
         summary:
           "プロセスやメモリ、ファイルを OS がどう管理しているのかを学ぶ。複数のプログラムが同時に動ける理由が分かる。",
         timing: "コンピュータアーキテクチャを学んだら",
@@ -4736,6 +4951,18 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-network",
+        links: [
+          {
+            label:
+              "Computer Networks: A Systems Approach「Reliable Transmission」",
+            url: "https://book.systemsapproach.org/direct/reliable.html",
+          },
+          {
+            label:
+              "Computer Networks: A Systems Approach「Reliable Byte Stream (TCP)」",
+            url: "https://book.systemsapproach.org/e2e/tcp.html",
+          },
+        ],
         summary:
           "データを小さな単位に分けて送り、届いたかを確かめる通信の仕組みを、層に分けて学ぶ。通信が失われたり遅れたりしても届く理由が分かる。",
         timing: "いつでも",
@@ -4743,6 +4970,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-plt",
+        links: [
+          {
+            label: "Programming Languages: Application and Interpretation",
+            url: "https://www.plai.org/",
+          },
+        ],
         summary:
           "型や評価の仕組みなど、プログラミング言語がどう作られているのかを学ぶ。言語ごとの違いを説明できるようになる。",
         timing: "二つ以上の言語を書いたら",
@@ -4750,6 +4983,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-compiler",
+        links: [
+          {
+            label: "Crafting Interpreters",
+            url: "https://craftinginterpreters.com/",
+          },
+          {
+            label: "低レイヤを知りたい人のためのCコンパイラ作成入門",
+            url: "https://www.sigbus.info/compilerbook",
+          },
+        ],
         summary:
           "書いたプログラムを読み取り、実行できる形に変える仕組みを学ぶ。小さな計算式を読んで計算するプログラムを作ってみる。",
         timing: "データ構造を学んだら",
@@ -4757,6 +5000,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-types",
+        links: [
+          {
+            label:
+              "Software Foundations Vol.2「Programming Language Foundations」",
+            url: "https://softwarefoundations.cis.upenn.edu/plf-current/index.html",
+          },
+        ],
         summary:
           "型を使って、プログラムが実行前に誤りを含まないことを確かめる理論を学ぶ。型の付け方の規則を、自分の手で追ってみる。",
         timing: "プログラミング言語理論を学んだら",
@@ -4764,6 +5014,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-information",
+        links: [
+          {
+            label:
+              "Information Theory, Inference, and Learning Algorithms（David MacKay）",
+            url: "https://www.inference.org.uk/itila/book.html",
+          },
+        ],
         summary:
           "情報の量を数値で測る考え方を学ぶ。データをどこまで小さく圧縮できるのか、雑音の中でどう正しく伝えるのかが分かる。",
         timing: "確率を学んだら",
@@ -4771,6 +5028,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-crypto",
+        links: [
+          {
+            label: "A Graduate Course in Applied Cryptography（Boneh, Shoup）",
+            url: "https://toc.cryptobook.us/",
+          },
+          { label: "CryptoHack", url: "https://cryptohack.org/" },
+        ],
         summary:
           "暗号の安全性を、数学を使ってどう示すのかを学ぶ。鍵を知らない人には、内容を現実的な時間で読めないと言える理由を追ってみる。",
         timing: "離散数学を学んだら",
@@ -4778,6 +5042,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-concurrency",
+        links: [
+          {
+            label: "The Little Book of Semaphores",
+            url: "https://greenteapress.com/wp/semaphores/",
+          },
+          {
+            label:
+              "Operating Systems: Three Easy Pieces「Concurrency: An Introduction」",
+            url: "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
+          },
+        ],
         summary:
           "複数の処理を同時に進めるときに起こる問題と、その防ぎ方を学ぶ。同じデータを同時に書き換えると何が起こるのかを確かめる。",
         timing: "オペレーティングシステムを学んだら",
@@ -4785,6 +5060,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-formal",
+        links: [
+          { label: "Learn TLA+", url: "https://learntla.com/" },
+          {
+            label: "Practical Alloy",
+            url: "https://practicalalloy.github.io/",
+          },
+        ],
         summary:
           "プログラムや設計が仕様どおりに動くことを、数学的に確かめる方法を学ぶ。小さな仕様を書いて、検証の道具で確かめてみる。考え方と限界は、共通技術の「形式手法」で詳しく扱う。",
         timing: "論理を学んだら",
@@ -4792,6 +5074,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-db-theory",
+        links: [
+          {
+            label: "CMU 15-445/645 Database Systems の講義動画（YouTube）",
+            url: "https://www.youtube.com/@CMUDatabaseGroup",
+          },
+        ],
         summary:
           "関係モデル、関係代数、正規化、トランザクションの理論など、データベースを支える理論を学ぶ。",
         timing: "SQL を書いたら",
@@ -4799,6 +5087,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-distributed",
+        links: [
+          {
+            label: "MIT 6.5840 Distributed Systems",
+            url: "https://pdos.csail.mit.edu/6.824/",
+          },
+          {
+            label: "Distributed Systems（Martin Kleppmann の講義ノート）",
+            url: "https://www.cl.cam.ac.uk/teaching/2425/ConcDisSys/dist-sys-notes.pdf",
+          },
+        ],
         summary:
           "複数の計算主体が通信しながら協調するときの、通信の遅れ、故障、合意などのモデルを学ぶ。特定のクラウド製品ではなく、成り立つことと成り立たないことを考える。",
         timing: "アルゴリズムを学んだら",
@@ -4806,6 +5104,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-cs-hci",
+        links: [
+          {
+            label:
+              "The Encyclopedia of Human-Computer Interaction, 2nd Ed.（IxDF）",
+            url: "https://ixdf.org/literature/book/the-encyclopedia-of-human-computer-interaction-2nd-ed",
+          },
+          {
+            label: "CHI 2026 のプログラム（論文一覧）",
+            url: "https://programs.sigchi.org/chi/2026",
+          },
+        ],
         summary:
           "人とコンピュータの関わりを研究し評価する学問としての HCI を学ぶ。論文を一本読み、どのように評価しているかを確かめる。",
         timing: "いつでも",
