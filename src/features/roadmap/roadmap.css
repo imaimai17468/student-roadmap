@@ -1166,6 +1166,16 @@ html:has([data-map-canvas]) {
   animation-delay: calc(var(--piece-order) * 16ms);
 }
 
+/*
+ * The first line waits for the lesson to finish opening. While the opening
+ * transition plays, the root element carries `data-lesson-motion` and the
+ * pieces hold their first frame, so the line starts typing once the card is
+ * in place rather than under the parts still fading in.
+ */
+:root[data-lesson-motion] [data-lesson-typed="typing"] [data-lesson-piece] {
+  animation-play-state: paused;
+}
+
 @keyframes lesson-piece-in {
   from {
     opacity: 0;
