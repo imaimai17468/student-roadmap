@@ -55,3 +55,55 @@ describe(LessonWholeTextLine, () => {
     ).toStrictEqual(["一", "二"]);
   });
 });
+
+describe("a structured line read whole by LessonWholeTextLine", () => {
+  it("should set an example in its box under its label when the line is an example", () => {
+    const { container } = render(
+      <LessonWholeTextLine bubble={{ kind: "example", text: "家計簿" }} />
+    );
+
+    expect([
+      container.querySelector("[data-lesson-example-label]")?.textContent,
+      container.querySelector("[data-lesson-example] p")?.textContent,
+    ]).toStrictEqual(["たとえば", "家計簿"]);
+  });
+
+  it("should set each side of a comparison under its own heading, in order, when the line is a comparison", () => {
+    const { container } = render(
+      <LessonWholeTextLine
+        bubble={{
+          kind: "comparison",
+          sides: [
+            { heading: "目的駆動", items: ["作りたいもの"] },
+            { heading: "手段駆動", items: ["使いたい技術", "作れるもの"] },
+          ],
+        }}
+      />
+    );
+
+    expect(
+      Array.from(container.querySelectorAll("section"), (side) => [
+        side.querySelector("h3")?.textContent,
+        Array.from(side.querySelectorAll("li"), (item) => item.textContent),
+      ])
+    ).toStrictEqual([
+      ["目的駆動", ["作りたいもの"]],
+      ["手段駆動", ["使いたい技術", "作れるもの"]],
+    ]);
+  });
+
+  it("should set code as written when the line is code", () => {
+    const { container } = render(
+      <LessonWholeTextLine
+        bubble={{
+          description: "1 を出す",
+          kind: "code",
+          language: "TypeScript",
+          source: "log(1)",
+        }}
+      />
+    );
+
+    expect(container.querySelector("pre code")?.textContent).toBe("log(1)");
+  });
+});

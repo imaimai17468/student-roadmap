@@ -64,7 +64,8 @@ export const LessonSlide = ({
        * The line sits above the click area of 「次へ」 below, so a wheel or a
        * swipe over it scrolls it, its text can be selected, and a click on it
        * moves to the next line as the click area does, unless the click ends
-       * a selection or lands on a link.
+       * a selection or lands on a link, a control, or a box that scrolls on
+       * its own.
        */}
       <div
         className={cn("relative z-10 min-h-0 flex-1 overflow-y-auto", {

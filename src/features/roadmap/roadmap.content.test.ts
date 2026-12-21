@@ -1,6 +1,7 @@
 import { Array, String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { MarkedKind, NodeMode } from "./graph.ts";
+import type { BubbleContent } from "./lesson.ts";
 import { classifyLine } from "./lesson.ts";
 import { MERGED_ITEMS } from "./merged-items.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
@@ -267,6 +268,36 @@ const itemsBelow = (
   ...below(id).flatMap((next) => itemsBelow(next, depth + 1)),
 ];
 
+/** The groups of a bubble's words React keys by, so none may repeat inside its group. */
+const keyedGroupsOf = (
+  bubble: BubbleContent
+): readonly (readonly string[])[] => {
+  if (bubble.kind === "list") {
+    return [bubble.items];
+  }
+  if (bubble.kind === "comparison") {
+    return [
+      bubble.sides.map((side) => side.heading),
+      ...bubble.sides.map((side) => side.items),
+    ];
+  }
+  return [];
+};
+
+/** The words a structured bubble shows as a label or a caption, which an empty one would leave blank. */
+const requiredWordsOf = (bubble: BubbleContent): readonly string[] => {
+  if (bubble.kind === "example") {
+    return [bubble.text];
+  }
+  if (bubble.kind === "comparison") {
+    return bubble.sides.map((side) => side.heading);
+  }
+  if (bubble.kind === "code") {
+    return [bubble.language, bubble.description, bubble.source];
+  }
+  return [];
+};
+
 describe("the roadmap content", () => {
   it("should list reading under steps alone and under no lesson when the nodes are listed", () => {
     expect(
@@ -336,6 +367,20 @@ describe("the roadmap content", () => {
       能力形成: ["技術を学ぶ"],
       自己形成: ["対人・協働能力", "教養・知的能力", "人生経験・自己形成"],
     });
+  });
+
+  it("should give every example, comparison heading and piece of code in a lesson its words when the dialog items are listed", () => {
+    expect(
+      NODES.flatMap((node) => {
+        if (node.mode.kind !== "dialog") {
+          return [];
+        }
+        return node.mode.lines
+          .map(classifyLine)
+          .flatMap(requiredWordsOf)
+          .filter((words) => String.isEmpty(words.trim()));
+      })
+    ).toStrictEqual([]);
   });
 
   it("should name who every quotation in a lesson is from when the dialog items are listed", () => {
@@ -447,8 +492,13 @@ describe("the roadmap content", () => {
         }
         const texts = node.mode.lines.map((line) => {
           const bubble = classifyLine(line);
-          if (bubble.kind === "mermaid") {
+          if (bubble.kind === "mermaid" || bubble.kind === "code") {
             return bubble.source;
+          }
+          if (bubble.kind === "comparison") {
+            return bubble.sides
+              .map((side) => [side.heading, ...side.items].join("\n"))
+              .join("\n\n");
           }
           if (bubble.kind === "list") {
             return bubble.items.join("\n");
@@ -460,7 +510,7 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should give every item of a list in a lesson its own text when the dialog items are listed, so each item keeps its own key", () => {
+  it("should give every item of a list, every side of a comparison and every item of a side its own text when the dialog items are listed, so each keeps its own key", () => {
     expect(
       NODES.flatMap((node) => {
         if (node.mode.kind !== "dialog") {
@@ -468,11 +518,9 @@ describe("the roadmap content", () => {
         }
         return node.mode.lines.flatMap((line) => {
           const bubble = classifyLine(line);
-          if (bubble.kind !== "list") {
-            return [];
-          }
-          return bubble.items.filter(
-            (item, index) => bubble.items.indexOf(item) !== index
+          const groups = keyedGroupsOf(bubble);
+          return groups.flatMap((group) =>
+            group.filter((item, index) => group.indexOf(item) !== index)
           );
         });
       })

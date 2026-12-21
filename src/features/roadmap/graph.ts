@@ -143,14 +143,53 @@ export interface LessonQuote {
 }
 
 /**
+ * A paragraph the owner wrote as a concrete example of the point around it,
+ * shown in a box of its own under a label saying it is an example.
+ */
+export interface LessonExample {
+  readonly kind: "example";
+  readonly text: string;
+}
+
+/** One of the two things a comparison sets side by side: its name and what it says about it. */
+export interface LessonComparisonSide {
+  readonly heading: string;
+  readonly items: Array.NonEmptyReadonlyArray<string>;
+}
+
+/**
+ * Two ideas or choices set side by side, each under its own heading, so the
+ * reader sees where they differ.
+ */
+export interface LessonComparison {
+  readonly kind: "comparison";
+  readonly sides: readonly [LessonComparisonSide, LessonComparisonSide];
+}
+
+/**
+ * A piece of code the guide shows, set in monospace as written, with
+ * `description` saying in words what it does, and `language` naming what it
+ * is written in.
+ */
+export interface LessonCode {
+  readonly description: string;
+  readonly kind: "code";
+  readonly language: string;
+  readonly source: string;
+}
+
+/**
  * What one bubble of a lesson holds: a paragraph, a sentence set apart, a
- * quotation, a list of items, or a diagram.
+ * quotation, an example, a list of items, a comparison, code, or a diagram.
  */
 export type LessonLine =
   | string
   | LessonStatement
   | LessonQuote
+  | LessonExample
   | LessonList
+  | LessonComparison
+  | LessonCode
   | LessonDiagram;
 
 /** The lines of a lesson, which always has a first line to show. */
