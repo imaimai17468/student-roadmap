@@ -59,12 +59,12 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         id: "il-reasoning-methods",
         links: [
           {
-            label: "岩波文庫『方法序説』（デカルト）",
-            url: "https://www.iwanami.co.jp/book/b246680.html",
+            label: "『論理トレーニング101題』（野矢茂樹、産業図書）",
+            url: "https://www.hanmoto.com/bd/isbn/9784782801369",
           },
           {
-            label: "岩波文庫『ノヴム・オルガヌム』（ベーコン）",
-            url: "https://www.iwanami.co.jp/book/b246699.html",
+            label: "『「科学的思考」のレッスン』（戸田山和久、NHK出版新書）",
+            url: "https://www.nhk-book.co.jp/detail/000000883652011.html",
           },
         ],
         summary:
@@ -113,8 +113,9 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
             url: "https://www.iwanami.co.jp/book/b247066.html",
           },
           {
-            label: "岩波文庫『方法序説』（デカルト）",
-            url: "https://www.iwanami.co.jp/book/b246680.html",
+            label:
+              "『センス・オブ・ワンダー』（レイチェル・カーソン、新潮文庫）",
+            url: "https://www.shinchosha.co.jp/book/207402/",
           },
         ],
         summary:
@@ -232,6 +233,15 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
             label: "なるほど統計学園（総務省統計局）",
             url: "https://www.stat.go.jp/naruhodo/",
           },
+          {
+            label: "『統計でウソをつく法』（ダレル・ハフ、ブルーバックス）",
+            url: "https://www.kodansha.co.jp/book/products/0000128748",
+          },
+          {
+            label:
+              "『FACTFULNESS』（ハンス・ロスリング、オーラ・ロスリング、アンナ・ロスリング・ロンランド、日経BP）",
+            url: "https://bookplus.nikkei.com/atcl/catalog/19/P89600/",
+          },
         ],
         summary:
           "国や自治体が公開している統計や、ニュースで紹介される調査結果を一つ選び、誰を対象に、どのように集めたデータなのかを確かめる。平均だけでなく、ばらつきやグラフの軸の取り方を見ると、受ける印象が変わることがある。",
@@ -334,8 +344,13 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         id: "il-philosophy-thought",
         links: [
           {
-            label: "岩波文庫『ソクラテスの弁明・クリトン』（プラトン）",
-            url: "https://www.iwanami.co.jp/book/b10211827.html",
+            label: "『史上最強の哲学入門』（飲茶、河出文庫）",
+            url: "https://www.kawade.co.jp/np/isbn/9784309414133/",
+          },
+          {
+            label:
+              "『ソフィーの世界』新装版 上（ヨースタイン・ゴルデル、NHK出版）",
+            url: "https://www.nhk-book.co.jp/detail/000000814782011.html",
           },
           {
             label: "岩波文庫『物の本質について』（ルクレーティウス）",
@@ -345,10 +360,6 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
             label:
               "世界の奇書をゆっくり解説 番外編2「物の本質について」（三崎律日）",
             url: "https://www.youtube.com/watch?v=leGbcfY0h3w",
-          },
-          {
-            label: "Stanford Encyclopedia of Philosophy",
-            url: "https://plato.stanford.edu/",
           },
         ],
         summary:
@@ -360,8 +371,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         id: "il-touch-history",
         links: [
           {
-            label: "岩波文庫『ヘロドトス 歴史』（上）",
-            url: "https://www.iwanami.co.jp/book/b270782.html",
+            label: "『サピエンス全史』上（ユヴァル・ノア・ハラリ、河出文庫）",
+            url: "https://www.kawade.co.jp/np/isbn/9784309467887/",
           },
           {
             label: "歴史を面白く学ぶコテンラジオ（YouTube）",
@@ -381,13 +392,13 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         id: "il-economics-management",
         links: [
           {
-            label: "岩波文庫『国富論』（一）（アダム・スミス）",
-            url: "https://www.iwanami.co.jp/book/b248528.html",
+            label:
+              "『ヤバい経済学』増補改訂版（スティーヴン・D・レヴィット、スティーヴン・J・ダブナー、東洋経済新報社）",
+            url: "https://str.toyokeizai.net/books/9784492313787/",
           },
           {
-            label:
-              "岩波文庫『プロテスタンティズムの倫理と資本主義の精神』（ヴェーバー）",
-            url: "https://www.iwanami.co.jp/book/b248662.html",
+            label: "『ザ・ゴール』（エリヤフ・ゴールドラット、ダイヤモンド社）",
+            url: "https://www.diamond.co.jp/book/9784478420409.html",
           },
         ],
         summary:
@@ -399,16 +410,12 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         id: "il-law-politics-society",
         links: [
           {
-            label: "岩波文庫『社会契約論』（ルソー）",
-            url: "https://www.iwanami.co.jp/book/b246725.html",
+            label: "『憲法と君たち』復刻新装版（佐藤功、時事通信出版局）",
+            url: "https://bookpub.jiji.com/book/b374073.html",
           },
           {
-            label: "岩波文庫『自由論』（J. S. ミル）",
-            url: "https://www.iwanami.co.jp/book/b498667.html",
-          },
-          {
-            label: "岩波文庫『君主論』（マキアヴェッリ）",
-            url: "https://www.iwanami.co.jp/book/b248711.html",
+            label: "『民主主義とは何か』（宇野重規、講談社現代新書）",
+            url: "https://www.kodansha.co.jp/book/products/0000324372",
           },
           { label: "e-Gov 法令検索", url: "https://laws.e-gov.go.jp/" },
         ],
@@ -421,12 +428,18 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         id: "il-psychology-sociology",
         links: [
           {
-            label: "岩波文庫『精神分析入門講義』（上）（フロイト）",
-            url: "https://www.iwanami.co.jp/book/b633359.html",
+            label:
+              "『ファスト&スロー』上（ダニエル・カーネマン、ハヤカワ文庫NF）",
+            url: "https://www.hayakawa-online.co.jp/shop/g/g0000090410/",
           },
           {
-            label: "岩波文庫『社会学的方法の規準』（デュルケム）",
-            url: "https://www.iwanami.co.jp/book/b248679.html",
+            label:
+              "『影響力の武器』新版（ロバート・B・チャルディーニ、誠信書房）",
+            url: "https://www.seishinshobo.co.jp/book/b10033616.html",
+          },
+          {
+            label: "『14歳からの社会学』（宮台真司、ちくま文庫）",
+            url: "https://www.chikumashobo.co.jp/product/9784480430267/",
           },
         ],
         summary:
@@ -459,12 +472,13 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
             url: "https://www.youtube.com/@Yobinori",
           },
           {
-            label: "岩波文庫『新科学対話』（上）（ガリレオ・ガリレイ）",
-            url: "https://www.iwanami.co.jp/book/b246998.html",
+            label:
+              "『ご冗談でしょう、ファインマンさん』上（R・P・ファインマン、岩波現代文庫）",
+            url: "https://www.iwanami.co.jp/book/b656079.html",
           },
           {
-            label: "岩波文庫『光学』（ニュートン）",
-            url: "https://www.iwanami.co.jp/book/b246994.html",
+            label: "『これが物理学だ！』（ウォルター・ルーウィン、文藝春秋）",
+            url: "https://books.bunshun.jp/ud/book/num/9784163757704",
           },
         ],
         summary:
@@ -480,8 +494,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
             url: "https://www.iwanami.co.jp/book/b247004.html",
           },
           {
-            label: "岩波文庫『種の起原』（上）（ダーウィン）",
-            url: "https://www.iwanami.co.jp/book/b247010.html",
+            label: "『生物と無生物のあいだ』（福岡伸一、講談社現代新書）",
+            url: "https://www.kodansha.co.jp/book/products/0000147351",
           },
           {
             label: "岩波文庫『生物から見た世界』（ユクスキュル, クリサート）",
@@ -497,8 +511,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         id: "il-earth-space",
         links: [
           {
-            label: "岩波文庫『星界の報告』（ガリレオ・ガリレイ）",
-            url: "https://www.iwanami.co.jp/book/b247000.html",
+            label: "『宇宙は何でできているのか』（村山斉、幻冬舎新書）",
+            url: "https://www.gentosha.co.jp/book/detail/9784344981881/",
           },
           {
             label: "国立天文台「天文情報」",
@@ -519,12 +533,9 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         id: "il-hypothesis-testing",
         links: [
           {
-            label: "岩波文庫『実験医学序説』（クロード・ベルナール）",
-            url: "https://www.iwanami.co.jp/book/b247018.html",
-          },
-          {
-            label: "岩波文庫『科学と仮説』（ポアンカレ）",
-            url: "https://www.iwanami.co.jp/book/b595686.html",
+            label:
+              "『「原因と結果」の経済学』（中室牧子・津川友介、ダイヤモンド社）",
+            url: "https://www.diamond.co.jp/book/9784478039472.html",
           },
           {
             label:
@@ -554,8 +565,8 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
             url: "https://www.youtube.com/watch?v=W0tAqoPmPHE",
           },
           {
-            label: "岩波文庫『星界の報告』（ガリレオ・ガリレイ）",
-            url: "https://www.iwanami.co.jp/book/b247000.html",
+            label: "『二重らせん』（ジェームス・D・ワトソン、ブルーバックス）",
+            url: "https://www.kodansha.co.jp/book/products/0000194753",
           },
         ],
         summary:
@@ -622,12 +633,13 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
         id: "il-ethical-views",
         links: [
           {
-            label: "岩波文庫『道徳形而上学の基礎づけ』（カント）",
-            url: "https://www.iwanami.co.jp/book/b643147.html",
+            label:
+              "『これからの「正義」の話をしよう』（マイケル・サンデル、ハヤカワ文庫NF）",
+            url: "https://www.hayakawa-online.co.jp/shop/g/g0000090376/",
           },
           {
-            label: "岩波文庫『功利主義』（J. S. ミル）",
-            url: "https://www.iwanami.co.jp/book/b577709.html",
+            label: "『功利主義入門』（児玉聡、ちくま新書）",
+            url: "https://www.chikumashobo.co.jp/product/9784480066718/",
           },
         ],
         summary:
