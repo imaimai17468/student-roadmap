@@ -2889,6 +2889,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
     under: [
       {
         id: "tm-in-linux",
+        links: [
+          {
+            label: "The Linux Command Line（William Shotts）",
+            url: "https://linuxcommand.org/tlcl.php",
+          },
+          { label: "Linux Journey", url: "https://labex.io/linuxjourney" },
+        ],
         summary:
           "Linux のコマンドで、ファイルの操作やプログラムの実行をしてみる。多くのサーバーで使われている環境に慣れる。",
         timing: "いつでも",
@@ -2896,6 +2903,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-in-shell",
+        links: [
+          {
+            label: "Bash Reference Manual（GNU）",
+            url: "https://www.gnu.org/software/bash/manual/bash.html",
+          },
+          { label: "ShellCheck", url: "https://www.shellcheck.net/" },
+        ],
         summary:
           "何度も手で打っているコマンドを、シェルスクリプトにまとめて動かしてみる。決まった作業を毎回同じ手順で行えるようになる。",
         timing: "Linux に慣れたら",
@@ -2911,6 +2925,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-in-tcpip",
+            links: [
+              {
+                label:
+                  "Computer Networks: A Systems Approach「Internet Architecture」",
+                url: "https://book.systemsapproach.org/foundation/architecture.html",
+              },
+              {
+                label: "MDN「ブラウザーの動作の仕組み」",
+                url: "https://developer.mozilla.org/ja/docs/Web/Performance/Guides/How_browsers_work",
+              },
+            ],
             summary:
               "インターネットの通信を支える TCP/IP の階層を学ぶ。ページを開いたときに、どの層で何が行われているのかを順に追ってみる。",
             timing: "いつでも",
@@ -2918,6 +2943,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-tcp-udp-quic",
+            links: [
+              {
+                label:
+                  "Computer Networks: A Systems Approach「End-to-End Protocols」",
+                url: "https://book.systemsapproach.org/e2e.html",
+              },
+              {
+                label: "HTTP/3 explained（Daniel Stenberg）",
+                url: "https://http3-explained.haxx.se/ja",
+              },
+            ],
             summary:
               "確実に届けることを優先する TCP、速さを優先する UDP、UDP の上で動く QUIC の違いを学ぶ。それぞれがどんな用途で使われているかを調べる。",
             timing: "ネットワークを学んだら",
@@ -2925,6 +2961,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-dns",
+            links: [
+              {
+                label: "How DNS Works（DNSimple のマンガ）",
+                url: "https://dnsimple.com/comics/how-dns-works/",
+              },
+              {
+                label: "Cloudflare Learning Center「DNS とは？」",
+                url: "https://www.cloudflare.com/ja-jp/learning/dns/what-is-dns/",
+              },
+              {
+                label: "Cloudflare DNS「Manage DNS records」",
+                url: "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/",
+              },
+            ],
             summary:
               "ドメイン名から接続先の IP アドレスを調べる DNS の仕組みを学ぶ。自分でドメインを設定し、名前で接続できることを確かめる。",
             timing: "ネットワークを学んだら",
@@ -2932,6 +2982,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-tls",
+            links: [
+              {
+                label: "The Illustrated TLS 1.3 Connection",
+                url: "https://tls13.xargs.org/",
+              },
+              {
+                label: "Let's Encrypt「はじめる」",
+                url: "https://letsencrypt.org/ja/getting-started/",
+              },
+            ],
             summary:
               "HTTPS の通信を暗号化する TLS と、接続先が本物であることを示す証明書の仕組みを学ぶ。自分のサイトに証明書を設定してみる。",
             timing: "ネットワークを学んだら",
@@ -2939,6 +2999,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-ip-subnet",
+            links: [
+              {
+                label: "Cloudflare Learning Center「サブネットとは？」",
+                url: "https://www.cloudflare.com/ja-jp/learning/network-layer/what-is-a-subnet/",
+              },
+              {
+                label:
+                  "Computer Networks: A Systems Approach「Internetworking」",
+                url: "https://book.systemsapproach.org/internetworking/basic-ip.html",
+              },
+            ],
             summary:
               "IP アドレスの表し方と、ネットワークを分けるサブネットの仕組みを学ぶ。自分のコンピュータの IP アドレスとサブネットを確かめる。",
             timing: "いつでも",
@@ -2946,6 +3017,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-routing-nat",
+            links: [
+              {
+                label: "Computer Networks: A Systems Approach「Routing」",
+                url: "https://book.systemsapproach.org/internetworking/routing.html",
+              },
+              {
+                label: "Cloudflare Learning Center「ルーティングとは？」",
+                url: "https://www.cloudflare.com/ja-jp/learning/network-layer/what-is-routing/",
+              },
+              {
+                label: "ネットワークアドレス変換（Wikipedia）",
+                url: "https://ja.wikipedia.org/wiki/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E5%A4%89%E6%8F%9B",
+              },
+            ],
             summary:
               "通信が宛先までどの経路で届くのかを決めるルーティングと、IP アドレスを付け替える NAT を学ぶ。自宅のネットワークから外へ出るときに何が起きているかを考える。",
             timing: "ネットワークを学んだら",
@@ -2953,6 +3038,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-proxy-lb",
+            links: [
+              {
+                label: "Cloudflare Learning Center「リバースプロキシとは？」",
+                url: "https://www.cloudflare.com/ja-jp/learning/cdn/glossary/reverse-proxy/",
+              },
+              {
+                label: "Cloudflare Learning Center「ロードバランシングとは？」",
+                url: "https://www.cloudflare.com/ja-jp/learning/performance/what-is-load-balancing/",
+              },
+            ],
             summary:
               "利用者とアプリケーションの間に立って通信を受け渡すリバースプロキシと、複数のサーバーに通信を振り分けるロードバランサーを学ぶ。振り分け先が一台止まったときの動きを確かめる。",
             timing: "ネットワークを学んだら",
@@ -2960,6 +3055,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-nginx",
+            links: [
+              {
+                label: "nginx 公式「Beginner's Guide」",
+                url: "https://nginx.org/en/docs/beginners_guide.html",
+              },
+              {
+                label: "NGINX Reverse Proxy（F5 ドキュメント）",
+                url: "https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/",
+              },
+            ],
             summary:
               "Nginx をリバースプロキシとして動かし、手元のアプリケーションへ通信を受け渡してみる。設定ファイルの書き方に触れる。",
             timing: "ネットワークを学んだら",
@@ -2967,6 +3072,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-caddy",
+            links: [
+              {
+                label: "Caddy 公式ドキュメント「Getting Started」",
+                url: "https://caddyserver.com/docs/getting-started",
+              },
+              {
+                label: "Caddy 公式ドキュメント「Automatic HTTPS」",
+                url: "https://caddyserver.com/docs/automatic-https",
+              },
+            ],
             summary:
               "Caddy でサイトを公開し、証明書が自動で取得・更新される仕組みを確かめる。Nginx と設定の書き方を比べる。",
             timing: "ネットワークを学んだら",
@@ -2974,6 +3089,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-cdn",
+            links: [
+              {
+                label: "Cloudflare Learning Center「CDN とは？」",
+                url: "https://www.cloudflare.com/ja-jp/learning/cdn/what-is-a-cdn/",
+              },
+              {
+                label: "MDN「HTTP キャッシュ」",
+                url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Caching",
+              },
+            ],
             summary:
               "利用者に近い場所にコンテンツを置いて配信する CDN の仕組みを学ぶ。何をキャッシュしてよく、何をキャッシュしてはいけないのかを考える。",
             timing: "ネットワークを学んだら",
@@ -2991,6 +3116,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-in-vm",
+            links: [
+              {
+                label: "VirtualBox 公式マニュアル",
+                url: "https://www.virtualbox.org/manual/",
+              },
+              {
+                label: "Multipass 公式ドキュメント",
+                url: "https://canonical.com/multipass/docs/latest/",
+              },
+            ],
             summary:
               "一台のコンピュータの上で独立した OS を動かす仮想マシンを作ってみる。起動にかかる時間や、使うメモリの量を確かめる。",
             timing: "Linux に慣れたら",
@@ -2998,6 +3133,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-container-internals",
+            links: [
+              {
+                label: "Linux namespaces（man7.org）",
+                url: "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+              },
+              {
+                label: "Linux cgroups（man7.org）",
+                url: "https://man7.org/linux/man-pages/man7/cgroups.7.html",
+              },
+            ],
             summary:
               "コンテナが OS のカーネルを共有しながら、プロセスやファイルシステムを隔離する仕組み（namespace や cgroup）を学ぶ。仮想マシンとの違いを比べる。",
             timing: "Linux に慣れたら",
@@ -3005,6 +3150,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-docker",
+            links: [
+              {
+                label: "Docker 公式ドキュメント「Docker Learn」",
+                url: "https://docs.docker.com/learn/",
+              },
+              {
+                label: "Docker ドキュメント日本語化プロジェクト",
+                url: "https://docs.docker.jp/",
+              },
+            ],
             summary:
               "Docker で、アプリケーションと動く環境をまとめて動かしてみる。どこでも同じように動かせる理由が分かる。",
             timing: "Linux に慣れたら",
@@ -3012,6 +3167,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-compose",
+            links: [
+              {
+                label: "Docker Compose 公式ドキュメント",
+                url: "https://docs.docker.com/compose/",
+              },
+            ],
             summary:
               "Docker Compose で、アプリケーションとデータベースなど複数のコンテナをまとめて起動してみる。構成をファイルに書いて共有できることを確かめる。",
             timing: "Docker に慣れたら",
@@ -3019,6 +3180,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-podman",
+            links: [
+              {
+                label: "Podman 公式ドキュメント「Getting Started」",
+                url: "https://podman.io/docs",
+              },
+              {
+                label: "Podman 公式チュートリアル「Rootless Podman」",
+                url: "https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md",
+              },
+            ],
             summary:
               "Podman でコンテナを動かしてみる。常駐するデーモンを使わない仕組みや、管理者権限なしで動かせることを Docker と比べる。",
             timing: "Docker に慣れたら",
@@ -3026,6 +3197,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-k8s",
+            links: [
+              {
+                label: "Kubernetes 公式ドキュメント「Kubernetesの基本を学ぶ」",
+                url: "https://kubernetes.io/ja/docs/tutorials/kubernetes-basics/",
+              },
+            ],
             summary:
               "Kubernetes で、たくさんのコンテナをまとめて動かす仕組みを学ぶ。止まったときに自動で立て直す動きを確かめる。",
             timing: "Docker に慣れたら",
@@ -3033,6 +3210,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-helm",
+            links: [
+              {
+                label: "Helm 公式ドキュメント「Quickstart」",
+                url: "https://helm.sh/ja/docs/intro/quickstart/",
+              },
+            ],
             summary:
               "Kubernetes の上で動かすアプリケーションの設定一式を、Helm のチャートとしてまとめて配置してみる。",
             timing: "Kubernetes に触れたら",
@@ -3050,6 +3233,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-in-iaas-paas-saas",
+            links: [
+              {
+                label: "Microsoft Azure「クラウド コンピューティングの種類」",
+                url: "https://azure.microsoft.com/ja-jp/resources/cloud-computing-dictionary/types-of-cloud-computing",
+              },
+              {
+                label: "The NIST Definition of Cloud Computing（SP 800-145）",
+                url: "https://csrc.nist.gov/pubs/sp/800/145/final",
+              },
+            ],
             summary:
               "クラウドが提供するものを、仮想マシンなどの基盤（IaaS）、アプリケーションの実行環境（PaaS）、完成したソフトウェア（SaaS）に分けて学ぶ。それぞれで自分が管理する範囲がどう変わるかを考える。",
             timing: "いつでも",
@@ -3057,6 +3250,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-aws",
+            links: [
+              {
+                label: "AWS 無料利用枠",
+                url: "https://aws.amazon.com/jp/free/",
+              },
+              { label: "AWS Skill Builder", url: "https://skillbuilder.aws/" },
+            ],
             summary:
               "AWS で、サーバーやストレージを用意して動かしてみる。無料で使える範囲と料金の仕組みを先に確かめる。",
             timing: "いつでも",
@@ -3064,6 +3264,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-gcp",
+            links: [
+              {
+                label: "Google Cloud の無料プログラム",
+                url: "https://cloud.google.com/free?hl=ja",
+              },
+              { label: "Google Skills", url: "https://www.skills.google/" },
+            ],
             summary:
               "Google Cloud で、サーバーやストレージを用意して動かしてみる。無料で使える範囲と料金の仕組みを先に確かめる。",
             timing: "いつでも",
@@ -3071,6 +3278,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-azure",
+            links: [
+              {
+                label: "Azure 無料アカウント",
+                url: "https://azure.microsoft.com/ja-jp/pricing/purchase-options/azure-account",
+              },
+              {
+                label: "Microsoft Learn「クラウドの概念について説明する」",
+                url: "https://learn.microsoft.com/ja-jp/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+              },
+            ],
             summary:
               "Azure で、サーバーやストレージを用意して動かしてみる。無料で使える範囲と料金の仕組みを先に確かめる。",
             timing: "いつでも",
@@ -3078,6 +3295,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-cloudflare",
+            links: [
+              {
+                label: "Cloudflare Workers「Get started」",
+                url: "https://developers.cloudflare.com/workers/get-started/guide/",
+              },
+              {
+                label: "Cloudflare Workers の料金",
+                url: "https://developers.cloudflare.com/workers/platform/pricing/",
+              },
+            ],
             summary:
               "Cloudflare で、小さなプログラムや Web サイトを公開してみる。利用者に近い場所で処理を動かす仕組みに触れられる。無料で使える範囲を先に確かめる。",
             timing: "いつでも",
@@ -3085,6 +3312,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-oci",
+            links: [
+              {
+                label: "Oracle Cloud Free Tier",
+                url: "https://www.oracle.com/jp/cloud/free/",
+              },
+              {
+                label: "Oracle Cloud Infrastructure ドキュメント",
+                url: "https://docs.oracle.com/ja-jp/iaas/Content/home.htm",
+              },
+            ],
             summary:
               "Oracle Cloud Infrastructure で、サーバーやストレージを用意して動かしてみる。無料で使える範囲と料金の仕組みを先に確かめる。",
             timing: "いつでも",
@@ -3092,6 +3329,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-sakura",
+            links: [
+              {
+                label: "さくらのクラウド マニュアル",
+                url: "https://manual.sakura.ad.jp/cloud/",
+              },
+              {
+                label: "さくらのクラウド 料金",
+                url: "https://cloud.sakura.ad.jp/payment/",
+              },
+            ],
             summary:
               "さくらのクラウドで、サーバーを用意して動かしてみる。国内の事業者が提供するクラウドの特徴と、料金の仕組みを確かめる。",
             timing: "いつでも",
@@ -3099,6 +3346,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-region-az",
+            links: [
+              {
+                label: "AWS「リージョンとアベイラビリティーゾーン」",
+                url: "https://aws.amazon.com/jp/about-aws/global-infrastructure/regions_az/",
+              },
+              {
+                label: "Google Cloud「リージョンとゾーン」",
+                url: "https://docs.cloud.google.com/compute/docs/regions-zones?hl=ja",
+              },
+            ],
             summary:
               "クラウドのデータセンターがどの地域に置かれ、どう分かれているのかを示すリージョンとアベイラビリティゾーンを学ぶ。一つの場所が止まったときの影響を考える。",
             timing: "クラウドに慣れたら",
@@ -3106,6 +3363,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-cost",
+            links: [
+              {
+                label: "AWS Budgets（AWS ドキュメント）",
+                url: "https://docs.aws.amazon.com/ja_jp/cost-management/latest/userguide/budgets-managing-costs.html",
+              },
+              {
+                label: "Google Cloud「ネットワークの料金」",
+                url: "https://cloud.google.com/vpc/network-pricing?hl=ja",
+              },
+            ],
             summary:
               "クラウドの料金がどのように決まるのかを学び、予算の上限や通知を設定してみる。データ転送やサービス間の通信にも費用がかかることを確かめる。",
             timing: "いつでも",
@@ -3123,6 +3390,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-in-compute",
+            links: [
+              {
+                label: "Amazon EC2 ユーザーガイド「チュートリアル」",
+                url: "https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/EC2_GetStarted.html",
+              },
+              {
+                label: "Compute Engine のクイックスタート",
+                url: "https://docs.cloud.google.com/compute/docs/create-linux-vm-instance?hl=ja",
+              },
+            ],
             summary:
               "仮想マシンなどの計算資源を用意して、アプリケーションを動かしてみる。AWS の EC2 や Google Cloud の Compute Engine のように、同じ能力を提供するサービスを比べる。",
             timing: "クラウドに慣れたら",
@@ -3130,6 +3407,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-vpc",
+            links: [
+              {
+                label: "Amazon VPC ユーザーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/vpc/latest/userguide/what-is-amazon-vpc.html",
+              },
+              {
+                label: "Google Cloud「VPC ネットワークの概要」",
+                url: "https://docs.cloud.google.com/vpc/docs/vpc?hl=ja",
+              },
+            ],
             summary:
               "クラウドの中に自分専用のネットワークを作る仮想ネットワーク（VPC）を学ぶ。外から届くものと届かないものを分ける設定を試す。",
             timing: "クラウドに慣れたら",
@@ -3137,6 +3424,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-object-storage",
+            links: [
+              {
+                label: "Amazon S3 ユーザーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/AmazonS3/latest/userguide/Welcome.html",
+              },
+              {
+                label: "Cloudflare R2 ドキュメント",
+                url: "https://developers.cloudflare.com/r2/",
+              },
+            ],
             summary:
               "ファイルをオブジェクトとして保存するオブジェクトストレージを使ってみる。AWS の S3、Google Cloud の Cloud Storage、Cloudflare の R2 のように、同じ能力を提供するサービスを比べる。",
             timing: "クラウドに慣れたら",
@@ -3144,6 +3441,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-block-file-storage",
+            links: [
+              {
+                label:
+                  "AWS「ブロックストレージ、オブジェクトストレージ、ファイルストレージの違い」",
+                url: "https://aws.amazon.com/jp/compare/the-difference-between-block-file-object-storage/",
+              },
+            ],
             summary:
               "仮想マシンにディスクとしてつなぐブロックストレージと、複数のサーバーで共有するファイルストレージを学ぶ。オブジェクトストレージとの使い分けを考える。",
             timing: "クラウドに慣れたら",
@@ -3151,6 +3455,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-managed-db",
+            links: [
+              {
+                label: "Amazon RDS ユーザーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/AmazonRDS/latest/UserGuide/Welcome.html",
+              },
+              {
+                label: "Cloudflare D1 ドキュメント",
+                url: "https://developers.cloudflare.com/d1/",
+              },
+            ],
             summary:
               "データベースの運用をクラウドに任せるマネージドデータベースを使ってみる。AWS の RDS、Google Cloud の Cloud SQL、Cloudflare の D1 のように、同じ能力を提供するサービスを比べる。",
             timing: "クラウドに慣れたら",
@@ -3158,6 +3472,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-managed-container",
+            links: [
+              {
+                label: "Cloud Run のクイックスタート",
+                url: "https://docs.cloud.google.com/run/docs/quickstarts?hl=ja",
+              },
+              {
+                label: "Amazon ECS デベロッパーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/AmazonECS/latest/developerguide/Welcome.html",
+              },
+            ],
             summary:
               "コンテナの実行環境をクラウドに任せるマネージドコンテナを使ってみる。AWS の ECS・Fargate、Google Cloud の Cloud Run、Cloudflare の Containers のように、同じ能力を提供するサービスを比べる。",
             timing: "クラウドに慣れたら",
@@ -3165,6 +3489,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-serverless",
+            links: [
+              {
+                label: "AWS Lambda デベロッパーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/welcome.html",
+              },
+              {
+                label: "AWS Lambda のクォータ",
+                url: "https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/gettingstarted-limits.html",
+              },
+            ],
             summary:
               "サーバーを自分で用意せず、呼ばれたときだけプログラムを動かすサーバーレスを試す。向いている処理と向いていない処理を比べる。",
             timing: "クラウドに慣れたら",
@@ -3172,6 +3506,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-edge",
+            links: [
+              {
+                label: "Cloudflare Workers「How Workers works」",
+                url: "https://developers.cloudflare.com/workers/reference/how-workers-works/",
+              },
+              {
+                label: "Cloudflare Workers「Limits」",
+                url: "https://developers.cloudflare.com/workers/platform/limits/",
+              },
+            ],
             summary:
               "利用者に近い場所でプログラムを動かすエッジコンピューティングを試す。実行時間やメモリ、使える API にどんな制約があるかを確かめる。",
             timing: "クラウドに慣れたら",
@@ -3179,6 +3523,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-queue-pubsub",
+            links: [
+              {
+                label: "Amazon SQS デベロッパーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+              },
+              {
+                label: "Pub/Sub の概要（Google Cloud）",
+                url: "https://docs.cloud.google.com/pubsub/docs/overview?hl=ja",
+              },
+            ],
             summary:
               "処理を一度メッセージとして預け、別の処理が受け取って進めるメッセージキューや Pub/Sub を使ってみる。AWS の SQS・SNS、Google Cloud の Pub/Sub、Cloudflare の Queues を比べる。",
             timing: "クラウドに慣れたら",
@@ -3186,6 +3540,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-event-cron",
+            links: [
+              {
+                label: "Amazon EventBridge ユーザーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/eventbridge/latest/userguide/eb-what-is.html",
+              },
+              {
+                label: "Cloudflare Workers「Cron Triggers」",
+                url: "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+              },
+              {
+                label: "Cloudflare Queues「Delivery guarantees」",
+                url: "https://developers.cloudflare.com/queues/reference/delivery-guarantees/",
+              },
+            ],
             summary:
               "ファイルの追加などの出来事や、決まった時刻をきっかけに処理を動かす仕組みを作ってみる。同じ出来事が二回届いたときにどうするかを考える。",
             timing: "クラウドに慣れたら",
@@ -3203,6 +3571,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-in-vps",
+            links: [
+              {
+                label: "さくらのVPS マニュアル",
+                url: "https://manual.sakura.ad.jp/vps/",
+              },
+              {
+                label: "DigitalOcean「Initial Server Setup with Ubuntu」",
+                url: "https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu",
+              },
+            ],
             summary:
               "VPS を借りて、OS の設定からアプリケーションの公開まで自分で行ってみる。ホスティングサービスが何を肩代わりしているのかを確かめる。",
             timing: "Linux に慣れたら",
@@ -3210,6 +3588,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-vercel",
+            links: [
+              {
+                label: "Vercel 公式ドキュメント「Getting Started」",
+                url: "https://vercel.com/docs/getting-started-with-vercel",
+              },
+              { label: "Vercel の料金", url: "https://vercel.com/pricing" },
+            ],
             summary:
               "Vercel で、GitHub のリポジトリから Web アプリケーションを公開してみる。無料で使える範囲と、プッシュしてから公開されるまでに何が行われているかを確かめる。",
             timing: "いつでも",
@@ -3217,6 +3602,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-netlify",
+            links: [
+              {
+                label: "Netlify 公式ドキュメント「Choose your path」",
+                url: "https://docs.netlify.com/start/choose-your-path/",
+              },
+              {
+                label: "Netlify の料金",
+                url: "https://www.netlify.com/pricing/",
+              },
+            ],
             summary:
               "Netlify で、Web サイトを公開してみる。無料で使える範囲と、ビルドから公開までの流れを確かめる。",
             timing: "いつでも",
@@ -3224,6 +3619,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-railway",
+            links: [
+              {
+                label: "Railway 公式ドキュメント「Quick Start」",
+                url: "https://docs.railway.com/quick-start",
+              },
+              {
+                label: "Railway の料金",
+                url: "https://docs.railway.com/pricing/plans",
+              },
+            ],
             summary:
               "Railway で、アプリケーションとデータベースを一緒に動かしてみる。料金の仕組みを先に確かめる。",
             timing: "いつでも",
@@ -3231,6 +3636,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-render",
+            links: [
+              {
+                label: "Render 公式ドキュメント",
+                url: "https://render.com/docs",
+              },
+              {
+                label: "Render「Deploy for Free」",
+                url: "https://render.com/docs/free",
+              },
+            ],
             summary:
               "Render で、Web アプリケーションやバックグラウンドの処理を動かしてみる。無料で使える範囲と、その制約を確かめる。",
             timing: "いつでも",
@@ -3238,6 +3653,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-flyio",
+            links: [
+              {
+                label: "Fly.io 公式ドキュメント「Getting Started」",
+                url: "https://docs.fly.io/getting-started",
+              },
+              {
+                label: "Fly.io の料金",
+                url: "https://docs.fly.io/about/pricing",
+              },
+            ],
             summary:
               "Fly.io で、アプリケーションを複数の地域に配置して動かしてみる。料金の仕組みを先に確かめる。",
             timing: "いつでも",
@@ -3245,6 +3670,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-firebase",
+            links: [
+              {
+                label: "Firebase のドキュメント",
+                url: "https://firebase.google.com/docs?hl=ja",
+              },
+              {
+                label: "Firebase セキュリティルール",
+                url: "https://firebase.google.com/docs/rules?hl=ja",
+              },
+            ],
             summary:
               "Firebase で、認証やデータベース、ホスティングを組み合わせてアプリケーションを作ってみる。誰がどのデータを読み書きできるかのルールを自分で設計する。",
             timing: "いつでも",
@@ -3252,6 +3687,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-supabase",
+            links: [
+              {
+                label: "Supabase 公式ドキュメント「Getting Started」",
+                url: "https://supabase.com/docs/guides/getting-started",
+              },
+              {
+                label: "Supabase「Row Level Security」",
+                url: "https://supabase.com/docs/guides/database/postgres/row-level-security",
+              },
+            ],
             summary:
               "Supabase で、PostgreSQL を土台にした認証やストレージを使ってみる。行ごとのアクセス制御を自分で設計し、確かめる。",
             timing: "いつでも",
@@ -3269,6 +3714,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-in-ci",
+            links: [
+              {
+                label: "Continuous Integration（Martin Fowler）",
+                url: "https://martinfowler.com/articles/continuousIntegration.html",
+              },
+            ],
             summary:
               "変更を小さな単位で頻繁に統合し、そのたびに自動でビルドとテストを行う継続的インテグレーションを作ってみる。",
             timing: "コードを公開したら",
@@ -3276,6 +3727,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-cd",
+            links: [
+              {
+                label: "Continuous Delivery（Martin Fowler）",
+                url: "https://martinfowler.com/bliki/ContinuousDelivery.html",
+              },
+              {
+                label: "DORA「Continuous delivery」",
+                url: "https://dora.dev/capabilities/continuous-delivery/",
+              },
+            ],
             summary:
               "必要なときに安全に変更をリリースできる状態を保つ継続的デリバリーと、変更を自動で本番に反映する継続的デプロイの違いを学ぶ。",
             timing: "コードを公開したら",
@@ -3283,6 +3744,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-gha",
+            links: [
+              {
+                label: "GitHub Actions のドキュメント",
+                url: "https://docs.github.com/ja/actions",
+              },
+              {
+                label:
+                  "GitHub Actions「セキュリティで保護された使用に関するリファレンス」",
+                url: "https://docs.github.com/ja/actions/reference/security/secure-use",
+              },
+            ],
             summary:
               "GitHub Actions で、プッシュのたびにテストが走る仕組みを作ってみる。外部のアクションに与える権限を確かめる。",
             timing: "コードを公開したら",
@@ -3290,6 +3762,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-gitlab-ci",
+            links: [
+              {
+                label:
+                  "GitLab「チュートリアル: 初めてのGitLab CI/CDパイプラインを作成して実行する」",
+                url: "https://docs.gitlab.com/ja-jp/ci/quick_start/",
+              },
+            ],
             summary:
               "GitLab CI/CD で、テストとデプロイのパイプラインを作ってみる。GitHub Actions と書き方を比べる。",
             timing: "コードを公開したら",
@@ -3297,6 +3776,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-gitops",
+            links: [
+              {
+                label: "OpenGitOps「GitOps Principles」",
+                url: "https://opengitops.dev/",
+              },
+            ],
             summary:
               "Git に書いた構成を正として、実際の環境をそれに合わせ続ける GitOps の考え方を学ぶ。",
             timing: "Kubernetes に触れたら",
@@ -3304,6 +3789,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-argocd",
+            links: [
+              {
+                label: "Argo CD 公式ドキュメント「Getting Started」",
+                url: "https://argo-cd.readthedocs.io/en/stable/getting_started/",
+              },
+              {
+                label: "Argo CD 公式ドキュメント「Automated Sync Policy」",
+                url: "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/",
+              },
+            ],
             summary:
               "Argo CD で、Git に書いた構成を Kubernetes に自動で反映させてみる。手で変更したときにどう扱われるかを確かめる。",
             timing: "Kubernetes に触れたら",
@@ -3311,6 +3806,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-deploy-strategy",
+            links: [
+              {
+                label: "CanaryRelease（Martin Fowler）",
+                url: "https://martinfowler.com/bliki/CanaryRelease.html",
+              },
+              {
+                label: "BlueGreenDeployment（Martin Fowler）",
+                url: "https://martinfowler.com/bliki/BlueGreenDeployment.html",
+              },
+            ],
             summary:
               "一部の利用者から順に新しい版を届けるカナリアリリースや、新旧の環境を切り替えるブルーグリーンデプロイなど、変更の影響を限定するデプロイの方法を学ぶ。",
             timing: "コードを公開したら",
@@ -3318,6 +3823,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "ai-rollback",
+            links: [
+              {
+                label: "Google SRE Book「Release Engineering」",
+                url: "https://sre.google/sre-book/release-engineering/",
+              },
+            ],
             summary:
               "公開した変更を取り消して、前の版に戻す手順を試す。戻すのにかかる時間が短いほど、変更を気軽に出せることを確かめる。",
             timing: "公開したものがあれば",
@@ -3335,6 +3846,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-in-terraform",
+            links: [
+              {
+                label: "Terraform 公式チュートリアル",
+                url: "https://developer.hashicorp.com/terraform/tutorials",
+              },
+            ],
             summary:
               "Terraform で、クラウドのリソースをコードに書いて作ってみる。適用する前に、何が作られ、変わり、消されるのかを確認する。",
             timing: "クラウドに慣れたら",
@@ -3342,6 +3859,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-opentofu",
+            links: [
+              {
+                label: "OpenTofu 公式ドキュメント",
+                url: "https://opentofu.org/docs/",
+              },
+              {
+                label: "OpenTofu Manifesto",
+                url: "https://opentofu.org/manifesto/",
+              },
+            ],
             summary:
               "Terraform から分かれたオープンソースの OpenTofu で、同じ構成を作ってみる。何が共通していて、なぜ分かれたのかを調べる。",
             timing: "クラウドに慣れたら",
@@ -3349,6 +3876,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-pulumi",
+            links: [
+              {
+                label: "Pulumi 公式ドキュメント「Get Started」",
+                url: "https://www.pulumi.com/docs/get-started/",
+              },
+            ],
             summary:
               "Pulumi で、TypeScript や Python などの普段使う言語でクラウドのリソースを書いてみる。設定用の言語で書く場合との違いを比べる。",
             timing: "クラウドに慣れたら",
@@ -3356,6 +3889,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-cdk",
+            links: [
+              {
+                label: "AWS CDK デベロッパーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/cdk/v2/guide/home.html",
+              },
+              {
+                label: "AWS CDK Workshop",
+                url: "https://catalog.us-east-1.prod.workshops.aws/workshops/10141411-0192-4021-afa8-2436f3c66bd8/en-US",
+              },
+            ],
             summary:
               "AWS CDK で、プログラミング言語から AWS のリソースを定義してみる。生成される CloudFormation のテンプレートも読んでみる。",
             timing: "クラウドに慣れたら",
@@ -3363,6 +3906,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-cloudformation",
+            links: [
+              {
+                label: "AWS CloudFormation ユーザーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/AWSCloudFormation/latest/UserGuide/Welcome.html",
+              },
+              {
+                label: "CloudFormation「変更セットを使用したスタックの更新」",
+                url: "https://docs.aws.amazon.com/ja_jp/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
+              },
+            ],
             summary:
               "AWS CloudFormation のテンプレートで、AWS のリソースを作ってみる。変更を適用する前に、変更セットで影響を確かめる。",
             timing: "クラウドに慣れたら",
@@ -3370,6 +3923,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-ansible",
+            links: [
+              {
+                label: "Ansible 公式ドキュメント「Getting started」",
+                url: "https://docs.ansible.com/projects/ansible/latest/getting_started/index.html",
+              },
+            ],
             summary:
               "Ansible で、サーバーの設定作業をコードにまとめて実行してみる。何度実行しても同じ状態になる書き方を確かめる。",
             timing: "Linux に慣れたら",
@@ -3377,6 +3936,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-drift",
+            links: [
+              {
+                label: "Terraform 公式チュートリアル「Manage resource drift」",
+                url: "https://developer.hashicorp.com/terraform/tutorials/state/resource-drift",
+              },
+              {
+                label: "CloudFormation「スタックのドリフトの検出」",
+                url: "https://docs.aws.amazon.com/ja_jp/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
+              },
+            ],
             summary:
               "コードに書いた構成と実際の環境がずれる構成ドリフトを学ぶ。管理画面から手で変更し、コードとの差がどう検出されるかを確かめる。",
             timing: "IaC を試したら",
@@ -3394,6 +3963,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-in-logs-metrics-traces",
+            links: [
+              {
+                label: "OpenTelemetry「Observability primer」",
+                url: "https://opentelemetry.io/ja/docs/concepts/observability-primer/",
+              },
+            ],
             summary:
               "出来事を記録するログ、状態や傾向を数値で表すメトリクス、処理のつながりを追うトレースの違いを学ぶ。自分のアプリケーションで、それぞれから何が分かるかを確かめる。",
             timing: "公開したものがあれば",
@@ -3401,6 +3976,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-otel",
+            links: [
+              {
+                label: "OpenTelemetry 公式ドキュメント",
+                url: "https://opentelemetry.io/ja/docs/",
+              },
+              {
+                label: "OpenTelemetry「Collector」",
+                url: "https://opentelemetry.io/docs/collector/",
+              },
+            ],
             summary:
               "OpenTelemetry で、アプリケーションからテレメトリを生成して送ってみる。保存や可視化は別の道具が担うことを確かめる。",
             timing: "公開したものがあれば",
@@ -3408,6 +3993,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-prometheus",
+            links: [
+              {
+                label: "Prometheus 公式ドキュメント「Getting started」",
+                url: "https://prometheus.io/docs/prometheus/latest/getting_started/",
+              },
+              {
+                label: "Prometheus 公式ドキュメント「Metric and label naming」",
+                url: "https://prometheus.io/docs/practices/naming/",
+              },
+            ],
             summary:
               "Prometheus の公式ドキュメントに沿って、自分のアプリケーションのメトリクスを収集してみる。ラベルの組み合わせが増えると、扱う時系列の数がどう増えるかを確かめる。",
             timing: "公開したものがあれば",
@@ -3415,6 +4010,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-grafana",
+            links: [
+              {
+                label: "Grafana 公式ドキュメント「Get started」",
+                url: "https://grafana.com/docs/grafana/latest/fundamentals/getting-started/",
+              },
+            ],
             summary:
               "Grafana で、集めたメトリクスやログをダッシュボードにして見てみる。何を表示すれば異常に気づけるかを考える。",
             timing: "公開したものがあれば",
@@ -3422,6 +4023,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-loki",
+            links: [
+              {
+                label: "Grafana Loki 公式ドキュメント「Get started」",
+                url: "https://grafana.com/docs/loki/latest/get-started/",
+              },
+            ],
             summary:
               "Loki でログを集めて検索してみる。ログの中身ではなくラベルで絞り込む仕組みを確かめる。",
             timing: "公開したものがあれば",
@@ -3429,6 +4036,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-jaeger",
+            links: [
+              {
+                label: "Jaeger 公式ドキュメント「Getting Started」",
+                url: "https://www.jaegertracing.io/docs/latest/getting-started/",
+              },
+            ],
             summary:
               "Jaeger で、複数の処理やサービスをまたぐトレースを見てみる。どこで時間がかかっているかを確かめる。",
             timing: "公開したものがあれば",
@@ -3436,6 +4049,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-sentry",
+            links: [
+              {
+                label: "Sentry 公式ドキュメント",
+                url: "https://docs.sentry.io/",
+              },
+              {
+                label: "Sentry「Breadcrumbs」",
+                url: "https://docs.sentry.io/platforms/javascript/enriching-events/breadcrumbs/",
+              },
+            ],
             summary:
               "Sentry で、アプリケーションで起きたエラーを集めてみる。どの利用者の、どの操作で起きたのかを追えるかを確かめる。",
             timing: "公開したものがあれば",
@@ -3443,6 +4066,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-datadog",
+            links: [
+              {
+                label: "Datadog 公式ドキュメント「はじめに」",
+                url: "https://docs.datadoghq.com/ja/getting_started/",
+              },
+              {
+                label: "Datadog の料金",
+                url: "https://www.datadoghq.com/ja/pricing/",
+              },
+            ],
             summary:
               "Datadog で、メトリクス、ログ、トレースをまとめて見てみる。料金がどのように決まるかも確かめる。",
             timing: "公開したものがあれば",
@@ -3460,6 +4093,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-in-shared-responsibility",
+            links: [
+              {
+                label: "AWS「責任共有モデル」",
+                url: "https://aws.amazon.com/jp/compliance/shared-responsibility-model/",
+              },
+              {
+                label: "Microsoft「クラウドにおける共同責任」",
+                url: "https://learn.microsoft.com/ja-jp/azure/security/fundamentals/shared-responsibility",
+              },
+            ],
             summary:
               "クラウドの提供者が守る範囲と、利用者が守る範囲を分ける責任共有モデルを学ぶ。使っているサービスで、自分が責任を持つ範囲を書き出してみる。",
             timing: "クラウドに慣れたら",
@@ -3467,6 +4110,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-iam",
+            links: [
+              {
+                label: "AWS IAM ユーザーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/IAM/latest/UserGuide/introduction.html",
+              },
+              {
+                label: "Google Cloud「IAM の概要」",
+                url: "https://docs.cloud.google.com/iam/docs/overview?hl=ja",
+              },
+            ],
             summary:
               "クラウドで、誰がどのリソースに何をしてよいかを決める IAM を設定してみる。利用者と、プログラムが使う権限を分けて考える。",
             timing: "クラウドに慣れたら",
@@ -3474,6 +4127,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "ai-least-privilege",
+            links: [
+              {
+                label: "AWS IAM「最小特権のアクセス許可を適用する」",
+                url: "https://docs.aws.amazon.com/ja_jp/IAM/latest/UserGuide/best-practices.html#grant-least-privilege",
+              },
+            ],
             summary:
               "クラウドのアカウントや API キー、エージェントに渡す権限を、作業に要る分だけに絞ってみる。誤った操作や漏洩が起きたときに、壊せる範囲が狭くなることを確かめる。",
             timing: "クラウドやエージェントを使ったら",
@@ -3481,6 +4140,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-secrets",
+            links: [
+              {
+                label: "OWASP Secrets Management Cheat Sheet",
+                url: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+              },
+              {
+                label: "GitHub「シークレット スキャン」",
+                url: "https://docs.github.com/ja/code-security/concepts/secret-security/secret-scanning",
+              },
+            ],
             summary:
               "パスワードや API キーをコードに書かず、シークレット管理の仕組みに保存して使ってみる。誤って公開したときにどうするかも考える。",
             timing: "クラウドに慣れたら",
@@ -3488,6 +4157,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-network-isolation",
+            links: [
+              {
+                label: "Amazon VPC「セキュリティグループ」",
+                url: "https://docs.aws.amazon.com/ja_jp/vpc/latest/userguide/vpc-security-groups.html",
+              },
+              {
+                label: "Google Cloud「VPC ファイアウォール ルール」",
+                url: "https://docs.cloud.google.com/firewall/docs/firewalls?hl=ja",
+              },
+            ],
             summary:
               "外部から届く通信と内部だけで使う通信を分け、必要なものだけを公開するネットワーク分離を設定してみる。",
             timing: "クラウドに慣れたら",
@@ -3495,6 +4174,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-encryption-kms",
+            links: [
+              {
+                label: "AWS KMS デベロッパーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/kms/latest/developerguide/overview.html",
+              },
+              {
+                label: "Google Cloud「Cloud KMS の概要」",
+                url: "https://docs.cloud.google.com/kms/docs/key-management-service?hl=ja",
+              },
+            ],
             summary:
               "保存するデータや通信を暗号化し、その鍵を鍵管理サービスで扱ってみる。暗号化していても、アクセス制御が別に必要なことを確かめる。",
             timing: "クラウドに慣れたら",
@@ -3502,6 +4191,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-waf-ddos",
+            links: [
+              {
+                label: "Cloudflare Learning Center「WAF とは？」",
+                url: "https://www.cloudflare.com/ja-jp/learning/ddos/glossary/web-application-firewall-waf/",
+              },
+              {
+                label: "Cloudflare Learning Center「DDoS 攻撃とは？」",
+                url: "https://www.cloudflare.com/ja-jp/learning/ddos/what-is-a-ddos-attack/",
+              },
+            ],
             summary:
               "不正なリクエストを遮る WAF と、大量の通信から守る DDoS 対策を学ぶ。それぞれが何から守り、何からは守らないのかを考える。",
             timing: "クラウドに慣れたら",
@@ -3509,6 +4208,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-audit-log",
+            links: [
+              {
+                label: "AWS CloudTrail ユーザーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+              },
+              {
+                label: "Google Cloud「Cloud Audit Logs」",
+                url: "https://docs.cloud.google.com/logging/docs/audit?hl=ja",
+              },
+            ],
             summary:
               "クラウドで、誰がいつ何を操作したのかを記録する監査ログを有効にして読んでみる。不審な操作に気づく方法を考える。",
             timing: "クラウドに慣れたら",
@@ -3526,6 +4235,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-in-sli-slo-sla",
+            links: [
+              {
+                label: "Google SRE Book「Service Level Objectives」",
+                url: "https://sre.google/sre-book/service-level-objectives/",
+              },
+            ],
             summary:
               "信頼性を測る指標（SLI）、目標（SLO）、利用者との約束（SLA）の違いを学ぶ。自分のサービスで、何を測ればよいかを考える。",
             timing: "公開したものがあれば",
@@ -3533,6 +4248,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-error-budget",
+            links: [
+              {
+                label: "Google SRE Workbook「Implementing SLOs」",
+                url: "https://sre.google/workbook/implementing-slos/",
+              },
+              {
+                label: "Google SRE Workbook「Error Budget Policy」",
+                url: "https://sre.google/workbook/error-budget-policy/",
+              },
+            ],
             summary:
               "SLO から許容できる障害の量を決めるエラーバジェットを学ぶ。信頼性と新しい変更の速さをどう釣り合わせるかを考える。",
             timing: "公開したものがあれば",
@@ -3540,6 +4265,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-redundancy-ha",
+            links: [
+              {
+                label: "AWS Well-Architected「信頼性の柱」",
+                url: "https://docs.aws.amazon.com/ja_jp/wellarchitected/latest/reliability-pillar/welcome.html",
+              },
+            ],
             summary:
               "一部が止まってもサービスを続けられるように、構成要素を複数用意する冗長化を学ぶ。切り替えが本当に動くかを確かめる方法を考える。",
             timing: "公開したものがあれば",
@@ -3547,6 +4278,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-scaling",
+            links: [
+              {
+                label: "Amazon EC2 Auto Scaling ユーザーガイド",
+                url: "https://docs.aws.amazon.com/ja_jp/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+              },
+              {
+                label: "The Twelve-Factor App「VIII. 並行性」",
+                url: "https://12factor.net/ja/concurrency",
+              },
+            ],
             summary:
               "利用者の増加に合わせて処理能力を増やすスケーリングを学ぶ。サーバーを大きくする方法と、台数を増やす方法を比べる。",
             timing: "公開したものがあれば",
@@ -3554,6 +4295,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-backup-dr",
+            links: [
+              {
+                label: "AWS「災害対策（DR）のアーキテクチャ」ホワイトペーパー",
+                url: "https://docs.aws.amazon.com/ja_jp/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html",
+              },
+            ],
             summary:
               "バックアップを取り、そこから実際に復旧してみる。データセンターごと使えなくなったときの災害復旧も考える。",
             timing: "公開したものがあれば",
@@ -3561,6 +4308,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-rto-rpo",
+            links: [
+              {
+                label: "AWS「事業継続計画 (BCP)」（RTO と RPO の説明）",
+                url: "https://docs.aws.amazon.com/ja_jp/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html",
+              },
+            ],
             summary:
               "どれだけの時間で復旧するか（RTO）と、どの時点までのデータを失ってもよいか（RPO）を学ぶ。自分のサービスで、それぞれの目標を決めてみる。",
             timing: "公開したものがあれば",
@@ -3568,6 +4321,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-incident",
+            links: [
+              {
+                label: "Google SRE Book「Managing Incidents」",
+                url: "https://sre.google/sre-book/managing-incidents/",
+              },
+              {
+                label: "PagerDuty「Incident Response Guide」",
+                url: "https://docs.pagerduty.com/ops-guides/incident-response-guide",
+              },
+              {
+                label: "danluu/post-mortems（公開ポストモーテム集）",
+                url: "https://github.com/danluu/post-mortems",
+              },
+            ],
             summary:
               "サービスが止まったときに、影響の確認、復旧、原因の調査をどう進めるのかを学ぶ。公開されている障害報告を読んでみる。",
             timing: "公開したものがあれば",
@@ -3575,6 +4342,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-postmortem",
+            links: [
+              {
+                label: "Google SRE Book「Postmortem Culture」",
+                url: "https://sre.google/sre-book/postmortem-culture/",
+              },
+              {
+                label: "danluu/post-mortems（公開ポストモーテム集）",
+                url: "https://github.com/danluu/post-mortems",
+              },
+            ],
             summary:
               "障害の経緯と原因、再発を防ぐための改善を、個人を責めない形でまとめるポストモーテムを学ぶ。公開されているポストモーテムを読んでみる。",
             timing: "公開したものがあれば",
@@ -3582,6 +4359,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-in-chaos",
+            links: [
+              {
+                label: "Principles of Chaos Engineering",
+                url: "https://principlesofchaos.org/ja/",
+              },
+            ],
             summary:
               "あえて障害を起こして、システムが期待どおりに振る舞うかを確かめるカオスエンジニアリングを学ぶ。小さな範囲で試す方法を考える。",
             timing: "SRE を学んだら",
