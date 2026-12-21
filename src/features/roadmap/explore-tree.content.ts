@@ -59,6 +59,16 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-start-find-materials",
+    links: [
+      {
+        label: "MDN「ウェブ開発を学ぶ」",
+        url: "https://developer.mozilla.org/ja/docs/Learn_web_development",
+      },
+      {
+        label: "The Missing Semester（日本語訳）",
+        url: "https://missing-semester-jp.github.io/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "興味のある分野について、入門書、学習サイト、動画、公式チュートリアルなどから一つ選んで少し試してみる。更新日や対象バージョンも確認する。最後まで読み切る必要はない。",
@@ -70,6 +80,10 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-start-read-docs",
+    links: [
+      { label: "MDN Web Docs", url: "https://developer.mozilla.org/ja/" },
+      { label: "DeepL 翻訳", url: "https://www.deepl.com/translator" },
+    ],
     mode: PROGRESS,
     summary:
       "気になる技術の公式資料を探し、一つの機能や概念について調べてみる。英語の資料には翻訳ツールを使っても構わない。必要に応じ、関連する記事やGitHub Issueにも触れてみる。",
@@ -81,6 +95,13 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-start-errors",
+    links: [
+      { label: "Stack Overflow", url: "https://stackoverflow.com/" },
+      {
+        label: "MDN「JavaScript エラーリファレンス」",
+        url: "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Errors",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "自分の作ったプログラムでエラーが出たとき、メッセージや実行環境、再現条件を手掛かりに調べる。見つけた情報が自分の環境にも当てはまるか確かめる。",
@@ -92,6 +113,12 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-start-verbalize",
+    links: [
+      {
+        label: "Stack Overflow「How do I ask a good question?」",
+        url: "https://stackoverflow.com/help/how-to-ask",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "学習や開発中の疑問を一つ選び、予想、実際に起きたこと、試したことを整理する。必要であれば、友人や先輩、コミュニティの人に聞いてみる。",
@@ -126,6 +153,12 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-world-find-jobs",
+    links: [
+      {
+        label: "厚生労働省「職業情報提供サイト（job tag）」",
+        url: "https://shigoto.mhlw.go.jp/User/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "複数の企業の求人・職種紹介やエンジニアの仕事紹介を読み、同じ職種名でも担う責任や仕事が異なることを知る。",
@@ -148,6 +181,12 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-world-find-how",
+    links: [
+      {
+        label: "MDN「ウェブのしくみ」",
+        url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "身近なWebサービスなどを一つ選び、入力、通信、処理、保存、表示の関係をおおまかに調べる。すべての技術を理解する必要はない。",
@@ -170,6 +209,12 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-world-services",
+    links: [
+      {
+        label: "企業の技術ブログ一覧（yamadashy/tech-blog-rss-feed）",
+        url: "https://yamadashy.github.io/tech-blog-rss-feed/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "普段使うサービスを選び、企業の技術ブログや求人などを参考に、何のためにどの技術を使っているのかを調べてみる。他のサービスとの違いに興味があれば比較してもよい。",
@@ -193,6 +238,10 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-programming",
+    links: [
+      { label: "Progate", url: "https://progate.com/" },
+      { label: "paizaラーニング", url: "https://paiza.jp/works" },
+    ],
     mode: PROGRESS,
     summary:
       "入門の教材や学習サイトで、実際にコードを書いて動かしてみる。思った通りに動いたときと動かないときの両方を経験する。",
@@ -204,6 +253,16 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-web",
+    links: [
+      {
+        label: "MDN「はじめてのウェブサイト」",
+        url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Your_first_website",
+      },
+      {
+        label: "GitHub Pages のドキュメント",
+        url: "https://docs.github.com/ja/pages",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "HTML と CSS で自分のページを作り、ブラウザで表示してみる。無料の公開サービスを使えば、ほかの人にも見てもらえる。",
@@ -215,6 +274,13 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-api",
+    links: [
+      {
+        label: "MDN「フェッチ API の使用」",
+        url: "https://developer.mozilla.org/ja/docs/Web/API/Fetch_API/Using_Fetch",
+      },
+      { label: "Open-Meteo（無料の天気 API）", url: "https://open-meteo.com/" },
+    ],
     mode: PROGRESS,
     summary:
       "天気や地図など、公開されている API にリクエストを送り、返ってきたデータを表示してみる。ほかのサービスの機能を自分のプログラムから使えることが分かる。",
@@ -226,6 +292,16 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-server",
+    links: [
+      {
+        label: "Node.js 公式「Learn」",
+        url: "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+      },
+      {
+        label: "Python ドキュメント「http.server」",
+        url: "https://docs.python.org/ja/3/library/http.server.html",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "自分のパソコンで小さなサーバーを動かし、ブラウザからアクセスしてみる。リクエストを受けて応答が返る流れが分かる。",
@@ -237,6 +313,16 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-ai",
+    links: [
+      {
+        label: "Claude のドキュメント「Claude を使い始める」",
+        url: "https://platform.claude.com/docs/ja/get-started",
+      },
+      {
+        label: "Gemini API「Getting started」",
+        url: "https://aistudio.google.com/docs/get-started?hl=ja",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "生成AIに相談しながら小さなアプリを作ったり、AI の API を自分のプログラムから呼び出したりしてみる。AI に任せられることと、自分で確かめる必要があることが分かる。",
@@ -248,6 +334,13 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-game",
+    links: [
+      { label: "Scratch", url: "https://scratch.mit.edu/" },
+      {
+        label: "Godot 公式ドキュメント（日本語）「はじめての 2D ゲーム」",
+        url: "https://docs.godotengine.org/ja/4.x/getting_started/first_2d_game/index.html",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "ゲームエンジンや入門向けの環境で、簡単なゲームを一つ作ってみる。動きや当たり判定を自分で書くと、画面の裏で何が計算されているのかが分かる。",
@@ -259,6 +352,13 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-hardware",
+    links: [
+      {
+        label: "Arduino 公式「Getting Started」",
+        url: "https://docs.arduino.cc/learn/starting-guide/getting-started-arduino/",
+      },
+      { label: "micro:bit 公式サイト", url: "https://microbit.org/ja/" },
+    ],
     mode: PROGRESS,
     summary:
       "マイコンのボードに LED やセンサーをつないで、プログラムで動かしてみる。ソフトウェアが現実の物を動かす仕組みに触れられる。",
@@ -270,6 +370,12 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-algo",
+    links: [
+      {
+        label: "AtCoder Beginners Selection",
+        url: "https://atcoder.jp/contests/abs",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "競技プログラミングや練習サイトの、易しい問題を解いてみる。同じ答えを出すプログラムでも、手順の選び方で速さが変わることが分かる。",
@@ -281,6 +387,16 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-mobile",
+    links: [
+      {
+        label: "Android Developers「Jetpack Compose のチュートリアル」",
+        url: "https://developer.android.com/develop/ui/compose/tutorial?hl=ja",
+      },
+      {
+        label: "Apple「SwiftUI Tutorials」",
+        url: "https://developer.apple.com/tutorials/swiftui",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "入門環境やチュートリアルで小さなアプリを作り、エミュレーターまたは手持ちの端末で動かしてみる。",
@@ -292,6 +408,16 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-data",
+    links: [
+      {
+        label: "e-Stat（政府統計の総合窓口）",
+        url: "https://www.e-stat.go.jp/",
+      },
+      {
+        label: "Kaggle Learn「Pandas」",
+        url: "https://www.kaggle.com/learn/pandas",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "公開されているデータや自分で記録したデータを使い、集計やグラフ化をしてみる。何を読み取れるか、何は分からないかを考える。",
@@ -303,6 +429,16 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-cloud",
+    links: [
+      {
+        label: "Cloudflare Workers「Get started」",
+        url: "https://developers.cloudflare.com/workers/get-started/guide/",
+      },
+      {
+        label: "Google Cloud の無料プログラム",
+        url: "https://cloud.google.com/free?hl=ja",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "無料教材やサンドボックス、利用上限が確認できる環境で、小さなサービスを公開するか、ストレージ等を利用してみる。料金と公開範囲を事前に確認し、不要なリソースは片付ける。",
@@ -314,6 +450,12 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-touch-ctf",
+    links: [
+      {
+        label: "CyLab Security Academy（picoCTF）",
+        url: "https://cylabacademy.org/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "明示的に許可された初心者向けCTFの演習問題を一つ選んで取り組んでみる。解けなくても解説を読み、どの仕組みが関係していたのかを知る。対象外の実サービスには試さない。",
@@ -337,6 +479,10 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-works-articles",
+    links: [
+      { label: "Zenn", url: "https://zenn.dev/" },
+      { label: "Qiita", url: "https://qiita.com/" },
+    ],
     mode: PROGRESS,
     summary:
       "技術記事の投稿サイトで、気になる言葉や技術の記事を読んでみる。分からない言葉は調べながら読む。",
@@ -348,6 +494,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-works-books",
+    links: [{ label: "O'Reilly Japan", url: "https://www.oreilly.co.jp/" }],
     mode: PROGRESS,
     summary:
       "気になる分野の入門書を一冊選んで読んでみる。記事よりも順を追って、まとまった知識を得られる。",
@@ -359,6 +506,10 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-works-talks",
+    links: [
+      { label: "Speaker Deck", url: "https://speakerdeck.com/" },
+      { label: "connpass", url: "https://connpass.com/" },
+    ],
     mode: PROGRESS,
     summary:
       "カンファレンスや勉強会の発表を、動画や資料で見てみる。エンジニアが何に取り組み、どう工夫したのかを知ることができる。",
@@ -370,6 +521,13 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-works-oss",
+    links: [
+      { label: "GitHub Explore", url: "https://github.com/explore" },
+      {
+        label: "Open Source Guides（日本語）",
+        url: "https://opensource.guide/ja/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "気になるOSSを動かしたり、ソースコードを読んだりしてみる。魅力に感じた機能がどう実現されているのかを調べてもよい。",
@@ -381,6 +539,10 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-works-students",
+    links: [
+      { label: "Devpost", url: "https://devpost.com/software" },
+      { label: "ProtoPedia", url: "https://protopedia.net/" },
+    ],
     mode: PROGRESS,
     summary:
       "ハッカソンや個人開発などの作品を見て、自分なら選ばなかった発想や技術に触れてみる。比較して優劣をつける必要はない。",
@@ -392,6 +554,12 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-works-blogs",
+    links: [
+      {
+        label: "企業の技術ブログ一覧（yamadashy/tech-blog-rss-feed）",
+        url: "https://yamadashy.github.io/tech-blog-rss-feed/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "企業が公開している技術ブログを読んでみる。実際のサービスでどんな問題が起き、どう解決したのかを知ることができる。",
@@ -403,6 +571,13 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-works-papers",
+    links: [
+      {
+        label: "How to Read a Paper（S. Keshav）",
+        url: "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf",
+      },
+      { label: "Google Scholar", url: "https://scholar.google.com/" },
+    ],
     mode: PROGRESS,
     summary:
       "気になる技術や分野の論文を一つ選び、要旨や図、結論などから何を研究しているのか知る。全文を理解する必要はない。",
@@ -426,6 +601,10 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-community-events",
+    links: [
+      { label: "connpass", url: "https://connpass.com/" },
+      { label: "Doorkeeper", url: "https://www.doorkeeper.jp/" },
+    ],
     mode: PROGRESS,
     summary:
       "カンファレンスや技術イベントに参加して、発表を聞いたり、展示を見たりする。学生は無料や割引で参加できるものも多い。",
@@ -437,6 +616,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-community-study",
+    links: [{ label: "connpass", url: "https://connpass.com/" }],
     mode: PROGRESS,
     summary:
       "少人数の勉強会に参加して、発表を聞いたり、参加者と話したりする。オンラインで参加できるものもある。",
@@ -493,6 +673,10 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-beyond-fields",
+    links: [
+      { label: "MIT OpenCourseWare", url: "https://ocw.mit.edu/" },
+      { label: "JMOOC", url: "https://www.jmooc.jp/" },
+    ],
     mode: PROGRESS,
     summary:
       "自分の専攻とは異なる分野の授業や本に触れてみる。ほかの分野の考え方や課題を知ることができる。",
@@ -515,6 +699,13 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "te-beyond-issues",
+    links: [
+      {
+        label: "e-Stat（政府統計の総合窓口）",
+        url: "https://www.e-stat.go.jp/",
+      },
+      { label: "Code for Japan", url: "https://www.code4japan.org/" },
+    ],
     mode: PROGRESS,
     summary:
       "地域や大学、身の回りで起きている困りごとを調べてみる。技術で解決できることと、できないことを考えてみる。",
