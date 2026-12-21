@@ -4352,6 +4352,126 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "いつでも",
         title: "人間とコンピュータの相互作用（HCI）",
       },
+      {
+        id: "tm-cs-limits-of-computation",
+        lines: TECH_LESSON_LINES["tm-cs-limits-of-computation"],
+        links: [
+          {
+            label:
+              "Ryan Williams, Projects and Theorems — Simulating Time With Square-Root Space（2025年の本人による研究解説、STOC 2025 Best Paper Award）",
+            url: "https://people.csail.mit.edu/rrw/projects.html",
+          },
+          {
+            label:
+              "Ryan Williams, Simulating Time With Square-Root Space（2025年、研究論文）",
+            url: "https://eccc.weizmann.ac.il/report/2025/017/",
+          },
+          {
+            label:
+              "Ryan Williams, Simulating Time With Square-Root Space（2025-03-10、Institute for Advanced Studyでの本人の講演・公開要旨）",
+            url: "https://www.ias.edu/video/simulating-time-square-root-space",
+          },
+        ],
+        summary:
+          "計算量や計算可能性には基本的な関係でさえまだ分かっていないことが多く、当然と思われていた制約が覆ることもあることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "計算の限界は、まだ分かっていない",
+      },
+      {
+        id: "tm-cs-meaning-of-optimal",
+        lines: TECH_LESSON_LINES["tm-cs-meaning-of-optimal"],
+        links: [
+          {
+            label:
+              "Martin Farach-Colton, Andrew Krapivin, William Kuszmaul, Optimal Bounds for Open Addressing Without Reordering（2025-01-04公開、論文のTheorem 1・2およびIntroduction。FOCS 2024発表）",
+            url: "https://arxiv.org/abs/2501.02305",
+          },
+          {
+            label:
+              "Andrew Krapivin, Optimal Bounds for Open Addressing Without Reordering（著者本人の研究紹介）",
+            url: "https://andrewkrapivin.net/publication/optimal-bounds-for-open-addressing-without-reordering",
+          },
+        ],
+        summary:
+          "長く使われているデータ構造でも効率の限界がすべて分かっているわけではなく、最良の計算量を覚えるだけでなく、「最適」が何を効率と定義し、どの条件のもとで成り立つのかを知ることにも価値があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "「最適」とは、何を保証しているのか？",
+      },
+      {
+        id: "tm-cs-language-machine",
+        lines: TECH_LESSON_LINES["tm-cs-language-machine"],
+        links: [
+          {
+            label:
+              "Ralf Jung, How to use storytelling to fit inline assembly into Rust（2026-03-13、本人による研究上の提案と具体例）",
+            url: "https://www.ralfj.de/blog/2026/03/13/inline-asm.html",
+          },
+        ],
+        summary:
+          "プログラミング言語は物理的な機械の上に別の機械を定義していると考えられ、構文やライブラリの使い方を知ることと、言語が何を保証し、どういう意味でプログラムを実行しているのかを知ることは異なることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "プログラムは、どの機械の上で動いているのか？",
+      },
+      {
+        id: "tm-cs-numerical-computing",
+        lines: TECH_LESSON_LINES["tm-cs-numerical-computing"],
+        links: [
+          {
+            label:
+              "John D. Cook, Numerical problem with an interest calculation（2025-07-20、本人が遭遇した数値計算の例。コメント欄のThomas Moertelによる補足およびCookによる応答も参照。平方根の例は本レッスン独自の説明）",
+            url: "https://www.johndcook.com/blog/2025/07/20/interest-tech-note/",
+          },
+        ],
+        summary:
+          "数学では同じ結果になる式がコンピュータの上では異なる結果になることがあり、数学の対象と有限の表現との差を扱う数値計算という分野を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "数学的に正しいことと、正しく計算できることは異なる",
+      },
+      {
+        id: "tm-cs-information-discard",
+        lines: TECH_LESSON_LINES["tm-cs-information-discard"],
+        links: [
+          {
+            label:
+              "Henry Conklin, I am, myself, a lossy compression（2026-05-15、Princeton Laboratory for Artificial Intelligence Research Blog。ICLR 2026論文Learning is Forgetting: LLM Training As Lossy Compressionの著者本人による解説。Lossless vs. lossy、Rate-distortion theory & the information bottleneckなど）",
+            url: "https://blog.ai.princeton.edu/2026/05/15/i-am-myself-a-lossy-compression/",
+          },
+        ],
+        summary:
+          "圧縮は保存の費用を減らすだけでなく、情報の何が重要で何を省いてよいかを扱うことでもあり、ある世界をどんな表現へ写し取り、何を同じものとして扱うかが、情報を利用する可能性と限界を形作ることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "情報の価値は、何を捨てられるかにもある",
+      },
+      {
+        id: "tm-cs-prove-without-revealing",
+        lines: TECH_LESSON_LINES["tm-cs-prove-without-revealing"],
+        links: [
+          {
+            label:
+              "Justin Thaler, Recent Advances in Zero-Knowledge Proofs and SNARKs: Faster Provers, Shorter Proofs, and Post-Quantum Security（2026-10-28、NIST Workshop on Privacy-Enhancing Cryptographyでの本人の講演・公開要旨）",
+            url: "https://csrc.nist.gov/presentations/2026/wpec2026-3a1",
+          },
+        ],
+        summary:
+          "学生であることを示すために学生証のすべてを見せる必要があるとは限らず、暗号学では、ある人が何を知り、何を知る必要がなく、何を根拠に相手の主張を信頼できるのかという関係を数学的な対象として扱えることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "すべてを明かさなくても、正しさを伝えられる",
+      },
+      {
+        id: "tm-cs-programming-for-whom",
+        lines: TECH_LESSON_LINES["tm-cs-programming-for-whom"],
+        links: [
+          {
+            label:
+              "Mark Guzdial, CS doesn't have a monopoly on computing education: Programming is for everyone（2025-03-05、コンピュータサイエンス教育研究者本人による、非専攻学生の計算教育についての発信）",
+            url: "https://computinged.wordpress.com/2025/03/05/cs-doesnt-have-a-monopoly-on-computing-education-programming-is-for-everyone/",
+          },
+        ],
+        summary:
+          "コンピュータで表現したり考えたりする人のすべてがエンジニアを目指すわけではなく、エンジニアではない人が計算を使えるようにする研究にも独立した価値があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "プログラミングは、誰のためのものなのか？",
+      },
     ],
   },
   {

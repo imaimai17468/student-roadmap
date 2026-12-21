@@ -1106,7 +1106,7 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should open コンピュータサイエンス over its algorithm and theory lessons and its fields, when the track is listed", () => {
+  it("should open コンピュータサイエンス over its algorithm and theory lessons, its fields and seven lessons on what research in computing asks, when the track is listed", () => {
     expect({
       fields: below("tm-cs").map(labelOf),
       sizes: below("tm-cs").map((id) => below(id).length),
@@ -1127,8 +1127,15 @@ describe("the roadmap content", () => {
         "データベース理論 progress",
         "分散計算 progress",
         "人間とコンピュータの相互作用（HCI） progress",
+        "計算の限界は、まだ分かっていない dialog",
+        "「最適」とは、何を保証しているのか？ dialog",
+        "プログラムは、どの機械の上で動いているのか？ dialog",
+        "数学的に正しいことと、正しく計算できることは異なる dialog",
+        "情報の価値は、何を捨てられるかにもある dialog",
+        "すべてを明かさなくても、正しさを伝えられる dialog",
+        "プログラミングは、誰のためのものなのか？ dialog",
       ],
-      sizes: [2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      sizes: [2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     });
   });
 
