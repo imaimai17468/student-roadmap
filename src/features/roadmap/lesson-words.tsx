@@ -1,4 +1,3 @@
-import type { AnimationEvent } from "react";
 import { LessonLineSpoken } from "./lesson-line-spoken.tsx";
 import type { Reveal, TextBubble, TypedPiece } from "./lesson.ts";
 import { splitIntoPieces } from "./lesson.ts";
@@ -18,14 +17,6 @@ const ELEMENTS_OF_KIND = {
   quote: { copy: "span", piece: "span" },
   statement: { copy: "span", piece: "span" },
 } satisfies Record<TextBubble["kind"], CopyElements>;
-
-/**
- * The pieces' own animations end inside the typed copy, so the line's motion
- * around it hears only its own.
- */
-const keepPieceAnimationsInside = (event: AnimationEvent) => {
-  event.stopPropagation();
-};
 
 export interface LessonWordsProps {
   readonly bubble: TextBubble;
@@ -62,7 +53,6 @@ export const LessonWords = ({
         aria-hidden="true"
         data-lesson-copy={bubble.kind}
         data-lesson-typed={reveal}
-        onAnimationEnd={keepPieceAnimationsInside}
       >
         {bubble.kind === "quote" && <span data-lesson-quote-mark="">「</span>}
         {pieces.map((piece) => {

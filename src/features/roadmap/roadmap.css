@@ -1364,23 +1364,22 @@ html:has([data-map-canvas]) {
  * again. A line moved to from the keyboard switches at once and a reader who
  * asked for reduced motion gets the fade, so neither pops.
  */
-[data-lesson-line-motion="move"]:not([data-lesson-line-stage="leaving"])
-  :is(
-    [data-lesson-figure],
-    [data-lesson-code],
-    [data-lesson-interactive],
-    [data-lesson-example],
-    [data-lesson-comparison] > section
-  ) {
-  transform-origin: top center;
-  animation: lesson-pop 250ms var(--motion-ease-out) both;
-}
+[data-lesson-line-motion="move"]:not([data-lesson-line-stage="leaving"]) {
+  &
+    :is(
+      [data-lesson-figure],
+      [data-lesson-code],
+      [data-lesson-interactive],
+      [data-lesson-example],
+      [data-lesson-comparison] > section
+    ) {
+    transform-origin: top center;
+    animation: lesson-pop 250ms var(--motion-ease-out) both;
+  }
 
-[data-lesson-line-motion="move"]:not([data-lesson-line-stage="leaving"])
-  [data-lesson-comparison]
-  > section
-  + section {
-  animation-delay: 60ms;
+  & [data-lesson-comparison] > section + section {
+    animation-delay: 60ms;
+  }
 }
 
 [data-lesson-line-motion="move"][data-lesson-line-stage="leaving"] {
