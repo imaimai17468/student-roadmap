@@ -1,6 +1,6 @@
 import { cn } from "@/shared/lib/utils";
 import type { LessonQuestion } from "./graph.ts";
-import { LESSON_LINE_CONTROL } from "./lesson-control-style.ts";
+import { LESSON_LINE_CONTROL } from "./lesson-control.tuning.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
 export interface LessonQuestionRevealProps {
