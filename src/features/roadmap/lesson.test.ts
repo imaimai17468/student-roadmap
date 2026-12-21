@@ -19,9 +19,14 @@ import {
   hasSaidBefore,
   hasUnsaid,
   lessonMotionFor,
+  numberLines,
   locateLineClick,
   openScreen,
+  pickLineToResume,
+  placeOnScreen,
+  positionAfter,
   pressStep,
+  resumeScreen,
   sayNext,
   sayPrevious,
   settleLine,
@@ -539,5 +544,95 @@ describe("the surface of each lesson stage", () => {
     ["open", "lesson"],
   ])("should pick the surface when the stage is %s", (stage, surface) => {
     expect(SURFACE_OF_STAGE[stage]).toBe(surface);
+  });
+});
+
+describe(placeOnScreen, () => {
+  it("should count the line on screen from 1 out of every line when the lesson is part way", () => {
+    expect(placeOnScreen({ said: ["a", "b"], unsaid: ["c"] })).toStrictEqual({
+      at: 2,
+      total: 3,
+    });
+  });
+});
+
+describe(positionAfter, () => {
+  it.each<readonly [number, LessonPosition]>([
+    [2, { said: ["a", "b"], unsaid: ["c"] }],
+    [0, { said: ["a"], unsaid: ["b", "c"] }],
+    [5, { said: ["a", "b", "c"], unsaid: [] }],
+  ])(
+    "should say the lines up to the one asked for, but at least the first and at most all, when %s lines are asked for",
+    (count, position) => {
+      expect(positionAfter(["a", "b", "c"], count)).toStrictEqual(position);
+    }
+  );
+});
+
+describe(resumeScreen, () => {
+  it("should stand the line the reader was on whole and still when they come back from reading the lesson whole", () => {
+    expect(resumeScreen(["a", "b", "c"], 2)).toStrictEqual({
+      motion: "instant",
+      position: { said: ["a", "b"], unsaid: ["c"] },
+      reveal: "whole",
+      stage: "shown",
+      step: "next",
+    } satisfies LessonScreen);
+  });
+});
+
+describe(pickLineToResume, () => {
+  const LINE_BOTTOMS = [100, 220, 340, 460];
+
+  it.each<readonly [string, number, number, number, number]>([
+    ["left where it opened on a line part way", 2, 120, 120, 2],
+    [
+      "left where it opened on a line the text cannot scroll to",
+      3,
+      240,
+      200,
+      3,
+    ],
+    ["left within a pixel of where it opened", 3, 240, 199.5, 3],
+    ["moved a whole pixel from where it opened", 3, 240, 199, 2],
+    ["scrolled to the end", 1, 0, 200, 4],
+    ["scrolled to a line's top", 1, 0, 120, 2],
+    ["scrolled to a line's bottom", 1, 0, 100, 2],
+    ["scrolled into a line", 1, 0, 150, 2],
+    ["scrolled back to the top", 3, 240, 0, 1],
+  ])(
+    "should resume on the right line when the text is %s",
+    (_situation, here, hereTop, scrollTop, count) => {
+      expect(
+        pickLineToResume({
+          here,
+          hereTop,
+          lineBottoms: LINE_BOTTOMS,
+          maxScrollTop: 200,
+          scrollTop,
+        })
+      ).toBe(count);
+    }
+  );
+
+  it("should resume on the last line when the text is scrolled past every line's bottom", () => {
+    expect(
+      pickLineToResume({
+        here: 1,
+        hereTop: 0,
+        lineBottoms: [100, 220],
+        maxScrollTop: 400,
+        scrollTop: 300,
+      })
+    ).toBe(2);
+  });
+});
+
+describe(numberLines, () => {
+  it("should number each line by its place from 1 when the lesson is listed whole", () => {
+    expect(numberLines(["a", "b"])).toStrictEqual([
+      { line: "a", place: 1 },
+      { line: "b", place: 2 },
+    ]);
   });
 });

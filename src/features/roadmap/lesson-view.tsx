@@ -1,25 +1,20 @@
-import {
-  ArrowLeftIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  SquareCheckIcon,
-} from "lucide-react";
-import type { CSSProperties, MouseEvent, Ref } from "react";
-import { useState } from "react";
-import { cn } from "@/shared/lib/utils";
+import { ArrowLeftIcon, SquareCheckIcon } from "lucide-react";
+import type { CSSProperties, Ref } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/shared/ui/button";
 import { BAND_HALFTONE_PATH } from "./band-halftone.ts";
 import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
-import { LessonBubble } from "./lesson-bubble.tsx";
+import { LessonReadingMode } from "./lesson-reading-mode.tsx";
+import { LessonSlide } from "./lesson-slide.tsx";
+import { LessonWholeText } from "./lesson-whole-text.tsx";
+import type { LineStep, ReadingMode } from "./lesson.ts";
 import {
-  canPressNext,
-  canPressPrevious,
-  classifyLineClick,
-  classifyLineOnScreen,
-  locateLineClick,
   openScreen,
+  pickLineToResume,
+  placeOnScreen,
   pressStep,
+  resumeScreen,
   settleLine,
   showPiece,
 } from "./lesson.ts";
@@ -34,15 +29,6 @@ import { LESSON_COPY } from "./roadmap-ui.content.ts";
 const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
   "--halftone-dark-height": `${BAND_HALFTONE.solidHeight + BAND_HALFTONE.cell}px`,
   "--halftone-height": `${BAND_HALFTONE.height}px`,
-};
-
-/** The look 「前へ」 and 「次へ」 share. */
-const LESSON_STEP_BUTTON =
-  "inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-base font-medium text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 sm:h-10 [&_svg]:size-5";
-
-/** Each new line starts at its top, however far the one before it was scrolled. */
-const showLineFromTop = (line: HTMLDivElement | null) => {
-  line?.closest("[data-lesson-line-scroller]")?.scrollTo({ top: 0 });
 };
 
 export interface LessonViewProps {
@@ -61,7 +47,8 @@ export interface LessonViewProps {
 /**
  * A dialog item's lesson over the whole screen: a card the guide speaks from,
  * with the guide at its top left, the title in its top band, and only the
- * line said last in its body. 「完了」 can be pressed from the first line on.
+ * line said last in its body, or, once the reader switches to 「全文」,
+ * every line at once. 「完了」 can be pressed from the first line on.
  */
 export const LessonView = ({
   currentMotion,
@@ -75,39 +62,65 @@ export const LessonView = ({
   const [screen, setScreen] = useState(() =>
     openScreen(lines, currentMotion())
   );
-  const { said } = screen.position;
-  const isNextActive = canPressNext(screen);
-  const isPreviousActive = canPressPrevious(screen);
-  const sayNextLine = () => {
+  const [mode, setMode] = useState<ReadingMode>("slide");
+  const viewRef = useRef<HTMLElement>(null);
+  const here = placeOnScreen(screen.position).at;
+  const step = (lineStep: LineStep) => {
     const motion = currentMotion();
-    setScreen((current) => pressStep(current, "next", motion));
+    setScreen((current) => pressStep(current, lineStep, motion));
   };
-  const clickLine = (event: MouseEvent<HTMLDivElement>) => {
-    const isSelectingText = window.getSelection()?.isCollapsed === false;
-    const target = locateLineClick(event.target);
-    if (classifyLineClick(isSelectingText, target) === "next") {
-      sayNextLine();
+  const readWhole = () => {
+    setMode("whole");
+  };
+  /**
+   * Back on the card, the reader resumes on the line they reached in the
+   * whole text. On the card already, there is no whole text to leave.
+   */
+  const readInSlides = () => {
+    const scroller = viewRef.current?.querySelector<HTMLElement>(
+      "[data-lesson-whole]"
+    );
+    if (scroller === null || scroller === undefined) {
+      return;
     }
-  };
-  const sayPreviousLine = () => {
-    const motion = currentMotion();
-    setScreen((current) => pressStep(current, "previous", motion));
+    const wholeLines = [
+      ...scroller.querySelectorAll<HTMLElement>("[data-lesson-whole-line]"),
+    ];
+    const count = pickLineToResume({
+      here,
+      hereTop: wholeLines[here - 1]?.offsetTop ?? 0,
+      lineBottoms: wholeLines.map((line) => line.offsetTop + line.offsetHeight),
+      maxScrollTop: scroller.scrollHeight - scroller.clientHeight,
+      scrollTop: scroller.scrollTop,
+    });
+    setScreen(resumeScreen(lines, count));
+    setMode("slide");
   };
   return (
     <section
       aria-labelledby="lesson-title"
       className="fixed inset-0 z-10 flex flex-col gap-4 overflow-y-auto bg-map-surface p-4 text-card-foreground sm:p-6"
       data-dotted-surface=""
+      ref={viewRef}
     >
-      <Button
-        className="-ml-2 self-start"
-        data-lesson-part="menu"
-        onClick={onLeave}
-        variant="quiet"
-      >
-        <ArrowLeftIcon />
-        {LESSON_COPY.backToMenu}
-      </Button>
+      <div className="flex items-center justify-between gap-3">
+        <Button
+          className="-ml-2"
+          data-lesson-part="menu"
+          onClick={onLeave}
+          variant="quiet"
+        >
+          <ArrowLeftIcon />
+          {LESSON_COPY.backToMenu}
+        </Button>
+        <LessonReadingMode
+          className="sm:hidden"
+          mode={mode}
+          onReadInSlides={readInSlides}
+          onReadWhole={readWhole}
+          surface="page"
+        />
+      </div>
 
       <div className="flex min-h-0 flex-1">
         <div
@@ -139,7 +152,7 @@ export const LessonView = ({
                   <path d={BAND_HALFTONE_PATH} fill="currentColor" />
                 </svg>
                 <div
-                  className="relative flex items-center"
+                  className="relative flex items-center justify-between gap-3"
                   data-lesson-band-title=""
                 >
                   <h2
@@ -149,6 +162,13 @@ export const LessonView = ({
                   >
                     {title}
                   </h2>
+                  <LessonReadingMode
+                    className="hidden sm:flex"
+                    mode={mode}
+                    onReadInSlides={readInSlides}
+                    onReadWhole={readWhole}
+                    surface="band"
+                  />
                 </div>
               </div>
 
@@ -157,87 +177,23 @@ export const LessonView = ({
                 data-lesson-card-body=""
                 data-lesson-part="body"
               >
-                {/*
-                 * The line sits above the click area of 「次へ」 below, so a
-                 * wheel or a swipe over it scrolls it, its text can be
-                 * selected, and a click on it moves to the next line as the
-                 * click area does, unless the click ends a selection or lands
-                 * on a link.
-                 */}
-                <div
-                  className={cn(
-                    "relative z-10 min-h-0 flex-1 overflow-y-auto",
-                    {
-                      "cursor-default": !isNextActive,
-                      "cursor-pointer": isNextActive,
-                    }
-                  )}
-                  onClick={clickLine}
-                  data-lesson-line-scroller=""
-                  role="presentation"
-                >
-                  <div
-                    aria-atomic="true"
-                    aria-live="polite"
-                    className="font-medium tracking-wide"
-                    data-lesson-line=""
-                    id="lesson-line"
-                  >
-                    <div
-                      data-lesson-line-motion={screen.motion}
-                      data-lesson-line-stage={screen.stage}
-                      data-lesson-line-step={screen.step}
-                      key={said.length}
-                      onAnimationEnd={() => {
-                        setScreen(settleLine);
-                      }}
-                      ref={showLineFromTop}
-                    >
-                      <LessonBubble
-                        bubble={classifyLineOnScreen(screen.position)}
-                        onPieceShown={(piece) => {
-                          setScreen((current) => showPiece(current, piece));
-                        }}
-                        reveal={screen.reveal}
-                      />
-                    </div>
-                  </div>
-                </div>
-                {/*
-                 * 「前へ」 sits above the click area of 「次へ」, so a press
-                 * on it goes back and never also moves on.
-                 */}
-                <div className="flex shrink-0 items-center gap-2 self-end">
-                  <button
-                    aria-disabled={!isPreviousActive}
-                    data-lesson-previous=""
-                    className={cn(
-                      LESSON_STEP_BUTTON,
-                      "relative z-10 cursor-pointer aria-disabled:cursor-default"
-                    )}
-                    onClick={sayPreviousLine}
-                    ref={previousButtonRef}
-                    type="button"
-                  >
-                    <ChevronLeftIcon aria-hidden="true" />
-                    {LESSON_COPY.previous}
-                  </button>
-                  <button
-                    aria-describedby="lesson-line"
-                    aria-disabled={!isNextActive}
-                    data-lesson-next=""
-                    className={cn(
-                      LESSON_STEP_BUTTON,
-                      "after:absolute after:inset-0 after:cursor-pointer aria-disabled:after:cursor-default"
-                    )}
-                    onClick={sayNextLine}
-                    ref={nextButtonRef}
-                    type="button"
-                  >
-                    {LESSON_COPY.next}
-                    <ChevronRightIcon aria-hidden="true" />
-                  </button>
-                </div>
+                {mode === "slide" && (
+                  <LessonSlide
+                    nextButtonRef={nextButtonRef}
+                    onPieceShown={(piece) => {
+                      setScreen((current) => showPiece(current, piece));
+                    }}
+                    onSettle={() => {
+                      setScreen(settleLine);
+                    }}
+                    onStep={step}
+                    previousButtonRef={previousButtonRef}
+                    screen={screen}
+                  />
+                )}
+                {mode === "whole" && (
+                  <LessonWholeText here={here} lines={lines} />
+                )}
               </div>
             </div>
           </div>

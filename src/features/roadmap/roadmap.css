@@ -927,6 +927,42 @@ html:has([data-map-canvas]) {
 }
 
 /*
+ * Read whole, the lesson is set as running text rather than as slides: at
+ * body size with open leading, at most 40 characters to a line, and a step of
+ * space between lines. A bar in the strong colour beside the line the reader
+ * was on on the card marks where they left it, and every line keeps room for
+ * the bar so no text moves when it is drawn.
+ */
+[data-lesson-whole] {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.9;
+}
+
+@media (min-width: 48rem) {
+  [data-lesson-whole] {
+    font-size: 1.1875rem;
+  }
+}
+
+[data-lesson-whole-line] {
+  box-sizing: content-box;
+  max-inline-size: 40em;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid transparent;
+}
+
+[data-lesson-whole-line]:has([data-lesson-figure]) {
+  max-inline-size: none;
+}
+
+[data-lesson-here="true"] {
+  border-inline-start-color: var(--strong);
+}
+
+/*
  * A diagram takes the card's whole width rather than the line length a
  * paragraph keeps, up to the width it was drawn at. On a touch screen it
  * shrinks no further than three quarters of that, so its 16px labels stay at

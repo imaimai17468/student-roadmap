@@ -25,11 +25,24 @@ export interface LessonPosition {
   readonly unsaid: readonly LessonLine[];
 }
 
+/**
+ * A lesson of `lines` with its first `count` lines said, at least the first
+ * and at most all of them.
+ */
+export const positionAfter = (
+  lines: LessonLines,
+  count: number
+): LessonPosition => {
+  const saidCount = Math.min(Math.max(count, 1), lines.length);
+  return {
+    said: Array.prepend(lines.slice(1, saidCount), Array.headNonEmpty(lines)),
+    unsaid: lines.slice(saidCount),
+  };
+};
+
 /** A lesson of `lines` as it opens, with its first line said. */
-export const startPosition = (lines: LessonLines): LessonPosition => ({
-  said: [Array.headNonEmpty(lines)],
-  unsaid: lines.slice(1),
-});
+export const startPosition = (lines: LessonLines): LessonPosition =>
+  positionAfter(lines, 1);
 
 /** The lesson after its next line is said. After the last line it stays as it is. */
 export const sayNext = (position: LessonPosition): LessonPosition => ({
@@ -340,6 +353,106 @@ export const canPressNext = (screen: LessonScreen): boolean =>
  */
 export const canPressPrevious = (screen: LessonScreen): boolean =>
   screen.stage === "leaving" || hasSaidBefore(screen.position);
+
+/**
+ * How the reader reads a lesson: a line at a time on its card, as the guide
+ * says it, or every line at once, scrolled through.
+ */
+export type ReadingMode = "slide" | "whole";
+
+/** Where the line on screen stands among the lesson's lines, counted from 1. */
+export interface LinePlace {
+  readonly at: number;
+  readonly total: number;
+}
+
+/** Tell where the line on screen stands among the lesson's lines. */
+export const placeOnScreen = (position: LessonPosition): LinePlace => ({
+  at: position.said.length,
+  total: position.said.length + position.unsaid.length,
+});
+
+/** A line of a lesson with its place among the lesson's lines, counted from 1. */
+export interface NumberedLine {
+  readonly line: LessonLine;
+  readonly place: number;
+}
+
+/** Number a lesson's lines by their places, counted from 1. */
+export const numberLines = (lines: LessonLines): readonly NumberedLine[] =>
+  lines.map((line, index) => ({ line, place: index + 1 }));
+
+/**
+ * A lesson of `lines` as the reader comes back to its card from reading it
+ * whole, on its `count`th line. The reader has read that line, so it stands
+ * whole and still.
+ */
+export const resumeScreen = (
+  lines: LessonLines,
+  count: number
+): LessonScreen => ({
+  motion: "instant",
+  position: positionAfter(lines, count),
+  reveal: "whole",
+  stage: "shown",
+  step: "next",
+});
+
+/**
+ * The first line, counted from 1, whose bottom lies below `scrollTop`, where
+ * `lineBottoms` holds each line's bottom measured from the top of the first
+ * line. Scrolled past every line, it is the last.
+ */
+const pickLineAtTop = (
+  lineBottoms: readonly number[],
+  scrollTop: number
+): number => {
+  const below = lineBottoms.findIndex((bottom) => bottom > scrollTop);
+  if (below === -1) {
+    return lineBottoms.length;
+  }
+  return below + 1;
+};
+
+/**
+ * How a lesson read whole is scrolled as the reader leaves it, in pixels
+ * measured from the top of its first line.
+ */
+export interface WholeTextScroll {
+  /** Which line, counted from 1, the text opened on. */
+  readonly here: number;
+  /** Where the top of the line the text opened on lies. */
+  readonly hereTop: number;
+  readonly lineBottoms: readonly number[];
+  /** How far the text scrolls at most. */
+  readonly maxScrollTop: number;
+  readonly scrollTop: number;
+}
+
+/**
+ * Whether two scroll positions count as one. A browser reports a scroll in
+ * fractions of a pixel, so positions less than a pixel apart are one.
+ */
+const isSameScroll = (one: number, other: number): boolean =>
+  Math.abs(one - other) < 1;
+
+/**
+ * Pick which line, counted from 1, the reader resumes on as they leave a
+ * lesson read whole. Left where it opened, which falls short of a line near
+ * the end because the text scrolls no further, they stay on the line they
+ * came from. Scrolled to the end, they are on the last line, which can never
+ * reach the top. Otherwise they are on the line at the top.
+ */
+export const pickLineToResume = (scroll: WholeTextScroll): number => {
+  const openedAt = Math.min(scroll.hereTop, scroll.maxScrollTop);
+  if (isSameScroll(scroll.scrollTop, openedAt)) {
+    return scroll.here;
+  }
+  if (isSameScroll(scroll.scrollTop, scroll.maxScrollTop)) {
+    return scroll.lineBottoms.length;
+  }
+  return pickLineAtTop(scroll.lineBottoms, scroll.scrollTop);
+};
 
 /** What a click on the line does: move to the next line, or nothing. */
 export type LineClick = "next" | "none";

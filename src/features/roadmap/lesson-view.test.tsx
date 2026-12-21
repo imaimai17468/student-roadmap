@@ -1,22 +1,94 @@
-import { fireEvent } from "@testing-library/react";
+import { fireEvent, within } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it, onTestFinished } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
+import type { LessonLines } from "./graph.ts";
+import type { ReadingModeSurface } from "./lesson-reading-mode.tsx";
 import { LessonView } from "./lesson-view.tsx";
 
 const noop = () => {};
 
+/**
+ * jsdom lays nothing out, so it gives an element no `scrollTo`, which the
+ * view calls to show each new line from its top and the whole text from the
+ * line the reader was on.
+ */
+const giveElementsScrollTo = () => {
+  Object.defineProperty(Element.prototype, "scrollTo", {
+    configurable: true,
+    value: noop,
+  });
+  onTestFinished(() => {
+    Reflect.deleteProperty(Element.prototype, "scrollTo");
+  });
+};
+
+/**
+ * Presses 「スライド」 or 「全文」 on the switch set on `surface`: the card's
+ * band, or the row above the card a phone shows it in. jsdom applies no
+ * stylesheet, so both switches are there whatever the width.
+ */
+const pressReadingMode = (
+  container: HTMLElement,
+  surface: ReadingModeSurface,
+  label: string
+) => {
+  const readingMode = container.querySelector<HTMLElement>(
+    `[data-lesson-mode="${surface}"]`
+  );
+  fireEvent.click(
+    within(readingMode ?? container).getByRole("button", { name: label })
+  );
+};
+
+const renderLesson = (lines: LessonLines) =>
+  render(
+    <LessonView
+      currentMotion={() => "instant"}
+      lines={lines}
+      nextButtonRef={createRef()}
+      onComplete={noop}
+      onLeave={noop}
+      previousButtonRef={createRef()}
+      title="UIライブラリ・フレームワーク"
+    />
+  );
+
+/**
+ * Lays the whole text's lines out as a browser would, each `height` tall
+ * with `gap` between them, in a scroller 200 tall, and scrolls the text to
+ * `scrollTop`.
+ */
+const layOutWholeText = (
+  container: HTMLElement,
+  height: number,
+  gap: number,
+  scrollTop: number
+) => {
+  Array.from(
+    container.querySelectorAll("[data-lesson-whole-line]"),
+    (line, index) =>
+      Object.defineProperties(line, {
+        offsetHeight: { value: height },
+        offsetTop: { value: index * (height + gap) },
+      })
+  );
+  const scroller = container.querySelector("[data-lesson-whole]");
+  const lineCount = container.querySelectorAll(
+    "[data-lesson-whole-line]"
+  ).length;
+  if (scroller !== null) {
+    Object.defineProperties(scroller, {
+      clientHeight: { value: 200 },
+      scrollHeight: { value: lineCount * (height + gap) - gap },
+    });
+    scroller.scrollTop = scrollTop;
+  }
+};
+
 describe(LessonView, () => {
   it("should stay on a diagram when the reader clicks on its drawing, and move on only from 「次へ」", () => {
-    // jsdom lays nothing out, so it gives an element no `scrollTo`, which the
-    // view calls to show each new line from its top.
-    Object.defineProperty(Element.prototype, "scrollTo", {
-      configurable: true,
-      value: noop,
-    });
-    onTestFinished(() => {
-      Reflect.deleteProperty(Element.prototype, "scrollTo");
-    });
+    giveElementsScrollTo();
     const { container, getByRole } = render(
       <LessonView
         currentMotion={() => "instant"}
@@ -53,5 +125,109 @@ describe(LessonView, () => {
       "図の説明：料金計算がデータベースに依存している。",
       "次の段落",
     ]);
+  });
+
+  it("should show which line is on screen out of every line when the reader steps through the lesson", () => {
+    giveElementsScrollTo();
+    const { container, getByRole } = renderLesson(["一", "二", "三"]);
+    const place = () =>
+      container.querySelector("[data-lesson-place]")?.textContent;
+    const opened = place();
+
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+
+    expect([opened, place()]).toStrictEqual(["1 / 3", "2 / 3"]);
+  });
+
+  it("should show every line with the one the reader was on marked when they switch to 「全文」", () => {
+    giveElementsScrollTo();
+    const { container, getByRole } = renderLesson([
+      "一",
+      { items: ["項目A", "項目B"], kind: "list" },
+      {
+        description: "図の説明",
+        kind: "mermaid",
+        name: "no-drawing",
+        source: "flowchart LR\n    a --> b",
+      },
+    ]);
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+
+    pressReadingMode(container, "band", "全文");
+
+    expect({
+      here: container.querySelector('[data-lesson-here="true"]')?.textContent,
+      lines: Array.from(
+        container.querySelectorAll("[data-lesson-whole-line]"),
+        (line) => line.textContent
+      ),
+      pressed: Array.from(
+        container.querySelectorAll("[data-lesson-mode] [aria-pressed=true]"),
+        (button) => button.textContent
+      ),
+      slide: container.querySelector("[data-lesson-line]"),
+    }).toStrictEqual({
+      here: "項目A項目B",
+      lines: ["一", "項目A項目B", "図の説明"],
+      pressed: ["全文", "全文"],
+      slide: null,
+    });
+  });
+
+  it("should resume on the card from the line at the top of the whole text when the reader switches back to 「スライド」", () => {
+    giveElementsScrollTo();
+    const { container } = renderLesson(["一", "二", "三"]);
+    pressReadingMode(container, "band", "全文");
+    layOutWholeText(container, 100, 20, 130);
+
+    pressReadingMode(container, "band", "スライド");
+
+    expect([
+      container.querySelector("[data-lesson-place]")?.textContent,
+      container.querySelector("[data-lesson-line] .sr-only")?.textContent,
+    ]).toStrictEqual(["2 / 3", "二"]);
+  });
+
+  it("should stay on the line on screen when the reader presses 「スライド」 while reading the card", () => {
+    giveElementsScrollTo();
+    const { container, getByRole } = renderLesson(["一", "二", "三"]);
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+
+    pressReadingMode(container, "band", "スライド");
+
+    expect(container.querySelector("[data-lesson-place]")?.textContent).toBe(
+      "2 / 3"
+    );
+  });
+
+  it("should come back to the card from the switch above it when the reader reads whole on a phone", () => {
+    giveElementsScrollTo();
+    const { container } = renderLesson(["一", "二", "三"]);
+    pressReadingMode(container, "page", "全文");
+    layOutWholeText(container, 100, 20, 0);
+
+    pressReadingMode(container, "page", "スライド");
+
+    expect(container.querySelector("[data-lesson-place]")?.textContent).toBe(
+      "1 / 3"
+    );
+  });
+
+  it("should stay on the line the reader was on when they go to 「全文」 and straight back from a line the text cannot scroll to", () => {
+    giveElementsScrollTo();
+    const { container, getByRole } = renderLesson(["一", "二", "三", "四"]);
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+    pressReadingMode(container, "band", "全文");
+    // Four lines of 100 with gaps of 20 in a scroller of 200 scroll to 260
+    // at most, short of the fourth line's top at 360.
+    layOutWholeText(container, 100, 20, 260);
+
+    pressReadingMode(container, "band", "スライド");
+
+    expect(container.querySelector("[data-lesson-place]")?.textContent).toBe(
+      "4 / 4"
+    );
   });
 });
