@@ -17,6 +17,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
     under: [
       {
         id: "tm-fe-html",
+        links: [
+          {
+            label: "MDN「HTML の基本」",
+            url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content",
+          },
+          {
+            label: "MDN「HTML: ハイパーテキストマークアップ言語」",
+            url: "https://developer.mozilla.org/ja/docs/Web/HTML",
+          },
+        ],
         summary:
           "ページの内容と構造を HTML で書いてみる。見出しやリストなど、意味に合った要素を選ぶと、読み上げや検索にも伝わる。",
         timing: "いつでも",
@@ -24,6 +34,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-fe-css",
+        links: [
+          {
+            label: "MDN「CSS によるスタイル設定の基本」",
+            url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Core/Styling_basics",
+          },
+          {
+            label: "MDN「CSS のレイアウト」",
+            url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Core/CSS_layout",
+          },
+        ],
         summary:
           "CSS で色や配置、文字の大きさを整える。画面の幅が変わっても崩れないレイアウトの組み方を学ぶ。",
         timing: "HTML を書いたら",
@@ -31,6 +51,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-fe-js",
+        links: [
+          { label: "JavaScript Primer", url: "https://jsprimer.net/" },
+          {
+            label: "MDN「JavaScript ガイド」",
+            url: "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide",
+          },
+        ],
         summary:
           "JavaScript で、ボタンを押したときの動きや、画面の書き換えを作ってみる。ブラウザで動くプログラムの基本が分かる。",
         timing: "HTML を書いたら",
@@ -39,6 +66,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       { also: "tm-fe-ts" },
       {
         id: "tm-fe-browser",
+        links: [
+          {
+            label: "MDN「ページの生成: ブラウザーの動作の仕組み」",
+            url: "https://developer.mozilla.org/ja/docs/Web/Performance/Guides/How_browsers_work",
+          },
+          {
+            label: "Chrome DevTools のドキュメント",
+            url: "https://developer.chrome.com/docs/devtools?hl=ja",
+          },
+        ],
         summary:
           "ブラウザがページを受け取ってから画面に表示するまでに何をしているのかを調べる。開発者ツールで実際の動きを確かめてみる。",
         timing: "いつでも",
@@ -54,6 +91,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-fe-react",
+            links: [
+              {
+                label: "React 公式ドキュメント「クイックスタート」",
+                url: "https://ja.react.dev/learn",
+              },
+              {
+                label: "React 公式チュートリアル「三目並べ」",
+                url: "https://ja.react.dev/learn/tutorial-tic-tac-toe",
+              },
+            ],
             summary:
               "React で、画面を部品に分けて組み立ててみる。状態が変わると表示がどう更新されるのかを確かめる。",
             timing: "いつでも",
@@ -61,6 +108,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-vue",
+            links: [
+              {
+                label: "Vue.js 公式ガイド",
+                url: "https://ja.vuejs.org/guide/introduction",
+              },
+              {
+                label: "Vue.js 公式チュートリアル",
+                url: "https://ja.vuejs.org/tutorial/",
+              },
+            ],
             summary:
               "Vue で、画面を部品に分けて組み立ててみる。テンプレートとデータのつながり方を確かめる。",
             timing: "いつでも",
@@ -68,6 +125,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-svelte",
+            links: [
+              {
+                label: "Svelte 公式チュートリアル",
+                url: "https://svelte.dev/tutorial",
+              },
+            ],
             summary:
               "Svelte で、画面を部品に分けて組み立ててみる。ほかの道具と書き方や考え方がどう違うのかを比べてみる。",
             timing: "いつでも",
@@ -75,6 +138,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-angular",
+            links: [
+              {
+                label: "Angular 日本語ドキュメント",
+                url: "https://angular.jp/",
+              },
+              {
+                label: "Angular 公式チュートリアル（日本語版）",
+                url: "https://angular.jp/tutorials",
+              },
+            ],
             summary:
               "Angular で、画面を部品に分けて組み立ててみる。画面の部品だけでなく、通信や画面遷移の道具まで一式そろっていることを確かめる。",
             timing: "いつでも",
@@ -82,6 +155,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-solid",
+            links: [
+              {
+                label: "Solid 公式チュートリアル",
+                url: "https://docs.solidjs.com/tutorial/",
+              },
+              {
+                label: "Solid 公式ドキュメント",
+                url: "https://docs.solidjs.com/",
+              },
+            ],
             summary:
               "Solid の公式チュートリアルで、画面を部品に分けて組み立ててみる。状態が変わったときに、部品全体ではなく変わった箇所だけが更新される細粒度リアクティビティを確かめる。",
             timing: "いつでも",
@@ -89,6 +172,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-preact",
+            links: [
+              {
+                label: "Preact 公式チュートリアル",
+                url: "https://preactjs.com/tutorial/",
+              },
+              {
+                label: "Preact「Differences to React」",
+                url: "https://preactjs.com/guide/v10/differences-to-react/",
+              },
+            ],
             summary:
               "Preact の公式チュートリアルで、画面を部品に分けて組み立ててみる。React と同じ書き方で動くところと、互換性の境界になるところを確かめる。",
             timing: "いつでも",
@@ -96,6 +189,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-qwik",
+            links: [
+              {
+                label: "Qwik 公式チュートリアル",
+                url: "https://qwik.dev/tutorial/welcome/overview/",
+              },
+              {
+                label: "Qwik 公式ドキュメント「Resumable」",
+                url: "https://qwik.dev/docs/concepts/resumable/",
+              },
+            ],
             summary:
               "Qwik の公式チュートリアルで、画面を部品に分けて組み立ててみる。サーバーで描画した状態をブラウザで作り直さずに続きから動かす Resumability を確かめる。",
             timing: "いつでも",
@@ -103,6 +206,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-lit",
+            links: [
+              { label: "Lit 公式の学習ページ", url: "https://lit.dev/learn/" },
+            ],
             summary:
               "Lit の公式チュートリアルで、Web Components として動く部品を作ってみる。作った部品を、ほかのフレームワークの画面の中でも使えるかを確かめる。",
             timing: "いつでも",
@@ -110,6 +216,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-alpine",
+            links: [
+              {
+                label: "Alpine.js 公式ドキュメント「Start Here」",
+                url: "https://alpinejs.dev/start-here",
+              },
+            ],
             summary:
               "Alpine.js の公式ドキュメントに沿って、既存の HTML に属性を書き足して、開閉や切り替えのような小さな動きを付けてみる。画面全体をフレームワークで作らなくても動きを足せることを確かめる。",
             timing: "いつでも",
@@ -127,6 +239,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-fe-nextjs",
+            links: [
+              { label: "Next.js Learn", url: "https://nextjs.org/learn" },
+              {
+                label: "Next.js 公式ドキュメント",
+                url: "https://nextjs.org/docs",
+              },
+            ],
             summary:
               "Next.js の公式チュートリアルでアプリケーションを作ってみる。React Server Components で、どのコードがサーバーで動き、どのコードがブラウザで動くのかという境界を確かめる。",
             timing: "UIライブラリ・フレームワークに触れたら",
@@ -134,6 +253,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-nuxt",
+            links: [
+              {
+                label: "Nuxt 公式ドキュメント",
+                url: "https://nuxt.com/docs/getting-started/introduction",
+              },
+            ],
             summary:
               "Nuxt の公式チュートリアルで、Vue を基盤にしたアプリケーションを作ってみる。画面遷移やデータの取得を、フレームワークがどう引き受けているかを確かめる。",
             timing: "UIライブラリ・フレームワークに触れたら",
@@ -141,6 +266,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-sveltekit",
+            links: [
+              {
+                label: "SvelteKit 公式チュートリアル",
+                url: "https://svelte.dev/tutorial/kit",
+              },
+              {
+                label: "SvelteKit 公式ドキュメント",
+                url: "https://svelte.dev/docs/kit",
+              },
+            ],
             summary:
               "SvelteKit の公式チュートリアルで、Svelte を基盤にしたアプリケーションを作ってみる。画面遷移やデータの取得、フォームの送信をどう書くかを確かめる。",
             timing: "UIライブラリ・フレームワークに触れたら",
@@ -148,6 +283,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-react-router",
+            links: [
+              {
+                label: "React Router 公式チュートリアル「Address Book」",
+                url: "https://reactrouter.com/tutorials/address-book",
+              },
+              {
+                label: "React Router 公式ドキュメント",
+                url: "https://reactrouter.com/",
+              },
+            ],
             summary:
               "React Router の公式チュートリアルで、画面遷移とデータの取得、フォームの送信を組み合わせたアプリケーションを作ってみる。",
             timing: "UIライブラリ・フレームワークに触れたら",
@@ -155,6 +300,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-tanstack-start",
+            links: [
+              {
+                label: "TanStack Start 公式ドキュメント",
+                url: "https://tanstack.com/start/latest/docs/framework/react/overview",
+              },
+            ],
             summary:
               "TanStack Start の公式ドキュメントに沿ってアプリケーションを作ってみる。型安全なルーティングとサーバー関数で、画面とサーバーの処理をどうつなぐかを確かめる。",
             timing: "UIライブラリ・フレームワークに触れたら",
@@ -162,6 +313,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-remix3",
+            links: [
+              {
+                label: "Wake up, Remix!（Remix Blog）",
+                url: "https://remix.run/blog/wake-up-remix",
+              },
+              { label: "Remix 公式サイト", url: "https://remix.run/" },
+            ],
             summary:
               "Remix 3 の公式ドキュメントに沿ってアプリケーションを作ってみる。Web 標準を土台にした考え方と、ほかのフレームワークとは異なる画面の更新のしかたを確かめる。",
             timing: "UIライブラリ・フレームワークに触れたら",
@@ -169,6 +327,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-astro",
+            links: [
+              {
+                label: "Astro 公式ドキュメント",
+                url: "https://docs.astro.build/ja/getting-started/",
+              },
+              {
+                label: "Astro 公式チュートリアル「ブログを作る」",
+                url: "https://docs.astro.build/ja/tutorial/0-introduction/",
+              },
+            ],
             summary:
               "Astro の公式チュートリアルでサイトを作ってみる。ページの大部分を HTML のまま届け、動きが必要な部分だけで JavaScript を動かす Islands Architecture を確かめる。",
             timing: "UIライブラリ・フレームワークに触れたら",
@@ -176,6 +344,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-qwik-city",
+            links: [
+              {
+                label: "Qwik City（Qwik Router）公式ドキュメント",
+                url: "https://qwik.dev/docs/qwikcity/",
+              },
+            ],
             summary:
               "Qwik City の公式ドキュメントに沿ってアプリケーションを作ってみる。Resumability を土台に、画面遷移やデータの取得をどう扱うかを確かめる。",
             timing: "UIライブラリ・フレームワークに触れたら",
@@ -183,6 +357,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-fresh",
+            links: [
+              {
+                label: "Fresh 公式ドキュメント",
+                url: "https://usefresh.dev/docs/introduction",
+              },
+            ],
             summary:
               "Fresh の公式ドキュメントに沿って、Deno で動くアプリケーションを作ってみる。動きが必要な部分だけをブラウザで動かす Islands Architecture を確かめる。",
             timing: "UIライブラリ・フレームワークに触れたら",
@@ -200,6 +380,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-fe-vanilla-js",
+            links: [
+              {
+                label: "MDN「ドキュメントオブジェクトモデル (DOM)」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/Document_Object_Model",
+              },
+              {
+                label: "JavaScript Primer「ユースケース: Todoアプリ」",
+                url: "https://jsprimer.net/use-case/todoapp/",
+              },
+            ],
             summary:
               "ライブラリを使わずに、JavaScript だけで画面に小さな動きを付けてみる。ブラウザが本来持っている機能で、どこまでできるのかを確かめる。",
             timing: "いつでも",
@@ -207,6 +397,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-web-components",
+            links: [
+              {
+                label: "MDN「ウェブコンポーネント」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/Web_components",
+              },
+            ],
             summary:
               "Custom Elements や Shadow DOM を使って、ブラウザ標準の仕組みだけで部品を作ってみる。作った部品をほかのページでも使えるかを確かめる。",
             timing: "いつでも",
@@ -214,6 +410,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-htmx",
+            links: [
+              { label: "htmx 公式ドキュメント", url: "https://htmx.org/docs/" },
+              {
+                label: "Hypermedia Systems",
+                url: "https://hypermedia.systems/",
+              },
+            ],
             summary:
               "htmx の公式ドキュメントに沿って、サーバーから返した HTML で画面の一部を書き換えてみる。JSON を受け取って画面を組み立てる場合と、書くコードがどう違うかを比べる。",
             timing: "いつでも",
@@ -221,6 +424,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-datastar",
+            links: [
+              {
+                label: "Datastar 公式ガイド",
+                url: "https://data-star.dev/guide/getting_started",
+              },
+            ],
             summary:
               "Datastar の公式ドキュメントに沿って、サーバーから SSE で送った内容で画面を更新してみる。サーバー駆動の画面とリアクティビティがどう組み合わさるかを確かめる。",
             timing: "いつでも",
@@ -228,6 +437,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-jquery",
+            links: [
+              {
+                label: "jQuery Learning Center",
+                url: "https://learn.jquery.com/",
+              },
+            ],
             summary:
               "jQuery で、DOM を直接選んで書き換える動きを作ってみる。今のフレームワークが生まれる前に、フロントエンド開発がどう行われていたのかを知る。",
             timing: "いつでも",
@@ -245,6 +460,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-fe-w3c",
+            links: [
+              {
+                label: "W3C Process Document",
+                url: "https://www.w3.org/policies/process/",
+              },
+              {
+                label: "W3C の標準と草案の一覧",
+                url: "https://www.w3.org/TR/",
+              },
+            ],
             summary:
               "Web の多くの仕様を策定している W3C の活動と、仕様が勧告に至るまでの段階を調べる。",
             timing: "HTML を書いたら",
@@ -252,6 +477,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-whatwg",
+            links: [
+              { label: "WHATWG FAQ", url: "https://whatwg.org/faq" },
+              {
+                label: "WHATWG Working Mode",
+                url: "https://whatwg.org/working-mode",
+              },
+            ],
             summary:
               "HTML や DOM などの仕様を Living Standard として更新し続けている WHATWG の進め方を調べる。",
             timing: "HTML を書いたら",
@@ -259,6 +491,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-tc39",
+            links: [
+              {
+                label: "TC39 Process Document",
+                url: "https://tc39.es/process-document/",
+              },
+              {
+                label: "TC39 Proposals",
+                url: "https://github.com/tc39/proposals",
+              },
+            ],
             summary:
               "JavaScript の仕様 ECMAScript を策定する Ecma International の TC39 と、提案が採用されるまでの段階を調べる。",
             timing: "HTML を書いたら",
@@ -266,6 +508,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-ietf",
+            links: [
+              {
+                label: "IETF「Introduction to the IETF」",
+                url: "https://www.ietf.org/about/introduction/",
+              },
+              { label: "RFC Editor", url: "https://www.rfc-editor.org/" },
+            ],
             summary:
               "HTTP など通信の仕様を RFC として定める IETF の活動を調べ、RFC を一つ読んでみる。",
             timing: "HTML を書いたら",
@@ -273,6 +522,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-html-ls",
+            links: [
+              {
+                label: "HTML Living Standard",
+                url: "https://html.spec.whatwg.org/multipage/",
+              },
+              {
+                label: "HTML Living Standard（開発者向け版）",
+                url: "https://html.spec.whatwg.org/dev/",
+              },
+            ],
             summary:
               "HTML Living Standard で、普段使っている要素の定義を一つ読んでみる。",
             timing: "HTML を書いたら",
@@ -280,6 +539,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-css-specs",
+            links: [
+              {
+                label: "CSS Snapshot（W3C）",
+                url: "https://www.w3.org/TR/css/",
+              },
+              {
+                label: "CSS Working Group Editor's Drafts",
+                url: "https://drafts.csswg.org/",
+              },
+            ],
             summary:
               "CSS の仕様が多くのモジュールに分かれていることと、それぞれの策定段階を調べる。",
             timing: "HTML を書いたら",
@@ -287,6 +556,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-dom-standard",
+            links: [
+              {
+                label: "DOM Living Standard",
+                url: "https://dom.spec.whatwg.org/",
+              },
+            ],
             summary:
               "DOM Standard で、要素やイベントの扱いがどう定義されているかを読んでみる。",
             timing: "HTML を書いたら",
@@ -294,6 +569,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-wpt",
+            links: [
+              {
+                label: "web-platform-tests ドキュメント",
+                url: "https://web-platform-tests.org/",
+              },
+              { label: "wpt.fyi", url: "https://wpt.fyi/" },
+            ],
             summary:
               "ブラウザ間の相互運用性を確かめる Web Platform Tests で、ある機能のテスト結果を見てみる。",
             timing: "HTML を書いたら",
@@ -301,6 +583,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-baseline",
+            links: [
+              { label: "Baseline（web.dev）", url: "https://web.dev/baseline" },
+              { label: "Can I use", url: "https://caniuse.com/" },
+            ],
             summary:
               "Baseline で、使いたい機能がどのブラウザで使えるようになっているかを確かめる。仕様にあることと、利用者の環境で使えることの違いを知る。",
             timing: "HTML を書いたら",
@@ -358,6 +644,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-wai",
+            links: [
+              { label: "W3C WAI 公式サイト", url: "https://www.w3.org/WAI/" },
+            ],
             summary:
               "W3C WAI の資料で、アクセシビリティに関する規格やガイドラインの全体像を知る。",
             timing: "いつでも",
@@ -365,6 +654,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-wcag22",
+            links: [
+              {
+                label: "WCAG 2.2 日本語訳",
+                url: "https://waic.jp/translations/WCAG22/",
+              },
+              {
+                label: "Understanding WCAG 2.2（W3C WAI）",
+                url: "https://www.w3.org/WAI/WCAG22/Understanding/",
+              },
+            ],
             summary:
               "WCAG 2.2 の達成基準を一つ選び、Understanding 文書で目的と例を読んでみる。",
             timing: "画面を作れるようになったら",
@@ -372,6 +671,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-wcag3",
+            links: [
+              {
+                label: "W3C Accessibility Guidelines (WCAG) 3.0",
+                url: "https://www.w3.org/TR/wcag-3.0/",
+              },
+              {
+                label: "WCAG 3 Introduction",
+                url: "https://www.w3.org/WAI/standards-guidelines/wcag/wcag3-intro/",
+              },
+            ],
             summary:
               "策定中の WCAG 3 の紹介を読み、WCAG 2 と何が変わろうとしているのかを知る。現行の規格として扱わない。",
             timing: "画面を作れるようになったら",
@@ -379,6 +688,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-jis-x8341",
+            links: [
+              {
+                label:
+                  "ウェブアクセシビリティ基盤委員会（WAIC）「JIS X 8341-3:2016 解説」",
+                url: "https://waic.jp/docs/jis2016/understanding/201604/",
+              },
+            ],
             summary:
               "日本の規格 JIS X 8341-3 と WCAG の版の対応関係を、WAIC などの公式情報で確かめる。",
             timing: "画面を作れるようになったら",
@@ -386,6 +702,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-wai-aria",
+            links: [
+              {
+                label: "WAI-ARIA 1.2",
+                url: "https://www.w3.org/TR/wai-aria-1.2/",
+              },
+              {
+                label: "MDN「ARIA」",
+                url: "https://developer.mozilla.org/ja/docs/Web/Accessibility/ARIA",
+              },
+            ],
             summary:
               "WAI-ARIA の仕様で、ロールや状態、プロパティがどう定義されているかを読んでみる。",
             timing: "画面を作れるようになったら",
@@ -393,6 +719,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-apg",
+            links: [
+              {
+                label: "ARIA Authoring Practices Guide",
+                url: "https://www.w3.org/WAI/ARIA/apg/",
+              },
+            ],
             summary:
               "ARIA Authoring Practices Guide で、タブやダイアログなどの部品の実装パターンとキーボード操作を確かめる。",
             timing: "画面を作れるようになったら",
@@ -400,6 +732,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-aam",
+            links: [
+              {
+                label: "Core Accessibility API Mappings 1.2",
+                url: "https://www.w3.org/TR/core-aam-1.2/",
+              },
+              {
+                label: "HTML Accessibility API Mappings",
+                url: "https://www.w3.org/TR/html-aam-1.0/",
+              },
+            ],
             summary:
               "HTML の要素がアクセシビリティ API の何に対応するのかを、Accessibility API Mappings で調べる。",
             timing: "画面を作れるようになったら",
@@ -407,6 +749,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-atag-uaag",
+            links: [
+              {
+                label: "ATAG Overview（W3C WAI）",
+                url: "https://www.w3.org/WAI/standards-guidelines/atag/",
+              },
+              {
+                label: "UAAG Overview（W3C WAI）",
+                url: "https://www.w3.org/WAI/standards-guidelines/uaag/",
+              },
+            ],
             summary:
               "作成ツールのための ATAG と、ブラウザなどのための UAAG が何を対象にしているのかを知る。",
             timing: "画面を作れるようになったら",
@@ -414,6 +766,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-accname",
+            links: [
+              {
+                label: "Accessible Name and Description Computation 1.2",
+                url: "https://www.w3.org/TR/accname-1.2/",
+              },
+            ],
             summary:
               "要素のアクセシブルな名前がどう計算されるのかを学び、アイコンだけのボタンに名前が付いているかを確かめる。",
             timing: "画面を作れるようになったら",
@@ -421,6 +779,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-keyboard-focus",
+            links: [
+              {
+                label: "APG「Developing a Keyboard Interface」",
+                url: "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+              },
+              {
+                label: "MDN「キーボードで操作可能な JavaScript ウィジェット」",
+                url: "https://developer.mozilla.org/ja/docs/Web/Accessibility/Guides/Keyboard-navigable_JavaScript_widgets",
+              },
+            ],
             summary:
               "キーボードだけで自分の画面を操作し、フォーカスの順序や見え方、モーダルの中へのフォーカスの閉じ込めを確かめる。",
             timing: "画面を作れるようになったら",
@@ -428,6 +796,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-screen-reader",
+            links: [
+              {
+                label: "ナレーターの詳細ガイド（Microsoft）",
+                url: "https://support.microsoft.com/ja-jp/accessibility/windows/narrator/complete-guide-to-narrator",
+              },
+              {
+                label: "VoiceOver ユーザガイド（Mac）",
+                url: "https://support.apple.com/ja-jp/guide/voiceover/welcome/mac",
+              },
+            ],
             summary:
               "OS に入っているスクリーンリーダーで、自分の画面を読み上げて操作してみる。",
             timing: "画面を作れるようになったら",
@@ -435,6 +813,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-contrast",
+            links: [
+              {
+                label: "Understanding Contrast (Minimum)（W3C WAI）",
+                url: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+              },
+              {
+                label: "Understanding Use of Color（W3C WAI）",
+                url: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+              },
+              {
+                label: "WebAIM Contrast Checker",
+                url: "https://webaim.org/resources/contrastchecker/",
+              },
+            ],
             summary:
               "文字と背景のコントラスト比を測り、色だけで情報を区別している所がないかを確かめる。",
             timing: "画面を作れるようになったら",
@@ -442,6 +834,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-reflow",
+            links: [
+              {
+                label: "Understanding Reflow（W3C WAI）",
+                url: "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+              },
+              {
+                label: "Understanding Resize Text（W3C WAI）",
+                url: "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+              },
+            ],
             summary:
               "画面を拡大したり文字サイズを大きくしたりして、内容が欠けたり横に溢れたりしないかを確かめる。",
             timing: "画面を作れるようになったら",
@@ -449,6 +851,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-motion-prefs",
+            links: [
+              {
+                label: "MDN「prefers-reduced-motion」",
+                url: "https://developer.mozilla.org/ja/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+              },
+              {
+                label: "Understanding Animation from Interactions（W3C WAI）",
+                url: "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+              },
+            ],
             summary:
               "動きを減らす設定などの利用者の設定を読み取り、アニメーションを控えるようにしてみる。",
             timing: "画面を作れるようになったら",
@@ -456,6 +868,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-forms-errors",
+            links: [
+              {
+                label: "Forms Tutorial（W3C WAI）",
+                url: "https://www.w3.org/WAI/tutorials/forms/",
+              },
+              {
+                label: "Understanding Error Identification（W3C WAI）",
+                url: "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+              },
+            ],
             summary:
               "フォームの入力欄に名前と説明を付け、エラーをどこに何が起きたのか分かる形で伝えてみる。",
             timing: "画面を作れるようになったら",
@@ -463,6 +885,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-axe",
+            links: [
+              {
+                label: "axe-core（GitHub）",
+                url: "https://github.com/dequelabs/axe-core",
+              },
+            ],
             summary:
               "axe-core で、自分の画面を自動検査してみる。検出されたものと、検査できないものを分けて考える。",
             timing: "画面を作れるようになったら",
@@ -470,6 +898,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-lighthouse",
+            links: [
+              {
+                label: "Lighthouse の概要（Chrome for Developers）",
+                url: "https://developer.chrome.com/docs/lighthouse/overview?hl=ja",
+              },
+            ],
             summary:
               "Lighthouse のアクセシビリティ監査を実行し、点数ではなく個々の指摘の内容を読む。",
             timing: "画面を作れるようになったら",
@@ -477,6 +911,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-a11y-audit",
+            links: [
+              {
+                label:
+                  "WCAG-EM（Website Accessibility Conformance Evaluation Methodology）",
+                url: "https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/",
+              },
+              {
+                label: "ウェブアクセシビリティ導入ガイドブック（デジタル庁）",
+                url: "https://www.digital.go.jp/resources/introduction-to-web-accessibility-guidebook",
+              },
+            ],
             summary:
               "WAI の評価方法などを参考に、自分の画面のアクセシビリティを手順に沿って試験してみる。",
             timing: "画面を作れるようになったら",
@@ -486,6 +931,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-fe-perf",
+        links: [
+          {
+            label: "web.dev「Learn Performance」",
+            url: "https://web.dev/learn/performance",
+          },
+          {
+            label: "web.dev「Core Web Vitals」",
+            url: "https://web.dev/articles/vitals",
+          },
+        ],
         summary:
           "ページが表示されるまでの時間や、操作への反応の速さを測る。何が遅くしているのかを調べ、改善してみる。",
         timing: "画面を作れるようになったら",
@@ -493,6 +948,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-fe-security",
+        links: [
+          {
+            label: "MDN「ウェブセキュリティ」",
+            url: "https://developer.mozilla.org/ja/docs/Web/Security",
+          },
+          {
+            label: "安全なウェブサイトの作り方（IPA）",
+            url: "https://www.ipa.go.jp/security/vuln/websecurity/about.html",
+          },
+        ],
         summary:
           "入力欄から悪意のあるスクリプトを埋め込まれるなど、Webの画面で起こりやすい攻撃を知る。自分の画面で防げているかを確かめる。",
         timing: "画面を作れるようになったら",
@@ -500,6 +965,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-fe-wasm",
+        links: [
+          {
+            label: "MDN「WebAssembly」",
+            url: "https://developer.mozilla.org/ja/docs/WebAssembly",
+          },
+          { label: "WebAssembly 公式サイト", url: "https://webassembly.org/" },
+        ],
         summary:
           "C や Rust などで書いたプログラムを、ブラウザの中で動かす WebAssembly を試す。JavaScript だけでは重い処理をどう速くできるのかを確かめる。",
         timing: "JavaScript に慣れたら",
@@ -507,6 +979,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-fe-test",
+        links: [
+          {
+            label: "Testing Library 公式ドキュメント",
+            url: "https://testing-library.com/docs/",
+          },
+          {
+            label: "Playwright 公式ドキュメント",
+            url: "https://playwright.dev/docs/intro",
+          },
+          {
+            label: "Vitest 公式ドキュメント",
+            url: "https://vitest.dev/guide/",
+          },
+        ],
         summary:
           "画面の部品や操作の流れを、自動で確かめるテストを書いてみる。変更したときに、前と同じように動くかをすぐに確かめられるようになる。",
         timing: "画面を作れるようになったら",
@@ -522,6 +1008,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-fe-package-by-layer",
+            links: [
+              {
+                label: "Package by Feature（Philipp Hauer）",
+                url: "https://phauer.com/2020/package-by-feature/",
+              },
+            ],
             summary:
               "components、hooks、api のように、コードを技術的な役割ごとにディレクトリへ分ける構成を学ぶ。一つの機能を変更するとき、いくつのディレクトリを触ることになるかを確かめる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -529,6 +1021,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-package-by-feature",
+            links: [
+              {
+                label: "Package by Feature（Philipp Hauer）",
+                url: "https://phauer.com/2020/package-by-feature/",
+              },
+              {
+                label: "Bulletproof React「Project Structure」",
+                url: "https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md",
+              },
+            ],
             summary:
               "注文や検索のように、機能ごとにコードをまとめる構成を学ぶ。複数の機能が使う部品をどこに置くかを考えてみる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -570,6 +1072,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-mvc-mvvm",
+            links: [
+              {
+                label: "GUI Architectures（Martin Fowler）",
+                url: "https://martinfowler.com/eaaDev/uiArchs.html",
+              },
+            ],
             summary:
               "画面の表示、状態、操作の処理を分けるMVCとMVVMのパターンを学ぶ。使っているフレームワークのどの仕組みが、どの役割に当たるのかを考えてみる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -847,6 +1355,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-fe-ts",
+            links: [
+              {
+                label: "サバイバルTypeScript",
+                url: "https://typescriptbook.jp/",
+              },
+              {
+                label: "type-challenges",
+                url: "https://github.com/type-challenges/type-challenges",
+              },
+              {
+                label: "TypeScript Handbook",
+                url: "https://www.typescriptlang.org/docs/handbook/intro.html",
+              },
+            ],
             summary:
               "JavaScript に型を足した TypeScript で書いてみる。値の種類の取り違えを動かす前に見つけられ、ブラウザでもサーバーでも同じ言語で書けることが分かる。",
             timing: "JavaScript に慣れたら",
