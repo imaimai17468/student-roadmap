@@ -2891,7 +2891,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "データベースが整合性の保証を手放したとき、その代償をアプリケーションや利用者の誰が引き受けているのかを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "整合性の代償は誰が払うのか？",
+        title: "整合性の代償",
       },
       {
         id: "tm-be-unknown-outcome",
@@ -2907,7 +2907,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "エラーで止まるか処理を続けるかは、エラーが起きた箇所だけでは決められず、システム全体の振る舞いで判断することを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "エラー処理は局所的に判断できない",
+        title: "エラー処理は大局で考える",
       },
       {
         id: "tm-be-safety-liveness",
@@ -2915,7 +2915,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "不正な状態を作らないことと、利用者が目的を達成できることは別の性質であり、その両方を設計で扱うことを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "正しいことと、処理が進むことは異なる",
+        title: "正しく進めるか？",
       },
       {
         id: "tm-be-performance",
@@ -2923,7 +2923,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "ベンチマークの数字だけでは自分たちのサービスの速さは決まらず、性能は仕事・成功の定義・悪い状況での振る舞いとともに語られることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "速さは数字だけでは語れない",
+        title: "速さは条件次第",
       },
       {
         id: "tm-be-api-contract",
@@ -2931,7 +2931,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "APIは使う人が現れた時点で実装者だけでは自由に決められない部分が生まれ、変更する自由と責任を分ける境界になることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "APIは実装者だけのものではない",
+        title: "APIは約束である",
       },
       {
         id: "tm-be-observability",
@@ -2939,7 +2939,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "ログを出力していることと、システムで何が起きているのかを後から問えることは異なり、観測できるように作ることも実装の仕事であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "ログを取ることと、観測できることは異なる",
+        title: "ログで何が分かる？",
       },
     ],
   },
@@ -4442,7 +4442,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "クラウドを使い始めた理由と使い続ける理由は同じとは限らず、技術選定を変化する条件の中で見直すことを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "クラウドを使う理由は、時間とともに変わる",
+        title: "クラウドに残る理由",
       },
       {
         id: "tm-in-fewer-failover-parts",
@@ -4450,7 +4450,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "障害のときにだけ動かす仕組みを足すことだけでなく、障害のあとに動かさなければならないもの自体を減らすことにも価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "障害時にだけ必要になる仕組みを減らす",
+        title: "障害時に仕事を増やさない",
       },
       {
         id: "tm-in-fail-small",
@@ -4458,7 +4458,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "変更を速く届けられる仕組みは誤った変更も速く届けることと、失敗の影響を小さな範囲に留める構造の考え方を、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "小さく失敗するために設計する",
+        title: "小さく失敗する",
       },
       {
         id: "tm-in-recovery-reliability",
@@ -4466,7 +4466,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "障害から復旧できたことと同じ障害に耐えられるようになったことは異なり、仕組みや資源の配分を変えてその結果まで確かめることが障害から学ぶことであることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "復旧できたことと、信頼性が高まったことは異なる",
+        title: "復旧で終わらない",
       },
       {
         id: "tm-in-ownership",
@@ -4474,7 +4474,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "運用を専門家に任せる分業が、変更した人が変更の結果を知る機会を失わせることがあり、変更の結果を次の設計に反映できる立場が要ることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "運用を委ねることと、運用から離れることは異なる",
+        title: "運用は他人事ではない",
       },
       {
         id: "tm-in-platform-users",
@@ -4482,7 +4482,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "プラットフォームエンジニアリングでは、基盤の高度さではなく、その上で働く開発者の仕事がどう変わったかで価値を判断することを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "プラットフォームの利用者は開発者である",
+        title: "開発者も利用者である",
       },
     ],
   },
@@ -5659,7 +5659,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "データの量だけではモデルが何を学ぶ機会を得たのかは分からず、データの選び方や与え方もモデルの性質を形作ることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "データを集めることと、学習を設計することは異なる",
+        title: "何を学ばせるか",
       },
       {
         id: "tm-ai-what-changed",
@@ -5667,7 +5667,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "学習後に解けるようになった問題を見て、新しい解き方を獲得したのか、既にあった解き方を多く使うようになったのかなど、何が変わったのかを区別して調べることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "学習によって、何が変わったのか？",
+        title: "学習で何が変わる？",
       },
       {
         id: "tm-ai-abstain",
@@ -5675,7 +5675,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "どんな質問にも答えるAIと分からないと伝えられるAIのどちらが望ましいかは用途で変わり、必要な情報がないことを扱えることもモデルの能力であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "答えないことにも能力が必要である",
+        title: "答えない能力",
       },
       {
         id: "tm-ai-predict-vs-change",
@@ -5683,7 +5683,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "結果を正確に予測することと、働きかけによって結果を変えることは異なり、予測したいのか選びたいのか結果を変えたいのかを区別することを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "予測することと、結果を変えることは異なる",
+        title: "予測と介入",
       },
       {
         id: "tm-ai-skill-acquisition",
@@ -5691,7 +5691,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "ある問題を解ける能力と、新しく出会った問題の解き方を獲得する能力を分けて、AIの進化を捉えることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "問題を解けることと、解き方を獲得できることは異なる",
+        title: "学び方を学べるか？",
       },
       {
         id: "tm-ai-compute-cost",
@@ -5699,7 +5699,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "GPUの演算性能だけでは計算の速さや費用は決まらず、計算を現実の時間と資源で成立させる技術も機械学習を支えてきたことを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "計算量だけでは、計算の費用は分からない",
+        title: "演算だけが計算ではない",
       },
       {
         id: "tm-ai-research",
@@ -5707,7 +5707,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "多くの実験を回せることと新しい知識を得られることは必ずしも同じではなく、実験を回せる力によってどんな問いを扱えるようになったかという視点も研究では大切になることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "実験を回すことと、研究を進めることは異なる",
+        title: "実験から何を知るか",
       },
     ],
   },
@@ -6358,7 +6358,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "iOSとAndroidでコードを共通化する価値はそれぞれの実装を維持する費用にも左右され、共通化で何を維持しやすくしたかったのか、何を諦めていたのか、その前提が今も成り立つのかを理解することを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "共通化する理由は、時代によって変わる",
+        title: "共通化の前提は変わる",
       },
       {
         id: "tm-mo-async-concurrency",
@@ -6366,7 +6366,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "通信を待つこと、画像を展開すること、画面を更新することはそれぞれ性質が異なり、まとめて非同期処理と呼ぶと何が操作を妨げているのか分からなくなることがあると、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "非同期にすることと、並行して実行することは異なる",
+        title: "非同期と並行は別物",
       },
       {
         id: "tm-mo-critical-path",
@@ -6374,7 +6374,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "ある処理が速くなっても使い心地が同じだけ良くなるとは限らず、利用者が通る経路のどこで待つ必要があるのかを理解して、必要な仕事を必要なときに適切な費用で行えるようにすることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "利用者が通る経路を、速くする",
+        title: "利用者の経路を速くする",
       },
       {
         id: "tm-mo-local-data",
@@ -6382,7 +6382,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "端末にデータがあることと、利用者がそのデータを自由に利用できることは必ずしも同じではなく、その仕組みで利用者が何を自由にでき、何を自分で引き受けることになるのかを理解することを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "端末にデータがあることと、利用者がデータを持つことは異なる",
+        title: "データは誰のもの？",
       },
       {
         id: "tm-mo-native-behavior",
@@ -6390,7 +6390,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "OSの部品で見た目を揃えても、利用者が期待する操作ができるとは限らず、外観に加えて状態や操作の意味をプラットフォームと揃えることもアプリケーションの品質を支えることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "ネイティブの見た目と、ネイティブの振る舞いは異なる",
+        title: "ネイティブらしさとは？",
       },
       {
         id: "tm-mo-ffi-boundaries",
@@ -6398,7 +6398,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "FFIなどでOSの機能を呼び出せるようになっても、呼び出した先の仕組みが期待する規則まで理解できているとは限らず、境界の両側の規則を理解し、寿命と責務を整合させることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "OSの機能を呼び出せることと、その仕組みに参加できることは異なる",
+        title: "OSと協調する",
       },
       {
         id: "tm-mo-less-rendering",
@@ -6406,7 +6406,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "描画を速く実行できるようにすることと、不要な描画の仕事を行わないようにすることは異なり、画面が変化しない時間や長時間の利用で使う端末の資源まで設計の対象にすることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "速く描画することと、描画する仕事を減らすことは異なる",
+        title: "描画しないという最適化",
       },
     ],
   },
@@ -7049,7 +7049,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "プレイヤーに与える選択肢の数が増えることと、何を選ぶのかについて考える余地が増えることは異なり、何を感じ、何を考え、どんな理由で次の行動を選ぶのかという関係を作ることにゲームデザインの専門性があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "選択肢を増やすことと、選ぶ意味を増やすことは異なる",
+        title: "選ぶ意味を作る",
       },
       {
         id: "tm-ga-balance",
@@ -7057,7 +7057,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "勝率がほぼ揃ったことでバランスの問題がすべて解決したとは限らず、異なる選択をする人同士にどんな関係や経験が生まれるのかも設計の対象であり、負けたときに何を理解し次に何を試したいと思えるのかも遊びが続くための重要な性質であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "勝率を揃えることと、遊びを成立させることは異なる",
+        title: "勝率だけでは測れない",
       },
       {
         id: "tm-ga-procedural",
@@ -7065,7 +7065,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "手続き型生成で作られたものの量と、その世界を体験して得られる価値は別であり、生成されるものが何で、どんな関係を持ち、何を人間が意図して残すのかを設計することにも創造性があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "世界を自動生成することと、世界を表現することは異なる",
+        title: "生成で世界を描く",
       },
       {
         id: "tm-ga-frame-timing",
@@ -7073,7 +7073,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "平均FPSが高いことと違和感なく操作できることは必ずしも一致せず、いつ、どの程度描画が遅れるのかも重要であり、どの時間にどの仕事を割り当てるのかを理解することにも性能の専門性があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "平均FPSでは、遊びの滑らかさは分からない",
+        title: "平均FPSの罠",
       },
       {
         id: "tm-ga-netcode-fairness",
@@ -7081,7 +7081,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "通信の遅延を小さくするだけでは、すべてのプレイヤーが同じ条件で遊べることは実現できず、どの操作をいつ成立させ、どんな食い違いを許し、誰にどの負担を求めるのかというネットワークの設計がゲームの規則の一部になることがあると、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "通信の遅延を減らすことと、公平に遊べることは異なる",
+        title: "通信と公平性",
       },
       {
         id: "tm-ga-dev-tools",
@@ -7089,7 +7089,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "地形の編集やキャラクターの性能の調整に使う制作の道具は、最終的な画面には存在しないかもしれないが、作る人がどれだけ仮説を試し、発見を作品へ反映できるのかに関わり、良いゲームが生まれる制作環境を整えることにもエンジニアリングの価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "ゲームを作る道具も、ゲームの一部である",
+        title: "制作環境もゲームの一部",
       },
       {
         id: "tm-ga-accessibility",
@@ -7097,7 +7097,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "作品として意図した困難と、楽しむための操作や情報を利用できないことは必ずしも同じではなく、アクセシビリティを考えるうえでも、ゲームを簡単にするか難しくするかの二択ではなく、プレイヤーにどんな困難に向き合ってほしいのかを理解することが重要であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "難しいゲームと、遊べないゲームは異なる",
+        title: "何を難しくするのか？",
       },
       {
         id: "tm-ga-end-of-service",
@@ -7105,7 +7105,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "オンラインのゲームの運営終了は、事業や組織の都合で起きることがあり、作品の価値がなくなったことを必ずしも意味せず、運営を終えた後に何が残り、作品を長く楽しめる可能性をどう作れるのかを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "運営を終えることと、作品を終わらせることは異なる",
+        title: "運営終了のその先",
       },
     ],
   },
@@ -7782,7 +7782,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "人間が配線を一本ずつ引けることだけが基板設計の専門性ではなく、より多くの設計を試せるようになったとき、何を実現するためにどんな制約を設け、どの証拠で設計の妥当性を判断するのかという関係を理解することにハードウェア設計を学ぶ意味があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "配線を自動化することと、設計を自動化することは異なる",
+        title: "自動配線は設計の一部",
       },
       {
         id: "tm-em-datasheet",
@@ -7790,7 +7790,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "データシートに書かれた値を知ることと、手元の部品がどんな条件でどう動くのかを知ることは同じではなく、仕様がどの条件で成り立ち、どこに例外があり、実物とどう対応しているのかを理解することを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "データシートと、手元にある部品は同じではない",
+        title: "データシートの外側",
       },
       {
         id: "tm-em-measurement",
@@ -7798,7 +7798,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "測定器に数値や波形が表示されたことと、知りたい現象を正しく観察できたことは同じではなく、数字を得る能力とその数字が何を表しているのかを理解する能力は別であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "測定値は、測りたかったものの値とは限らない",
+        title: "測定を疑う",
       },
       {
         id: "tm-em-timing",
@@ -7806,7 +7806,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "機器の利用目的によっては、平均してどれだけ速く動くかよりも、必要な処理を定められた時間内に実行できるかの方が重要になり、出力される値だけでなく、その値が得られる時刻も機能の一部になることがあると、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "速く動くことと、必要な時刻に動くことは異なる",
+        title: "時間も仕様である",
       },
       {
         id: "tm-em-battery-life",
@@ -7814,7 +7814,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "部品単体の消費電力が小さいことと、実際の機器が電池で長く安定して動くことは異なり、利用者に必要なことを実現しながら、使える電力をいつ、何のために割り当てるのかを決めることが低消費電力の設計であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "電池の寿命は、平均消費電力だけでは決まらない",
+        title: "電池の寿命を設計する",
       },
       {
         id: "tm-em-hardware-in-loop",
@@ -7822,7 +7822,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "実機を必要とする開発でも、あらゆる変更を実機でしか検証できないわけではなく、実機への依存が必要な場所と必要でない場所を見極めることも組み込みの開発環境を設計する能力であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "実機でしか分からないことと、実機でなくても分かること",
+        title: "実機で確かめるべきこと",
       },
       {
         id: "tm-em-safe-updates",
@@ -7830,7 +7830,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "OTAで更新できる仕組みを作ることと、更新に失敗しても利用者が機器を使い続けられるようにすることは別であり、失敗を避けることに加えて、失敗が起きても利用者が著しい不利益を受けない構造を作ることが、機器を届けた後まで含めた設計であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "更新できることと、更新に失敗しても使えることは異なる",
+        title: "更新に失敗しても",
       },
       {
         id: "tm-em-manufacturing",
@@ -7838,7 +7838,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "一台の試作品を動かすことと、同じ機器を多くの人に届けることは異なる問題であり、作ったものを使う人、製造する人、検査する人、修理する人にとってどんな構造が成り立つのかを想像することにも価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "一台作れることと、同じものを作り続けられることは異なる",
+        title: "試作と量産の壁",
       },
     ],
   },
@@ -8171,7 +8171,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "計算量や計算可能性には基本的な関係でさえまだ分かっていないことが多く、当然と思われていた制約が覆ることもあることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "計算の限界は、まだ分かっていない",
+        title: "計算の限界を探る",
       },
       {
         id: "tm-cs-meaning-of-optimal",
@@ -8179,7 +8179,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "長く使われているデータ構造でも効率の限界がすべて分かっているわけではなく、最良の計算量を覚えるだけでなく、「最適」が何を効率と定義し、どの条件のもとで成り立つのかを知ることにも価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "「最適」とは、何を保証しているのか？",
+        title: "何について最適か？",
       },
       {
         id: "tm-cs-language-machine",
@@ -8187,7 +8187,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "プログラミング言語は物理的な機械の上に別の機械を定義していると考えられ、構文やライブラリの使い方を知ることと、言語が何を保証し、どういう意味でプログラムを実行しているのかを知ることは異なることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "プログラムは、どの機械の上で動いているのか？",
+        title: "言語が定める約束",
       },
       {
         id: "tm-cs-numerical-computing",
@@ -8195,7 +8195,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "数学では同じ結果になる式がコンピュータの上では異なる結果になることがあり、数学の対象と有限の表現との差を扱う数値計算という分野を、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "数学的に正しいことと、正しく計算できることは異なる",
+        title: "有限精度の世界",
       },
       {
         id: "tm-cs-information-discard",
@@ -8203,7 +8203,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "圧縮は保存の費用を減らすだけでなく、情報の何が重要で何を省いてよいかを扱うことでもあり、ある世界をどんな表現へ写し取り、何を同じものとして扱うかが、情報を利用する可能性と限界を形作ることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "情報の価値は、何を捨てられるかにもある",
+        title: "何を捨てられるか？",
       },
       {
         id: "tm-cs-prove-without-revealing",
@@ -8211,7 +8211,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "学生であることを示すために学生証のすべてを見せる必要があるとは限らず、暗号学では、ある人が何を知り、何を知る必要がなく、何を根拠に相手の主張を信頼できるのかという関係を数学的な対象として扱えることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "すべてを明かさなくても、正しさを伝えられる",
+        title: "秘密のまま証明する",
       },
       {
         id: "tm-cs-programming-for-whom",
@@ -8219,7 +8219,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "コンピュータで表現したり考えたりする人のすべてがエンジニアを目指すわけではなく、エンジニアではない人が計算を使えるようにする研究にも独立した価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "プログラミングは、誰のためのものなのか？",
+        title: "誰のためのプログラミング？",
       },
     ],
   },
@@ -8652,7 +8652,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "安全な設定を選べることと多くの利用者が安全に使えていることは異なり、利用する側の役割は残りつつも、利用者の能力や環境によって安全性に大きな差が生まれないようにすることもセキュリティに関わる設計の一つであることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "利用者の安全を、利用者の努力に委ねない",
+        title: "安全を利用者任せにしない",
       },
       {
         id: "tm-se-vulnerability-classes",
@@ -8660,7 +8660,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "見つかった脆弱性を修正し続けることとは別に、似た種類の問題が発生する仕組みそのものを変えられることがあり、将来同じ問題を修正しなくて済むようにする能力にもセキュリティの専門性があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "脆弱性を修正することと、脆弱性の種類をなくすことは異なる",
+        title: "脆弱性を根から減らす",
       },
       {
         id: "tm-se-human-error",
@@ -8668,7 +8668,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "知識があり普段から気をつけている人でも判断を誤ることはあり、誤った利用者を責めるのではなく、人間が誤ることを前提に被害につながりにくい仕組みを作るという見方を、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "人間は、常に正しい判断ができるわけではない",
+        title: "人は間違えるもの",
       },
       {
         id: "tm-se-whom-encryption-protects",
@@ -8676,7 +8676,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "暗号化されていると知っただけでは誰から情報を守れるのかは分からず、鍵を誰が使えるのかで安全性の性質が変わり、提供者が中身を読めないことは提供者が復旧できないことでもあるという点と、善意に頼らずに約束を仕組みで実現するという暗号技術の意味を、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "暗号化によって、誰を信頼しなくて済むのか？",
+        title: "誰を信頼するのか？",
       },
       {
         id: "tm-se-patch-delivery",
@@ -8684,7 +8684,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "脆弱性の修正版を公開しても古いバージョンを使い続ける人にはまだ問題が残り、修正によっていつ、どの利用者が実際に守られるようになったのかまでがセキュリティの問題であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "修正を公開しただけでは、利用者は守られない",
+        title: "修正を届けるまで",
       },
       {
         id: "tm-se-after-easy-discovery",
@@ -8692,7 +8692,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "AIで脆弱性を見つけやすくなっても、それだけで安全な社会が実現するわけではなく、発見した問題を確認し、対応し、修正を届ける人や仕組みも必要で、発見した人とその情報を受け取って改善する人の協力が問われることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "脆弱性を見つけることが容易になった先に",
+        title: "脆弱性発見のその先",
       },
       {
         id: "tm-se-silent-alerts",
@@ -8700,7 +8700,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "警告が一つも出ていないことは攻撃がないことを意味するとは限らず、得られた証拠から何を主張でき、別の説明が成り立たないか、何がまだ判断できないのかを扱うこともセキュリティの検知であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "アラートが鳴らないことと、攻撃がないことは異なる",
+        title: "沈黙は安全ではない",
       },
     ],
   },
@@ -9183,7 +9183,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "AIがテーブルの定義やSQLを生成できるようになっても、現実をどう理解し、どんな前提を共有し、誤っていたときにどこを変えるのかという判断をデータの構造として残すことにもモデリングの価値があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "AIによって、データモデリングは不要になるのか？",
+        title: "データモデリングは要るのか？",
       },
       {
         id: "tm-de-data-contracts",
@@ -9191,7 +9191,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "データコントラクトの数を増やしても、それだけでデータを信頼できるとは限らず、守る価値のある約束を理解し、仕組みとして維持できるようにすることも設計であることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "契約を増やしても、データは信頼できるとは限らない",
+        title: "データ契約の限界",
       },
       {
         id: "tm-de-scale-of-compute",
@@ -9199,7 +9199,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "たくさんのデータを保存していることは、処理に必ずたくさんのコンピュータが要ることを意味せず、分散技術を扱えることに価値があるのと同じように、分散させずに要求を満たせる条件を見つけられることにも専門性があることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "大規模なデータと、大規模な計算は異なる",
+        title: "本当に分散が必要か？",
       },
       {
         id: "tm-de-delivering-data",
@@ -9207,7 +9207,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "処理が成功したと表示されることと、利用者が必要なデータを必要なときに使える状態にあることは異なり、何をもって正常や完了とするのかを利用者の視点から定義することを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "処理を動かすことと、必要なデータを届けることは異なる",
+        title: "データが届くまで",
       },
       {
         id: "tm-de-bitemporal",
@@ -9215,7 +9215,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "ある時点で実際に成り立っていたことと、その時点で私たちが知っていたことを区別する必要がある場合があり、何を後から知ることができる状態にするのかを設計することを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "データは、いつの事実を表しているのか？",
+        title: "いつの事実か？",
       },
       {
         id: "tm-de-open-formats",
@@ -9223,7 +9223,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "オープンな形式で保存していることと、別の仕組みへ移っても同じようにデータを扱えることは必ずしも同じではなく、どの情報が標準の仕様で保たれ、どの機能が特定のサービスに委ねられているのかを把握することを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "オープンな形式で保存するだけでは、自由に利用できない",
+        title: "オープン形式の限界",
       },
       {
         id: "tm-de-semantic-metrics",
@@ -9231,7 +9231,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         summary:
           "自然言語の問い合わせからSQLを生成して数値を返せるだけでは、知りたかったことに答えられているとは限らず、指標の意味を問い合わせのたびに作り直さずに共有できる状態にすることを、案内役と話しながら知る。",
         timing: "いつでも",
-        title: "指標の意味を、問い合わせのたびに作らない",
+        title: "指標に共通の意味を",
       },
     ],
   },
