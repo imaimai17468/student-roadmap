@@ -1541,6 +1541,137 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "API を作れるようになったら",
         title: "バックエンドテスト",
       },
+      {
+        id: "tm-be-constraints",
+        lines: TECH_LESSON_LINES["tm-be-constraints"],
+        links: [
+          {
+            label: "曽根壮大「制約を設計する - 非決定性との境界線」（2026年）",
+            url: "https://speakerdeck.com/soudai/designing-constraints",
+          },
+        ],
+        summary:
+          "何ができないようになっているかもソフトウェアの性質であり、型・API・データベースの制約がそれぞれ何を保証しているのかを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "制約を設計する",
+      },
+      {
+        id: "tm-be-consistency-cost",
+        lines: TECH_LESSON_LINES["tm-be-consistency-cost"],
+        links: [
+          {
+            label: "Marc Brooker, Why Strong Consistency?（2025-11-18）",
+            url: "https://brooker.co.za/blog/2025/11/18/consistency.html",
+          },
+        ],
+        summary:
+          "データベースが整合性の保証を手放したとき、その代償をアプリケーションや利用者の誰が引き受けているのかを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "整合性の代償は誰が払うのか？",
+      },
+      {
+        id: "tm-be-unknown-outcome",
+        lines: TECH_LESSON_LINES["tm-be-unknown-outcome"],
+        links: [
+          {
+            label:
+              "Brandur Leach, メール送信APIと安全な再試行についての発信（2025-03-25）",
+            url: "https://brandur.org/atoms/gzlhtcs",
+          },
+          {
+            label:
+              "Brandur Leach, Implementing Stripe-like Idempotency Keys in Postgres（2017年、実装面の補足）",
+            url: "https://brandur.org/idempotency-keys",
+          },
+        ],
+        summary:
+          "タイムアウトした呼び出しは失敗したとは限らず、結果が分からない状態をAPIがどう扱うべきかを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "失敗したとは限らない",
+      },
+      {
+        id: "tm-be-error-handling",
+        lines: TECH_LESSON_LINES["tm-be-error-handling"],
+        links: [
+          {
+            label:
+              "Marc Brooker, What Now? Handling Errors in Large Systems（2025-11-20）",
+            url: "https://brooker.co.za/blog/2025/11/20/what-now.html",
+          },
+        ],
+        summary:
+          "エラーで止まるか処理を続けるかは、エラーが起きた箇所だけでは決められず、システム全体の振る舞いで判断することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "エラー処理は局所的に判断できない",
+      },
+      {
+        id: "tm-be-safety-liveness",
+        lines: TECH_LESSON_LINES["tm-be-safety-liveness"],
+        links: [
+          {
+            label:
+              "Marc Brooker, A Correctness Approach for Modern Systems Software（2026-11-30）",
+            url: "https://brooker.co.za/blog/2026/11/30/correctness.html",
+          },
+          {
+            label:
+              "Marc Brooker, Correct Software II: What Went Wrong（2026-12-08）",
+            url: "https://brooker.co.za/blog/2026/12/08/incorrectness.html",
+          },
+        ],
+        summary:
+          "不正な状態を作らないことと、利用者が目的を達成できることは別の性質であり、その両方を設計で扱うことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "正しいことと、処理が進むことは異なる",
+      },
+      {
+        id: "tm-be-performance",
+        lines: TECH_LESSON_LINES["tm-be-performance"],
+        links: [
+          {
+            label: "Marc Brooker, Good Performance for Bad Days（2025-05-20）",
+            url: "https://brooker.co.za/blog/2025/05/20/icpe.html",
+          },
+          {
+            label: "Marc Brooker, Traffic mix matters（2026-11-18）",
+            url: "https://brooker.co.za/blog/2026/11/18/workload-mix.html",
+          },
+        ],
+        summary:
+          "ベンチマークの数字だけでは自分たちのサービスの速さは決まらず、性能は仕事・成功の定義・悪い状況での振る舞いとともに語られることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "速さは数字だけでは語れない",
+      },
+      {
+        id: "tm-be-api-contract",
+        lines: TECH_LESSON_LINES["tm-be-api-contract"],
+        links: [
+          {
+            label:
+              "Phil Sturgeon, Breaking Change Detection in OpenAPI（2026-10-19）",
+            url: "https://apisyouwonthate.com/blog/breaking-change-detection-in-openapi/",
+          },
+        ],
+        summary:
+          "APIは使う人が現れた時点で実装者だけでは自由に決められない部分が生まれ、変更する自由と責任を分ける境界になることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "APIは実装者だけのものではない",
+      },
+      {
+        id: "tm-be-observability",
+        lines: TECH_LESSON_LINES["tm-be-observability"],
+        links: [
+          {
+            label:
+              "Charity Majors, Have you heard? Clickhouse is winning the observability wars!（2026-07-08）",
+            url: "https://charity.wtf/p/have-you-heard-clickhouse-is-winning",
+          },
+        ],
+        summary:
+          "ログを出力していることと、システムで何が起きているのかを後から問えることは異なり、観測できるように作ることも実装の仕事であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "ログを取ることと、観測できることは異なる",
+      },
     ],
   },
   {
