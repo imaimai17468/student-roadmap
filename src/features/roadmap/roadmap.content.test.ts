@@ -779,7 +779,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should open インフラ・クラウド over Linux, シェルスクリプト and ten lessons, each over the steps under it, with ロールバック and 最小権限 also under 「AIの扱い方」, when the track is listed", () => {
+  it("should open インフラ・クラウド over Linux, シェルスクリプト, ten lessons, each over the steps under it, and six lessons on judging infrastructure, with ロールバック and 最小権限 also under 「AIの扱い方」, when the track is listed", () => {
     expect({
       lessons: below("tm-infra").map(labelOf),
       shared: ["ai-rollback", "ai-least-privilege"].map(
@@ -800,9 +800,15 @@ describe("the roadmap content", () => {
         "オブザーバビリティ dialog",
         "クラウドセキュリティ dialog",
         "SRE dialog",
+        "クラウドを使う理由は、時間とともに変わる dialog",
+        "障害時にだけ必要になる仕組みを減らす dialog",
+        "小さく失敗するために設計する dialog",
+        "復旧できたことと、信頼性が高まったことは異なる dialog",
+        "運用を委ねることと、運用から離れることは異なる dialog",
+        "プラットフォームの利用者は開発者である dialog",
       ],
       shared: [2, 2],
-      sizes: [0, 0, 10, 7, 9, 10, 8, 8, 7, 8, 8, 9],
+      sizes: [0, 0, 10, 7, 9, 10, 8, 8, 7, 8, 8, 9, 0, 0, 0, 0, 0, 0],
     });
   });
 

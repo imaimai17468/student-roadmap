@@ -2384,6 +2384,128 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
         ],
       },
+      {
+        id: "tm-in-cloud-reasons",
+        lines: TECH_LESSON_LINES["tm-in-cloud-reasons"],
+        links: [
+          {
+            label:
+              "David Heinemeier Hansson, It's five grand a day to miss our S3 exit（2025-03-26）",
+            url: "https://world.hey.com/dhh/it-s-five-grand-a-day-to-miss-our-s3-exit-b8293563",
+          },
+          {
+            label:
+              "David Heinemeier Hansson, The Big Cloud Exit FAQ（2023年、移行を成立させた条件の補足）",
+            url: "https://world.hey.com/dhh/the-big-cloud-exit-faq-20274010",
+          },
+          {
+            label: "FinOps Foundation, Introduction to Cloud Unit Economics",
+            url: "https://www.finops.org/wg/introduction-cloud-unit-economics/",
+          },
+        ],
+        summary:
+          "クラウドを使い始めた理由と使い続ける理由は同じとは限らず、技術選定を変化する条件の中で見直すことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "クラウドを使う理由は、時間とともに変わる",
+      },
+      {
+        id: "tm-in-fewer-failover-parts",
+        lines: TECH_LESSON_LINES["tm-in-fewer-failover-parts"],
+        links: [
+          {
+            label:
+              "Becky Weiss, Mike Furr, Static stability using Availability Zones（2019年、考え方の原典）",
+            url: "https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones",
+          },
+          {
+            label: "AWS, Static stability — AWS Fault Isolation Boundaries",
+            url: "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/static-stability.html",
+          },
+          {
+            label:
+              "AWS, Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region（2025年10月の障害報告）",
+            url: "https://aws.amazon.com/message/101925/",
+          },
+        ],
+        summary:
+          "障害のときにだけ動かす仕組みを足すことだけでなく、障害のあとに動かさなければならないもの自体を減らすことにも価値があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "障害時にだけ必要になる仕組みを減らす",
+      },
+      {
+        id: "tm-in-fail-small",
+        lines: TECH_LESSON_LINES["tm-in-fail-small"],
+        links: [
+          {
+            label:
+              "Dane Knecht, Cloudflare outage on December 5, 2025（2025-12-05）",
+            url: "https://blog.cloudflare.com/5-december-2025-outage/",
+          },
+          {
+            label:
+              "Jeremy Hartman, Code Orange: Fail Small is complete. The result is a stronger Cloudflare network（2026-05-01）",
+            url: "https://blog.cloudflare.com/code-orange-fail-small-complete/",
+          },
+        ],
+        summary:
+          "変更を速く届けられる仕組みは誤った変更も速く届けることと、失敗の影響を小さな範囲に留める構造の考え方を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "小さく失敗するために設計する",
+      },
+      {
+        id: "tm-in-recovery-reliability",
+        lines: TECH_LESSON_LINES["tm-in-recovery-reliability"],
+        links: [
+          {
+            label:
+              "foostan, AI-native時代の信頼性を育てる、インシデント学習と改善ループの実践（2026-07-09）",
+            url: "https://speakerdeck.com/foostan/ai-nativeshi-dai-noxin-lai-xing-woyu-teru-insidentoxue-xi-togai-shan-rupunoshi-jian",
+          },
+          {
+            label:
+              "John Allspaw, Stuart Rimell, Incident Response & AI - The Hard Parts（2026年、関連する問題意識。公開されている講演概要を補足資料とする）",
+            url: "https://www.usenix.org/conference/srecon26emea/presentation/allspaw",
+          },
+        ],
+        summary:
+          "障害から復旧できたことと同じ障害に耐えられるようになったことは異なり、仕組みや資源の配分を変えてその結果まで確かめることが障害から学ぶことであることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "復旧できたことと、信頼性が高まったことは異なる",
+      },
+      {
+        id: "tm-in-ownership",
+        lines: TECH_LESSON_LINES["tm-in-ownership"],
+        links: [
+          {
+            label:
+              "joe（@joooee0000）, SRE依存からの脱却 運用を開発チームへ移す、フルサイクル開発体制の実践（SRE NEXT 2026、2026-07-11）",
+            url: "https://speakerdeck.com/joooee0000/sreyi-cun-karanotuo-que-yun-yong-wokai-fa-timuheyi-su-hurusai-kurukai-fa-ti-zhi-noshi-jian",
+          },
+        ],
+        summary:
+          "運用を専門家に任せる分業が、変更した人が変更の結果を知る機会を失わせることがあり、変更の結果を次の設計に反映できる立場が要ることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "運用を委ねることと、運用から離れることは異なる",
+      },
+      {
+        id: "tm-in-platform-users",
+        lines: TECH_LESSON_LINES["tm-in-platform-users"],
+        links: [
+          {
+            label:
+              "Abby Bangser, Scaling Platform Building: Balancing What is Unique to Your Org and Common Across Teams（2025-02-03）",
+            url: "https://www.syntasso.io/post/scaling-platform-building-balancing-what-is-unique-to-your-org-and-common-across-teams",
+          },
+          {
+            label: "DORA, Platform engineering（補足資料）",
+            url: "https://dora.dev/capabilities/platform-engineering/",
+          },
+        ],
+        summary:
+          "プラットフォームエンジニアリングでは、基盤の高度さではなく、その上で働く開発者の仕事がどう変わったかで価値を判断することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "プラットフォームの利用者は開発者である",
+      },
     ],
   },
   {
