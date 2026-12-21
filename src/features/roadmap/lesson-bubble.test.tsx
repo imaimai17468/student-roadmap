@@ -235,18 +235,15 @@ describe(LessonBubble, () => {
     [{ kind: "paragraph", text: "ab" }],
     [{ items: ["a", "b"], kind: "list" }],
   ])(
-    "should report each piece as it appears and keep the pieces' animations inside when the bubble is %j",
+    "should report each piece as it appears when the bubble is %j",
     (bubble) => {
       const onPieceShown = vi.fn<(piece: TypedPiece) => void>();
-      const outside = vi.fn<() => void>();
       const { container } = render(
-        <div onAnimationEnd={outside}>
-          <LessonBubble
-            bubble={bubble}
-            onPieceShown={onPieceShown}
-            reveal="typing"
-          />
-        </div>
+        <LessonBubble
+          bubble={bubble}
+          onPieceShown={onPieceShown}
+          reveal="typing"
+        />
       );
 
       // jsdom has no AnimationEvent, so React listens for the prefixed name.
@@ -254,10 +251,9 @@ describe(LessonBubble, () => {
         piece.dispatchEvent(new Event("webkitAnimationEnd", { bubbles: true }))
       );
 
-      expect([
-        onPieceShown.mock.calls.map(([piece]) => piece.text),
-        outside.mock.calls.length,
-      ]).toStrictEqual([["a", "b"], 0]);
+      expect(
+        onPieceShown.mock.calls.map(([piece]) => piece.text)
+      ).toStrictEqual(["a", "b"]);
     }
   );
 

@@ -1,5 +1,5 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import type { MouseEvent, Ref } from "react";
+import type { AnimationEvent, MouseEvent, Ref } from "react";
 import { cn } from "@/shared/lib/utils";
 import { LessonBubble } from "./lesson-bubble.tsx";
 import type { LessonScreen, LineStep, TypedPiece } from "./lesson.ts";
@@ -28,6 +28,20 @@ const holdFocusOnStep = (button: HTMLButtonElement) => {
     ?.querySelector("#lesson-line");
   if (line?.contains(document.activeElement) === true) {
     button.focus();
+  }
+};
+
+/**
+ * The line settles when its own coming in or going away ends. Any animation
+ * inside it, a typed piece or a figure's pop, ends with an event that bubbles
+ * up here too and must not settle the line early.
+ */
+const settleOnOwnAnimation = (
+  event: AnimationEvent<HTMLDivElement>,
+  onSettle: () => void
+) => {
+  if (event.target === event.currentTarget) {
+    onSettle();
   }
 };
 
@@ -102,7 +116,9 @@ export const LessonSlide = ({
             data-lesson-line-stage={screen.stage}
             data-lesson-line-step={screen.step}
             key={place.at}
-            onAnimationEnd={onSettle}
+            onAnimationEnd={(event) => {
+              settleOnOwnAnimation(event, onSettle);
+            }}
             ref={showLineFromTop}
           >
             <LessonBubble

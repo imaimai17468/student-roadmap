@@ -1,4 +1,4 @@
-import { fireEvent, within } from "@testing-library/react";
+import { act, fireEvent, within } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it, onTestFinished } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
@@ -86,6 +86,16 @@ const layOutWholeText = (
     });
     scroller.scrollTop = scrollTop;
   }
+};
+
+/**
+ * Ends the animation running on `element`. jsdom has no AnimationEvent, so
+ * React listens for the prefixed name.
+ */
+const endAnimation = (element: Element) => {
+  act(() => {
+    element.dispatchEvent(new Event("webkitAnimationEnd", { bubbles: true }));
+  });
 };
 
 describe(LessonView, () => {
@@ -219,6 +229,47 @@ describe(LessonView, () => {
     fireEvent.click(getByRole("button", { name: "次へ" }));
 
     expect(places).toStrictEqual([1, 2]);
+  });
+
+  it("should keep a line coming in until its own animation ends when a figure in it ends its pop first", () => {
+    giveElementsScrollTo();
+    const { container, getByRole } = render(
+      <LessonView
+        currentMotion={() => "move"}
+        lines={[
+          "前の段落",
+          {
+            description: "1 を出す",
+            kind: "code",
+            language: "TypeScript",
+            source: "log(1)",
+          },
+        ]}
+        nextButtonRef={createRef()}
+        onComplete={noop}
+        onLeave={noop}
+        onPlaceChange={noop}
+        previousButtonRef={createRef()}
+        startPlace={1}
+        title="図の出方"
+      />
+    );
+    const stage = () =>
+      container.querySelector<HTMLElement>("[data-lesson-line-stage]")?.dataset
+        .lessonLineStage;
+    // The first press shows the typing paragraph whole, and the second sends
+    // it away, so the code comes in once the paragraph's going away ends.
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+    const motion = () =>
+      container.querySelector("[data-lesson-line-stage]") ?? container;
+    endAnimation(motion());
+
+    endAnimation(container.querySelector("[data-lesson-code]") ?? container);
+    const afterFigure = stage();
+    endAnimation(motion());
+
+    expect([afterFigure, stage()]).toStrictEqual(["entering", "shown"]);
   });
 
   it("should show which line is on screen out of every line when the reader steps through the lesson", () => {
