@@ -78,9 +78,9 @@ marker shape, a dash pattern, or a direct label.
 
 `src/styles.css` sets `--font-sans` to M PLUS 3, self-hosted as the subsets in
 `src/shared/fonts/mplus3/`, with Japanese system faces behind it. `--font-mono`
-stays on Tailwind's system stack because no screen sets text in monospace yet;
-the first one that does picks a monospace family matching M PLUS 3's stroke
-weight and proportions and defines it there beside the body family.
+is M PLUS 1 Code, the M+ FONTS Project's monospace face drawn to M PLUS 3's
+stroke, self-hosted as the Latin subset in
+`src/shared/fonts/mplus1code/`, with M PLUS 3 behind it for Japanese.
 
 Where a project takes a display face, choose it for this product and self-host
 it, with one neutral family under it for body text. `system-ui` is a genuine
