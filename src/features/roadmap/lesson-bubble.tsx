@@ -1,6 +1,6 @@
 import type { AnimationEvent } from "react";
 import { LessonDiagramFigure } from "./lesson-diagram-figure.tsx";
-import { LessonWholeLine } from "./lesson-whole-line.tsx";
+import { LessonLineSpoken } from "./lesson-line-spoken.tsx";
 import type {
   BubbleContent,
   Reveal,
@@ -57,7 +57,7 @@ export const LessonBubble = ({
   const { copy: Copy, piece: Piece } = ELEMENTS_OF_KIND[bubble.kind];
   return (
     <>
-      <LessonWholeLine bubble={bubble} />
+      <LessonLineSpoken bubble={bubble} />
       <Copy
         aria-hidden="true"
         data-lesson-copy={bubble.kind}

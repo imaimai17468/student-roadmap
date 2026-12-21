@@ -1,0 +1,148 @@
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import type { MouseEvent, Ref } from "react";
+import { cn } from "@/shared/lib/utils";
+import { LessonBubble } from "./lesson-bubble.tsx";
+import type { LessonScreen, LineStep, TypedPiece } from "./lesson.ts";
+import {
+  canPressNext,
+  canPressPrevious,
+  classifyLineClick,
+  classifyLineOnScreen,
+  locateLineClick,
+  placeOnScreen,
+} from "./lesson.ts";
+import { LESSON_COPY } from "./roadmap-ui.content.ts";
+
+/** The look 「前へ」 and 「次へ」 share. */
+const LESSON_STEP_BUTTON =
+  "inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-base font-medium text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 sm:h-10 [&_svg]:size-5";
+
+/** Each new line starts at its top, however far the one before it was scrolled. */
+const showLineFromTop = (line: HTMLDivElement | null) => {
+  line?.closest("[data-lesson-line-scroller]")?.scrollTo({ top: 0 });
+};
+
+export interface LessonSlideProps {
+  /** 「次へ」: the control focus moves to when the lesson opens, and the one → presses. */
+  readonly nextButtonRef: Ref<HTMLButtonElement>;
+  /** Called as each piece of the line typing in appears. */
+  readonly onPieceShown: (piece: TypedPiece) => void;
+  /** Called when the line has finished coming in or going away. */
+  readonly onSettle: () => void;
+  /** Called when the reader asks for the next line or the one before. */
+  readonly onStep: (step: LineStep) => void;
+  /** 「前へ」, which ← presses. */
+  readonly previousButtonRef: Ref<HTMLButtonElement>;
+  readonly screen: LessonScreen;
+}
+
+/**
+ * A lesson read a line at a time: the line said last, where it stands among
+ * the lesson's lines, and 「前へ」 and 「次へ」.
+ */
+export const LessonSlide = ({
+  nextButtonRef,
+  onPieceShown,
+  onSettle,
+  onStep,
+  previousButtonRef,
+  screen,
+}: LessonSlideProps) => {
+  const isNextActive = canPressNext(screen);
+  const isPreviousActive = canPressPrevious(screen);
+  const place = placeOnScreen(screen.position);
+  const clickLine = (event: MouseEvent<HTMLDivElement>) => {
+    const isSelectingText = window.getSelection()?.isCollapsed === false;
+    const target = locateLineClick(event.target);
+    if (classifyLineClick(isSelectingText, target) === "next") {
+      onStep("next");
+    }
+  };
+  return (
+    <>
+      {/*
+       * The line sits above the click area of 「次へ」 below, so a wheel or a
+       * swipe over it scrolls it, its text can be selected, and a click on it
+       * moves to the next line as the click area does, unless the click ends
+       * a selection or lands on a link.
+       */}
+      <div
+        className={cn("relative z-10 min-h-0 flex-1 overflow-y-auto", {
+          "cursor-default": !isNextActive,
+          "cursor-pointer": isNextActive,
+        })}
+        onClick={clickLine}
+        data-lesson-line-scroller=""
+        role="presentation"
+      >
+        <div
+          aria-atomic="true"
+          aria-live="polite"
+          className="font-medium tracking-wide"
+          data-lesson-line=""
+          id="lesson-line"
+        >
+          <div
+            data-lesson-line-motion={screen.motion}
+            data-lesson-line-stage={screen.stage}
+            data-lesson-line-step={screen.step}
+            key={place.at}
+            onAnimationEnd={onSettle}
+            ref={showLineFromTop}
+          >
+            <LessonBubble
+              bubble={classifyLineOnScreen(screen.position)}
+              onPieceShown={onPieceShown}
+              reveal={screen.reveal}
+            />
+          </div>
+        </div>
+      </div>
+      {/*
+       * 「前へ」 sits above the click area of 「次へ」, so a press on it goes
+       * back and never also moves on.
+       */}
+      <div className="flex shrink-0 items-center gap-2">
+        <p
+          className="mr-auto text-sm text-muted-foreground tabular-nums sm:text-base"
+          data-lesson-place=""
+        >
+          {place.at} / {place.total}
+        </p>
+        <button
+          aria-disabled={!isPreviousActive}
+          data-lesson-previous=""
+          className={cn(
+            LESSON_STEP_BUTTON,
+            "relative z-10 cursor-pointer aria-disabled:cursor-default"
+          )}
+          onClick={() => {
+            onStep("previous");
+          }}
+          ref={previousButtonRef}
+          type="button"
+        >
+          <ChevronLeftIcon aria-hidden="true" />
+          {LESSON_COPY.previous}
+        </button>
+        <button
+          aria-describedby="lesson-line"
+          aria-disabled={!isNextActive}
+          data-lesson-next=""
+          className={cn(
+            LESSON_STEP_BUTTON,
+            "after:absolute after:inset-0 after:cursor-pointer aria-disabled:after:cursor-default"
+          )}
+          onClick={() => {
+            onStep("next");
+          }}
+          ref={nextButtonRef}
+          type="button"
+        >
+          {LESSON_COPY.next}
+          <ChevronRightIcon aria-hidden="true" />
+        </button>
+      </div>
+    </>
+  );
+};

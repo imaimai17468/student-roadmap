@@ -68,5 +68,9 @@ export const LESSON_COPY = {
   log: "案内役の話",
   next: "次へ",
   previous: "前へ",
+  readingMode: "読み方",
+  slide: "スライド",
   start: "はじめる",
+  whole: "全文",
+  wholeText: "話の全文",
 };
