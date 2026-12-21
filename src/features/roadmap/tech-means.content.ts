@@ -1464,6 +1464,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-be-go",
+            links: [
+              {
+                label: "A Tour of Go（日本語版）",
+                url: "https://go-tour-jp.appspot.com/",
+              },
+              {
+                label: "Go 公式チュートリアル",
+                url: "https://go.dev/doc/tutorial/",
+              },
+            ],
             summary:
               "Go で小さなサーバーを書いてみる。標準の機能だけでも多くのことができる言語だと分かる。",
             timing: "いつでも",
@@ -1472,6 +1482,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           { also: "tm-be-rust" },
           {
             id: "tm-be-python",
+            links: [
+              {
+                label: "Python チュートリアル（公式ドキュメント日本語版）",
+                url: "https://docs.python.org/ja/3/tutorial/",
+              },
+            ],
             summary:
               "Python で小さなプログラムを書いてみる。短いコードで動くものを作りやすく、Web からデータ分析、機械学習まで使われている言語だと分かる。",
             timing: "いつでも",
@@ -1479,6 +1495,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-java",
+            links: [
+              {
+                label: "dev.java「Learn Java」",
+                url: "https://dev.java/learn/",
+              },
+            ],
             summary:
               "Java で小さなプログラムを書いてみる。大きなシステムで長く使われてきた言語の書き方に触れられる。",
             timing: "いつでも",
@@ -1488,6 +1510,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           { also: "tm-be-csharp" },
           {
             id: "tm-be-ruby",
+            links: [
+              {
+                label: "Ruby 公式サイト「20分ではじめるRuby」",
+                url: "https://www.ruby-lang.org/ja/documentation/quickstart/",
+              },
+              {
+                label: "Ruby リファレンスマニュアル",
+                url: "https://docs.ruby-lang.org/ja/",
+              },
+            ],
             summary:
               "Ruby で小さなプログラムを書いてみる。読みやすさを大切にした書き方と、Web アプリケーションを素早く作るための道具に触れられる。",
             timing: "いつでも",
@@ -1495,6 +1527,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-php",
+            links: [
+              {
+                label: "PHP マニュアル「はじめに」",
+                url: "https://www.php.net/manual/ja/getting-started.php",
+              },
+            ],
             summary:
               "PHP で小さな Web ページを動かしてみる。多くの Web サイトを支えてきた言語の書き方に触れられる。",
             timing: "いつでも",
@@ -1533,6 +1571,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-be-nodejs",
+            links: [
+              {
+                label: "Node.js 公式「Learn」",
+                url: "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+              },
+              {
+                label: "Node.js API ドキュメント「HTTP」",
+                url: "https://nodejs.org/api/http.html",
+              },
+            ],
             summary:
               "Node.js の公式ドキュメントに沿って、小さな HTTP サーバーを動かしてみる。長い歴史の中で育ったエコシステムと、ブラウザにはないファイルやプロセスを扱う機能に触れる。",
             timing: "JavaScript に慣れたら",
@@ -1540,6 +1588,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-deno",
+            links: [
+              {
+                label: "Deno 公式ドキュメント",
+                url: "https://docs.deno.com/runtime/",
+              },
+              {
+                label: "Deno 公式ドキュメント「Security and permissions」",
+                url: "https://docs.deno.com/runtime/fundamentals/security/",
+              },
+            ],
             summary:
               "Deno の公式ドキュメントに沿って、小さな HTTP サーバーを動かしてみる。ファイルやネットワークへのアクセスに許可が要る権限管理と、Web 標準の API を確かめる。",
             timing: "JavaScript に慣れたら",
@@ -1547,6 +1605,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-bun",
+            links: [
+              { label: "Bun 公式ドキュメント", url: "https://bun.com/docs" },
+              {
+                label: "Bun 公式ドキュメント「Server」",
+                url: "https://bun.com/docs/runtime/http/server",
+              },
+            ],
             summary:
               "Bun の公式ドキュメントに沿って、小さな HTTP サーバーを動かしてみる。実行環境にパッケージ管理やテストの道具がまとまっていることを確かめる。",
             timing: "JavaScript に慣れたら",
@@ -1554,6 +1619,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-workerd",
+            links: [
+              {
+                label: "Cloudflare Workers「Get started」",
+                url: "https://developers.cloudflare.com/workers/get-started/guide/",
+              },
+              {
+                label: "workerd（GitHub）",
+                url: "https://github.com/cloudflare/workerd",
+              },
+            ],
             summary:
               "Cloudflare Workers の基盤である workerd の上で、リクエストごとに処理を実行するアプリケーションを動かしてみる。長く起動し続けるサーバーとの違いを確かめる。",
             timing: "JavaScript に慣れたら",
@@ -1571,6 +1646,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-be-express",
+            links: [
+              {
+                label: "Express 公式ガイド（日本語）",
+                url: "https://expressjs.com/ja/starter/installing/",
+              },
+            ],
             summary:
               "Express の公式ガイドに沿って、ルーティングとミドルウェアで小さな API を作ってみる。長く使われてきた JavaScript のフレームワークの書き方に触れる。",
             timing: "プログラミング言語に慣れたら",
@@ -1578,6 +1659,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-fastify",
+            links: [
+              {
+                label: "Fastify 公式ドキュメント「Getting Started」",
+                url: "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+              },
+            ],
             summary:
               "Fastify の公式ドキュメントに沿って、小さな API を作ってみる。スキーマによる入力の検証と、プラグインで機能を組み合わせる仕組みを確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1585,6 +1672,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-nestjs",
+            links: [
+              {
+                label: "NestJS 公式ドキュメント「First steps」",
+                url: "https://docs.nestjs.com/first-steps",
+              },
+            ],
             summary:
               "NestJS の公式ドキュメントに沿って、小さな API を作ってみる。TypeScript で規約、モジュール、依存性注入を使ってアプリケーションを組み立てる考え方を確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1592,6 +1685,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-hono",
+            links: [
+              { label: "Hono 公式ドキュメント", url: "https://hono.dev/docs/" },
+            ],
             summary:
               "Hono の公式ドキュメントに沿って、小さな API を作ってみる。Web 標準を土台にして、異なる実行環境で同じコードが動くことを確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1599,6 +1695,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-elysia",
+            links: [
+              {
+                label: "Elysia 公式ドキュメント「Quick Start」",
+                url: "https://elysiajs.com/quick-start",
+              },
+              {
+                label: "Elysia 公式ドキュメント「End-to-End Type Safety」",
+                url: "https://elysiajs.com/eden/overview",
+              },
+            ],
             summary:
               "Elysia の公式ドキュメントに沿って、小さな API を作ってみる。サーバーからクライアントまで型がつながるエンドツーエンドの型安全性と、Bun との関係を確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1606,6 +1712,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-django",
+            links: [
+              {
+                label: "Django 公式チュートリアル（日本語）",
+                url: "https://docs.djangoproject.com/ja/5.2/intro/tutorial01/",
+              },
+              {
+                label: "Django Girls Tutorial（日本語）",
+                url: "https://tutorial.djangogirls.org/ja/",
+              },
+            ],
             summary:
               "Django の公式チュートリアルで、データベースや管理画面まで含むアプリケーションを作ってみる。必要な機能がはじめからそろっている Batteries Included の考え方を確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1613,6 +1729,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-flask",
+            links: [
+              {
+                label: "Flask 公式チュートリアル",
+                url: "https://flask.palletsprojects.com/en/stable/tutorial/",
+              },
+            ],
             summary:
               "Flask の公式チュートリアルで、小さなアプリケーションを作ってみる。最小限の機能から始めて、必要なものを組み合わせていく設計を確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1620,6 +1742,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-fastapi",
+            links: [
+              {
+                label: "FastAPI 公式チュートリアル（日本語）",
+                url: "https://fastapi.tiangolo.com/ja/tutorial/",
+              },
+            ],
             summary:
               "FastAPI の公式チュートリアルで、小さな API を作ってみる。型情報から入力の検証や API の仕様書が作られることを確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1627,6 +1755,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-spring-boot",
+            links: [
+              {
+                label: "Spring 公式ガイド「Building a RESTful Web Service」",
+                url: "https://spring.io/guides/gs/rest-service",
+              },
+            ],
             summary:
               "Spring Boot の公式ガイドで、小さな API を作ってみる。依存性注入を中心に大規模なアプリケーションを組み立てる考え方に触れる。",
             timing: "プログラミング言語に慣れたら",
@@ -1634,6 +1768,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-quarkus",
+            links: [
+              {
+                label: "Quarkus 公式ガイド「Getting Started」",
+                url: "https://quarkus.io/guides/getting-started",
+              },
+            ],
             summary:
               "Quarkus の公式ガイドで、小さな API を作ってみる。コンテナやクラウド環境での起動時間やメモリ消費を意識した Java の開発を確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1641,6 +1781,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-ktor",
+            links: [
+              {
+                label:
+                  "Ktor 公式ドキュメント「Create, open and run a new Ktor project」",
+                url: "https://ktor.io/docs/server-create-a-new-project.html",
+              },
+            ],
             summary:
               "Ktor の公式ドキュメントに沿って、小さな API を作ってみる。Kotlin のコルーチンを使った非同期処理の書き方を確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1648,6 +1795,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-aspnet-core",
+            links: [
+              {
+                label:
+                  "ASP.NET Core「コントローラーベースの Web API を作成する」（Microsoft Learn）",
+                url: "https://learn.microsoft.com/ja-jp/aspnet/core/tutorials/first-web-api",
+              },
+            ],
             summary:
               "ASP.NET Core の公式チュートリアルで、小さな API を作ってみる。C# と .NET で Web アプリケーションを組み立てる仕組みに触れる。",
             timing: "プログラミング言語に慣れたら",
@@ -1655,6 +1809,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-rails",
+            links: [
+              {
+                label: "Railsガイド「Rails をはじめよう」",
+                url: "https://railsguides.jp/getting_started.html",
+              },
+            ],
             summary:
               "Ruby on Rails の公式ガイドで、小さなアプリケーションを作ってみる。設定より規約を優先する Convention over Configuration で、決まった形に沿うと書く量が減ることを確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1662,6 +1822,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-sinatra",
+            links: [
+              {
+                label: "Sinatra 公式ドキュメント（日本語）",
+                url: "https://sinatrarb.com/intro-ja.html",
+              },
+            ],
             summary:
               "Sinatra の公式ドキュメントに沿って、小さなアプリケーションを作ってみる。最小限の機能から必要なものを組み合わせる設計を、Rails と比べてみる。",
             timing: "プログラミング言語に慣れたら",
@@ -1669,6 +1835,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-laravel",
+            links: [
+              {
+                label: "Laravel 公式ドキュメント",
+                url: "https://laravel.com/docs",
+              },
+            ],
             summary:
               "Laravel の公式ドキュメントに沿って、小さなアプリケーションを作ってみる。PHP で必要な機能を統合的に提供するフレームワークの構成に触れる。",
             timing: "プログラミング言語に慣れたら",
@@ -1676,6 +1848,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-symfony",
+            links: [
+              {
+                label: "Symfony 公式ドキュメント「Getting Started」",
+                url: "https://symfony.com/doc/current/setup.html",
+              },
+              {
+                label: "Symfony Packages",
+                url: "https://symfony.com/packages",
+              },
+            ],
             summary:
               "Symfony の公式ドキュメントに沿って、小さなアプリケーションを作ってみる。部品として個別にも使えるコンポーネントを組み合わせる構成を確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1683,6 +1865,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-go-net-http",
+            links: [
+              {
+                label: "Go 公式ドキュメント「net/http」",
+                url: "https://pkg.go.dev/net/http",
+              },
+              {
+                label: "Go 公式チュートリアル「Writing Web Applications」",
+                url: "https://go.dev/doc/articles/wiki/",
+              },
+            ],
             summary:
               "Go の標準ライブラリ net/http だけで、小さな HTTP サーバーを作ってみる。フレームワークに頼らずに、ルーティングやミドルウェアをどこまで書けるかを確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1690,6 +1882,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-gin",
+            links: [
+              {
+                label: "Gin 公式ドキュメント（日本語）",
+                url: "https://gin-gonic.com/ja/docs/",
+              },
+            ],
             summary:
               "Gin の公式ドキュメントに沿って、小さな API を作ってみる。net/http だけで書いた場合と、何が楽になり何が隠れるのかを比べる。",
             timing: "プログラミング言語に慣れたら",
@@ -1697,6 +1895,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-echo",
+            links: [
+              {
+                label: "Echo 公式ドキュメント「Quickstart」",
+                url: "https://echo.labstack.com/guide/quickstart/",
+              },
+            ],
             summary:
               "Echo の公式ドキュメントに沿って、小さな API を作ってみる。ルーティングやミドルウェア、入力の検証をどう提供しているかを確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1704,6 +1908,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-chi",
+            links: [
+              { label: "chi 公式ドキュメント", url: "https://go-chi.io/" },
+            ],
             summary:
               "chi の公式ドキュメントに沿って、小さな API を作ってみる。標準ライブラリの net/http と互換性を保ったまま、ミドルウェアを合成する仕組みを確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1711,6 +1918,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-axum",
+            links: [
+              {
+                label: "axum の API ドキュメント（docs.rs）",
+                url: "https://docs.rs/axum/latest/axum/",
+              },
+              {
+                label: "axum のサンプル集（GitHub）",
+                url: "https://github.com/tokio-rs/axum/tree/main/examples",
+              },
+            ],
             summary:
               "Axum の公式ドキュメントに沿って、小さな API を作ってみる。Rust の型システムと、Tower を使った処理の合成を確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1718,6 +1935,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-actix-web",
+            links: [
+              {
+                label: "Actix Web 公式ドキュメント「Getting Started」",
+                url: "https://actix.rs/docs/getting-started",
+              },
+            ],
             summary:
               "Actix Web の公式ドキュメントに沿って、小さな API を作ってみる。Rust で Web サーバーを書くときの、Axum とは異なる書き方を比べる。",
             timing: "プログラミング言語に慣れたら",
@@ -1725,6 +1948,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-rocket",
+            links: [
+              { label: "Rocket 公式ガイド", url: "https://rocket.rs/guide/" },
+            ],
             summary:
               "Rocket の公式ガイドに沿って、小さな API を作ってみる。属性を使ってルーティングや入力の取り出しを宣言的に書く方法を確かめる。",
             timing: "プログラミング言語に慣れたら",
@@ -1734,6 +1960,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-be-http",
+        links: [
+          {
+            label: "MDN「HTTP の概要」",
+            url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Overview",
+          },
+          {
+            label: "MDN「HTTP メッセージ」",
+            url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Messages",
+          },
+        ],
         summary:
           "ブラウザとサーバーがやり取りする HTTP の仕組みを学ぶ。リクエストとレスポンスの中身を実際に見てみる。",
         timing: "いつでも",
@@ -1741,6 +1977,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-be-api",
+        links: [
+          {
+            label: "Google Cloud「API 設計ガイド」",
+            url: "https://docs.cloud.google.com/apis/design?hl=ja",
+          },
+          {
+            label: "Microsoft「Web API の設計のベスト プラクティス」",
+            url: "https://learn.microsoft.com/ja-jp/azure/architecture/best-practices/api-design",
+          },
+        ],
         summary:
           "ほかのプログラムから使える API を設計して作ってみる。使う側にとって分かりやすい形を考える。",
         timing: "HTTP を学んだら",
@@ -1756,6 +2002,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-be-sql",
+            links: [
+              { label: "SQLZOO", url: "https://sqlzoo.net/" },
+              {
+                label: "PostgreSQL 日本語ドキュメント「SQL 言語」",
+                url: "https://www.postgresql.jp/document/current/html/tutorial-sql.html",
+              },
+            ],
             summary:
               "SQL で、表からデータを取り出したり、集計したりしてみる。欲しいデータを、どう書けば正しく取り出せるのかを確かめる。",
             timing: "いつでも",
@@ -1763,6 +2016,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-index",
+            links: [
+              {
+                label: "Use The Index, Luke!（日本語）",
+                url: "https://use-the-index-luke.com/ja",
+              },
+            ],
             summary:
               "検索を速くするためのインデックスの仕組みを学ぶ。インデックスを付ける前と後で検索の速さを比べ、書き込みやストレージへの負担も確かめる。",
             timing: "SQL を書いたら",
@@ -1770,6 +2029,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-query-plan",
+            links: [
+              {
+                label: "PostgreSQL 日本語ドキュメント「EXPLAIN の利用」",
+                url: "https://www.postgresql.jp/document/current/html/using-explain.html",
+              },
+              {
+                label: "Use The Index, Luke!「実行計画」",
+                url: "https://use-the-index-luke.com/ja/sql/explain-plan",
+              },
+            ],
             summary:
               "データベースがクエリをどの順序で、どのインデックスを使って実行するのかを示す実行計画を読んでみる。同じ結果を返すクエリで、実行コストがどう違うかを比べる。",
             timing: "SQL を書いたら",
@@ -1777,6 +2046,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-acid",
+            links: [
+              {
+                label: "PostgreSQL 日本語ドキュメント「トランザクション」",
+                url: "https://www.postgresql.jp/document/current/html/tutorial-transactions.html",
+              },
+              {
+                label: "CMU Database Group の講義動画（YouTube）",
+                url: "https://www.youtube.com/@CMUDatabaseGroup",
+              },
+            ],
             summary:
               "複数の更新を一つのまとまりとして扱うトランザクションと、原子性・一貫性・独立性・永続性（ACID）を学ぶ。途中で失敗したときに、更新がどう取り消されるかを確かめる。",
             timing: "SQL を書いたら",
@@ -1784,6 +2063,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-isolation",
+            links: [
+              {
+                label:
+                  "PostgreSQL 日本語ドキュメント「トランザクションの分離」",
+                url: "https://www.postgresql.jp/document/current/html/transaction-iso.html",
+              },
+              {
+                label: "Hermitage（分離レベルの挙動を比べるテスト）",
+                url: "https://github.com/ept/hermitage",
+              },
+            ],
             summary:
               "同時に実行されるトランザクションが互いにどこまで影響するのかを決める分離レベルを学ぶ。二つの接続から同じデータを同時に更新し、分離レベルで結果がどう変わるかを確かめる。",
             timing: "トランザクションを学んだら",
@@ -1791,6 +2081,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-replication-sharding",
+            links: [
+              {
+                label:
+                  "PostgreSQL 日本語ドキュメント「高可用性、負荷分散およびレプリケーション」",
+                url: "https://www.postgresql.jp/document/current/html/high-availability.html",
+              },
+              {
+                label: "Vitess「Sharding」",
+                url: "https://vitess.io/docs/reference/features/sharding/",
+              },
+            ],
             summary:
               "データを複数のサーバーに複製するレプリケーションと、分けて置くシャーディングを学ぶ。それぞれが何を解決し、どんな問題を新しく生むのかを考える。",
             timing: "RDBMS に慣れたら",
@@ -1798,6 +2099,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-consistency",
+            links: [
+              {
+                label: "Jepsen「Consistency Models」",
+                url: "https://jepsen.io/consistency",
+              },
+            ],
             summary:
               "分散したデータが、いつ、どの程度そろって見えるのかを表す整合性モデルを学ぶ。強い整合性と結果整合性で、利用者に見えるものがどう違うかを考える。",
             timing: "RDBMS に慣れたら",
@@ -1813,6 +2120,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             under: [
               {
                 id: "tm-be-postgresql",
+                links: [
+                  {
+                    label: "PostgreSQL 日本語ドキュメント「チュートリアル」",
+                    url: "https://www.postgresql.jp/document/current/html/tutorial.html",
+                  },
+                ],
                 summary:
                   "PostgreSQL の公式チュートリアルで、データベースを手元で動かしてみる。制約や豊富なデータ型、拡張機能でデータの性質を表現できることを確かめる。",
                 timing: "SQL を書いたら",
@@ -1820,6 +2133,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-mysql",
+                links: [
+                  {
+                    label: "MySQL 公式マニュアル「Tutorial」",
+                    url: "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html",
+                  },
+                ],
                 summary:
                   "MySQL の公式チュートリアルで、データベースを手元で動かしてみる。広く使われてきたクライアント・サーバー型のデータベースの扱い方に触れる。",
                 timing: "SQL を書いたら",
@@ -1827,6 +2146,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-mariadb",
+                links: [
+                  {
+                    label: "MariaDB 公式ドキュメント",
+                    url: "https://mariadb.com/docs/",
+                  },
+                  {
+                    label: "MariaDB vs MySQL: Compatibility",
+                    url: "https://mariadb.com/docs/server/editions-and-compatibility/comparisons-with-other-databases/mariadb-vs-mysql-compatibility",
+                  },
+                ],
                 summary:
                   "MariaDB の公式ドキュメントに沿って、データベースを手元で動かしてみる。MySQL から分かれて発展したデータベースで、何が共通し何が異なるのかを確かめる。",
                 timing: "SQL を書いたら",
@@ -1834,6 +2163,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-sqlite",
+                links: [
+                  {
+                    label: "SQLite 公式「Appropriate Uses For SQLite」",
+                    url: "https://www.sqlite.org/whentouse.html",
+                  },
+                  {
+                    label: "SQLite 公式「SQLite In 5 Minutes Or Less」",
+                    url: "https://www.sqlite.org/quickstart.html",
+                  },
+                ],
                 summary:
                   "SQLite で、サーバーを立てずにアプリケーションに組み込んだデータベースを使ってみる。一つのファイルにデータを保存する仕組みと、向いている場面を確かめる。",
                 timing: "SQL を書いたら",
@@ -1841,6 +2180,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-sqlserver",
+                links: [
+                  {
+                    label:
+                      "T-SQL チュートリアル: Transact-SQL ステートメントを記述する（Microsoft Learn）",
+                    url: "https://learn.microsoft.com/ja-jp/sql/t-sql/tutorial-writing-transact-sql-statements",
+                  },
+                ],
                 summary:
                   "SQL Server の公式チュートリアルで、データベースを動かしてみる。Microsoft の製品群と組み合わせて使われるデータベースに触れる。",
                 timing: "SQL を書いたら",
@@ -1848,6 +2194,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-oracle",
+                links: [
+                  {
+                    label: "Get Started with Oracle Database（無償版）",
+                    url: "https://www.oracle.com/database/free/get-started/",
+                  },
+                ],
                 summary:
                   "Oracle Database の公式ドキュメントに沿って、データベースを動かしてみる。大規模な業務システムで長く使われてきたデータベースに触れる。",
                 timing: "SQL を書いたら",
@@ -1855,6 +2207,18 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-distributed-sql",
+                links: [
+                  {
+                    label:
+                      "Spanner: Google's Globally-Distributed Database（論文）",
+                    url: "https://research.google/pubs/spanner-googles-globally-distributed-database-2/",
+                  },
+                  {
+                    label:
+                      "CockroachDB 公式ドキュメント「Architecture Overview」",
+                    url: "https://docs.cockroachlabs.com/docs/stable/architecture/overview",
+                  },
+                ],
                 summary:
                   "CockroachDB や Spanner など、複数のサーバーに分散しながらリレーショナルモデルとトランザクションを扱うデータベースを学ぶ。分散環境で整合性を保つ仕組みと、その代わりに引き受けるものを考える。",
                 timing: "RDBMS に慣れたら",
@@ -1872,6 +2236,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             under: [
               {
                 id: "tm-be-redis",
+                links: [
+                  {
+                    label: "Redis 公式ドキュメント「Get started」",
+                    url: "https://redis.io/docs/latest/get-started/",
+                  },
+                  {
+                    label: "Redis 公式ドキュメント「Client-side caching」",
+                    url: "https://redis.io/docs/latest/develop/reference/client-side-caching/",
+                  },
+                ],
                 summary:
                   "Redis の公式ドキュメントに沿って、キーを指定して値やデータ構造を読み書きしてみる。キャッシュとして使うときに、古いデータの扱いをどうするかを考える。",
                 timing: "RDBMS に慣れたら",
@@ -1879,6 +2253,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-valkey",
+                links: [
+                  {
+                    label: "Valkey 公式ドキュメント「Quick start guide」",
+                    url: "https://valkey.io/topics/quickstart/",
+                  },
+                ],
                 summary:
                   "Valkey の公式ドキュメントに沿って、キーを指定して値を読み書きしてみる。Redis から分かれて発展したデータベースで、何が共通しているのかを確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -1886,6 +2266,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-mongodb",
+                links: [
+                  {
+                    label: "MongoDB 公式ドキュメント「Getting Started」",
+                    url: "https://www.mongodb.com/docs/manual/tutorial/getting-started/",
+                  },
+                  {
+                    label: "MongoDB 公式ドキュメント「Schema Validation」",
+                    url: "https://www.mongodb.com/docs/manual/core/schema-validation/",
+                  },
+                ],
                 summary:
                   "MongoDB の公式チュートリアルで、関連する情報を一つのドキュメントにまとめて保存してみる。柔軟なスキーマと、スキーマを検証する仕組みの両方を確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -1893,6 +2283,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-firestore",
+                links: [
+                  {
+                    label: "Cloud Firestore のクイックスタート（Firebase）",
+                    url: "https://firebase.google.com/docs/firestore/quickstart?hl=ja",
+                  },
+                  {
+                    label: "Cloud Firestore のデータモデル",
+                    url: "https://firebase.google.com/docs/firestore/data-model?hl=ja",
+                  },
+                ],
                 summary:
                   "Firestore の公式ドキュメントに沿って、ドキュメントとコレクションでデータを保存してみる。どのような取り出し方を想定してデータを並べるかを考える。",
                 timing: "RDBMS に慣れたら",
@@ -1900,6 +2300,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-dynamodb",
+                links: [
+                  {
+                    label: "Amazon DynamoDB デベロッパーガイド",
+                    url: "https://docs.aws.amazon.com/ja_jp/amazondynamodb/latest/developerguide/Introduction.html",
+                  },
+                  {
+                    label: "DynamoDB でのデータモデリングのベストプラクティス",
+                    url: "https://docs.aws.amazon.com/ja_jp/amazondynamodb/latest/developerguide/bp-general-nosql-design.html",
+                  },
+                ],
                 summary:
                   "DynamoDB の公式ドキュメントに沿って、キーを中心にデータを保存してみる。先にアクセスパターンを決めてからテーブルを設計する考え方を確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -1907,6 +2317,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-cassandra",
+                links: [
+                  {
+                    label: "Apache Cassandra 公式「Getting Started」",
+                    url: "https://cassandra.apache.org/_/quickstart.html",
+                  },
+                  {
+                    label: "Apache Cassandra 公式ドキュメント「Data Modeling」",
+                    url: "https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/index.html",
+                  },
+                ],
                 summary:
                   "Cassandra の公式ドキュメントに沿って、データを保存してみる。分散環境でのデータの配置と、アクセスパターンを前提にしたデータ設計を確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -1914,6 +2334,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-neo4j",
+                links: [
+                  {
+                    label: "Neo4j GraphAcademy",
+                    url: "https://graphacademy.neo4j.com/",
+                  },
+                  {
+                    label: "Neo4j 公式ドキュメント「Getting Started」",
+                    url: "https://neo4j.com/docs/getting-started/",
+                  },
+                ],
                 summary:
                   "Neo4j の公式ドキュメントに沿って、データ同士の関係をグラフとして保存してみる。関係をたどる検索が、表を結合する場合とどう違うかを比べる。",
                 timing: "RDBMS に慣れたら",
@@ -1931,6 +2361,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             under: [
               {
                 id: "tm-be-duckdb",
+                links: [
+                  {
+                    label: "DuckDB 公式ドキュメント",
+                    url: "https://duckdb.org/docs/",
+                  },
+                ],
                 summary:
                   "DuckDB で、手元のファイルに対して集計のクエリを実行してみる。リレーショナルデータベースでありながら分析を重視した設計を確かめる。",
                 timing: "SQL を書いたら",
@@ -1938,6 +2374,18 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-clickhouse",
+                links: [
+                  {
+                    label:
+                      "ClickHouse 公式チュートリアル（ニューヨークのタクシーのデータセット）",
+                    url: "https://clickhouse.com/docs/get-started/sample-datasets/nyc-taxi",
+                  },
+                  {
+                    label:
+                      "ClickHouse 公式ドキュメント「Why is ClickHouse so fast?」",
+                    url: "https://clickhouse.com/docs/get-started/about/why-clickhouse-is-so-fast",
+                  },
+                ],
                 summary:
                   "ClickHouse の公式チュートリアルで、大量のデータを集計してみる。列指向のストレージで、必要な列だけを読む仕組みを確かめる。",
                 timing: "SQL を書いたら",
@@ -1945,6 +2393,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-bigquery",
+                links: [
+                  {
+                    label:
+                      "BigQuery「サンドボックスを使用して BigQuery を試す」",
+                    url: "https://docs.cloud.google.com/bigquery/docs/sandbox?hl=ja",
+                  },
+                  {
+                    label: "BigQuery の料金",
+                    url: "https://cloud.google.com/bigquery/pricing?hl=ja",
+                  },
+                ],
                 summary:
                   "BigQuery の公式チュートリアルで、公開データセットを集計してみる。サーバーを管理せずに大規模な分析を行うサービスの仕組みと、料金の決まり方を確かめる。",
                 timing: "SQL を書いたら",
@@ -1952,6 +2411,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-snowflake",
+                links: [
+                  {
+                    label: "Snowflake 公式ドキュメント「Getting Started」",
+                    url: "https://docs.snowflake.com/ja/user-guide-getting-started",
+                  },
+                  {
+                    label: "Snowflake Developer Guides",
+                    url: "https://www.snowflake.com/en/developers/guides/",
+                  },
+                ],
                 summary:
                   "Snowflake の公式チュートリアルで、データを読み込んで集計してみる。保存と計算を分けて扱うデータウェアハウスの仕組みを確かめる。",
                 timing: "SQL を書いたら",
@@ -1969,6 +2438,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             under: [
               {
                 id: "tm-be-influxdb",
+                links: [
+                  {
+                    label: "InfluxDB 公式ドキュメント「Get started」",
+                    url: "https://docs.influxdata.com/influxdb3/core/get-started/",
+                  },
+                ],
                 summary:
                   "InfluxDB の公式ドキュメントに沿って、時刻つきのデータを書き込み、期間を指定して集計してみる。",
                 timing: "RDBMS に慣れたら",
@@ -1976,6 +2451,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-timescaledb",
+                links: [
+                  {
+                    label: "TimescaleDB（Tiger Data）公式ドキュメント",
+                    url: "https://www.tigerdata.com/docs",
+                  },
+                  {
+                    label: "TimescaleDB「Understand continuous aggregates」",
+                    url: "https://www.tigerdata.com/docs/use-timescale/latest/continuous-aggregates/",
+                  },
+                ],
                 summary:
                   "TimescaleDB の公式ドキュメントに沿って、PostgreSQL の上で時系列データを扱ってみる。普通のテーブルとの違いと、古いデータを集約して残す方法を確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -1993,6 +2478,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             under: [
               {
                 id: "tm-be-elasticsearch",
+                links: [
+                  {
+                    label:
+                      "Elasticsearch 公式ドキュメント「Get started with Query DSL search and filters」",
+                    url: "https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-filter-tutorial",
+                  },
+                ],
                 summary:
                   "Elasticsearch の公式ドキュメントに沿って、文書を登録して全文検索してみる。転置インデックスと、関連度による並べ替えを確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -2000,6 +2492,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-opensearch",
+                links: [
+                  {
+                    label: "OpenSearch 公式ドキュメント「Getting started」",
+                    url: "https://docs.opensearch.org/latest/getting-started/",
+                  },
+                ],
                 summary:
                   "OpenSearch の公式ドキュメントに沿って、文書を登録して検索してみる。Elasticsearch から分かれて発展した検索エンジンで、何が共通しているのかを確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -2007,6 +2505,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-meilisearch",
+                links: [
+                  {
+                    label: "Meilisearch 公式ドキュメント「First Project」",
+                    url: "https://www.meilisearch.com/docs/getting_started/first_project",
+                  },
+                ],
                 summary:
                   "Meilisearch の公式ドキュメントに沿って、検索機能を作ってみる。入力の誤りに強い検索や、すぐに結果を返す検索をどう提供しているかを確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -2014,6 +2518,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-pgvector",
+                links: [
+                  {
+                    label: "pgvector（GitHub）",
+                    url: "https://github.com/pgvector/pgvector",
+                  },
+                ],
                 summary:
                   "PostgreSQL に pgvector を追加して、ベクトルを保存し、類似度で検索してみる。独立したデータベースではなく、既存のデータベースの拡張であることを確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -2021,6 +2531,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-qdrant",
+                links: [
+                  {
+                    label: "Qdrant 公式ドキュメント「Quickstart」",
+                    url: "https://qdrant.tech/documentation/quickstart/",
+                  },
+                  {
+                    label: "Qdrant 公式ドキュメント「Filtering」",
+                    url: "https://qdrant.tech/documentation/search/filtering/",
+                  },
+                ],
                 summary:
                   "Qdrant の公式ドキュメントに沿って、ベクトルを登録して類似検索してみる。条件による絞り込みと類似検索を組み合わせる方法を確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -2028,6 +2548,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 id: "tm-be-milvus",
+                links: [
+                  {
+                    label: "Milvus 公式ドキュメント「Quickstart」",
+                    url: "https://milvus.io/docs/quickstart.md",
+                  },
+                  {
+                    label: "Milvus 公式ドキュメント「Index Explained」",
+                    url: "https://milvus.io/docs/index-explained.md",
+                  },
+                ],
                 summary:
                   "Milvus の公式ドキュメントに沿って、ベクトルを登録して類似検索してみる。近似最近傍探索で、検索の速さと結果の正確さがどう引き換えになるかを確かめる。",
                 timing: "RDBMS に慣れたら",
@@ -2040,6 +2570,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       { also: "tm-be-auth" },
       {
         id: "tm-be-modeling",
+        links: [
+          {
+            label: "PostgreSQL 日本語ドキュメント「データ定義」",
+            url: "https://www.postgresql.jp/document/current/html/ddl.html",
+          },
+        ],
         summary:
           "扱う物事と、その関係をデータの形に書き表してみる。最初に決めた形が、あとで変えにくいことや、取り出しやすさを左右することが分かる。",
         timing: "データベースを使ったら",
@@ -2047,6 +2583,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-be-cache",
+        links: [
+          {
+            label: "MDN「HTTP キャッシュ」",
+            url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Caching",
+          },
+          {
+            label: "AWS「キャッシュの概要」",
+            url: "https://aws.amazon.com/jp/caching/",
+          },
+        ],
         summary:
           "一度計算した結果や取り出したデータを、手元に置いて使い回す仕組みを学ぶ。速くなる代わりに、古いデータを返してしまう場面があることを知る。",
         timing: "API を作れるようになったら",
@@ -2054,6 +2600,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-be-async",
+        links: [
+          {
+            label: "MDN「非同期 JavaScript」",
+            url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Extensions/Async_JS",
+          },
+          {
+            label: "Python 公式ドキュメント「asyncio」",
+            url: "https://docs.python.org/ja/3/library/asyncio.html",
+          },
+        ],
         summary:
           "時間のかかる処理を待たずに進める非同期処理の書き方を学ぶ。複数の処理を同時に扱うときの注意点を知る。",
         timing: "API を作れるようになったら",
@@ -2061,6 +2617,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-be-distributed",
+        links: [
+          {
+            label: "MIT 6.5840 Distributed Systems",
+            url: "https://pdos.csail.mit.edu/6.824/",
+          },
+          {
+            label: "Fallacies of distributed computing（Wikipedia）",
+            url: "https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing",
+          },
+        ],
         summary:
           "複数のコンピュータが協力して一つのサービスを動かす仕組みを学ぶ。通信が途切れたり、一部が止まったりしたときに何が起こるのかを考える。",
         timing: "サーバーを動かしたら",
@@ -2097,6 +2663,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-clean",
+            links: [
+              {
+                label: "The Clean Architecture（Robert C. Martin）",
+                url: "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+              },
+            ],
             summary:
               "Robert C. Martin が提唱した、業務上のルールを中心に置き、依存の向きを外側から内側へそろえる構成を学ぶ。小さな機能で、外側の詳細を入れ替えられるかを試してみる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -2104,6 +2676,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-onion",
+            links: [
+              {
+                label: "The Onion Architecture: part 1（Jeffrey Palermo）",
+                url: "https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/",
+              },
+            ],
             summary:
               "Jeffrey Palermo が提唱した、ドメインモデルを中心に同心円状のレイヤーを重ねる構成を学ぶ。Clean Architecture と何が共通し、何が異なるのかを比べる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -2140,6 +2718,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-modular-monolith",
+            links: [
+              {
+                label: "MonolithFirst（Martin Fowler）",
+                url: "https://martinfowler.com/bliki/MonolithFirst.html",
+              },
+              {
+                label: "Shopify「Deconstructing the Monolith」",
+                url: "https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity",
+              },
+            ],
             summary:
               "一つのデプロイ単位のまま、アプリケーションの中に明確なモジュールの境界を設ける構成を学ぶ。モジュール同士が公開した部分だけを通して関わっているかを確かめる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -2147,6 +2735,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-microservices",
+            links: [
+              {
+                label: "Microservices（Martin Fowler, James Lewis）",
+                url: "https://martinfowler.com/articles/microservices.html",
+              },
+              { label: "microservices.io", url: "https://microservices.io/" },
+            ],
             summary:
               "異なる責務を持つサービスを、独立して開発、デプロイ、運用できるようにする構成を学ぶ。サービス間の通信が失敗したときに何が起こるのかを考えてみる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -2154,6 +2749,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-eda",
+            links: [
+              {
+                label: 'What do you mean by "Event-Driven"?（Martin Fowler）',
+                url: "https://martinfowler.com/articles/201701-event-driven.html",
+              },
+            ],
             summary:
               "処理の結果をイベントとして発行し、それを受け取った別の処理が動く構成を学ぶ。処理の順番や失敗をどう扱うのかを考えてみる。",
             timing: "ある程度の大きさのものを作ったら",
@@ -2161,6 +2762,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-cqrs",
+            links: [
+              {
+                label: "CQRS（Martin Fowler）",
+                url: "https://martinfowler.com/bliki/CQRS.html",
+              },
+              {
+                label: "CQRS パターン（Microsoft Learn）",
+                url: "https://learn.microsoft.com/ja-jp/azure/architecture/patterns/cqrs",
+              },
+            ],
             summary:
               "データを更新する処理と読み取る処理を、別のモデルとして分ける考え方を学ぶ。読み取りと書き込みで求められるものがどう違うのかを考える。",
             timing: "ある程度の大きさのものを作ったら",
@@ -2168,6 +2779,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-event-sourcing",
+            links: [
+              {
+                label: "Event Sourcing（Martin Fowler）",
+                url: "https://martinfowler.com/eaaDev/EventSourcing.html",
+              },
+              {
+                label: "イベント ソーシング パターン（Microsoft Learn）",
+                url: "https://learn.microsoft.com/ja-jp/azure/architecture/patterns/event-sourcing",
+              },
+            ],
             summary:
               "現在の状態ではなく、状態を変えた出来事を順に記録し、その記録から状態を組み立てる方法を学ぶ。過去のある時点の状態をどう再現できるかを考える。",
             timing: "ある程度の大きさのものを作ったら",
@@ -2177,6 +2798,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-be-test",
+        links: [
+          {
+            label: "The Practical Test Pyramid（Martin Fowler）",
+            url: "https://martinfowler.com/articles/practical-test-pyramid.html",
+          },
+          {
+            label: "Testcontainers 公式ドキュメント",
+            url: "https://testcontainers.com/",
+          },
+        ],
         summary:
           "API やデータベースの処理を、自動で確かめるテストを書いてみる。異常な入力や失敗したときの動きも確かめる。",
         timing: "API を作れるようになったら",
@@ -3677,6 +4308,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-be-kotlin",
+            links: [
+              {
+                label: "Kotlin 公式ドキュメント「Get started」",
+                url: "https://kotlinlang.org/docs/getting-started.html",
+              },
+              {
+                label: "Kotlin Koans",
+                url: "https://play.kotlinlang.org/koans/overview",
+              },
+            ],
             summary:
               "Kotlin で小さなプログラムを書いてみる。Java と同じ環境で動き、Android アプリの開発でも使われる言語だと分かる。",
             timing: "いつでも",
@@ -4024,6 +4665,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-csharp",
+            links: [
+              {
+                label: "C# 言語のツアー（Microsoft Learn）",
+                url: "https://learn.microsoft.com/ja-jp/dotnet/csharp/tour-of-csharp/",
+              },
+            ],
             summary:
               "C# で小さなプログラムを書いてみる。業務システムからゲームまで、使われる場面の広い言語だと分かる。",
             timing: "いつでも",
@@ -4031,6 +4678,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-rust",
+            links: [
+              {
+                label: "The Rust Programming Language 日本語版",
+                url: "https://doc.rust-jp.rs/book-ja/",
+              },
+              {
+                label: "Rustlings",
+                url: "https://github.com/rust-lang/rustlings",
+              },
+            ],
             summary:
               "Rust で小さなプログラムを書いてみる。メモリの扱いをコンパイラがどう確かめているのかに触れられる。",
             timing: "いつでも",
@@ -5234,6 +5891,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-be-auth",
+            links: [
+              {
+                label: "OWASP Authentication Cheat Sheet",
+                url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+              },
+              {
+                label: "OWASP Authorization Cheat Sheet",
+                url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+              },
+            ],
             summary:
               "利用者が誰かを確かめる認証と、何をしてよいかを決める認可の仕組みを学ぶ。安全に作るために気をつける点を知る。",
             timing: "API を作れるようになったら",
