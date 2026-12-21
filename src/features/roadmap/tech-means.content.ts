@@ -7063,6 +7063,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-em-c",
+            links: [
+              {
+                label: "苦しんで覚えるC言語",
+                url: "https://9cguide.appspot.com/",
+              },
+              {
+                label: "cppreference「C 言語」",
+                url: "https://ja.cppreference.com/w/c",
+              },
+            ],
             summary:
               "C で小さなプログラムを書いてみる。メモリの番地を直接扱う書き方と、機器の中で動くプログラムの多くが C で書かれている理由を知る。",
             timing: "いつでも",
@@ -7082,6 +7092,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-em-arduino",
+            links: [
+              {
+                label: "Arduino 公式「Getting Started」",
+                url: "https://docs.arduino.cc/learn/starting-guide/getting-started-arduino/",
+              },
+              {
+                label: "Arduino 公式「Built-in Examples」",
+                url: "https://docs.arduino.cc/built-in-examples/",
+              },
+            ],
             summary:
               "Arduino で、LED を点滅させたり、センサーの値を読んだりしてみる。資料が多く、初めての電子工作でも始めやすい。",
             timing: "いつでも",
@@ -7089,6 +7109,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-esp32",
+            links: [
+              {
+                label: "ESP-IDF Programming Guide「Get Started」",
+                url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html",
+              },
+              {
+                label: "ESP-IDF Programming Guide「Wi-Fi」",
+                url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi.html",
+              },
+            ],
             summary:
               "ESP32 で、Wi-Fi につないでセンサーの値を送ってみる。通信の機能を持つ小さなコンピュータでできることを確かめる。",
             timing: "いつでも",
@@ -7096,6 +7126,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-pico",
+            links: [
+              {
+                label: "Raspberry Pi「Pico documentation」",
+                url: "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+              },
+              {
+                label: "MicroPython「Quick reference for the RP2」",
+                url: "https://docs.micropython.org/en/latest/rp2/quickref.html",
+              },
+            ],
             summary:
               "Raspberry Pi Pico で、ボタンや LED を動かすプログラムを書いてみる。C や MicroPython など、書き方を選べることを確かめる。",
             timing: "いつでも",
@@ -7103,6 +7143,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-stm32",
+            links: [
+              {
+                label: "STM32 MCU Wiki",
+                url: "https://wiki.st.com/stm32mcu/wiki/Main_Page",
+              },
+              {
+                label: "STM32CubeIDE（ST）",
+                url: "https://www.st.com/ja/development-tools/stm32cubeide.html",
+              },
+            ],
             summary:
               "STM32 の開発ボードで、LED を点滅させたり、センサーの値を読んだりしてみる。メーカーの開発環境とレジスタに近い書き方に触れる。",
             timing: "いつでも",
@@ -7110,6 +7160,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-nrf52",
+            links: [
+              {
+                label: "Nordic Developer Academy",
+                url: "https://academy.nordicsemi.com/",
+              },
+              {
+                label: "nRF Connect SDK ドキュメント",
+                url: "https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/index.html",
+              },
+            ],
             summary:
               "nRF52 の開発ボードで、Bluetooth LE を使った小さな機器を作ってみる。",
             timing: "いつでも",
@@ -7127,6 +7187,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-em-circuit",
+            links: [
+              {
+                label: "SparkFun「What is Electricity?」",
+                url: "https://learn.sparkfun.com/tutorials/what-is-electricity",
+              },
+              {
+                label:
+                  "SparkFun「Voltage, Current, Resistance, and Ohm's Law」",
+                url: "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law",
+              },
+            ],
             summary:
               "電圧、電流、抵抗の関係を学び、ブレッドボードで LED を光らせる回路を組んでみる。部品の値を変えて、明るさがどう変わるのかを確かめる。",
             timing: "いつでも",
@@ -7134,6 +7205,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-digital",
+            links: [
+              { label: "Nand2Tetris", url: "https://www.nand2tetris.org/" },
+              {
+                label: "SparkFun「Digital Logic」",
+                url: "https://learn.sparkfun.com/tutorials/digital-logic",
+              },
+            ],
             summary:
               "0 と 1 の信号を組み合わせて計算や記憶をする、論理回路の仕組みを学ぶ。コンピュータの中で足し算がどう行われているのかが分かる。",
             timing: "いつでも",
@@ -7141,6 +7219,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-power-parts",
+            links: [
+              {
+                label: "SparkFun「Resistors」",
+                url: "https://learn.sparkfun.com/tutorials/resistors",
+              },
+              {
+                label: "SparkFun「Capacitors」",
+                url: "https://learn.sparkfun.com/tutorials/capacitors",
+              },
+              {
+                label: "SparkFun「Transistors」",
+                url: "https://learn.sparkfun.com/tutorials/transistors",
+              },
+            ],
             summary:
               "電源の作り方や信号の扱い、抵抗やコンデンサ、トランジスタなどの電子部品の役割を学ぶ。低電圧の教材で、部品の定格を確かめてから使う。",
             timing: "いつでも",
@@ -7148,6 +7240,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-multimeter",
+            links: [
+              {
+                label: "SparkFun「How to Use a Multimeter」",
+                url: "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter",
+              },
+            ],
             summary:
               "マルチメーターで、電圧、電流、抵抗、導通を測ってみる。設計した値と、実物で測った値を比べる。",
             timing: "いつでも",
@@ -7155,6 +7253,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-scope-la",
+            links: [
+              {
+                label: "SparkFun「How to Use an Oscilloscope」",
+                url: "https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope",
+              },
+              {
+                label: "sigrok / PulseView",
+                url: "https://sigrok.org/wiki/PulseView",
+              },
+            ],
             summary:
               "オシロスコープで信号の波形を、ロジックアナライザーでデジタル信号の並びを見てみる。コードでは正しいのに動かない原因を、測定から切り分ける。",
             timing: "電子回路を組んだら",
@@ -7162,6 +7270,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-spice",
+            links: [
+              {
+                label: "LTspice（Analog Devices）",
+                url: "https://www.analog.com/jp/resources/design-tools-and-calculators/ltspice-simulator.html",
+              },
+              {
+                label: "Falstad Circuit Simulator",
+                url: "https://www.falstad.com/circuit/",
+              },
+            ],
             summary:
               "SPICE などの回路シミュレーターで回路の動きを計算し、実物で測った結果と比べてみる。",
             timing: "電子回路を組んだら",
@@ -7179,6 +7297,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-em-firmware",
+            links: [
+              {
+                label: "The Embedded Rust Book",
+                url: "https://docs.rust-embedded.org/book/",
+              },
+              {
+                label: "Interrupt（組み込み開発の技術ブログ）",
+                url: "https://interrupt.nordicsemi.com/",
+              },
+            ],
             summary:
               "機器の電源が入ってから動き続ける、ファームウェアを書いてみる。限られたメモリと処理能力の中で、どう作るのかを学ぶ。",
             timing: "マイクロコントローラを動かしたら",
@@ -7186,6 +7314,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-rtos",
+            links: [
+              {
+                label: "FreeRTOS「What is An RTOS?」",
+                url: "https://www.freertos.org/Documentation/01-FreeRTOS-quick-start/01-Beginners-guide/01-RTOS-fundamentals",
+              },
+            ],
             summary:
               "決められた時間までに処理を終えることを守るリアルタイムOSを試す。複数の処理を切り替えながら動かす仕組みを確かめる。",
             timing: "ファームウェアを書いたら",
@@ -7193,6 +7327,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-baremetal",
+            links: [
+              {
+                label: "Interrupt「From Zero to main(): Bare metal C」",
+                url: "https://interrupt.nordicsemi.com/blog/zero-to-main-1/",
+              },
+              {
+                label: "Bare metal programming guide（cpq）",
+                url: "https://github.com/cpq/bare-metal-programming-guide",
+              },
+            ],
             summary:
               "OS を使わずにマイコンを直接動かすベアメタル開発を試す。起動してから自分のコードが動くまでに何が行われているかを調べる。",
             timing: "マイコンを動かしたら",
@@ -7200,6 +7344,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-gpio-pwm-adc",
+            links: [
+              {
+                label: "Arduino「Digital Pins」",
+                url: "https://docs.arduino.cc/learn/microcontrollers/digital-pins/",
+              },
+              {
+                label: "Arduino「Basics of PWM」",
+                url: "https://docs.arduino.cc/learn/microcontrollers/analog-output/",
+              },
+              {
+                label: "SparkFun「Analog to Digital Conversion」",
+                url: "https://learn.sparkfun.com/tutorials/analog-to-digital-conversion",
+              },
+            ],
             summary:
               "GPIO でピンの入出力を、PWM で明るさや速さの調整を、ADC でアナログ値の読み取りを試す。",
             timing: "マイコンを動かしたら",
@@ -7207,6 +7365,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-interrupt-timer-dma",
+            links: [
+              {
+                label:
+                  "Interrupt「A Practical guide to ARM Cortex-M Exception Handling」",
+                url: "https://interrupt.nordicsemi.com/blog/arm-cortex-m-exceptions-and-nvic/",
+              },
+              {
+                label: "STM32 MCU Wiki「Getting started with DMA」",
+                url: "https://wiki.st.com/stm32mcu/wiki/Getting_started_with_DMA",
+              },
+            ],
             summary:
               "割り込みやタイマーで処理を始め、DMA で CPU を使わずにデータを転送する仕組みを試す。処理がいつ完了するかを測る。",
             timing: "マイコンを動かしたら",
@@ -7214,6 +7383,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-freertos",
+            links: [
+              {
+                label: "FreeRTOS 公式「Beginner's guide」",
+                url: "https://www.freertos.org/Documentation/01-FreeRTOS-quick-start/01-Beginners-guide/00-Overview",
+              },
+              {
+                label: "Mastering the FreeRTOS Real Time Kernel（GitHub）",
+                url: "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book",
+              },
+            ],
             summary:
               "FreeRTOS で、複数のタスクを優先度をつけて動かしてみる。共有する資源の扱い方を確かめる。",
             timing: "RTOS を学んだら",
@@ -7221,6 +7400,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-zephyr",
+            links: [
+              {
+                label: "Zephyr 公式「Getting Started Guide」",
+                url: "https://docs.zephyrproject.org/latest/develop/getting_started/index.html",
+              },
+            ],
             summary:
               "Zephyr で、複数のボードで動くファームウェアを作ってみる。",
             timing: "RTOS を学んだら",
@@ -7228,6 +7413,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-jtag-swd",
+            links: [
+              {
+                label: "OpenOCD User's Guide",
+                url: "https://openocd.org/doc/html/index.html",
+              },
+              {
+                label:
+                  "Interrupt「A Deep Dive into ARM Cortex-M Debug Interfaces」",
+                url: "https://interrupt.nordicsemi.com/blog/a-deep-dive-into-arm-cortex-m-debug-interfaces/",
+              },
+            ],
             summary:
               "JTAG や SWD でデバッガをつなぎ、マイコンの中で止めながら値を確かめてみる。",
             timing: "マイコンを動かしたら",
@@ -7245,6 +7441,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-em-uart-i2c-spi",
+            links: [
+              {
+                label: "SparkFun「Serial Communication」",
+                url: "https://learn.sparkfun.com/tutorials/serial-communication",
+              },
+              {
+                label: "SparkFun「I2C」",
+                url: "https://learn.sparkfun.com/tutorials/i2c",
+              },
+              {
+                label: "SparkFun「Serial Peripheral Interface (SPI)」",
+                url: "https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi",
+              },
+            ],
             summary:
               "UART、I²C、SPI で、マイコンとセンサーなどの部品をつないで通信してみる。配線の数や速さの違いを比べる。",
             timing: "マイコンを動かしたら",
@@ -7252,6 +7462,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-can",
+            links: [
+              {
+                label: "CSS Electronics「CAN Bus Explained」",
+                url: "https://www.csselectronics.com/pages/can-bus-simple-intro-tutorial",
+              },
+            ],
             summary:
               "自動車や産業機器で使われる CAN の仕組みを学ぶ。複数の機器が一本の線を共有して通信する方法を調べる。",
             timing: "マイコンを動かしたら",
@@ -7259,6 +7475,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-ble-wifi",
+            links: [
+              {
+                label:
+                  "Nordic Developer Academy「Bluetooth Low Energy Fundamentals」",
+                url: "https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/",
+              },
+              {
+                label: "Bluetooth SIG「Bluetooth Technology Overview」",
+                url: "https://www.bluetooth.com/learn-about-bluetooth/tech-overview/",
+              },
+            ],
             summary:
               "Bluetooth LE や Wi-Fi で、機器同士や機器とスマートフォンを無線でつないでみる。消費電力や届く距離の違いを比べる。",
             timing: "マイコンを動かしたら",
@@ -7266,6 +7493,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-mqtt",
+            links: [
+              { label: "MQTT.org", url: "https://mqtt.org/" },
+              {
+                label: "HiveMQ「MQTT Essentials」",
+                url: "https://www.hivemq.com/mqtt/",
+              },
+            ],
             summary:
               "MQTT で、機器からサーバーへセンサーの値を送ってみる。基板上の部品間通信とは異なる層の問題であることを確かめる。",
             timing: "マイコンを動かしたら",
@@ -7283,6 +7517,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-em-fpga",
+            links: [
+              { label: "HDLBits", url: "https://hdlbits.01xz.net/" },
+              {
+                label: "Nandland – Learn FPGA, VHDL & Verilog",
+                url: "https://nandland.com/",
+              },
+            ],
             summary:
               "回路の構成を後から書き換えられる FPGA で、簡単な回路を作ってみる。ハードウェアの動きを、プログラムのような言葉で書く方法を知る。",
             timing: "デジタル回路を学んだら",
@@ -7290,6 +7531,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-hdl",
+            links: [
+              { label: "HDLBits", url: "https://hdlbits.01xz.net/" },
+              {
+                label: "ChipVerify「Verilog Tutorial」",
+                url: "https://chipverify.com/verilog/verilog-tutorial",
+              },
+            ],
             summary:
               "Verilog、SystemVerilog、VHDL などのハードウェア記述言語で、簡単な回路を書いてみる。命令を順に実行するプログラムとの違いを確かめる。",
             timing: "デジタル回路を学んだら",
@@ -7297,6 +7545,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-synthesis-timing",
+            links: [
+              {
+                label: "Verilator 公式ドキュメント",
+                url: "https://verilator.org/guide/latest/",
+              },
+              {
+                label: "Yosys 公式ドキュメント",
+                url: "https://yosyshq.readthedocs.io/projects/yosys/en/latest/",
+              },
+              {
+                label: "OpenSTA（静的タイミング解析、GitHub）",
+                url: "https://github.com/parallaxsw/OpenSTA",
+              },
+            ],
             summary:
               "書いた回路をシミュレーションで確かめ、論理合成とタイミング解析で、実際の回路が必要な時間に間に合うかを確かめる。",
             timing: "ハードウェア記述言語を書いたら",
@@ -7314,6 +7576,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-em-pcb",
+            links: [
+              {
+                label: "SparkFun「PCB Basics」",
+                url: "https://learn.sparkfun.com/tutorials/pcb-basics",
+              },
+              {
+                label: "KiCad「Getting Started in KiCad」",
+                url: "https://docs.kicad.org/9.0/ja/getting_started_in_kicad/getting_started_in_kicad.html",
+              },
+            ],
             summary:
               "ブレッドボードで組んだ回路を、プリント基板の設計に起こしてみる。部品の配置や配線の引き方で、動きやすさが変わることを知る。",
             timing: "電子回路を組んだら",
@@ -7321,18 +7593,40 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-kicad",
+            links: [
+              {
+                label: "KiCad「Getting Started in KiCad」（日本語）",
+                url: "https://docs.kicad.org/9.0/ja/getting_started_in_kicad/getting_started_in_kicad.html",
+              },
+            ],
             summary: "KiCad で、回路図を描いて基板を設計してみる。",
             timing: "電子回路を組んだら",
             title: "KiCad",
           },
           {
             id: "tm-em-easyeda",
+            links: [
+              {
+                label: "EasyEDA 公式ドキュメント",
+                url: "https://docs.easyeda.com/en/Introduction/Introduction-to-EasyEDA/index.html",
+              },
+            ],
             summary: "EasyEDA で、ブラウザから回路図と基板を設計してみる。",
             timing: "電子回路を組んだら",
             title: "EasyEDA",
           },
           {
             id: "tm-em-erc-drc",
+            links: [
+              {
+                label: "KiCad「回路図エディター」（ERC）",
+                url: "https://docs.kicad.org/9.0/ja/eeschema/eeschema.html",
+              },
+              {
+                label: "KiCad「PCB エディター」（DRC）",
+                url: "https://docs.kicad.org/9.0/ja/pcbnew/pcbnew.html",
+              },
+            ],
             summary:
               "回路図を描き、電気的なルールチェック（ERC）と設計ルールチェック（DRC）で誤りを見つけてみる。ルールを満たすことと、望ましい製品になることの違いを考える。",
             timing: "基板を設計したら",
@@ -7340,6 +7634,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-em-bom-manufacturing",
+            links: [
+              {
+                label:
+                  "JLCPCB「Bill of Materials (BOM) File for PCB Assembly」",
+                url: "https://jlcpcb.com/help/article/bill-of-materials-for-pcb-assembly",
+              },
+              {
+                label: "JLCPCB「PCB Manufacturing & Assembly Capabilities」",
+                url: "https://jlcpcb.com/capabilities/pcb-capabilities",
+              },
+            ],
             summary:
               "部品表（BOM）を作り、基板を試作・製造して、届いた基板を検査してみる。部品の入手性や再製造にかかる時間と費用を確かめる。",
             timing: "基板を設計したら",
@@ -7349,6 +7654,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-em-cad",
+        links: [
+          {
+            label: "FreeCAD 公式ドキュメント（日本語）",
+            url: "https://wiki.freecad.org/Getting_started/ja",
+          },
+          {
+            label: "Fusion 公式「学習とサポート」",
+            url: "https://help.autodesk.com/view/fusion360/JPN/",
+          },
+        ],
         summary:
           "CAD で、基板や部品を収める筐体や機構を設計してみる。基板の大きさや取り付け穴を、筐体の設計と合わせる。",
         timing: "電子回路を組んだら",
@@ -7356,6 +7671,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-em-iot",
+        links: [
+          {
+            label: "AWS IoT Core デベロッパーガイド",
+            url: "https://docs.aws.amazon.com/ja_jp/iot/latest/developerguide/what-is-aws-iot.html",
+          },
+          {
+            label: "OWASP IoT Top 10",
+            url: "https://owasp.org/www-project-internet-of-things/",
+          },
+        ],
         summary:
           "センサーの値をインターネット経由で集め、離れた場所から確かめられる仕組みを作ってみる。電池の持ちや通信の安全性も考える。",
         timing: "マイクロコントローラを動かしたら",
@@ -7363,6 +7688,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-em-control",
+        links: [
+          {
+            label: "Feedback Systems（Åström, Murray）",
+            url: "https://fbswiki.org/",
+          },
+        ],
         summary:
           "センサーで測った値をもとに、モーターなどの動きを目標に近づける制御の方法を学ぶ。設定する値によって、行き過ぎや揺れが起きることを確かめる。",
         timing: "マイクロコントローラを動かしたら",
@@ -7370,6 +7701,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-em-robotics",
+        links: [
+          {
+            label: "ROS 2 公式ドキュメント「Tutorials」",
+            url: "https://docs.ros.org/en/jazzy/Tutorials.html",
+          },
+        ],
         summary:
           "センサーとモーターを組み合わせて、周りの様子に応じて動くロボットを作ってみる。機械、電子回路、ソフトウェアのどこで問題が起きているのかを切り分ける。",
         timing: "制御工学を学んだら",
@@ -7832,6 +8169,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
     under: [
       {
         id: "tm-se-basics",
+        links: [
+          {
+            label: "IPA「情報セキュリティ」",
+            url: "https://www.ipa.go.jp/security/index.html",
+          },
+          {
+            label: "インターネットの安全・安心ハンドブック",
+            url: "https://security-portal.cyber.go.jp/guidance/handbook.html",
+          },
+        ],
         summary:
           "情報を守るとはどういうことか、守るべきものと脅威、対策の考え方を学ぶ。身近なサービスで、何が守られているのかを考えてみる。",
         timing: "いつでも",
@@ -7847,6 +8194,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-se-assets-threats",
+            links: [
+              {
+                label: "OWASP「Threat Modeling Cheat Sheet」",
+                url: "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+              },
+              {
+                label: "Threat Modeling Manifesto",
+                url: "https://www.threatmodelingmanifesto.org/",
+              },
+            ],
             summary:
               "自分のサービスで、守りたい資産、それを脅かす相手や事故、データの流れと信頼境界を図に書き出してみる。",
             timing: "セキュリティの基礎を学んだら",
@@ -7854,6 +8211,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-stride",
+            links: [
+              {
+                label:
+                  "Microsoft Learn「Threat Modeling Tool の脅威」（STRIDE）",
+                url: "https://learn.microsoft.com/ja-jp/azure/security/develop/threat-modeling-tool-threats",
+              },
+              {
+                label: "OWASP「Threat Modeling Cheat Sheet」",
+                url: "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+              },
+            ],
             summary:
               "なりすまし、改ざん、否認、情報漏洩、サービス妨害、権限昇格の六つの観点で脅威を洗い出す STRIDE を、自分のサービスに当てはめてみる。",
             timing: "セキュリティの基礎を学んだら",
@@ -7871,6 +8239,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-se-owasp-top10",
+            links: [
+              {
+                label: "OWASP Top 10:2025（日本語）",
+                url: "https://top10.owasp.org/2025/ja/",
+              },
+            ],
             summary:
               "OWASP Top 10 を読み、よく起きる脆弱性の種類と、それぞれがどの入力や境界の扱いから生まれるのかを学ぶ。",
             timing: "セキュリティの基礎を学んだら",
@@ -7895,6 +8269,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-injection",
+            links: [
+              {
+                label: "PortSwigger Web Security Academy",
+                url: "https://portswigger.net/web-security",
+              },
+              {
+                label: "OWASP Juice Shop",
+                url: "https://owasp.org/www-project-juice-shop/",
+              },
+            ],
             summary:
               "インジェクション、XSS、CSRF、SSRF が起きる仕組みを、自分の管理する環境で再現して確かめる。データが命令として解釈されていないかを考える。",
             timing: "セキュリティの基礎を学んだら",
@@ -7902,6 +8286,20 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-cookie-csp",
+            links: [
+              {
+                label: "MDN「HTTP Cookie の使用」",
+                url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Cookies",
+              },
+              {
+                label: "MDN「コンテンツセキュリティポリシー (CSP)」",
+                url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/CSP",
+              },
+              {
+                label: "OWASP「Session Management Cheat Sheet」",
+                url: "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+              },
+            ],
             summary:
               "Cookie の属性やセッションの管理、Content Security Policy で、ブラウザ側の守りを設定してみる。",
             timing: "セキュリティの基礎を学んだら",
@@ -7909,6 +8307,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-coding",
+            links: [
+              {
+                label: "IPA「安全なウェブサイトの作り方」",
+                url: "https://www.ipa.go.jp/security/vuln/websecurity/about.html",
+              },
+              {
+                label: "OWASP Cheat Sheet Series",
+                url: "https://cheatsheetseries.owasp.org/",
+              },
+            ],
             summary:
               "入力の確かめ方や、秘密の情報の扱い方など、脆弱性を作り込まないための書き方を学ぶ。自分の書いたコードを見直してみる。",
             timing: "プログラムを書けるようになったら",
@@ -7918,6 +8326,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-se-network",
+        links: [
+          {
+            label: "Wireshark User's Guide",
+            url: "https://www.wireshark.org/docs/wsug_html_chunked/",
+          },
+          {
+            label: "Cloudflare Learning Center「中間者攻撃とは？」",
+            url: "https://www.cloudflare.com/ja-jp/learning/security/threats/on-path-attack/",
+          },
+        ],
         summary:
           "通信の盗み見や、なりすまし、不正な接続を防ぐ方法を学ぶ。自分の手元の通信を観察して、何が見えているのかを確かめる。",
         timing: "ネットワークを学んだら",
@@ -7933,6 +8351,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-se-sym-pub",
+            links: [
+              { label: "Crypto 101", url: "https://www.crypto101.io/" },
+              {
+                label: "Cloudflare Learning Center「公開鍵暗号とは？」",
+                url: "https://www.cloudflare.com/ja-jp/learning/ssl/how-does-public-key-encryption-work/",
+              },
+            ],
             summary:
               "共通鍵暗号と公開鍵暗号の仕組みと、それぞれが向いている場面を学ぶ。",
             timing: "セキュリティの基礎を学んだら",
@@ -7940,6 +8365,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-hash-sig",
+            links: [
+              { label: "Crypto 101", url: "https://www.crypto101.io/" },
+              {
+                label: "Practical Cryptography for Developers",
+                url: "https://cryptobook.nakov.com/",
+              },
+            ],
             summary:
               "ハッシュ関数とデジタル署名が、それぞれ何を保証するのかを学ぶ。暗号化との違いを確かめる。",
             timing: "セキュリティの基礎を学んだら",
@@ -7947,6 +8379,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-keys-random",
+            links: [
+              {
+                label: "OWASP「Key Management Cheat Sheet」",
+                url: "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html",
+              },
+              {
+                label: "OWASP「Cryptographic Storage Cheat Sheet」",
+                url: "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+              },
+            ],
             summary:
               "鍵の生成、保管、更新、廃棄と、安全な乱数の作り方を学ぶ。暗号の強さが鍵の扱いに左右されることを確かめる。",
             timing: "セキュリティの基礎を学んだら",
@@ -7954,6 +8396,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-tls-pki",
+            links: [
+              {
+                label: "The Illustrated TLS 1.3 Connection",
+                url: "https://tls13.xargs.org/",
+              },
+              {
+                label: "Let's Encrypt「Let's Encrypt の仕組み」",
+                url: "https://letsencrypt.org/ja/how-it-works/",
+              },
+            ],
             summary:
               "TLS の通信がどう始まり、証明書と認証局（PKI）で接続先をどう確かめているのかを学ぶ。",
             timing: "セキュリティの基礎を学んだら",
@@ -7971,6 +8423,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-se-assessment",
+            links: [
+              {
+                label: "OWASP Web Security Testing Guide",
+                url: "https://owasp.org/www-project-web-security-testing-guide/",
+              },
+              {
+                label: "IPA「ウェブ健康診断仕様」（PDF）",
+                url: "https://www.ipa.go.jp/security/vuln/websecurity/ug65p900000196e2-att/000017319.pdf",
+              },
+            ],
             summary:
               "システムに脆弱性がないかを、決められた手順で調べる方法を学ぶ。許可を得たものだけを調べるという決まりも知る。",
             timing: "Webアプリケーションセキュリティを学んだら",
@@ -7978,6 +8440,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-zap-burp",
+            links: [
+              {
+                label: "ZAP 公式「Getting Started」",
+                url: "https://www.zaproxy.org/getting-started/",
+              },
+              {
+                label: "PortSwigger「Burp Suite documentation」",
+                url: "https://portswigger.net/burp/documentation",
+              },
+            ],
             summary:
               "OWASP ZAP や Burp Suite で、自分の管理する環境や明示的に許可された演習環境のアプリケーションを診断してみる。",
             timing: "脆弱性診断を学んだら",
@@ -7985,6 +8457,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-cve-cvss",
+            links: [
+              { label: "CVE 公式サイト", url: "https://www.cve.org/" },
+              {
+                label: "FIRST「CVSS v4.0 User Guide」",
+                url: "https://www.first.org/cvss/v4.0/user-guide",
+              },
+            ],
             summary:
               "公開された脆弱性の識別番号（CVE）と深刻度の指標（CVSS）を読んでみる。数値だけで優先順位が決まらない理由を考える。",
             timing: "セキュリティの基礎を学んだら",
@@ -7992,6 +8471,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-disclosure",
+            links: [
+              {
+                label: "IPA「脆弱性関連情報の届出受付」",
+                url: "https://www.ipa.go.jp/security/todokede/vuln/index.html",
+              },
+              {
+                label: "OWASP「Vulnerability Disclosure Cheat Sheet」",
+                url: "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html",
+              },
+            ],
             summary:
               "見つけた脆弱性を、安全に報告し、修正と再確認まで進める流れを学ぶ。公開されている脆弱性報告の窓口や方針を読んでみる。",
             timing: "脆弱性診断を学んだら",
@@ -8010,6 +8499,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-se-deps-lockfile",
+            links: [
+              {
+                label: "npm Docs「package-lock.json」",
+                url: "https://docs.npmjs.com/cli/configuring-npm/package-lock-json",
+              },
+              {
+                label: "GitHub「依存関係グラフ」",
+                url: "https://docs.github.com/ja/code-security/concepts/supply-chain-security/dependency-graph",
+              },
+            ],
             summary:
               "依存関係とロックファイルの役割を学ぶ。自分のプロジェクトが何にどの版で依存しているかを確かめる。",
             timing: "セキュリティの基礎を学んだら",
@@ -8017,6 +8516,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-sca-sbom",
+            links: [
+              {
+                label: "OWASP Dependency-Check",
+                url: "https://owasp.org/www-project-dependency-check/",
+              },
+              {
+                label: "CISA「Software Bill of Materials」",
+                url: "https://www.cisa.gov/sbom",
+              },
+            ],
             summary:
               "依存関係の既知の脆弱性を調べる SCA と、構成要素の一覧である SBOM を作ってみる。",
             timing: "セキュリティの基礎を学んだら",
@@ -8024,6 +8533,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-slsa",
+            links: [
+              { label: "SLSA 公式サイト", url: "https://slsa.dev/" },
+              {
+                label: "Sigstore 公式ドキュメント",
+                url: "https://docs.sigstore.dev/",
+              },
+            ],
             summary:
               "成果物の出所や生成過程を確かめる SLSA、来歴、署名の考え方を学ぶ。",
             timing: "セキュリティの基礎を学んだら",
@@ -8031,6 +8547,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-se-cicd-secrets",
+            links: [
+              {
+                label: "OWASP Top 10 CI/CD Security Risks",
+                url: "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
+              },
+              {
+                label:
+                  "GitHub「ワークフローでの認証に GITHUB_TOKEN を使用する」",
+                url: "https://docs.github.com/ja/actions/tutorials/authenticate-with-github_token",
+              },
+            ],
             summary:
               "CI/CD に与えている権限と、使っている秘密情報を洗い出し、必要な分だけに絞ってみる。",
             timing: "セキュリティの基礎を学んだら",
@@ -8040,6 +8567,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-se-forensics",
+        links: [
+          {
+            label:
+              "NIST SP 800-86「Guide to Integrating Forensic Techniques into Incident Response」",
+            url: "https://csrc.nist.gov/pubs/sp/800/86/final",
+          },
+          { label: "CyberDefenders", url: "https://cyberdefenders.org/" },
+        ],
         summary:
           "攻撃を受けた機器に残った記録から、何が起きたのかを調べる方法を学ぶ。練習用のデータで、記録をたどってみる。",
         timing: "セキュリティの基礎を学んだら",

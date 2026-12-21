@@ -511,6 +511,13 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "ctf",
+    links: [
+      { label: "CTFtime", url: "https://ctftime.org/" },
+      {
+        label: "CyLab Security Academy（picoCTF）",
+        url: "https://cylabacademy.org/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "情報セキュリティの知識を使って問題を解き、隠された文字列を見つけて得点を競う。初心者向けの大会も開かれていて、過去の問題も公開されている。",
