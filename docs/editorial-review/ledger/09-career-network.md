@@ -58,7 +58,7 @@
 - 地図上の親: `start`（はじめに）
 - 同じ親の下の文章レッスン: `expertise-intro`, `network-intro`, `collaboration-intro`, `intellect-intro`, `life-intro`
 - 下にある文章レッスン: `cr-industry`, `cr-company`, `cr-market`, `cr-choice`, `cr-presenting`, `cr-strategy`, `cr-longterm`, `cr-working`, `cr-work-society`
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES` のキー `career`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 9 段落、626 字
 
@@ -1142,7 +1142,7 @@
 - 地図上の親: `start`（はじめに）
 - 同じ親の下の文章レッスン: `expertise-intro`, `career-intro`, `collaboration-intro`, `intellect-intro`, `life-intro`
 - 下にある文章レッスン: `nw-ties`, `nw-community`, `nw-output`, `nw-credibility`, `nw-opportunity`, `nw-give-back`
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES` のキー `network`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 9 段落、576 字
 

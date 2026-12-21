@@ -43,7 +43,7 @@
 - 地図上の親: `start`（はじめに）
 - 同じ親の下の文章レッスン: `expertise-intro`, `career-intro`, `network-intro`, `collaboration-intro`, `intellect-intro`
 - 下にある文章レッスン: `lf-self`, `lf-values`, `lf-emotion`, `lf-others`, `lf-slack`, `lf-time`, `lf-play`, `lf-campus`, `lf-livelihood`, `lf-changing-choice`, `lf-protect-self`, `lf-happiness`
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES` のキー `life`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 13 段落、807 字
 

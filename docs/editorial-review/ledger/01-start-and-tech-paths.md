@@ -98,7 +98,7 @@
 - 地図上の親: `start`（はじめに）
 - 同じ親の下の文章レッスン: `career-intro`, `network-intro`, `collaboration-intro`, `intellect-intro`, `life-intro`
 - 下にある文章レッスン: `tech-purpose`, `tech-means`, `tech-explore`, `tech-ai`, `tech-common`
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES` のキー `expertise`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 8 段落、654 字
 
@@ -138,7 +138,7 @@
 - 地図上の親: `expertise-intro`（志向の見方）
 - 同じ親の下の文章レッスン: `tech-means`, `tech-explore`, `tech-ai`, `tech-common`
 - 下にある文章レッスン: `tp-product`, `tp-solve`, `tp-team`, `tp-hackathon`, `tp-contest`, `tp-oss`, `tp-research`
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-lessons.content.ts` の `DRIVER_LESSON_LINES` のキー `purpose`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 7 段落、469 字
 
@@ -176,7 +176,7 @@
 - 地図上の親: `tech-purpose`（目的駆動）
 - 同じ親の下の文章レッスン: `tp-solve`, `tp-team`, `tp-hackathon`, `tp-contest`, `tp-oss`, `tp-research`
 - 下にある文章レッスン: なし
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-purpose.content.ts` の `PURPOSE_LESSON_LINES` のキー `"tp-product"`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 10 段落、1025 字
 
@@ -220,7 +220,7 @@
 - 地図上の親: `tech-purpose`（目的駆動）
 - 同じ親の下の文章レッスン: `tp-product`, `tp-team`, `tp-hackathon`, `tp-contest`, `tp-oss`, `tp-research`
 - 下にある文章レッスン: なし
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-purpose.content.ts` の `PURPOSE_LESSON_LINES` のキー `"tp-solve"`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 7 段落、787 字
 
@@ -258,7 +258,7 @@
 - 地図上の親: `tech-purpose`（目的駆動）
 - 同じ親の下の文章レッスン: `tp-product`, `tp-solve`, `tp-hackathon`, `tp-contest`, `tp-oss`, `tp-research`
 - 下にある文章レッスン: `tp-team-waterfall-agile`, `tp-team-scrum`
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-purpose.content.ts` の `PURPOSE_LESSON_LINES` のキー `"tp-team"`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 6 段落、464 字
 
@@ -294,7 +294,7 @@
 - 地図上の親: `tp-team`（チーム開発）
 - 同じ親の下の文章レッスン: `tp-team-scrum`
 - 下にある文章レッスン: なし
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-purpose.content.ts` の `PURPOSE_LESSON_LINES` のキー `"tp-team-waterfall-agile"`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 25 段落、1856 字
 
@@ -368,7 +368,7 @@
 - 地図上の親: `tp-team`（チーム開発）
 - 同じ親の下の文章レッスン: `tp-team-waterfall-agile`
 - 下にある文章レッスン: なし
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-purpose.content.ts` の `PURPOSE_LESSON_LINES` のキー `"tp-team-scrum"`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 27 段落、2149 字
 
@@ -446,7 +446,7 @@
 - 地図上の親: `tech-purpose`（目的駆動）
 - 同じ親の下の文章レッスン: `tp-product`, `tp-solve`, `tp-team`, `tp-contest`, `tp-oss`, `tp-research`
 - 下にある文章レッスン: なし
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-purpose.content.ts` の `PURPOSE_LESSON_LINES` のキー `"tp-hackathon"`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 11 段落、1150 字
 
@@ -492,7 +492,7 @@
 - 地図上の親: `tech-purpose`（目的駆動）
 - 同じ親の下の文章レッスン: `tp-product`, `tp-solve`, `tp-team`, `tp-hackathon`, `tp-oss`, `tp-research`
 - 下にある文章レッスン: なし
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-purpose.content.ts` の `PURPOSE_LESSON_LINES` のキー `"tp-contest"`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 6 段落、455 字
 
@@ -528,7 +528,7 @@
 - 地図上の親: `tech-purpose`（目的駆動）
 - 同じ親の下の文章レッスン: `tp-product`, `tp-solve`, `tp-team`, `tp-hackathon`, `tp-contest`, `tp-research`
 - 下にある文章レッスン: なし
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-purpose.content.ts` の `PURPOSE_LESSON_LINES` のキー `"tp-oss"`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 9 段落、917 字
 
@@ -570,7 +570,7 @@
 - 地図上の親: `tech-purpose`（目的駆動）
 - 同じ親の下の文章レッスン: `tp-product`, `tp-solve`, `tp-team`, `tp-hackathon`, `tp-contest`, `tp-oss`
 - 下にある文章レッスン: なし
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-purpose.content.ts` の `PURPOSE_LESSON_LINES` のキー `"tp-research"`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 9 段落、929 字
 
@@ -612,7 +612,7 @@
 - 地図上の親: `expertise-intro`（志向の見方）
 - 同じ親の下の文章レッスン: `tech-purpose`, `tech-explore`, `tech-ai`, `tech-common`
 - 下にある文章レッスン: `tm-frontend`, `tm-uiux`, `tm-backend`, `tm-infra`, `tm-ai`, `tm-mobile`, `tm-game`, `tm-embedded`, `tm-cs`, `tm-security`, `tm-data`
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-lessons.content.ts` の `DRIVER_LESSON_LINES` のキー `means`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 15 段落、1088 字
 
@@ -666,7 +666,7 @@
 - 地図上の親: `expertise-intro`（志向の見方）
 - 同じ親の下の文章レッスン: `tech-purpose`, `tech-means`, `tech-ai`, `tech-common`
 - 下にある文章レッスン: `te-start`, `te-world`, `te-touch`, `te-works`, `te-community`, `te-beyond`, `te-interest`
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/tech-lessons.content.ts` の `DRIVER_LESSON_LINES` のキー `explore`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 9 段落、736 字
 

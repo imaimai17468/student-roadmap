@@ -57,7 +57,7 @@
 - 地図上の親: `start`（はじめに）
 - 同じ親の下の文章レッスン: `expertise-intro`, `career-intro`, `network-intro`, `intellect-intro`, `life-intro`
 - 下にある文章レッスン: `cw-understand`, `cw-express`, `cw-team`, `cw-discuss`, `cw-feedback`, `cw-lead`, `cw-trust`
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES` のキー `collaboration`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 10 段落、805 字
 
@@ -935,7 +935,7 @@
 - 地図上の親: `start`（はじめに）
 - 同じ親の下の文章レッスン: `expertise-intro`, `career-intro`, `network-intro`, `collaboration-intro`, `life-intro`
 - 下にある文章レッスン: `il-logic`, `il-inquiry`, `il-info`, `il-quant`, `il-language`, `il-humanities`, `il-science`, `il-arts`, `il-ethics`
-- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES`
+- 本文の場所: `src/features/roadmap/track-lessons.content.ts` の `TRACK_LESSON_LINES` のキー `intellect`
 - 本文に名前が出る発信者（自動抽出）: なし
 - 段落数・文字数: 11 段落、847 字
 
