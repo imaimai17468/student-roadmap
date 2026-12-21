@@ -23,6 +23,7 @@ import {
   locateLineClick,
   openScreen,
   pickLineToResume,
+  placeHeadingTo,
   placeOnScreen,
   positionAfter,
   pressStep,
@@ -31,22 +32,12 @@ import {
   sayPrevious,
   settleLine,
   showPiece,
-  startPosition,
   statusOnLessonStart,
   splitIntoPieces,
 } from "./lesson.ts";
 import type { InputKind, Motion } from "./motion.ts";
 import type { Status } from "./progress.ts";
 import type { Surface } from "./shortcuts.ts";
-
-describe(startPosition, () => {
-  it("should say only the first line when the lesson opens", () => {
-    expect(startPosition(["a", "b", "c"])).toStrictEqual({
-      said: ["a"],
-      unsaid: ["b", "c"],
-    });
-  });
-});
 
 describe(sayNext, () => {
   it("should say the following line when a line is left", () => {
@@ -197,7 +188,7 @@ describe(openScreen, () => {
   ])(
     "should show the first line in place, coming in %s, when the lesson opens with %s",
     (motion, reveal) => {
-      expect(openScreen(["a", "b"], motion)).toStrictEqual(
+      expect(openScreen(["a", "b"], motion, 1)).toStrictEqual(
         screenOf({ reveal })
       );
     }
@@ -252,14 +243,57 @@ describe("each kind of line coming in", () => {
   ])(
     "should come in %s when the lesson opens moving on %o",
     (_, line, reveal) => {
-      expect(openScreen([line, "b"], "move").reveal).toBe(reveal);
+      expect(openScreen([line, "b"], "move", 1).reveal).toBe(reveal);
     }
   );
 });
 
+describe(placeHeadingTo, () => {
+  it.each<readonly [number, LineStage, LineStep]>([
+    [2, "shown", "next"],
+    [3, "leaving", "next"],
+    [1, "leaving", "previous"],
+    [2, "entering", "previous"],
+  ])(
+    "should give line %d when the line on screen, the second, is %s after a step %s",
+    (place, stage, step) => {
+      expect(
+        placeHeadingTo(
+          screenOf({
+            position: { said: ["a", "b"], unsaid: ["c"] },
+            stage,
+            step,
+          })
+        )
+      ).toBe(place);
+    }
+  );
+});
+
+describe("a lesson opening where the reader left it", () => {
+  it("should open on the kept line with the lines before it said and the rest still to come when a place is kept", () => {
+    expect(
+      openScreen(["a", "b", "c", "d"], "instant", 3).position
+    ).toStrictEqual({
+      said: ["a", "b", "c"],
+      unsaid: ["d"],
+    });
+  });
+
+  it("should bring the kept line in as its own kind says, whole for a diagram, when the lesson opens on it moving", () => {
+    expect(openScreen(["a", DIAGRAM], "move", 2).reveal).toBe("whole");
+  });
+
+  it("should open on the last line when the kept place lies past the end", () => {
+    expect(openScreen(["a", "b"], "instant", 9).position.unsaid).toStrictEqual(
+      []
+    );
+  });
+});
+
 describe("a diagram coming in", () => {
   it("should show the first line whole when the lesson opens moving on a diagram, which has no text to type", () => {
-    expect(openScreen([DIAGRAM, "b"], "move").reveal).toBe("whole");
+    expect(openScreen([DIAGRAM, "b"], "move", 1).reveal).toBe("whole");
   });
 
   it("should bring the next line in whole when it is a diagram and switches in at once", () => {

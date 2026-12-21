@@ -47,10 +47,6 @@ export const positionAfter = (
   };
 };
 
-/** A lesson of `lines` as it opens, with its first line said. */
-export const startPosition = (lines: LessonLines): LessonPosition =>
-  positionAfter(lines, 1);
-
 /** The lesson after its next line is said. After the last line it stays as it is. */
 export const sayNext = (position: LessonPosition): LessonPosition => ({
   said: Array.appendAll(position.said, position.unsaid.slice(0, 1)),
@@ -259,20 +255,26 @@ export interface LessonScreen {
 }
 
 /**
- * A lesson of `lines` as it opens with `motion`. Its first line is already in
- * place, and types in where the lesson opened with a moving motion and the
- * line has text to type.
+ * A lesson of `lines` as it opens with `motion` on line `place`, counted
+ * from 1 and held between the first line and the last. That line is already
+ * in place, and types in where the lesson opened with a moving motion and the
+ * line has text to type, even on a line the reader reached before, who may
+ * have left it before it had typed in.
  */
 export const openScreen = (
   lines: LessonLines,
-  motion: Motion
-): LessonScreen => ({
-  motion: "instant",
-  position: startPosition(lines),
-  reveal: pickFirstReveal(Array.headNonEmpty(lines), motion),
-  stage: "shown",
-  step: "next",
-});
+  motion: Motion,
+  place: number
+): LessonScreen => {
+  const position = positionAfter(lines, place);
+  return {
+    motion: "instant",
+    position,
+    reveal: pickFirstReveal(Array.lastNonEmpty(position.said), motion),
+    stage: "shown",
+    step: "next",
+  };
+};
 
 /** How a new line starts: coming in where it moves or fades, in place where it switches at once. */
 const STAGE_OF_NEW_LINE = {
@@ -429,6 +431,19 @@ export const placeOnScreen = (position: LessonPosition): LinePlace => ({
   at: position.said.length,
   total: position.said.length + position.unsaid.length,
 });
+
+/**
+ * The line, counted from 1, the reader is on or heading to: where a line is
+ * going away, the line its step brings next, and otherwise the line on
+ * screen. A step reported this way keeps its place even where the reader
+ * leaves before the line has gone.
+ */
+export const placeHeadingTo = (screen: LessonScreen): number => {
+  if (screen.stage === "leaving") {
+    return placeOnScreen(POSITION_AFTER_STEP[screen.step](screen.position)).at;
+  }
+  return placeOnScreen(screen.position).at;
+};
 
 /** A line of a lesson with its place among the lesson's lines, counted from 1. */
 export interface NumberedLine {
