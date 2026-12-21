@@ -1117,7 +1117,7 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should open UI/UX over UIデザイン, its steps, ユーザーリサーチ・評価 and デザインシステム, with the frontend's Webアクセシビリティ also under it, when the track is listed", () => {
+  it("should open UI/UX over UIデザイン, its steps, ユーザーリサーチ・評価 and デザインシステム, with the frontend's Webアクセシビリティ also under it, and eight lessons on design judgments, when the track is listed", () => {
     expect({
       fields: below("tm-uiux").map(labelOf),
       sizes: below("tm-uiux").map((id) => below(id).length),
@@ -1131,8 +1131,16 @@ describe("the roadmap content", () => {
         "インタラクションデザイン progress",
         "ユーザーリサーチ・評価 dialog",
         "デザインシステム dialog",
+        "摩擦にも意味がある dialog",
+        "動きで変化を伝える dialog",
+        "情報に文脈を与える dialog",
+        "AIは利用者になれるか？ dialog",
+        "指標は体験ではない dialog",
+        "画面の外まで設計する dialog",
+        "主導権は誰にある？ dialog",
+        "デザインは出力ではない dialog",
       ],
-      sizes: [3, 0, 0, 3, 23, 0, 3, 3],
+      sizes: [3, 0, 0, 3, 23, 0, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0],
     });
   });
 
