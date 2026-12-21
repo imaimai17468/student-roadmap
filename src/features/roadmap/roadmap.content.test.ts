@@ -819,7 +819,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should open データエンジニアリング over SQL, データモデリング, its pipeline, platform, analytics database, processing and quality lessons and データ可視化, when the track is listed", () => {
+  it("should open データエンジニアリング over SQL, データモデリング, its pipeline, platform, analytics database, processing and quality lessons, データ可視化 and seven lessons on what data is trusted to mean, when the track is listed", () => {
     expect({
       fields: below("tm-data").map(labelOf),
       sizes: below("tm-data").map((id) => below(id).length),
@@ -833,8 +833,15 @@ describe("the roadmap content", () => {
         "バッチ・ストリーム処理 dialog",
         "データ品質・ガバナンス dialog",
         "データ可視化 progress",
+        "AIによって、データモデリングは不要になるのか？ dialog",
+        "契約を増やしても、データは信頼できるとは限らない dialog",
+        "大規模なデータと、大規模な計算は異なる dialog",
+        "処理を動かすことと、必要なデータを届けることは異なる dialog",
+        "データは、いつの事実を表しているのか？ dialog",
+        "オープンな形式で保存するだけでは、自由に利用できない dialog",
+        "指標の意味を、問い合わせのたびに作らない dialog",
       ],
-      sizes: [0, 0, 7, 6, 4, 7, 5, 0],
+      sizes: [0, 0, 7, 6, 4, 7, 5, 0, 0, 0, 0, 0, 0, 0, 0],
     });
   });
 

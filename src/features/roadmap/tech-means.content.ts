@@ -5079,6 +5079,139 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "SQL を書いたら",
         title: "データ可視化",
       },
+      {
+        id: "tm-de-modeling-with-ai",
+        lines: TECH_LESSON_LINES["tm-de-modeling-with-ai"],
+        links: [
+          {
+            label:
+              "Joe Reis, Data Modeling is Dead (Again), 2026 Edition. Part 1（2025-12-23、AIを根拠とするモデル不要論の整理）",
+            url: "https://practicaldatamodeling.substack.com/p/data-modeling-is-dead-again-2026",
+          },
+          {
+            label:
+              "Joe Reis, Data Modeling is Dead (Again), 2026 Edition. Part 2（2026-02-04、抽象化の漏れ、業務の理解、モデリングの水準、試作と本番の区別についての反論）",
+            url: "https://practicaldatamodeling.substack.com/p/data-modeling-is-dead-again-2026-df6",
+          },
+        ],
+        summary:
+          "AIがテーブルの定義やSQLを生成できるようになっても、現実をどう理解し、どんな前提を共有し、誤っていたときにどこを変えるのかという判断をデータの構造として残すことにもモデリングの価値があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "AIによって、データモデリングは不要になるのか？",
+      },
+      {
+        id: "tm-de-data-contracts",
+        lines: TECH_LESSON_LINES["tm-de-data-contracts"],
+        links: [
+          {
+            label:
+              "Chad Sanderson, Why You Can't Seem to Adopt Data Contracts, No Matter How Hard You Try（2026-07-21、本人によるコントラクト中心の見方の再考。Gableの事業に関連する立場からの発信であることにも留意）",
+            url: "https://www.gable.ai/blog/why-you-cant-seem-to-adopt-data-contracts-no-matter-how-hard-you-try",
+          },
+        ],
+        summary:
+          "データコントラクトの数を増やしても、それだけでデータを信頼できるとは限らず、守る価値のある約束を理解し、仕組みとして維持できるようにすることも設計であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "契約を増やしても、データは信頼できるとは限らない",
+      },
+      {
+        id: "tm-de-scale-of-compute",
+        lines: TECH_LESSON_LINES["tm-de-scale-of-compute"],
+        links: [
+          {
+            label: "Jordan Tigani, Big Data is Dead（2023年、問題提起の原典）",
+            url: "https://motherduck.com/blog/big-data-is-dead/",
+          },
+          {
+            label:
+              "Jordan Tigani, Bringing the Big Ducks（2026-10-28、単一ノードの計算能力とMotherDuck上の測定事例。異なる時期や条件で得た測定結果を用いており、普遍的な製品ランキングとしては扱わない）",
+            url: "https://motherduck.com/blog/bigger-ducks/",
+          },
+          {
+            label:
+              "Hannes Mühleisenら, Saving Private Hash Join（2025-09-01、メモリの限界を超えるハッシュ結合の処理に関する研究。単一ノードでの処理可能性を補足する技術資料）",
+            url: "https://www.duckdb.org/library/saving-private-hash-join-vldb/",
+          },
+        ],
+        summary:
+          "たくさんのデータを保存していることは、処理に必ずたくさんのコンピュータが要ることを意味せず、分散技術を扱えることに価値があるのと同じように、分散させずに要求を満たせる条件を見つけられることにも専門性があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "大規模なデータと、大規模な計算は異なる",
+      },
+      {
+        id: "tm-de-delivering-data",
+        lines: TECH_LESSON_LINES["tm-de-delivering-data"],
+        links: [
+          {
+            label:
+              "Simon Späti, The Dagster Almanack: From Complexity to Composability（2026-05-19、長期利用者本人の実務経験と、タスク中心からデータアセット中心への転換、パーティション、依存関係、初期の学習コストについての解説）",
+            url: "https://dagster.io/blog/the-dagster-almanack-from-complexity-to-composability",
+          },
+        ],
+        summary:
+          "処理が成功したと表示されることと、利用者が必要なデータを必要なときに使える状態にあることは異なり、何をもって正常や完了とするのかを利用者の視点から定義することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "処理を動かすことと、必要なデータを届けることは異なる",
+      },
+      {
+        id: "tm-de-bitemporal",
+        lines: TECH_LESSON_LINES["tm-de-bitemporal"],
+        links: [
+          {
+            label:
+              "James Henderson, XTDB meets kdb+（2026-10-08、開発者本人による時系列データと二時点の履歴管理・訂正の違いの解説）",
+            url: "https://www.xtdb.com/blog/xtdb-meets-kdb",
+          },
+        ],
+        summary:
+          "ある時点で実際に成り立っていたことと、その時点で私たちが知っていたことを区別する必要がある場合があり、何を後から知ることができる状態にするのかを設計することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "データは、いつの事実を表しているのか？",
+      },
+      {
+        id: "tm-de-open-formats",
+        lines: TECH_LESSON_LINES["tm-de-open-formats"],
+        links: [
+          {
+            label:
+              "Jason Reid, Ryan Blue, Daniel Weeks, Michelle Leon, Advancing Apache Iceberg on Databricks: Iceberg v3 GA, Open Sharing, and Unified Governance（2026-05-28、Iceberg開発に携わる著者らによる製品発表。製品の優位性を一般化しない）",
+            url: "https://www.databricks.com/blog/unity-catalog-and-next-era-apache-icebergtm",
+          },
+          {
+            label:
+              "Apache Iceberg, Table Spec・REST Catalog Spec（テーブルのメタデータとカタログ操作の責務の確認に用いた原仕様）",
+            url: "https://iceberg.apache.org/spec/",
+          },
+          {
+            label: "Apache Iceberg, REST Catalog Spec",
+            url: "https://iceberg.apache.org/rest-catalog-spec/",
+          },
+        ],
+        summary:
+          "オープンな形式で保存していることと、別の仕組みへ移っても同じようにデータを扱えることは必ずしも同じではなく、どの情報が標準の仕様で保たれ、どの機能が特定のサービスに委ねられているのかを把握することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "オープンな形式で保存するだけでは、自由に利用できない",
+      },
+      {
+        id: "tm-de-semantic-metrics",
+        lines: TECH_LESSON_LINES["tm-de-semantic-metrics"],
+        links: [
+          {
+            label:
+              "Pramod Sadalage, Prem Chandrasekaran, Making Your Data Ready for Agentic AI（2026-08-27、特にThe Context Layerおよびその下のMetrics as code。Martin Fowler本人の著述ではなく、上記二名による記事）",
+            url: "https://martinfowler.com/articles/making-data-ready-for-agentic-ai.html",
+          },
+          {
+            label:
+              "Dave Connors, Modernizing the Semantic Layer Spec（2026-01-21、dbtのセマンティックレイヤーの指標定義の見直しとその背景）",
+            url: "https://docs.getdbt.com/blog/modernizing-the-semantic-layer-spec",
+          },
+        ],
+        summary:
+          "自然言語の問い合わせからSQLを生成して数値を返せるだけでは、知りたかったことに答えられているとは限らず、指標の意味を問い合わせのたびに作り直さずに共有できる状態にすることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "指標の意味を、問い合わせのたびに作らない",
+      },
     ],
   },
 ];
