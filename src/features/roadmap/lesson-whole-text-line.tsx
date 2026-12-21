@@ -12,11 +12,14 @@ export interface LessonWholeTextLineProps {
  * One line of a lesson read whole: a paragraph, a sentence set apart, a
  * quotation with who it is from, an example in its box, a list, a comparison
  * of two sides, code, a question with the owner's thinking folded under it,
- * or a diagram with its description.
+ * or a diagram with its description. A step of a diagram shows what it
+ * shows, with nothing coming in, since the whole text does not move.
  */
 export const LessonWholeTextLine = ({ bubble }: LessonWholeTextLineProps) => {
   if (isStandingBubble(bubble)) {
-    return <LessonStandingBubble bubble={bubble} />;
+    return (
+      <LessonStandingBubble bubble={bubble} diagramBefore={{ kind: "none" }} />
+    );
   }
   if (bubble.kind === "example") {
     return (

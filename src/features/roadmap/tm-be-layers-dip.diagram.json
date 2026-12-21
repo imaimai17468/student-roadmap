@@ -226,6 +226,7 @@
                     "d": "M216,135.75L236,135.75",
                     "id": "diagram-tm-be-layers-dip-L_B1_B2_0",
                     "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_B1_B2_0",
                     "markerEnd": "url(#diagram-tm-be-layers-dip_flowchart-v2-pointEnd)"
                   },
                   "children": [],
@@ -238,6 +239,7 @@
                     "d": "M940,181.5L962.9289321881345,181.5Q970,181.5 970,174.42893218813452L970,148.22106781186548Q970,141.15 977.0710678118655,141.15L996,141.15",
                     "id": "diagram-tm-be-layers-dip-L_C1_C2_0",
                     "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_C1_C2_0",
                     "markerEnd": "url(#diagram-tm-be-layers-dip_flowchart-v2-pointEnd)"
                   },
                   "children": [],
@@ -250,6 +252,7 @@
                     "d": "M736,90L962.9289321881345,90Q970,90 970,97.07106781186548L970,123.27893218813452Q970,130.35 977.0710678118655,130.35L996,130.35",
                     "id": "diagram-tm-be-layers-dip-L_C3_C2_0",
                     "className": "edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_C3_C2_0",
                     "markerEnd": "url(#diagram-tm-be-layers-dip_flowchart-v2-pointEnd)"
                   },
                   "children": [],
@@ -261,7 +264,8 @@
                   "attributes": {
                     "d": "M468,122.25L508,122.25",
                     "id": "diagram-tm-be-layers-dip-L_BEFORE_AFTER_0",
-                    "className": "edge-thickness-invisible edge-pattern-solid"
+                    "className": "edge-thickness-invisible edge-pattern-solid",
+                    "data-id": "L_BEFORE_AFTER_0"
                   },
                   "children": [],
                   "kind": "element",
@@ -285,6 +289,7 @@
                     {
                       "attributes": {
                         "className": "label",
+                        "data-id": "L_C3_C2_0",
                         "transform": "translate(0, -9)"
                       },
                       "children": [

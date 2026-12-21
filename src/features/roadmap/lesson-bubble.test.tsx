@@ -31,6 +31,7 @@ describe(LessonBubble, () => {
   it("should give assistive technology the whole text and type a copy hidden from it a character at a time when the bubble is a paragraph", () => {
     const { container } = render(
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={{ kind: "paragraph", text: "一つ目" }}
         onPieceShown={noop}
         reveal="typing"
@@ -52,6 +53,7 @@ describe(LessonBubble, () => {
   it("should type a sentence set apart a character at a time, marked as a statement, when the bubble is a statement", () => {
     const { container } = render(
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={{ kind: "statement", text: "急がない" }}
         onPieceShown={noop}
         reveal="typing"
@@ -70,6 +72,7 @@ describe(LessonBubble, () => {
   it("should type a quotation in 「」 with 」 after its last character, speak it in 「」, and show who it is from whole, readable by assistive technology, when the bubble is a quote", () => {
     const { container } = render(
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={{ kind: "quote", source: "ある設計者", text: "引く" }}
         onPieceShown={noop}
         reveal="typing"
@@ -105,6 +108,7 @@ describe(LessonBubble, () => {
   it("should type an example a character at a time inside its box, under its label, when the bubble is an example", () => {
     const { container } = render(
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={{ kind: "example", text: "家計簿" }}
         onPieceShown={noop}
         reveal="typing"
@@ -122,6 +126,7 @@ describe(LessonBubble, () => {
   it("should show both sides of a comparison whole, typing nothing, when the bubble is a comparison", () => {
     const { container } = render(
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={{
           kind: "comparison",
           sides: [
@@ -146,6 +151,7 @@ describe(LessonBubble, () => {
   it("should show a question whole with its thinking folded, typing nothing, when the bubble is a question", () => {
     const { container } = render(
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={{
           answer: ["変更理由で分ける。"],
           kind: "question",
@@ -165,6 +171,7 @@ describe(LessonBubble, () => {
   it("should draw the material its name picks with its description under it, typing nothing, when the bubble is a material", () => {
     const { container } = render(
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={{
           description: "色を選んで比を見る。",
           kind: "interactive",
@@ -188,6 +195,7 @@ describe(LessonBubble, () => {
   it("should show code whole, typing nothing, when the bubble is code", () => {
     const { container } = render(
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={{
           description: "1 を出す",
           kind: "code",
@@ -208,6 +216,7 @@ describe(LessonBubble, () => {
   it("should give assistive technology the whole list and show each item on a list line of its own, in order, when the bubble is a list", () => {
     const { container } = render(
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={{ items: ["一つ目", "二つ目"], kind: "list" }}
         onPieceShown={noop}
         reveal="whole"
@@ -240,6 +249,7 @@ describe(LessonBubble, () => {
       const onPieceShown = vi.fn<(piece: TypedPiece) => void>();
       const { container } = render(
         <LessonBubble
+          diagramBefore={{ kind: "none" }}
           bubble={bubble}
           onPieceShown={onPieceShown}
           reveal="typing"
@@ -262,6 +272,7 @@ describe(LessonBubble, () => {
     return renderOnceDrawn(
       "tm-be-layers-dip",
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={diagramNamed("tm-be-layers-dip")}
         onPieceShown={noop}
         reveal="typing"
@@ -288,6 +299,7 @@ describe(LessonBubble, () => {
   it("should show the description alone when no drawing carries the diagram's name", () => {
     const { container } = render(
       <LessonBubble
+        diagramBefore={{ kind: "none" }}
         bubble={diagramNamed("no-such-diagram")}
         onPieceShown={noop}
         reveal="whole"

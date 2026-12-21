@@ -5,13 +5,15 @@ import type {
   LessonDiagram,
   RoadmapNode,
 } from "../../src/features/roadmap/graph.ts";
-import { diagramFileName } from "../../src/features/roadmap/lesson-diagram-file.ts";
+import {
+  diagramFileName,
+  diagramSvgId,
+} from "../../src/features/roadmap/lesson-diagram-file.ts";
 import { NODES } from "../../src/features/roadmap/roadmap.content.ts";
 import {
   DIAGRAM_DIRECTORY,
   collectLessonDiagrams,
   convertDiagramSvg,
-  diagramSvgId,
   findDiagramProblems,
   findOrphanDiagramFiles,
 } from "./diagram-tree.ts";
@@ -70,7 +72,7 @@ const CONVERTED = {
           tag: "path",
         },
         {
-          attributes: {},
+          attributes: { "data-id": "L:a" },
           children: [],
           kind: "element",
           style: { stroke: "none" },
@@ -118,7 +120,7 @@ const CONVERTED = {
 };
 
 describe(convertDiagramSvg, () => {
-  it("should keep the elements, text and styles React draws, record the source, and leave mermaid's stylesheet, filters, unused arrowheads and data out when an SVG is drawn", () => {
+  it("should keep the elements, text and styles React draws, keep the data-id naming each part, record the source, and leave mermaid's stylesheet, filters, unused arrowheads and other data out when an SVG is drawn", () => {
     expect(convertDiagramSvg(parseSvg(RENDERED), SOURCE)).toStrictEqual(
       CONVERTED
     );
@@ -297,6 +299,21 @@ describe(collectLessonDiagrams, () => {
       }),
     ];
     expect(collectLessonDiagrams(nodes)).toStrictEqual([DIAGRAM]);
+  });
+
+  it("should list a diagram once when lines show it a step at a time, so it is drawn once", () => {
+    const nodes = [
+      nodeOf("lesson", {
+        kind: "dialog",
+        lines: [
+          { ...DIAGRAM, shown: ["a"] },
+          { ...DIAGRAM, shown: ["a", "b"] },
+        ],
+      }),
+    ];
+    expect(collectLessonDiagrams(nodes).map(({ name }) => name)).toStrictEqual([
+      "a-to-b",
+    ]);
   });
 });
 

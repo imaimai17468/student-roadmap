@@ -27,21 +27,25 @@ export const DIAGRAM_MERMAID_CONFIG = {
   themeVariables: { fontFamily: '"M PLUS 3"', fontSize: "16px" },
 } as const;
 
-/** The SVG element id a diagram is drawn with, which prefixes the ids inside it. */
-export const diagramSvgId = (name: string): string => `diagram-${name}`;
-
 /** The lesson diagrams among `nodes`, in the order the lessons and their lines run. */
 export const collectLessonDiagrams = (
   nodes: readonly RoadmapNode[]
-): readonly LessonDiagram[] =>
-  nodes.flatMap((node) => {
-    if (node.mode.kind !== "dialog") {
-      return [];
-    }
-    return node.mode.lines
-      .map(classifyLine)
-      .filter((bubble): bubble is LessonDiagram => bubble.kind === "mermaid");
-  });
+): readonly LessonDiagram[] => [
+  ...new Map(
+    nodes
+      .flatMap((node) => {
+        if (node.mode.kind !== "dialog") {
+          return [];
+        }
+        return node.mode.lines
+          .map(classifyLine)
+          .filter(
+            (bubble): bubble is LessonDiagram => bubble.kind === "mermaid"
+          );
+      })
+      .map((diagram) => [diagram.name, diagram] as const)
+  ).values(),
+];
 
 /** The drawings among `files` that none of `diagrams` is drawn to. */
 export const findOrphanDiagramFiles = (
@@ -64,6 +68,9 @@ const hashDiagramSource = (source: string): string =>
     .digest("hex");
 
 const SOURCE_HASH = "data-source-sha256";
+
+/** The attribute mermaid names each node, subgraph and edge by, as its source does. */
+const MERMAID_ID = "data-id";
 
 /**
  * The elements a drawing may hold: the ones mermaid draws these flowcharts
@@ -88,6 +95,7 @@ const DIAGRAM_TAGS: ReadonlySet<string> = new Set([
  */
 const DIAGRAM_ATTRIBUTES: ReadonlySet<string> = new Set([
   SOURCE_HASH,
+  MERMAID_ID,
   "className",
   "d",
   "dy",
@@ -169,6 +177,7 @@ const camelCase = (name: string): string =>
 /** The SVG attributes React names otherwise than by camel-casing them. */
 const RENAMED_ATTRIBUTES: ReadonlyMap<string, string> = new Map([
   ["class", "className"],
+  [MERMAID_ID, MERMAID_ID],
 ]);
 
 /** The name React gives the SVG attribute `attribute`. */
@@ -180,11 +189,14 @@ const propNameOf = (attribute: string): string =>
 
 /**
  * Whether an attribute of mermaid's becomes a prop: not the inline style,
- * which becomes the style object, and not one of the `data-` attributes
- * mermaid keeps for its own scripts.
+ * which becomes the style object, and of the `data-` attributes mermaid
+ * keeps for its own scripts only `data-id`, which names the node, the
+ * subgraph or the edge an element draws, so a lesson can show a diagram a
+ * step at a time.
  */
 const becomesProp = (attribute: string): boolean =>
-  attribute !== "style" && !attribute.startsWith("data-");
+  attribute === MERMAID_ID ||
+  (attribute !== "style" && !attribute.startsWith("data-"));
 
 const attributesOf = (element: Element): Readonly<Record<string, string>> =>
   Object.fromEntries(

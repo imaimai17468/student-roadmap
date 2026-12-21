@@ -542,10 +542,20 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should name each diagram in the lessons once when the diagrams are listed, so each draws from its own file", () => {
-    const names = DIAGRAM_PLACES.map(({ name }) => name);
+  it("should draw each diagram name from one source when the diagrams are listed, so the steps of a diagram share its file and no two diagrams do", () => {
+    const diagrams = NODES.flatMap((node) => {
+      if (node.mode.kind !== "dialog") {
+        return [];
+      }
+      return node.mode.lines
+        .map(classifyLine)
+        .filter((bubble) => bubble.kind === "mermaid");
+    });
+    const sources = Map.groupBy(diagrams, (diagram) => diagram.name);
     expect(
-      names.filter((name, index) => names.indexOf(name) !== index)
+      [...sources].filter(
+        ([, named]) => new Set(named.map(({ source }) => source)).size > 1
+      )
     ).toStrictEqual([]);
   });
 
