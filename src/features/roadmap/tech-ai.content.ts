@@ -10,7 +10,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
     id: "ai-stance",
     lines: AI_LESSON_LINES["ai-stance"],
     summary:
-      "AIの活用とは、自分の外側にある知能を自分の目的のために扱うことであり、AIを使うことも使わないことも、それ自体を目的にしなくてよいことを、案内役と話しながら知る。",
+      "AIの活用とは、自分の外側にある知能を自分の目的のために扱うことであり、自分自身の専門性によって外部の能力を扱える範囲も広がることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "AIとの向き合い方",
   },
@@ -26,7 +26,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-cloud",
         lines: AI_LESSON_LINES["ai-cloud"],
         summary:
-          "クラウドモデルを利用すると、自分では保有することが難しい計算資源を必要なときに利用できる代わりに、その一部の決定権を提供者に委ねることになり、モデルもまた目的に応じて選択できる技術の一つであることを、案内役と話しながら知る。",
+          "クラウドモデルを利用することは、自分では保有することが難しい計算資源や運用基盤を得る代わりに、その一部の決定権を提供者に委ねるという技術的な選択であることを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "クラウドモデル",
         under: [
@@ -335,7 +335,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
     id: "ai-agents",
     lines: AI_LESSON_LINES["ai-agents"],
     summary:
-      "AIに質問をすることと仕事を任せることの違いと、モデルの能力だけでなく、その能力を発揮できる道具や環境を整えることにも価値があることを、案内役と話しながら知る。",
+      "AIに質問して回答を得ることと、調査、実行、観測、試行錯誤を含む一連の仕事を委ねることの違いを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "エージェント・開発環境",
     under: [
@@ -644,7 +644,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-environment-over-prompt",
         lines: AI_LESSON_LINES["ai-environment-over-prompt"],
         summary:
-          "設計思想が文章に存在することと、コードや開発環境の構造に存在することには大きな違いがあり、プロンプトによって解決する問題と環境によって解決する問題を区別する必要があることを、案内役と話しながら知る。",
+          "AIが同じ失敗を繰り返すとき、指示を追加する前に、失敗の原因や観測できる情報を確認し、必要に応じて開発環境そのものを改善することを、案内役と話しながら知る。",
         timing: "コーディングエージェントを使ったら",
         title: "プロンプトよりも環境を整える",
       },
@@ -1285,7 +1285,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-human-bottleneck",
         lines: AI_LESSON_LINES["ai-human-bottleneck"],
         summary:
-          "人間が行っていた判断の一部を継続的に利用できる仕組みへ変換することと、人間の関与ではなく、人間が判断する必要のないことまで人間の判断に支えられていることが問題であることを、案内役と話しながら知る。",
+          "人間が判断するために必要な情報を集める仕事と、判断そのものを分離し、人間が何に時間や注意力を使うのかを設計できることに価値があると、案内役と話しながら知る。",
         timing: "コーディングエージェントに慣れたら",
         title: "人間をボトルネックにしない",
       },
@@ -1588,7 +1588,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
     id: "ai-learning",
     lines: AI_LESSON_LINES["ai-learning"],
     summary:
-      "AIを利用することの是非ではなく、自分がその活動を通じて何を得ようとしているのかが重要であることと、AIはこれまで学べなかったものを学び、持てなかった興味を持つための道具でもあることを、案内役と話しながら知る。",
+      "AIによって学習の最初の障壁が低くなり、理解してから作ることに加えて、作ってから興味を持ち、理解を深めていく学び方も選びやすくなることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "AIを用いた学習",
     under: [
@@ -1662,7 +1662,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
     id: "ai-making",
     lines: AI_LESSON_LINES["ai-making"],
     summary:
-      "ものを作る費用が下がることで実装以外の判断が大きな意味を持つ場面が増える一方、技術を知っていることで新しい目的が生まれることもあり、ものづくりの目的まで技術の進歩によって決められる必要はないことを、案内役と話しながら知る。",
+      "技術を知ることによって新しい目的が生まれることや、ものづくりの過程には生産性や市場の評価だけでは測れない価値があることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "AI時代のものづくり",
     under: [
