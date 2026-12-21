@@ -57,6 +57,16 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-reasoning-methods",
+        links: [
+          {
+            label: "岩波文庫『方法序説』（デカルト）",
+            url: "https://www.iwanami.co.jp/book/b246680.html",
+          },
+          {
+            label: "岩波文庫『ノヴム・オルガヌム』（ベーコン）",
+            url: "https://www.iwanami.co.jp/book/b246699.html",
+          },
+        ],
         summary:
           "一般的な決まりから個別の結論を導く演繹、いくつかの例から決まりを見いだす帰納、起きたことを最もよく説明する仮説を考えるアブダクションのような推論の方法を、入門書や解説で知る。身近な主張を一つ選び、どの方法で結論が出されているのかを考えてみる。",
         timing: "いつでも",
@@ -97,6 +107,16 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-question-obvious",
+        links: [
+          {
+            label: "岩波文庫『生物から見た世界』（ユクスキュル, クリサート）",
+            url: "https://www.iwanami.co.jp/book/b247066.html",
+          },
+          {
+            label: "岩波文庫『方法序説』（デカルト）",
+            url: "https://www.iwanami.co.jp/book/b246680.html",
+          },
+        ],
         summary:
           "毎日の習慣や、学校やアルバイト先の決まりのように、理由を考えずに従っていることを一つ選び、なぜそうなっているのかを考えてみる。理由を調べると、もとの目的がなくなっても続いている決まりが見つかることがある。",
         timing: "いつでも",
@@ -151,6 +171,17 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
     under: [
       {
         id: "il-check-source",
+        links: [
+          {
+            label: "世界の奇書をゆっくり解説 第2回「台湾誌」（三崎律日）",
+            url: "https://www.youtube.com/watch?v=V2f2f84Pbe4",
+          },
+          {
+            label:
+              "世界の奇書をゆっくり解説 第13回「シオン賢者の議定書」（三崎律日）",
+            url: "https://www.youtube.com/watch?v=T5dywBXX7rc",
+          },
+        ],
         summary:
           "記事やSNSの投稿を読んだら、誰が発信しているのか、いつの情報なのか、元になった資料が示されているのかを確かめ、元の資料を探して読んでみる。紹介のされ方と元の内容が違うことに気づくことがある。",
         timing: "ニュースや記事を読むとき",
@@ -196,6 +227,12 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-read-statistics",
+        links: [
+          {
+            label: "なるほど統計学園（総務省統計局）",
+            url: "https://www.stat.go.jp/naruhodo/",
+          },
+        ],
         summary:
           "国や自治体が公開している統計や、ニュースで紹介される調査結果を一つ選び、誰を対象に、どのように集めたデータなのかを確かめる。平均だけでなく、ばらつきやグラフの軸の取り方を見ると、受ける印象が変わることがある。",
         timing: "グラフや表を見るとき",
@@ -295,6 +332,25 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
     under: [
       {
         id: "il-philosophy-thought",
+        links: [
+          {
+            label: "岩波文庫『ソクラテスの弁明・クリトン』（プラトン）",
+            url: "https://www.iwanami.co.jp/book/b10211827.html",
+          },
+          {
+            label: "岩波文庫『物の本質について』（ルクレーティウス）",
+            url: "https://www.iwanami.co.jp/book/b246663.html",
+          },
+          {
+            label:
+              "世界の奇書をゆっくり解説 番外編2「物の本質について」（三崎律日）",
+            url: "https://www.youtube.com/watch?v=leGbcfY0h3w",
+          },
+          {
+            label: "Stanford Encyclopedia of Philosophy",
+            url: "https://plato.stanford.edu/",
+          },
+        ],
         summary:
           "「知るとはどういうことか」「正しい行いとは何か」のような、当たり前に思えることを根本から問い直す学問に、入門書や講義で触れる。気になった問いを一つ選び、自分ならどう答えるかを考えてみる。",
         timing: "いつでも",
@@ -302,6 +358,20 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-touch-history",
+        links: [
+          {
+            label: "岩波文庫『ヘロドトス 歴史』（上）",
+            url: "https://www.iwanami.co.jp/book/b270782.html",
+          },
+          {
+            label: "歴史を面白く学ぶコテンラジオ（YouTube）",
+            url: "https://www.youtube.com/@cotenradio",
+          },
+          {
+            label: "世界の奇書をゆっくり解説（三崎律日、再生リスト）",
+            url: "https://www.youtube.com/playlist?list=PLLHhXXBWokoK0xEMhsMvsq46dqAxKaKsq",
+          },
+        ],
         summary:
           "入門書や講義、博物館の展示を通して、過去の出来事とその背景に触れる。今ある社会の仕組みや技術が、どのような経緯で生まれたのかを考えてみる。",
         timing: "いつでも",
@@ -309,6 +379,17 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-economics-management",
+        links: [
+          {
+            label: "岩波文庫『国富論』（一）（アダム・スミス）",
+            url: "https://www.iwanami.co.jp/book/b248528.html",
+          },
+          {
+            label:
+              "岩波文庫『プロテスタンティズムの倫理と資本主義の精神』（ヴェーバー）",
+            url: "https://www.iwanami.co.jp/book/b248662.html",
+          },
+        ],
         summary:
           "人や企業が限られたお金や時間をどう使うのかを考える経済学と、組織をどう運営するのかを考える経営学に、入門書や講義で触れる。身近な商品の値段や、よく行く店の営業時間や品ぞろえが、どのように決まっているのかを考えてみる。",
         timing: "いつでも",
@@ -316,6 +397,21 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-law-politics-society",
+        links: [
+          {
+            label: "岩波文庫『社会契約論』（ルソー）",
+            url: "https://www.iwanami.co.jp/book/b246725.html",
+          },
+          {
+            label: "岩波文庫『自由論』（J. S. ミル）",
+            url: "https://www.iwanami.co.jp/book/b498667.html",
+          },
+          {
+            label: "岩波文庫『君主論』（マキアヴェッリ）",
+            url: "https://www.iwanami.co.jp/book/b248711.html",
+          },
+          { label: "e-Gov 法令検索", url: "https://laws.e-gov.go.jp/" },
+        ],
         summary:
           "法律や選挙、社会保障のような社会の制度が、どのような考え方で作られているのかに、入門書や講義、ニュースで触れる。著作権や奨学金の制度のような、自分に関わる決まりを一つ選び、誰がどのように決めたのかを調べてみる。",
         timing: "いつでも",
@@ -323,6 +419,16 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-psychology-sociology",
+        links: [
+          {
+            label: "岩波文庫『精神分析入門講義』（上）（フロイト）",
+            url: "https://www.iwanami.co.jp/book/b633359.html",
+          },
+          {
+            label: "岩波文庫『社会学的方法の規準』（デュルケム）",
+            url: "https://www.iwanami.co.jp/book/b248679.html",
+          },
+        ],
         summary:
           "人がどのように感じ、考え、行動するのかを調べる心理学と、集団の中で人がどのように関わり合うのかを考える社会学に、入門書や講義で触れる。自分や周りの人の行動を、学んだ考え方に当てはめてみる。",
         timing: "いつでも",
@@ -347,6 +453,20 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
     under: [
       {
         id: "il-touch-physics",
+        links: [
+          {
+            label: "予備校のノリで学ぶ「大学の数学・物理」（YouTube）",
+            url: "https://www.youtube.com/@Yobinori",
+          },
+          {
+            label: "岩波文庫『新科学対話』（上）（ガリレオ・ガリレイ）",
+            url: "https://www.iwanami.co.jp/book/b246998.html",
+          },
+          {
+            label: "岩波文庫『光学』（ニュートン）",
+            url: "https://www.iwanami.co.jp/book/b246994.html",
+          },
+        ],
         summary:
           "物の運動や力、電気、光、熱のような現象の決まりを扱う学問に、入門書や講義で触れる。身の回りの道具が、どんな物理の決まりを使って動いているのかを考えてみる。",
         timing: "いつでも",
@@ -354,6 +474,20 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-chemistry-biology",
+        links: [
+          {
+            label: "岩波文庫『ロウソクの科学』（ファラデー）",
+            url: "https://www.iwanami.co.jp/book/b247004.html",
+          },
+          {
+            label: "岩波文庫『種の起原』（上）（ダーウィン）",
+            url: "https://www.iwanami.co.jp/book/b247010.html",
+          },
+          {
+            label: "岩波文庫『生物から見た世界』（ユクスキュル, クリサート）",
+            url: "https://www.iwanami.co.jp/book/b247066.html",
+          },
+        ],
         summary:
           "物質がどのように変化するのかを扱う化学と、生き物の体の仕組みや進化を扱う生物学に、入門書や講義で触れる。料理や洗濯、自分の体のような身近なところで起きていることを、学んだ見方で考えてみる。",
         timing: "いつでも",
@@ -361,6 +495,21 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-earth-space",
+        links: [
+          {
+            label: "岩波文庫『星界の報告』（ガリレオ・ガリレイ）",
+            url: "https://www.iwanami.co.jp/book/b247000.html",
+          },
+          {
+            label: "国立天文台「天文情報」",
+            url: "https://www.nao.ac.jp/astro/",
+          },
+          { label: "ファン!ファン!JAXA!", url: "https://fanfun.jaxa.jp/" },
+          {
+            label: "気象庁「地震発生のしくみ」",
+            url: "https://www.jma.go.jp/jma/kishou/know/jishin/jishin/about_eq.html",
+          },
+        ],
         summary:
           "地震や火山、天気のような地球で起きる現象や、星や銀河、宇宙の成り立ちを扱う学問に、入門書や講義、科学館で触れる。住んでいる地域の地形や、夜空に見える星について調べてみる。",
         timing: "いつでも",
@@ -368,6 +517,21 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-hypothesis-testing",
+        links: [
+          {
+            label: "岩波文庫『実験医学序説』（クロード・ベルナール）",
+            url: "https://www.iwanami.co.jp/book/b247018.html",
+          },
+          {
+            label: "岩波文庫『科学と仮説』（ポアンカレ）",
+            url: "https://www.iwanami.co.jp/book/b595686.html",
+          },
+          {
+            label:
+              "世界の奇書をゆっくり解説 番外編4「産褥熱の病理」（三崎律日）",
+            url: "https://www.youtube.com/watch?v=NotUb6He9wY",
+          },
+        ],
         summary:
           "仮説を立て、実験や観察で確かめ、結果をもとに仮説を直すという科学の進め方を、入門書や講義で知る。一つの科学的な発見を選び、それがどのように確かめられたのかを調べてみる。",
         timing: "いつでも",
@@ -375,6 +539,25 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "il-science-history",
+        links: [
+          {
+            label: "世界の奇書をゆっくり解説（三崎律日、再生リスト）",
+            url: "https://www.youtube.com/playlist?list=PLLHhXXBWokoK0xEMhsMvsq46dqAxKaKsq",
+          },
+          {
+            label:
+              "世界の奇書をゆっくり解説 番外編「天体の回転について」（三崎律日）",
+            url: "https://www.youtube.com/watch?v=MVMCN1ZAaqA",
+          },
+          {
+            label: "世界の奇書をゆっくり解説 第12回「農業生物学」（三崎律日）",
+            url: "https://www.youtube.com/watch?v=W0tAqoPmPHE",
+          },
+          {
+            label: "岩波文庫『星界の報告』（ガリレオ・ガリレイ）",
+            url: "https://www.iwanami.co.jp/book/b247000.html",
+          },
+        ],
         summary:
           "かつて正しいとされていた説が新しい観察や実験で改められた例や、今も答えが分かっていない問題を、本や科学ニュースで調べる。調べるうちに、科学の知識が確かめ直されながら変わってきたことに気づくことがある。",
         timing: "いつでも",
@@ -437,6 +620,16 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
     under: [
       {
         id: "il-ethical-views",
+        links: [
+          {
+            label: "岩波文庫『道徳形而上学の基礎づけ』（カント）",
+            url: "https://www.iwanami.co.jp/book/b643147.html",
+          },
+          {
+            label: "岩波文庫『功利主義』（J. S. ミル）",
+            url: "https://www.iwanami.co.jp/book/b577709.html",
+          },
+        ],
         summary:
           "行いの結果を重く見る考え方や、守るべき義務を重く見る考え方のような、倫理学の代表的な考え方に入門書や講義で触れる。身近な問題に、それぞれの考え方を当てはめてみる。",
         timing: "いつでも",
