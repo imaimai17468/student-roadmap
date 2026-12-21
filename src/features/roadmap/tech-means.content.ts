@@ -8660,6 +8660,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-de-etl",
+            links: [
+              {
+                label: "Google Cloud「ETL とは」",
+                url: "https://cloud.google.com/learn/what-is-etl?hl=ja",
+              },
+              {
+                label: "AWS「ETL と ELT の違い」",
+                url: "https://aws.amazon.com/jp/compare/the-difference-between-etl-and-elt/",
+              },
+            ],
             summary:
               "データを加工してから保存する ETL と、保存してから加工する ELT の違いを学ぶ。それぞれが向いている場面を比べる。",
             timing: "データパイプラインを作ったら",
@@ -8667,6 +8677,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-cdc",
+            links: [
+              {
+                label: "Debezium 公式「Tutorial」",
+                url: "https://debezium.io/documentation/reference/stable/kc-tutorial.html",
+              },
+            ],
             summary:
               "データベースの変更を順に取り出して別のシステムへ届ける CDC を、Debezium で試してみる。",
             timing: "データパイプラインを作ったら",
@@ -8674,6 +8690,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-airbyte",
+            links: [
+              {
+                label: "Airbyte 公式ドキュメント「Getting Started」",
+                url: "https://docs.airbyte.com/platform/using-airbyte/getting-started/oss-quickstart",
+              },
+            ],
             summary:
               "Airbyte で、外部のサービスやデータベースからデータを取り込んでみる。",
             timing: "SQL を書いたら",
@@ -8681,6 +8703,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-dbt",
+            links: [
+              {
+                label: "dbt 公式「Quickstart for dbt Core」",
+                url: "https://docs.getdbt.com/guides/manual-install",
+              },
+              {
+                label: "dbt 公式「Add data tests to your DAG」",
+                url: "https://docs.getdbt.com/docs/build/data-tests",
+              },
+            ],
             summary:
               "dbt で、データウェアハウスの中の変換を SQL で書き、テストやドキュメントと一緒に管理してみる。",
             timing: "SQL を書いたら",
@@ -8688,6 +8720,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-airflow",
+            links: [
+              {
+                label: "Apache Airflow 公式「Tutorials」",
+                url: "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html",
+              },
+            ],
             summary:
               "Airflow で、処理の順序と依存関係をワークフローとして定義し、定期的に動かしてみる。",
             timing: "データパイプラインを作ったら",
@@ -8695,6 +8733,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-dagster",
+            links: [
+              {
+                label: "Dagster 公式「Quickstart」",
+                url: "https://dagster.io/docs/getting-started/quickstart",
+              },
+              {
+                label: "Dagster 公式「Assets」",
+                url: "https://dagster.io/docs/guides/build/assets",
+              },
+            ],
             summary:
               "Dagster で、作られるデータを中心にパイプラインを定義してみる。Airflow と考え方を比べる。",
             timing: "データパイプラインを作ったら",
@@ -8702,6 +8750,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-idempotency",
+            links: [
+              {
+                label: "Functional Data Engineering（Maxime Beauchemin）",
+                url: "https://maximebeauchemin.medium.com/functional-data-engineering-a-modern-paradigm-for-batch-data-processing-2327ec32c42a",
+              },
+              {
+                label: "Apache Airflow「Backfill」",
+                url: "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html",
+              },
+            ],
             summary:
               "処理が途中で失敗したときにどこから再実行するか、過去のデータを計算し直すバックフィル、何度実行しても結果が変わらない冪等性を学ぶ。",
             timing: "データパイプラインを作ったら",
@@ -8719,6 +8777,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-de-warehouse",
+            links: [
+              {
+                label: "BigQuery「サンドボックスを使用して BigQuery を試す」",
+                url: "https://docs.cloud.google.com/bigquery/docs/sandbox?hl=ja",
+              },
+              {
+                label: "AWS「データウェアハウスとは」",
+                url: "https://aws.amazon.com/jp/what-is/data-warehouse/",
+              },
+            ],
             summary:
               "分析のために、さまざまなデータを一か所に整えて集めるデータウェアハウスを使ってみる。大量のデータを速く集計できる仕組みを知る。",
             timing: "SQL を書いたら",
@@ -8726,6 +8794,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-lake",
+            links: [
+              {
+                label: "AWS「データレイクとは」",
+                url: "https://aws.amazon.com/jp/what-is/data-lake/",
+              },
+              {
+                label:
+                  "AWS「データウェアハウス、データレイク、データマートの違い」",
+                url: "https://aws.amazon.com/jp/compare/the-difference-between-a-data-warehouse-data-lake-and-data-mart/",
+              },
+            ],
             summary:
               "形式の違うデータを、元の形のまま大量にためておくデータレイクの仕組みを学ぶ。データウェアハウスとの使い分けを考える。",
             timing: "データウェアハウスを使ったら",
@@ -8733,6 +8812,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-lakehouse",
+            links: [
+              {
+                label: "Lakehouse: A New Generation of Open Platforms（論文）",
+                url: "https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf",
+              },
+            ],
             summary:
               "データレイクの上で、データウェアハウスのようにテーブルとして扱えるレイクハウスの仕組みを学ぶ。",
             timing: "データレイクを学んだら",
@@ -8740,6 +8825,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-parquet",
+            links: [
+              {
+                label: "Apache Parquet 公式ドキュメント",
+                url: "https://parquet.apache.org/docs/",
+              },
+              {
+                label: "DuckDB「Reading and Writing Parquet Files」",
+                url: "https://duckdb.org/docs/stable/data/parquet/overview",
+              },
+            ],
             summary:
               "列指向のファイル形式 Parquet でデータを保存し、CSV と大きさや読み取りの速さを比べる。",
             timing: "SQL を書いたら",
@@ -8747,6 +8842,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-iceberg",
+            links: [
+              {
+                label: "Apache Iceberg 公式「Quickstart」",
+                url: "https://iceberg.apache.org/spark-quickstart/",
+              },
+              {
+                label: "Apache Iceberg「Evolution」",
+                url: "https://iceberg.apache.org/docs/latest/evolution/",
+              },
+            ],
             summary:
               "Apache Iceberg で、ファイルの集まりをテーブルとして扱い、スキーマの変更や過去の時点の読み取りを試す。",
             timing: "データレイクを学んだら",
@@ -8754,6 +8859,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-delta",
+            links: [
+              {
+                label: "Delta Lake 公式「Quickstart」",
+                url: "https://docs.delta.io/quick-start/",
+              },
+            ],
             summary:
               "Delta Lake で、データレイクのファイルに対してトランザクションや更新を扱ってみる。Iceberg と比べる。",
             timing: "データレイクを学んだら",
@@ -8772,6 +8883,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-de-batch",
+            links: [
+              {
+                label: "Apache Spark「Quick Start」",
+                url: "https://spark.apache.org/docs/latest/quick-start.html",
+              },
+              {
+                label: "Functional Data Engineering（Maxime Beauchemin）",
+                url: "https://maximebeauchemin.medium.com/functional-data-engineering-a-modern-paradigm-for-batch-data-processing-2327ec32c42a",
+              },
+            ],
             summary:
               "蓄積したデータをまとめて処理するバッチ処理を作ってみる。処理する範囲と実行の頻度を決める。",
             timing: "データパイプラインを作ったら",
@@ -8779,6 +8900,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-stream",
+            links: [
+              {
+                label: "Streaming 101（Tyler Akidau）",
+                url: "https://www.oreilly.com/radar/the-world-beyond-batch-streaming-101/",
+              },
+              {
+                label: "Apache Flink「Learn Flink」",
+                url: "https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/overview/",
+              },
+            ],
             summary:
               "次々に届くデータを、届いた順にその場で処理する仕組みを学ぶ。まとめて処理する方法と、結果が出るまでの時間を比べる。",
             timing: "データパイプラインを作ったら",
@@ -8786,6 +8917,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-distributed",
+            links: [
+              {
+                label:
+                  "MapReduce: Simplified Data Processing on Large Clusters（論文）",
+                url: "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/",
+              },
+              {
+                label: "Apache Spark「RDD Programming Guide」",
+                url: "https://spark.apache.org/docs/latest/rdd-programming-guide.html",
+              },
+            ],
             summary:
               "一台では扱いきれない量のデータを、複数のコンピュータで分けて処理する方法を学ぶ。分け方によって速さが変わることを確かめる。",
             timing: "データパイプラインを作ったら",
@@ -8793,6 +8935,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-spark",
+            links: [
+              {
+                label: "Apache Spark「Quick Start」",
+                url: "https://spark.apache.org/docs/latest/quick-start.html",
+              },
+              {
+                label: "Apache Spark「Spark SQL Guide」",
+                url: "https://spark.apache.org/docs/latest/sql-programming-guide.html",
+              },
+            ],
             summary:
               "Apache Spark で、大量のデータを複数のコンピュータに分けて処理してみる。",
             timing: "データパイプラインを作ったら",
@@ -8800,6 +8952,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-flink",
+            links: [
+              {
+                label: "Apache Flink「First steps」",
+                url: "https://nightlies.apache.org/flink/flink-docs-stable/docs/getting-started/local_installation/",
+              },
+              {
+                label: "Apache Flink「Learn Flink」",
+                url: "https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/overview/",
+              },
+            ],
             summary:
               "Apache Flink で、届き続けるイベントを処理してみる。Spark との役割の違いを比べる。",
             timing: "データパイプラインを作ったら",
@@ -8807,6 +8969,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-kafka",
+            links: [
+              {
+                label: "Apache Kafka「Quickstart」",
+                url: "https://kafka.apache.org/quickstart/",
+              },
+            ],
             summary:
               "Apache Kafka で、イベントを記録し、複数の処理が読み出せるようにしてみる。処理基盤である Spark や Flink との役割の違いを確かめる。",
             timing: "データパイプラインを作ったら",
@@ -8814,6 +8982,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-event-time",
+            links: [
+              {
+                label: "Streaming 102（Tyler Akidau）",
+                url: "https://www.oreilly.com/radar/the-world-beyond-batch-streaming-102/",
+              },
+              {
+                label: "Apache Flink「Timely Stream Processing」",
+                url: "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
+              },
+            ],
             summary:
               "イベントが起きた時刻と届いた時刻の違い、遅れて届くデータや重複して届くデータの扱い方を学ぶ。",
             timing: "ストリーム処理を学んだら",
@@ -8831,6 +9009,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-de-governance",
+            links: [
+              {
+                label: "個人情報保護委員会「法令・ガイドライン等」",
+                url: "https://www.ppc.go.jp/personalinfo/legal/",
+              },
+              {
+                label: "Google Cloud「データ ガバナンスとは」",
+                url: "https://cloud.google.com/learn/what-is-data-governance?hl=ja",
+              },
+            ],
             summary:
               "データの意味、持ち主、使ってよい範囲を決めて管理する方法を学ぶ。個人に関するデータを扱うときの決まりも知る。",
             timing: "データを扱う仕組みを作ったら",
@@ -8838,6 +9026,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-data-tests",
+            links: [
+              {
+                label: "dbt 公式「Add data tests to your DAG」",
+                url: "https://docs.getdbt.com/docs/build/data-tests",
+              },
+              {
+                label: "Great Expectations 公式ドキュメント",
+                url: "https://docs.greatexpectations.io/docs/home/",
+              },
+            ],
             summary:
               "データの欠けや重複、範囲外の値を検査するテストを書き、パイプラインに組み込んでみる。",
             timing: "データパイプラインを作ったら",
@@ -8845,6 +9043,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-contracts",
+            links: [
+              {
+                label: "dbt 公式「Model contracts」",
+                url: "https://docs.getdbt.com/docs/mesh/govern/model-contracts",
+              },
+              {
+                label: "Open Data Contract Standard",
+                url: "https://bitol-io.github.io/open-data-contract-standard/latest/",
+              },
+            ],
             summary:
               "データを作る側と使う側で、スキーマや意味を取り決めるデータコントラクトを学ぶ。変更が利用者に与える影響を考える。",
             timing: "データパイプラインを作ったら",
@@ -8852,6 +9060,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-catalog-lineage",
+            links: [
+              {
+                label: "OpenLineage 公式ドキュメント",
+                url: "https://openlineage.io/docs/",
+              },
+              {
+                label: "DataHub 公式ドキュメント",
+                url: "https://docs.datahub.com/docs/",
+              },
+            ],
             summary:
               "データの所在や意味を探せるデータカタログと、データの出所と変換の過程をたどるリネージを学ぶ。",
             timing: "データパイプラインを作ったら",
@@ -8859,6 +9077,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
           {
             id: "tm-de-access-retention",
+            links: [
+              {
+                label:
+                  "個人情報保護委員会「個人情報保護法ガイドライン（通則編）」",
+                url: "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+              },
+              {
+                label: "BigQuery「列レベルのアクセス制御」",
+                url: "https://docs.cloud.google.com/bigquery/docs/column-level-security-intro?hl=ja",
+              },
+            ],
             summary:
               "誰がどのデータを使えるかの権限と、個人情報などを保存しておく期間を決めてみる。使わないことを決めることも含めて考える。",
             timing: "データパイプラインを作ったら",
@@ -8868,6 +9097,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tm-de-viz",
+        links: [
+          {
+            label:
+              "Data Visualization: A practical introduction（Kieran Healy）",
+            url: "https://socviz.co/",
+          },
+          {
+            label: "Fundamentals of Data Visualization（Claus O. Wilke）",
+            url: "https://clauswilke.com/dataviz/",
+          },
+        ],
         summary:
           "集計した結果を、グラフやダッシュボードにして見せてみる。同じデータでも、見せ方で受け取られ方が変わることを確かめる。",
         timing: "SQL を書いたら",
