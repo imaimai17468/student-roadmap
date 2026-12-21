@@ -3063,6 +3063,140 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
         ],
       },
+      {
+        id: "tm-ai-training-design",
+        lines: TECH_LESSON_LINES["tm-ai-training-design"],
+        links: [
+          {
+            label:
+              "Allen Institute for AI（Olmo開発チーム）, Olmo 3: Charting a path through the model flow to lead open-source AI（2025-11-20）",
+            url: "https://allenai.org/blog/olmo3",
+          },
+        ],
+        summary:
+          "データの量だけではモデルが何を学ぶ機会を得たのかは分からず、データの選び方や与え方もモデルの性質を形作ることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "データを集めることと、学習を設計することは異なる",
+      },
+      {
+        id: "tm-ai-what-changed",
+        lines: TECH_LESSON_LINES["tm-ai-what-changed"],
+        links: [
+          {
+            label: "Andrej Karpathy, 2025 LLM Year in Review（2025-12-19）",
+            url: "https://karpathy.bearblog.dev/year-in-review-2025/",
+          },
+          {
+            label:
+              "Nathan Lambert, Reinforcement learning with random rewards actually works with Qwen 2.5（2025-05-27、本人が研究に参加した事例とその解釈）",
+            url: "https://www.interconnects.ai/p/reinforcement-learning-with-random",
+          },
+        ],
+        summary:
+          "学習後に解けるようになった問題を見て、新しい解き方を獲得したのか、既にあった解き方を多く使うようになったのかなど、何が変わったのかを区別して調べることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "学習によって、何が変わったのか？",
+      },
+      {
+        id: "tm-ai-abstain",
+        lines: TECH_LESSON_LINES["tm-ai-abstain"],
+        links: [
+          {
+            label:
+              "Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang, Why Language Models Hallucinate（2025-09-04）",
+            url: "https://arxiv.org/abs/2509.04664",
+          },
+          {
+            label:
+              "OpenAI（論文著者らによる解説）, Why language models hallucinate（2025-09-05）",
+            url: "https://openai.com/index/why-language-models-hallucinate/",
+          },
+        ],
+        summary:
+          "どんな質問にも答えるAIと分からないと伝えられるAIのどちらが望ましいかは用途で変わり、必要な情報がないことを扱えることもモデルの能力であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "答えないことにも能力が必要である",
+      },
+      {
+        id: "tm-ai-predict-vs-change",
+        lines: TECH_LESSON_LINES["tm-ai-predict-vs-change"],
+        links: [
+          {
+            label:
+              "Susan Athey, Niall Keleher, Jann Spiess, Machine Learning Who to Nudge: Causal vs Predictive Targeting in a Field Experiment on Student Financial Aid Renewal（Journal of Econometrics、2025年。著者による公開プレプリントは2023年）",
+            url: "https://www.gsb.stanford.edu/faculty-research/publications/machine-learning-who-nudge-causal-vs-predictive-targeting-field",
+          },
+          {
+            label:
+              "公開プレプリント（Machine Learning Who to Nudge: Causal vs Predictive Targeting in a Field Experiment on Student Financial Aid Renewal）",
+            url: "https://arxiv.org/abs/2310.08672",
+          },
+          {
+            label:
+              "Lydia T. Liu et al., Bridging Prediction and Intervention Problems in Social Systems（2025-07-07初版、研究者らによるワーキングペーパー）",
+            url: "https://arxiv.org/abs/2507.05216",
+          },
+        ],
+        summary:
+          "結果を正確に予測することと、働きかけによって結果を変えることは異なり、予測したいのか選びたいのか結果を変えたいのかを区別することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "予測することと、結果を変えることは異なる",
+      },
+      {
+        id: "tm-ai-skill-acquisition",
+        lines: TECH_LESSON_LINES["tm-ai-skill-acquisition"],
+        links: [
+          {
+            label:
+              "Greg Kamradt, ARC-AGI-2: A New Challenge for Frontier AI Reasoning Systems（2025-05-20）",
+            url: "https://arcprize.org/blog/arc-agi-2-technical-report",
+          },
+          {
+            label:
+              "ARC Prize Foundation, ARC-AGI-3: A New Challenge for Frontier Agentic Intelligence（2026-04-22。Cholletによる知能の評価の問題意識を引き継ぐ技術報告）",
+            url: "https://arcprize.org/media/ARC_AGI_3_Technical_Report.pdf",
+          },
+        ],
+        summary:
+          "ある問題を解ける能力と、新しく出会った問題の解き方を獲得する能力を分けて、AIの進化を捉えることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "問題を解けることと、解き方を獲得できることは異なる",
+      },
+      {
+        id: "tm-ai-compute-cost",
+        lines: TECH_LESSON_LINES["tm-ai-compute-cost"],
+        links: [
+          {
+            label:
+              "Tri Daoら, FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling（2026年、開発者による技術解説）",
+            url: "https://tridao.me/blog/2026/flash4/",
+          },
+        ],
+        summary:
+          "GPUの演算性能だけでは計算の速さや費用は決まらず、計算を現実の時間と資源で成立させる技術も機械学習を支えてきたことを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "計算量だけでは、計算の費用は分からない",
+      },
+      {
+        id: "tm-ai-research",
+        lines: TECH_LESSON_LINES["tm-ai-research"],
+        links: [
+          {
+            label:
+              "Andrej Karpathy, autoresearch（2026年、実験設計のREADMEと公開コード）",
+            url: "https://github.com/karpathy/autoresearch",
+          },
+          {
+            label:
+              "Nathan Lambert, Lossy self-improvement（2026-03-22、研究自動化と継続的なモデル改善についての本人の見解）",
+            url: "https://www.interconnects.ai/p/lossy-self-improvement",
+          },
+        ],
+        summary:
+          "多くの実験を回せることと新しい知識を得られることは必ずしも同じではなく、実験を回せる力によってどんな問いを扱えるようになったかという視点も研究では大切になることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "実験を回すことと、研究を進めることは異なる",
+      },
     ],
   },
   {

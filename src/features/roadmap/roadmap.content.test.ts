@@ -831,7 +831,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should open AI・機械学習 over its fields, with 機械学習, 深層学習, モデルの評価, 推論の最適化 and MLOps as lessons over their steps, when the track is listed", () => {
+  it("should open AI・機械学習 over its fields, with 機械学習, 深層学習, モデルの評価, 推論の最適化 and MLOps as lessons over their steps and seven lessons on how models learn and are studied, when the track is listed", () => {
     expect({
       fields: below("tm-ai").map(labelOf),
       sizes: below("tm-ai").map((id) => below(id).length),
@@ -849,8 +849,15 @@ describe("the roadmap content", () => {
         "推論の最適化 dialog",
         "AIの安全性・倫理 progress",
         "MLOps dialog",
+        "データを集めることと、学習を設計することは異なる dialog",
+        "学習によって、何が変わったのか？ dialog",
+        "答えないことにも能力が必要である dialog",
+        "予測することと、結果を変えることは異なる dialog",
+        "問題を解けることと、解き方を獲得できることは異なる dialog",
+        "計算量だけでは、計算の費用は分からない dialog",
+        "実験を回すことと、研究を進めることは異なる dialog",
       ],
-      sizes: [4, 0, 0, 9, 7, 4, 6, 12, 8, 8, 0, 7],
+      sizes: [4, 0, 0, 9, 7, 4, 6, 12, 8, 8, 0, 7, 0, 0, 0, 0, 0, 0, 0],
     });
   });
 
