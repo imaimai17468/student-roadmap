@@ -4489,6 +4489,146 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         timing: "制御工学を学んだら",
         title: "ロボティクス",
       },
+      {
+        id: "tm-em-design-automation",
+        lines: TECH_LESSON_LINES["tm-em-design-automation"],
+        links: [
+          {
+            label:
+              "atopile開発チーム, atopile can now lay out your board（2026-10-13、エージェントによるPCB編集、検証規則、未対応の物理的評価、コードから生成される設計ビュー。公開時点の機能と将来計画を区別する）",
+            url: "https://atopile.io/blog/atopile-0-16-15",
+          },
+          {
+            label:
+              "Cody Stetzel, PCB Applications and Constraint Literacy: Why Automated PCB Layout Has to Learn Physics First（2026-04-28、QuilterのBen、Fayaz、Danら開発者の考え、物理評価を組み込んだ探索、配置・配線の制約の相互作用。自社技術を紹介する発信であることに留意）",
+            url: "https://www.quilter.ai/blog/pcb-applications-automated",
+          },
+        ],
+        summary:
+          "人間が配線を一本ずつ引けることだけが基板設計の専門性ではなく、より多くの設計を試せるようになったとき、何を実現するためにどんな制約を設け、どの証拠で設計の妥当性を判断するのかという関係を理解することにハードウェア設計を学ぶ意味があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "配線を自動化することと、設計を自動化することは異なる",
+      },
+      {
+        id: "tm-em-datasheet",
+        lines: TECH_LESSON_LINES["tm-em-datasheet"],
+        links: [
+          {
+            label:
+              "Eben Upton, RP2350 A4, RP2354, and a new Hacking Challenge（2025-07-29、発売時のA2ステッピング、GPIOのErratum 9、A4での修正、残る既知の問題）",
+            url: "https://www.raspberrypi.com/news/rp2350-a4-rp2354-and-a-new-hacking-challenge/",
+          },
+          {
+            label:
+              "Raspberry Pi, PCN 28 – A4 stepping（2025-06-01発行、2025-07-29改訂、製造変更の公式通知。改訂版の識別、Errata、SDKと移行条件）",
+            url: "https://pip-assets.raspberrypi.com/categories/1263-pcn/documents/RP-008771-CC-2-RP235x%20A4%20stepping%20PCN.pdf",
+          },
+        ],
+        summary:
+          "データシートに書かれた値を知ることと、手元の部品がどんな条件でどう動くのかを知ることは同じではなく、仕様がどの条件で成り立ち、どこに例外があり、実物とどう対応しているのかを理解することを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "データシートと、手元にある部品は同じではない",
+      },
+      {
+        id: "tm-em-measurement",
+        lines: TECH_LESSON_LINES["tm-em-measurement"],
+        links: [
+          {
+            label:
+              "Eric Bogatin, Signal and Power Integrity Tutorial: How PDN Design Affects Board-level Noise（2026-04-23、プローブによる測定への影響、基板上とチップ内部の電源ノイズの違い、周波数に応じたPDNの振る舞い）",
+            url: "https://www.teledynelecroy.com/oscilloscope/blog/how-pdn-design-affects-board-level-noise/",
+          },
+        ],
+        summary:
+          "測定器に数値や波形が表示されたことと、知りたい現象を正しく観察できたことは同じではなく、数字を得る能力とその数字が何を表しているのかを理解する能力は別であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "測定値は、測りたかったものの値とは限らない",
+      },
+      {
+        id: "tm-em-timing",
+        lines: TECH_LESSON_LINES["tm-em-timing"],
+        links: [
+          {
+            label:
+              "Andrei Gorine, Engineering Real-Time: Lessons Learned While Chasing Determinism, Part 2（2025-11-25、リアルタイムDBのスケジューリング、時間予算、実行中の検証点、ロールバックに必要な時間、実環境での計測。DB固有の方法をすべての組み込み機器に推奨するものではない）",
+            url: "https://embeddedcomputing.com/technology/software-and-os/engineering-real-time-lessons-learned-while-chasing-determinism-part-2",
+          },
+        ],
+        summary:
+          "機器の利用目的によっては、平均してどれだけ速く動くかよりも、必要な処理を定められた時間内に実行できるかの方が重要になり、出力される値だけでなく、その値が得られる時刻も機能の一部になることがあると、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "速く動くことと、必要な時刻に動くことは異なる",
+      },
+      {
+        id: "tm-em-battery-life",
+        lines: TECH_LESSON_LINES["tm-em-battery-life"],
+        links: [
+          {
+            label:
+              "Joel Kauppo, Introducing the nRF54L15 Tag: Tiny, dual-antenna prototyping platform（2026-06-16、特にBattery lifeの章。広告間隔・データ量・送信電力、平均電流とピーク電流、CPUの処理負荷。記事の試算は特定の電池・通信条件に依存する）",
+            url: "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/introducing-the-nrf54l15-tag-tiny-dual-antenna-prototyping-platform?pifragment-875=1",
+          },
+        ],
+        summary:
+          "部品単体の消費電力が小さいことと、実際の機器が電池で長く安定して動くことは異なり、利用者に必要なことを実現しながら、使える電力をいつ、何のために割り当てるのかを決めることが低消費電力の設計であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "電池の寿命は、平均消費電力だけでは決まらない",
+      },
+      {
+        id: "tm-em-hardware-in-loop",
+        lines: TECH_LESSON_LINES["tm-em-hardware-in-loop"],
+        links: [
+          {
+            label:
+              "Christian Walter, QEMU to Hardware: Our Testing Approach（2026-04-16、Canopyの実機・QEMUによるCI、プラットフォームに依存する問題と依存しない問題の分離、実機の自動検証）",
+            url: "https://canopybmc.org/blog/qemu-to-hardware-testing-approach/",
+          },
+          {
+            label:
+              "Antmicro開発チーム, Improved simulation-based testing of Google's ChromiumOS FPMCU with Renode support for the RISC-V Andes D25F core and the related Egis ET171 SoC（2026-05-05、ChromeOSのファームウェアCI、CPUと周辺機器のモデル化、検証対象の拡張）",
+            url: "https://antmicro.com/blog/2026/05/andes-d25f-based-egis-et171-in-renode",
+          },
+        ],
+        summary:
+          "実機を必要とする開発でも、あらゆる変更を実機でしか検証できないわけではなく、実機への依存が必要な場所と必要でない場所を見極めることも組み込みの開発環境を設計する能力であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "実機でしか分からないことと、実機でなくても分かること",
+      },
+      {
+        id: "tm-em-safe-updates",
+        lines: TECH_LESSON_LINES["tm-em-safe-updates"],
+        links: [
+          {
+            label:
+              "Konstantin Kondrashov, Recovery Bootloader（2026-07-27、アプリケーションとブートローダーのOTA更新の違い、復旧用イメージ、更新結果の確認、アンチロールバック。対象チップのROMによる対応が必要であり、全機器に同じ方法が利用できるとはしない）",
+            url: "https://developer.espressif.com/blog/2026/07/esp-idf-bootloader-recovery/",
+          },
+        ],
+        summary:
+          "OTAで更新できる仕組みを作ることと、更新に失敗しても利用者が機器を使い続けられるようにすることは別であり、失敗を避けることに加えて、失敗が起きても利用者が著しい不利益を受けない構造を作ることが、機器を届けた後まで含めた設計であることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "更新できることと、更新に失敗しても使えることは異なる",
+      },
+      {
+        id: "tm-em-manufacturing",
+        lines: TECH_LESSON_LINES["tm-em-manufacturing"],
+        links: [
+          {
+            label:
+              "Nirav Patel, One Key Module Developer Program Recap（2026-09-10、Frameworkの創業者本人による商品化中止の説明。材料・組み立て費用・歩留まり、開発者による実際の試作、部品の壊れやすさと寸法制約の衝突）",
+            url: "https://frame.work/blog/one-key-module-developer-program-recap",
+          },
+          {
+            label:
+              "Richard Hammerl, EVT vs. DVT vs. PVT: How to Validate Consumer Electronics Before Production（2026-12-04、技術・製品・製造工程で検証する内容の違い、設計リビジョンと検証結果の対応）",
+            url: "https://www.autodesk.com/products/fusion-360/blog/learn-what-to-test-during-evt-dvt-and-pvt-which-results-to-document-and-how-connected-design-workflows-support-the-move-into-production/",
+          },
+        ],
+        summary:
+          "一台の試作品を動かすことと、同じ機器を多くの人に届けることは異なる問題であり、作ったものを使う人、製造する人、検査する人、修理する人にとってどんな構造が成り立つのかを想像することにも価値があることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "一台作れることと、同じものを作り続けられることは異なる",
+      },
     ],
   },
   {
