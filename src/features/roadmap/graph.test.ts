@@ -311,6 +311,61 @@ describe(layoutGraph, () => {
     );
   });
 
+  describe("a node hangs its items on an arch", () => {
+    const beside = ["b", "c"];
+    const onArch = ["d", "e", "f", "g"];
+    const archNodes: readonly RoadmapNode[] = [
+      node("hub", "start", 0),
+      node("a", "network", 1),
+      comb("b", 2),
+      { ...node("arch", "network", 2), branches: "arch" },
+      comb("c", 2),
+      ...[...onArch, "h", "i"].map((id) => node(id, "network", 3)),
+      node("z", "expertise", 1),
+    ];
+    const archEdges = [
+      ...["b", "arch", "c"].map((id) => lead("a", id)),
+      ...onArch.map((id) => lead("arch", id)),
+      lead("b", "h"),
+      lead("c", "i"),
+    ];
+    const layout = layoutGraph(archNodes, archEdges, tracks, categories);
+    const boxOf = (id: string): Point =>
+      layout.nodes.find((box) => box.node.id === id) ?? {
+        x: Number.NaN,
+        y: Number.NaN,
+      };
+
+    it("should stand every item on the arch further out than the branches beside it, when the map is laid out", () => {
+      expect(Math.max(...onArch.map((id) => boxOf(id).y))).toBeLessThan(
+        Math.min(...[...beside, "h", "i"].map((id) => boxOf(id).y))
+      );
+    });
+
+    it("should centre the arch over the branches beside it, when the map is laid out", () => {
+      expect(Math.round(boxOf("arch").x) + 0).toBe(0);
+    });
+
+    it("should part the branches beside the arch to either side of the line that leads to it, when the map is laid out", () => {
+      expect(beside.map((id) => Math.sign(boxOf(id).x))).toStrictEqual([-1, 1]);
+    });
+
+    it("should leave no two boxes overlapping and run no line across a box it does not join, when the map is laid out", () => {
+      expect({
+        crossed: layout.edges.flatMap((edge) =>
+          layout.nodes
+            .filter(
+              (box) =>
+                ![edge.sourceId, ...edge.targetIds].includes(box.node.id) &&
+                crossesBox(edge.from, edge.to, box)
+            )
+            .map((box) => `${edge.id} ${box.node.id}`)
+        ),
+        overlapping: overlappingPairs(layout.nodes),
+      }).toStrictEqual({ crossed: [], overlapping: [] });
+    });
+  });
+
   it("should split a node's angle among its branches in proportion to the branches each leads on to when they branch unevenly", () => {
     const angles = layoutGraph(
       [
@@ -382,16 +437,28 @@ describe(layoutGraph, () => {
     ]);
   });
 
-  it("should draw every branch and bus straight and start every trunk at its box's centre when the real roadmap is laid out", () => {
+  it("should draw every branch and bus straight but an arch's bus, and start every trunk at its box's centre when the real roadmap is laid out", () => {
     const layout = REAL_LAYOUT;
     const centreOf = new Map(
       layout.nodes.map(({ key, x, y }) => [key, { x, y }])
     );
     const trunkEnding = "->trunk";
+    const archIds = new Set(
+      NODES.flatMap((item) => {
+        if (item.branches !== "arch") {
+          return [];
+        }
+        return [item.id];
+      })
+    );
 
     expect({
       bent: layout.edges
-        .filter((edge) => edge.part === "branch" || edge.id.includes("->bus-"))
+        .filter(
+          (edge) =>
+            edge.part === "branch" ||
+            (edge.id.includes("->bus-") && !archIds.has(edge.sourceId))
+        )
         .filter(
           (edge) =>
             Math.min(

@@ -28,8 +28,9 @@ export interface PackLink {
 }
 
 /**
- * A straight line along one of the screen's axes inside a block, such as a
- * comb's trunk or a bus, and the ids of the items it joins.
+ * A straight line inside a block, such as a comb's trunk or a bus, and the
+ * ids of the items it joins. Other blocks' boxes keep out of the whole
+ * rectangle a slanted one spans.
  */
 export interface PackRun {
   readonly from: Point;
@@ -104,10 +105,13 @@ const replacedAt = (
  * boxes inside its range and at least `style.inner` from the hub, no box
  * closer to another block's box than `style.box` allows, no run or link it
  * carries crossing a box it does not join, and no box of its own across
- * another block's run or a link between other blocks. A block moves only where that
- * brings its furthest box in by more than a row, so a block that already sits
- * close keeps its place, and a block that is not clear where it stands stays
- * there. The largest blocks move first. Returns how far each block moved, in
+ * another block's run or a link between other blocks. A block that is clear
+ * where it stands moves only where that brings its furthest box in by more
+ * than a row, so one that already sits close keeps its place. One that is not
+ * clear there takes, of the clear spots the search finds with its root no
+ * further from the hub, the one whose furthest box lies nearest, even where
+ * that box ends up further out than before, and stays where the search finds
+ * none. The largest blocks move first. Returns how far each block moved, in
  * the order `blocks` lists them.
  */
 export const pullsOf = (
@@ -125,7 +129,8 @@ export const pullsOf = (
       (box) => !joins.includes(box.id) && crossesBox(from, to, box, style.node)
     );
   // Each run as the rectangle a box's centre must stay outside of to keep
-  // clear of it: the run grown by half a box each way.
+  // clear of it: the one spanning the run's two ends, grown by half a box
+  // each way.
   const bodies = blocks.map((block) => ({
     block,
     reaches: block.runs.map((run) => ({
@@ -294,12 +299,16 @@ export const pullsOf = (
             turn
           )
       );
-    if (!isClear(index, body, now, offsets)) {
-      return now;
-    }
+    /** What a spot has to bring the furthest box nearer than: where it is by a row, or anything where the block is not clear there. */
+    const boundNow = (): number => {
+      if (isClear(index, body, now, offsets)) {
+        return furthestOf(block, now) - style.box.height;
+      }
+      return Number.POSITIVE_INFINITY;
+    };
     return Array.reduce(
       style.search.turns,
-      { by: now, furthest: furthestOf(block, now) - style.box.height },
+      { by: now, furthest: boundNow() },
       (best, turn) =>
         Option.match(spotAt(turn, best.furthest), {
           onNone: () => best,

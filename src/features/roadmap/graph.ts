@@ -10,6 +10,7 @@ import {
   ARC_SAMPLES,
   CATEGORY_GAP,
   CATEGORY_LABEL,
+  COMB_ARCH,
   COMB_GROUP_GAP,
   COMB_UPRIGHT,
   LABEL_HALF_WIDTH,
@@ -19,6 +20,7 @@ import {
   SECTOR_RADII,
   SEPARATION_BOX,
   SEPARATION_HALF,
+  SEPARATION_REACH,
   SEPARATION_ROUNDS,
   SMALLEST_SCREEN,
 } from "./map.tuning.ts";
@@ -262,12 +264,16 @@ export type MarkedKind = Exclude<NodeMode["kind"], "dialog">;
 /**
  * How a node lays out the items it leads to: on the next ring out, sharing
  * its angle around the hub, or hung on a comb just outside its own box, one
- * item a side in each row or, on a wide comb, two.
+ * item a side in each row or, on a wide comb, two. An arch hangs them on one
+ * row bent around the hub, over the branches beside it. The line to an arch
+ * runs up the middle of the angle it shares with them, so two of them have to
+ * part there, and its node must hang on no comb.
  */
-type Branches = "ring" | "comb" | "wide-comb";
+type Branches = "ring" | "comb" | "wide-comb" | "arch";
 
 /** How the rows of a comb stand, for each kind of branches that hangs one. */
 const COMB_ROWS = {
+  arch: Option.some({ ...COMB_ARCH, branchesFrom: "arch" }),
   comb: Option.some({ branchesFrom: "trunk", perSide: 1 }),
   ring: Option.none(),
   "wide-comb": Option.some({ branchesFrom: "bus", perSide: 2 }),
@@ -276,6 +282,9 @@ const COMB_ROWS = {
 const combRowsOf = ({
   branches = "ring",
 }: RoadmapNode): Option.Option<CombRows> => COMB_ROWS[branches];
+
+/** Whether `node` hangs its items on an arch over the branches beside it. */
+const isArch = (node: RoadmapNode): boolean => node.branches === "arch";
 
 /** A page outside the app that the owner recommends reading for an item. */
 export interface ItemLink {
@@ -637,11 +646,23 @@ const treeOf = (
     rows: CombRows,
     centre: Point,
     facing: number
-  ): Comb =>
-    combOf(
+  ): Comb => {
+    /** The boxes on the comb of `item` at any depth, seen from its box's centre. */
+    const boxesUnder = (item: RoadmapNode): readonly Point[] =>
+      Option.toArray(combRowsOf(item)).flatMap((own) =>
+        Array.zip(
+          successorsOf(item),
+          combFor(item, own, CENTRE, facing).places
+        ).flatMap(([next, { at }]) => [
+          at,
+          ...boxesUnder(next).map((box) => shift(box, at)),
+        ])
+      );
+    return combOf(
       centre,
       facing,
       successorsOf(node).map((next): CombItem => ({
+        boxesUnder: () => boxesUnder(next),
         ownReach: combRowsOf(next).pipe(
           Option.flatMap((own) =>
             Option.liftPredicate(
@@ -658,12 +679,26 @@ const treeOf = (
         upright: COMB_UPRIGHT,
       }
     );
+  };
   const weightOf = (node: RoadmapNode): number =>
     Array.match(successorsOf(node), {
       onEmpty: () => 1,
       onNonEmpty: (next) =>
         Option.match(combRowsOf(node), {
-          onNone: () => sumOf(next.map(weightOf)),
+          onNone: () =>
+            // An arch stands over the branches beside it, so the two share one room.
+            Math.max(
+              ...[true, false].map((isArched) =>
+                sumOf(
+                  next.flatMap((branch) => {
+                    if (isArch(branch) !== isArched) {
+                      return [];
+                    }
+                    return [weightOf(branch)];
+                  })
+                )
+              )
+            ),
           onSome: (rows) => {
             const { left, right } = combFor(node, rows, CENTRE, TOP).reach;
             return (left + right) / SEPARATION_BOX.width;
@@ -675,19 +710,20 @@ const treeOf = (
 
 /**
  * Places the boxes of nodes from the centre outward, in the order of their
- * tiers, keyed by the node's id for its first box and by
- * `${id}@${parent box key}` for each further one. A node whose predecessors
- * hang their branches on combs, in its track or, where an `either` edge
- * joins them, in another, gets a box on the comb of every box of every
- * such predecessor, facing away from the hub, so an item listed under several
- * parents appears under each of them. Any other node gets one box: it takes
- * its track's span where nothing before it in the track leads to it, else
- * the angle its predecessors' boxes cover together. Nodes that share those
- * predecessors split that angle in the order `nodes` lists them, each in
- * proportion to the room its branches take across, counted in boxes, and
- * sit in the middle of their share on their tier's ring, or a ring's step
- * past the furthest of their predecessors where that lies further out, and
- * further out still where the box would not fit inside its share there.
+ * tiers, keyed by the node's id for its first box and by `${id}@${parent box
+ * key}` for each further one. A node whose predecessors hang their branches
+ * on combs, in its track or, where an `either` edge joins them, in another,
+ * gets a box on the comb of every box of every such predecessor, facing away
+ * from the hub, so an item listed under several parents appears under each of
+ * them. Any other node gets one box: it takes its track's span where nothing
+ * before it in the track leads to it, else the angle its predecessors' boxes
+ * cover together. Nodes that share those predecessors split that angle,
+ * arches among themselves and the others among themselves, so an arch stands
+ * over the others, in the order `nodes` lists them, each in proportion to the
+ * room its branches take across, counted in boxes, and sit in the middle of
+ * their share on their tier's ring, or a ring's step past the furthest of
+ * their predecessors where that lies further out, and further out still where
+ * the box would not fit inside its share there.
  */
 const placesOf = (
   nodes: readonly RoadmapNode[],
@@ -804,6 +840,7 @@ const placesOf = (
       const siblings = nodes.filter(
         (other) =>
           other.track === node.track &&
+          isArch(other) === isArch(node) &&
           isSameSet(ids(predecessorsOf(other)), ids(parentNodes))
       );
       const weights = siblings.map(weightOf);
@@ -869,7 +906,8 @@ interface Block {
 /**
  * Groups the boxes into blocks and moves each block out until it lies inside
  * its root's angle. Siblings split their predecessors' angle without overlap,
- * so their blocks, moved, do not overlap either.
+ * so their blocks, moved, do not overlap either, but an arch shares that angle
+ * with the siblings beside it, and its block can still overlap theirs.
  */
 const blocksOf = (places: ReadonlyMap<string, NodePlace>): readonly Block[] =>
   Object.values(
@@ -888,6 +926,46 @@ const blocksOf = (places: ReadonlyMap<string, NodePlace>): readonly Block[] =>
       members.map(({ place }) => place.at)
     ),
   }));
+
+/**
+ * How far each block moves out from the hub before the packing. A block whose
+ * root `isOver` picks stands over the other blocks of its track, so it starts
+ * past the furthest of their boxes as they stand before any such move, clear
+ * of every block `isOver` does not pick.
+ */
+const pushesOf = (
+  blocks: readonly Block[],
+  isOver: (id: string) => boolean
+): readonly Point[] =>
+  blocks.map((block) => {
+    const root = Array.headNonEmpty(block.members).place;
+    if (!isOver(root.id)) {
+      return block.push;
+    }
+    const unit = pointAt(1, root.facing);
+    const furthest = Math.max(
+      0,
+      ...blocks.flatMap((other) =>
+        other.members.flatMap(({ place }) => {
+          if (other === block || place.track !== root.track) {
+            return [];
+          }
+          const at = shift(place.at, other.push);
+          return [Math.hypot(at.x, at.y)];
+        })
+      )
+    );
+    const nearest = Math.min(
+      ...block.members.map(({ place }) => {
+        const at = shift(place.at, block.push);
+        return at.x * unit.x + at.y * unit.y;
+      })
+    );
+    return shift(
+      block.push,
+      pointAt(Math.max(0, furthest + SEPARATION_REACH - nearest), root.facing)
+    );
+  });
 
 /**
  * Moves every box of each block by that block's offset in `offsets`, with
@@ -1263,6 +1341,8 @@ const joinsOf = ({
  * a link between the blocks of its ends, and a branch nothing, since it runs
  * from its comb's trunk or bus, which the packing keeps clear of other
  * blocks' boxes as a run, to its own box across the gap kept round that box.
+ * The longer branch of an item lifted off an arch lies inside the rectangle
+ * its slanted bus spans together with the room round its own box.
  */
 const LINKS_OF = {
   branch: (): readonly PackLink[] => [],
@@ -1280,8 +1360,9 @@ const LINKS_OF = {
 /**
  * Lays the roadmap out as a radial map, with a sector behind each category's
  * tracks. Each comb's block, moved out until it lies inside its root's
- * angle, then moves back towards the hub as far as its category's sector and
- * the other blocks leave room. An edge naming a node `nodes` does not hold is
+ * angle, and an arch's on past the other blocks of its track, then moves back
+ * towards the hub as far as its category's sector and the other blocks leave
+ * room. An edge naming a node `nodes` does not hold is
  * left out rather than drawn to nowhere. An item listed under several parents
  * gets a box under each, and each parent's line leads to the box under it.
  */
@@ -1308,7 +1389,9 @@ export const layoutGraph = (
     )
   );
   const blocks = blocksOf(placesOf(nodes, tree, spans));
-  const pushes = blocks.map((block) => block.push);
+  const pushes = pushesOf(blocks, (id) =>
+    nodes.some((node) => node.id === id && isArch(node))
+  );
   const pushed = shiftedPlaces(blocks, pushes);
   const runsBy = Array.groupBy(
     trunksOf(pushed).map((trunk): PackRun & { readonly block: number } => ({
@@ -1321,19 +1404,19 @@ export const layoutGraph = (
   );
   const categorySpans = categorySpansOf(spans);
   const pulls = pullsOf(
-    blocks.map((block, index): PackBlock => {
+    Array.zip(blocks, pushes).map(([block, push], index): PackBlock => {
       const root = Array.headNonEmpty(block.members).place;
       return {
         boxes: block.members.map(({ place }) => ({
           id: place.id,
-          ...shift(place.at, block.push),
+          ...shift(place.at, push),
         })),
         least: Math.hypot(root.at.x, root.at.y),
         range: Option.flatMap(
           Option.fromNullishOr(tracks.find((track) => track.id === root.track)),
           (track) => Option.fromNullishOr(categorySpans.get(track.category))
         ),
-        root: shift(root.at, block.push),
+        root: shift(root.at, push),
         runs: Option.getOrElse(
           Record.get(runsBy, String(index)),
           (): readonly PackRun[] => []

@@ -52,6 +52,9 @@ const rounded = (moves: readonly Point[]) =>
 /** The move of the last block, to a hundredth. */
 const lastMove = (moves: readonly Point[]) => rounded(moves).at(-1);
 
+/** The move of the first block, to a hundredth. */
+const firstMove = (moves: readonly Point[]) => rounded(moves).at(0);
+
 const turning = (turns: readonly number[]): PackStyle => ({
   ...style,
   search: { ...style.search, turns },
@@ -142,11 +145,30 @@ describe(pullsOf, () => {
     ).toStrictEqual({ x: -80, y: 0 });
   });
 
-  it("should keep a block where it stands when it already overlaps another", () => {
+  it("should move a block to the clear spot nearest the hub when it already overlaps another", () => {
     expect(
       lastMove(
         pullsOf(
-          [fixed("w", [{ x: 0, y: -98 }]), single("a", { x: 0, y: -100 }, 20)],
+          [fixed("w", [{ x: 0, y: -98 }]), single("a", { x: 0, y: -100 }, 95)],
+          [],
+          {
+            ...style,
+            box: { height: 2, width: 10 },
+            node: { height: 1, width: 8 },
+          }
+        )
+      )
+    ).toStrictEqual({ x: 0, y: 5 });
+  });
+
+  it("should keep a block where it stands when it already overlaps another and no nearer spot is clear", () => {
+    expect(
+      lastMove(
+        pullsOf(
+          [
+            fixed("w", column(0, [20, 30, 40, 50, 60, 70, 80, 90, 98])),
+            single("a", { x: 0, y: -100 }, 20),
+          ],
           [],
           style
         )
@@ -374,26 +396,26 @@ describe(pullsOf, () => {
     ).toStrictEqual([0, 30, 59.69]);
   });
 
-  it("should keep a block where it stands when a box already touches the end of one of its runs", () => {
+  it("should move a block by less than a row when that frees the end of one of its runs from a box touching it", () => {
     const block: PackBlock = {
-      ...single("a", { x: 100, y: 0 }, 20),
+      ...single("a", { x: 100, y: 0 }, 95),
       runs: [{ from: { x: 100, y: 0 }, joins: ["a"], to: { x: 140, y: 0 } }],
     };
 
     expect(
-      lastMove(pullsOf([fixed("z", [{ x: 144, y: 0 }]), block], [], style))
-    ).toStrictEqual({ x: 0, y: 0 });
+      firstMove(pullsOf([block, fixed("z", [{ x: 144, y: 0 }])], [], style))
+    ).toStrictEqual({ x: -5, y: 0 });
   });
 
-  it("should keep a block where it stands when a box already touches the end of one of its upright runs", () => {
+  it("should move a block by less than a row when that frees the end of one of its upright runs from a box touching it", () => {
     const block: PackBlock = {
-      ...single("a", { x: 100, y: 0 }, 20),
+      ...single("a", { x: 100, y: 0 }, 95),
       runs: [{ from: { x: 100, y: 0 }, joins: ["a"], to: { x: 100, y: -40 } }],
     };
 
     expect(
-      lastMove(pullsOf([fixed("z", [{ x: 100, y: -44 }]), block], [], style))
-    ).toStrictEqual({ x: 0, y: 0 });
+      firstMove(pullsOf([block, fixed("z", [{ x: 100, y: -44 }])], [], style))
+    ).toStrictEqual({ x: -5, y: 0 });
   });
 
   it("should stop a block where the run it reaches towards the hub with clears another block's box when it moves in", () => {

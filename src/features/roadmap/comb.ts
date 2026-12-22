@@ -5,8 +5,9 @@ import type { BoxSize } from "./separation.ts";
 /**
  * How far an item, with everything hung below it, reaches from its own
  * box's centre in a comb's frame: `ahead` along the trunk, and `left` and
- * `right` across it. Back towards where the trunk starts, every item reaches
- * half a box.
+ * `right` across it. Back towards where the trunk starts, an item reaches
+ * half a box, but one with an arch can reach further back, which this does
+ * not measure, so an arch is laid out clear only on a node no comb holds.
  */
 interface Reach {
   readonly ahead: number;
@@ -19,6 +20,8 @@ interface Reach {
  * centre, or none where it has no comb and takes one box.
  */
 export interface CombItem {
+  /** The centres of the boxes its own comb holds at any depth, seen from its box's centre. */
+  readonly boxesUnder: () => readonly Point[];
   readonly ownReach: Option.Option<Reach>;
 }
 
@@ -61,14 +64,29 @@ export interface CombStyle {
   readonly upright: number;
 }
 
+/** How a comb's rows stand: in straight rows, or in one arched row. */
+export type CombRows = StraightRows | ArchRow;
+
 /**
- * How a comb's rows stand: how many items stand on each side of the trunk
- * in a row, and where their branches leave from, the trunk level with each
- * item or a bus across the row behind them.
+ * How many items stand on each side of the trunk in a row, and where their
+ * branches leave from, the trunk level with each item or a bus across the row
+ * behind them.
  */
-export interface CombRows {
+interface StraightRows {
   readonly branchesFrom: "trunk" | "bus";
   readonly perSide: number;
+}
+
+/**
+ * One row of every item, whose bus bends back towards the comb's own box the
+ * further it runs from the trunk, along the top of an ellipse. The ellipse
+ * reaches `spread` times as far to each side as the outermost item stands
+ * and `rise` times that far along the trunk.
+ */
+interface ArchRow {
+  readonly branchesFrom: "arch";
+  readonly rise: number;
+  readonly spread: number;
 }
 
 /** How far a box of size `box` reaches from its centre in the direction `unit`. */
@@ -124,6 +142,14 @@ interface Slot {
   readonly side: Side;
 }
 
+/** How far across the trunk `slots`, with what hangs on them, reach to `side`. */
+const furthestTo = (side: Side, slots: readonly Slot[]): number =>
+  Math.max(
+    ...slots.map(
+      (slot) => SIDES[side].sign * slot.across + slot.reach[SIDES[side].away]
+    )
+  );
+
 /** The comb laid so far: how far along the trunk its rows reach, and how far to each side. */
 interface CombCursor {
   readonly ahead: number;
@@ -170,25 +196,73 @@ const slotsOf = (
   return [...sideOf(left.toReversed(), "left"), ...sideOf(right, "right")];
 };
 
+/** How far back towards the comb's own box a row's bus lies at the distance `across` from the trunk. */
+type Bow = (across: number) => number;
+
+/** The bow of `row`'s bus over items standing at `slots`: along the top of its ellipse. */
+const archedOver = (row: ArchRow, slots: readonly Slot[]): Bow => {
+  const halfWidth =
+    row.spread * Math.max(...slots.map((slot) => Math.abs(slot.across)));
+  const height = row.rise * halfWidth;
+  return (across) => height * (1 - Math.sqrt(1 - (across / halfWidth) ** 2));
+};
+
+/** A slot of an arched row, the point its branch rises from, and how far more than a straight row's its box stands past the bus. */
+interface ArchedSlot {
+  readonly bow: number;
+  readonly lift: number;
+  readonly previous: { readonly across: number; readonly bow: number };
+  readonly slot: Slot;
+}
+
 /**
- * Hangs `items` on a comb whose trunk leaves the box at `centre` in the
- * direction along the screen's axes `snapped` picks for `facing`, in
- * radians. Items stand in rows of `rows.perSide` a side, those without a
- * comb of their own first, each row read from left to right in the order
- * given. Where branches leave from the trunk, an item's branch leaves it
- * level with the item; where they leave from a bus, a bus runs across the
- * row behind its items, and each item's branch rises from the bus. Boxes of
- * size `box`, gaps included, and the combs hung on them stay clear of each
- * other, of the trunk, of the buses and of `centre`'s box, and an item with
- * a comb of its own keeps `groupGap` more to its sides and past its far end.
+ * Walks one side's `slots` outwards along the bus `bow` bends. The bus runs
+ * straight from each item's branch to the next one's, so it climbs under the
+ * part of an item towards the trunk, and `liftOf` gives how far the item is
+ * lifted over a stretch of that slope.
  */
-export const combOf = (
+const archedSlotsOf = (
+  slots: readonly Slot[],
+  bow: Bow,
+  liftOf: (slot: Slot, slope: number) => number
+): readonly ArchedSlot[] => {
+  const [, arched] = Array.mapAccum(
+    slots,
+    { across: 0, bow: 0 },
+    (previous, slot): readonly [ArchedSlot["previous"], ArchedSlot] => {
+      const here = { across: slot.across, bow: bow(slot.across) };
+      const slope =
+        (here.bow - previous.bow) / Math.abs(here.across - previous.across);
+      return [
+        here,
+        { bow: here.bow, lift: liftOf(slot, slope), previous, slot },
+      ];
+    }
+  );
+  return arched;
+};
+
+/** A comb's items in the order they are laid out, and its frame: distances along its trunk and across it, as points of the map. */
+interface CombFrame {
+  /** Half a box along the trunk. */
+  readonly half: number;
+  /** Half a box across the trunk. */
+  readonly lateral: number;
+  readonly ordered: readonly (readonly [number, Reach])[];
+  readonly pointAt: (distance: number, sideways: number) => Point;
+  /** How far ahead along the trunk and across it `point` lies from the box it is seen from. */
+  readonly seenFrom: (point: Point) => {
+    readonly ahead: number;
+    readonly across: number;
+  };
+}
+
+const frameOf = (
   centre: Point,
   facing: number,
   items: readonly CombItem[],
-  style: CombStyle
-): Comb => {
-  const { box, groupGap, rows: rowStyle, upright } = style;
+  { box, groupGap, upright }: CombStyle
+): CombFrame => {
   const trunk = snapped(facing, upright);
   const across = { x: -trunk.y, y: trunk.x };
   const half = extentAlong(trunk, box);
@@ -215,9 +289,91 @@ export const combOf = (
     ...indexed.filter(([, item]) => Option.isNone(item.ownReach)),
     ...indexed.filter(([, item]) => Option.isSome(item.ownReach)),
   ].map(([index, item]): readonly [number, Reach] => [index, reachOf(item)]);
+  return {
+    half,
+    lateral,
+    ordered,
+    pointAt: (distance, sideways) =>
+      along(along(centre, trunk, distance), across, sideways),
+    seenFrom: (point) => ({
+      across: point.x * across.x + point.y * across.y,
+      ahead: point.x * trunk.x + point.y * trunk.y,
+    }),
+  };
+};
+
+/** Hangs the items of `frame` on one row whose bus `row` bends. */
+const archOf = (
+  { half, lateral, ordered, pointAt, seenFrom }: CombFrame,
+  items: readonly CombItem[],
+  row: ArchRow
+): Comb => {
+  const busAt = half + half / 2;
+  const base = busAt + half / 2 + half;
+  const slots = slotsOf(ordered);
+  const bow = archedOver(row, slots);
+  /** The least lift that keeps the item's box, and each box under it, past a bus of `slope`. */
+  const liftOf = ({ index, side }: Slot, slope: number): number =>
+    Math.max(
+      0,
+      ...[
+        { across: 0, ahead: 0 },
+        ...Option.toArray(Array.get(items, index)).flatMap((item) =>
+          item.boxesUnder().map(seenFrom)
+        ),
+      ].map(
+        (box) =>
+          slope * (lateral - SIDES[side].sign * box.across) -
+          (base - busAt + box.ahead - half)
+      )
+    );
+  const sides = SIDE_ORDER.map((side) =>
+    archedSlotsOf(
+      slots.filter((slot) => slot.side === side),
+      bow,
+      liftOf
+    )
+  );
+  const placed = sides.flat().map((arched) => ({
+    ...arched,
+    at: base - arched.bow + arched.lift,
+  }));
+  const reachTo = (side: Side) => Math.max(lateral, furthestTo(side, slots));
+  return {
+    buses: sides.flatMap((arched) =>
+      arched.map(({ bow: bowHere, previous, slot }, at): Bus => ({
+        from: pointAt(busAt - previous.bow, previous.across),
+        items: [
+          slot.index,
+          ...arched.slice(at + 1).map((further) => further.slot.index),
+        ],
+        to: pointAt(busAt - bowHere, slot.across),
+      }))
+    ),
+    places: placed
+      .toSorted((left, right) => left.slot.index - right.slot.index)
+      .map(({ at, bow: bowHere, slot }) => ({
+        at: pointAt(at, slot.across),
+        bend: pointAt(busAt - bowHere, slot.across),
+      })),
+    reach: {
+      ahead: Math.max(
+        half,
+        ...placed.map(({ at, slot }) => at + slot.reach.ahead)
+      ),
+      left: reachTo("left"),
+      right: reachTo("right"),
+    },
+    trunkEnd: pointAt(busAt, 0),
+  };
+};
+
+/** Hangs the items of `frame` in rows as `rowStyle` stands them. */
+const straightCombOf = (
+  { half, lateral, ordered, pointAt }: CombFrame,
+  rowStyle: StraightRows
+): Comb => {
   const lane = { bus: half, trunk: 0 }[rowStyle.branchesFrom];
-  const pointAt = (distance: number, sideways: number): Point =>
-    along(along(centre, trunk, distance), across, sideways);
   const [end, rows] = Array.mapAccum(
     Array.chunksOf(ordered, 2 * rowStyle.perSide),
     { ahead: half, left: lateral, right: lateral },
@@ -226,13 +382,7 @@ export const combOf = (
       const base = cursor.ahead + lane + half;
       const slots = slotsOf(row);
       const onSide = (side: Side) => slots.filter((slot) => slot.side === side);
-      const reachTo = (side: Side) =>
-        Math.max(
-          ...onSide(side).map(
-            (slot) =>
-              SIDES[side].sign * slot.across + slot.reach[SIDES[side].away]
-          )
-        );
+      const reachTo = (side: Side) => furthestTo(side, onSide(side));
       const buses = SIDE_ORDER.flatMap((side): readonly Bus[] =>
         Option.toArray(
           Array.last(onSide(side)).pipe(
@@ -262,7 +412,7 @@ export const combOf = (
             trunk: base,
           },
         } satisfies Record<
-          CombRows["branchesFrom"],
+          StraightRows["branchesFrom"],
           {
             readonly bendOf: (slot: Slot) => Point;
             readonly buses: readonly Bus[];
@@ -302,4 +452,33 @@ export const combOf = (
       0
     ),
   };
+};
+
+/**
+ * Hangs `items` on a comb whose trunk leaves the box at `centre` in the
+ * direction along the screen's axes `snapped` picks for `facing`, in
+ * radians. Items stand in rows of `rows.perSide` a side, those without a
+ * comb of their own first, each row read from left to right in the order
+ * given. Where branches leave from the trunk, an item's branch leaves it
+ * level with the item; where they leave from a bus, a bus runs across the
+ * row behind its items, and each item's branch rises from the bus. An arched
+ * row holds every item and bends its bus back towards `centre`. Boxes of
+ * size `box`, gaps included, and the combs hung on them stay clear of each
+ * other, of the trunk, of the buses and of `centre`'s box, and an item with
+ * a comb of its own keeps `groupGap` more to its sides and past its far end.
+ * The bus of an arch of one or two items is the exception: it can run back
+ * across `centre`'s box.
+ */
+export const combOf = (
+  centre: Point,
+  facing: number,
+  items: readonly CombItem[],
+  style: CombStyle
+): Comb => {
+  const frame = frameOf(centre, facing, items, style);
+  const { rows } = style;
+  if (rows.branchesFrom === "arch") {
+    return archOf(frame, items, rows);
+  }
+  return straightCombOf(frame, rows);
 };
