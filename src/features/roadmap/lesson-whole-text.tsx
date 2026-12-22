@@ -4,16 +4,54 @@ import { classifyLine, numberLines } from "./lesson.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
 /**
- * The scroller is the lines' offset parent and has no padding above them, so
- * the line the reader was on reaches the top at its own offset.
+ * Brings the line the reader was on to the top as the text opens, and keeps
+ * it there while a line above it changes height, such as a diagram whose
+ * drawing comes in after the text is on screen, until the text is scrolled
+ * anywhere else: by the wheel, a key, a touch, the scrollbar, a search in the
+ * page or a move of focus. A browser without scroll anchoring would otherwise
+ * push the line down by the drawing's height. The scroller is the lines'
+ * offset parent and has no padding above them, so the line reaches the top at
+ * its own offset.
  */
-const scrollToLineHere = (scroller: HTMLElement | null) => {
-  const here = scroller?.querySelector<HTMLElement>(
-    '[data-lesson-here="true"]'
-  );
-  if (here !== null && here !== undefined) {
-    scroller?.scrollTo({ top: here.offsetTop });
+const holdLineHere = (
+  scroller: HTMLElement | null
+): (() => void) | undefined => {
+  const lines = scroller?.querySelector("[data-lesson-whole-lines]");
+  const here = lines?.querySelector<HTMLElement>('[data-lesson-here="true"]');
+  if (
+    scroller === null ||
+    lines === null ||
+    lines === undefined ||
+    here === null ||
+    here === undefined
+  ) {
+    return undefined;
   }
+  const held = { scrollTop: 0 };
+  const showHere = () => {
+    scroller.scrollTo({ top: here.offsetTop });
+    held.scrollTop = scroller.scrollTop;
+  };
+  const resizes = new ResizeObserver(showHere);
+  const scrolls = new AbortController();
+  const letGo = () => {
+    resizes.disconnect();
+    scrolls.abort();
+  };
+  // A browser reports a scroll in fractions of a pixel, so the text counts as
+  // moved only once it lies a pixel or more from where it was held.
+  const letGoWhenMoved = () => {
+    if (Math.abs(scroller.scrollTop - held.scrollTop) >= 1) {
+      letGo();
+    }
+  };
+  showHere();
+  resizes.observe(lines);
+  scroller.addEventListener("scroll", letGoWhenMoved, {
+    passive: true,
+    signal: scrolls.signal,
+  });
+  return letGo;
 };
 
 export interface LessonWholeTextProps {
@@ -31,16 +69,18 @@ export const LessonWholeText = ({ here, lines }: LessonWholeTextProps) => (
     aria-label={LESSON_COPY.wholeText}
     className="relative min-h-0 flex-1 overflow-y-auto"
     data-lesson-whole=""
-    ref={scrollToLineHere}
+    ref={holdLineHere}
   >
-    {numberLines(lines).map(({ line, place }) => (
-      <div
-        data-lesson-here={place === here}
-        data-lesson-whole-line=""
-        key={place}
-      >
-        <LessonWholeTextLine bubble={classifyLine(line)} />
-      </div>
-    ))}
+    <div data-lesson-whole-lines="">
+      {numberLines(lines).map(({ line, place }) => (
+        <div
+          data-lesson-here={place === here}
+          data-lesson-whole-line=""
+          key={place}
+        >
+          <LessonWholeTextLine bubble={classifyLine(line)} />
+        </div>
+      ))}
+    </div>
   </section>
 );
