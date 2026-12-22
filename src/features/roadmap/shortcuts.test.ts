@@ -23,6 +23,22 @@ describe(shortcutFor, () => {
       { kind: "none" },
     ],
     [
+      "Escape is pressed in an open menu",
+      "Escape",
+      false,
+      false,
+      "menu",
+      { kind: "none" },
+    ],
+    [
+      "a map key is pressed in an open menu",
+      "0",
+      false,
+      false,
+      "menu",
+      { kind: "none" },
+    ],
+    [
       "Escape is pressed while typing",
       "Escape",
       true,

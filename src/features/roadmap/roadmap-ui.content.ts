@@ -72,6 +72,7 @@ export const FIT_COPY = { label: "全体を表示" };
 
 /** The words of the breadcrumb from the whole map down to the open item. */
 export const BREADCRUMB_COPY = {
+  more: "省いた位置を表示",
   trail: "開いている項目の位置",
   whole: "全体",
 };
