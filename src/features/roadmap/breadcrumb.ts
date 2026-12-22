@@ -33,7 +33,7 @@ export type Crumb =
  * the steps from the whole map down to the open box, which the trail opens
  * with a button for the whole map and so leaves out, and the open box itself.
  */
-type Breadcrumb =
+export type Breadcrumb =
   | { readonly kind: "none" }
   | {
       readonly above: readonly Crumb[];

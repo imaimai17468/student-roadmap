@@ -66,6 +66,12 @@ export const BRANCH_COPY = {
   unit: "項目",
 };
 
+/** The words around the items related to the one being read. */
+export const RELATED_COPY = {
+  heading: "関連する話",
+  returnEnding: "に戻る",
+};
+
 /** The name of the buttons that fit the whole map on screen. */
 export const FIT_COPY = { label: "全体を表示" };
 

@@ -11,19 +11,22 @@ import { LessonComplete } from "./lesson-complete.tsx";
 import { LessonReadingMode } from "./lesson-reading-mode.tsx";
 import { LessonSlide } from "./lesson-slide.tsx";
 import { LessonWholeText } from "./lesson-whole-text.tsx";
-import type { LineStep, ReadingMode } from "./lesson.ts";
+import type { LessonArrival, LineStep, ReadingMode } from "./lesson.ts";
 import {
   chooseTextEffect,
-  openScreen,
+  modeOnArrival,
   pickLineToResume,
   placeHeadingTo,
   placeOnScreen,
   pressStep,
   resumeScreen,
+  screenOnArrival,
   settleLine,
   showPiece,
 } from "./lesson.ts";
 import type { Motion } from "./motion.ts";
+import type { RelatedItem } from "./related-items.ts";
+import { RelatedList } from "./related-list.tsx";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 import type { TextEffectStore } from "./text-effect-store.ts";
 
@@ -37,7 +40,15 @@ const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
   "--halftone-height": `${BAND_HALFTONE.height}px`,
 };
 
+/** The line, counted from 1, the reader reached in a lesson, and how they were reading. */
+interface LessonReached {
+  readonly mode: ReadingMode;
+  readonly place: number;
+}
+
 interface LessonViewProps {
+  /** Whether the reader opened the lesson or came back to it. */
+  readonly arrival: LessonArrival;
   /** The motion a change the reader starts now plays with. */
   readonly currentMotion: () => Motion;
   /**
@@ -50,14 +61,18 @@ interface LessonViewProps {
   readonly nextButtonRef: Ref<HTMLButtonElement>;
   readonly onLeave: () => void;
   /**
-   * Called with the line, counted from 1, the card is on or heading to
-   * whenever a step or a return from the whole text changes it, for the
-   * reading position. A place scrolled to in the whole text counts once the
-   * reader is back on the card.
+   * Called with the line, counted from 1, the reader is on or heading to
+   * whenever a step, a return from the whole text or following a related item
+   * sets it, for the reading position. A place scrolled to in the whole text
+   * counts once the reader goes back to the card or follows a related item.
    */
   readonly onPlaceChange: (place: number) => void;
+  /** Called with the related item the reader picked, and where in the lesson they were. */
+  readonly onShowRelated: (item: RelatedItem, reached: LessonReached) => void;
   /** 「前へ」, which ← presses. */
   readonly previousButtonRef: Ref<HTMLButtonElement>;
+  /** The items offered under the lesson's last line. */
+  readonly related: readonly RelatedItem[];
   /** The line, counted from 1, the lesson opens on: where the reader left it. */
   readonly startPlace: number;
   /**
@@ -77,21 +92,30 @@ interface LessonViewProps {
  * opens on the line the reader left it on, and reports each line the card moves to.
  */
 export const LessonView = ({
+  arrival,
   currentMotion,
   ending,
   lines,
   nextButtonRef,
   onLeave,
   onPlaceChange,
+  onShowRelated,
   previousButtonRef,
+  related,
   startPlace,
   textEffect,
   title,
 }: LessonViewProps) => {
   const [screen, setScreen] = useState(() =>
-    openScreen(lines, currentMotion(), startPlace, textEffect.current())
+    screenOnArrival(
+      arrival,
+      lines,
+      currentMotion(),
+      startPlace,
+      textEffect.current()
+    )
   );
-  const [mode, setMode] = useState<ReadingMode>("slide");
+  const [mode, setMode] = useState(() => modeOnArrival(arrival));
   const viewRef = useRef<HTMLElement>(null);
   const here = placeOnScreen(screen.position).at;
   const step = (lineStep: LineStep) => {
@@ -102,31 +126,48 @@ export const LessonView = ({
   const readWhole = () => {
     setMode("whole");
   };
-  /**
-   * Back on the card, the reader resumes on the line they reached in the
-   * whole text. On the card already, there is no whole text to leave.
-   */
-  const readInSlides = () => {
+  /** The line reached in the whole text, or on the card, the line on screen. */
+  const placeReached = (): number => {
     const scroller = viewRef.current?.querySelector<HTMLElement>(
       "[data-lesson-whole]"
     );
     if (scroller === null || scroller === undefined) {
-      return;
+      return here;
     }
     const wholeLines = [
       ...scroller.querySelectorAll<HTMLElement>("[data-lesson-whole-line]"),
     ];
-    const count = pickLineToResume({
+    return pickLineToResume({
       here,
       hereTop: wholeLines[here - 1]?.offsetTop ?? 0,
       lineBottoms: wholeLines.map((line) => line.offsetTop + line.offsetHeight),
       maxScrollTop: scroller.scrollHeight - scroller.clientHeight,
       scrollTop: scroller.scrollTop,
     });
+  };
+  /**
+   * Back on the card, the reader resumes on the line they reached in the
+   * whole text. On the card already, there is no whole text to leave.
+   */
+  const readInSlides = () => {
+    if (mode === "slide") {
+      return;
+    }
+    const count = placeReached();
     setScreen(resumeScreen(lines, count, screen.textEffect));
     onPlaceChange(count);
     setMode("slide");
   };
+  const relatedList = related.length > 0 && (
+    <RelatedList
+      items={related}
+      onShowItem={(item) => {
+        const place = placeReached();
+        onPlaceChange(place);
+        onShowRelated(item, { mode, place });
+      }}
+    />
+  );
   return (
     <section
       aria-labelledby="lesson-title"
@@ -224,11 +265,16 @@ export const LessonView = ({
                     }}
                     onStep={step}
                     previousButtonRef={previousButtonRef}
+                    related={relatedList}
                     screen={screen}
                   />
                 )}
                 {mode === "whole" && (
-                  <LessonWholeText here={here} lines={lines} />
+                  <LessonWholeText
+                    here={here}
+                    lines={lines}
+                    related={relatedList}
+                  />
                 )}
               </div>
             </div>

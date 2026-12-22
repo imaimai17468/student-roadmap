@@ -3,6 +3,7 @@ import {
   useCallback,
   useEffect,
   useEffectEvent,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -43,7 +44,11 @@ import { glideFrame } from "./glide.ts";
 import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
 import type { LessonAccess, LessonEnding } from "./lesson-access.ts";
-import { lessonAccessOf, lessonOpeningOf } from "./lesson-access.ts";
+import {
+  lessonAccessOf,
+  lessonAccessOnReturn,
+  lessonOpeningOf,
+} from "./lesson-access.ts";
 import { loadLessonDiagrams } from "./lesson-diagram-trees.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
@@ -60,7 +65,7 @@ import { motionFor } from "./motion.ts";
 import { NodeDetail } from "./node-detail.tsx";
 import { NodeSearchDialog } from "./node-search-dialog.tsx";
 import { boxNotesOf, otherPlacesOf } from "./other-places.ts";
-import type { LessonOpener, Panel } from "./panel.ts";
+import type { LessonOpener, Panel, Pick, TrailStop } from "./panel.ts";
 import {
   closedPanel,
   INITIAL_PANEL,
@@ -76,6 +81,10 @@ import { createProgressStore } from "./progress-store.ts";
 import type { Progress, Status } from "./progress.ts";
 import { EMPTY_PROGRESS, statusOf } from "./progress.ts";
 import { createReadingPlaceStore } from "./reading-place-store.ts";
+import type { RelatedItem } from "./related-items.ts";
+import { relatedItemsOf } from "./related-items.ts";
+import { RELATED_LINKS } from "./related-links.content.ts";
+import { RelatedList } from "./related-list.tsx";
 import { RoadmapMap } from "./roadmap-map.tsx";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
@@ -116,6 +125,8 @@ import {
   tourTargetsOf,
   toggleShownOf,
 } from "./tour.ts";
+import { TrailReturn } from "./trail-return.tsx";
+import { followedPanel, returnedPanel, stopIdOf } from "./trail.ts";
 import { createViewStore } from "./view-store.ts";
 import type { Rect, Size, View, ViewUpdate } from "./viewport.ts";
 import {
@@ -213,6 +224,15 @@ const BREADCRUMB_PLACES = {
   tracks: TRACKS,
 };
 
+const RELATED_SOURCES = {
+  boxesById: BOX_KEYS_BY_ID,
+  places: BREADCRUMB_PLACES,
+};
+
+/** The items offered to a reader of the item `id`. */
+const relatedOf = (id: string) =>
+  relatedItemsOf(id, RELATED_LINKS, RELATED_SOURCES);
+
 /** The names of the items that hold the item `id` back at `progress`. */
 const blockersOf = (id: string, progress: Progress): readonly string[] =>
   blockerPhrases(lockOf(id, EDGES, progress), NODE_BY_ID, TRACK_LABELS, EDGES);
@@ -257,10 +277,19 @@ const focusBox = (key: string) => {
   }
 };
 
-/** Moves keyboard focus to the button of the guide's card that reads the item `id`. */
-const focusStartCard = (id: string) => {
+/**
+ * What marks the control for an item, by what offers it: the button of the
+ * guide's card that reads the item, or the item in a list of related ones.
+ */
+const ITEM_CONTROLS = {
+  related: "data-related-id",
+  startCard: "data-start-action",
+} as const;
+
+/** Moves keyboard focus to the control `offer` marks for the item `id`, where the page shows it. */
+const focusItem = (offer: keyof typeof ITEM_CONTROLS, id: string) => {
   document
-    .querySelector<HTMLElement>(`[data-start-action="${CSS.escape(id)}"]`)
+    .querySelector<HTMLElement>(`[${ITEM_CONTROLS[offer]}="${CSS.escape(id)}"]`)
     ?.focus();
 };
 
@@ -383,17 +412,20 @@ const useCelebration = () => {
  * item can move over several frames. `changeView` applies an input and stops a
  * glide still playing, so a drag or the wheel takes over from it. `glideTo`
  * moves from the view on screen now to the view `target` computes from it.
+ * `restingView` is the view on screen, or the one a glide still playing ends at.
  * The view is kept in `viewStore` rather than in this page's state, so a
  * moving view draws the map again without drawing the page around it.
  */
 const useGlidingView = () => {
   const glideFrameId = useRef<number | undefined>(undefined);
+  const glideEnd = useRef<View | undefined>(undefined);
 
   const stopGlide = useCallback(() => {
     if (glideFrameId.current !== undefined) {
       cancelAnimationFrame(glideFrameId.current);
       glideFrameId.current = undefined;
     }
+    glideEnd.current = undefined;
   }, []);
 
   useEffect(() => stopGlide, [stopGlide]);
@@ -410,6 +442,7 @@ const useGlidingView = () => {
     stopGlide();
     const from = viewStore.getSnapshot();
     const to = target(from);
+    glideEnd.current = to;
     glideFrameId.current = requestAnimationFrame((startedAt) => {
       const glide = { anchor, from, startedAt, to };
       const step = (now: number) => {
@@ -418,13 +451,17 @@ const useGlidingView = () => {
         glideFrameId.current = undefined;
         if (frame.kind === "moving") {
           glideFrameId.current = requestAnimationFrame(step);
+        } else {
+          glideEnd.current = undefined;
         }
       };
       step(startedAt);
     });
   };
 
-  return { changeView, glideTo };
+  const restingView = (): View => glideEnd.current ?? viewStore.getSnapshot();
+
+  return { changeView, glideTo, restingView };
 };
 
 /**
@@ -609,7 +646,7 @@ const usePageKeys = (
 };
 
 export const RoadmapPage = () => {
-  const { changeView, glideTo } = useGlidingView();
+  const { changeView, glideTo, restingView } = useGlidingView();
   const {
     celebration,
     drop: dropCelebration,
@@ -618,6 +655,10 @@ export const RoadmapPage = () => {
   } = useCelebration();
   const [panel, setPanel] = useState<Panel>(INITIAL_PANEL);
   const { blockers: openedBlockers, lessonStage } = panel;
+  const shownPanel = useRef<Panel>(panel);
+  useLayoutEffect(() => {
+    shownPanel.current = panel;
+  }, [panel]);
   const selectedId = selectedIdOf(panel);
   const [searchStage, setSearchStage] = useState<DialogStage>("closed");
   const [startGuide, setStartGuide] = useState<StartGuide>(CLOSED_GUIDE);
@@ -686,26 +727,27 @@ export const RoadmapPage = () => {
     moveView(towardsBox, clientToViewBox(anchor, LAYOUT.bounds, rect), motion);
   };
 
+  const pickOf = (
+    boxKey: string,
+    nodeId: string,
+    focusesHeading: boolean
+  ): Pick => ({
+    blockers: blockersOf(nodeId, progress),
+    boxKey,
+    focusesHeading,
+    motion: currentMotion(),
+    nodeId,
+  });
+
   const pickBox = (key: string, focusesHeading: boolean) => {
     const box = BOX_BY_KEY.get(key);
     if (box === undefined) {
       return;
     }
-    const {
-      node: { id },
-    } = box;
-    const motion = currentMotion();
+    const pick = pickOf(key, box.node.id, focusesHeading);
     setStartHint("hidden");
-    setPanel((current) =>
-      pickedPanel(current, {
-        blockers: blockersOf(id, progress),
-        boxKey: key,
-        focusesHeading,
-        motion,
-        nodeId: id,
-      })
-    );
-    bringIntoView(key, motion);
+    setPanel((current) => pickedPanel(current, pick));
+    bringIntoView(key, pick.motion);
   };
 
   const select = (key: string) => {
@@ -796,16 +838,21 @@ export const RoadmapPage = () => {
     setStartGuide({ kind: "choosing", motion: currentMotion() });
   };
 
-  // Puts the guide away with a lesson still only asked for, and plays what a
-  // lesson completed from it left waiting on the map.
-  const putStartGuideAway = () => {
-    setStartGuide(CLOSED_GUIDE);
-    setLessonStage("closed");
+  // Plays what a lesson completed from the guide left waiting on the map.
+  const playCovered = () => {
     const waiting = coveredCelebration.current;
     coveredCelebration.current = NO_CELEBRATION;
     afterDrawnFrame(() => {
       playCelebration(waiting);
     });
+  };
+
+  // Puts the guide away with a lesson still only asked for, and plays what a
+  // lesson completed from it left waiting on the map.
+  const putStartGuideAway = () => {
+    setStartGuide(CLOSED_GUIDE);
+    setLessonStage("closed");
+    playCovered();
   };
 
   const closeStartGuide = () => {
@@ -860,7 +907,7 @@ export const RoadmapPage = () => {
       startButtonRef.current?.focus();
     },
     "start-guide": () => {
-      focusStartCard(panel.lessonId);
+      focusItem("startCard", panel.lessonId);
     },
   } satisfies Record<LessonOpener, () => void>;
 
@@ -874,6 +921,89 @@ export const RoadmapPage = () => {
       },
       afterMove
     );
+  };
+
+  // Shows the panel `move` makes of the one on screen, over `guide`, with the
+  // branches above its open box open, and then runs `afterMove`. Nothing
+  // happens where `move` leaves the panel as it is, as it does once the reader
+  // has closed it while the page waited to move.
+  const movePanel = (
+    move: (current: Panel) => Panel,
+    guide: StartGuide,
+    afterMove: () => void
+  ) => {
+    const moved = move(shownPanel.current);
+    if (moved === shownPanel.current) {
+      return;
+    }
+    flushSync(() => {
+      setPanel(moved);
+      setStartGuide(guide);
+      showBranchesAbove(selectedKeyOf(moved));
+    });
+    afterMove();
+  };
+
+  // Opens the details of `item`, followed from what the page shows now as
+  // `reading` says. Only its details open, never its lesson, because opening
+  // a lesson marks it as in progress. The item pressed goes with the page it
+  // was on, so focus moves to the heading however it was pressed.
+  const showRelated = (item: RelatedItem, reading: TrailStop["reading"]) => {
+    const stop: TrailStop = { panel, reading, view: restingView() };
+    const pick = pickOf(item.key, item.id, true);
+    const follow = (motion: Motion) => {
+      movePanel(
+        (current) => followedPanel(current, stop, pick),
+        CLOSED_GUIDE,
+        () => {
+          bringIntoView(item.key, motion);
+          playCovered();
+        }
+      );
+    };
+    if (reading.kind === "details") {
+      follow(pick.motion);
+      return;
+    }
+    moveLesson(lastInput.current, () => {
+      follow("instant");
+    });
+  };
+
+  // Goes back to `stop` as the reader left it, with focus on the related item
+  // they followed from there. A lesson opens again on the line it was left on
+  // and changes no status.
+  const returnTo = (stop: TrailStop) => {
+    const { reading, view } = stop;
+    const followedId = panel.nodeId;
+    const { lessonAccess, lessonId, nodeId } = stop.panel;
+    const back = (current: Panel) =>
+      returnedPanel(current, stop, {
+        access: lessonAccessOnReturn(
+          lockOf(lessonId, EDGES, progress),
+          lessonAccess
+        ),
+        blockers: blockersOf(nodeId, progress),
+        motion: currentMotion(),
+      });
+    if (reading.kind === "details") {
+      movePanel(back, CLOSED_GUIDE, () => {
+        moveOnMap(mapRef.current, moveView, (rect) => ({
+          anchor: detailAnchor(rect),
+          update: () => view,
+        }));
+        focusItem("related", followedId);
+      });
+      return;
+    }
+    readingPlaceStore.keep(lessonId, reading.place);
+    dropCelebration();
+    moveLesson(lastInput.current, () => {
+      movePanel(back, reading.guide, () => {
+        changeView(() => view);
+        focusItem("related", followedId);
+      });
+    });
   };
 
   const {
@@ -1053,6 +1183,9 @@ export const RoadmapPage = () => {
     }
   };
 
+  const related = relatedOf(panel.nodeId);
+  const lastStop = panel.trail.at(-1);
+
   const breadcrumb = breadcrumbOf(selectedKeyOf(panel), BREADCRUMB_PLACES);
 
   const toggleShown = toggleShownOf(shownTour, LAYOUT.nodes, {
@@ -1222,12 +1355,33 @@ export const RoadmapPage = () => {
               TITLE_BY_ID,
               EDGES
             )}
+            related={
+              related.length > 0 && (
+                <RelatedList
+                  items={related}
+                  onShowItem={(item) => {
+                    showRelated(item, { kind: "details" });
+                  }}
+                />
+              )
+            }
+            returnControl={
+              lastStop !== undefined && (
+                <TrailReturn
+                  onReturn={() => {
+                    returnTo(lastStop);
+                  }}
+                  title={TITLE_BY_ID.get(stopIdOf(lastStop)) ?? ""}
+                />
+              )
+            }
           />
         )}
       </div>
 
       {lessonNode?.mode.kind === "dialog" && lessonStage === "open" && (
         <LessonView
+          arrival={panel.lessonArrival}
           currentMotion={currentMotion}
           ending={endingFor(lessonNode.id)}
           lines={lessonNode.mode.lines}
@@ -1239,6 +1393,14 @@ export const RoadmapPage = () => {
           onPlaceChange={(place) => {
             readingPlaceStore.keep(lessonNode.id, place);
           }}
+          onShowRelated={(item, reached) => {
+            showRelated(item, {
+              guide: startGuide,
+              kind: "lesson",
+              ...reached,
+            });
+          }}
+          related={relatedOf(lessonNode.id)}
           startPlace={readingPlaceStore.placeOf(lessonNode.id)}
           textEffect={textEffectStore}
           title={lessonNode.title}

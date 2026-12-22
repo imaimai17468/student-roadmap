@@ -24,6 +24,7 @@ const openPanel: Panel = {
   boxKey: "start",
   focusesHeading: false,
   lessonAccess: "recorded",
+  lessonArrival: { kind: "opened" },
   lessonId: "start",
   lessonOpener: "detail",
   lessonStage: "open",
@@ -31,6 +32,13 @@ const openPanel: Panel = {
   nodeId: "start",
   pickCount: 3,
   state: "open",
+  trail: [
+    {
+      panel: INITIAL_PANEL,
+      reading: { kind: "details" },
+      view: { scale: 1, x: 0, y: 0 },
+    },
+  ],
 };
 
 describe("the panel a page opens with", () => {
@@ -40,6 +48,7 @@ describe("the panel a page opens with", () => {
       boxKey: "",
       focusesHeading: false,
       lessonAccess: "preview",
+      lessonArrival: { kind: "opened" },
       lessonId: "",
       lessonOpener: "detail",
       lessonStage: "closed",
@@ -47,6 +56,7 @@ describe("the panel a page opens with", () => {
       nodeId: "",
       pickCount: 0,
       state: "closed",
+      trail: [],
     });
   });
 });
@@ -56,11 +66,13 @@ describe(pickedPanel, () => {
     expect(pickedPanel(openPanel, pick)).toStrictEqual({
       ...pick,
       lessonAccess: "recorded",
+      lessonArrival: { kind: "opened" },
       lessonId: "start",
       lessonOpener: "detail",
       lessonStage: "closed",
       pickCount: 4,
       state: "open",
+      trail: [],
     });
   });
 });
@@ -111,7 +123,10 @@ describe(selectedIdOf, () => {
 
 describe(lessonAskedPanel, () => {
   it("should remember the lesson, how it is read and what it was asked from, and leave the item in the panel, when another item's lesson is asked for", () => {
-    const panel = closedPanel(openPanel, "instant");
+    const panel: Panel = {
+      ...closedPanel(openPanel, "instant"),
+      lessonArrival: { kind: "returned", mode: "whole" },
+    };
 
     expect(
       lessonAskedPanel(panel, {
@@ -122,6 +137,7 @@ describe(lessonAskedPanel, () => {
     ).toStrictEqual({
       ...panel,
       lessonAccess: "preview",
+      lessonArrival: { kind: "opened" },
       lessonId: "tech-explore",
       lessonOpener: "start-guide",
       lessonStage: "asked",
@@ -152,6 +168,7 @@ describe(lessonOpenedPanel, () => {
 
     expect(lessonOpenedPanel(askedAgain)).toMatchObject({
       lessonAccess: "preview",
+      lessonArrival: { kind: "opened" },
       lessonId: "ex-dig",
       lessonStage: "open",
     });

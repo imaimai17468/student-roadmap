@@ -23,6 +23,10 @@ interface NodeDetailProps {
   readonly onShowPlace: (key: string) => void;
   /** The item's other boxes, under other parents. */
   readonly otherPlaces: readonly OtherPlace[];
+  /** The items related to this one, under everything else, where it has any. */
+  readonly related: ReactNode;
+  /** The control that goes back to the item this one was followed from, over the heading, where it was. */
+  readonly returnControl: ReactNode;
   readonly trackLabel: string;
 }
 
@@ -58,6 +62,8 @@ export const NodeDetail = ({
   onClose,
   onShowPlace,
   otherPlaces,
+  related,
+  returnControl,
   trackLabel,
 }: NodeDetailProps) => (
   <aside
@@ -67,6 +73,7 @@ export const NodeDetail = ({
   >
     <div className="flex items-start justify-between gap-3 px-5 pt-4 pb-3">
       <div className="flex min-w-0 flex-col gap-1">
+        {returnControl}
         <p
           className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground"
           data-detail-part="meta"
@@ -156,6 +163,7 @@ export const NodeDetail = ({
         </ul>
       )}
       {action}
+      {related}
     </div>
   </aside>
 );

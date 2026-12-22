@@ -994,6 +994,10 @@ html:has([data-map-canvas]) {
   view-transition-name: lesson-body;
 }
 
+[data-detail-part="return"] {
+  view-transition-name: detail-return;
+}
+
 [data-detail-part="meta"] {
   view-transition-name: detail-meta;
 }
@@ -1057,6 +1061,7 @@ html:has([data-map-canvas]) {
   animation: lesson-part-out 150ms var(--motion-ease-out) both;
 }
 
+::view-transition-old(detail-return),
 ::view-transition-old(detail-meta),
 ::view-transition-old(detail-close),
 ::view-transition-old(detail-body),
@@ -1065,6 +1070,7 @@ html:has([data-map-canvas]) {
   animation: detail-part-out 150ms var(--motion-ease-out) both;
 }
 
+::view-transition-new(detail-return),
 ::view-transition-new(detail-meta),
 ::view-transition-new(detail-close),
 ::view-transition-new(detail-body),

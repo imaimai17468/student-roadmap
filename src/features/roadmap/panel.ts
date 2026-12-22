@@ -1,6 +1,8 @@
 import type { LessonAccess } from "./lesson-access.ts";
-import type { LessonStage } from "./lesson.ts";
+import type { LessonArrival, LessonStage, ReadingMode } from "./lesson.ts";
 import type { Motion } from "./motion.ts";
+import type { StartGuide } from "./start-guide.ts";
+import type { View } from "./viewport.ts";
 
 /**
  * What a lesson is opened from, and so what leaving it goes back to: the
@@ -10,6 +12,25 @@ export type LessonOpener = "detail" | "start-guide";
 
 /** Whether the detail panel is on screen or put away. */
 type PanelState = "open" | "closed";
+
+/**
+ * What the reader followed a related item from, as they left it: the panel,
+ * how the map was placed, and whether they were on the item's details or in
+ * its lesson, at which line, how it was read, and what the guide to where to
+ * start showed under it.
+ */
+export interface TrailStop {
+  readonly panel: Panel;
+  readonly reading:
+    | { readonly kind: "details" }
+    | {
+        readonly guide: StartGuide;
+        readonly kind: "lesson";
+        readonly mode: ReadingMode;
+        readonly place: number;
+      };
+  readonly view: View;
+}
 
 /**
  * The item the panel shows and how it shows it. `nodeId` stays on the last
@@ -31,6 +52,8 @@ export interface Panel {
    * counts under the reader.
    */
   readonly lessonAccess: LessonAccess;
+  /** Whether the reader asked for the lesson or came back to it. */
+  readonly lessonArrival: LessonArrival;
   /** The item whose lesson was opened last, which the panel need not show. */
   readonly lessonId: string;
   readonly lessonOpener: LessonOpener;
@@ -45,6 +68,8 @@ export interface Panel {
    */
   readonly pickCount: number;
   readonly state: PanelState;
+  /** The items the reader followed related items from to reach this one, the first one first. */
+  readonly trail: readonly TrailStop[];
 }
 
 export const INITIAL_PANEL: Panel = {
@@ -52,6 +77,7 @@ export const INITIAL_PANEL: Panel = {
   boxKey: "",
   focusesHeading: false,
   lessonAccess: "preview",
+  lessonArrival: { kind: "opened" },
   lessonId: "",
   lessonOpener: "detail",
   lessonStage: "closed",
@@ -59,6 +85,7 @@ export const INITIAL_PANEL: Panel = {
   nodeId: "",
   pickCount: 0,
   state: "closed",
+  trail: [],
 };
 
 /** What picking an item decides about the panel, besides the item itself. */
@@ -70,13 +97,17 @@ export interface Pick {
   readonly nodeId: string;
 }
 
-/** The panel opened on a picked item, with any lesson put away. */
+/**
+ * The panel opened on a picked item, with any lesson put away. An item picked
+ * on its own starts afresh, with nothing to go back to.
+ */
 export const pickedPanel = (current: Panel, pick: Pick): Panel => ({
   ...current,
   ...pick,
   lessonStage: "closed",
   pickCount: current.pickCount + 1,
   state: "open",
+  trail: [],
 });
 
 /**
@@ -126,6 +157,7 @@ export const lessonAskedPanel = (
 ): Panel => ({
   ...current,
   lessonAccess: access,
+  lessonArrival: { kind: "opened" },
   lessonId: id,
   lessonOpener: opener,
   lessonStage: "asked",

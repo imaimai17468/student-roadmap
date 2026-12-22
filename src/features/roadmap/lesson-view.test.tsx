@@ -64,13 +64,16 @@ const pressReadingMode = (
 const renderLesson = (lines: LessonLines) =>
   render(
     <LessonView
+      arrival={{ kind: "opened" }}
       currentMotion={() => "instant"}
       lines={lines}
       nextButtonRef={createRef()}
       ending={{ access: "recorded", onComplete: noop }}
       onLeave={noop}
       onPlaceChange={noop}
+      onShowRelated={noop}
       previousButtonRef={createRef()}
+      related={[]}
       startPlace={1}
       textEffect={KEEPS_TYPING}
       title="UIライブラリ・フレームワーク"
@@ -124,6 +127,7 @@ describe(LessonView, () => {
     giveElementsScrollTo();
     const { container, getByRole } = render(
       <LessonView
+        arrival={{ kind: "opened" }}
         currentMotion={() => "instant"}
         lines={[
           {
@@ -140,7 +144,9 @@ describe(LessonView, () => {
         ending={{ access: "recorded", onComplete: noop }}
         onLeave={noop}
         onPlaceChange={noop}
+        onShowRelated={noop}
         previousButtonRef={createRef()}
+        related={[]}
         startPlace={1}
         textEffect={KEEPS_TYPING}
         title="レイヤーと依存性逆転"
@@ -202,6 +208,7 @@ describe(LessonView, () => {
     const places: number[] = [];
     const { container, getByRole } = render(
       <LessonView
+        arrival={{ kind: "opened" }}
         currentMotion={() => "instant"}
         lines={["一", "二", "三", "四"]}
         nextButtonRef={createRef()}
@@ -210,7 +217,9 @@ describe(LessonView, () => {
         onPlaceChange={(place) => {
           places.push(place);
         }}
+        onShowRelated={noop}
         previousButtonRef={createRef()}
+        related={[]}
         startPlace={3}
         textEffect={KEEPS_TYPING}
         title="続きから"
@@ -227,11 +236,55 @@ describe(LessonView, () => {
     expect([openedOn, places]).toStrictEqual(["3 / 4", [4, 3, 2]]);
   });
 
+  it("should report the line on screen when the reader follows a related item while that line goes away", () => {
+    giveElementsScrollTo();
+    const places: number[] = [];
+    const followed: unknown[] = [];
+    const { getByRole } = render(
+      <LessonView
+        arrival={{ kind: "opened" }}
+        currentMotion={() => "move"}
+        lines={["一", "二"]}
+        nextButtonRef={createRef()}
+        ending={{ access: "recorded", onComplete: noop }}
+        onLeave={noop}
+        onPlaceChange={(place) => {
+          places.push(place);
+        }}
+        onShowRelated={(item, reached) => {
+          followed.push([item.id, reached]);
+        }}
+        previousButtonRef={createRef()}
+        related={[
+          {
+            id: "b",
+            key: "b",
+            place: [],
+            reason: "理由。",
+            title: "つながる話",
+          },
+        ]}
+        startPlace={2}
+        textEffect={KEEPS_TYPING}
+        title="話"
+      />
+    );
+
+    fireEvent.click(getByRole("button", { name: "前へ" }));
+    fireEvent.click(getByRole("button", { name: "つながる話" }));
+
+    expect([places, followed]).toStrictEqual([
+      [1, 2],
+      [["b", { mode: "slide", place: 2 }]],
+    ]);
+  });
+
   it("should report the line a moving step heads to before the line has gone when the reader steps by pointer", () => {
     giveElementsScrollTo();
     const places: number[] = [];
     const { getByRole } = render(
       <LessonView
+        arrival={{ kind: "opened" }}
         currentMotion={() => "move"}
         lines={["一", "二", "三"]}
         nextButtonRef={createRef()}
@@ -240,7 +293,9 @@ describe(LessonView, () => {
         onPlaceChange={(place) => {
           places.push(place);
         }}
+        onShowRelated={noop}
         previousButtonRef={createRef()}
+        related={[]}
         startPlace={1}
         textEffect={KEEPS_TYPING}
         title="動く一歩"
@@ -259,6 +314,7 @@ describe(LessonView, () => {
     giveElementsScrollTo();
     const { container, getByRole } = render(
       <LessonView
+        arrival={{ kind: "opened" }}
         currentMotion={() => "move"}
         lines={[
           "前の段落",
@@ -273,7 +329,9 @@ describe(LessonView, () => {
         ending={{ access: "recorded", onComplete: noop }}
         onLeave={noop}
         onPlaceChange={noop}
+        onShowRelated={noop}
         previousButtonRef={createRef()}
+        related={[]}
         startPlace={1}
         textEffect={KEEPS_TYPING}
         title="図の出方"
@@ -406,13 +464,16 @@ describe(LessonView, () => {
     const { chosen, store } = recordingStore("typing");
     const { container, getByRole } = render(
       <LessonView
+        arrival={{ kind: "opened" }}
         currentMotion={() => "move"}
         lines={["一", "二"]}
         nextButtonRef={createRef()}
         ending={{ access: "recorded", onComplete: noop }}
         onLeave={noop}
         onPlaceChange={noop}
+        onShowRelated={noop}
         previousButtonRef={createRef()}
+        related={[]}
         startPlace={1}
         textEffect={store}
         title="文字の演出"
@@ -438,13 +499,16 @@ describe(LessonView, () => {
     giveElementsScrollTo();
     const { container } = render(
       <LessonView
+        arrival={{ kind: "opened" }}
         currentMotion={() => "move"}
         lines={["一", "二"]}
         nextButtonRef={createRef()}
         ending={{ access: "recorded", onComplete: noop }}
         onLeave={noop}
         onPlaceChange={noop}
+        onShowRelated={noop}
         previousButtonRef={createRef()}
+        related={[]}
         startPlace={1}
         textEffect={recordingStore("none").store}
         title="文字の演出"
@@ -462,13 +526,16 @@ describe(LessonView, () => {
 const renderPreview = (onClose: () => void) =>
   render(
     <LessonView
+      arrival={{ kind: "opened" }}
       currentMotion={() => "instant"}
       ending={{ access: "preview", onClose }}
       lines={["一つ目", "二つ目"]}
       nextButtonRef={createRef()}
       onLeave={noop}
       onPlaceChange={noop}
+      onShowRelated={noop}
       previousButtonRef={createRef()}
+      related={[]}
       startPlace={2}
       textEffect={KEEPS_TYPING}
       title="UIライブラリ・フレームワーク"
