@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/shared/lib/site-name.content";
 import type { MarkedKind, NodeMode } from "./graph.ts";
 import type { Status } from "./progress.ts";
 
@@ -40,7 +41,7 @@ export const PAGE_COPY = {
     "Tab で項目を移動し Enter で開く。矢印キーで移動、+ と - で拡大縮小、0 で全体表示、/ でノードを探す。",
   linksHeading: "参考資料",
   opensInNewTab: "（新しいタブで開きます）",
-  title: "いまいまいのエンジニアになるまで",
+  title: SITE_NAME,
   underEnding: "の下",
 };
 
