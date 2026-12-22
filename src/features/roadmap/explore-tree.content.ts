@@ -144,7 +144,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-world",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-world"] },
     summary:
-      "エンジニアの専門領域や関わる産業がどれだけ広く、それぞれが何を実現しようとしているのかを知る意味を、案内役と話しながら知る。",
+      "身近な環境によってエンジニア像が形成されること、技術領域ごとに向き合う対象や専門性が異なること、知らない選択肢は自分の意思で選べないことを、案内役と話しながら知る。",
     tier: 3,
     timing: "いつでも",
     title: "技術の世界を知る",
@@ -664,7 +664,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-beyond",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-beyond"] },
     summary:
-      "異なる学問や産業、文化、価値観に触れて、自分の専門性や価値観を捉え直す意味を、案内役と話しながら知る。",
+      "専門性がものの見方に与える影響や、過去に価値を感じなかったものを捉え直す面白さ、技術に役立たなくても経験そのものに価値があることを、案内役と話しながら知る。",
     tier: 3,
     timing: "いつでも",
     title: "技術以外の世界に触れる",
@@ -731,7 +731,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-interest",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-interest"] },
     summary:
-      "触れてきたことを振り返り、自分が何に面白さを感じるのかを見つける進め方を、案内役と話しながら知る。",
+      "興味は知識や経験によって育つものであり、好きな対象と、その中の何に面白さを感じているのかの両方に目を向けることを、案内役と話しながら知る。",
     tier: 3,
     timing: "いくつかのことに触れたら",
     title: "自分の興味・関心を知る",

@@ -10,7 +10,7 @@ export const LIFE_INTRO = {
   id: "life-intro",
   mode: { kind: "dialog", lines: TRACK_LESSON_LINES.life },
   summary:
-    "案内役の話を聞いて、人生のすべてを自分の成長や社会的な価値に結びつけなくてよいことと、自分が何者になるのかと同じように、どのような人間として生きていきたいのかを考えることについて知る。あわせて、この領域の項目はすべてを経験して完了するためのものではないこと、今の自分に必要ないと思う項目は読み飛ばしてよいこと、この領域を終えることよりも考え続けることを大切にしてほしいことを聞く。",
+    "案内役の話を聞いて、人生のすべてを成長や社会的な価値に結びつけなくてよいこと、生きていく中で自分の価値観を更新していくことについて知る。あわせて、この領域は著者自身の価値観に基づくものであり、すべてを経験して完了する必要はなく、今の自分に必要ない項目は読み飛ばしてよいことを聞く。",
   tier: 1,
   timing: "いつでも",
   title: "自分の人生との向き合い方",
@@ -23,7 +23,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
     id: "lf-self",
     lines: LIFE_LESSON_LINES["lf-self"],
     summary:
-      "自分の未熟さと同じように優秀さも認識すること、悩んでいる自分を恥じなくてよいこと、自分をできる限りありのままに理解することを、案内役と話しながら知る。",
+      "自分の優秀さを認識すること、能力に自信があっても悩むことを恥じなくてよいこと、自分を説明する言葉に合わせて自分を変える必要はないことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "自己理解・自己認識",
     under: [
@@ -197,7 +197,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
     id: "lf-slack",
     lines: LIFE_LESSON_LINES["lf-slack"],
     summary:
-      "人生のすべての時間を何かに最適化しなくてよいこと、逃げるという選択肢を持っておくこと、自分の健康や生活を蔑ろにしないことを、案内役と話しながら知る。",
+      "余裕とは自分が望む行動を選べる状態でもあること、余裕や健康、安心して過ごせる生活を、何かを成し遂げたことに対する報酬とする必要はないことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "余裕・健康・生活",
     under: [
@@ -340,7 +340,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
     id: "lf-campus",
     lines: LIFE_LESSON_LINES["lf-campus"],
     summary:
-      "学生生活のすべてがエンジニアになるための準備期間である必要はないこと、今の自分にとって価値がないように見えるものが将来も価値を持たないとは限らないこと、技術に熱中することと青春を楽しむことは対立しないこと、他者から見て正しい学生生活を送ることよりも、自分が何を大切にしたいのかを知ることが大切だということを、案内役と話しながら知る。",
+      "技術に熱中することと青春を楽しむことは両立すること、学生生活は将来のための時間であると同時に、今の自分が生きている時間でもあることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "学生生活・青春",
     under: [
@@ -348,7 +348,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
         id: "lf-campus-study",
         lines: LIFE_LESSON_LINES["lf-campus-study"],
         summary:
-          "学校に価値を見いだせないことと学校に価値が存在しないことは異なり、自分が得たいものと得る必要のあるものを区別することも自分の学びを設計することの一部であることを、案内役と話しながら知る。",
+          "自分の興味だけで学ぶものを選ぶと知識が偏ることや、学校では自分だけでは選ばなかった知識に出会い、体系的に学ぶことができるという面白さを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "学業との向き合い方",
         under: [
@@ -428,7 +428,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
             id: "lf-degree-vs-ability",
             lines: LIFE_LESSON_LINES["lf-degree-vs-ability"],
             summary:
-              "学歴はその人が歩んできた道の一部を示すものであり、ある領域で得られた評価を他の領域にまで無条件に適用しないことを、案内役と話しながら知る。",
+              "学歴から推測できる能力には範囲があることと、学歴は能力の指標であるだけでなく、環境や機会へのアクセスにも関係していることを、案内役と話しながら知る。",
             timing: "いつでも",
             title: "学歴と能力は異なる",
           },
@@ -452,7 +452,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
         id: "lf-campus-friends",
         lines: LIFE_LESSON_LINES["lf-campus-friends"],
         summary:
-          "人との関係には必ずしも成長や刺激が求められるわけではなく、居場所とは自分が自分であることを許容できる場所でもあることを、案内役と話しながら知る。",
+          "所属する集団によって自分の価値観が形成されていくこと、異なる居場所では自分の異なる側面を持てること、一つの集団に人間関係や価値観、自己評価のすべてを預けなくてよいことを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "友人と居場所",
         under: [
@@ -515,7 +515,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
         id: "lf-campus-time",
         lines: LIFE_LESSON_LINES["lf-campus-time"],
         summary:
-          "学生という時間が貴重であることを意識しすぎると焦りが生まれ、学生生活は将来のために使い切らなければならない資源ではないことを、案内役と話しながら知る。",
+          "周囲の人と似た生活環境を共有できることが学生生活の特徴であり、卒業によってその環境が変化することや、今しかできない経験を義務にする必要はないことを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "学生という時間",
         under: [
@@ -539,7 +539,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
             id: "lf-aimless-value",
             lines: LIFE_LESSON_LINES["lf-aimless-value"],
             summary:
-              "すべての活動について別の目的への貢献によって価値を説明する必要はなく、時間はそれ自体が人生を構成しているものでもあることを、案内役と話しながら知る。",
+              "目的や生産性で生活のあらゆる時間を評価しなくてよいこと、寄り道を成長戦略にする必要はなく、将来のために今を楽しむことまで延期し続けなくてよいことを、案内役と話しながら知る。",
             timing: "いつでも",
             title: "目的のない時間の価値",
           },
@@ -580,7 +580,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
         id: "lf-sustaining-life",
         lines: LIFE_LESSON_LINES["lf-sustaining-life"],
         summary:
-          "生活には効率だけでは評価できない側面があり、生活は人生で達成したいことを支える基盤であると同時に、それ自体が人生でもあることを、案内役と話しながら知る。",
+          "生活を維持するためには、作業そのものだけでなく必要なことを把握し続ける仕事もあり、自分が自由に使える時間は他者の仕事によって支えられていることがあると、案内役と話しながら知る。",
         timing: "いつでも",
         title: "生活を成立させるということ",
       },
@@ -677,7 +677,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
     id: "lf-protect-self",
     lines: LIFE_LESSON_LINES["lf-protect-self"],
     summary:
-      "自分にとって耳の痛い指摘と自分の人格や尊厳を傷つける行為を区別することと、自分を成長させる責任を持つことと自分が置かれた環境の問題まで引き受けることは異なることを、案内役と話しながら知る。",
+      "成長意欲から不利益を必要な負荷として受け入れてしまうことがあることや、学びの機会の価値と相手の要求の妥当性を分けて考え、自分を守ることについて、案内役と話しながら知る。",
     timing: "いつでも",
     title: "自分を守ること",
     under: [
@@ -718,7 +718,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
     id: "lf-happiness",
     lines: LIFE_LESSON_LINES["lf-happiness"],
     summary:
-      "未来について不安を感じることとその未来が実際に訪れることは異なること、期待値を調整すること、平和であることも幸福の一つであることを、案内役と話しながら知る。",
+      "望む結果、予測する結果、受け入れられる結果を分けて考えること、平和であることも幸福の一つであること、幸福と不幸の帳尻を合わせなくてよいことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "不安・期待・幸福",
     under: [

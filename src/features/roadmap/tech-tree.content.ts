@@ -40,7 +40,7 @@ export const TECH_DRIVERS = {
     id: "tech-explore",
     mode: { kind: "dialog", lines: DRIVER_LESSON_LINES.explore },
     summary:
-      "まだ目的も手段も定まっていないところから、いろいろなものに触れて興味を見つけていく進め方を、案内役と話しながら知る。",
+      "目的や学びたい技術が定まっていない状態から探索を始められること、探索は用意された項目を消化することでも、専門性を持つまでの準備段階でもないことを、案内役と話しながら知る。",
     tier: 2,
     timing: "まだ決まっていないとき",
     title: "探索駆動",
