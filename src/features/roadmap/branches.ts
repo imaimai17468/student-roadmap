@@ -151,9 +151,12 @@ export const decodeBranches = (text: string): BranchView =>
   });
 
 const keysWith = (branches: BranchView, state: BranchState) =>
-  [...branches.overrides]
-    .filter(([, own]) => own === state)
-    .map(([key]) => key);
+  [...branches.overrides].flatMap(([key, own]) => {
+    if (own !== state) {
+      return [];
+    }
+    return [key];
+  });
 
 /** Writes branches as the JSON record `decodeBranches` reads. */
 export const encodeBranches = (branches: BranchView): string =>

@@ -133,9 +133,7 @@ describe("AvatarCleanup.layer", () => {
         );
         const decoded = yield* Effect.all(
           create.mock.calls.map(([{ params }]) =>
-            Effect.promise(() =>
-              validateStandard(AvatarCleanupJobSchema, params)
-            )
+            validateStandard(AvatarCleanupJobSchema, params)
           )
         );
 

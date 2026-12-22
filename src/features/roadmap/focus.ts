@@ -496,6 +496,10 @@ export const returnFocusKeysOf = (
     ),
     ...[...places.boxes.values()].filter(startsTarget(scope, places)),
   ]
-    .map(({ key }) => key)
-    .filter(isDrawn)
+    .flatMap(({ key }) => {
+      if (!isDrawn(key)) {
+        return [];
+      }
+      return [key];
+    })
     .slice(0, 1);

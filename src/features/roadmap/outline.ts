@@ -10,7 +10,7 @@ import type {
   Tier,
   TrackId,
 } from "./graph.ts";
-import { TIERS } from "./graph.ts";
+import { readEitherEdges, TIERS } from "./graph.ts";
 
 /**
  * An item written once in an outline: what the map shows for it, the lines
@@ -129,9 +129,7 @@ export const outlineGraph = (
 export const withSharedEdges = (
   edges: readonly RoadmapEdge[]
 ): readonly RoadmapEdge[] => {
-  const shared = new Set(
-    edges.filter((edge) => edge.kind === "either").map((edge) => edge.to)
-  );
+  const shared = new Set(readEitherEdges(edges, (edge) => edge.to));
   return edges.map((edge): RoadmapEdge => {
     if (shared.has(edge.to)) {
       return { ...edge, kind: "either" };
