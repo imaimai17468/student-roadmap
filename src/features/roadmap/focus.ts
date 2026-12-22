@@ -1,10 +1,6 @@
 import { Array, Equal, Match, Option } from "effect";
-import type { BoxCompletion, BranchView } from "./branches.ts";
-import {
-  closedBranches,
-  heldOpenBranches,
-  PROGRESS_BRANCHES,
-} from "./branches.ts";
+import type { BranchView } from "./branches.ts";
+import { COLLAPSED_BRANCHES, openedBranches } from "./branches.ts";
 import type {
   Bounds,
   Category,
@@ -262,9 +258,8 @@ export const sharedTargetOf = (
 };
 
 /**
- * The map narrowed to `target`, with the boxes its drawing starts at held
- * open whatever their items' progress, so the scope shows what lies below
- * them. The branches and the view to return
+ * The map narrowed to `target`, with the boxes its drawing starts at open so
+ * the scope shows what lies below them. The branches and the view to return
  * to are kept from `focus` where it is focused already, and taken from
  * `saved` and `view` where it is not. The whole map drops the focus.
  */
@@ -279,7 +274,7 @@ export const focusedOn = (
     return WHOLE_MAP;
   }
   const current = branchesOf(focus, saved);
-  const branches = heldOpenBranches(
+  const branches = openedBranches(
     current,
     [...places.boxes.values()].filter(startsTarget(target, places))
   );
@@ -321,20 +316,19 @@ export const withShownBranches = (
  * The branches 「すべて折り畳む」 leaves under `target`: every box closed, the
  * reader's own choices dropped, except that a part of the map the reader
  * narrowed to keeps the boxes its drawing starts at open, so its first level
- * shows. A box whose item is not complete keeps no override, so it opens once
- * its item is complete.
+ * shows.
  */
 export const collapsedFor = (
   target: FocusTarget,
-  places: FocusPlaces,
-  isComplete: BoxCompletion
+  places: FocusPlaces
 ): BranchView => {
-  const boxes = [...places.boxes.values()];
-  const closed = closedBranches(PROGRESS_BRANCHES, boxes, isComplete);
   if (target.kind === "whole") {
-    return closed;
+    return COLLAPSED_BRANCHES;
   }
-  return heldOpenBranches(closed, boxes.filter(startsTarget(target, places)));
+  return openedBranches(
+    COLLAPSED_BRANCHES,
+    [...places.boxes.values()].filter(startsTarget(target, places))
+  );
 };
 
 /**

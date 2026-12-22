@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { BoxCompletion } from "./branches.ts";
-import { isBranchOpen, PROGRESS_BRANCHES } from "./branches.ts";
+import type { BranchBase } from "./branches.ts";
+import { COLLAPSED_BRANCHES, isBranchOpen, OPEN_BRANCHES } from "./branches.ts";
 import { SEMANTIC_ZOOM } from "./map.tuning.ts";
 import {
   boxKeysOf,
@@ -76,19 +76,22 @@ describe(grainOpening, () => {
 const isKept = () => true;
 
 describe(reachOf, () => {
-  it("should limit the overview to one level and the regions to two when the branches follow progress", () => {
-    expect([
-      reachOf("overview", "progress", isKept),
-      reachOf("region", "progress", isKept),
-    ]).toStrictEqual([
-      { depth: 1, isKept, kind: "limited" },
-      { depth: 2, isKept, kind: "limited" },
-    ]);
-  });
+  it.each(["open", "collapsed"] satisfies BranchBase[])(
+    "should limit the overview to one level and the regions to two when the base is %s",
+    (base) => {
+      expect([
+        reachOf("overview", base, isKept),
+        reachOf("region", base, isKept),
+      ]).toStrictEqual([
+        { depth: 1, isKept, kind: "limited" },
+        { depth: 2, isKept, kind: "limited" },
+      ]);
+    }
+  );
 
   it("should open every branch when the grain is the detail or every branch was expanded", () => {
     expect([
-      reachOf("detail", "progress", isKept),
+      reachOf("detail", "open", isKept),
       reachOf("overview", "expanded", isKept),
     ]).toStrictEqual([WHOLE_REACH, WHOLE_REACH]);
   });
@@ -130,56 +133,49 @@ describe(keptPathOf, () => {
   ]);
 
   it("should list the boxes and every box above them once, sorted, when the grain limits the branches", () => {
-    expect(
-      keptPathOf("region", "progress", ["low", "left"], boxes)
-    ).toStrictEqual(["left", "low", "right", "top"]);
+    expect(keptPathOf("region", "open", ["low", "left"], boxes)).toStrictEqual([
+      "left",
+      "low",
+      "right",
+      "top",
+    ]);
   });
 
   it("should add nothing for a key when no box holds it", () => {
-    expect(
-      keptPathOf("overview", "progress", ["gone", ""], boxes)
-    ).toStrictEqual([]);
+    expect(keptPathOf("overview", "open", ["gone", ""], boxes)).toStrictEqual(
+      []
+    );
   });
 
   it("should keep nothing when the grain limits no branch", () => {
     expect([
-      keptPathOf("detail", "progress", ["low"], boxes),
+      keptPathOf("detail", "open", ["low"], boxes),
       keptPathOf("overview", "expanded", ["low"], boxes),
     ]).toStrictEqual([[], []]);
   });
 });
-
-const NONE_COMPLETE: BoxCompletion = () => false;
 
 describe(pressedBranches, () => {
   const area = { key: "area", parentKeys: ["track"] };
 
   it("should leave the branches as they are when the zoom simplifies the branch", () => {
     expect(
-      pressedBranches(
-        PROGRESS_BRANCHES,
-        area,
-        {
-          depth: 1,
-          hidden: 3,
-          kind: "simplified",
-        },
-        NONE_COMPLETE
-      )
-    ).toBe(PROGRESS_BRANCHES);
+      pressedBranches(OPEN_BRANCHES, area, {
+        depth: 1,
+        hidden: 3,
+        kind: "simplified",
+      })
+    ).toBe(OPEN_BRANCHES);
   });
 
   it("should open the branch when it is closed", () => {
     expect(
       isBranchOpen(
-        pressedBranches(
-          PROGRESS_BRANCHES,
-          area,
-          { hidden: 3, kind: "closed" },
-          NONE_COMPLETE
-        ),
-        area,
-        NONE_COMPLETE
+        pressedBranches(COLLAPSED_BRANCHES, area, {
+          hidden: 3,
+          kind: "closed",
+        }),
+        area
       )
     ).toBeTruthy();
   });

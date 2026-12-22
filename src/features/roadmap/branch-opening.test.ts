@@ -13,12 +13,12 @@ describe(openingOf, () => {
   it("should name with their cause the boxes drawn open after the change when they were not before it", () => {
     expect(
       openingOf(
-        "completed",
+        "manual",
         marks(["root", OPEN], ["area", CLOSED]),
         marks(["root", OPEN], ["area", OPEN], ["topic", OPEN])
       )
     ).toStrictEqual({
-      cause: "completed",
+      cause: "manual",
       keys: new Set(["area", "topic"]),
       kind: "opened",
     });
