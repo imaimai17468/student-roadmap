@@ -150,6 +150,7 @@
 - 独自の考察: **1.**、**7.**（末尾の評価指標の一文を含む）、**8.**、**9.** は発信者に帰属させずに書かれている。**4.**〜**6.** との境界は上記のとおり不明確
 - 学生向けの具体例: **2.**・**5.** の定員30人のイベントの申し込み、**6.** の空き日程をAIに推測させる予約の例。いずれも発信者に帰属していない
 - 確かめること: 発表の論点を確かめ、**3.** の抽象的な要約を本人の主張として書き直せるか、**4.**〜**9.** のうちどこまでが発表の内容で、どこからが著者の整理かを書き分ける
+- #202 で確かめた範囲: 執筆担当（ChatGPT）が本人の発表資料 https://speakerdeck.com/soudai/designing-constraints で、LLM の非決定性と、制約によって決定性を作るという主題を確かめた。予約の例はロードマップ独自の説明。資料の全体と本文の全段落は照らしていないため、確認状況は「未確認」のまま。この節の段落番号と段落の区別は、台帳 05 に写した #202 以前の本文のもので、#202 の改稿後の本文の番号とは異なる
 
 ### tm-be-error-handling — エラー処理は大局で考える
 
@@ -318,6 +319,7 @@
 - 独自の考察: **1.**（データコントラクトの定義）、**5.**（リネージもデータの正しさを保証しない）、**6.**（利用状況によって求める保証が変わる）、**7.**（契約の数で評価しないという締め）。どれも発信者に帰されていない
 - 学生向けの具体例: **4.** の配送日時が発送時刻か配送予定時刻かが変わる例、**6.** の重要なデータと試験的な集計表の対比。原文に由来するかは本文から分からない
 - 確かめること: 発信者が製品（Gable）の提供者である立場を、原文と #161 の参考資料の注意に照らして本文にどう書くか。**4.** の「コードからデータの生成・変換・依存関係を追跡するリネージを重視し、その上で重要な境界を契約で保護する」が本人の提案の範囲どおりか。**3.** の論点が原文にあるか
+- #202 で確かめた範囲: 執筆担当（ChatGPT）が本人の記事 https://www.gable.ai/blog/why-you-cant-seem-to-adopt-data-contracts-no-matter-how-hard-you-try （2026-07-21）の結論と、https://www.gable.ai/about-gable で本人が Gable の共同創業者であることを確かめた。改稿後の本文は、本人の立場とロードマップの考察を分けて書いている。記事の全文と本文の全段落は照らしていないため、確認状況は「未確認」のまま。この節の段落番号と段落の区別は、台帳 07 に写した #202 以前の本文のもので、#202 の改稿後の本文の番号とは異なる
 
 ### tm-de-delivering-data — データが届くまで
 
@@ -342,6 +344,7 @@
 - 独自の考察: **1.**（生成の量と体験の価値は別）、**4.**（生成の制約と到達可能性の検証、シード）、**5.**（手続き型生成と生成AIの違い）、**6.**（人間の制作と生成のどちらにも価値がある）、**7.**（世界を作る能力という締め）。どれも発信者に帰されていない
 - 学生向けの具体例: **3.** の島の自動生成（標高、川沿いの集落、交易）。**4.** の重要なアイテムが入れない場所の奥に置かれる例
 - 確かめること: 2026-04-26 の RPG Site のインタビューで、**2.** の「既存の形式に収まらない体験を作る中で開発者自身が学んできたこと」がどの発言を指すかを特定する。2022-03-10 の Game Developer のインタビューと2025-06-18 の Unity の動画が #169 の参考資料と一致することは台帳で確認済みなので、**2.** の構成の説明がそれらの内容どおりかを照らす
+- #202 で確かめた範囲: 改稿後の本文は、2025・2026年の資料を並べていた段落を置き換え、GDC の講演（2019年講演、2021年公開、https://www.youtube.com/watch?v=jV-DZqdKlnE ）を参照している。執筆担当（ChatGPT）は GDC 公式の概要で扱う生成対象を確かめたが、動画の全編は照らしていない。確認状況は「未確認」のまま。この節の段落番号と段落の区別は、台帳 07 に写した #202 以前の本文のもので、#202 の改稿後の本文の番号とは異なる
 
 ### tm-em-datasheet — データシートの外側
 
@@ -417,11 +420,17 @@
 
 ## 改稿で参照した資料
 
-上の 30 本とは別に、本文が外部の発信者の発言を伝えてはいないが、改稿のときに技術的な記述や歴史の説明を資料と照らした文章を記録する。本文には参照リンクを置かないため、あとで確かめ直せるようにここに残す。
+上の 30 本とは別に、改稿のときに技術的な記述や歴史の説明を資料と照らした文章を記録する。本文には参照リンクを置かないため、あとで確かめ直せるようにここに残す。`tm-ux-metrics` と `tm-ux-design-output` は本文が発信者の見方を伝えるが、上の 30 本のような段落の区別はまだしていない。
 
 | ID | タイトル | 照らした記述 | 資料 |
 | --- | --- | --- | --- |
 | `ai-safety` | AIの安全性・責任 | 間接的なプロンプトインジェクションと、モデルの判断とは独立した権限管理 | OWASP「LLM01 Prompt Injection」 https://genai.owasp.org/llmrisk/llm01-prompt-injection/ 、OWASP「LLM06:2025 Excessive Agency」 https://genai.owasp.org/llmrisk/llm062025-excessive-agency/ |
 | `ai-making` | AI時代のものづくり | アーツ・アンド・クラフツ運動と、モリスの思想を分業によって制作する人間と成果物の関係が失われることへの批判として書いたこと | Victoria and Albert Museum「Arts and Crafts: an introduction」 https://www.vam.ac.uk/articles/arts-and-crafts-an-introduction |
+| `tm-fe-ui` | UIライブラリ・フレームワーク | 一覧の key と要素の同一性、状態の扱い（React と Vue） | React「Rendering Lists」 https://react.dev/learn/rendering-lists 、Vue「List Rendering」 https://vuejs.org/guide/essentials/list.html |
+| `tm-fe-reactive` | リアクティブでなくてもいい | Remix 3 で通常の変数に状態を持ち、`handle.update()` で更新を要求するモデル | Remix「Interactivity」 https://docs.remix.run/interactivity/ |
+| `tm-fe-inside` | 技術の中身を見る | Vize でコンパイラ・Lint・型チェッカーが解析基盤を共有する設計 | Vize「Static Analysis」 https://vizejs.dev/guide/static-analysis/ |
+| `tm-ai-mlops` | MLOps | データ依存やフィードバックループを含む機械学習システムの技術的負債 | 原著論文（NeurIPS 2015）の概要 https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html |
+| `tm-ux-metrics` | 指標は体験ではない | 行動と主観の両方の指標への言及（MeasuringU）、指標や A/B テストが判断を置き換えることへの批判（Karri Saarinen） | MeasuringU（2025-04-08） https://measuringu.com/how-to-select-a-ux-metric/ 、Karri Saarinen（2025-05-27） https://karrisaarinen.com/posts/why-is-quality-so-rare/ |
+| `tm-ux-design-output` | デザインは出力ではない | 形と文脈の適合（Linear）、デザインシステムを使った AI との協働（Brad Frost）。「Every feature should earn its place」は本人の LinkedIn 投稿と記事の転載で内容を確かめたが、記事原文の全体は照らしていない | Linear（2026-04-17） https://linear.app/now/output-isn-t-design 、Brad Frost（2025-12-16） https://bradfrost.com/blog/post/agentic-design-systems-in-2026/ 、Karri Saarinen の LinkedIn 投稿 https://www.linkedin.com/posts/karrisaarinen_every-feature-should-earn-its-place-activity-7449158114400174080-LWB- |
 
-どちらも #200 の改稿を担当した ChatGPT が照らしたもので、PR #213 のレビューで URL を受け取った（2026-12-22）。
+`ai-safety` と `ai-making` は #200 の改稿を担当した ChatGPT が照らしたもので、PR #213 のレビューで URL を受け取った（2026-12-22）。`tm-fe-ui` から `tm-ux-design-output` までの 6 本は #202 の改稿を担当した ChatGPT が照らしたもので、#202 の引き継ぎコメントで URL を受け取った（2026-12-22）。この 6 本は、記述が資料と一致することを確かめた範囲の記録で、資料の全体を照らしたものではない。
