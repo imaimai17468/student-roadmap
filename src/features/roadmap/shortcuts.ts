@@ -4,9 +4,9 @@ import { keyCommand } from "./viewport.ts";
 
 /**
  * What takes the keys: the map with its panel, a lesson over it, or the map
- * tour, whose explanation handles its own keys.
+ * tour or an open menu, which handle their own keys.
  */
-export type Surface = "map" | "lesson" | "tour";
+export type Surface = "map" | "lesson" | "menu" | "tour";
 
 /** What a key pressed anywhere on the page does. */
 export type Shortcut =
@@ -28,28 +28,29 @@ const LESSON_STEP_KEYS: ReadonlyMap<string, Shortcut> = new Map<
 ]);
 
 /**
- * The shortcut `key` stands for on `surface`. A key typed into a field, or
- * pressed with Control, Meta or Alt held, is left to the field and the
- * browser, so typing a 0 into a text field or zooming the page with Command
- * and + still works. While a lesson is open, Escape leaves it, ← and → step
+ * The shortcut `key` stands for on `surface`. A key that `isTaken`, by the
+ * field it is typed into or by the control it is pressed on, is left to that
+ * field or control unless it is Escape, and one pressed with Control, Meta or
+ * Alt held is left to the browser, so typing a 0 into a text field or zooming
+ * the page with Command and + still works. While a lesson is open, Escape leaves it, ← and → step
  * to the line before and the next one, and the map's keys do nothing,
- * because the map is hidden behind it. While the tour is
- * open no key reaches the page, so its explanation's own keys move it alone.
+ * because the map is hidden behind it. While the tour or a
+ * menu is open no key reaches the page, so its own keys move it alone.
  */
 export const shortcutFor = (
   key: string,
-  isTyping: boolean,
+  isTaken: boolean,
   hasModifier: boolean,
   surface: Surface
 ): Shortcut => {
-  if (hasModifier || surface === "tour") {
+  if (hasModifier || surface === "menu" || surface === "tour") {
     return { kind: "none" };
   }
   if (surface === "lesson") {
     if (key === "Escape") {
       return { kind: "leaveLesson" };
     }
-    if (isTyping) {
+    if (isTaken) {
       return { kind: "none" };
     }
     return LESSON_STEP_KEYS.get(key) ?? { kind: "none" };
@@ -57,7 +58,7 @@ export const shortcutFor = (
   if (key === "Escape") {
     return { kind: "close" };
   }
-  if (isTyping) {
+  if (isTaken) {
     return { kind: "none" };
   }
   const command = keyCommand(key);

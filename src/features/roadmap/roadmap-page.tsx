@@ -510,9 +510,17 @@ const afterDrawnFrame = (step: () => void) => {
 const isTypingTarget = (target: EventTarget | null): boolean =>
   target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
 
+/** What takes a key pressed on `target`: the open menu holding it, else `surface`. */
+const surfaceAt = (target: EventTarget | null, surface: Surface): Surface => {
+  if (target instanceof Element && target.closest('[role="menu"]') !== null) {
+    return "menu";
+  }
+  return surface;
+};
+
 /**
  * Acts on the keys pressed anywhere on the page as `shortcutFor` reads them on
- * `surface`, and tells `onInput` whether a key or a pointer was used last.
+ * `surface`, or on the open menu they are pressed in, and tells `onInput` whether a key or a pointer was used last.
  */
 const usePageKeys = (
   onInput: (input: InputKind) => void,
@@ -533,9 +541,9 @@ const usePageKeys = (
     onInput("keyboard");
     const shortcut = shortcutFor(
       event.key,
-      isTypingTarget(event.target),
+      isTypingTarget(event.target) || event.defaultPrevented,
       event.ctrlKey || event.metaKey || event.altKey,
-      surface
+      surfaceAt(event.target, surface)
     );
     if (shortcut.kind === "none") {
       return;
