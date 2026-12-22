@@ -229,7 +229,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-touch",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-touch"] },
     summary:
-      "さまざまな分野の技術を、実際に触れて試してみる進め方を、案内役と話しながら知る。",
+      "技術に実際に触れ、何を面白いと感じるのかを知ることと、途中で別の技術に移ったり、自分には合わないことを知ったりしてもよいということを、案内役と話しながら知る。",
     tier: 3,
     timing: "いつでも",
     title: "技術に触れてみる",
@@ -470,7 +470,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-works",
     mode: { kind: "dialog", lines: EXPLORE_LESSON_LINES["te-works"] },
     summary:
-      "ほかの人の成果に触れたときに、自分と比べるだけでなく、その人が成果に至った背景にも目を向けることを、案内役と話しながら知る。",
+      "ほかの人の成果を自分の価値を判断するためだけの材料にせず、その人が成果に至った背景や、自分が憧れる能力や価値観にも目を向けることを、案内役と話しながら知る。",
     tier: 3,
     timing: "いつでも",
     title: "他者の成果に触れる",

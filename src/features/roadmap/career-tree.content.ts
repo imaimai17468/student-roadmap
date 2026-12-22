@@ -314,7 +314,7 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
     id: "cr-longterm",
     lines: CAREER_LESSON_LINES["cr-longterm"],
     summary:
-      "就職したあとも続くキャリアを、どのように見直しながら選んでいくのかを、案内役と話しながら知る。",
+      "就職したあとも続くキャリアを見直しながら選ぶことと、代替されない能力を探し続けるだけでなく、新しい技術によって自分が何を実現できるようになるかという視点を、案内役と話しながら知る。",
     timing: "いつでも",
     title: "長期的なキャリア形成",
     under: [

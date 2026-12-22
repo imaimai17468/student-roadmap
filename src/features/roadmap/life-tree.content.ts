@@ -428,7 +428,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
             id: "lf-degree-vs-ability",
             lines: LIFE_LESSON_LINES["lf-degree-vs-ability"],
             summary:
-              "学歴から推測できる能力には範囲があることと、学歴は能力の指標であるだけでなく、環境や機会へのアクセスにも関係していることを、案内役と話しながら知る。",
+              "学歴から推測できる能力には範囲があり、学歴は環境や機会へのアクセスにも関係することと、社会的な評価を自分自身の価値と同一視する必要はないことを、案内役と話しながら知る。",
             timing: "いつでも",
             title: "学歴と能力は異なる",
           },
@@ -539,7 +539,7 @@ export const LIFE_OUTLINE: readonly OutlineEntry[] = [
             id: "lf-aimless-value",
             lines: LIFE_LESSON_LINES["lf-aimless-value"],
             summary:
-              "目的や生産性で生活のあらゆる時間を評価しなくてよいこと、寄り道を成長戦略にする必要はなく、将来のために今を楽しむことまで延期し続けなくてよいことを、案内役と話しながら知る。",
+              "目的や生産性だけで生活のあらゆる時間を評価しなくてよいこと、寄り道を成長戦略にする必要はなく、時間そのものが自分の人生を構成していることを、案内役と話しながら知る。",
             timing: "いつでも",
             title: "目的のない時間の価値",
           },

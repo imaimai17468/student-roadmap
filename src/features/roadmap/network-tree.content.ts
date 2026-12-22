@@ -153,7 +153,7 @@ export const NETWORK_OUTLINE: readonly OutlineEntry[] = [
     id: "nw-credibility",
     lines: NETWORK_LESSON_LINES["nw-credibility"],
     summary:
-      "自分の存在や能力を知ってもらうことと、仕事を任せてもらえる信用を築くことの違い、共同の活動を通じて相手の判断や約束の扱い方を知ることの意味を、案内役と話しながら知る。",
+      "自分の存在や能力を知ってもらうことと信用を築くことの違い、信用を維持するために活動や過去の考えに自分を縛り続ける必要はないことを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "社会的信用・認知",
     under: [
