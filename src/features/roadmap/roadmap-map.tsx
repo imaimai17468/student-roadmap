@@ -12,6 +12,7 @@ import {
   branchToggleTopOf,
 } from "./branch-toggle-shape.ts";
 import { BranchToggle } from "./branch-toggle.tsx";
+import { BROWSER_FRAMES, BROWSER_TIMER } from "./browser-scheduler.ts";
 import { categoryLabelSizeOn } from "./category-label.ts";
 import { boxPlaceOf } from "./detail-meta.ts";
 import { drawingsFor, drawnLayersOf, planeDrawingsOf } from "./drawn-view.ts";
@@ -206,12 +207,7 @@ export const RoadmapMap = ({
       onViewSettle(opened, opening);
       setDrawnLayers((drawn) => drawnLayersOf(drawn.views.map(() => opened)));
       setScreen(measuredScreenOf(opening));
-      const frames = {
-        cancel: (frameId: number) => {
-          cancelAnimationFrame(frameId);
-        },
-        request: (callback: () => void) => requestAnimationFrame(callback),
-      };
+      const frames = BROWSER_FRAMES;
       const catchUp = createLayerCatchUp(
         Array.from({ length: layerCount }, (_, layer) => layer),
         frames,
@@ -229,12 +225,7 @@ export const RoadmapMap = ({
           onViewSettle(settled, sizeOnScreen());
           catchUp.start(settled);
         },
-        {
-          clear: (timerId) => {
-            window.clearTimeout(timerId);
-          },
-          start: (callback, delayMs) => window.setTimeout(callback, delayMs),
-        },
+        BROWSER_TIMER,
         VIEW_SETTLE_MS,
         () => isPressed(gesture.current)
       );

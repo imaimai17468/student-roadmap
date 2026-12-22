@@ -576,13 +576,15 @@ export default defineConfig({
     },
     {
       // `roadmap-page.tsx` hands `localStorage` to the progress store and runs
-      // the celebration's clear timer with `setTimeout` itself, and
-      // `roadmap-map.tsx` hands `setTimeout` to `watchViewSettle`. A component
-      // imports no Effect, so the `KeyValueStore` and `Effect.sleep` the rule
-      // names are out of reach.
+      // the celebration's clear timer with `setTimeout` itself,
+      // `roadmap-map.tsx` hands `setTimeout` to `watchViewSettle`, and
+      // `browser-scheduler.ts` holds the browser's frames and timer that both
+      // hand to the map's moving parts. A component imports no Effect, so the
+      // `KeyValueStore` and `Effect.sleep` the rule names are out of reach.
       files: [
         "src/features/roadmap/roadmap-page.tsx",
         "src/features/roadmap/roadmap-map.tsx",
+        "src/features/roadmap/browser-scheduler.ts",
       ],
       rules: { "effect/noGlobals": "off" },
     },
