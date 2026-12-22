@@ -17,7 +17,10 @@ import type { BranchOpenCause, BranchOpening } from "./branch-opening.ts";
 import { NO_OPENING, openingOf } from "./branch-opening.ts";
 import { BranchPanelToggle } from "./branch-panel-toggle.tsx";
 import { createBranchStore } from "./branch-store.ts";
-import { shownBranchToggleOf } from "./branch-toggle-shape.ts";
+import {
+  branchToggleGrowthOn,
+  shownBranchToggleOf,
+} from "./branch-toggle-shape.ts";
 import type { BranchView } from "./branches.ts";
 import {
   EXPANDED_BRANCHES,
@@ -116,7 +119,7 @@ import { createTextEffectStore } from "./text-effect-store.ts";
 import { createTourSeenStore } from "./tour-seen-store.ts";
 import { TourSpotlight } from "./tour-spotlight.tsx";
 import { TOUR_STEPS } from "./tour.content.ts";
-import type { Tour } from "./tour.ts";
+import type { Tour, TourLighting } from "./tour.ts";
 import {
   CLOSED_TOUR,
   nextTourChange,
@@ -125,7 +128,9 @@ import {
   surfaceOf,
   tourBoxOf,
   tourFrame,
+  tourLitOf,
   tourTargetsOf,
+  toggleShownOf,
 } from "./tour.ts";
 import { createViewStore } from "./view-store.ts";
 import type { Rect, Size, View, ViewUpdate } from "./viewport.ts";
@@ -137,6 +142,7 @@ import {
   focusView,
   frameView,
   graphToClient,
+  measuredScreenOf,
   openingView,
   zoomAt,
 } from "./viewport.ts";
@@ -502,14 +508,33 @@ const useMapTour = (
   const shown = shownTourOf(tour, hasSeen, TOUR_STEPS);
   const targets = tourTargetsOf(shown);
 
-  const onStepShown = useEffectEvent((shownTargets: readonly string[]) => {
-    const box = tourBoxOf(LAYOUT.nodes, shownTargets);
+  const lit = tourLitOf(shown);
+
+  const onStepShown = useEffectEvent((step: TourLighting) => {
     moveOnMap(mapRef.current, moveView, (rect) => {
       const { anchor, room } = tourFrame(rect);
+      const frameAround = (current: View, toggleGrowth: number) =>
+        frameView(
+          current,
+          tourBoxOf(LAYOUT.nodes, step, toggleGrowth),
+          anchor,
+          room,
+          LAYOUT.bounds,
+          rect
+        );
+      // The zoom the frame reaches decides how large the toggle is drawn, so
+      // the frame at the toggle's own size tells how large it will be.
+      const screen = measuredScreenOf({
+        height: rect.height,
+        width: rect.width,
+      });
       return {
         anchor,
         update: (current) =>
-          frameView(current, box, anchor, room, LAYOUT.bounds, rect),
+          frameAround(
+            current,
+            branchToggleGrowthOn(screen, frameAround(current, 1), LAYOUT.bounds)
+          ),
       };
     });
   });
@@ -519,7 +544,7 @@ const useMapTour = (
   useEffect(() => {
     const frame = () => {
       if (targets.length > 0) {
-        onStepShown(targets);
+        onStepShown({ lit, targets });
       }
     };
     frame();
@@ -527,7 +552,7 @@ const useMapTour = (
     return () => {
       window.removeEventListener("resize", frame);
     };
-  }, [targets]);
+  }, [lit, targets]);
 
   const finish = () => {
     tourSeenStore.markSeen();
@@ -1063,7 +1088,18 @@ export const RoadmapPage = () => {
     }
   };
 
+  const toggleShown = toggleShownOf(shownTour, LAYOUT.nodes, {
+    key: selectedKeyOf(panel),
+    motion: panel.motion,
+  });
   const branchToggle = shownBranchToggleOf(
+    toggleShown.key,
+    shownMap.branches,
+    BOX_BY_KEY
+  );
+  // The detail panel describes the open item, so its toggle stays on that
+  // item's box while the tour shows another box's toggle on the map.
+  const panelToggle = shownBranchToggleOf(
     selectedKeyOf(panel),
     shownMap.branches,
     BOX_BY_KEY
@@ -1101,7 +1137,7 @@ export const RoadmapPage = () => {
           branchMotions={branchMotionStore}
           branchOpening={branchOpening}
           branchToggle={branchToggle}
-          branchToggleMotion={panel.motion}
+          branchToggleMotion={toggleShown.motion}
           celebration={celebration}
           layout={LAYOUT}
           locked={locked}
@@ -1110,10 +1146,10 @@ export const RoadmapPage = () => {
           onViewChange={changeView}
           onFocusBox={holdFocusedBox}
           onViewSettle={followZoom}
-          overlay={
+          renderOverlay={(toggleGrowth) =>
             shownTour.kind === "open" && (
               <TourSpotlight
-                box={tourBoxOf(LAYOUT.nodes, shownTour.step.targets)}
+                box={tourBoxOf(LAYOUT.nodes, shownTour.step, toggleGrowth)}
                 dimmed={TOUR_DIMMED}
                 holeRef={tourHoleRef}
               />
@@ -1195,11 +1231,11 @@ export const RoadmapPage = () => {
           <NodeDetail
             action={actionFor(shownNode)}
             branchControl={
-              branchToggle.kind === "shown" && (
+              panelToggle.kind === "shown" && (
                 <BranchPanelToggle
-                  mark={branchToggle.mark}
+                  mark={panelToggle.mark}
                   onToggle={() => {
-                    toggleBranch(branchToggle.box.key);
+                    toggleBranch(panelToggle.box.key);
                   }}
                   title={shownNode.title}
                 />

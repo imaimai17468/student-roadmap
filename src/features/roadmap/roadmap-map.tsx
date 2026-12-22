@@ -84,10 +84,11 @@ interface RoadmapMapProps extends Omit<MapNodesProps, "branchMotion"> {
    */
   readonly onViewSettle: (view: View, screen: Size) => void;
   /**
-   * Drawn over the items, inside the map's pan and zoom, under the toggle of
-   * the open item's branch.
+   * Draws what goes over the items, inside the map's pan and zoom, under the
+   * toggle of the open item's branch, given how many times that toggle is
+   * grown at the zoom on screen.
    */
-  readonly overlay?: ReactNode;
+  readonly renderOverlay: (toggleGrowth: number) => ReactNode;
   /** The map's frame on screen, which a pan or a zoom in progress leaves in place. */
   readonly mapRef: RefObject<HTMLDivElement | null>;
   /** The boxes and lines of `layout` drawn, with the branches below the boxes. */
@@ -135,7 +136,7 @@ export const RoadmapMap = ({
   onFocusBox,
   onViewChange,
   onViewSettle,
-  overlay,
+  renderOverlay,
   progress,
   selectedId,
   selectedKey,
@@ -431,7 +432,7 @@ export const RoadmapMap = ({
                       layerView={layerView}
                       viewBox={drawnBounds}
                     >
-                      {overlay}
+                      {renderOverlay(branchToggleGrowth)}
                       {branchToggle.kind === "shown" && (
                         <BranchToggle
                           at={branchToggleTopOf(

@@ -5,6 +5,7 @@ import {
   branchToggleIconPath,
   branchToggleLabel,
   branchToggleText,
+  branchToggleBottomOf,
   branchToggleTopOf,
   branchToggleWidth,
   shownBranchToggleOf,
@@ -178,6 +179,16 @@ describe(branchToggleIconPath, () => {
   it("should point the chevrons together when the branch is open", () => {
     expect(branchToggleIconPath({ kind: "open" }, { x: 0, y: 0 }, 24)).toBe(
       "M 7 20 L 12 15 L 17 20 M 7 4 L 12 9 L 17 4"
+    );
+  });
+});
+
+describe(branchToggleBottomOf, () => {
+  it("should end the pill its own height below its top when it is drawn grown", () => {
+    expect(branchToggleBottomOf({ x: 0, y: 100 }, 2)).toBe(
+      100 +
+        NODE_SIZE.height / 2 +
+        (BRANCH_TOGGLE.gap + BRANCH_TOGGLE.height) * 2
     );
   });
 });
