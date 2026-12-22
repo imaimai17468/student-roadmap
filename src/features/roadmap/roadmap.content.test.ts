@@ -1364,6 +1364,44 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open Git・GitHub as a lesson over five lessons that each lead to steps, from recording a change to a secret left in the history, when the track is listed", () => {
+    expect(
+      Object.fromEntries(
+        below("tc-git").map((id) => [labelOf(id), below(id).map(labelOf)])
+      )
+    ).toStrictEqual({
+      "リモートとGitHub dialog": [
+        "リモートとorigin progress",
+        "fetch・pull・push progress",
+        "プルリクエスト progress",
+      ],
+      "取り消しと復元 dialog": [
+        "未コミットの変更の取り消し progress",
+        "コミットの取り消し progress",
+        "stash progress",
+        "reflog progress",
+      ],
+      "変更を記録する dialog": [
+        "リポジトリ progress",
+        "コミット progress",
+        "差分と履歴の確認 progress",
+        ".gitignore progress",
+        "ブランチ progress",
+      ],
+      "履歴に残った秘密情報 dialog": [
+        "鍵の無効化・再発行 progress",
+        "履歴からの除去 progress",
+        "コミット前の検査 progress",
+      ],
+      "履歴をまとめる dialog": [
+        "merge・rebase progress",
+        "コンフリクトの解消 progress",
+        "rebase -i progress",
+        "cherry-pick progress",
+      ],
+    });
+  });
+
   it("should open 形式手法 under 共通技術 as a lesson over its lesson and steps, when the track is listed", () => {
     expect(below("tc-formal").map(labelOf)).toStrictEqual([
       "何を証明したのか dialog",
