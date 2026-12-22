@@ -88,6 +88,18 @@ export const toggledBranch = (
   withBranch(branches, box, FLIPPED[branchStateOf(branches, box)]);
 
 /**
+ * `branches` with each of `boxes` open, or `branches` itself where they are
+ * open already.
+ */
+export const openedBranches = (
+  branches: BranchView,
+  boxes: readonly BranchBox[]
+): BranchView =>
+  Array.reduce(boxes, branches, (opened, box) =>
+    withBranch(opened, box, "open")
+  );
+
+/**
  * `branches` with every box above each of `keys` open, so the boxes of
  * `keys` show while every other branch stays as it was, or `branches` itself
  * where they are open already. A key `boxes` does not hold opens nothing.
@@ -106,9 +118,7 @@ export const revealedBranches = (
           ...above(parentKey),
         ]),
     });
-  return Array.reduce(keys.flatMap(above), branches, (opened, box) =>
-    withBranch(opened, box, "open")
-  );
+  return openedBranches(branches, keys.flatMap(above));
 };
 
 const StoredBranchesSchema = Schema.fromJsonString(

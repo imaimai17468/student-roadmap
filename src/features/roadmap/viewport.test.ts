@@ -6,7 +6,7 @@ import {
   READABLE_PIXELS_PER_UNIT,
   WIDE_SCREEN,
 } from "./map.tuning.ts";
-import type { KeyCommand, Size, View } from "./viewport.ts";
+import type { MoveCommand, Size, View } from "./viewport.ts";
 import {
   applyKeyCommand,
   applyPinch,
@@ -217,7 +217,7 @@ describe(applyKeyCommand, () => {
   const view = { scale: 2, x: 5, y: 5 };
   const center = { x: 0, y: 0 };
 
-  const cases: readonly (readonly [string, KeyCommand, View])[] = [
+  const cases: readonly (readonly [string, MoveCommand, View])[] = [
     [
       "a pan moves the view",
       { delta: { x: 1, y: 2 }, kind: "pan" },
@@ -228,8 +228,6 @@ describe(applyKeyCommand, () => {
       { factor: 2, kind: "zoom" },
       { scale: 4, x: 10, y: 10 },
     ],
-    ["fit returns to the whole graph", { kind: "fit" }, FIT_VIEW],
-    ["no command leaves the view alone", { kind: "none" }, view],
   ];
 
   it.each(cases)("%s", (_label, command, expected) => {

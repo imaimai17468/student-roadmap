@@ -11,6 +11,8 @@ import { Button } from "@/shared/ui/button";
 import { TOUR_COPY } from "./tour.content.ts";
 
 export interface MapControlsProps {
+  /** What the button that fits the map's drawing into the screen says it fits. */
+  readonly fitLabel: string;
   /** Hides the boxes below every box but the first ones of each track. */
   readonly onCollapseAll: () => void;
   /** Shows every box on the map. */
@@ -29,6 +31,7 @@ export interface MapControlsProps {
  * the map's branches, above the zoom buttons.
  */
 export const MapControls = ({
+  fitLabel,
   onCollapseAll,
   onExpandAll,
   onFit,
@@ -87,12 +90,7 @@ export const MapControls = ({
       <Button aria-label="縮小" onClick={onZoomOut} size="icon" variant="ghost">
         <MinusIcon />
       </Button>
-      <Button
-        aria-label="全体を表示"
-        onClick={onFit}
-        size="icon"
-        variant="ghost"
-      >
+      <Button aria-label={fitLabel} onClick={onFit} size="icon" variant="ghost">
         <MaximizeIcon />
       </Button>
     </div>

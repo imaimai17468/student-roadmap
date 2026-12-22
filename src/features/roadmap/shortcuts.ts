@@ -1,5 +1,5 @@
 import type { LineStep } from "./lesson.ts";
-import type { KeyCommand } from "./viewport.ts";
+import type { MoveCommand } from "./viewport.ts";
 import { keyCommand } from "./viewport.ts";
 
 /**
@@ -10,7 +10,9 @@ export type Surface = "map" | "lesson" | "tour";
 
 /** What a key pressed anywhere on the page does. */
 export type Shortcut =
-  | { readonly kind: "map"; readonly command: KeyCommand }
+  | { readonly kind: "map"; readonly command: MoveCommand }
+  /** Fits what the map draws into the screen. */
+  | { readonly kind: "fit" }
   | { readonly kind: "close" }
   | { readonly kind: "leaveLesson" }
   | { readonly kind: "stepLesson"; readonly step: LineStep }
@@ -59,8 +61,8 @@ export const shortcutFor = (
     return { kind: "none" };
   }
   const command = keyCommand(key);
-  if (command.kind === "none") {
-    return { kind: "none" };
+  if (command.kind === "none" || command.kind === "fit") {
+    return { kind: command.kind };
   }
   return { command, kind: "map" };
 };
