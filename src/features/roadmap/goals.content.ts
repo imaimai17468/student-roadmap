@@ -247,6 +247,32 @@ export const START_CHOICES: readonly StartChoice[] = [
         label: "ゲームエンジニア",
       },
       {
+        id: "xr",
+        itemIds: {
+          around: [
+            "tm-ga-engine",
+            "tm-ga-math",
+            "tm-ga-cg",
+            "tm-ux-interaction",
+            "tm-ai-vision",
+            "tc-git",
+          ],
+          core: [
+            "tm-ga-xr",
+            "tm-xr-setup",
+            "tm-xr-tracking",
+            "tm-xr-overlay",
+            "tm-xr-interaction",
+            "tm-xr-comfort",
+            "tm-xr-responsibility",
+            "tm-xr-arm-fatigue",
+          ],
+          try: ["tm-xr-webxr", "tp-product"],
+          work: ["cr-try-internship", "cr-make-portfolio"],
+        },
+        label: "XRエンジニア",
+      },
+      {
         id: "embedded",
         itemIds: {
           around: [
