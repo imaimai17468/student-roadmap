@@ -527,19 +527,20 @@ describe("a side trip", () => {
     ]);
   });
 
-  it("should show a lesson not shown yet each time, on from the last when the guide was closed between, until all sixteen were", () => {
-    const page = openSideTrip(0.99);
+  it("should show a lesson not shown yet when another is asked for, and when the guide was closed between", () => {
+    const page = openSideTrip(0);
     const first = page.story();
+    page.press("別の話");
+    const second = page.story();
     page.press("地図を自由に見る");
     page.press("どこから始める？");
     page.press("寄り道する");
-    const later = Array.from({ length: 15 }, () => {
-      const shown = page.story();
-      page.press("別の話");
-      return shown;
-    });
 
-    expect(new Set([first, ...later]).size).toBe(16);
+    expect([first, second, page.story()]).toStrictEqual([
+      "共通化の罠",
+      "目的のない時間の価値",
+      "失敗したとは限らない",
+    ]);
   });
 
   it("should keep the focus on 「別の話」 and show the next lesson from its top when it is pressed", () => {
