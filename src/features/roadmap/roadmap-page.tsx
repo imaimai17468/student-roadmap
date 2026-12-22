@@ -80,6 +80,10 @@ import type { ProgressStorage } from "./progress-store.ts";
 import { createProgressStore } from "./progress-store.ts";
 import type { Progress, Status } from "./progress.ts";
 import { EMPTY_PROGRESS, statusOf } from "./progress.ts";
+import { createReadLaterStore } from "./read-later-store.ts";
+import { ReadLaterToggle } from "./read-later-toggle.tsx";
+import type { ReadLater } from "./read-later.ts";
+import { EMPTY_READ_LATER, toggledReadLater } from "./read-later.ts";
 import { createReadingPlaceStore } from "./reading-place-store.ts";
 import type { RelatedItem } from "./related-items.ts";
 import { relatedItemsOf } from "./related-items.ts";
@@ -107,7 +111,12 @@ import { drawSideTrip, sideTripStoriesOf } from "./side-trip.ts";
 import { StartGuideDialog } from "./start-guide-dialog.tsx";
 import { StartGuideHint } from "./start-guide-hint.tsx";
 import type { StartGuide } from "./start-guide.ts";
-import { CLOSED_GUIDE, returnedGuide, shownGuideOf } from "./start-guide.ts";
+import {
+  CLOSED_GUIDE,
+  guideHolding,
+  returnedGuide,
+  shownGuideOf,
+} from "./start-guide.ts";
 import { StatusPicker } from "./status-picker.tsx";
 import { createTextEffectStore } from "./text-effect-store.ts";
 import { createTourSeenStore } from "./tour-seen-store.ts";
@@ -182,6 +191,22 @@ const progressStore = createProgressStore(browserStorage, {
 });
 
 const serverProgress = () => EMPTY_PROGRESS;
+
+const readLaterStore = createReadLaterStore(browserStorage, {
+  lessonIds: new Set(
+    NODES.filter((node) => node.mode.kind === "dialog").map((node) => node.id)
+  ),
+  mergedInto: MERGED_ITEMS,
+});
+
+const serverReadLater = () => EMPTY_READ_LATER;
+
+/** Saves the lesson `id` to read later or takes it off, with `listed` the list on screen that shows it, empty where none does. */
+const toggleReadLater = (id: string, listed: ReadLater) => {
+  readLaterStore.save(
+    toggledReadLater(readLaterStore.getSnapshot(), id, listed)
+  );
+};
 
 const tourSeenStore = createTourSeenStore(browserStorage);
 
@@ -688,6 +713,11 @@ export const RoadmapPage = () => {
     progressStore.getSnapshot,
     serverProgress
   );
+  const readLater = useSyncExternalStore(
+    readLaterStore.subscribe,
+    readLaterStore.getSnapshot,
+    serverReadLater
+  );
 
   const branches = useSyncExternalStore(
     branchStore.subscribe,
@@ -1161,6 +1191,15 @@ export const RoadmapPage = () => {
           onStart={() => {
             startLesson(node.id, "detail");
           }}
+          readLaterControl={
+            <ReadLaterToggle
+              isSaved={readLater.includes(node.id)}
+              look="labelled"
+              onToggle={() => {
+                toggleReadLater(node.id, EMPTY_READ_LATER);
+              }}
+            />
+          }
           startButtonRef={startButtonRef}
           status={status}
         />
@@ -1440,6 +1479,11 @@ export const RoadmapPage = () => {
             setStartGuide({ ...view, motion: currentMotion() });
           }}
           onSideTrip={showSideTrip}
+          onToggleReadLater={(id, listed) => {
+            setStartGuide((current) => guideHolding(current, listed));
+            toggleReadLater(id, listed);
+          }}
+          readLater={readLater}
           sources={{
             boxesById: BOX_KEYS_BY_ID,
             links: EDGES,

@@ -13,6 +13,7 @@ import { lockOf } from "./lock.ts";
 import type { Motion } from "./motion.ts";
 import { ITEM_KIND_LABELS } from "./node-search.content.ts";
 import type { Progress } from "./progress.ts";
+import type { ReadLater } from "./read-later.ts";
 import { pathOf } from "./search-result.ts";
 
 /** Where a choice leads: to an item itself, or to each of the items right below it. */
@@ -36,12 +37,17 @@ export interface ThemeRead {
   readonly label: string;
 }
 
-/** A view of the guide: the choices, what one leads to, the lesson `id` of a side trip, the themes, or what one gathers. */
+/**
+ * A view of the guide: the choices, what one leads to, the lesson `id` of a
+ * side trip, the themes, what one gathers, or the lessons to read later, with
+ * those its list keeps once they are taken off.
+ */
 export type StartGuideView =
   | { readonly kind: "choosing" }
   | { readonly choice: StartChoice; readonly kind: "chosen" }
   | { readonly id: string; readonly kind: "side-trip" }
   | { readonly kind: "choosing-theme" }
+  | { readonly held: ReadLater; readonly kind: "read-later" }
   | { readonly kind: "theme"; readonly theme: ThemeRead };
 
 /** The guide on screen, and how the view it shows came there. */
@@ -62,6 +68,20 @@ export const returnedGuide = (guide: StartGuide): StartGuide => {
   return guide;
 };
 
+/**
+ * `guide` with the lessons to read later it shows now held in its list, so
+ * one saved since the list was opened stays there too once it is taken off.
+ */
+export const guideHolding = (
+  guide: StartGuide,
+  listed: ReadLater
+): StartGuide => {
+  if (guide.kind === "read-later") {
+    return { ...guide, held: listed };
+  }
+  return guide;
+};
+
 /** What is on screen of `guide`, which steps aside while a lesson opened from it is open. */
 export const shownGuideOf = (
   guide: StartGuide,
@@ -76,7 +96,7 @@ export const shownGuideOf = (
 /** What a card's first button does: opens the lesson one way or the other, or shows an item that has none. */
 type StartAction = "detail" | "read" | "readAhead";
 
-/** An item a choice or a theme leads to, as its card shows it. */
+/** An item the guide offers to start from, as its card shows it. */
 export interface StartEntry {
   readonly action: StartAction;
   readonly id: string;

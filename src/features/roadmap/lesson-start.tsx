@@ -1,4 +1,4 @@
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import { Button } from "@/shared/ui/button";
 import type { LessonAccess } from "./lesson-access.ts";
 import { LessonPreviewHint } from "./lesson-preview-hint.tsx";
@@ -34,6 +34,8 @@ interface LessonStartProps {
   /** Names of the steps to complete before the lesson counts, named under a preview. */
   readonly blockers: readonly string[];
   readonly onStart: () => void;
+  /** The control that saves the lesson to read later, beside the one that opens it. */
+  readonly readLaterControl: ReactNode;
   readonly startButtonRef: Ref<HTMLButtonElement>;
   readonly status: Status;
 }
@@ -46,6 +48,7 @@ export const LessonStart = ({
   access,
   blockers,
   onStart,
+  readLaterControl,
   startButtonRef,
   status,
 }: LessonStartProps) => {
@@ -58,16 +61,18 @@ export const LessonStart = ({
       {access === "preview" && (
         <LessonPreviewHint blockers={blockers} id={PREVIEW_HINT_ID} />
       )}
-      <Button
-        aria-describedby={button.describedBy}
-        className="self-start"
-        onClick={onStart}
-        ref={startButtonRef}
-        size="lg"
-        variant={button.variant}
-      >
-        {button.label}
-      </Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          aria-describedby={button.describedBy}
+          onClick={onStart}
+          ref={startButtonRef}
+          size="lg"
+          variant={button.variant}
+        >
+          {button.label}
+        </Button>
+        {readLaterControl}
+      </div>
     </div>
   );
 };
