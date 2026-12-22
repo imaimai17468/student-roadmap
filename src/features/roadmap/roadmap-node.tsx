@@ -3,11 +3,10 @@ import { Burst } from "./burst.tsx";
 import type { NodeCelebration } from "./celebration.ts";
 import type { CategoryId, PlacedNode, Point } from "./graph.ts";
 import { labelLines, nodeRoleOf } from "./graph.ts";
-import { nodeStateOf } from "./lock.ts";
 import { BOX_RECT, NODE_SIZE } from "./map.tuning.ts";
 import { nodeAriaLabel } from "./node-aria-label.ts";
 import type { Status } from "./progress.ts";
-import { NODE_STATE_LABELS } from "./roadmap-ui.content.ts";
+import { STATUS_LABELS } from "./roadmap-ui.content.ts";
 import type { StatusMark } from "./status-mark.ts";
 import { statusMarkOf } from "./status-mark.ts";
 
@@ -148,8 +147,6 @@ interface RoadmapNodeProps {
   readonly celebration: NodeCelebration;
   /** Whether this box is the one the open item was picked from or moved to. */
   readonly isCurrent: boolean;
-  /** Drawn faded, because a step before it is not done yet. */
-  readonly isLocked: boolean;
   readonly isSelected: boolean;
   /** Drawn with a second box behind it, because the item has a box under another parent too. */
   readonly isShared: boolean;
@@ -168,7 +165,6 @@ export const RoadmapNode = ({
   category,
   celebration,
   isCurrent,
-  isLocked,
   isSelected,
   isShared,
   notes,
@@ -187,7 +183,7 @@ export const RoadmapNode = ({
       aria-label={nodeAriaLabel(
         node.title,
         trackLabel,
-        NODE_STATE_LABELS[node.mode.kind][nodeStateOf(status, isLocked)],
+        STATUS_LABELS[node.mode.kind][status],
         notes
       )}
       aria-current={isCurrent}
@@ -195,7 +191,6 @@ export const RoadmapNode = ({
       data-map-node=""
       data-category={category}
       data-celebration={celebration}
-      data-locked={isLocked}
       data-node-id={node.id}
       data-role={nodeRoleOf(node)}
       data-selected={isSelected}

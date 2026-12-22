@@ -8,10 +8,11 @@ import type { MeasuredScreen, View } from "./viewport.ts";
 
 interface MapEdgeLayerProps {
   readonly celebration: Celebration;
+  /** The items that are done, whose lines are drawn solid. */
+  readonly doneIds: ReadonlySet<string>;
   readonly edges: readonly PlacedEdge[];
   /** The view the layer is drawn at. */
   readonly layerView: View;
-  readonly locked: ReadonlySet<string>;
   readonly screen: MeasuredScreen;
   readonly selectedId: string;
   /** The graph's bounds, which the map's SVGs are laid out around. */
@@ -21,9 +22,9 @@ interface MapEdgeLayerProps {
 /** A layer of the map's lines, at the widths and dashes `layerView` draws them at. */
 const MapEdgeLayerDrawing = ({
   celebration,
+  doneIds,
   edges,
   layerView,
-  locked,
   screen,
   selectedId,
   viewBox,
@@ -31,15 +32,15 @@ const MapEdgeLayerDrawing = ({
   const size = edgeSizeOn(layerView, viewBox, screen);
   const edgeStyle: MapCustomStyle = {
     "--edge-active-width": `${size.activeWidth}`,
-    "--edge-locked-dash": `${size.dash} ${size.gap}`,
+    "--edge-dash-pattern": `${size.dash} ${size.gap}`,
     "--edge-width": `${size.width}`,
   };
   return (
     <g style={edgeStyle}>
       <MapEdges
         celebration={celebration}
+        doneIds={doneIds}
         edges={edges}
-        locked={locked}
         selectedId={selectedId}
       />
     </g>

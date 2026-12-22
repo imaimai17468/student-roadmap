@@ -93,140 +93,82 @@ const openPage = (progress: Saved, entries = TOUR_SEEN, Page = RoadmapPage) => {
   };
 };
 
-describe("a lesson whose earlier items are not done", () => {
-  it.each<readonly [string, string, string]>([
-    ["expertise-intro", "expertise-intro", "tech-explore"],
-    ["tm-fe-a11y", "tm-fe-a11y", "tm-fe-a11y-wcag"],
-    ["tm-fe-a11y in its other place", "tm-fe-a11y@tm-uiux", "tm-fe-a11y-wcag"],
+/** How many lines the map draws solid. */
+const countSolidLines = (container: HTMLElement) =>
+  container.querySelectorAll('[data-edge-coat="ink"][data-look="solid"]')
+    .length;
+
+describe("an item before which nothing is done", () => {
+  it.each<readonly [string, string]>([
+    ["start", "start"],
+    ["tm-fe-a11y", "tm-fe-a11y"],
+    ["tm-fe-a11y", "tm-fe-a11y@tm-uiux"],
+    ["tm-fe-a11y-wcag", "tm-fe-a11y-wcag"],
   ])(
-    "should leave the progress and the items after it as they were when %s is read ahead to its end and closed",
-    (_name, key, after) => {
+    "should start %s and complete it when its lesson is opened from %s",
+    (id, key) => {
       const page = openPage({});
-      page.openBox(key);
-      const isAfterLocked = () =>
-        page.box(after).getAttribute("aria-label")?.includes("ロック中");
-      const wasAfterLocked = isAfterLocked();
-
-      page.press("先に読む");
-      const completeInLesson = page.queryByRole("button", { name: "完了" });
-      page.readToEnd();
-      page.press("閉じる");
-
-      expect({
-        after: [wasAfterLocked, isAfterLocked()],
-        completeInLesson,
-        focused: document.activeElement?.textContent,
-        saved: page.savedProgress(),
-      }).toStrictEqual({
-        after: [true, true],
-        completeInLesson: null,
-        focused: "先に読む",
-        saved: "{}",
-      });
-    }
-  );
-
-  it("should say it can be read ahead and name the items to complete when its details are open", () => {
-    const page = openPage({});
-    page.openBox("expertise-intro");
-
-    expect(
-      page.getByRole("button", { name: "先に読む" })
-    ).toHaveAccessibleDescription(
-      "先に読めます。進捗を記録するには前の項目を完了してください。 前の項目：「はじめに」"
-    );
-  });
-
-  it("should stay on the last line when → is pressed there, and open from the first line again once closed", () => {
-    const page = openPage({});
-    page.openBox("expertise-intro");
-    page.press("先に読む");
-    page.readToEnd();
-    fireEvent.keyDown(window, { key: "ArrowRight" });
-    page.press("閉じる");
-    page.press("先に読む");
-
-    expect(
-      page.container.querySelector("[data-lesson-place]")?.textContent
-    ).toMatch(/^1 \//u);
-  });
-
-  it("should focus 「閉じる」 when it is opened again on the last line it was left on", () => {
-    const page = openPage({});
-    page.openBox("expertise-intro");
-    page.press("先に読む");
-    page.readToEnd();
-    page.press("メニューに戻る");
-    page.press("先に読む");
-    const focused = document.activeElement?.textContent;
-    page.press("閉じる");
-
-    expect(focused).toBe("閉じる");
-  });
-
-  it("should stay a preview until it is closed when another tab unlocks it, and then offer the lesson that counts", () => {
-    const page = openPage({});
-    page.openBox("expertise-intro");
-    page.press("先に読む");
-    page.saveProgress({ start: "done" });
-    page.readToEnd();
-    page.press("閉じる");
-
-    expect([
-      page.savedProgress(),
-      page.queryByRole("button", { name: "先に読む" }),
-      page.getByRole("button", { name: "はじめる" }),
-    ]).toStrictEqual(['{"start":"done"}', null, document.activeElement]);
-  });
-});
-
-describe("a lesson whose earlier items are done", () => {
-  it.each<readonly [string, string, Saved, string]>([
-    ["start", "start", {}, "expertise-intro"],
-    ["tm-fe-a11y", "tm-fe-a11y", { "tm-uiux": "done" }, "tm-fe-a11y-wcag"],
-    [
-      "tm-fe-a11y",
-      "tm-fe-a11y@tm-uiux",
-      { "tm-uiux": "done" },
-      "tm-fe-a11y-wcag",
-    ],
-  ])(
-    "should start %s, complete it and unlock the item after it when it is opened from %s",
-    (id, key, before, after) => {
-      const page = openPage(before);
       page.openBox(key);
       page.press("はじめる");
       const started = page.savedProgress();
       page.press("完了");
-      page.openBox(after);
 
       expect({
         completed: page.savedProgress(),
-        next: page.queryByRole("button", { name: "はじめる" })?.textContent,
+        focused: document.activeElement?.textContent,
+        isDone: page.box(key).getAttribute("aria-label")?.includes("完了"),
         started,
       }).toStrictEqual({
-        completed: textOf({ ...before, [id]: "done" }),
-        next: "はじめる",
-        started: textOf({ ...before, [id]: "doing" }),
+        completed: textOf({ [id]: "done" }),
+        focused: "はじめる",
+        isDone: true,
+        started: textOf({ [id]: "doing" }),
       });
     }
   );
-});
 
-describe("a step whose earlier items are not done", () => {
-  it("should show its links and keep its statuses disabled when its details are open", () => {
+  it("should move to the next line of its lesson and back when → and ← are pressed", () => {
+    const page = openPage({});
+    page.openBox("start");
+    page.press("はじめる");
+    const place = () =>
+      page.container.querySelector("[data-lesson-place]")?.textContent;
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    const afterNext = place();
+    fireEvent.keyDown(window, { key: "ArrowLeft" });
+
+    expect([afterNext, place()]).toStrictEqual([
+      expect.stringMatching(/^2 \//u),
+      expect.stringMatching(/^1 \//u),
+    ]);
+  });
+
+  it("should save the status of a step when it is picked from its details", () => {
     const page = openPage({});
     page.openBox("tp-product-requirements");
+    fireEvent.click(page.getByRole("radio", { name: "完了" }));
 
-    expect({
-      disabled: page
-        .getAllByRole("radio")
-        .map((radio) => radio.matches(":disabled")),
-      hasLinks:
-        within(page.getByRole("region", { name: "参考資料" })).getAllByRole(
-          "link"
-        ).length > 0,
-    }).toStrictEqual({ disabled: [true, true, true], hasLinks: true });
+    expect(page.savedProgress()).toBe(
+      textOf({ "tp-product-requirements": "done" })
+    );
+  });
+
+  it("should save that a reflection item was touched when it is marked from its details", () => {
+    const page = openPage({});
+    page.openBox("lf-strengths-weaknesses");
+    fireEvent.click(page.getByRole("radio", { name: "触れた・考えた" }));
+
+    expect(page.savedProgress()).toBe('{"lf-strengths-weaknesses":"touched"}');
+  });
+});
+
+describe("the lines of the map", () => {
+  it.each<readonly [string, Saved, number]>([
+    ["draw none solid", {}, 0],
+    ["draw the ones to the six tracks solid", { start: "done" }, 6],
+    ["draw none solid", { start: "doing" }, 0],
+  ])("should %s when the saved progress is %o", (_look, progress, count) => {
+    expect(countSolidLines(openPage(progress).container)).toBe(count);
   });
 });
 
@@ -300,30 +242,27 @@ describe("the guide to where to start", () => {
     ).toStrictEqual(titles);
   });
 
-  it("should return to the card with the progress as it was when a locked lesson is read from it and closed", () => {
+  it("should return to the card with the lesson in progress when it is read from there and left", () => {
     const page = openGuide("まだ何がしたいか分からない");
-    page.pressOn("勉強の始め方", "先に読む");
+    page.pressOn("勉強の始め方", "読む");
     const isGuideAway = page.queryByRole("dialog") === null;
-    page.readToEnd();
-    page.press("閉じる");
+    page.press("メニューに戻る");
 
     expect([isGuideAway, focused(), page.savedProgress()]).toStrictEqual([
       true,
-      ["先に読む", "start-card-te-start"],
-      "{}",
+      ["読む", "start-card-te-start"],
+      textOf({ "te-start": "doing" }),
     ]);
   });
 
-  it("should save an unlocked lesson as done and return to its card when it is completed from there", () => {
-    const page = openGuide("まだ何がしたいか分からない", {
-      "expertise-intro": "done",
-    });
+  it("should save the lesson as done and return to its card when it is completed from there", () => {
+    const page = openGuide("まだ何がしたいか分からない");
     page.pressOn("探索駆動", "読む");
     page.press("完了");
 
     expect([focused(), page.savedProgress()]).toStrictEqual([
       ["読む", "start-card-tech-explore"],
-      textOf({ "expertise-intro": "done", "tech-explore": "done" }),
+      textOf({ "tech-explore": "done" }),
     ]);
   });
 
@@ -448,32 +387,31 @@ describe("the guide to where to start", () => {
     }
   );
 
-  it("should say which lesson the button reads ahead when a theme holds a locked lesson", () => {
+  it("should say which lesson the button reads when a theme holds a lesson", () => {
     const page = openGuide("テーマで読む");
     page.press("役に立つことだけが価値か");
 
     expect(
       within(
         page.getByRole("listitem", { name: "エンジニアにならなくてもいい" })
-      ).getByRole("button", { name: "先に読む" })
+      ).getByRole("button", { name: "読む" })
     ).toHaveAccessibleDescription("エンジニアにならなくてもいい");
   });
 
-  it("should return to the card in the theme when a lesson read from it is closed", () => {
+  it("should return to the card in the theme when a lesson read from it is left", () => {
     const page = openGuide("テーマで読む");
     page.press("役に立つことだけが価値か");
-    page.pressOn("エンジニアにならなくてもいい", "先に読む");
-    page.readToEnd();
-    page.press("閉じる");
+    page.pressOn("エンジニアにならなくてもいい", "読む");
+    page.press("メニューに戻る");
 
     expect([
       focused(),
       page.getByRole("dialog").dataset.motion,
       page.savedProgress(),
     ]).toStrictEqual([
-      ["先に読む", "start-card-lf-not-becoming-engineer"],
+      ["読む", "start-card-lf-not-becoming-engineer"],
       "instant",
-      "{}",
+      textOf({ "lf-not-becoming-engineer": "doing" }),
     ]);
   });
 
@@ -514,15 +452,15 @@ describe("a side trip", () => {
     expect([
       document.activeElement?.textContent,
       page.getByRole("article").textContent,
-      page.getByRole("button", { name: "先に読む" }),
+      page.getByRole("button", { name: "読む" }),
     ]).toStrictEqual([
       "こんな話もあります",
       expect.stringMatching(
         /^能力形成 › 技術を学ぶ › 手段駆動 › フロントエンド共通化の罠共通化は/u
       ),
       page.getByRole("button", {
-        description:
-          "共通化の罠 先に読めます。進捗を記録するには前の項目を完了してください。",
+        description: "共通化の罠",
+        name: "読む",
       }),
     ]);
   });
@@ -556,36 +494,35 @@ describe("a side trip", () => {
     ]).toStrictEqual([true, [[{ top: 0 }]]]);
   });
 
-  it("should return to the same lesson with the progress as it was when it is read ahead and closed", () => {
+  it("should return to the same lesson, in progress, when it is read and left", () => {
     const page = openSideTrip(0.99);
     const before = page.story();
-    page.press("先に読む");
+    page.press("読む");
     const isGuideAway = page.queryByRole("dialog") === null;
-    page.readToEnd();
-    page.press("閉じる");
+    page.press("メニューに戻る");
 
     expect([
       isGuideAway,
       page.story(),
       focused(),
       page.savedProgress(),
-    ]).toStrictEqual([true, before, ["先に読む", "side-trip-title"], "{}"]);
+    ]).toStrictEqual([
+      true,
+      before,
+      ["読む", "side-trip-title"],
+      textOf({ "collaboration-intro": "doing" }),
+    ]);
   });
 
-  it("should save an unlocked lesson as done when it is completed from there", () => {
-    const page = openSideTrip(0.99, { start: "done" });
+  it("should save the lesson as done when it is completed from there", () => {
+    const page = openSideTrip(0.99);
     page.press("読む");
     page.press("完了");
 
     expect([page.story(), focused(), page.savedProgress()]).toStrictEqual([
       "他者との向き合い方",
       ["読む", "side-trip-title"],
-      textOf(
-        Object.fromEntries([
-          ["start", "done"],
-          ["collaboration-intro", "done"],
-        ])
-      ),
+      textOf({ "collaboration-intro": "done" }),
     ]);
   });
 
@@ -650,7 +587,7 @@ describe("the lessons to read later", () => {
     expect([isNextSaved, page.story()]).toStrictEqual([false, title]);
   });
 
-  it("should list a locked lesson first and leave the progress alone when it is saved from its details", () => {
+  it("should list a lesson first and leave the progress alone when it is saved from its details", () => {
     standInForDialog();
     const page = openPage({}, [
       ...TOUR_SEEN,
@@ -728,13 +665,13 @@ describe("the lessons to read later", () => {
   it("should offer to put a lesson back when it was saved after the list was opened", () => {
     const page = openReadLater("ai-learning");
     fireEvent.click(
-      page.card("AIを用いた学習").getByRole("button", { name: "先に読む" })
+      page.card("AIを用いた学習").getByRole("button", { name: "読む" })
     );
     page.readToEnd();
     page.press("下手である時間");
     fireEvent.click(page.getByRole("button", saveButton));
     page.press("「AIを用いた学習」に戻る");
-    page.press("閉じる");
+    page.press("完了");
     page.toggle("下手である時間");
     const takenOff = [
       page.titles(),
@@ -1104,7 +1041,7 @@ describe("the end of a lesson with related items", () => {
     const page = openTrailPage();
     page.openBox("te-works");
     const before = page.place();
-    page.press("先に読む");
+    page.press("はじめる");
     const onFirstLine = page.related("lf-unequal-start");
     page.readToEnd();
     const { lesson } = page.place();
@@ -1112,7 +1049,7 @@ describe("the end of a lesson with related items", () => {
     const followed = page.place();
     page.press("「他者の成果に触れる」に戻る");
     const back = page.place();
-    page.press("閉じる");
+    page.press("完了");
 
     expect({
       back,
@@ -1123,14 +1060,14 @@ describe("the end of a lesson with related items", () => {
       back: { ...before, focused: "lf-unequal-start", lesson },
       followed: [undefined, "lf-unequal-start"],
       onFirstLine: null,
-      saved: "{}",
+      saved: textOf({ "te-works": "done" }),
     });
   });
 
   it("should bring the reader back to the whole text when they followed one from it", () => {
     const page = openTrailPage();
     page.openBox("te-works");
-    page.press("先に読む");
+    page.press("はじめる");
     fireEvent.click(
       page.getAllByRole("button", { name: "全文" })[0] ?? page.container
     );
@@ -1143,9 +1080,8 @@ describe("the end of a lesson with related items", () => {
     ]).toStrictEqual([false, "lf-unequal-start"]);
   });
 
-  it("should keep the lesson one that counts, without completing it, when the reader comes back to it", () => {
-    const before = { "tech-explore": "done" } satisfies Saved;
-    const page = openTrailPage(before);
+  it("should leave the lesson in progress when the reader comes back to it", () => {
+    const page = openTrailPage();
     page.openBox("te-works");
     page.press("はじめる");
     page.readToEnd();
@@ -1155,15 +1091,15 @@ describe("the end of a lesson with related items", () => {
     page.press("完了");
 
     expect([back, page.savedProgress()]).toStrictEqual([
-      textOf({ ...before, "te-works": "doing" }),
-      textOf({ ...before, "te-works": "done" }),
+      textOf({ "te-works": "doing" }),
+      textOf({ "te-works": "done" }),
     ]);
   });
 
   it("should stay closed with the map in place when the reader closes the details before the page goes back to the lesson", () => {
     const page = openTrailPage();
     page.openBox("te-works");
-    page.press("先に読む");
+    page.press("はじめる");
     page.readToEnd();
     page.follow("lf-unequal-start");
     const { view } = page.place();
@@ -1174,9 +1110,9 @@ describe("the end of a lesson with related items", () => {
     transitions.run();
     const after = page.place();
     page.openBox("te-works");
-    page.press("先に読む");
+    page.press("はじめる");
     transitions.run();
-    page.press("閉じる");
+    page.press("完了");
     transitions.run();
 
     expect([after.lesson, after.selected, after.view]).toStrictEqual([
@@ -1188,7 +1124,7 @@ describe("the end of a lesson with related items", () => {
 
   it("should bring the reader back to the card they read the lesson from when they followed an item from it", () => {
     const page = openGuide("AIをどう使えばいいか知りたい");
-    page.pressOn("AIを用いた学習", "先に読む");
+    page.pressOn("AIを用いた学習", "読む");
     page.readToEnd();
     fireEvent.click(
       page.container.querySelector('[data-related-id="te-start-being-bad"]') ??
@@ -1196,7 +1132,7 @@ describe("the end of a lesson with related items", () => {
     );
     const isGuideAway = page.queryByRole("dialog") === null;
     page.press("「AIを用いた学習」に戻る");
-    page.press("閉じる");
+    page.press("完了");
     const onCard = focused();
     page.press("閉じる");
 
@@ -1207,16 +1143,14 @@ describe("the end of a lesson with related items", () => {
       page.savedProgress(),
     ]).toStrictEqual([
       true,
-      ["先に読む", "start-card-ai-learning"],
+      ["読む", "start-card-ai-learning"],
       null,
-      "{}",
+      textOf({ "ai-learning": "done" }),
     ]);
   });
 
   it("should show on the map that the lesson is done when it is completed before the page moves to the item followed from it", () => {
-    const page = openGuide("AIをどう使えばいいか知りたい", {
-      "tech-ai": "done",
-    });
+    const page = openGuide("AIをどう使えばいいか知りたい");
     page.pressOn("AIを用いた学習", "読む");
     page.readToEnd();
     const frames = holdFrames();
@@ -1238,7 +1172,7 @@ describe("the end of a lesson with related items", () => {
   it("should move focus to 「前へ」 when it is pressed with focus on a related item", () => {
     const page = openTrailPage();
     page.openBox("te-works");
-    page.press("先に読む");
+    page.press("はじめる");
     page.readToEnd();
     const item = page.related("lf-unequal-start");
     item?.focus();
@@ -1246,7 +1180,7 @@ describe("the end of a lesson with related items", () => {
     const focusedText = document.activeElement?.textContent;
     const onLineBefore = page.related("lf-unequal-start");
     page.press("次へ");
-    page.press("閉じる");
+    page.press("完了");
 
     expect([focusedText, onLineBefore]).toStrictEqual(["前へ", null]);
   });

@@ -1,22 +1,18 @@
 import { CELEBRATION_DURATIONS, GROW_OVERLAP } from "./celebration.tuning.ts";
-import type { PlacedEdge, RoadmapEdge } from "./graph.ts";
-import { lockOf } from "./lock.ts";
+import type { PlacedEdge } from "./graph.ts";
 import type { Progress, Status } from "./progress.ts";
-import { statusOf, withStatus } from "./progress.ts";
+import { statusOf } from "./progress.ts";
 
 /**
  * Whether a celebration is held back while something else still moves, such
  * as the lesson closing, or is playing. A held one keeps the lines it grows
- * undrawn and the items it opens looking locked, so nothing shows before it
- * plays.
+ * dashed, so nothing shows before it plays.
  */
 export type CelebrationPhase = "waiting" | "playing";
 
 /**
- * The completion animation the map plays: `nodeId` bursts, the lines in
- * `growingEdgeIds` grow from it towards the items it leaves open, and the
- * items in `unlockedIds`, which the completion opened, lose their locked look
- * as their line arrives.
+ * The completion animation the map plays: `nodeId` bursts, and the lines in
+ * `growingEdgeIds` grow solid from it towards the items after it.
  * `shownStatuses` holds the status an item is drawn with in place of its
  * saved one, which keeps `nodeId` looking as it did until it bursts.
  */
@@ -28,7 +24,6 @@ export type Celebration =
       readonly nodeId: string;
       readonly phase: CelebrationPhase;
       readonly shownStatuses: ReadonlyMap<string, Status>;
-      readonly unlockedIds: ReadonlySet<string>;
     };
 
 export const NO_CELEBRATION: Celebration = { kind: "none" };
@@ -40,13 +35,6 @@ export interface StatusChange {
   readonly status: Status;
 }
 
-export interface CelebrationGraph {
-  /** The lines as the map draws them. */
-  readonly edges: readonly PlacedEdge[];
-  /** The order of the items, which decides what is locked. */
-  readonly links: readonly RoadmapEdge[];
-}
-
 /**
  * The animation a change of status plays, held until `playingCelebration`
  * starts it. Every change to done plays one, whether a lesson's finish or
@@ -55,34 +43,25 @@ export interface CelebrationGraph {
  * made it, so every way of completing an item shows the same result.
  */
 export const celebrationOf = (
-  change: StatusChange,
-  graph: CelebrationGraph
+  { id, progress, status }: StatusChange,
+  edges: readonly PlacedEdge[]
 ): Celebration => {
-  const { id, progress, status } = change;
   if (status !== "done") {
     return NO_CELEBRATION;
   }
-  const growing = graph.edges.filter((edge) => edge.sourceId === id);
-  const after = withStatus(progress, id, status);
-  const isOpenAfter = (targetId: string) =>
-    lockOf(targetId, graph.links, after).kind === "open";
-  const leftOpen = growing.filter(({ targetIds }) =>
-    targetIds.some(isOpenAfter)
-  );
-  const unlockedIds = leftOpen.flatMap(({ targetIds }) =>
-    targetIds.filter(
-      (targetId) =>
-        isOpenAfter(targetId) &&
-        lockOf(targetId, graph.links, progress).kind !== "open"
-    )
-  );
   return {
-    growingEdgeIds: new Set(leftOpen.map((edge) => edge.id)),
+    growingEdgeIds: new Set(
+      edges.flatMap((edge) => {
+        if (edge.sourceId === id) {
+          return [edge.id];
+        }
+        return [];
+      })
+    ),
     kind: "burst",
     nodeId: id,
     phase: "waiting",
     shownStatuses: new Map([[id, statusOf(progress, id)]]),
-    unlockedIds: new Set(unlockedIds),
   };
 };
 
@@ -96,14 +75,13 @@ export const playingCelebration = (celebration: Celebration): Celebration => {
 
 /** What each role in a celebration shows in each phase. */
 const ROLE_IN_PHASE = {
-  playing: { burst: "burst", grow: "grow", unlock: "unlock" },
-  waiting: { burst: "awaitBurst", grow: "awaitGrow", unlock: "awaitUnlock" },
+  playing: { burst: "burst", grow: "grow" },
+  waiting: { burst: "awaitBurst", grow: "awaitGrow" },
 } satisfies Record<
   CelebrationPhase,
   {
     readonly burst: NodeCelebration;
     readonly grow: EdgeCelebration;
-    readonly unlock: NodeCelebration;
   }
 >;
 
@@ -123,12 +101,7 @@ export const shownStatusOf = (
 };
 
 /** The part an item plays in a celebration. */
-export type NodeCelebration =
-  | "burst"
-  | "unlock"
-  | "awaitBurst"
-  | "awaitUnlock"
-  | "none";
+export type NodeCelebration = "burst" | "awaitBurst" | "none";
 
 export const nodeCelebrationOf = (
   celebration: Celebration,
@@ -137,23 +110,15 @@ export const nodeCelebrationOf = (
   if (celebration.kind === "none") {
     return "none";
   }
-  const roles = ROLE_IN_PHASE[celebration.phase];
+  const { burst } = ROLE_IN_PHASE[celebration.phase];
   if (celebration.nodeId === id) {
-    return roles.burst;
-  }
-  if (celebration.unlockedIds.has(id)) {
-    return roles.unlock;
+    return burst;
   }
   return "none";
 };
 
 /** The part a line plays in a celebration. */
-export type EdgeCelebration =
-  | "grow"
-  | "awaitGrow"
-  | "unlock"
-  | "awaitUnlock"
-  | "none";
+export type EdgeCelebration = "grow" | "awaitGrow" | "none";
 
 export const edgeCelebrationOf = (
   celebration: Celebration,
@@ -228,7 +193,6 @@ export const playedUpdate = (
 interface CelebrationDurations {
   readonly burst: number;
   readonly grow: number;
-  readonly unlock: number;
 }
 
 /** When each step starts and how long it plays, in milliseconds. */
@@ -237,24 +201,20 @@ interface CelebrationTimeline {
   /** When the last step has finished. */
   readonly end: number;
   readonly grow: { readonly delay: number; readonly duration: number };
-  readonly unlock: { readonly delay: number; readonly duration: number };
 }
 
 /**
- * Chains the steps: the lines start growing `overlap` before the burst ends,
- * and an item unlocks the moment its line arrives.
+ * Chains the steps: the lines start growing `overlap` before the burst ends.
  */
 export const celebrationTimeline = (
   durations: CelebrationDurations,
   overlap: number
 ): CelebrationTimeline => {
   const growDelay = Math.max(0, durations.burst - overlap);
-  const unlockDelay = growDelay + durations.grow;
   return {
     burst: { delay: 0, duration: durations.burst },
-    end: Math.max(durations.burst, unlockDelay + durations.unlock),
+    end: Math.max(durations.burst, growDelay + durations.grow),
     grow: { delay: growDelay, duration: durations.grow },
-    unlock: { delay: unlockDelay, duration: durations.unlock },
   };
 };
 

@@ -5,8 +5,6 @@ import { Button } from "@/shared/ui/button";
 import { BAND_HALFTONE_PATH } from "./band-halftone.ts";
 import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
-import type { LessonEnding } from "./lesson-access.ts";
-import { nextPressOf } from "./lesson-access.ts";
 import { LessonComplete } from "./lesson-complete.tsx";
 import { LessonReadingMode } from "./lesson-reading-mode.tsx";
 import { LessonSlide } from "./lesson-slide.tsx";
@@ -51,14 +49,11 @@ interface LessonViewProps {
   readonly arrival: LessonArrival;
   /** The motion a change the reader starts now plays with. */
   readonly currentMotion: () => Motion;
-  /**
-   * What ends the lesson: 「完了」, there from the first line on, or in a
-   * preview 「閉じる」, which takes the place of 「次へ」 on the last line.
-   */
-  readonly ending: LessonEnding;
   readonly lines: LessonLines;
   /** 「次へ」: the control focus moves to when the lesson opens, and the one → presses. */
   readonly nextButtonRef: Ref<HTMLButtonElement>;
+  /** Called when the reader ends the lesson with 「完了」, which is there from the first line on. */
+  readonly onComplete: () => void;
   readonly onLeave: () => void;
   /**
    * Called with the line, counted from 1, the reader is on or heading to
@@ -87,16 +82,15 @@ interface LessonViewProps {
  * A dialog item's lesson over the whole screen: a card the guide speaks from,
  * with the guide at its top left, the title in its top band, and only the
  * line said last in its body, or, once the reader switches to 「全文」,
- * every line at once. A lesson that counts has 「完了」, which can be
- * pressed from the first line on, and a preview closes from its last line. It
- * opens on the line the reader left it on, and reports each line the card moves to.
+ * every line at once. 「完了」 can be pressed from the first line on. It opens
+ * on the line the reader left it on, and reports each line the card moves to.
  */
 export const LessonView = ({
   arrival,
   currentMotion,
-  ending,
   lines,
   nextButtonRef,
+  onComplete,
   onLeave,
   onPlaceChange,
   onShowRelated,
@@ -252,7 +246,6 @@ export const LessonView = ({
                 {mode === "slide" && (
                   <LessonSlide
                     nextButtonRef={nextButtonRef}
-                    nextPress={nextPressOf(screen, ending)}
                     onChooseTextEffect={(effect) => {
                       textEffect.keep(effect);
                       setScreen((current) => chooseTextEffect(current, effect));
@@ -302,13 +295,7 @@ export const LessonView = ({
         </div>
       </div>
 
-      {ending.access === "recorded" && (
-        <LessonComplete
-          onComplete={() => {
-            ending.onComplete();
-          }}
-        />
-      )}
+      <LessonComplete onComplete={onComplete} />
     </section>
   );
 };

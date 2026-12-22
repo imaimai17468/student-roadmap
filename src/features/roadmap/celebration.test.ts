@@ -2,7 +2,6 @@ import { describe, expect, it } from "vite-plus/test";
 import type {
   Celebration,
   CelebrationPhase,
-  CelebrationGraph,
   StatusChange,
 } from "./celebration.ts";
 import {
@@ -43,7 +42,7 @@ const placed = (link: RoadmapEdge): PlacedEdge => ({
   to: { x: 1, y: 1 },
 });
 
-const graph: CelebrationGraph = { edges: links.map(placed), links };
+const edges = links.map(placed);
 
 const progressOf = (entries: Record<string, "doing" | "done">): Progress =>
   new Map(Object.entries(entries));
@@ -58,7 +57,6 @@ const change = (overrides: Partial<StatusChange> = {}): StatusChange => ({
 const burst = (
   nodeId: string,
   growing: readonly string[],
-  unlocked: readonly string[],
   phase: CelebrationPhase = "waiting",
   shown?: Readonly<Record<string, Status>>
 ): Celebration => ({
@@ -67,39 +65,12 @@ const burst = (
   nodeId,
   phase,
   shownStatuses: new Map(Object.entries(shown ?? { [nodeId]: "doing" })),
-  unlockedIds: new Set(unlocked),
 });
 
 describe(celebrationOf, () => {
-  it("should grow the lines to the items it leaves open and unlock only what nothing else still holds when the item becomes done", () => {
-    expect(celebrationOf(change(), graph)).toStrictEqual(
-      burst("start", ["start->a", "start->d"], ["a"])
-    );
-  });
-
-  it("should grow a trunk and unlock the items hung on it that it opens when one of them is still held by another item", () => {
-    const trunk: PlacedEdge = {
-      ...placed({ from: "start", kind: "next", to: "b" }),
-      id: "start->trunk",
-      part: "trunk",
-      targetIds: ["b", "a"],
-    };
-
-    expect(celebrationOf(change(), { edges: [trunk], links })).toStrictEqual(
-      burst("start", ["start->trunk"], ["a"])
-    );
-  });
-
-  it("should leave a trunk still when every item hung on it stays locked", () => {
-    const trunk: PlacedEdge = {
-      ...placed({ from: "start", kind: "next", to: "b" }),
-      id: "start->trunk",
-      part: "trunk",
-      targetIds: ["b"],
-    };
-
-    expect(celebrationOf(change(), { edges: [trunk], links })).toStrictEqual(
-      burst("start", [], [])
+  it("should burst and grow every line that leaves the item when it becomes done", () => {
+    expect(celebrationOf(change(), edges)).toStrictEqual(
+      burst("start", ["start->a", "start->b", "start->d"])
     );
   });
 
@@ -107,25 +78,25 @@ describe(celebrationOf, () => {
     expect(
       celebrationOf(
         change({ id: "c", progress: progressOf({ a: "done" }) }),
-        graph
+        edges
       )
-    ).toStrictEqual(burst("c", [], [], "waiting", { c: "todo" }));
+    ).toStrictEqual(burst("c", [], "waiting", { c: "todo" }));
   });
 
   it("should play nothing when the new status is not done", () => {
-    expect(celebrationOf(change({ status: "doing" }), graph)).toBe(
+    expect(celebrationOf(change({ status: "doing" }), edges)).toBe(
       NO_CELEBRATION
     );
   });
 
-  it("should play again, unlocking nothing new and keeping the done look until it bursts, when the item was already done", () => {
+  it("should play again, keeping the done look until it bursts, when the item was already done", () => {
     expect(
       celebrationOf(
         change({ progress: progressOf({ a: "done", start: "done" }) }),
-        graph
+        edges
       )
     ).toStrictEqual(
-      burst("start", ["start->a", "start->d"], [], "waiting", {
+      burst("start", ["start->a", "start->b", "start->d"], "waiting", {
         start: "done",
       })
     );
@@ -134,9 +105,9 @@ describe(celebrationOf, () => {
 
 describe(playingCelebration, () => {
   it("should start a held celebration when it plays something", () => {
-    expect(
-      playingCelebration(burst("start", ["start->a"], ["a"]))
-    ).toStrictEqual(burst("start", ["start->a"], ["a"], "playing", {}));
+    expect(playingCelebration(burst("start", ["start->a"]))).toStrictEqual(
+      burst("start", ["start->a"], "playing", {})
+    );
   });
 
   it("should play nothing when given nothing", () => {
@@ -147,17 +118,15 @@ describe(playingCelebration, () => {
 describe(nodeCelebrationOf, () => {
   it.each<readonly [string, CelebrationPhase, string]>([
     ["burst", "playing", "start"],
-    ["unlock", "playing", "a"],
     ["none", "playing", "b"],
     ["awaitBurst", "waiting", "start"],
-    ["awaitUnlock", "waiting", "a"],
     ["none", "waiting", "b"],
   ])(
     "should give %s when the phase is %s and the item is %s",
     (part, phase, id) => {
-      expect(
-        nodeCelebrationOf(burst("start", ["start->a"], ["a"], phase), id)
-      ).toBe(part);
+      expect(nodeCelebrationOf(burst("start", ["start->a"], phase), id)).toBe(
+        part
+      );
     }
   );
 
@@ -175,9 +144,9 @@ describe(edgeCelebrationOf, () => {
   ])(
     "should give %s when the phase is %s and the line is %s",
     (part, phase, id) => {
-      expect(
-        edgeCelebrationOf(burst("start", ["start->a"], [], phase), id)
-      ).toBe(part);
+      expect(edgeCelebrationOf(burst("start", ["start->a"], phase), id)).toBe(
+        part
+      );
     }
   );
 
@@ -187,33 +156,27 @@ describe(edgeCelebrationOf, () => {
 });
 
 describe(celebrationTimeline, () => {
-  it("should start the lines the overlap before the burst ends and unlock as they arrive when the burst is longer than the overlap", () => {
-    expect(
-      celebrationTimeline({ burst: 450, grow: 450, unlock: 200 }, 200)
-    ).toStrictEqual({
+  it("should start the lines the overlap before the burst ends when the burst is longer than the overlap", () => {
+    expect(celebrationTimeline({ burst: 450, grow: 450 }, 200)).toStrictEqual({
       burst: { delay: 0, duration: 450 },
-      end: 900,
+      end: 700,
       grow: { delay: 250, duration: 450 },
-      unlock: { delay: 700, duration: 200 },
     });
   });
 
   it("should start the lines with the burst when the overlap is longer than the burst", () => {
-    expect(
-      celebrationTimeline({ burst: 100, grow: 300, unlock: 100 }, 200).grow
-        .delay
-    ).toBe(0);
+    expect(celebrationTimeline({ burst: 100, grow: 300 }, 200).grow.delay).toBe(
+      0
+    );
   });
 
-  it("should end with the burst when the burst outlasts the lines and the unlock", () => {
-    expect(
-      celebrationTimeline({ burst: 900, grow: 100, unlock: 100 }, 800).end
-    ).toBe(900);
+  it("should end with the burst when the burst outlasts the lines", () => {
+    expect(celebrationTimeline({ burst: 900, grow: 100 }, 800).end).toBe(900);
   });
 });
 
 describe(shownStatusOf, () => {
-  const waiting = burst("start", [], [], "waiting", { start: "doing" });
+  const waiting = burst("start", [], "waiting", { start: "doing" });
 
   it.each<readonly [Status, string, Celebration]>([
     ["doing", "start", waiting],
@@ -229,10 +192,10 @@ describe(shownStatusOf, () => {
 });
 
 describe(heldUpdate, () => {
-  const playing = playingCelebration(burst("start", [], []));
+  const playing = playingCelebration(burst("start", []));
 
   it("should show the celebration when it plays something", () => {
-    const held = burst("start", [], []);
+    const held = burst("start", []);
 
     expect(heldUpdate(playing, "start", held)).toStrictEqual({
       celebration: held,
@@ -242,7 +205,7 @@ describe(heldUpdate, () => {
 
   it.each<readonly [CelebrationPhase, Celebration]>([
     ["playing", playing],
-    ["waiting", burst("start", [], [])],
+    ["waiting", burst("start", [])],
   ])(
     "should take the celebration off the map when it is %s on the item that changed to something other than done",
     (_, shown) => {
@@ -264,11 +227,11 @@ describe(heldUpdate, () => {
 });
 
 describe(playedUpdate, () => {
-  const held = burst("start", [], []);
+  const held = burst("start", []);
 
   it("should play the held celebration and clear it at the timeline's end when the map still holds it", () => {
     expect(playedUpdate(held, held, CELEBRATION_TIMELINE)).toStrictEqual({
-      celebration: burst("start", [], [], "playing", {}),
+      celebration: burst("start", [], "playing", {}),
       clearsAfter: CELEBRATION_TIMELINE.end,
       kind: "play",
     });
@@ -276,7 +239,7 @@ describe(playedUpdate, () => {
 
   it("should keep what the map shows when another celebration replaced it", () => {
     expect(
-      playedUpdate(burst("a", [], []), held, CELEBRATION_TIMELINE)
+      playedUpdate(burst("a", []), held, CELEBRATION_TIMELINE)
     ).toStrictEqual({ kind: "keep" });
   });
 

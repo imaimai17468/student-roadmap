@@ -1,9 +1,9 @@
 /**
  * How long each step of the completion animation plays, in milliseconds: the
- * completed item's pop and burst, the lines growing to the items after it, and
- * those items losing their locked look as a line arrives.
+ * completed item's pop and burst, and the lines growing solid to the items
+ * after it.
  */
-export const CELEBRATION_DURATIONS = { burst: 450, grow: 450, unlock: 200 };
+export const CELEBRATION_DURATIONS = { burst: 450, grow: 450 };
 
 /**
  * How long before the burst ends the lines start growing, so the two read as

@@ -25,7 +25,6 @@ const renderSearch = () => {
   const view = render(
     <NodeSearchDialog
       boxesById={new Map(NODES.map(({ id }) => [id, [{ key: `${id}-box` }]]))}
-      locked={new Set()}
       nodes={NODES}
       onClose={onClose}
       onPick={onPick}

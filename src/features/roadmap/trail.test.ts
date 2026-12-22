@@ -10,7 +10,6 @@ import {
 import { followedPanel, returnedPanel, stopIdOf } from "./trail.ts";
 
 const pickOf = (id: string): Pick => ({
-  blockers: [],
   boxKey: id,
   focusesHeading: true,
   motion: "move",
@@ -33,19 +32,11 @@ const lessonOf = (panel: Panel): TrailStop => ({
   },
 });
 
-const RETURN = {
-  access: "preview",
-  blockers: ["はじめに"],
-  motion: "fade",
-} as const;
-
 const onA = pickedPanel(INITIAL_PANEL, pickOf("a"));
 
 /** The panel on `panel`'s item with the lesson of `id` open over it. */
 const readingOf = (panel: Panel, id: string) =>
-  lessonOpenedPanel(
-    lessonAskedPanel(panel, { access: "recorded", id, opener: "start-guide" })
-  );
+  lessonOpenedPanel(lessonAskedPanel(panel, { id, opener: "start-guide" }));
 
 describe(stopIdOf, () => {
   it("should name the item whose lesson was open when the reader left a lesson, and the item in the panel otherwise", () => {
@@ -83,20 +74,18 @@ describe(returnedPanel, () => {
     const onB = followedPanel(onA, first, pickOf("b"));
     const second = detailsOf(onB);
     const round = followedPanel(onB, second, pickOf("a"));
-    const backOnB = returnedPanel(round, second, RETURN);
-    const backOnA = returnedPanel(backOnB, first, RETURN);
+    const backOnB = returnedPanel(round, second, "fade");
+    const backOnA = returnedPanel(backOnB, first, "fade");
 
     expect([backOnB, backOnA]).toStrictEqual([
       {
         ...onB,
-        blockers: ["はじめに"],
         focusesHeading: false,
         motion: "fade",
         pickCount: 4,
       },
       {
         ...onA,
-        blockers: ["はじめに"],
         focusesHeading: false,
         motion: "fade",
         pickCount: 5,
@@ -104,14 +93,13 @@ describe(returnedPanel, () => {
     ]);
   });
 
-  it("should open the lesson again, read as decided on the way back and laid out as it was left, over the same panel when the reader left a lesson", () => {
+  it("should open the lesson again, laid out as it was left, over the same panel when the reader left a lesson", () => {
     const reading = readingOf(closedPanel(onA, "instant"), "b");
     const stop = lessonOf(reading);
 
     expect(
-      returnedPanel(followedPanel(reading, stop, pickOf("c")), stop, RETURN)
+      returnedPanel(followedPanel(reading, stop, pickOf("c")), stop, "fade")
     ).toMatchObject({
-      lessonAccess: "preview",
       lessonArrival: { kind: "returned", mode: "whole" },
       lessonId: "b",
       lessonOpener: "start-guide",
@@ -123,15 +111,14 @@ describe(returnedPanel, () => {
 
   it("should open no lesson when one was only asked for as the reader left the details", () => {
     const asked = lessonAskedPanel(onA, {
-      access: "recorded",
       id: "a",
       opener: "detail",
     });
     const stop = detailsOf(asked);
 
     expect(
-      returnedPanel(followedPanel(asked, stop, pickOf("b")), stop, RETURN)
-    ).toMatchObject({ lessonAccess: "recorded", lessonStage: "closed" });
+      returnedPanel(followedPanel(asked, stop, pickOf("b")), stop, "fade")
+    ).toMatchObject({ lessonStage: "closed" });
   });
 
   it("should leave the panel as it is when it was closed since or the stop is not the last one", () => {
@@ -140,8 +127,8 @@ describe(returnedPanel, () => {
     const closed = closedPanel(onB, "instant");
 
     expect([
-      returnedPanel(closed, first, RETURN) === closed,
-      returnedPanel(onB, detailsOf(onA), RETURN) === onB,
+      returnedPanel(closed, first, "fade") === closed,
+      returnedPanel(onB, detailsOf(onA), "fade") === onB,
     ]).toStrictEqual([true, true]);
   });
 });

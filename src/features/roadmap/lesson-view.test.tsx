@@ -1,6 +1,6 @@
 import { act, fireEvent, within } from "@testing-library/react";
 import { createRef } from "react";
-import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
+import { describe, expect, it, onTestFinished } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
 import type { LessonLines } from "./graph.ts";
 import type { ReadingModeSurface } from "./lesson-reading-mode.tsx";
@@ -68,7 +68,7 @@ const renderLesson = (lines: LessonLines) =>
       currentMotion={() => "instant"}
       lines={lines}
       nextButtonRef={createRef()}
-      ending={{ access: "recorded", onComplete: noop }}
+      onComplete={noop}
       onLeave={noop}
       onPlaceChange={noop}
       onShowRelated={noop}
@@ -141,7 +141,7 @@ describe(LessonView, () => {
           "次の段落",
         ]}
         nextButtonRef={createRef()}
-        ending={{ access: "recorded", onComplete: noop }}
+        onComplete={noop}
         onLeave={noop}
         onPlaceChange={noop}
         onShowRelated={noop}
@@ -212,7 +212,7 @@ describe(LessonView, () => {
         currentMotion={() => "instant"}
         lines={["一", "二", "三", "四"]}
         nextButtonRef={createRef()}
-        ending={{ access: "recorded", onComplete: noop }}
+        onComplete={noop}
         onLeave={noop}
         onPlaceChange={(place) => {
           places.push(place);
@@ -246,7 +246,7 @@ describe(LessonView, () => {
         currentMotion={() => "move"}
         lines={["一", "二"]}
         nextButtonRef={createRef()}
-        ending={{ access: "recorded", onComplete: noop }}
+        onComplete={noop}
         onLeave={noop}
         onPlaceChange={(place) => {
           places.push(place);
@@ -288,7 +288,7 @@ describe(LessonView, () => {
         currentMotion={() => "move"}
         lines={["一", "二", "三"]}
         nextButtonRef={createRef()}
-        ending={{ access: "recorded", onComplete: noop }}
+        onComplete={noop}
         onLeave={noop}
         onPlaceChange={(place) => {
           places.push(place);
@@ -326,7 +326,7 @@ describe(LessonView, () => {
           },
         ]}
         nextButtonRef={createRef()}
-        ending={{ access: "recorded", onComplete: noop }}
+        onComplete={noop}
         onLeave={noop}
         onPlaceChange={noop}
         onShowRelated={noop}
@@ -468,7 +468,7 @@ describe(LessonView, () => {
         currentMotion={() => "move"}
         lines={["一", "二"]}
         nextButtonRef={createRef()}
-        ending={{ access: "recorded", onComplete: noop }}
+        onComplete={noop}
         onLeave={noop}
         onPlaceChange={noop}
         onShowRelated={noop}
@@ -503,7 +503,7 @@ describe(LessonView, () => {
         currentMotion={() => "move"}
         lines={["一", "二"]}
         nextButtonRef={createRef()}
-        ending={{ access: "recorded", onComplete: noop }}
+        onComplete={noop}
         onLeave={noop}
         onPlaceChange={noop}
         onShowRelated={noop}
@@ -519,52 +519,5 @@ describe(LessonView, () => {
       container.querySelector<HTMLElement>("[data-lesson-typed]")?.dataset
         .lessonTyped
     ).toBe("whole");
-  });
-});
-
-/** A preview of two lines, opened on its last. */
-const renderPreview = (onClose: () => void) =>
-  render(
-    <LessonView
-      arrival={{ kind: "opened" }}
-      currentMotion={() => "instant"}
-      ending={{ access: "preview", onClose }}
-      lines={["一つ目", "二つ目"]}
-      nextButtonRef={createRef()}
-      onLeave={noop}
-      onPlaceChange={noop}
-      onShowRelated={noop}
-      previousButtonRef={createRef()}
-      related={[]}
-      startPlace={2}
-      textEffect={KEEPS_TYPING}
-      title="UIライブラリ・フレームワーク"
-    />
-  );
-
-describe("the end of a preview", () => {
-  it("should stay open when the reader clicks the last line, and close from 「閉じる」 alone", () => {
-    giveElementsScrollTo();
-    const onClose = vi.fn<() => void>();
-    const { container, getByRole } = renderPreview(onClose);
-    fireEvent.click(container.querySelector("#lesson-line") ?? container);
-    const callsAfterLine = onClose.mock.calls.length;
-    fireEvent.click(getByRole("button", { name: "閉じる" }));
-
-    expect([callsAfterLine, onClose.mock.calls.length]).toStrictEqual([0, 1]);
-  });
-
-  it.each<readonly [string, boolean]>([
-    ["ignore a key held down since an earlier line", true],
-    ["take a key pressed", false],
-  ])("should %s when it reaches 「閉じる」", (_answer, repeat) => {
-    giveElementsScrollTo();
-    const { getByRole } = renderPreview(noop);
-    const isPressed = fireEvent.keyDown(
-      getByRole("button", { name: "閉じる" }),
-      { key: "Enter", repeat }
-    );
-
-    expect(isPressed).toBe(!repeat);
   });
 });

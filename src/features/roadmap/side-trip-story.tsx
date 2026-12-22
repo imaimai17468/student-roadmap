@@ -1,22 +1,12 @@
 import { Button } from "@/shared/ui/button";
 import type { GuideCardProps } from "./guide-card.ts";
 import { SIDE_TRIP_TITLE_ID } from "./guide-card.ts";
-import { LESSON_COPY } from "./roadmap-ui.content.ts";
 import { SIDE_TRIP_COPY } from "./side-trip.content.ts";
 import { START_ACTION_LABELS } from "./start-guide.content.ts";
-import type { StartEntry } from "./start-guide.ts";
 
 interface SideTripStoryProps extends GuideCardProps {
   readonly onAnother: () => void;
 }
-
-const NOTE_ID = "side-trip-note";
-
-const READ_DESCRIPTIONS = {
-  detail: SIDE_TRIP_TITLE_ID,
-  read: SIDE_TRIP_TITLE_ID,
-  readAhead: `${SIDE_TRIP_TITLE_ID} ${NOTE_ID}`,
-} satisfies Record<StartEntry["action"], string>;
 
 /**
  * The one lesson a side trip shows, and the buttons that read it, change it
@@ -67,17 +57,9 @@ export const SideTripStory = ({
       {readLaterControl}
     </div>
     <div className="flex flex-col gap-3" data-detail-part="actions">
-      {entry.action === "readAhead" && (
-        <p
-          className="text-xs leading-relaxed text-muted-foreground"
-          id={NOTE_ID}
-        >
-          {LESSON_COPY.previewNote}
-        </p>
-      )}
       <div className="flex flex-wrap items-center gap-x-1 gap-y-2">
         <Button
-          aria-describedby={READ_DESCRIPTIONS[entry.action]}
+          aria-describedby={SIDE_TRIP_TITLE_ID}
           data-start-action={entry.id}
           onClick={() => {
             onRead(entry.id);

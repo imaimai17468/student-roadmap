@@ -3,6 +3,7 @@ import type { NodeMode } from "./graph.ts";
 import type { Progress, Status } from "./progress.ts";
 import {
   decodeProgress,
+  doneIdsOf,
   EMPTY_PROGRESS,
   encodeProgress,
   STATUSES_OF_KIND,
@@ -137,6 +138,14 @@ describe(statusOf, () => {
     ["has an entry", progressOf({ a: "done" }), "done"],
   ])("should read the status when the item %s", (_label, progress, status) => {
     expect(statusOf(progress, "a")).toBe(status);
+  });
+});
+
+describe(doneIdsOf, () => {
+  it("should hold the items that are done alone when others are started or touched", () => {
+    expect(
+      doneIdsOf(progressOf({ a: "done", b: "doing", c: "done", r: "touched" }))
+    ).toStrictEqual(new Set(["a", "c"]));
   });
 });
 

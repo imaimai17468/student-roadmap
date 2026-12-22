@@ -1,4 +1,3 @@
-import type { LessonAccess } from "./lesson-access.ts";
 import type { Motion } from "./motion.ts";
 import type { Panel, Pick, TrailStop } from "./panel.ts";
 import { pickedPanel } from "./panel.ts";
@@ -24,28 +23,16 @@ export const followedPanel = (
   return current;
 };
 
-/** What going back decides anew, rather than taking it from when the reader left. */
-interface Return {
-  /** How the lesson is read, where the reader left one. */
-  readonly access: LessonAccess;
-  readonly blockers: readonly string[];
-  readonly motion: Motion;
-}
-
 /**
  * What going back to `stop` does to the lesson: a stop on the details keeps no
- * lesson that was only asked for, and one in a lesson opens it again, read as
- * `access` says and laid out as it was left.
+ * lesson that was only asked for, and one in a lesson opens it again, laid out
+ * as it was left.
  */
-const lessonOnReturn = (
-  { reading }: TrailStop,
-  access: LessonAccess
-): Partial<Panel> => {
+const lessonOnReturn = ({ reading }: TrailStop): Partial<Panel> => {
   if (reading.kind === "details") {
     return { lessonStage: "closed" };
   }
   return {
-    lessonAccess: access,
     lessonArrival: { kind: "returned", mode: reading.mode },
   };
 };
@@ -58,15 +45,14 @@ const lessonOnReturn = (
 export const returnedPanel = (
   current: Panel,
   stop: TrailStop,
-  { access, blockers, motion }: Return
+  motion: Motion
 ): Panel => {
   if (current.state !== "open" || current.trail.at(-1) !== stop) {
     return current;
   }
   return {
     ...stop.panel,
-    ...lessonOnReturn(stop, access),
-    blockers,
+    ...lessonOnReturn(stop),
     focusesHeading: false,
     motion,
     pickCount: current.pickCount + 1,

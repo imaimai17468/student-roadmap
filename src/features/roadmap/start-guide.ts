@@ -6,13 +6,9 @@ import type {
   RoadmapEdge,
   RoadmapNode,
 } from "./graph.ts";
-import type { LessonAccess } from "./lesson-access.ts";
-import { lessonAccessOf } from "./lesson-access.ts";
 import type { LessonStage } from "./lesson.ts";
-import { lockOf } from "./lock.ts";
 import type { Motion } from "./motion.ts";
 import { ITEM_KIND_LABELS } from "./node-search.content.ts";
-import type { Progress } from "./progress.ts";
 import type { ReadLater } from "./read-later.ts";
 import { pathOf } from "./search-result.ts";
 
@@ -93,8 +89,8 @@ export const shownGuideOf = (
   return guide;
 };
 
-/** What a card's first button does: opens the lesson one way or the other, or shows an item that has none. */
-type StartAction = "detail" | "read" | "readAhead";
+/** What a card's first button does: opens the lesson, or shows an item that has none. */
+type StartAction = "detail" | "read";
 
 /** An item the guide offers to start from, as its card shows it. */
 export interface StartEntry {
@@ -109,7 +105,7 @@ export interface StartEntry {
   readonly title: string;
 }
 
-/** What `startCardsOf` reads about the map and the reader's progress. */
+/** What `startCardsOf` reads about the map. */
 export interface StartSources {
   /** The boxes of each item, the box in the item's own place first. */
   readonly boxesById: ReadonlyMap<string, readonly Pick<PlacedNode, "key">[]>;
@@ -119,24 +115,13 @@ export interface StartSources {
     Pick<RoadmapNode, "id" | "mode" | "summary" | "title">
   >;
   readonly places: BreadcrumbPlaces;
-  readonly progress: Progress;
 }
 
-const ACTION_OF_ACCESS = {
-  preview: "readAhead",
-  recorded: "read",
-} satisfies Record<LessonAccess, StartAction>;
-
-const actionOf = (
-  id: string,
-  kind: NodeMode["kind"],
-  { links, progress }: StartSources
-): StartAction => {
-  if (kind !== "dialog") {
-    return "detail";
-  }
-  return ACTION_OF_ACCESS[lessonAccessOf(lockOf(id, links, progress))];
-};
+const ACTION_OF_KIND = {
+  dialog: "read",
+  progress: "detail",
+  reflection: "detail",
+} satisfies Record<NodeMode["kind"], StartAction>;
 
 const startIdsOf = (
   { id, kind }: Start,
@@ -145,11 +130,12 @@ const startIdsOf = (
   if (kind === "item") {
     return [id];
   }
-  return links
-    .values()
-    .filter((link) => link.from === id)
-    .map((link) => link.to)
-    .toArray();
+  return links.flatMap((link) =>
+    Option.liftPredicate(link, ({ from }) => from === id).pipe(
+      Option.map(({ to }) => to),
+      Option.toArray
+    )
+  );
 };
 
 const cardOf = (id: string, sources: StartSources): Option.Option<StartEntry> =>
@@ -160,7 +146,7 @@ const cardOf = (id: string, sources: StartSources): Option.Option<StartEntry> =>
     node: Option.fromNullishOr(sources.nodes.get(id)),
   }).pipe(
     Option.map(({ box: { key }, node: { mode, summary, title } }) => ({
-      action: actionOf(id, mode.kind, sources),
+      action: ACTION_OF_KIND[mode.kind],
       id,
       key,
       kindLabel: ITEM_KIND_LABELS[mode.kind],

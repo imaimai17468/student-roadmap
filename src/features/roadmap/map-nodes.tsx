@@ -12,7 +12,6 @@ export interface MapNodesProps {
   readonly boxNotes: ReadonlyMap<string, readonly string[]>;
   readonly categories: readonly Category[];
   readonly celebration: Celebration;
-  readonly locked: ReadonlySet<string>;
   /** Called with the key of the box picked. */
   readonly onSelect: (key: string) => void;
   readonly progress: Progress;
@@ -28,7 +27,6 @@ const MapNodesLayer = ({
   boxNotes,
   categories,
   celebration,
-  locked,
   nodes,
   onSelect,
   progress,
@@ -49,7 +47,6 @@ const MapNodesLayer = ({
         category={place.category}
         celebration={nodeCelebrationOf(celebration, placed.node.id)}
         trackLabel={place.trackLabel}
-        isLocked={locked.has(placed.node.id)}
         isCurrent={placed.key === selectedKey}
         isSelected={placed.node.id === selectedId}
         isShared={sharedIds.has(placed.node.id)}

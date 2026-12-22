@@ -2,12 +2,11 @@ import { Array, Option } from "effect";
 import type { BreadcrumbPlaces } from "./breadcrumb.ts";
 import { breadcrumbOf } from "./breadcrumb.ts";
 import type { PlacedNode, RoadmapNode } from "./graph.ts";
-import { nodeStateOf } from "./lock.ts";
 import { ITEM_KIND_LABELS } from "./node-search.content.ts";
 import type { SearchOutcome } from "./node-search.ts";
 import type { Progress } from "./progress.ts";
 import { statusOf } from "./progress.ts";
-import { NODE_STATE_LABELS } from "./roadmap-ui.content.ts";
+import { STATUS_LABELS } from "./roadmap-ui.content.ts";
 
 /** An item as a list of items off the map shows it. */
 export interface SearchResult {
@@ -24,7 +23,6 @@ export interface SearchResult {
 export interface ResultSources {
   /** The boxes of each item, the box in the item's own place first. */
   readonly boxesById: ReadonlyMap<string, readonly Pick<PlacedNode, "key">[]>;
-  readonly locked: ReadonlySet<string>;
   readonly places: BreadcrumbPlaces;
   readonly progress: Progress;
 }
@@ -55,7 +53,7 @@ export const pathOf = (
  */
 const searchResultOf = (
   { id, mode, title }: Pick<RoadmapNode, "id" | "mode" | "title">,
-  { boxesById, locked, places, progress }: ResultSources
+  { boxesById, places, progress }: ResultSources
 ): Option.Option<SearchResult> =>
   Option.fromNullishOr(boxesById.get(id)).pipe(
     Option.flatMap(Array.head),
@@ -63,10 +61,7 @@ const searchResultOf = (
       key,
       kindLabel: ITEM_KIND_LABELS[mode.kind],
       path: pathOf(key, title, places),
-      stateLabel:
-        NODE_STATE_LABELS[mode.kind][
-          nodeStateOf(statusOf(progress, id), locked.has(id))
-        ],
+      stateLabel: STATUS_LABELS[mode.kind][statusOf(progress, id)],
       title,
     }))
   );

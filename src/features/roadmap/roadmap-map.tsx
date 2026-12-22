@@ -52,6 +52,8 @@ import {
 import "./roadmap.css";
 
 interface RoadmapMapProps extends MapNodesProps {
+  /** The items that are done, whose lines are drawn solid. */
+  readonly doneIds: ReadonlySet<string>;
   readonly layout: GraphLayout;
   readonly onViewChange: (update: ViewUpdate) => void;
   /** Called with the key of a box that takes keyboard focus. */
@@ -100,7 +102,7 @@ export const RoadmapMap = ({
   boxNotes,
   celebration,
   layout,
-  locked,
+  doneIds,
   onSelect,
   onFocusBox,
   onViewChange,
@@ -338,8 +340,8 @@ export const RoadmapMap = ({
                       <MapEdgeLayer
                         celebration={celebration}
                         edges={layer.edges}
+                        doneIds={doneIds}
                         layerView={layerView}
-                        locked={locked}
                         screen={screen}
                         selectedId={selectedId}
                         viewBox={bounds}
@@ -360,7 +362,6 @@ export const RoadmapMap = ({
                         boxNotes={boxNotes}
                         categories={categories}
                         celebration={celebration}
-                        locked={locked}
                         nodes={layer.nodes}
                         onSelect={selectUnlessDragged}
                         progress={progress}

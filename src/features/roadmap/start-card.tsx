@@ -54,9 +54,6 @@ export const StartCard = ({
     read: () => {
       onRead(entry.id);
     },
-    readAhead: () => {
-      onRead(entry.id);
-    },
   }[entry.action];
   return (
     <li

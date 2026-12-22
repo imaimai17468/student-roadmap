@@ -50,7 +50,7 @@ interface OutlineGraph {
 const tierAfter = (tier: Tier): Tier =>
   Option.getOrElse(Array.get(TIERS, tier + 1), () => tier);
 
-/** The edge by which `from` leads on to `to`, which waits until `from` is done. */
+/** The edge by which `from` leads on to `to`, the item recommended after it. */
 export const leadTo = (from: string, to: string): RoadmapEdge => ({
   from,
   kind: "next",
@@ -123,8 +123,8 @@ export const outlineGraph = (
 
 /**
  * `edges` with every edge into an item some `either` edge leads to made
- * `either` as well, so an item listed under several parents opens when any
- * one of them is done, whichever parent wrote it.
+ * `either` as well, so an item listed under several parents is joined to each
+ * of them alike, whichever parent wrote it.
  */
 export const withSharedEdges = (
   edges: readonly RoadmapEdge[]

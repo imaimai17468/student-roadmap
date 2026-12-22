@@ -270,20 +270,19 @@ html:has([data-map-canvas]) {
 }
 
 /*
- * A line to an item that cannot be started yet is dashed and faded, as the
- * item's outline and label are. A completion that opens the item draws the
- * solid line growing over it. The fade is the stroke's own opacity: each
+ * A line from an item that is not done yet is dashed and faded. Completing the
+ * item draws the solid line growing over it. The fade is the stroke's own opacity: each
  * element with an opacity of its own is one more layer the browser recomposes
  * on every frame the map moves.
  */
-[data-map-edge][data-look="locked"] {
-  stroke-dasharray: var(--edge-locked-dash);
+[data-map-edge][data-look="dashed"] {
+  stroke-dasharray: var(--edge-dash-pattern);
   stroke-linecap: butt;
-  stroke-opacity: var(--edge-locked-opacity);
+  stroke-opacity: var(--edge-dashed-opacity);
 }
 
-[data-map-edge][data-edge-coat="halo"][data-look="locked"] {
-  stroke-opacity: calc(var(--edge-locked-opacity) * var(--edge-halo-opacity));
+[data-map-edge][data-edge-coat="halo"][data-look="dashed"] {
+  stroke-opacity: calc(var(--edge-dashed-opacity) * var(--edge-halo-opacity));
 }
 
 [data-map-node] {
@@ -324,14 +323,6 @@ html:has([data-map-canvas]) {
 
 [data-map-node] {
   --doing-fill: color-mix(in oklab, var(--node-color) 12%, var(--card));
-  --locked-stroke: color-mix(in oklab, var(--node-color) 35%, var(--card));
-  --locked-label: var(--muted-foreground);
-}
-
-/* An item a completion is about to open keeps its locked look until it plays. */
-[data-map-node]:is([data-locked="true"], [data-celebration="awaitUnlock"]) {
-  --outline-color: var(--locked-stroke);
-  --label-color: var(--locked-label);
 }
 
 [data-map-node][data-selected="true"] [data-map-part="box"] {
@@ -355,7 +346,7 @@ html:has([data-map-canvas]) {
 }
 
 [data-map-part="label"] {
-  fill: var(--label-color, var(--card-foreground));
+  fill: var(--card-foreground);
   font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -374,9 +365,8 @@ html:has([data-map-canvas]) {
  * colour, taken a step towards the text colour so the surface-coloured
  * lettering on it keeps WCAG AA contrast, as the hub is filled in the strong
  * colour, so it reads apart from the steps the student marks. Its outline is mixed further towards the text colour,
- * which keeps the selected width visible against the map. Each state differs by more than its mark: while
- * locked it is a card with faint lettering and outline, as a locked step is;
- * in progress it keeps the fill and gains a ring around it; done, it takes the
+ * which keeps the selected width visible against the map. Each state differs by more than its mark: in
+ * progress it keeps the fill and gains a ring around it; done, it takes the
  * pale tint and dark lettering a done step takes.
  */
 [data-map-node][data-role="lesson"] {
@@ -385,7 +375,6 @@ html:has([data-map-canvas]) {
   --lesson-mark-fill: var(--lesson-fill);
   --lesson-mark-stroke: var(--lesson-ink);
   --lesson-mark-solid: var(--lesson-ink);
-  --lesson-locked-fill: var(--card);
   --outline-color: color-mix(
     in oklab,
     var(--node-color) 60%,
@@ -398,17 +387,6 @@ html:has([data-map-canvas]) {
   --lesson-fill: color-mix(in oklab, var(--node-color) 30%, var(--card));
   --lesson-mark-solid: var(--node-color);
   --outline-color: var(--node-color);
-}
-
-[data-map-node][data-role="lesson"]:is(
-    [data-locked="true"],
-    [data-celebration="awaitUnlock"]
-  ) {
-  --lesson-ink: var(--locked-label);
-  --lesson-fill: var(--lesson-locked-fill);
-  --lesson-mark-fill: var(--card);
-  --lesson-mark-stroke: var(--locked-stroke);
-  --outline-color: var(--locked-stroke);
 }
 
 [data-map-node][data-role="lesson"] [data-map-part="box"] {
@@ -482,15 +460,12 @@ html:has([data-map-canvas]) {
 }
 
 /*
- * Finishing an item, from its lesson or the status picker, plays three steps
+ * Finishing an item, from its lesson or the status picker, plays two steps
  * on the map, timed by the `--celebration-*` properties: the item pops and a
  * ring and small stars spread from it while it takes the done colour (the hub
- * keeps its fill and changes only its mark), the
- * lines from it grow toward the items after it, and each item the completion
- * opened loses its locked look as its line arrives. While it waits, a line
- * about to grow is not drawn yet, and a line into an item it opens stays
- * dashed beneath it. A line into that item from an item done earlier turns
- * solid as the item loses its locked look. Under reduced motion the colours
+ * keeps its fill and changes only its mark), and the lines from it grow solid
+ * over their dashes toward the items after it. While it waits, only the dashes
+ * show. Under reduced motion the colours
  * still change, the lines fade in, and nothing moves.
  */
 [data-map-edge][data-celebration="awaitGrow"] {
@@ -515,40 +490,6 @@ html:has([data-map-canvas]) {
 
 [data-map-edge][data-celebration="grow"] {
   animation: edge-fade-in 200ms ease var(--celebration-grow-delay) backwards;
-}
-
-[data-map-edge][data-celebration="awaitUnlock"] {
-  opacity: 0;
-}
-
-[data-map-edge][data-celebration="unlock"],
-[data-map-node][data-celebration="unlock"]
-  :is([data-map-part="box"], [data-map-part="mark"], [data-map-part="label"]) {
-  animation: var(--celebration-unlock-duration) ease
-    var(--celebration-unlock-delay) backwards;
-}
-
-[data-map-edge][data-celebration="unlock"] {
-  animation-name: edge-fade-in;
-}
-
-[data-map-node][data-celebration="unlock"]
-  :is([data-map-part="box"], [data-map-part="mark"]) {
-  animation-name: node-unlock-stroke;
-}
-
-[data-map-node][data-celebration="unlock"] [data-map-part="label"] {
-  animation-name: node-unlock-label;
-}
-
-[data-map-node][data-role="lesson"][data-celebration="unlock"]
-  [data-map-part="box"] {
-  animation-name: node-unlock-lesson;
-}
-
-[data-map-node][data-role="lesson"][data-celebration="unlock"]
-  [data-map-part="mark"] {
-  animation-name: node-unlock-lesson-mark;
 }
 
 [data-map-part="burst-ring"],
@@ -660,32 +601,6 @@ html:has([data-map-canvas]) {
 @keyframes edge-fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes node-unlock-stroke {
-  from {
-    stroke: var(--locked-stroke);
-  }
-}
-
-@keyframes node-unlock-label {
-  from {
-    fill: var(--locked-label);
-  }
-}
-
-@keyframes node-unlock-lesson {
-  from {
-    fill: var(--lesson-locked-fill);
-    stroke: var(--locked-stroke);
-  }
-}
-
-@keyframes node-unlock-lesson-mark {
-  from {
-    fill: var(--card);
-    stroke: var(--locked-stroke);
   }
 }
 
