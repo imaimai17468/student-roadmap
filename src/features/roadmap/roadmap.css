@@ -553,13 +553,18 @@ html:has([data-map-canvas]) {
    * and finish with the line step.
    */
   [data-map-edge][data-edge-part="trunk"][data-celebration="grow"] {
-    animation-duration: calc(var(--celebration-grow-duration) * 0.6);
+    animation-duration: calc(
+      var(--celebration-grow-duration) * var(--comb-trunk-share)
+    );
   }
 
   [data-map-edge][data-edge-part="branch"][data-celebration="grow"] {
-    animation-duration: calc(var(--celebration-grow-duration) * 0.5);
+    animation-duration: calc(
+      var(--celebration-grow-duration) * (1 - var(--comb-branch-start))
+    );
     animation-delay: calc(
-      var(--celebration-grow-delay) + var(--celebration-grow-duration) * 0.5
+      var(--celebration-grow-delay) + var(--celebration-grow-duration) *
+        var(--comb-branch-start)
     );
   }
 
@@ -665,6 +670,86 @@ html:has([data-map-canvas]) {
     fill: var(--card);
     stroke: var(--locked-stroke);
   }
+}
+
+/*
+ * A branch the reader opens or closes with its toggle moves the boxes and lines
+ * it adds or drops, each from the moment and over the time its
+ * `--branch-reveal-*` properties give. Each is drawn first where it starts and
+ * then where it ends, and a transition plays the change between the two, so a
+ * press in the middle turns it back from where it stands. Opening, a line
+ * grows from the box above as a clip of its own box opens from the end it
+ * leaves, which draws a dashed line out the same way as a solid one, and each
+ * box then pops in from a little smaller, overshooting and settling as a
+ * completed item's pop does. Closing, a box shrinks away and takes no
+ * pointer, and its line draws back into the box above. Under reduced motion
+ * the boxes and lines only fade.
+ */
+[data-map-node][data-branch-reveal] {
+  --branch-pop: linear(
+    0,
+    0.7 15%,
+    1.3 28%,
+    1.6 40%,
+    1.35 52%,
+    0.8 70%,
+    0.95 85%,
+    1
+  );
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-map-node][data-branch-reveal="hidden"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-map-node][data-branch-look="move"][data-branch-reveal="hidden"] {
+  scale: 0.9;
+  transition:
+    opacity var(--branch-reveal-duration) var(--motion-ease-out)
+      var(--branch-reveal-delay),
+    scale var(--branch-reveal-duration) var(--motion-ease-out)
+      var(--branch-reveal-delay);
+}
+
+[data-map-node][data-branch-look="move"][data-branch-reveal="shown"] {
+  transition:
+    opacity calc(var(--branch-reveal-duration) * 0.6) var(--motion-ease-out)
+      var(--branch-reveal-delay),
+    scale var(--branch-reveal-duration) var(--branch-pop)
+      var(--branch-reveal-delay);
+}
+
+[data-branch-look="fade"][data-branch-reveal]:is(
+    [data-map-node],
+    [data-map-edge]
+  ) {
+  transition: opacity var(--branch-reveal-duration) ease
+    var(--branch-reveal-delay);
+}
+
+[data-map-edge][data-branch-look="fade"][data-branch-reveal="hidden"] {
+  opacity: 0;
+}
+
+/*
+ * A line grows by its clip rather than by a transform, because scaling the
+ * stroke would shrink its width and its dashes along with its length, and
+ * the clip is measured against the stroke's own box so its round ends stay.
+ */
+[data-map-edge][data-branch-look="move"][data-branch-reveal] {
+  transition: clip-path var(--branch-reveal-duration) var(--motion-ease-in-out)
+    var(--branch-reveal-delay);
+}
+
+[data-map-edge][data-branch-look="move"][data-branch-reveal="hidden"] {
+  clip-path: var(--branch-clip-from) stroke-box;
+}
+
+[data-map-edge][data-branch-look="move"][data-branch-reveal="shown"] {
+  clip-path: inset(0) stroke-box;
 }
 
 [data-category="start"] {
