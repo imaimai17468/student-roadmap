@@ -1451,6 +1451,32 @@ describe("the roadmap content", () => {
     });
   });
 
+  it("should open ハッカソン of 目的駆動 as a lesson over its steps to take part and five lessons that each lead to steps, when the track is listed", () => {
+    expect(
+      below("tp-hackathon").map((id) => [labelOf(id), below(id).map(labelOf)])
+    ).toStrictEqual([
+      ["ハッカソンを探す progress", []],
+      ["ハッカソンに参加する progress", []],
+      ["その日だからこそ作れるもの dialog", ["数時間だけ何かを作る progress"]],
+      [
+        "ハッカソンで勝つということ dialog",
+        ["限られた時間で成果物を作る progress"],
+      ],
+      [
+        "AIで変わるハッカソンの時間 dialog",
+        ["AIあり・なしで作り比べる progress"],
+      ],
+      [
+        "動くデモの向こう側にある技術 dialog",
+        ["過去作品の発表とコードを読む progress", "成果物を発表する progress"],
+      ],
+      [
+        "誰のためにハッカソンを開くか dialog",
+        ["過去作品を模擬審査する progress", "小さなハッカソンを開く progress"],
+      ],
+    ]);
+  });
+
   it("should lead from チーム開発 of 目的駆動 to its lessons on development processes before its steps, when the track is listed", () => {
     expect(below("tp-team").map(labelOf)).toStrictEqual([
       "ウォーターフォールとアジャイル dialog",

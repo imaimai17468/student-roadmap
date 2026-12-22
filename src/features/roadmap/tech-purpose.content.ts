@@ -4,8 +4,15 @@ import type {
   RoadmapEdge,
   RoadmapNode,
 } from "./graph.ts";
+import { outlineGraph } from "./outline.ts";
+import { TECH_HACKATHON_OUTLINE } from "./tech-hackathon.content.ts";
 
 const PROGRESS: NodeMode = { kind: "progress" };
+
+const HACKATHON = outlineGraph(
+  { category: "ability", id: "tech-purpose", tier: 2, track: "expertise" },
+  TECH_HACKATHON_OUTLINE
+);
 
 /** What the guide says in the lessons under 目的駆動, by item id, one bubble per paragraph. */
 const PURPOSE_LESSON_LINES = {
@@ -20,19 +27,6 @@ const PURPOSE_LESSON_LINES = {
     "ただし、その順位が何を評価しているのかは、競技のルールによって決まります。予測精度を競うのであれば、予測を継続的に提供するための運用や保守の能力まで順位に表れるわけではありません。競技で高めた能力を別の活動で発揮するには、そこで追加で求められる能力について知る必要があります。",
     "だからこそ、就職活動で評価される実績を得るためだけではなく、その競技自体の面白さや、自分自身が成長していく過程を楽しんでほしいと思います。",
     "技術を用いて競い合うことも、技術を楽しむ方法の一つです。興味を持った競技があれば、結果を気にしすぎず、まずは挑戦してみてください。",
-  ],
-  "tp-hackathon": [
-    "ハッカソンは、限られた時間や条件の中で、技術を用いてアイデアを形にする活動です。特に審査や順位付けが行われるハッカソンでは、開発者同士が成果を競い合うという、競技としての側面も持っています。",
-    "近年、ハッカソンに対して、技術的な完成度よりもアイデアやピッチの上手さが評価されているのではないか、生成AIの活用によって技術力の差が見えづらくなっているのではないか、といった批判も見られます。",
-    "私自身、技術者が参加する競技である以上、どのような技術的課題に直面し、それをどのような工夫によって解決したのかという部分にも、十分に目を向けてほしいと思っています。",
-    "一方で、ピッチそのものに価値がないわけではありません。どれだけ優れた技術を用いていたとしても、その意義や工夫が他者に伝わらなければ、適切に評価してもらうことは難しくなります。自身の専門性を、専門性の異なる人にも理解できる形で伝えることも、エンジニアとして重要な能力の一つです。",
-    "ただし、伝える能力を評価することと、伝え方だけで評価することは異なります。",
-    "また、ハッカソンによって開催目的や審査基準は異なります。事業性を重視するものもあれば、技術的な挑戦や独創性を重視するものもあります。自分が何を経験したいのかに応じて、参加するハッカソンを選ぶことも大切です。",
-    "そして、競技である以上、勝つことを目指してもよいと思います。限られた時間の中で戦略を考え、自身やチームの能力を最大限に発揮すること自体にも面白さがあります。",
-    "審査基準に合わせて時間を配分し、最も評価されやすい成果を提示することは、競技においては合理的な戦略です。しかし、それによって受賞したことと、成果物に実際の利用価値があること、優れた技術力があることは、必ずしも同じではありません。逆に、受賞できなかったからといって、技術的な挑戦や工夫に価値がなかったわけでもありません。審査で評価されたものと、自分が得たかった経験は区別して捉えてほしいと思います。",
-    "限られた時間の中で動作を示すために省略した設計や検証も、その後実際に利用者へ届けるのであれば、改めて向き合う必要があります。ハッカソンで作ったものをそのまま社会に適用することと、そこで得た知見を使ってプロダクトを育てることは異なります。一方で、競技が終わった後も開発を続けることを、参加者全員に求める必要はありません。競技としてその場で完結するものにも、十分な価値があります。",
-    "もちろん、勝つことだけが価値ではありません。普段であれば選択しない技術に挑戦したり、他の参加者の発想や技術力に刺激を受けたりすることも、貴重な経験です。",
-    "受賞歴や就職活動のためだけではなく、技術を楽しみ、技術で競い合う場として、ハッカソンに参加してみてほしいと思います。",
   ],
   "tp-oss": [
     "私たちが普段利用しているソフトウェアの多くは、オープンソースソフトウェア（OSS）によって支えられています。",
@@ -548,67 +542,7 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     title: "開発を振り返る",
     track: "expertise",
   },
-  {
-    branches: "comb",
-    category: "ability",
-    id: "tp-hackathon",
-    mode: { kind: "dialog", lines: PURPOSE_LESSON_LINES["tp-hackathon"] },
-    summary:
-      "限られた時間や条件の中でアイデアを形にし、成果を競い合うハッカソンのことを、案内役と話しながら知る。",
-    tier: 3,
-    timing: "ハッカソンに出てみたいとき",
-    title: "ハッカソン",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "tp-hackathon-find",
-    links: [
-      { label: "connpass", url: "https://connpass.com/" },
-      { label: "Devpost", url: "https://devpost.com/hackathons" },
-    ],
-    mode: PROGRESS,
-    summary:
-      "開催の目的や審査の基準を確かめながら、自分が経験したいことに合うハッカソンを探す。",
-    tier: 4,
-    timing: "いつでも",
-    title: "ハッカソンを探す",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "tp-hackathon-join",
-    links: [{ label: "Devpost", url: "https://devpost.com/hackathons" }],
-    mode: PROGRESS,
-    summary:
-      "申し込んで参加し、作るものを決める。普段は選ばない技術に挑戦する機会にもできる。",
-    tier: 4,
-    timing: "開催を見つけたら",
-    title: "ハッカソンに参加する",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "tp-hackathon-build",
-    mode: PROGRESS,
-    summary:
-      "限られた時間の中で、何をどこまで作るかを考えて作る。直面した技術的な課題と、その解き方も書き留めておく。",
-    tier: 4,
-    timing: "ハッカソンに参加したら",
-    title: "限られた時間で成果物を作る",
-    track: "expertise",
-  },
-  {
-    category: "ability",
-    id: "tp-hackathon-present",
-    mode: PROGRESS,
-    summary:
-      "作ったものの意義と技術的な工夫を、専門の異なる人にも伝わるように、決められた時間で説明する。",
-    tier: 4,
-    timing: "成果物ができたら",
-    title: "成果物を発表する",
-    track: "expertise",
-  },
+  ...HACKATHON.nodes,
   {
     branches: "comb",
     category: "ability",
@@ -949,11 +883,7 @@ export const TECH_PURPOSE_EDGES: readonly RoadmapEdge[] = [
   { from: "tp-team", kind: "next", to: "tp-team-build" },
   { from: "tp-team", kind: "next", to: "tp-team-review" },
   { from: "tp-team", kind: "next", to: "tp-team-retro" },
-  { from: "tech-purpose", kind: "next", to: "tp-hackathon" },
-  { from: "tp-hackathon", kind: "next", to: "tp-hackathon-find" },
-  { from: "tp-hackathon", kind: "next", to: "tp-hackathon-join" },
-  { from: "tp-hackathon", kind: "next", to: "tp-hackathon-build" },
-  { from: "tp-hackathon", kind: "next", to: "tp-hackathon-present" },
+  ...HACKATHON.edges,
   { from: "tech-purpose", kind: "next", to: "tp-contest" },
   { from: "tp-contest", kind: "next", to: "tp-contest-cp" },
   { from: "tp-contest", kind: "next", to: "ctf" },
