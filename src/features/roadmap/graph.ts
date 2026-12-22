@@ -1,4 +1,4 @@
-import { Array, Option, Record, Schema } from "effect";
+import { Array, Option, pipe, Record, Schema } from "effect";
 import type { SectorToLabel } from "./category-label.ts";
 import { labelHalfSize, placeCategoryLabels } from "./category-label.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
@@ -327,6 +327,12 @@ export interface PlacedNode extends Point {
   readonly node: RoadmapNode;
   readonly parentId: Option.Option<string>;
   /**
+   * The keys of the boxes this box is laid out from: the box whose comb
+   * holds it, or else each box of the items before it in its track, and none
+   * for a box laid out from no other.
+   */
+  readonly parentKeys: readonly string[];
+  /**
    * The track the box sits in: that of the comb it hangs on, which is
    * another track's where the item is shared with it, or its own item's
    * where it hangs on no comb.
@@ -339,11 +345,15 @@ export interface PlacedEdge {
   readonly id: string;
   readonly kind: EdgeKind;
   readonly sourceId: string;
+  /** The key of the box the line leaves, or whose comb it is part of. */
+  readonly sourceKey: string;
   /**
    * The items the line leads to: the one it reaches, or, for a trunk, every
    * item hung on its comb.
    */
   readonly targetIds: Array.NonEmptyReadonlyArray<string>;
+  /** The keys of the boxes of `targetIds` the line leads to, in their order. */
+  readonly targetKeys: Array.NonEmptyReadonlyArray<string>;
   readonly to: Point;
   /** Which stroke the line is drawn as. */
   readonly part: EdgePart;
@@ -487,6 +497,8 @@ interface NodePlace {
   readonly facing: number;
   readonly hang: Option.Option<Hang>;
   readonly id: string;
+  /** The keys of the boxes it is laid out from, as `PlacedNode` names them. */
+  readonly parentKeys: readonly string[];
   readonly root: string;
   readonly span: Span;
   /** The track whose comb the box hangs on, or its own item's where it hangs on none. */
@@ -684,7 +696,7 @@ const placesOf = (
       const placeAt = (
         at: Point,
         facing: number,
-        rest: Pick<NodePlace, "hang" | "root" | "span" | "track">
+        rest: Pick<NodePlace, "hang" | "parentKeys" | "root" | "span" | "track">
       ): NodePlace => {
         const own = Option.map(combRowsOf(node), (rows) =>
           combFor(node, rows, at, facing)
@@ -757,6 +769,7 @@ const placesOf = (
                   parent: parentKey,
                   parentId: parent,
                 }),
+                parentKeys: [parentKey],
                 root: place.root,
                 span: place.span,
                 track: place.track,
@@ -764,9 +777,8 @@ const placesOf = (
             )
         );
       }
-      const parents = parentNodes.flatMap((parent) =>
-        boxesOf(parent).map(([, place]) => place)
-      );
+      const parentBoxes = parentNodes.flatMap(boxesOf);
+      const parents = parentBoxes.map(([, place]) => place);
       const room = Array.match(parents, {
         onEmpty: () =>
           Option.getOrElse(
@@ -802,6 +814,7 @@ const placesOf = (
         node.id,
         placeAt(shift(onRing, pushOutOf(span, [onRing])), angle, {
           hang: Option.none(),
+          parentKeys: parentBoxes.map(([key]) => key),
           root: node.id,
           span,
           track: node.track,
@@ -821,6 +834,7 @@ interface PushedPlace {
   readonly buses: readonly PlacedBus[];
   readonly hang: Option.Option<Hang>;
   readonly id: string;
+  readonly parentKeys: readonly string[];
   readonly track: TrackId;
   readonly trunkEnd: Option.Option<Point>;
 }
@@ -896,6 +910,7 @@ const shiftedPlaces = (
                 }))
               ),
               id: place.id,
+              parentKeys: place.parentKeys,
               track: place.track,
               trunkEnd: place.trunkEnd.pipe(
                 Option.map((end) => shift(end, by))
@@ -1031,6 +1046,12 @@ interface Stroke {
   readonly toBlock: number;
 }
 
+/** A box hung on a comb: its item's id and its own key. */
+interface HungBox {
+  readonly id: string;
+  readonly key: string;
+}
+
 /** A box, and the block it moves with. */
 interface BlockBox extends PlacedNode {
   readonly block: number;
@@ -1045,28 +1066,31 @@ const trunksOf = (
   places: ReadonlyMap<string, PushedPlace>
 ): readonly Trunk[] => {
   const hungFrom = Array.groupBy(
-    [...places.values()].flatMap((place) =>
-      Option.toArray(place.hang).map((hang) => ({
-        id: place.id,
-        parent: hang.parent,
-      }))
+    [...places].flatMap(([hungKey, place]) =>
+      Option.toArray(place.hang).map(
+        (hang): HungBox & { readonly parent: string } => ({
+          id: place.id,
+          key: hungKey,
+          parent: hang.parent,
+        })
+      )
     ),
     ({ parent }) => parent
   );
   return [...places].flatMap(([key, place]) => {
     const hung = Option.getOrElse(
       Record.get(hungFrom, key),
-      (): readonly { readonly id: string }[] => []
+      (): readonly HungBox[] => []
     );
     const strokeTo = (
       id: string,
       from: Point,
       to: Point,
-      targetIds: readonly string[]
+      targets: readonly HungBox[]
     ): readonly Trunk[] =>
       Option.toArray(
-        Option.liftPredicate(targetIds, Array.isReadonlyArrayNonEmpty)
-      ).map((targets): Trunk => ({
+        Option.liftPredicate(targets, Array.isReadonlyArrayNonEmpty)
+      ).map((found): Trunk => ({
         block: place.block,
         edge: {
           from,
@@ -1074,19 +1098,29 @@ const trunksOf = (
           kind: "next",
           part: "trunk",
           sourceId: place.id,
-          targetIds: targets,
+          sourceKey: key,
+          targetIds: pipe(
+            found,
+            Array.map((target) => target.id)
+          ),
+          targetKeys: pipe(
+            found,
+            Array.map((target) => target.key)
+          ),
           to,
         },
       }));
     return Option.toArray(place.trunkEnd).flatMap((end) => [
-      ...strokeTo(
-        `${key}->trunk`,
-        place.at,
-        end,
-        hung.map((other) => other.id)
-      ),
+      ...strokeTo(`${key}->trunk`, place.at, end, hung),
       ...place.buses.flatMap((bus, index) =>
-        strokeTo(`${key}->bus-${index}`, bus.from, bus.to, bus.targetIds)
+        strokeTo(
+          `${key}->bus-${index}`,
+          bus.from,
+          bus.to,
+          bus.targetIds.flatMap((id) =>
+            Option.toArray(Array.findFirst(hung, (other) => other.id === id))
+          )
+        )
       ),
     ]);
   });
@@ -1116,16 +1150,18 @@ const linesOf = (
       const line = (
         from: Point,
         fromBlock: number,
-        id: string,
+        sourceKey: string,
         part: Stroke["part"]
       ): Stroke => ({
         edge: {
           from,
-          id,
+          id: `${sourceKey}->${target.key}`,
           kind: edge.kind,
           part,
           sourceId: edge.from,
+          sourceKey,
           targetIds: [edge.to],
+          targetKeys: [target.key],
           to: { x: target.x, y: target.y },
         },
         fromBlock,
@@ -1136,12 +1172,7 @@ const linesOf = (
         boxesOf(edge.from)
           .filter((source) => !hangings.has(`${edge.to}->${source.key}`))
           .map((source) =>
-            line(
-              { x: source.x, y: source.y },
-              source.block,
-              `${source.key}->${target.key}`,
-              "line"
-            )
+            line({ x: source.x, y: source.y }, source.block, source.key, "line")
           );
       return Option.match(
         Option.flatMap(
@@ -1152,14 +1183,7 @@ const linesOf = (
           onNone: fromEachBox,
           onSome: (hang) => {
             if (hang.parentId === edge.from) {
-              return [
-                line(
-                  hang.bend,
-                  target.block,
-                  `${hang.parent}->${target.key}`,
-                  "branch"
-                ),
-              ];
+              return [line(hang.bend, target.block, hang.parent, "branch")];
             }
             return fromEachBox();
           },
@@ -1177,11 +1201,12 @@ const blockBoxesOf = (
   nodes.flatMap((node) =>
     [...places]
       .filter(([, place]) => place.id === node.id)
-      .map(([key, { at, block, hang, track }]): BlockBox => ({
+      .map(([key, { at, block, hang, parentKeys, track }]): BlockBox => ({
         block,
         key,
         node,
         parentId: hang.pipe(Option.map((hung) => hung.parentId)),
+        parentKeys,
         track,
         ...at,
       }))
@@ -1343,10 +1368,11 @@ export const layoutGraph = (
     categoryLabelSize: labels.size,
     edges: strokes.map(({ edge }) => edge),
     nodes: separated.map(
-      ({ key, node, parentId, track, x, y }): PlacedNode => ({
+      ({ key, node, parentId, parentKeys, track, x, y }): PlacedNode => ({
         key,
         node,
         parentId,
+        parentKeys,
         track,
         x,
         y,

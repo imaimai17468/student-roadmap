@@ -513,7 +513,9 @@ describe(layoutGraph, () => {
         kind: "next",
         part: "line",
         sourceId: "a",
+        sourceKey: "a",
         targetIds: ["b"],
+        targetKeys: ["b"],
         to: { x: 0, y: ringAt(1) },
       },
     ]);
@@ -819,7 +821,9 @@ describe(edgePath, () => {
       kind: "next",
       part: "line",
       sourceId: "a",
+      sourceKey: "a",
       targetIds: ["b"],
+      targetKeys: ["b"],
       to: { x: 310, y: -80 },
     });
     const [move = "", steps = ""] = path.split("l");
@@ -1103,7 +1107,9 @@ describe(touchesItem, () => {
     kind: "next",
     part: "line",
     sourceId: "a",
+    sourceKey: "a",
     targetIds: ["b"],
+    targetKeys: ["b"],
     to: { x: 1, y: 1 },
   };
 
@@ -1371,6 +1377,18 @@ describe("layoutGraph's wide combs", () => {
     categories
   );
 
+  it("should lead each bus to the keys of the boxes hung on its side of the row when a node hangs a wide comb", () => {
+    expect(
+      edges
+        .filter((edge) => edge.part === "trunk")
+        .map(({ id, sourceKey, targetKeys }) => [id, sourceKey, targetKeys])
+    ).toStrictEqual([
+      ["p->trunk", "p", ["a", "b", "c"]],
+      ["p->bus-0", "p", ["a", "b"]],
+      ["p->bus-1", "p", ["c"]],
+    ]);
+  });
+
   it("should run a bus across each side of a row and rise a branch from it to each item when a node hangs a wide comb", () => {
     const busAt = top - (3 * row) / 4;
     expect(
@@ -1476,6 +1494,33 @@ describe("layoutGraph's shared items", () => {
       ["q->trunk", "trunk", ["c", "d"]],
       ["p->c", "branch", ["c"]],
       ["q->c@q", "branch", ["c"]],
+    ]);
+  });
+
+  it("should name the box each box is laid out from by its key, and none for a box laid out from no other, when an item is listed twice", () => {
+    expect(nodes.map(({ key, parentKeys }) => [key, parentKeys])).toStrictEqual(
+      [
+        ["r", []],
+        ["p", ["r"]],
+        ["q", ["r"]],
+        ["c", ["p"]],
+        ["c@q", ["q"]],
+        ["d", ["q"]],
+      ]
+    );
+  });
+
+  it("should name the boxes each line leaves and leads to by their keys when an item is listed twice", () => {
+    expect(
+      edges.map(({ id, sourceKey, targetKeys }) => [id, sourceKey, targetKeys])
+    ).toStrictEqual([
+      ["p->trunk", "p", ["c"]],
+      ["q->trunk", "q", ["c@q", "d"]],
+      ["r->p", "r", ["p"]],
+      ["r->q", "r", ["q"]],
+      ["p->c", "p", ["c"]],
+      ["q->c@q", "q", ["c@q"]],
+      ["q->d", "q", ["d"]],
     ]);
   });
 });
@@ -1584,6 +1629,7 @@ const box = (key: string, id: string): PlacedNode => ({
   key,
   node: node(id, "network", 2),
   parentId: Option.none(),
+  parentKeys: [],
   track: "network",
   x: 0,
   y: 0,

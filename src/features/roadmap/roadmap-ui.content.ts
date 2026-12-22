@@ -60,6 +60,12 @@ export const PAGE_COPY = {
   underEnding: "の下",
 };
 
+/** The words of the toggle that shows or hides the boxes below a box on the map. */
+export const BRANCH_COPY = {
+  below: "の下の",
+  unit: "項目",
+};
+
 /** The words of the contrast material: its colour inputs, its samples and the criteria it checks. */
 export const CONTRAST_COPY = {
   atLeast: "以上",

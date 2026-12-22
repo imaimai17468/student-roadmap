@@ -11,6 +11,26 @@ export const BOX_RECT = {
 };
 
 /**
+ * The toggle on a box's edge that shows or hides the boxes below it, in graph
+ * units: the height of its pill; how far in from the end of the box's edge
+ * its centre sits at the most, which keeps it clear of the box's rounded
+ * corner; the room its count takes, `padding` across both ends with each
+ * full-width and half-width character's advance; how far below the centre
+ * the count's baseline sits; half the minus sign's length; and the gap
+ * between the pill and its focus ring.
+ */
+export const BRANCH_TOGGLE = {
+  baseline: 4.5,
+  cornerClearance: 44,
+  focusGap: 4,
+  fullWidthAdvance: 13,
+  halfWidthAdvance: 7.5,
+  height: 24,
+  minusReach: 5,
+  padding: 18,
+};
+
+/**
  * The room a box takes when the layout pulls overlapping boxes apart: its own
  * size and the gap kept clear around it, in graph units.
  */

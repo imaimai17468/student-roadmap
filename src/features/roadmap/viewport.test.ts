@@ -19,6 +19,7 @@ import {
   graphUnitsPerPixel,
   grownAround,
   initialView,
+  openingView,
   keyCommand,
   panBy,
   pinchOf,
@@ -101,6 +102,15 @@ describe(clientToViewBox, () => {
       expect(clientToViewBox(client, viewBox, rect)).toStrictEqual(expected);
     }
   );
+});
+
+describe(openingView, () => {
+  it("should zoom in on the hub when the screen is too small to read the whole graph", () => {
+    const screen = { height: 844, width: 390 };
+    expect(openingView(viewBox, screen)).toStrictEqual(
+      initialView(viewBox, screen, { x: 0, y: 0 })
+    );
+  });
 });
 
 describe(initialView, () => {

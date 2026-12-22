@@ -24,7 +24,7 @@ import { createLayerCatchUp, withLayerView } from "./layer-catch-up.ts";
 import { MapEdgeLayer } from "./map-edge-layer.tsx";
 import { MapLayerBox } from "./map-layer-box.tsx";
 import type { MapLayer } from "./map-layers.ts";
-import { mapLayersOf, PLANE_OF_LAYER } from "./map-layers.ts";
+import { mapLayersOf, PLANE_OF_LAYER, shownLayersOf } from "./map-layers.ts";
 import { MapNodes } from "./map-nodes.tsx";
 import type { MapNodesProps } from "./map-nodes.tsx";
 import { MapPlaneBox } from "./map-plane-box.tsx";
@@ -35,6 +35,7 @@ import {
   VIEW_SETTLE_MS,
 } from "./map.tuning.ts";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
+import type { ShownMap } from "./shown-map.ts";
 import { createViewBatch } from "./view-batch.ts";
 import { watchViewSettle } from "./view-settle.ts";
 import type { ViewStore } from "./view-store.ts";
@@ -42,7 +43,7 @@ import type { MeasuredScreen, ViewUpdate } from "./viewport.ts";
 import {
   clientToViewBox,
   grownAround,
-  initialView,
+  openingView,
   measuredScreenOf,
   UNMEASURED_SCREEN,
   wheelFactor,
@@ -57,6 +58,8 @@ export interface RoadmapMapProps extends MapNodesProps {
   readonly overlay?: ReactNode;
   /** The map's frame on screen, which a pan or a zoom in progress leaves in place. */
   readonly mapRef: RefObject<HTMLDivElement | null>;
+  /** The boxes and lines of `layout` drawn, with the branches below the boxes. */
+  readonly shown: ShownMap;
   /**
    * The view, which this map follows by moving and scaling its layers. It
    * draws one layer again on each new view once the view nears the edge of
@@ -92,12 +95,14 @@ export const RoadmapMap = ({
   layout,
   locked,
   onSelect,
+  onToggleBranch,
   onViewChange,
   overlay,
   progress,
   selectedId,
   selectedKey,
   mapRef,
+  shown: shownMap,
   categories,
   tracks,
   viewStore,
@@ -111,7 +116,14 @@ export const RoadmapMap = ({
   const [screen, setScreen] = useState<MeasuredScreen>(UNMEASURED_SCREEN);
   const { bounds } = layout;
   const sharedIds = useMemo(() => sharedIdsOf(layout.nodes), [layout]);
-  const layers = useMemo(() => mapLayersOf(layout, MAP_LAYER_COUNTS), [layout]);
+  const wholeLayers = useMemo(
+    () => mapLayersOf(layout, MAP_LAYER_COUNTS),
+    [layout]
+  );
+  const layers = useMemo(
+    () => shownLayersOf(wholeLayers, shownMap),
+    [wholeLayers, shownMap]
+  );
   const [drawnLayers, setDrawnLayers] = useState(() =>
     drawnLayersOf(layers.map(viewStore.getSnapshot))
   );
@@ -125,13 +137,27 @@ export const RoadmapMap = ({
   const layerCount = layers.length;
   const drawnBounds = grownAround(bounds, MAP_OVERSCAN);
 
-  const selectUnlessDragged = useCallback(
-    (key: string) => {
+  // A press that dragged the map and ends over a box neither opens the box
+  // nor toggles its branch.
+  const unlessDragged = useCallback(
+    (action: "select" | "toggle", key: string) => {
       if (!isDragging(gesture.current)) {
-        onSelect(key);
+        ({ select: onSelect, toggle: onToggleBranch })[action](key);
       }
     },
-    [onSelect]
+    [onSelect, onToggleBranch]
+  );
+  const selectUnlessDragged = useCallback(
+    (key: string) => {
+      unlessDragged("select", key);
+    },
+    [unlessDragged]
+  );
+  const toggleUnlessDragged = useCallback(
+    (key: string) => {
+      unlessDragged("toggle", key);
+    },
+    [unlessDragged]
   );
 
   // The frame stays in place while the box inside it moves and scales, so
@@ -142,7 +168,7 @@ export const RoadmapMap = ({
       const toViewBox = (client: Point): Point =>
         clientToViewBox(client, bounds, element.getBoundingClientRect());
       const opening = element.getBoundingClientRect();
-      const opened = initialView(bounds, opening, { x: 0, y: 0 });
+      const opened = openingView(bounds, opening);
       onViewChange(() => opened);
       setDrawnLayers((drawn) => drawnLayersOf(drawn.views.map(() => opened)));
       setScreen(
@@ -311,11 +337,13 @@ export const RoadmapMap = ({
                     >
                       <MapNodes
                         boxNotes={boxNotes}
+                        branches={shownMap.branches}
                         categories={categories}
                         celebration={celebration}
                         locked={locked}
                         nodes={layer.nodes}
                         onSelect={selectUnlessDragged}
+                        onToggleBranch={toggleUnlessDragged}
                         progress={progress}
                         selectedId={selectedId}
                         selectedKey={selectedKey}

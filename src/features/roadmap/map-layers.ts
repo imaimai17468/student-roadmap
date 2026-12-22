@@ -1,3 +1,4 @@
+import { Match } from "effect";
 import type { GraphLayout, PlacedEdge, PlacedNode } from "./graph.ts";
 
 /**
@@ -62,3 +63,28 @@ export const mapLayersOf = (
   })),
   { kind: "overlay" },
 ];
+
+/**
+ * `layers` with what `shown` draws: each layer of boxes keeps those of its
+ * boxes `shown` holds, so a box stays in the layer it takes on the whole map
+ * however branches open or close, and the lines are those of `shown`.
+ */
+export const shownLayersOf = (
+  layers: readonly MapLayer[],
+  shown: Pick<GraphLayout, "edges" | "nodes">
+): readonly MapLayer[] => {
+  const drawn = new Set(shown.nodes.map((box) => box.key));
+  return layers.map((layer) =>
+    Match.value(layer).pipe(
+      Match.when({ kind: "edges" }, (): MapLayer => ({
+        edges: shown.edges,
+        kind: "edges",
+      })),
+      Match.when({ kind: "nodes" }, (boxes): MapLayer => ({
+        kind: "nodes",
+        nodes: boxes.nodes.filter((box) => drawn.has(box.key)),
+      })),
+      Match.orElse((other): MapLayer => other)
+    )
+  );
+};

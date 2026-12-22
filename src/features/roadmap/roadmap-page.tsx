@@ -3,15 +3,26 @@ import {
   useCallback,
   useEffect,
   useEffectEvent,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
+import { createBranchStore } from "./branch-store.ts";
+import type { BranchView } from "./branches.ts";
+import {
+  EXPANDED_BRANCHES,
+  isBranchOpen,
+  OUTLINE_BRANCHES,
+  revealedBranches,
+  toggledBranch,
+} from "./branches.ts";
 import type { Celebration, CelebrationUpdate } from "./celebration.ts";
 import {
   CELEBRATION_TIMELINE,
   celebrationOf,
+  grownTowardsKeysOf,
   DROPPED_UPDATE,
   heldUpdate,
   NO_CELEBRATION,
@@ -55,6 +66,7 @@ import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
+import { shownMapOf } from "./shown-map.ts";
 import { StatusPicker } from "./status-picker.tsx";
 import { createTextEffectStore } from "./text-effect-store.ts";
 import { createTourSeenStore } from "./tour-seen-store.ts";
@@ -80,6 +92,7 @@ import {
   FIT_VIEW,
   focusView,
   frameView,
+  openingView,
   zoomAt,
 } from "./viewport.ts";
 
@@ -87,6 +100,7 @@ const LAYOUT = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
 const ALL_IDS = NODES.map((node) => node.id);
 const NODE_BY_ID = new Map(NODES.map((node) => [node.id, node]));
 const BOX_BY_KEY = new Map(LAYOUT.nodes.map((placed) => [placed.key, placed]));
+const BOX_KEYS_BY_ID = Map.groupBy(LAYOUT.nodes, (placed) => placed.node.id);
 const TITLE_BY_ID = new Map(NODES.map((node) => [node.id, node.title]));
 const BOX_NOTES = boxNotesOf(LAYOUT.nodes, TITLE_BY_ID, EDGES);
 const TRACK_LABELS = new Map(TRACKS.map((track) => [track.id, track.label]));
@@ -128,6 +142,35 @@ const readingPlaceStore = createReadingPlaceStore(browserStorage);
 const textEffectStore = createTextEffectStore(browserStorage);
 
 const viewStore = createViewStore(FIT_VIEW);
+
+const branchStore = createBranchStore(browserStorage);
+
+// The server cannot read which branches this device opened, so its page
+// shows the outline a first visit shows, and the browser shows the saved
+// branches after hydration.
+const serverBranches = () => OUTLINE_BRANCHES;
+
+/** Whether the map draws the box keyed `key` under `branches`. */
+const drawsBox = (branches: BranchView, key: string): boolean =>
+  shownMapOf(LAYOUT, (box) => isBranchOpen(branches, box)).nodes.some(
+    (box) => box.key === key
+  );
+
+/**
+ * `branches` with every box the tour lights up shown, so a step whose item
+ * sits inside a closed branch still shows it, without changing what is saved.
+ */
+const branchesDuringTour = (
+  branches: BranchView,
+  targets: readonly string[]
+): BranchView =>
+  revealedBranches(
+    branches,
+    targets.flatMap((id) =>
+      (BOX_KEYS_BY_ID.get(id) ?? []).map((placed) => placed.key)
+    ),
+    BOX_BY_KEY
+  );
 
 // The server cannot tell whether this device has seen the tour, so its page
 // leaves the tour out and the browser opens it after hydration.
@@ -445,6 +488,12 @@ export const RoadmapPage = () => {
     serverProgress
   );
 
+  const branches = useSyncExternalStore(
+    branchStore.subscribe,
+    branchStore.getSnapshot,
+    serverBranches
+  );
+
   const shownNode = NODE_BY_ID.get(panel.nodeId);
   const locked = lockedIds(ALL_IDS, EDGES, progress);
   const currentMotion = () =>
@@ -504,17 +553,40 @@ export const RoadmapPage = () => {
     bringIntoView(key, motion);
   };
 
-  // Moves the view to the open item's box under another parent.
+  const close = () => {
+    const motion = currentMotion();
+    setPanel((current) => closedPanel(current, motion));
+  };
+
+  // Saves `next` and closes the detail panel where `next` hides the box it
+  // was opened from, so the panel never describes a box the map does not draw.
+  const showBranches = (next: BranchView) => {
+    if (next === branchStore.getSnapshot()) {
+      return;
+    }
+    branchStore.save(next);
+    if (panel.state === "open" && !drawsBox(next, panel.boxKey)) {
+      close();
+    }
+  };
+
+  const toggleBranch = (key: string) => {
+    const box = BOX_BY_KEY.get(key);
+    if (box !== undefined) {
+      showBranches(toggledBranch(branchStore.getSnapshot(), box));
+    }
+  };
+
+  // Moves the view to the open item's box under another parent, showing
+  // the branches above that box first.
   const showOtherPlace = (key: string) => {
+    showBranches(
+      revealedBranches(branchStore.getSnapshot(), [key], BOX_BY_KEY)
+    );
     setPanel((current) =>
       placeShownPanel(current, key, lastInput.current === "keyboard")
     );
     bringIntoView(key, currentMotion());
-  };
-
-  const close = () => {
-    const motion = currentMotion();
-    setPanel((current) => closedPanel(current, motion));
   };
 
   const setLessonStage = (stage: LessonStage) => {
@@ -561,6 +633,13 @@ export const RoadmapPage = () => {
     const shown = celebrationOf(
       { id, progress, status },
       { edges: LAYOUT.edges, links: EDGES }
+    );
+    showBranches(
+      revealedBranches(
+        branchStore.getSnapshot(),
+        grownTowardsKeysOf(shown, LAYOUT.edges),
+        BOX_BY_KEY
+      )
     );
     progressStore.setStatus(id, status);
     return shown;
@@ -622,6 +701,12 @@ export const RoadmapPage = () => {
     shown: shownTour,
   } = useMapTour(mapRef, moveView, close);
 
+  const tourTargets = tourTargetsOf(shownTour);
+  const shownMap = useMemo(() => {
+    const shownBranches = branchesDuringTour(branches, tourTargets);
+    return shownMapOf(LAYOUT, (box) => isBranchOpen(shownBranches, box));
+  }, [branches, tourTargets]);
+
   const recordInput = (input: InputKind) => {
     lastInput.current = input;
   };
@@ -654,6 +739,7 @@ export const RoadmapPage = () => {
           layout={LAYOUT}
           locked={locked}
           onSelect={select}
+          onToggleBranch={toggleBranch}
           onViewChange={changeView}
           overlay={
             shownTour.kind === "open" && (
@@ -668,6 +754,7 @@ export const RoadmapPage = () => {
           selectedId={selectedId}
           selectedKey={selectedKeyOf(panel)}
           mapRef={mapRef}
+          shown={shownMap}
           categories={CATEGORIES}
           tracks={TRACKS}
           viewStore={viewStore}
@@ -680,6 +767,20 @@ export const RoadmapPage = () => {
         inert={lessonStage === "open"}
       >
         <MapControls
+          onCollapseAll={() => {
+            showBranches(OUTLINE_BRANCHES);
+          }}
+          onExpandAll={() => {
+            showBranches(EXPANDED_BRANCHES);
+          }}
+          onReset={() => {
+            showBranches(OUTLINE_BRANCHES);
+            const element = mapRef.current;
+            if (element !== null) {
+              const rect = element.getBoundingClientRect();
+              changeView(() => openingView(LAYOUT.bounds, rect));
+            }
+          }}
           onFit={() => {
             changeView(() => FIT_VIEW);
           }}
