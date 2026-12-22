@@ -4,6 +4,7 @@ import { pickDiagramArrival } from "./diagram-step.ts";
 import type { LessonDiagram } from "./graph.ts";
 import { LessonDiagramDrawing } from "./lesson-diagram-drawing.tsx";
 import { loadDiagramTree } from "./lesson-diagram-trees.ts";
+import { LessonFigureCaption } from "./lesson-figure-caption.tsx";
 
 export interface LessonDiagramFigureProps {
   /** What the line before showed of the same diagram, or `none` where it showed none of it. */
@@ -41,12 +42,10 @@ export const LessonDiagramFigure = ({
           </Suspense>
         )}
       </div>
-      <figcaption className="grid gap-2 text-muted-foreground">
-        <p>{diagram.description}</p>
-        {diagram.note !== undefined && (
-          <p data-lesson-figure-note="">{diagram.note}</p>
-        )}
-      </figcaption>
+      <LessonFigureCaption
+        description={diagram.description}
+        note={diagram.note}
+      />
     </figure>
   );
 };

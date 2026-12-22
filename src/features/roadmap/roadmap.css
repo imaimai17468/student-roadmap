@@ -1190,6 +1190,55 @@ html:has([data-map-canvas]) {
   cursor: pointer;
 }
 
+/*
+ * The sharing material's two forms sit side by side where each gets 14rem
+ * and follow each other where the card is narrower. What a change asks of a
+ * form is drawn in its edge, solid for a form the change alters and dashed
+ * for one it asks to check, and in the fields' edge for a fix that reaches
+ * them, and it is also written beside the form's title, so no colour or
+ * line style carries it alone. The edges switch at once, as feedback on a
+ * press.
+ */
+[data-sharing-forms] {
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+}
+
+[data-sharing-form] {
+  border: 2px solid var(--border);
+}
+
+[data-sharing-form]:is([data-impact="change"], [data-impact="check"]) {
+  border-color: var(--strong);
+}
+
+[data-sharing-form][data-impact="check"] {
+  border-style: dashed;
+}
+
+[data-sharing-field],
+[data-sharing-check] {
+  border: 1px solid var(--input);
+  outline: 2px solid transparent;
+  outline-offset: -1px;
+  background-color: var(--background);
+}
+
+[data-sharing-field] {
+  display: block;
+  block-size: 2rem;
+  border-radius: var(--radius-md);
+}
+
+[data-sharing-check] {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: var(--radius-xs);
+}
+
+[data-sharing-form][data-impact="fix"] [data-sharing-field] {
+  outline-color: var(--strong);
+}
+
 [data-lesson-source] {
   margin-block-start: 0.5em;
   color: var(--muted-foreground);

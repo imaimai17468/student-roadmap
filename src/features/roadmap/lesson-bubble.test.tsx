@@ -234,6 +234,37 @@ describe(LessonBubble, () => {
     ]).toStrictEqual(["DIV", "色を選んで比を見る。", 0]);
   });
 
+  it("should put the owner's note under the material's description when the material has one", () => {
+    const { container } = render(
+      <LessonBubble
+        bubble={{
+          description: "フォームの共通化を選んで、変更の範囲を見る。",
+          kind: "interactive",
+          name: "sharing",
+          note: "同じ理由で変更されるものを共通化する。",
+        }}
+        diagramBefore={{ kind: "none" }}
+        onPieceShown={noop}
+        reveal="whole"
+      />
+    );
+
+    expect([
+      container.querySelector("[data-lesson-interactive] [data-lesson-sharing]")
+        ?.tagName,
+      Array.from(
+        container.querySelectorAll("[data-lesson-interactive] figcaption p"),
+        (paragraph) => paragraph.textContent
+      ),
+    ]).toStrictEqual([
+      "DIV",
+      [
+        "フォームの共通化を選んで、変更の範囲を見る。",
+        "同じ理由で変更されるものを共通化する。",
+      ],
+    ]);
+  });
+
   it("should show code whole, typing nothing, when the bubble is code", () => {
     const { container } = render(
       <LessonBubble

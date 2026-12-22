@@ -205,19 +205,23 @@ export interface LessonQuestion {
 /**
  * The materials a lesson can hand the reader to work with, each one built
  * into the app: `contrast` lets the reader pick a text and a background
- * colour and see their contrast against the WCAG criteria.
+ * colour and see their contrast against the WCAG criteria, and `sharing`
+ * lets them choose how far two forms are shared and see how far a change
+ * to them reaches.
  */
-export type InteractiveName = "contrast";
+export type InteractiveName = "contrast" | "sharing";
 
 /**
  * A material the reader works with inside the lesson, named from the ones
  * built into the app, with `description` saying in words what it lets them
- * try.
+ * try. `note`, where given, is what the owner adds about the material, shown
+ * under its description.
  */
 export interface LessonInteractive {
   readonly description: string;
   readonly kind: "interactive";
   readonly name: InteractiveName;
+  readonly note?: string;
 }
 
 /**
