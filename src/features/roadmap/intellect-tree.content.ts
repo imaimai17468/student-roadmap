@@ -275,7 +275,7 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
     id: "il-language",
     lines: INTELLECT_LESSON_LINES["il-language"],
     summary:
-      "文章から書き手が結論に至るまでの考えをたどることと、書くことで自分の考えを整理することを、案内役と話しながら知る。",
+      "言葉を知ることでそれまで見えていなかった区別に気づけることと、文章や異なる言語を通じて、他者がどのように世界を捉えているのかに触れられることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "言語・読解",
     under: [

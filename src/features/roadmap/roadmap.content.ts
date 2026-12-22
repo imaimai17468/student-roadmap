@@ -52,7 +52,7 @@ export const NODES: readonly RoadmapNode[] = [
     id: "expertise-intro",
     mode: { kind: "dialog", lines: TRACK_LESSON_LINES.expertise },
     summary:
-      "案内役の話を聞いて、技術を学ぶきっかけを、目的から始まるものと手段から始まるものの両方から捉え直す。",
+      "案内役の話を聞いて、技術を学ぶきっかけを目的駆動・手段駆動・探索駆動の三つから捉え、どこを起点にして学ぶかに本質的な優劣はないことを知る。",
     tier: 1,
     timing: "いつでも",
     title: "志向の見方",
