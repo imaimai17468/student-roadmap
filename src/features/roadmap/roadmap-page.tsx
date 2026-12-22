@@ -26,7 +26,6 @@ import { CopyLinkButton } from "./copy-link-button.tsx";
 import { boxPlaceOf } from "./detail-meta.ts";
 import { glideFrame } from "./glide.ts";
 import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
-import { layoutGraph } from "./graph.ts";
 import { loadLessonDiagrams } from "./lesson-diagram-trees.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
@@ -47,6 +46,7 @@ import {
   highlightFrameOf,
   NO_HIGHLIGHT,
 } from "./map-highlight.ts";
+import { MAP_LAYOUT as LAYOUT } from "./map-layout.ts";
 import { MapTour } from "./map-tour.tsx";
 import { MERGED_ITEMS } from "./merged-items.content.ts";
 import type { InputKind, Motion } from "./motion.ts";
@@ -141,7 +141,6 @@ import {
 } from "./viewport.ts";
 import { createZoomGrainStore } from "./zoom-grain-store.ts";
 
-const LAYOUT = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
 const NODE_BY_ID = new Map(NODES.map((node) => [node.id, node]));
 const BOX_BY_KEY = new Map(LAYOUT.nodes.map((placed) => [placed.key, placed]));
 const BOX_KEYS_BY_ID = Map.groupBy(LAYOUT.nodes, (placed) => placed.node.id);

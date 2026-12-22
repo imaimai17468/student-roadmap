@@ -3,6 +3,7 @@ import { voidReact } from "@void/react/plugin";
 import { defineConfig } from "vite-plus";
 import { voidPlugin } from "void";
 import lint from "./config/oxlint/project.ts";
+import { mapLayoutPlugin } from "./scripts/map-layout/map-layout-plugin.ts";
 
 // `bun run smoke` names a directory of its own here, so its local D1 and R2
 // start empty and the rate-limit rows it writes never reach `bun run dev`.
@@ -81,6 +82,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    mapLayoutPlugin(),
     voidPlugin(
       SMOKE_STATE_DIR === undefined ? {} : { persistTo: SMOKE_STATE_DIR }
     ),
