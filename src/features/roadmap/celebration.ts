@@ -33,6 +33,22 @@ export type Celebration =
 
 export const NO_CELEBRATION: Celebration = { kind: "none" };
 
+/**
+ * The keys of the boxes the lines `celebration` grows lead to, among
+ * `edges`, so the map can show them before the lines grow towards them.
+ */
+export const grownTowardsKeysOf = (
+  celebration: Celebration,
+  edges: readonly PlacedEdge[]
+): readonly string[] => {
+  if (celebration.kind === "none") {
+    return [];
+  }
+  return edges
+    .filter((edge) => celebration.growingEdgeIds.has(edge.id))
+    .flatMap((edge) => edge.targetKeys);
+};
+
 export interface StatusChange {
   readonly id: string;
   /** The progress before the change. */

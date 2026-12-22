@@ -176,6 +176,10 @@ export const initialView = (
   );
 };
 
+/** The view the map opens with and 「表示をリセット」 returns to, zoomed in on the hub where it zooms. */
+export const openingView = (viewBox: Bounds, rect: Size): View =>
+  initialView(viewBox, rect, { x: 0, y: 0 });
+
 export type KeyCommand =
   | { readonly kind: "pan"; readonly delta: Point }
   | { readonly kind: "zoom"; readonly factor: number }

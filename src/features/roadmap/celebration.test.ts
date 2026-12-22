@@ -7,6 +7,7 @@ import type {
 } from "./celebration.ts";
 import {
   celebrationOf,
+  grownTowardsKeysOf,
   celebrationTimeline,
   edgeCelebrationOf,
   NO_CELEBRATION,
@@ -37,7 +38,9 @@ const placed = (link: RoadmapEdge): PlacedEdge => ({
   kind: link.kind,
   part: "line",
   sourceId: link.from,
+  sourceKey: link.from,
   targetIds: [link.to],
+  targetKeys: [link.to],
   to: { x: 1, y: 1 },
 });
 
@@ -125,6 +128,20 @@ describe(celebrationOf, () => {
         start: "done",
       })
     );
+  });
+});
+
+describe(grownTowardsKeysOf, () => {
+  it("should name the boxes the growing lines lead to when an item is completed", () => {
+    const shown = celebrationOf(
+      { id: "start", progress: new Map(), status: "done" },
+      graph
+    );
+    expect(grownTowardsKeysOf(shown, graph.edges)).toStrictEqual(["a", "d"]);
+  });
+
+  it("should name no box when no celebration plays", () => {
+    expect(grownTowardsKeysOf(NO_CELEBRATION, graph.edges)).toStrictEqual([]);
   });
 });
 

@@ -206,15 +206,58 @@ html:has([data-map-canvas]) {
  * an element with an opacity of its own would add a layer the browser
  * recomposes on every frame the map moves.
  */
-[data-map-part="focus"] {
+[data-map-part="focus"],
+[data-map-part="toggle-focus"] {
   fill: none;
   stroke: var(--ring);
   stroke-width: 3;
   visibility: hidden;
 }
 
-[data-map-node]:focus-visible [data-map-part="focus"] {
+[data-map-node]:focus-visible [data-map-part="focus"],
+[data-branch-toggle]:focus-visible [data-map-part="toggle-focus"] {
   visibility: visible;
+}
+
+/*
+ * The toggle below a box that shows or hides the boxes laid out from it. It
+ * sits on the box's edge in the box's own colours, a step quieter than the
+ * box: while the branch is hidden it reads as the count it hides, and while
+ * shown, as a minus sign in the muted text colour.
+ */
+[data-branch-toggle] {
+  cursor: pointer;
+  outline: none;
+}
+
+[data-map-part="toggle-body"] {
+  fill: var(--card);
+  stroke: color-mix(in oklab, var(--node-color) 60%, var(--foreground));
+  stroke-width: 1.5;
+}
+
+[data-branch="open"] [data-map-part="toggle-body"] {
+  stroke: var(--node-color);
+}
+
+[data-map-part="toggle-text"] {
+  fill: var(--card-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+[data-map-part="toggle-minus"] {
+  stroke: var(--muted-foreground);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-branch-toggle]:hover [data-map-part="toggle-body"] {
+    fill: color-mix(in oklab, var(--node-color) 12%, var(--card));
+  }
 }
 
 [data-map-part="label"] {
