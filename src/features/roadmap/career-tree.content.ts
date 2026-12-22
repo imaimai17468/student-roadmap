@@ -68,7 +68,7 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
     id: "cr-company",
     lines: CAREER_LESSON_LINES["cr-company"],
     summary:
-      "個人の能力が事業の価値になり、その価値が分配される仕組みと、AIによってそれがどう変わりうるのかを、案内役と話しながら知る。",
+      "個人の能力や資本、顧客との関係を組み合わせて事業を成立させる企業の仕組みと、組織内の役割分担、意思決定、資源の配分が個人の仕事にどう関わり、AIによってどう変わりうるかを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "企業・組織理解",
     under: [
