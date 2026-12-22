@@ -45,7 +45,7 @@ describe(createProgressStore, () => {
 
   it("should start with no progress when nothing is saved", () => {
     const store = createProgressStore(
-      { getItem: () => Option.getOrNull(Option.none()), setItem: () => {} },
+      { getItem: () => null, setItem: () => {} },
       onMap
     );
 
@@ -97,7 +97,7 @@ describe(createProgressStore, () => {
 
   it("should keep the status set this visit when storage reads nothing back", () => {
     const store = createProgressStore(
-      { getItem: () => Option.getOrNull(Option.none()), setItem: () => {} },
+      { getItem: () => null, setItem: () => {} },
       onMap
     );
     store.setStatus("a", "done");

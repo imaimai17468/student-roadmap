@@ -356,13 +356,17 @@ export default defineConfig({
       // files that render, route, answer requests and define Workflows import
       // none of it. They take absence as the `null` or `undefined` that React
       // props, router context and query results carry, which
-      // `effect/noNullish` would otherwise send back to `Option`. The scope is
-      // all of `src/` minus those layers, so a new directory falls under it
-      // without an edit, and `workflows/`, which Void reads at the root.
+      // `effect/noNullish` would otherwise send back to `Option`. A test here
+      // waits on a Promise with `.then`, because the `Effect` that
+      // `effect/noPromiseChainsInTests` asks for is out of reach and
+      // `effect/noAsyncFunction` reports `async`. The scope is all of `src/`
+      // minus those layers, so a new directory falls under it without an
+      // edit, and `workflows/`, which Void reads at the root.
       files: ["src/**", "workflows/**"],
       excludeFiles: [...EFFECT_LAYERS],
       rules: {
         "effect/noNullish": "off",
+        "effect/noPromiseChainsInTests": "off",
         "no-restricted-imports": [
           "error",
           {
@@ -569,6 +573,38 @@ export default defineConfig({
       // its seed, so no layer removes it.
       files: ["src/data/user/avatar/bucket.ts"],
       rules: { "effect/noGlobals": "off" },
+    },
+    {
+      // `roadmap-page.tsx` hands `localStorage` to the progress store and runs
+      // the celebration's clear timer with `setTimeout` itself, and
+      // `roadmap-map.tsx` hands `setTimeout` to `watchViewSettle`. A component
+      // imports no Effect, so the `KeyValueStore` and `Effect.sleep` the rule
+      // names are out of reach.
+      files: [
+        "src/features/roadmap/roadmap-page.tsx",
+        "src/features/roadmap/roadmap-map.tsx",
+      ],
+      rules: { "effect/noGlobals": "off" },
+    },
+    {
+      // Each fixture here stands for a `null` an outside API hands over:
+      // `localStorage.getItem` finding nothing, Better Auth's session without
+      // a user, and a nullable field on a schema's encoded side. Spelling it
+      // through `Option.getOrNull(Option.none())` is what
+      // `effect/noLintEvasion` reports, so the fixture writes `null`.
+      files: [
+        "src/features/roadmap/progress-store.test.ts",
+        "src/shared/infrastructure/auth/session/caller.test.ts",
+        "src/shared/testing/absent-field.ts",
+      ],
+      rules: { "effect/noNullish": "off" },
+    },
+    {
+      // Void's `authContext` is an `AsyncLocalStorage` whose `run` takes a
+      // callback, so the Effect under test runs by hand inside that callback
+      // to read the session it holds.
+      files: ["src/shared/infrastructure/auth/session/current-session.test.ts"],
+      rules: { "effect/noEffectRunInTests": "off" },
     },
     {
       // The one dynamic import here loads react-grab in dev only, so binding

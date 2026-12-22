@@ -3,9 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type { Caller } from "./caller.ts";
 import { pickCaller, pickUser } from "./caller.ts";
 
-// `effect/noNullish` reports a written `null`, so an absent user is built from
-// a `None` rather than spelled out.
-const ABSENT_USER = Option.getOrNull(Option.none<{ id: string }>());
+const ABSENT_USER: { id: string } | null = null;
 
 describe(pickUser, () => {
   it("should return the user when the session carries one", () => {
