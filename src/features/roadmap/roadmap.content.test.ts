@@ -62,6 +62,8 @@ const DIAGRAM_PLACES = placesOf((bubble) => bubble.kind === "mermaid").flatMap(
     ];
   }
 );
+/** Each material in the lessons, with the lines around it. */
+const INTERACTIVE_PLACES = placesOf((bubble) => bubble.kind === "interactive");
 /** Each sentence set apart, quotation and comparison in the lessons, with the lines around it. */
 const SET_APART_PLACES = placesOf((bubble) =>
   ["statement", "quote", "comparison"].includes(bubble.kind)
@@ -338,7 +340,10 @@ const requiredWordsOf = (bubble: BubbleContent): readonly string[] => {
     return [bubble.question, ...bubble.answer];
   }
   if (bubble.kind === "interactive") {
-    return [bubble.description];
+    return [
+      bubble.description,
+      ...Option.toArray(Option.fromUndefinedOr(bubble.note)),
+    ];
   }
   return [];
 };
@@ -654,6 +659,27 @@ describe("the roadmap content", () => {
         lesson: "ai-verification",
         name: "ai-verification",
         notes: [],
+      },
+    ]);
+  });
+
+  it("should put each material, with its description and the owner's note on it, between the paragraphs the owner placed it between when the lessons are listed, so no paragraph shifts around it", () => {
+    expect(INTERACTIVE_PLACES).toStrictEqual([
+      {
+        after: [
+          "これらを一つのコンポーネントにまとめれば、実装するコードの量を減らすことができます。しかし、それぞれが異なる目的で使用され、異なる理由によって変更されるものであれば、将来的にその共通コンポーネントには、個別の要件を満たすための条件分岐やPropsが増えていくことになります。",
+        ],
+        before: [
+          "例えば、フロントエンドにおいて、見た目がほとんど同じ二つのコンポーネントが存在しているとします。",
+        ],
+        lesson: "tm-fe-sharing",
+        line: {
+          description:
+            "例の説明：顧客登録フォームと管理者登録フォームは、初めは同じ見た目である。フォーム全体を共通化した場合、管理者側だけ承認欄が必要になると、共通フォームの変更と顧客側への影響確認が必要になる（条件分岐やPropsで分けられる）。フォームを分離し、入力欄だけを共通化した場合は、管理者フォームを変更すればよい。入力欄共通の不具合を直すときは、基礎要素を共通化している両案で修正を共有できる。",
+          kind: "interactive",
+          name: "sharing",
+          note: "同じ見た目だからではなく、同じ理由で変更されるものを共通化する。抽象化の境界によって、変更の影響範囲が変わる。",
+        },
       },
     ]);
   });
