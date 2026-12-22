@@ -2,7 +2,7 @@ import { Option } from "effect";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { BRANCHES_STORAGE_KEY, createBranchStore } from "./branch-store.ts";
 import type { BranchView } from "./branches.ts";
-import { EXPANDED_BRANCHES, PROGRESS_BRANCHES } from "./branches.ts";
+import { EXPANDED_BRANCHES, OPEN_BRANCHES } from "./branches.ts";
 import type { SavedStorage } from "./saved-store.ts";
 
 const memoryStorage = (saved: Option.Option<string>) => {
@@ -22,15 +22,15 @@ const memoryStorage = (saved: Option.Option<string>) => {
 const refuse = (key: string): string => decodeURIComponent(`%${key}`);
 
 const oneOpened: BranchView = {
-  base: "progress",
+  base: "open",
   overrides: new Map([["tm-frontend", "open"]]),
 };
 
 describe(createBranchStore, () => {
-  it("should start from the branches progress opens when nothing is saved", () => {
+  it("should start from the branches a first visit shows when nothing is saved", () => {
     expect(
       createBranchStore(memoryStorage(Option.none()).storage).getSnapshot()
-    ).toBe(PROGRESS_BRANCHES);
+    ).toBe(OPEN_BRANCHES);
   });
 
   it("should start from the branches saved under their own key apart from the progress when an earlier visit saved some", () => {
@@ -69,16 +69,13 @@ describe(createBranchStore, () => {
     expect([
       items.get(BRANCHES_STORAGE_KEY),
       listener.mock.calls.length,
-    ]).toStrictEqual([
-      '{"base":"progress","closed":[],"open":["tm-frontend"]}',
-      1,
-    ]);
+    ]).toStrictEqual(['{"base":"open","closed":[],"open":["tm-frontend"]}', 1]);
   });
 
-  it("should read the branches progress opens when storage refuses the read", () => {
+  it("should read the branches a first visit shows when storage refuses the read", () => {
     expect(
       createBranchStore({ getItem: refuse, setItem: () => {} }).getSnapshot()
-    ).toBe(PROGRESS_BRANCHES);
+    ).toBe(OPEN_BRANCHES);
   });
 
   it("should keep the branches saved this visit in memory when storage refuses the write", () => {

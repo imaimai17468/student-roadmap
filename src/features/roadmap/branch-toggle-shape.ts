@@ -98,6 +98,13 @@ export const branchToggleTopOf = (box: Point, growth: number): Point => ({
 });
 
 /**
+ * Where the pill of the toggle below `box` ends, drawn `growth` times its own
+ * size, in graph units down the map.
+ */
+export const branchToggleBottomOf = (box: Point, growth: number): number =>
+  branchToggleTopOf(box, growth).y + BRANCH_TOGGLE.height * growth;
+
+/**
  * How many times the toggle is grown on `screen`, the map's box on screen,
  * under `view`, so the area a press reaches is at least
  * `BRANCH_TOGGLE.screenPressHeight` pixels tall; never shrunk, and left as

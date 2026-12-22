@@ -2,10 +2,10 @@ import { Array, Match, Option } from "effect";
 import type { BranchMark } from "./shown-map.ts";
 
 /**
- * Why a branch opened: its item became complete, the reader opened it, or
- * 「すべて展開」 opened every branch.
+ * Why a branch opened: the reader opened it, or 「すべて展開」 opened every
+ * branch.
  */
-export type BranchOpenCause = "completed" | "manual" | "expanded";
+export type BranchOpenCause = "manual" | "expanded";
 
 /** The branches the last change to the map opened, and what opened them. */
 export type BranchOpening =

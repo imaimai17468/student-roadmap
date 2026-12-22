@@ -17,13 +17,15 @@ import type { BranchOpenCause, BranchOpening } from "./branch-opening.ts";
 import { NO_OPENING, openingOf } from "./branch-opening.ts";
 import { BranchPanelToggle } from "./branch-panel-toggle.tsx";
 import { createBranchStore } from "./branch-store.ts";
-import { shownBranchToggleOf } from "./branch-toggle-shape.ts";
-import type { BoxCompletion, BranchView } from "./branches.ts";
 import {
-  completionOf,
+  branchToggleGrowthOn,
+  shownBranchToggleOf,
+} from "./branch-toggle-shape.ts";
+import type { BranchView } from "./branches.ts";
+import {
   EXPANDED_BRANCHES,
   isBranchOpen,
-  PROGRESS_BRANCHES,
+  OPEN_BRANCHES,
   revealedBranches,
 } from "./branches.ts";
 import { BROWSER_FRAMES, BROWSER_TIMER } from "./browser-scheduler.ts";
@@ -117,7 +119,7 @@ import { createTextEffectStore } from "./text-effect-store.ts";
 import { createTourSeenStore } from "./tour-seen-store.ts";
 import { TourSpotlight } from "./tour-spotlight.tsx";
 import { TOUR_STEPS } from "./tour.content.ts";
-import type { Tour } from "./tour.ts";
+import type { Tour, TourLighting } from "./tour.ts";
 import {
   CLOSED_TOUR,
   nextTourChange,
@@ -126,7 +128,9 @@ import {
   surfaceOf,
   tourBoxOf,
   tourFrame,
+  tourLitOf,
   tourTargetsOf,
+  toggleShownOf,
 } from "./tour.ts";
 import { createViewStore } from "./view-store.ts";
 import type { Rect, Size, View, ViewUpdate } from "./viewport.ts";
@@ -138,6 +142,7 @@ import {
   focusView,
   frameView,
   graphToClient,
+  measuredScreenOf,
   openingView,
   zoomAt,
 } from "./viewport.ts";
@@ -214,14 +219,10 @@ const holdFocusedBox = (dataset: DOMStringMap) => {
   grainStore.hold(boxKeysOf(dataset));
 };
 
-// The server cannot read which branches this device opened or which items
-// it completed, so its page shows the map a first visit shows, and the
-// browser shows the saved branches after hydration.
-const serverBranches = () => PROGRESS_BRANCHES;
-
-/** Whether the item of a box is complete in the progress saved now. */
-const savedCompletion = (): BoxCompletion =>
-  completionOf(progressStore.getSnapshot(), BOX_BY_KEY);
+// The server cannot read which branches this device opened, so its page
+// shows the map a first visit shows, and the browser shows the saved branches
+// after hydration.
+const serverBranches = () => OPEN_BRANCHES;
 
 /** What the button that fits the map says it fits, whole or narrowed. */
 const FIT_LABELS = {
@@ -237,17 +238,15 @@ const FOCUS_PLACES = {
 
 /**
  * The part of the map drawn under `branches` when it is narrowed to
- * `target`, as deep as `reach` opens it, where `isComplete` tells which items
- * are complete.
+ * `target`, as deep as `reach` opens it.
  */
 const shownMapFor = (
   branches: BranchView,
   target: FocusTarget,
-  reach: MapReach,
-  isComplete: BoxCompletion
+  reach: MapReach
 ) =>
   shownMapOf(LAYOUT, {
-    isOpen: (box) => isBranchOpen(branches, box, isComplete),
+    isOpen: (box) => isBranchOpen(branches, box),
     isStart: startsTarget(target, FOCUS_PLACES),
     reach,
   });
@@ -256,16 +255,11 @@ const shownMapFor = (
  * Whether the map draws the box keyed `key` as `shown` decides at the nearest
  * zoom. The zoom never hides the open item's box, so it does not decide this.
  */
-const drawsBox = (
-  { focus, saved }: MapShown,
-  key: string,
-  isComplete: BoxCompletion
-): boolean =>
+const drawsBox = ({ focus, saved }: MapShown, key: string): boolean =>
   shownMapFor(
     branchesOf(focus, saved),
     targetOf(focus),
-    WHOLE_REACH,
-    isComplete
+    WHOLE_REACH
   ).nodes.some((box) => box.key === key);
 
 /**
@@ -276,16 +270,10 @@ const shownViewOf = (
   { focus, saved }: MapShown,
   framing: ScopeFraming,
   frame: FocusFrame,
-  rect: Rect,
-  isComplete: BoxCompletion
+  rect: Rect
 ): View => {
   const target = targetOf(focus);
-  const { nodes } = shownMapFor(
-    branchesOf(focus, saved),
-    target,
-    WHOLE_REACH,
-    isComplete
-  );
+  const { nodes } = shownMapFor(branchesOf(focus, saved), target, WHOLE_REACH);
 
   return scopeViewOf(
     boxBoundsOf(nodes, LAYOUT.bounds),
@@ -338,10 +326,8 @@ const tourBoxKeysOf = (targets: readonly string[]): readonly string[] =>
  */
 const branchesDuringTour = (
   branches: BranchView,
-  targets: readonly string[],
-  isComplete: BoxCompletion
-): BranchView =>
-  revealedBranches(branches, tourBoxKeysOf(targets), BOX_BY_KEY, isComplete);
+  targets: readonly string[]
+): BranchView => revealedBranches(branches, tourBoxKeysOf(targets), BOX_BY_KEY);
 
 // The server cannot tell whether this device has seen the tour, so its page
 // leaves the tour out and the browser opens it after hydration.
@@ -522,14 +508,33 @@ const useMapTour = (
   const shown = shownTourOf(tour, hasSeen, TOUR_STEPS);
   const targets = tourTargetsOf(shown);
 
-  const onStepShown = useEffectEvent((shownTargets: readonly string[]) => {
-    const box = tourBoxOf(LAYOUT.nodes, shownTargets);
+  const lit = tourLitOf(shown);
+
+  const onStepShown = useEffectEvent((step: TourLighting) => {
     moveOnMap(mapRef.current, moveView, (rect) => {
       const { anchor, room } = tourFrame(rect);
+      const frameAround = (current: View, toggleGrowth: number) =>
+        frameView(
+          current,
+          tourBoxOf(LAYOUT.nodes, step, toggleGrowth),
+          anchor,
+          room,
+          LAYOUT.bounds,
+          rect
+        );
+      // The zoom the frame reaches decides how large the toggle is drawn, so
+      // the frame at the toggle's own size tells how large it will be.
+      const screen = measuredScreenOf({
+        height: rect.height,
+        width: rect.width,
+      });
       return {
         anchor,
         update: (current) =>
-          frameView(current, box, anchor, room, LAYOUT.bounds, rect),
+          frameAround(
+            current,
+            branchToggleGrowthOn(screen, frameAround(current, 1), LAYOUT.bounds)
+          ),
       };
     });
   });
@@ -539,7 +544,7 @@ const useMapTour = (
   useEffect(() => {
     const frame = () => {
       if (targets.length > 0) {
-        onStepShown(targets);
+        onStepShown({ lit, targets });
       }
     };
     frame();
@@ -547,7 +552,7 @@ const useMapTour = (
     return () => {
       window.removeEventListener("resize", frame);
     };
-  }, [targets]);
+  }, [lit, targets]);
 
   const finish = () => {
     tourSeenStore.markSeen();
@@ -671,10 +676,6 @@ export const RoadmapPage = () => {
     serverProgress
   );
 
-  const isComplete = useMemo(
-    () => completionOf(progress, BOX_BY_KEY),
-    [progress]
-  );
   const branches = useSyncExternalStore(
     branchStore.subscribe,
     branchStore.getSnapshot,
@@ -768,7 +769,6 @@ export const RoadmapPage = () => {
   // recorded is dropped, and `recordOpening` records one for a change that
   // has a cause.
   const showMap = (next: MapShown) => {
-    const isCompleteNow = savedCompletion();
     setBranchOpening(NO_OPENING);
     branchMotionStore.stop();
     if (next.focus !== focus) {
@@ -779,10 +779,7 @@ export const RoadmapPage = () => {
     }
     const motion = currentMotion();
     setPanel((current) => {
-      if (
-        current.state === "open" &&
-        !drawsBox(next, current.boxKey, isCompleteNow)
-      ) {
+      if (current.state === "open" && !drawsBox(next, current.boxKey)) {
         return closedPanel(current, motion);
       }
       return current;
@@ -832,7 +829,7 @@ export const RoadmapPage = () => {
     const shown = { focus: WHOLE_MAP, saved: branchStore.getSnapshot() };
     const returnKeys = returnFocusKeysOf(
       focus.scope,
-      (shownKey) => drawsBox(shown, shownKey, savedCompletion()),
+      (shownKey) => drawsBox(shown, shownKey),
       FOCUS_PLACES
     );
     grainStore.hold(returnKeys);
@@ -864,8 +861,7 @@ export const RoadmapPage = () => {
     });
     trailCurrentRef.current?.focus();
     frameMap(
-      (frame, rect) =>
-        shownViewOf(shown, "readable", frame, rect, savedCompletion()),
+      (frame, rect) => shownViewOf(shown, "readable", frame, rect),
       currentMotion()
     );
   };
@@ -877,9 +873,7 @@ export const RoadmapPage = () => {
     close();
     frameMap(
       (frame, rect) =>
-        fitViewOf(shown.focus, () =>
-          shownViewOf(shown, "whole", frame, rect, savedCompletion())
-        ),
+        fitViewOf(shown.focus, () => shownViewOf(shown, "whole", frame, rect)),
       "instant"
     );
   };
@@ -889,7 +883,6 @@ export const RoadmapPage = () => {
   // box first.
   const showOtherPlace = (key: string) => {
     const saved = branchStore.getSnapshot();
-    const isCompleteNow = savedCompletion();
     const widened = widenedTowards(
       focus,
       key,
@@ -903,12 +896,7 @@ export const RoadmapPage = () => {
     showMap(
       withShownBranches(
         { focus: widened, saved },
-        revealedBranches(
-          branchesOf(widened, saved),
-          [key],
-          BOX_BY_KEY,
-          isCompleteNow
-        )
+        revealedBranches(branchesOf(widened, saved), [key], BOX_BY_KEY)
       )
     );
     bringIntoView(key, currentMotion());
@@ -964,9 +952,8 @@ export const RoadmapPage = () => {
 
   const tourTargets = tourTargetsOf(shownTour);
   const shownBranches = useMemo(
-    () =>
-      branchesDuringTour(branchesOf(focus, branches), tourTargets, isComplete),
-    [branches, focus, isComplete, tourTargets]
+    () => branchesDuringTour(branchesOf(focus, branches), tourTargets),
+    [branches, focus, tourTargets]
   );
   // The boxes a change of zoom keeps drawn, and the boxes above them: the
   // open item's, the boxes that had keyboard focus when the grain changed,
@@ -983,8 +970,8 @@ export const RoadmapPage = () => {
     return reachOf(grain, shownBranches.base, (box) => kept.has(box.key));
   }, [grain, keptPath, shownBranches.base]);
   const shownMap = useMemo(
-    () => shownMapFor(shownBranches, focusTarget, shownReach, isComplete),
-    [focusTarget, isComplete, shownBranches, shownReach]
+    () => shownMapFor(shownBranches, focusTarget, shownReach),
+    [focusTarget, shownBranches, shownReach]
   );
 
   // Keeps, as opened by `cause`, the branches the map draws open once it
@@ -995,32 +982,23 @@ export const RoadmapPage = () => {
     before: ShownMap,
     next: MapShown
   ): ShownMap => {
-    const isCompleteNow = savedCompletion();
     const after = shownMapFor(
-      branchesDuringTour(
-        branchesOf(next.focus, next.saved),
-        tourTargets,
-        isCompleteNow
-      ),
+      branchesDuringTour(branchesOf(next.focus, next.saved), tourTargets),
       targetOf(next.focus),
-      shownReach,
-      isCompleteNow
+      shownReach
     );
     setBranchOpening(openingOf(cause, before.branches, after.branches));
     return after;
   };
 
   // Saves the status at once and returns the animation that shows it, which
-  // the caller plays when the page is ready for it. The boxes of an item the
-  // status completes open their branches, except where the reader closed
-  // them, as the saved branches already say.
+  // the caller plays when the page is ready for it.
   const changeStatus = (id: string, status: Status): Celebration => {
     const shown = celebrationOf(
       { id, progress, status },
       { edges: LAYOUT.edges, links: EDGES }
     );
     progressStore.setStatus(id, status);
-    recordOpening("completed", shownMap, currentShown());
     return shown;
   };
 
@@ -1092,12 +1070,10 @@ export const RoadmapPage = () => {
     if (box === undefined || mark === undefined) {
       return;
     }
-    const isCompleteNow = savedCompletion();
     const next = pressedBranches(
       branchesOf(focus, branchStore.getSnapshot()),
       box,
-      mark,
-      isCompleteNow
+      mark
     );
     const nextMap = withShownBranches(currentShown(), next);
     showMap(nextMap);
@@ -1112,7 +1088,18 @@ export const RoadmapPage = () => {
     }
   };
 
+  const toggleShown = toggleShownOf(shownTour, LAYOUT.nodes, {
+    key: selectedKeyOf(panel),
+    motion: panel.motion,
+  });
   const branchToggle = shownBranchToggleOf(
+    toggleShown.key,
+    shownMap.branches,
+    BOX_BY_KEY
+  );
+  // The detail panel describes the open item, so its toggle stays on that
+  // item's box while the tour shows another box's toggle on the map.
+  const panelToggle = shownBranchToggleOf(
     selectedKeyOf(panel),
     shownMap.branches,
     BOX_BY_KEY
@@ -1150,7 +1137,7 @@ export const RoadmapPage = () => {
           branchMotions={branchMotionStore}
           branchOpening={branchOpening}
           branchToggle={branchToggle}
-          branchToggleMotion={panel.motion}
+          branchToggleMotion={toggleShown.motion}
           celebration={celebration}
           layout={LAYOUT}
           locked={locked}
@@ -1159,10 +1146,10 @@ export const RoadmapPage = () => {
           onViewChange={changeView}
           onFocusBox={holdFocusedBox}
           onViewSettle={followZoom}
-          overlay={
+          renderOverlay={(toggleGrowth) =>
             shownTour.kind === "open" && (
               <TourSpotlight
-                box={tourBoxOf(LAYOUT.nodes, shownTour.step.targets)}
+                box={tourBoxOf(LAYOUT.nodes, shownTour.step, toggleGrowth)}
                 dimmed={TOUR_DIMMED}
                 holeRef={tourHoleRef}
               />
@@ -1202,9 +1189,7 @@ export const RoadmapPage = () => {
         <MapControls
           fitLabel={FIT_LABELS[focus.kind]}
           onCollapseAll={() => {
-            showBranches(
-              collapsedFor(focusTarget, FOCUS_PLACES, savedCompletion())
-            );
+            showBranches(collapsedFor(focusTarget, FOCUS_PLACES));
           }}
           onExpandAll={() => {
             const expanded = withShownBranches(
@@ -1215,7 +1200,7 @@ export const RoadmapPage = () => {
             recordOpening("expanded", shownMap, expanded);
           }}
           onReset={() => {
-            showMap({ focus: WHOLE_MAP, saved: PROGRESS_BRANCHES });
+            showMap({ focus: WHOLE_MAP, saved: OPEN_BRANCHES });
             const element = mapRef.current;
             if (element !== null) {
               const rect = element.getBoundingClientRect();
@@ -1246,11 +1231,11 @@ export const RoadmapPage = () => {
           <NodeDetail
             action={actionFor(shownNode)}
             branchControl={
-              branchToggle.kind === "shown" && (
+              panelToggle.kind === "shown" && (
                 <BranchPanelToggle
-                  mark={branchToggle.mark}
+                  mark={panelToggle.mark}
                   onToggle={() => {
-                    toggleBranch(branchToggle.box.key);
+                    toggleBranch(panelToggle.box.key);
                   }}
                   title={shownNode.title}
                 />

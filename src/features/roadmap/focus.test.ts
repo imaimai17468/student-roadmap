@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { BoxCompletion } from "./branches.ts";
 import {
+  COLLAPSED_BRANCHES,
   EXPANDED_BRANCHES,
   isBranchOpen,
-  PROGRESS_BRANCHES,
   toggledBranch,
 } from "./branches.ts";
 import type { FocusBox, FocusPlaces, FocusTarget, MapFocus } from "./focus.ts";
@@ -82,14 +81,10 @@ const PLACES: FocusPlaces = {
 
 const VIEW = { scale: 2, x: 10, y: 20 };
 
-/** Completes the items of the boxes laid out from no other, which opens them. */
-const ROOTS_DONE: BoxCompletion = (shown) =>
-  ["tech", "career", "network"].includes(shown.key);
-
 const focusedOnMeans = focusedOn(
   WHOLE_MAP,
   { key: "means", kind: "box" },
-  PROGRESS_BRANCHES,
+  COLLAPSED_BRANCHES,
   VIEW,
   PLACES
 );
@@ -131,11 +126,7 @@ describe(branchesOf, () => {
 
   it("should show the focus's own branches when the map is focused", () => {
     expect(
-      isBranchOpen(
-        branchesOf(focusedOnMeans, EXPANDED_BRANCHES),
-        FRONTEND,
-        ROOTS_DONE
-      )
+      isBranchOpen(branchesOf(focusedOnMeans, EXPANDED_BRANCHES), FRONTEND)
     ).toBeFalsy();
   });
 });
@@ -261,25 +252,11 @@ describe(sharedTargetOf, () => {
 });
 
 describe(focusedOn, () => {
-  it("should keep the focused box open when its item is no longer complete", () => {
-    const means = focusedOn(
-      WHOLE_MAP,
-      boxTarget("means"),
-      PROGRESS_BRANCHES,
-      VIEW,
-      PLACES
-    );
-
-    expect(
-      isBranchOpen(branchesOf(means, PROGRESS_BRANCHES), MEANS, () => false)
-    ).toBeTruthy();
-  });
-
   it("should open the focused box, keep the saved branches below it, and return to the view on screen when the whole map is focused", () => {
     expect(
       focusedOnMeans.kind === "focused" && [
-        isBranchOpen(focusedOnMeans.branches, MEANS, ROOTS_DONE),
-        isBranchOpen(focusedOnMeans.branches, FRONTEND, ROOTS_DONE),
+        isBranchOpen(focusedOnMeans.branches, MEANS),
+        isBranchOpen(focusedOnMeans.branches, FRONTEND),
         focusedOnMeans.returnView,
       ]
     ).toStrictEqual([true, false, VIEW]);
@@ -287,25 +264,21 @@ describe(focusedOn, () => {
 
   it("should keep the focus's own branches and the view to return to when a focused map is narrowed further", () => {
     const opened = withShownBranches(
-      { focus: focusedOnMeans, saved: PROGRESS_BRANCHES },
-      toggledBranch(
-        branchesOf(focusedOnMeans, PROGRESS_BRANCHES),
-        BACKEND,
-        ROOTS_DONE
-      )
+      { focus: focusedOnMeans, saved: COLLAPSED_BRANCHES },
+      toggledBranch(branchesOf(focusedOnMeans, COLLAPSED_BRANCHES), BACKEND)
     ).focus;
     const narrowed = focusedOn(
       opened,
       { key: "frontend", kind: "box" },
-      PROGRESS_BRANCHES,
+      COLLAPSED_BRANCHES,
       FIT_VIEW,
       PLACES
     );
 
     expect(
       narrowed.kind === "focused" && [
-        isBranchOpen(narrowed.branches, BACKEND, ROOTS_DONE),
-        isBranchOpen(narrowed.branches, FRONTEND, ROOTS_DONE),
+        isBranchOpen(narrowed.branches, BACKEND),
+        isBranchOpen(narrowed.branches, FRONTEND),
         narrowed.returnView,
       ]
     ).toStrictEqual([true, true, VIEW]);
@@ -313,23 +286,19 @@ describe(focusedOn, () => {
 
   it("should open the start again when the map is focused on the target already and the reader closed it", () => {
     const closed = withShownBranches(
-      { focus: focusedOnMeans, saved: PROGRESS_BRANCHES },
-      toggledBranch(
-        branchesOf(focusedOnMeans, PROGRESS_BRANCHES),
-        MEANS,
-        ROOTS_DONE
-      )
+      { focus: focusedOnMeans, saved: COLLAPSED_BRANCHES },
+      toggledBranch(branchesOf(focusedOnMeans, COLLAPSED_BRANCHES), MEANS)
     ).focus;
     const again = focusedOn(
       closed,
       boxTarget("means"),
-      PROGRESS_BRANCHES,
+      COLLAPSED_BRANCHES,
       FIT_VIEW,
       PLACES
     );
 
     expect(
-      isBranchOpen(branchesOf(again, PROGRESS_BRANCHES), MEANS, ROOTS_DONE)
+      isBranchOpen(branchesOf(again, COLLAPSED_BRANCHES), MEANS)
     ).toBeTruthy();
   });
 
@@ -338,7 +307,7 @@ describe(focusedOn, () => {
       focusedOn(
         focusedOnMeans,
         boxTarget("means"),
-        PROGRESS_BRANCHES,
+        COLLAPSED_BRANCHES,
         FIT_VIEW,
         PLACES
       )
@@ -349,7 +318,7 @@ describe(focusedOn, () => {
     const tech = focusedOn(
       focusedOnMeans,
       boxTarget("tech"),
-      PROGRESS_BRANCHES,
+      COLLAPSED_BRANCHES,
       FIT_VIEW,
       PLACES
     );
@@ -359,24 +328,24 @@ describe(focusedOn, () => {
 
   it("should drop the focus when the whole map is the target", () => {
     expect(
-      focusedOn(focusedOnMeans, WHOLE_TARGET, PROGRESS_BRANCHES, VIEW, PLACES)
+      focusedOn(focusedOnMeans, WHOLE_TARGET, COLLAPSED_BRANCHES, VIEW, PLACES)
     ).toBe(WHOLE_MAP);
   });
 });
 
 describe(withShownBranches, () => {
   it("should hand back the same map when the branches it draws are the ones given", () => {
-    const shown = { focus: focusedOnMeans, saved: PROGRESS_BRANCHES };
+    const shown = { focus: focusedOnMeans, saved: COLLAPSED_BRANCHES };
 
     expect(
-      withShownBranches(shown, branchesOf(focusedOnMeans, PROGRESS_BRANCHES))
+      withShownBranches(shown, branchesOf(focusedOnMeans, COLLAPSED_BRANCHES))
     ).toBe(shown);
   });
 
   it("should save the branches when the map is not focused", () => {
     expect(
       withShownBranches(
-        { focus: WHOLE_MAP, saved: PROGRESS_BRANCHES },
+        { focus: WHOLE_MAP, saved: COLLAPSED_BRANCHES },
         EXPANDED_BRANCHES
       )
     ).toStrictEqual({ focus: WHOLE_MAP, saved: EXPANDED_BRANCHES });
@@ -384,43 +353,31 @@ describe(withShownBranches, () => {
 
   it("should keep the branches in the focus and leave the saved ones when the map is focused", () => {
     const shown = withShownBranches(
-      { focus: focusedOnMeans, saved: PROGRESS_BRANCHES },
+      { focus: focusedOnMeans, saved: COLLAPSED_BRANCHES },
       EXPANDED_BRANCHES
     );
 
     expect([branchesOf(shown.focus, shown.saved), shown.saved]).toStrictEqual([
       EXPANDED_BRANCHES,
-      PROGRESS_BRANCHES,
+      COLLAPSED_BRANCHES,
     ]);
   });
 });
 
 describe(collapsedFor, () => {
-  it("should close every box, the complete ones too, when the whole map is collapsed", () => {
-    const collapsed = collapsedFor(WHOLE_TARGET, PLACES, ROOTS_DONE);
+  it("should close every box when the whole map is collapsed", () => {
+    const collapsed = collapsedFor(WHOLE_TARGET, PLACES);
 
-    expect(
-      BOXES.filter((each) => isBranchOpen(collapsed, each, ROOTS_DONE))
-    ).toStrictEqual([]);
-  });
-
-  it("should open a box once its item is complete when it was collapsed while its item was not", () => {
-    const collapsed = collapsedFor(WHOLE_TARGET, PLACES, ROOTS_DONE);
-
-    expect(
-      isBranchOpen(collapsed, MEANS, (shown) => shown.key === "means")
-    ).toBeTruthy();
+    expect(BOXES.filter((each) => isBranchOpen(collapsed, each))).toStrictEqual(
+      []
+    );
   });
 
   it("should keep the focused box open and close the rest when a focused box is collapsed", () => {
-    const collapsed = collapsedFor(
-      { key: "means", kind: "box" },
-      PLACES,
-      ROOTS_DONE
-    );
+    const collapsed = collapsedFor({ key: "means", kind: "box" }, PLACES);
 
     expect(
-      [MEANS, FRONTEND].map((each) => isBranchOpen(collapsed, each, ROOTS_DONE))
+      [MEANS, FRONTEND].map((each) => isBranchOpen(collapsed, each))
     ).toStrictEqual([true, false]);
   });
 });
@@ -438,7 +395,7 @@ describe(canFocusOn, () => {
     ],
     [
       "a box inside a focused category",
-      focusedOn(WHOLE_MAP, SOCIETY, PROGRESS_BRANCHES, VIEW, PLACES),
+      focusedOn(WHOLE_MAP, SOCIETY, COLLAPSED_BRANCHES, VIEW, PLACES),
       "career",
       true,
     ],
@@ -453,7 +410,7 @@ describe(canFocusOn, () => {
 describe(widenedTowards, () => {
   it("should leave the whole map as it is when it is not focused", () => {
     expect(
-      widenedTowards(WHOLE_MAP, "job", PROGRESS_BRANCHES, VIEW, PLACES)
+      widenedTowards(WHOLE_MAP, "job", COLLAPSED_BRANCHES, VIEW, PLACES)
     ).toBe(WHOLE_MAP);
   });
 
@@ -461,14 +418,14 @@ describe(widenedTowards, () => {
     const frontend = focusedOn(
       WHOLE_MAP,
       { key: "frontend", kind: "box" },
-      PROGRESS_BRANCHES,
+      COLLAPSED_BRANCHES,
       VIEW,
       PLACES
     );
     const widened = widenedTowards(
       frontend,
       "backend",
-      PROGRESS_BRANCHES,
+      COLLAPSED_BRANCHES,
       FIT_VIEW,
       PLACES
     );
@@ -481,7 +438,7 @@ describe(widenedTowards, () => {
 
   it("should drop the focus when the box sits in another category", () => {
     expect(
-      widenedTowards(focusedOnMeans, "job", PROGRESS_BRANCHES, VIEW, PLACES)
+      widenedTowards(focusedOnMeans, "job", COLLAPSED_BRANCHES, VIEW, PLACES)
     ).toBe(WHOLE_MAP);
   });
 });
