@@ -18,6 +18,10 @@ interface MapTourProps {
   readonly isLast: boolean;
   /** The outline round the lit items, which the explanation sits beside. */
   readonly holeRef: RefObject<SVGRectElement | null>;
+  /** Called when the reader asks, on the last step, to be shown where to start. */
+  readonly onChooseGoal: () => void;
+  /** Called when the reader would rather look around the map, on the last step. */
+  readonly onExplore: () => void;
   readonly onNext: () => void;
   readonly onSkip: () => void;
   readonly stepCount: number;
@@ -28,20 +32,18 @@ interface MapTourProps {
 
 const showModal = showModalFocusing("[data-map-tour-next]");
 
-const NEXT_LABEL = {
-  false: TOUR_COPY.next,
-  true: TOUR_COPY.finish,
-} satisfies Record<`${boolean}`, string>;
-
 /**
  * The tour's explanation, a modal dialog placed beside the lit items. Focus
  * moves to 「次へ」 on every step, Enter and → move on, and Escape skips the
- * rest of the tour.
+ * rest of the tour. The last step asks how to start instead: from what the
+ * reader wants, which takes the focus, or by looking around the map.
  */
 export const MapTour = ({
   holeRef,
   index,
   isLast,
+  onChooseGoal,
+  onExplore,
   onNext,
   onSkip,
   stepCount,
@@ -102,7 +104,7 @@ export const MapTour = ({
         onSkip();
       }}
       onKeyDown={(event) => {
-        if (event.key === "ArrowRight") {
+        if (event.key === "ArrowRight" && !isLast) {
           event.preventDefault();
           onNext();
         }
@@ -130,8 +132,8 @@ export const MapTour = ({
         >
           {text}
         </p>
-        <div className="flex items-center gap-3">
-          {!isLast && (
+        {!isLast && (
+          <div className="flex items-center justify-between gap-3">
             <Button
               className="-ml-2"
               onClick={onSkip}
@@ -140,18 +142,32 @@ export const MapTour = ({
             >
               {TOUR_COPY.skip}
             </Button>
-          )}
-          <Button
-            className="ml-auto"
-            data-map-tour-next=""
-            onClick={onNext}
-            ref={focusNext}
-            size="sm"
-          >
-            {NEXT_LABEL[`${isLast}`]}
-            {!isLast && <ChevronRightIcon aria-hidden="true" />}
-          </Button>
-        </div>
+            <Button
+              data-map-tour-next=""
+              onClick={onNext}
+              ref={focusNext}
+              size="sm"
+            >
+              {TOUR_COPY.next}
+              <ChevronRightIcon aria-hidden="true" />
+            </Button>
+          </div>
+        )}
+        {isLast && (
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            <Button onClick={onExplore} size="sm" variant="outline">
+              {TOUR_COPY.explore}
+            </Button>
+            <Button
+              data-map-tour-next=""
+              onClick={onChooseGoal}
+              ref={focusNext}
+              size="sm"
+            >
+              {TOUR_COPY.chooseGoal}
+            </Button>
+          </div>
+        )}
       </div>
     </dialog>
   );

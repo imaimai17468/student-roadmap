@@ -17,12 +17,13 @@ export const TOUR_STEPS: Array.NonEmptyReadonlyArray<TourStep> = [
   },
   {
     targets: ["start"],
-    text: "まずは「はじめに」を開いてみてください。",
+    text: "どこから始めますか？",
   },
 ];
 
 export const TOUR_COPY = {
-  finish: "閉じる",
+  chooseGoal: "やりたいことから選ぶ",
+  explore: "自分で探す",
   next: "次へ",
   replay: "使い方",
   skip: "スキップ",
