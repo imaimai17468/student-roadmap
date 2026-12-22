@@ -2,6 +2,8 @@ import { XIcon } from "lucide-react";
 import { useRef } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/shared/ui/button";
+import { GoalItemList } from "./goal-item-list.tsx";
+import { GOAL_PARTS, START_CHOICES } from "./goals.content.ts";
 import { cardTitleIdOf, SIDE_TRIP_TITLE_ID } from "./guide-card.ts";
 import { MapDialog } from "./map-dialog.tsx";
 import { showModalFocusing } from "./modal-dialog.ts";
@@ -9,26 +11,30 @@ import { ReadLaterToggle } from "./read-later-toggle.tsx";
 import { READ_LATER_COPY } from "./read-later.content.ts";
 import type { ReadLater } from "./read-later.ts";
 import { EMPTY_READ_LATER, listedReadLater } from "./read-later.ts";
+import type { ResultSources } from "./search-result.ts";
+import { itemResultsOf } from "./search-result.ts";
 import { SideTripStory } from "./side-trip-story.tsx";
 import { SIDE_TRIP_COPY } from "./side-trip.content.ts";
 import { StartCard } from "./start-card.tsx";
-import { START_CHOICES, START_GUIDE_COPY } from "./start-guide.content.ts";
+import { START_GUIDE_COPY } from "./start-guide.content.ts";
 import type {
+  Goal,
   OpenStartGuide,
   StartEntry,
   StartGuideView,
   StartSources,
 } from "./start-guide.ts";
-import { itemCardsOf, startCardsOf } from "./start-guide.ts";
+import { itemCardsOf, viewBefore, viewOfChoice } from "./start-guide.ts";
 import { StartOptionList } from "./start-option-list.tsx";
 import { drawnViewOf } from "./start-view.ts";
-import { THEME_COPY, THEME_READS } from "./theme-reads.content.ts";
 
 interface StartGuideDialogProps {
   readonly guide: OpenStartGuide;
   /** The item whose lesson was opened from the guide last, empty before any was. */
   readonly lessonId: string;
   readonly onClose: () => void;
+  /** Puts the guide away and highlights on the map the items that lead to `goal`. */
+  readonly onHighlight: (goal: Goal) => void;
   readonly onRead: (id: string) => void;
   readonly onShowOnMap: (key: string) => void;
   readonly onShowView: (view: StartGuideView) => void;
@@ -37,7 +43,7 @@ interface StartGuideDialogProps {
   /** Saves a lesson to read later or takes it off, with the list of saved lessons on screen where it shows it. */
   readonly onToggleReadLater: (id: string, listed: ReadLater) => void;
   readonly readLater: ReadLater;
-  readonly sources: StartSources;
+  readonly sources: ResultSources & StartSources;
 }
 
 const HEADING_ID = "start-guide-heading";
@@ -45,8 +51,6 @@ const HEADING_ID = "start-guide-heading";
 const HEADING = `#${HEADING_ID}`;
 
 const SIDE_TRIP_BUTTON = "[data-start-side-trip]";
-
-const THEMES_BUTTON = "[data-start-themes]";
 
 const READ_LATER_BUTTON = "[data-start-read-later]";
 
@@ -56,17 +60,18 @@ const showModal = showModalFocusing("[data-start-choice]");
 
 /**
  * The way into the map for a reader who does not know where to start: asks
- * what they are interested in, then shows the items that answer leads to. A
- * reader who would rather follow a question picks a theme instead, one who
- * would rather not pick takes a side trip to a lesson drawn for them, and one
- * who saved lessons to read later finds them here. Choosing changes no
- * progress. Escape and the button at the top right put it away, and so does a
- * press outside it where the browser reads `closedby`.
+ * what they want, then lists the items that lead there, which the map can
+ * highlight together. A reader who would rather not pick takes a side trip to
+ * a lesson drawn for them, and one who saved lessons to read later finds them
+ * here. Choosing changes no progress. Escape and the button at the top right
+ * put it away, and so does a press outside it where the browser reads
+ * `closedby`.
  */
 export const StartGuideDialog = ({
   guide,
   lessonId,
   onClose,
+  onHighlight,
   onRead,
   onShowOnMap,
   onShowView,
@@ -143,7 +148,7 @@ export const StartGuideDialog = ({
     <>
       <StartOptionList
         onPick={(choice) => {
-          show({ choice, kind: "chosen" }, HEADING);
+          show(viewOfChoice(choice), HEADING);
         }}
         options={START_CHOICES}
       />
@@ -157,17 +162,6 @@ export const StartGuideDialog = ({
             variant="quiet"
           >
             {SIDE_TRIP_COPY.label}
-          </Button>
-        </li>
-        <li>
-          <Button
-            data-start-themes=""
-            onClick={() => {
-              show({ kind: "choosing-theme" }, HEADING);
-            }}
-            variant="quiet"
-          >
-            {THEME_COPY.label}
           </Button>
         </li>
         <li>
@@ -201,12 +195,22 @@ export const StartGuideDialog = ({
     </>
   );
 
-  const choosingThemeView = () => (
+  const choosingGoalView = (goals: readonly Goal[]) => (
     <StartOptionList
-      onPick={(theme) => {
-        show({ kind: "theme", theme }, HEADING);
+      onPick={(goal) => {
+        show({ goal, kind: "goal" }, HEADING);
       }}
-      options={THEME_READS}
+      options={goals}
+    />
+  );
+
+  const goalView = ({ itemIds }: Goal) => (
+    <GoalItemList
+      onShowOnMap={onShowOnMap}
+      sections={GOAL_PARTS.map(({ label, part }) => ({
+        items: itemResultsOf(itemIds[part] ?? [], sources.nodes, sources),
+        label,
+      })).filter(({ items }) => items.length > 0)}
     />
   );
 
@@ -233,28 +237,42 @@ export const StartGuideDialog = ({
     </Button>
   );
 
-  const { back, content, title } = drawnViewOf(guide, {
+  const backFromGoal = (goal: Goal) => {
+    const view = viewBefore(goal, START_CHOICES);
+    const focus = choiceButton(goal.id);
+    if (view.kind === "choosing") {
+      return backButton(START_GUIDE_COPY.chooseAgain, view, focus);
+    }
+    return backButton(view.group.chooseAgain, view, focus);
+  };
+
+  const { action, back, content, title } = drawnViewOf(guide, {
     choosing: () => ({
       content: choosingView(),
       title: START_GUIDE_COPY.heading,
     }),
-    "choosing-theme": () => ({
+    "choosing-goal": ({ group }) => ({
       back: backButton(
         START_GUIDE_COPY.chooseAgain,
         { kind: "choosing" },
-        THEMES_BUTTON
+        choiceButton(group.id)
       ),
-      content: choosingThemeView(),
-      title: THEME_COPY.label,
+      content: choosingGoalView(group.goals),
+      title: group.label,
     }),
-    chosen: ({ choice }) => ({
-      back: backButton(
-        START_GUIDE_COPY.chooseAgain,
-        { kind: "choosing" },
-        choiceButton(choice.id)
+    goal: ({ goal }) => ({
+      action: (
+        <Button
+          onClick={() => {
+            onHighlight(goal);
+          }}
+        >
+          {START_GUIDE_COPY.highlight}
+        </Button>
       ),
-      content: cardsView(startCardsOf(choice, sources)),
-      title: choice.label,
+      back: backFromGoal(goal),
+      content: goalView(goal),
+      title: goal.label,
     }),
     "read-later": ({ held }) => ({
       back: backButton(
@@ -273,20 +291,6 @@ export const StartGuideDialog = ({
       ),
       content: sideTripView(id),
       title: SIDE_TRIP_COPY.heading,
-    }),
-    theme: ({ theme }) => ({
-      back: backButton(
-        THEME_COPY.chooseAgain,
-        { kind: "choosing-theme" },
-        choiceButton(theme.id)
-      ),
-      content: (
-        <>
-          <p className="leading-relaxed">{theme.introduction}</p>
-          {cardsView(itemCardsOf(theme.itemIds, sources))}
-        </>
-      ),
-      title: theme.label,
     }),
   });
 
@@ -324,8 +328,9 @@ export const StartGuideDialog = ({
         >
           {content}
         </div>
-        <footer className="flex border-t px-3 py-2 empty:hidden sm:px-4">
+        <footer className="flex justify-between border-t px-3 py-2 empty:hidden sm:px-4">
           {back}
+          {action}
         </footer>
       </div>
     </MapDialog>

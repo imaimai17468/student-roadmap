@@ -1,50 +1,62 @@
 import { Array, Option } from "effect";
 import type { BreadcrumbPlaces } from "./breadcrumb.ts";
-import type {
-  NodeMode,
-  PlacedNode,
-  RoadmapEdge,
-  RoadmapNode,
-} from "./graph.ts";
+import type { PlacedNode, RoadmapNode } from "./graph.ts";
 import type { LessonStage } from "./lesson.ts";
 import type { Motion } from "./motion.ts";
 import { ITEM_KIND_LABELS } from "./node-search.content.ts";
 import type { ReadLater } from "./read-later.ts";
 import { pathOf } from "./search-result.ts";
 
-/** Where a choice leads: to an item itself, or to each of the items right below it. */
-export interface Start {
-  readonly id: string;
-  readonly kind: "below" | "item";
-}
+/**
+ * A part of what leads to a goal: what it is mostly made of, what surrounds
+ * and supports that, what to try, and what connects it to work.
+ */
+export type GoalPart = "around" | "core" | "try" | "work";
 
-/** An answer to what the reader is interested in, and where it leads. */
-export interface StartChoice {
+/** What the reader wants, and the items that lead there, in no order to follow. A part that holds none is left out. */
+export interface Goal {
   readonly id: string;
-  readonly label: string;
-  readonly starts: readonly Start[];
-}
-
-/** A question to read by, and the items that look at it from different fields, in no order to follow. */
-export interface ThemeRead {
-  readonly id: string;
-  readonly introduction: string;
-  readonly itemIds: readonly string[];
+  readonly itemIds: Readonly<Partial<Record<GoalPart, readonly string[]>>>;
   readonly label: string;
 }
+
+/** Goals of one sort, picked from in a view of their own. */
+interface GoalGroup {
+  /** The button that goes back to the group from one of its goals. */
+  readonly chooseAgain: string;
+  readonly goals: readonly Goal[];
+  readonly id: string;
+  readonly label: string;
+}
+
+/** An answer to what the reader wants: a goal, or a group of goals to pick from. */
+export type StartChoice =
+  | (Goal & { readonly kind: "goal" })
+  | (GoalGroup & { readonly kind: "group" });
+
+/** The goals `choice` leads to: itself, or those of its group. */
+export const goalsOf = (choice: StartChoice): readonly Goal[] => {
+  if (choice.kind === "group") {
+    return choice.goals;
+  }
+  return [choice];
+};
+
+/** Every item that leads to `goal`. */
+export const itemIdsOf = (goal: Goal): readonly string[] =>
+  Object.values(goal.itemIds).flat();
 
 /**
- * A view of the guide: the choices, what one leads to, the lesson `id` of a
- * side trip, the themes, what one gathers, or the lessons to read later, with
+ * A view of the guide: the choices, a group's goals, the items that lead to
+ * a goal, the lesson `id` of a side trip, or the lessons to read later, with
  * those its list keeps once they are taken off.
  */
 export type StartGuideView =
   | { readonly kind: "choosing" }
-  | { readonly choice: StartChoice; readonly kind: "chosen" }
   | { readonly id: string; readonly kind: "side-trip" }
-  | { readonly kind: "choosing-theme" }
-  | { readonly held: ReadLater; readonly kind: "read-later" }
-  | { readonly kind: "theme"; readonly theme: ThemeRead };
+  | { readonly group: GoalGroup; readonly kind: "choosing-goal" }
+  | { readonly goal: Goal; readonly kind: "goal" }
+  | { readonly held: ReadLater; readonly kind: "read-later" };
 
 /** The guide on screen, and how the view it shows came there. */
 export type OpenStartGuide = StartGuideView & { readonly motion: Motion };
@@ -89,12 +101,34 @@ export const shownGuideOf = (
   return guide;
 };
 
-/** What a card's first button does: opens the lesson, or shows an item that has none. */
-type StartAction = "detail" | "read";
+/** The view `choice` opens. */
+export const viewOfChoice = (choice: StartChoice): StartGuideView => {
+  if (choice.kind === "group") {
+    return { group: choice, kind: "choosing-goal" };
+  }
+  return { goal: choice, kind: "goal" };
+};
 
-/** An item the guide offers to start from, as its card shows it. */
+/**
+ * The view of `choices` that `goal` was picked from: its group's, or the
+ * choices themselves, whichever way the reader came to the goal.
+ */
+export const viewBefore = (
+  goal: Goal,
+  choices: readonly StartChoice[]
+): Extract<StartGuideView, { kind: "choosing" | "choosing-goal" }> => {
+  const groups = choices.filter((choice) => choice.kind === "group");
+  return Option.match(
+    Array.findFirst(groups, (group) => group.goals.includes(goal)),
+    {
+      onNone: () => ({ kind: "choosing" }),
+      onSome: (group) => ({ group, kind: "choosing-goal" }),
+    }
+  );
+};
+
+/** A lesson the guide offers to start from, as its card shows it. */
 export interface StartEntry {
-  readonly action: StartAction;
   readonly id: string;
   /** The key of the box the item is shown at on the map. */
   readonly key: string;
@@ -105,38 +139,16 @@ export interface StartEntry {
   readonly title: string;
 }
 
-/** What `startCardsOf` reads about the map. */
+/** What `itemCardsOf` reads about the map. */
 export interface StartSources {
   /** The boxes of each item, the box in the item's own place first. */
   readonly boxesById: ReadonlyMap<string, readonly Pick<PlacedNode, "key">[]>;
-  readonly links: readonly RoadmapEdge[];
   readonly nodes: ReadonlyMap<
     string,
     Pick<RoadmapNode, "id" | "mode" | "summary" | "title">
   >;
   readonly places: BreadcrumbPlaces;
 }
-
-const ACTION_OF_KIND = {
-  dialog: "read",
-  progress: "detail",
-  reflection: "detail",
-} satisfies Record<NodeMode["kind"], StartAction>;
-
-const startIdsOf = (
-  { id, kind }: Start,
-  links: readonly RoadmapEdge[]
-): readonly string[] => {
-  if (kind === "item") {
-    return [id];
-  }
-  return links.flatMap((link) =>
-    Option.liftPredicate(link, ({ from }) => from === id).pipe(
-      Option.map(({ to }) => to),
-      Option.toArray
-    )
-  );
-};
 
 const cardOf = (id: string, sources: StartSources): Option.Option<StartEntry> =>
   Option.all({
@@ -146,7 +158,6 @@ const cardOf = (id: string, sources: StartSources): Option.Option<StartEntry> =>
     node: Option.fromNullishOr(sources.nodes.get(id)),
   }).pipe(
     Option.map(({ box: { key }, node: { mode, summary, title } }) => ({
-      action: ACTION_OF_KIND[mode.kind],
       id,
       key,
       kindLabel: ITEM_KIND_LABELS[mode.kind],
@@ -156,19 +167,9 @@ const cardOf = (id: string, sources: StartSources): Option.Option<StartEntry> =>
     }))
   );
 
-/** The cards of the items `ids`, in their order, leaving out one the map does not hold. */
+/** The cards of the lessons `ids`, in their order, leaving out one the map does not hold. */
 export const itemCardsOf = (
   ids: readonly string[],
   sources: StartSources
 ): readonly StartEntry[] =>
   ids.flatMap((id) => Option.toArray(cardOf(id, sources)));
-
-/** The cards of the items `choice` leads to. */
-export const startCardsOf = (
-  choice: StartChoice,
-  sources: StartSources
-): readonly StartEntry[] =>
-  itemCardsOf(
-    choice.starts.flatMap((start) => startIdsOf(start, sources.links)),
-    sources
-  );

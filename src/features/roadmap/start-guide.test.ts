@@ -1,29 +1,27 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { NodeMode, RoadmapEdge } from "./graph.ts";
+import type { NodeMode } from "./graph.ts";
 import type {
-  Start,
+  Goal,
   StartChoice,
   StartGuide,
   StartSources,
 } from "./start-guide.ts";
 import {
   CLOSED_GUIDE,
+  goalsOf,
   guideHolding,
+  itemCardsOf,
+  itemIdsOf,
   returnedGuide,
   shownGuideOf,
-  startCardsOf,
+  viewBefore,
+  viewOfChoice,
 } from "./start-guide.ts";
 
 const TALK: NodeMode = { kind: "dialog", lines: ["話"] };
 
 const node = (id: string, mode: NodeMode) =>
   [id, { id, mode, summary: `${id}の要約`, title: `${id}の題` }] as const;
-
-const link = (from: string, to: string): RoadmapEdge => ({
-  from,
-  kind: "next",
-  to,
-});
 
 const SOURCES: StartSources = {
   boxesById: new Map([
@@ -33,7 +31,6 @@ const SOURCES: StartSources = {
     ["reflect", [{ key: "reflect" }]],
     ["unlisted", [{ key: "unlisted" }]],
   ]),
-  links: [link("means", "web"), link("means", "build"), link("web", "reflect")],
   nodes: new Map([
     node("means", TALK),
     node("web", TALK),
@@ -58,19 +55,67 @@ const SOURCES: StartSources = {
   },
 };
 
-const choiceOf = (...starts: StartChoice["starts"]): StartChoice => ({
-  id: "choice",
-  label: "選択肢",
-  starts,
+const goal = (id: string): Goal => ({
+  id,
+  itemIds: { around: ["web"], core: ["means", "build"] },
+  label: `${id}の目標`,
 });
 
-describe(startCardsOf, () => {
-  it("should show an item at its first box, with where it belongs and what it is, when a choice leads to it", () => {
-    expect(
-      startCardsOf(choiceOf({ id: "web", kind: "item" }), SOURCES)
-    ).toStrictEqual([
+const ALONE: StartChoice = { ...goal("alone"), kind: "goal" };
+
+const GROUP: Extract<StartChoice, { kind: "group" }> = {
+  chooseAgain: "選び直す",
+  goals: [goal("first"), goal("second")],
+  id: "group",
+  kind: "group",
+  label: "目標の集まり",
+};
+
+describe(goalsOf, () => {
+  it("should give the goal itself or those of its group when a choice is either", () => {
+    expect([goalsOf(ALONE), goalsOf(GROUP)]).toStrictEqual([
+      [ALONE],
+      GROUP.goals,
+    ]);
+  });
+});
+
+describe(itemIdsOf, () => {
+  it("should name the items of every part when the goal leaves some parts out", () => {
+    expect(new Set(itemIdsOf(goal("some")))).toStrictEqual(
+      new Set(["means", "build", "web"])
+    );
+  });
+});
+
+describe(viewOfChoice, () => {
+  it("should list a goal's items at once and a group's goals first when a choice is either", () => {
+    expect([viewOfChoice(ALONE), viewOfChoice(GROUP)]).toStrictEqual([
+      { goal: ALONE, kind: "goal" },
+      { group: GROUP, kind: "choosing-goal" },
+    ]);
+  });
+});
+
+describe(viewBefore, () => {
+  const choices = [ALONE, GROUP];
+
+  it("should lead back to the choices when the goal is one of them", () => {
+    expect(viewBefore(ALONE, choices)).toStrictEqual({ kind: "choosing" });
+  });
+
+  it("should lead back to the group when the goal is in one", () => {
+    expect(GROUP.goals.map((each) => viewBefore(each, choices))).toStrictEqual([
+      { group: GROUP, kind: "choosing-goal" },
+      { group: GROUP, kind: "choosing-goal" },
+    ]);
+  });
+});
+
+describe(itemCardsOf, () => {
+  it("should show an item at its first box, with where it belongs and what it is, when it is listed", () => {
+    expect(itemCardsOf(["web"], SOURCES)).toStrictEqual([
       {
-        action: "read",
         id: "web",
         key: "web",
         kindLabel: "文章",
@@ -81,38 +126,10 @@ describe(startCardsOf, () => {
     ]);
   });
 
-  it("should list an item and then each item right below it when a choice leads to both", () => {
-    expect(
-      startCardsOf(
-        choiceOf({ id: "means", kind: "item" }, { id: "means", kind: "below" }),
-        SOURCES
-      ).map(({ id }) => id)
-    ).toStrictEqual(["means", "web", "build"]);
-  });
-
-  it("should offer to read a lesson and to show the details of the rest when a choice leads to each", () => {
-    expect(
-      startCardsOf(
-        choiceOf(
-          ...["web", "build", "reflect"].map(
-            (id) => ({ id, kind: "item" }) satisfies Start
-          )
-        ),
-        SOURCES
-      ).map(({ action, id }) => [id, action])
-    ).toStrictEqual([
-      ["web", "read"],
-      ["build", "detail"],
-      ["reflect", "detail"],
-    ]);
-  });
-
   it.each(["unplaced", "unlisted"])(
     "should leave %s out when the map does not hold both the item and its box",
     (id) => {
-      expect(
-        startCardsOf(choiceOf({ id, kind: "item" }), SOURCES)
-      ).toStrictEqual([]);
+      expect(itemCardsOf([id], SOURCES)).toStrictEqual([]);
     }
   );
 });
@@ -120,8 +137,8 @@ describe(startCardsOf, () => {
 describe(returnedGuide, () => {
   it("should show the same choice at once when a lesson opened from it is left", () => {
     const guide: StartGuide = {
-      choice: choiceOf(),
-      kind: "chosen",
+      goal: goal("chosen"),
+      kind: "goal",
       motion: "move",
     };
 
@@ -144,7 +161,7 @@ describe(guideHolding, () => {
   });
 
   it("should stay as it is when the guide shows something else", () => {
-    const guide: StartGuide = { kind: "choosing-theme", motion: "move" };
+    const guide: StartGuide = { kind: "choosing", motion: "move" };
 
     expect(guideHolding(guide, ["a"])).toBe(guide);
   });

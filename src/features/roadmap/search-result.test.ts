@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type { BreadcrumbBox } from "./breadcrumb.ts";
 import type { NodeMode, TrackId } from "./graph.ts";
 import type { ResultSources } from "./search-result.ts";
-import { resultsOf } from "./search-result.ts";
+import { itemResultsOf, resultsOf } from "./search-result.ts";
 
 const box = (
   key: string,
@@ -79,5 +79,25 @@ describe(resultsOf, () => {
 
   it("should list nothing when nothing was found", () => {
     expect(resultsOf({ kind: "missed" }, SOURCES)).toStrictEqual([]);
+  });
+});
+
+describe(itemResultsOf, () => {
+  it("should list the items in the order named, without those the map does not hold, when several are named", () => {
+    const nodes = new Map(
+      ["intro", "sql", "unplaced"].map((id) => [
+        id,
+        { id, mode: { kind: "progress" }, title: `${id}の題` } as const,
+      ])
+    );
+
+    expect(
+      itemResultsOf(["sql", "unplaced", "gone", "intro"], nodes, SOURCES).map(
+        ({ key, title }) => [key, title]
+      )
+    ).toStrictEqual([
+      ["sql", "sqlの題"],
+      ["intro", "introの題"],
+    ]);
   });
 });
