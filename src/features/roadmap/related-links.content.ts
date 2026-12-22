@@ -107,4 +107,40 @@ export const RELATED_LINKS: readonly RelatedLink[] = [
       "職業は人生の目的ではなく、生活や社会との関係を選ぶ手段の一つです。",
     toId: "lf-not-becoming-engineer",
   },
+  {
+    fromId: "tp-hackathon",
+    reason:
+      "他者と同じ場でコードを書き、相談しながら一つのものを作る話は、普段のチーム開発にもつながります。",
+    toId: "tp-team",
+  },
+  {
+    fromId: "tp-hackathon-day",
+    reason:
+      "その場で生まれる作品の面白さは、他の学生が実際に作ったものを見てみると分かることもあります。",
+    toId: "te-works-students",
+  },
+  {
+    fromId: "tp-hackathon-win",
+    reason:
+      "制限時間や審査基準の中で勝ちを目指す面白さは、ほかの技術競技にも通じます。",
+    toId: "tp-contest",
+  },
+  {
+    fromId: "tp-hackathon-time",
+    reason:
+      "実装が速くなったときに開発のどこに時間がかかるのか、という問いにつながります。",
+    toId: "ai-bottleneck",
+  },
+  {
+    fromId: "tp-hackathon-behind-demo",
+    reason:
+      "作ったものや取り組んだ課題を、限られた時間で他者に伝えて評価してもらう点でつながります。",
+    toId: "cr-presenting",
+  },
+  {
+    fromId: "tp-hackathon-for-whom",
+    reason:
+      "参加者と主催者の双方から場を見ることで、自分たちが開くイベントのルールを考えられます。",
+    toId: "nw-run-events",
+  },
 ];
