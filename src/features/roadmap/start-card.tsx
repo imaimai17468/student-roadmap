@@ -1,19 +1,16 @@
 import { Button } from "@/shared/ui/button";
+import type { GuideCardProps } from "./guide-card.ts";
+import { cardTitleIdOf } from "./guide-card.ts";
 import {
   START_ACTION_LABELS,
   START_GUIDE_COPY,
 } from "./start-guide.content.ts";
-import type { StartEntry } from "./start-guide.ts";
 
-interface StartCardProps {
-  readonly entry: StartEntry;
+interface StartCardProps extends GuideCardProps {
   /** Whether the lesson opened last was this card's, which it grows into and returns to. */
   readonly leadsLesson: boolean;
   /** The id of the text saying what reading ahead means. */
   readonly noteId: string;
-  readonly onRead: (id: string) => void;
-  /** Leaves the guide for the box keyed by its argument. */
-  readonly onShowOnMap: (key: string) => void;
 }
 
 /** The names under which the lesson's transition moves a card's parts, as it moves the detail panel's. */
@@ -36,12 +33,11 @@ const LESSON_PARTS = {
   },
 };
 
-const titleIdOf = (id: string) => `start-card-${id}`;
-
 /**
  * An item the reader can start from: what it is, where it belongs, and the
- * buttons that read it and show it on the map. A ToDo has nothing to read,
- * and its details are on the map, so one button does for both.
+ * buttons that read it, show it on the map and save it to read later. A ToDo
+ * has nothing to read or to save for later, and its details are on the map, so
+ * it has one button, which shows it there.
  */
 export const StartCard = ({
   entry,
@@ -49,9 +45,10 @@ export const StartCard = ({
   noteId,
   onRead,
   onShowOnMap,
+  readLaterControl,
 }: StartCardProps) => {
   const parts = LESSON_PARTS[`${leadsLesson}`];
-  const titleId = titleIdOf(entry.id);
+  const titleId = cardTitleIdOf(entry.id);
   const showOnMap = () => {
     onShowOnMap(entry.key);
   };
@@ -83,12 +80,14 @@ export const StartCard = ({
         >
           {entry.title}
         </h3>
-        <span
-          className="shrink-0 text-xs text-muted-foreground"
-          {...parts.kind}
-        >
-          {entry.kindLabel}
-        </span>
+        <div className="flex shrink-0 items-baseline gap-2" {...parts.kind}>
+          <span className="text-xs text-muted-foreground">
+            {entry.kindLabel}
+          </span>
+          {entry.action !== "detail" && (
+            <div className="-my-2 -mr-2 self-center">{readLaterControl}</div>
+          )}
+        </div>
       </div>
       <p
         className="text-xs leading-relaxed text-muted-foreground"

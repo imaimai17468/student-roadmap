@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/shared/ui/tooltip";
 import { MAP_OVERSCAN } from "./map.tuning.ts";
 import { PROGRESS_STORAGE_KEY } from "./progress-store.ts";
 import { encodeProgress } from "./progress.ts";
+import { READ_LATER_STORAGE_KEY } from "./read-later-store.ts";
+import { encodeReadLater } from "./read-later.ts";
 import { RoadmapPage } from "./roadmap-page.tsx";
 import { TOUR_SEEN_STORAGE_KEY } from "./tour-seen-store.ts";
 import { pixelsPerUnit } from "./viewport.ts";
@@ -35,7 +37,7 @@ const TOUR_SEEN: readonly (readonly [string, string])[] = [
 
 /** The storage of a device, which this page and its other tabs save to, holding `entries` besides the progress. */
 const openDevice = (progress: Saved, entries = TOUR_SEEN) => {
-  const saved = new Map(entries);
+  const saved = new Map([[READ_LATER_STORAGE_KEY, "[]"], ...entries]);
   const saveProgress = (next: Saved) => {
     saved.set(PROGRESS_STORAGE_KEY, textOf(next));
   };
@@ -605,6 +607,191 @@ describe("a side trip", () => {
     page.press("入口を選び直す");
 
     expect(document.activeElement?.textContent).toBe("寄り道する");
+  });
+});
+
+const saveButton = { name: "あとで読む", pressed: false };
+const savedButton = { name: "あとで読む", pressed: true };
+
+/** The page on a device that saved the lessons `ids` to read later, with the guide open on them. */
+const openReadLater = (...ids: readonly string[]) => {
+  standInForDialog();
+  const page = openPage({}, [
+    ...TOUR_SEEN,
+    [READ_LATER_STORAGE_KEY, encodeReadLater(ids)],
+  ]);
+  const openList = () => {
+    page.press("どこから始める？");
+    page.press("あとで読む");
+  };
+  openList();
+  const card = (name: string) => within(page.getByRole("listitem", { name }));
+  return {
+    ...page,
+    card,
+    openList,
+    titles: () =>
+      within(page.getByRole("dialog"))
+        .queryAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent),
+    toggle: (name: string) =>
+      fireEvent.click(card(name).getByRole("button", { name: "あとで読む" })),
+  };
+};
+
+describe("the lessons to read later", () => {
+  it("should save the lesson a side trip shows alone when another is asked for after", () => {
+    const page = openSideTrip(0);
+    const title = page.story();
+    page.press("あとで読む");
+    page.press("別の話");
+    const isNextSaved = page.queryByRole("button", savedButton) !== null;
+    page.press("入口を選び直す");
+    page.press("あとで読む");
+
+    expect([isNextSaved, page.story()]).toStrictEqual([false, title]);
+  });
+
+  it("should list a locked lesson first and leave the progress alone when it is saved from its details", () => {
+    standInForDialog();
+    const page = openPage({}, [
+      ...TOUR_SEEN,
+      [READ_LATER_STORAGE_KEY, '["te-beyond"]'],
+    ]);
+    page.openBox("expertise-intro");
+    fireEvent.click(page.getByRole("button", saveButton));
+    const isShownSaved = page.queryByRole("button", savedButton) !== null;
+    page.press("どこから始める？");
+    fireEvent.click(
+      within(page.getByRole("dialog")).getByRole("button", {
+        name: "あとで読む",
+      })
+    );
+
+    expect({
+      ids: within(page.getByRole("dialog"))
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.id),
+      isShownSaved,
+      progress: page.savedProgress(),
+    }).toStrictEqual({
+      ids: ["start-card-expertise-intro", "start-card-te-beyond"],
+      isShownSaved: true,
+      progress: "{}",
+    });
+  });
+
+  it("should offer no button to save when the item is not a lesson", () => {
+    const page = openPage({});
+    page.openBox("tp-product-requirements");
+
+    expect(page.queryByRole("button", { name: "あとで読む" })).toBeNull();
+  });
+
+  it("should say how to save when nothing is saved", () => {
+    const page = openReadLater();
+
+    expect([
+      page.titles(),
+      page.queryByText(/まだ何も保存していません/u) === null,
+      document.activeElement?.textContent,
+    ]).toStrictEqual([[], false, "あとで読む"]);
+  });
+
+  it("should offer to put a lesson back until the list is left when it is taken off", () => {
+    const page = openReadLater("te-start", "tech-explore");
+    page.toggle("勉強の始め方");
+    const takenOff = [
+      page.titles(),
+      page.card("勉強の始め方").queryByRole("button", savedButton),
+    ];
+    page.toggle("勉強の始め方");
+    page.press("入口を選び直す");
+    const focusedLabel = document.activeElement?.textContent;
+    page.press("あとで読む");
+    const putBack = page.titles();
+    page.toggle("勉強の始め方");
+    page.press("地図を自由に見る");
+    page.openList();
+
+    expect({
+      focusedLabel,
+      left: page.titles(),
+      putBack,
+      takenOff,
+    }).toStrictEqual({
+      focusedLabel: "あとで読む",
+      left: ["探索駆動"],
+      putBack: ["勉強の始め方", "探索駆動"],
+      takenOff: [["勉強の始め方", "探索駆動"], null],
+    });
+  });
+
+  it("should offer to put a lesson back when it was saved after the list was opened", () => {
+    const page = openReadLater("ai-learning");
+    fireEvent.click(
+      page.card("AIを用いた学習").getByRole("button", { name: "先に読む" })
+    );
+    page.readToEnd();
+    page.press("下手である時間");
+    fireEvent.click(page.getByRole("button", saveButton));
+    page.press("「AIを用いた学習」に戻る");
+    page.press("閉じる");
+    page.toggle("下手である時間");
+    const takenOff = [
+      page.titles(),
+      page.card("下手である時間").queryByRole("button", savedButton),
+    ];
+    page.toggle("下手である時間");
+
+    expect([
+      takenOff,
+      page.titles(),
+      page.card("下手である時間").queryByRole("button", savedButton) === null,
+    ]).toStrictEqual([
+      [["下手である時間", "AIを用いた学習"], null],
+      ["下手である時間", "AIを用いた学習"],
+      false,
+    ]);
+  });
+
+  it("should keep a lesson saved and return to its card when it is completed from the list", () => {
+    const page = openReadLater("start");
+    fireEvent.click(
+      page.card("はじめに").getByRole("button", { name: "読む" })
+    );
+    page.press("完了");
+
+    expect([
+      focused(),
+      page.card("はじめに").queryByRole("button", savedButton) === null,
+      page.savedProgress(),
+    ]).toStrictEqual([
+      ["読む", "start-card-start"],
+      false,
+      textOf({ start: "done" }),
+    ]);
+  });
+
+  it("should save a lesson from its card, and offer that on no ToDo's, when a choice leads to both", () => {
+    const page = openGuide("何かを作ってみたい");
+    page.pressOn("目的駆動", "あとで読む");
+    const cards = page
+      .getAllByRole("listitem")
+      .filter((item) => item.querySelector("[data-start-action]"));
+
+    expect(
+      cards.map((card) => [
+        within(card).getByRole("heading").textContent,
+        within(card)
+          .queryByRole("button", { name: "あとで読む" })
+          ?.getAttribute("aria-pressed"),
+      ])
+    ).toStrictEqual([
+      ["目的駆動", "true"],
+      ["個人開発・プロダクト開発", "false"],
+      ["プロトタイプを作る", undefined],
+    ]);
   });
 });
 

@@ -8,6 +8,7 @@ import type {
 } from "./start-guide.ts";
 import {
   CLOSED_GUIDE,
+  guideHolding,
   returnedGuide,
   shownGuideOf,
   startCardsOf,
@@ -134,6 +135,23 @@ describe(returnedGuide, () => {
 
   it("should stay closed when the lesson was opened from elsewhere", () => {
     expect(returnedGuide(CLOSED_GUIDE)).toStrictEqual({ kind: "closed" });
+  });
+});
+
+describe(guideHolding, () => {
+  it("should hold the lessons listed now when the guide shows the ones to read later", () => {
+    expect(
+      guideHolding({ held: ["a"], kind: "read-later", motion: "move" }, [
+        "b",
+        "a",
+      ])
+    ).toStrictEqual({ held: ["b", "a"], kind: "read-later", motion: "move" });
+  });
+
+  it("should stay as it is when the guide shows something else", () => {
+    const guide: StartGuide = { kind: "choosing-theme", motion: "move" };
+
+    expect(guideHolding(guide, ["a"])).toBe(guide);
   });
 });
 
