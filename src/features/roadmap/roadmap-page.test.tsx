@@ -405,6 +405,88 @@ describe("the guide to where to start", () => {
 
     expect(document.activeElement?.textContent).toBe("何かを作ってみたい");
   });
+
+  it.each<readonly [string, string, readonly string[]]>([
+    [
+      "何を測っているのか",
+      "数値や評価は判断を助けますが、測りたい価値そのものではありません。AI、仕事、日々の判断を同じ問いから眺めます。",
+      [
+        "ai-question-metrics",
+        "il-metric-validity",
+        "cr-being-evaluated",
+        "il-beyond-numbers",
+      ],
+    ],
+    [
+      "役に立つことだけが価値か",
+      "学びも遊びも人生の選択も、すべてを技術力や将来の成果で説明する必要はありません。",
+      [
+        "te-beyond",
+        "lf-aimless-value",
+        "lf-not-becoming-engineer",
+        "lf-do-nothing",
+      ],
+    ],
+  ])(
+    "should introduce 「%s」 and show its items when it is chosen among the themes",
+    (theme, introduction, ids) => {
+      const page = openGuide("テーマで読む");
+      page.press(theme);
+      const dialog = page.getByRole("dialog");
+
+      expect([
+        document.activeElement?.textContent,
+        within(dialog).queryByText(introduction) === null,
+        within(dialog)
+          .getAllByRole("heading", { level: 3 })
+          .map((heading) => heading.id),
+      ]).toStrictEqual([theme, false, ids.map((id) => `start-card-${id}`)]);
+    }
+  );
+
+  it("should say what reading ahead means on the button that does when a theme holds a locked lesson", () => {
+    const page = openGuide("テーマで読む");
+    page.press("役に立つことだけが価値か");
+
+    expect(
+      within(
+        page.getByRole("listitem", { name: "エンジニアにならなくてもいい" })
+      ).getByRole("button", { name: "先に読む" })
+    ).toHaveAccessibleDescription(
+      "エンジニアにならなくてもいい 先に読めます。進捗を記録するには前の項目を完了してください。"
+    );
+  });
+
+  it("should return to the card in the theme when a lesson read from it is closed", () => {
+    const page = openGuide("テーマで読む");
+    page.press("役に立つことだけが価値か");
+    page.pressOn("エンジニアにならなくてもいい", "先に読む");
+    page.readToEnd();
+    page.press("閉じる");
+
+    expect([
+      focused(),
+      page.getByRole("dialog").dataset.motion,
+      page.savedProgress(),
+    ]).toStrictEqual([
+      ["先に読む", "start-card-lf-not-becoming-engineer"],
+      "instant",
+      "{}",
+    ]);
+  });
+
+  it("should focus what each view was left by when the reader goes back from a theme to the choices", () => {
+    const page = openGuide("テーマで読む");
+    const heading = document.activeElement?.textContent;
+    page.press("失敗をどう扱うか");
+    page.press("テーマを選び直す");
+    const theme = document.activeElement?.textContent;
+    page.press("入口を選び直す");
+
+    expect([heading, theme, document.activeElement?.textContent]).toStrictEqual(
+      ["テーマで読む", "失敗をどう扱うか", "テーマで読む"]
+    );
+  });
 });
 
 const importPage = () => import("./roadmap-page.tsx");
