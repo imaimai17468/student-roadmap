@@ -87,10 +87,14 @@ export const branchToggleWidth = (text: string): number => {
   );
 };
 
-/** Where the toggle of the branch below `box` hangs: the middle of its pill's top, just below the middle of the box's lower edge. */
-export const branchToggleTopOf = (box: Point): Point => ({
+/**
+ * Where the toggle of the branch below `box` hangs, drawn `growth` times its
+ * own size: the middle of its pill's top, below the middle of the box's lower
+ * edge by a gap that grows with the pill.
+ */
+export const branchToggleTopOf = (box: Point, growth: number): Point => ({
   x: box.x,
-  y: box.y + NODE_SIZE.height / 2 + BRANCH_TOGGLE.gap,
+  y: box.y + NODE_SIZE.height / 2 + BRANCH_TOGGLE.gap * growth,
 });
 
 /**

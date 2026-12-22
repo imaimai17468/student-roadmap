@@ -1184,7 +1184,7 @@ export const RoadmapPage = () => {
       )}
 
       <div
-        className="pointer-events-none absolute bottom-0 left-0 flex flex-col gap-2 p-3 sm:p-4"
+        className="pointer-events-none absolute bottom-0 left-0 flex flex-col items-start gap-2 p-3 sm:p-4"
         data-map-controls=""
         inert={lessonStage === "open"}
       >

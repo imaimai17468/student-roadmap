@@ -116,11 +116,17 @@ describe(branchToggleWidth, () => {
 });
 
 describe(branchToggleTopOf, () => {
-  it("should hang just below the middle of the box's lower edge when it is drawn", () => {
-    expect(branchToggleTopOf({ x: 500, y: -300 })).toStrictEqual({
+  it("should hang just below the middle of the box's lower edge when it is drawn at its own size", () => {
+    expect(branchToggleTopOf({ x: 500, y: -300 }, 1)).toStrictEqual({
       x: 500,
       y: -300 + NODE_SIZE.height / 2 + BRANCH_TOGGLE.gap,
     });
+  });
+
+  it("should keep a gap below the box that grows with the pill when it is drawn larger", () => {
+    expect(branchToggleTopOf({ x: 500, y: -300 }, 2).y).toBe(
+      -300 + NODE_SIZE.height / 2 + BRANCH_TOGGLE.gap * 2
+    );
   });
 });
 

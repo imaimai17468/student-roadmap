@@ -404,6 +404,11 @@ export const RoadmapMap = ({
                   );
                 }
                 case "overlay": {
+                  const branchToggleGrowth = branchToggleGrowthOn(
+                    screen,
+                    layerView,
+                    bounds
+                  );
                   return (
                     <MapLayerBox
                       box={box}
@@ -415,7 +420,10 @@ export const RoadmapMap = ({
                       {overlay}
                       {branchToggle.kind === "shown" && (
                         <BranchToggle
-                          at={branchToggleTopOf(branchToggle.box)}
+                          at={branchToggleTopOf(
+                            branchToggle.box,
+                            branchToggleGrowth
+                          )}
                           boxKey={branchToggle.box.key}
                           category={
                             boxPlaceOf(
@@ -425,11 +433,7 @@ export const RoadmapMap = ({
                               categories
                             ).category
                           }
-                          growth={branchToggleGrowthOn(
-                            screen,
-                            layerView,
-                            bounds
-                          )}
+                          growth={branchToggleGrowth}
                           key={branchToggle.box.key}
                           mark={branchToggle.mark}
                           motion={branchToggleMotion}

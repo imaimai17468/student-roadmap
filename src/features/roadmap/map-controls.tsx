@@ -7,7 +7,7 @@ import {
   PlusIcon,
   RotateCcwIcon,
 } from "lucide-react";
-import { Button } from "@/shared/ui/button";
+import { MapControlButton } from "./map-control-button.tsx";
 import { TOUR_COPY } from "./tour.content.ts";
 
 interface MapControlsProps {
@@ -26,9 +26,12 @@ interface MapControlsProps {
   readonly onZoomOut: () => void;
 }
 
+const GROUP_CLASS =
+  "pointer-events-auto flex flex-col rounded-xl border bg-card p-1";
+
 /**
  * The button that replays the map tour, above the buttons that show and hide
- * the map's branches, above the zoom buttons.
+ * the map's branches, above the zoom buttons, each a square icon button.
  */
 export const MapControls = ({
   fitLabel,
@@ -41,58 +44,32 @@ export const MapControls = ({
   onZoomOut,
 }: MapControlsProps) => (
   <>
-    <Button
-      className="pointer-events-auto self-start"
-      onClick={onReplayTour}
-      variant="outline"
-    >
-      <CircleHelpIcon aria-hidden="true" />
-      {TOUR_COPY.replay}
-    </Button>
-    <div
-      aria-label="枝の表示"
-      className="pointer-events-auto flex flex-col overflow-hidden rounded-xl border bg-card"
-      role="toolbar"
-    >
-      <Button
-        aria-label="すべて折り畳む"
-        onClick={onCollapseAll}
-        size="icon"
-        variant="ghost"
-      >
-        <ChevronsDownUpIcon />
-      </Button>
-      <Button
-        aria-label="すべて展開"
-        onClick={onExpandAll}
-        size="icon"
-        variant="ghost"
-      >
-        <ChevronsUpDownIcon />
-      </Button>
-      <Button
-        aria-label="表示をリセット"
-        onClick={onReset}
-        size="icon"
-        variant="ghost"
-      >
-        <RotateCcwIcon />
-      </Button>
+    <div className={GROUP_CLASS}>
+      <MapControlButton label={TOUR_COPY.replay} onPress={onReplayTour}>
+        <CircleHelpIcon />
+      </MapControlButton>
     </div>
-    <div
-      aria-label="表示の操作"
-      className="pointer-events-auto flex flex-col overflow-hidden rounded-xl border bg-card"
-      role="toolbar"
-    >
-      <Button aria-label="拡大" onClick={onZoomIn} size="icon" variant="ghost">
+    <div aria-label="枝の表示" className={GROUP_CLASS} role="toolbar">
+      <MapControlButton label="すべて折り畳む" onPress={onCollapseAll}>
+        <ChevronsDownUpIcon />
+      </MapControlButton>
+      <MapControlButton label="すべて展開" onPress={onExpandAll}>
+        <ChevronsUpDownIcon />
+      </MapControlButton>
+      <MapControlButton label="表示をリセット" onPress={onReset}>
+        <RotateCcwIcon />
+      </MapControlButton>
+    </div>
+    <div aria-label="表示の操作" className={GROUP_CLASS} role="toolbar">
+      <MapControlButton label="拡大" onPress={onZoomIn}>
         <PlusIcon />
-      </Button>
-      <Button aria-label="縮小" onClick={onZoomOut} size="icon" variant="ghost">
+      </MapControlButton>
+      <MapControlButton label="縮小" onPress={onZoomOut}>
         <MinusIcon />
-      </Button>
-      <Button aria-label={fitLabel} onClick={onFit} size="icon" variant="ghost">
+      </MapControlButton>
+      <MapControlButton label={fitLabel} onPress={onFit}>
         <MaximizeIcon />
-      </Button>
+      </MapControlButton>
     </div>
   </>
 );
