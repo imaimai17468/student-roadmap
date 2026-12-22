@@ -16,13 +16,13 @@ const COATS: readonly Coat[] = ["halo", "ink"];
 /** The lines `edges` between items, each drawn as the strokes its state takes. */
 const MapEdgesLayer = ({
   celebration,
+  doneIds,
   edges,
-  locked,
   selectedId,
 }: {
   readonly celebration: Celebration;
+  readonly doneIds: ReadonlySet<string>;
   readonly edges: readonly PlacedEdge[];
-  readonly locked: ReadonlySet<string>;
   readonly selectedId: string;
 }) => {
   const edgePaths = useMemo(
@@ -30,7 +30,7 @@ const MapEdgesLayer = ({
     [edges]
   );
   const strokes = edges.flatMap((edge) =>
-    edgeStrokesOf(edge, celebration, locked).map((stroke) => ({
+    edgeStrokesOf(edge, celebration, doneIds).map((stroke) => ({
       edge,
       stroke,
     }))

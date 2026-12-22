@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vite-plus/test";
 import { edgeSizeAt, edgeSizeOn } from "./edge-size.ts";
-import { EDGE_LOCKED, EDGE_MIN_PIXELS, EDGE_WIDTH } from "./edge.tuning.ts";
+import { EDGE_DASHED, EDGE_MIN_PIXELS, EDGE_WIDTH } from "./edge.tuning.ts";
 import { FIT_VIEW, measuredScreenOf, UNMEASURED_SCREEN } from "./viewport.ts";
 
 const viewBox = { height: 1000, width: 2000, x: -1000, y: -500 };
 
 const GRAPH_SIZE = {
   activeWidth: EDGE_WIDTH.active,
-  dash: EDGE_LOCKED.dash,
-  gap: EDGE_LOCKED.gap,
+  dash: EDGE_DASHED.dash,
+  gap: EDGE_DASHED.gap,
   width: EDGE_WIDTH.line,
 };
 

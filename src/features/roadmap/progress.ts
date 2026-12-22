@@ -116,6 +116,17 @@ export const encodeProgress = (progress: Progress): string =>
 export const statusOf = (progress: Progress, id: string): Status =>
   Option.getOrElse(Option.fromNullishOr(progress.get(id)), () => "todo");
 
+/** The items that are done. */
+export const doneIdsOf = (progress: Progress): ReadonlySet<string> =>
+  new Set(
+    [...progress].flatMap(([id, status]) => {
+      if (status === "done") {
+        return [id];
+      }
+      return [];
+    })
+  );
+
 /** Sets one item's status, dropping the entry when it goes back to `todo`. */
 export const withStatus = (
   progress: Progress,

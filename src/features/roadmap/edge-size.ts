@@ -1,5 +1,5 @@
 import { Option } from "effect";
-import { EDGE_LOCKED, EDGE_MIN_PIXELS, EDGE_WIDTH } from "./edge.tuning.ts";
+import { EDGE_DASHED, EDGE_MIN_PIXELS, EDGE_WIDTH } from "./edge.tuning.ts";
 import type { Bounds } from "./graph.ts";
 import type { MeasuredScreen, View } from "./viewport.ts";
 import { graphUnitsPerPixel } from "./viewport.ts";
@@ -12,17 +12,17 @@ interface EdgeSize {
   readonly width: number;
 }
 
-/** The lines' sizes in graph units, as `EDGE_WIDTH` and `EDGE_LOCKED` give them. */
+/** The lines' sizes in graph units, as `EDGE_WIDTH` and `EDGE_DASHED` give them. */
 const GRAPH_EDGE_SIZE: EdgeSize = {
   activeWidth: EDGE_WIDTH.active,
-  dash: EDGE_LOCKED.dash,
-  gap: EDGE_LOCKED.gap,
+  dash: EDGE_DASHED.dash,
+  gap: EDGE_DASHED.gap,
   width: EDGE_WIDTH.line,
 };
 
 /**
  * The lines' sizes where one CSS pixel spans `unitsPerPixel` graph units: the
- * sizes in `EDGE_WIDTH` and `EDGE_LOCKED`, raised to `EDGE_MIN_PIXELS` where
+ * sizes in `EDGE_WIDTH` and `EDGE_DASHED`, raised to `EDGE_MIN_PIXELS` where
  * the zoom would draw them smaller than that.
  */
 export const edgeSizeAt = (unitsPerPixel: number): EdgeSize => ({
@@ -30,8 +30,8 @@ export const edgeSizeAt = (unitsPerPixel: number): EdgeSize => ({
     EDGE_WIDTH.active,
     EDGE_MIN_PIXELS.active * unitsPerPixel
   ),
-  dash: Math.max(EDGE_LOCKED.dash, EDGE_MIN_PIXELS.dash * unitsPerPixel),
-  gap: Math.max(EDGE_LOCKED.gap, EDGE_MIN_PIXELS.gap * unitsPerPixel),
+  dash: Math.max(EDGE_DASHED.dash, EDGE_MIN_PIXELS.dash * unitsPerPixel),
+  gap: Math.max(EDGE_DASHED.gap, EDGE_MIN_PIXELS.gap * unitsPerPixel),
   width: Math.max(EDGE_WIDTH.line, EDGE_MIN_PIXELS.line * unitsPerPixel),
 });
 

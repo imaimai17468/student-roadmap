@@ -1,7 +1,7 @@
 import { SquareCheckIcon } from "lucide-react";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
-/** 「完了」 at the end of a lesson that counts in the progress, which can be pressed from the first line on. */
+/** 「完了」 at the end of a lesson, which can be pressed from the first line on. */
 export const LessonComplete = ({
   onComplete,
 }: {

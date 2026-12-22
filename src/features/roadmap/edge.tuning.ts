@@ -48,10 +48,10 @@ export const EDGE_HALO = {
 };
 
 /**
- * How a line to an item that cannot be started yet is drawn: dashed, in graph
+ * How a line from an item that is not done yet is drawn: dashed, in graph
  * units, and faded.
  */
-export const EDGE_LOCKED = {
+export const EDGE_DASHED = {
   /** The length of a dash. */
   dash: 9,
   /** The gap between dashes. */
@@ -67,7 +67,7 @@ export const EDGE_WIDTH = {
 };
 
 /**
- * The CSS pixels a line's width and a locked line's dashes keep at least when
+ * The CSS pixels a line's width and a dashed line's dashes keep at least when
  * the view is zoomed out so far that their graph units would draw them
  * thinner or shorter, so a line and its dashes stay visible at any zoom.
  */

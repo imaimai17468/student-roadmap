@@ -1,4 +1,3 @@
-import type { LessonAccess } from "./lesson-access.ts";
 import type { LessonArrival, LessonStage, ReadingMode } from "./lesson.ts";
 import type { Motion } from "./motion.ts";
 import type { StartGuide } from "./start-guide.ts";
@@ -38,20 +37,9 @@ export interface TrailStop {
  * and is empty only before any item has been opened.
  */
 export interface Panel {
-  /**
-   * Held from when the panel opened, so setting the open item back to 未着手
-   * does not disable the picker before the user can undo it.
-   */
-  readonly blockers: readonly string[];
   /** The key of the item's box the view follows, which of its boxes on the map it was opened from or moved to. */
   readonly boxKey: string;
   readonly focusesHeading: boolean;
-  /**
-   * How the lesson asked for last is read, held from when it was asked for, so an item
-   * another tab unlocks meanwhile does not turn a preview into a lesson that
-   * counts under the reader.
-   */
-  readonly lessonAccess: LessonAccess;
   /** Whether the reader asked for the lesson or came back to it. */
   readonly lessonArrival: LessonArrival;
   /** The item whose lesson was opened last, which the panel need not show. */
@@ -73,10 +61,8 @@ export interface Panel {
 }
 
 export const INITIAL_PANEL: Panel = {
-  blockers: [],
   boxKey: "",
   focusesHeading: false,
-  lessonAccess: "preview",
   lessonArrival: { kind: "opened" },
   lessonId: "",
   lessonOpener: "detail",
@@ -90,7 +76,6 @@ export const INITIAL_PANEL: Panel = {
 
 /** What picking an item decides about the panel, besides the item itself. */
 export interface Pick {
-  readonly blockers: readonly string[];
   readonly boxKey: string;
   readonly focusesHeading: boolean;
   readonly motion: Motion;
@@ -143,9 +128,8 @@ export const selectedIdOf = (panel: Panel): string =>
 export const selectedKeyOf = (panel: Panel): string =>
   ({ closed: "", open: panel.boxKey })[panel.state];
 
-/** What asking for a lesson decides: whose it is, how it is read and what it is opened from. */
+/** What asking for a lesson decides: whose it is and what it is opened from. */
 interface LessonAsk {
-  readonly access: LessonAccess;
   readonly id: string;
   readonly opener: LessonOpener;
 }
@@ -153,10 +137,9 @@ interface LessonAsk {
 /** The panel once a lesson is asked for, still showing what it showed. */
 export const lessonAskedPanel = (
   current: Panel,
-  { access, id, opener }: LessonAsk
+  { id, opener }: LessonAsk
 ): Panel => ({
   ...current,
-  lessonAccess: access,
   lessonArrival: { kind: "opened" },
   lessonId: id,
   lessonOpener: opener,

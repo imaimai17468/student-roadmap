@@ -1,5 +1,4 @@
 import type { MarkedKind, NodeMode } from "./graph.ts";
-import type { NodeState } from "./lock.ts";
 import type { Status } from "./progress.ts";
 
 /**
@@ -28,24 +27,10 @@ export const STATUS_LABELS = {
   },
 } satisfies Record<NodeMode["kind"], Record<Status, string>>;
 
-const LOCKED_LABEL = "ロック中";
-
-export const NODE_STATE_LABELS = {
-  dialog: { ...STATUS_LABELS.dialog, locked: LOCKED_LABEL },
-  progress: { ...STATUS_LABELS.progress, locked: LOCKED_LABEL },
-  reflection: { ...STATUS_LABELS.reflection, locked: LOCKED_LABEL },
-} satisfies Record<NodeMode["kind"], Record<NodeState, string>>;
-
 /** What the status picker is headed with for each kind of marked item. */
 export const PICKER_LEGENDS = {
   progress: "進み具合",
   reflection: "記録",
-} satisfies Record<MarkedKind, string>;
-
-/** How the hint under a locked marked item's control ends, after its blockers' names. */
-export const LOCKED_HINT_ENDINGS = {
-  progress: "を完了すると着手できます。",
-  reflection: "を完了すると印をつけられます。",
 } satisfies Record<MarkedKind, string>;
 
 export const PAGE_COPY = {
@@ -126,7 +111,6 @@ export const SHARING_COPY = {
 
 export const LESSON_COPY = {
   backToMenu: "メニューに戻る",
-  close: "閉じる",
   complete: "完了",
   completeNote: "全部聞かなくても完了できます",
   copiedCode: "コピーしました",
@@ -135,10 +119,7 @@ export const LESSON_COPY = {
   guideName: "いまいまい",
   log: "案内役の話",
   next: "次へ",
-  previewBlockers: "前の項目：",
-  previewNote: "先に読めます。進捗を記録するには前の項目を完了してください。",
   previous: "前へ",
-  readAhead: "先に読む",
   readingMode: "読み方",
   revealThought: "考えを見る",
   slide: "スライド",

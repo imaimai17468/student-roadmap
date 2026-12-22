@@ -5,7 +5,7 @@ import type { TourStep } from "./tour.ts";
 export const TOUR_STEPS: Array.NonEmptyReadonlyArray<TourStep> = [
   {
     targets: ["start", "expertise-intro"],
-    text: "手前の項目を完了すると、線の先の項目に着手できます。",
+    text: "線は、項目のつながりとおすすめの順番です。どの項目からでも始められます。",
   },
   {
     targets: ["expertise-intro"],

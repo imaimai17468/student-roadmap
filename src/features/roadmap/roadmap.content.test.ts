@@ -480,7 +480,7 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should lead every step outward when the edges are listed, so no loop locks its items for good", () => {
+  it("should lead every step outward when the edges are listed, so the order never leads back to an item", () => {
     const tierOf = new Map(NODES.map((node) => [node.id, node.tier]));
 
     expect(

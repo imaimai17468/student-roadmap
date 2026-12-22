@@ -56,7 +56,6 @@ const SOURCES: StartSources = {
     categories: [{ id: "ability", label: "能力形成" }],
     tracks: [{ category: "ability", id: "expertise", label: "技術を学ぶ" }],
   },
-  progress: new Map(),
 };
 
 const choiceOf = (...starts: StartChoice["starts"]): StartChoice => ({
@@ -65,19 +64,13 @@ const choiceOf = (...starts: StartChoice["starts"]): StartChoice => ({
   starts,
 });
 
-const actionsAt = (progress: StartSources["progress"], ...ids: string[]) =>
-  startCardsOf(
-    choiceOf(...ids.map((id) => ({ id, kind: "item" }) satisfies Start)),
-    { ...SOURCES, progress }
-  ).map(({ action, id }) => [id, action]);
-
 describe(startCardsOf, () => {
   it("should show an item at its first box, with where it belongs and what it is, when a choice leads to it", () => {
     expect(
       startCardsOf(choiceOf({ id: "web", kind: "item" }), SOURCES)
     ).toStrictEqual([
       {
-        action: "readAhead",
+        action: "read",
         id: "web",
         key: "web",
         kindLabel: "文章",
@@ -97,18 +90,20 @@ describe(startCardsOf, () => {
     ).toStrictEqual(["means", "web", "build"]);
   });
 
-  it("should offer to read an unlocked lesson, to read a locked one ahead and to show the details of the rest when a choice leads to each", () => {
-    expect([
-      actionsAt(new Map(), "means", "web", "build", "reflect"),
-      actionsAt(new Map([["means", "done"]]), "web"),
-    ]).toStrictEqual([
-      [
-        ["means", "read"],
-        ["web", "readAhead"],
-        ["build", "detail"],
-        ["reflect", "detail"],
-      ],
-      [["web", "read"]],
+  it("should offer to read a lesson and to show the details of the rest when a choice leads to each", () => {
+    expect(
+      startCardsOf(
+        choiceOf(
+          ...["web", "build", "reflect"].map(
+            (id) => ({ id, kind: "item" }) satisfies Start
+          )
+        ),
+        SOURCES
+      ).map(({ action, id }) => [id, action])
+    ).toStrictEqual([
+      ["web", "read"],
+      ["build", "detail"],
+      ["reflect", "detail"],
     ]);
   });
 

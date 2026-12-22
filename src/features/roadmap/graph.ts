@@ -299,10 +299,9 @@ export interface RoadmapNode {
 }
 
 /**
- * How an edge holds back the item it leads to. `next` is the order inside a
- * path: the item it names waits until this one is done. `either` is one of
- * several ways into an item listed under more than one parent: the item
- * waits until any one of its `either` edges' items is done.
+ * How an edge joins two items. `next` leads on to the item recommended after
+ * the one it leaves. `either` joins an item listed under more than one parent
+ * to each of them, and lays the item out under each.
  */
 type EdgeKind = "next" | "either";
 

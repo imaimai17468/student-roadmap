@@ -1,15 +1,15 @@
 import type { ReactNode, SVGProps } from "react";
 import { CELEBRATION_TIMELINE } from "./celebration.ts";
 import type { BoxTransform } from "./drawn-view.ts";
-import { EDGE_HALO, EDGE_LOCKED } from "./edge.tuning.ts";
+import { EDGE_HALO, EDGE_DASHED } from "./edge.tuning.ts";
 import type { Bounds } from "./graph.ts";
 import type { MapCustomStyle } from "./map-custom-style.ts";
 import type { View } from "./viewport.ts";
 
-const { burst, grow, unlock } = CELEBRATION_TIMELINE;
+const { burst, grow } = CELEBRATION_TIMELINE;
 
 /**
- * The celebration's timeline, the locked lines' opacity and the lines' halo,
+ * The celebration's timeline, the dashed lines' opacity and the lines' halo,
  * which the map's stylesheet reads.
  */
 const MAP_STYLE: MapCustomStyle = {
@@ -17,11 +17,9 @@ const MAP_STYLE: MapCustomStyle = {
   "--celebration-burst-duration": `${burst.duration}ms`,
   "--celebration-grow-delay": `${grow.delay}ms`,
   "--celebration-grow-duration": `${grow.duration}ms`,
-  "--celebration-unlock-delay": `${unlock.delay}ms`,
-  "--celebration-unlock-duration": `${unlock.duration}ms`,
+  "--edge-dashed-opacity": `${EDGE_DASHED.opacity}`,
   "--edge-halo-opacity": `${EDGE_HALO.opacity}`,
   "--edge-halo-spread": `${EDGE_HALO.spread}`,
-  "--edge-locked-opacity": `${EDGE_LOCKED.opacity}`,
 };
 
 /**

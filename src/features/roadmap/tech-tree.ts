@@ -35,7 +35,7 @@ export const TECH_NODES: readonly RoadmapNode[] = [
   ...COMMON.nodes,
 ];
 
-/** The edges among those items, an item listed under several parents opening when any one of them is done. */
+/** The edges among those items, an item listed under several parents joined to each of them alike. */
 export const TECH_EDGES: readonly RoadmapEdge[] = withSharedEdges([
   leadTo("expertise-intro", TECH_DRIVERS.purpose.id),
   ...TECH_PURPOSE_EDGES,

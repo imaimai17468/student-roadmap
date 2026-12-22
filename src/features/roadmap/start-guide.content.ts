@@ -1,4 +1,3 @@
-import { LESSON_COPY } from "./roadmap-ui.content.ts";
 import type { StartChoice } from "./start-guide.ts";
 
 /** What a student may be interested in now, each with the items it leads to. */
@@ -71,5 +70,4 @@ export const START_GUIDE_COPY = {
 export const START_ACTION_LABELS = {
   detail: "詳細を見る",
   read: "読む",
-  readAhead: LESSON_COPY.readAhead,
 };

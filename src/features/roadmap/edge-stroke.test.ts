@@ -8,111 +8,64 @@ import { NO_CELEBRATION } from "./celebration.ts";
 import type { EdgeStroke } from "./edge-stroke.ts";
 import { edgeStrokesOf } from "./edge-stroke.ts";
 
-const EDGE = { id: "start->a", targetIds: ["a"] };
+const EDGE = { id: "start->a", sourceId: "start" };
 
-const LOCKED: EdgeStroke = {
-  attributes: { "data-celebration": "none", "data-look": "locked" },
+const DASHED: EdgeStroke = {
+  attributes: { "data-celebration": "none", "data-look": "dashed" },
   key: "start->a",
 };
 
-const open = (key: string, growth: EdgeCelebration): EdgeStroke => ({
+const solid = (key: string, growth: EdgeCelebration): EdgeStroke => ({
   attributes: {
     "data-celebration": growth,
-    "data-look": "open",
+    "data-look": "solid",
     pathLength: 1,
   },
   key,
 });
 
-const burst = (
-  growing: readonly string[],
-  unlocked: readonly string[],
-  phase: CelebrationPhase
-): Celebration => ({
-  growingEdgeIds: new Set(growing),
+const burst = (growingId: string, phase: CelebrationPhase): Celebration => ({
+  growingEdgeIds: new Set([growingId]),
   kind: "burst",
   nodeId: "start",
   phase,
   shownStatuses: new Map(),
-  unlockedIds: new Set(unlocked),
 });
 
 describe(edgeStrokesOf, () => {
-  it("should draw one open stroke that can grow when the item it leads to is open", () => {
-    expect(edgeStrokesOf(EDGE, NO_CELEBRATION, new Set(["b"]))).toStrictEqual([
-      open("start->a", "none"),
-    ]);
+  it("should draw one solid stroke that can grow when the item it leaves is done", () => {
+    expect(
+      edgeStrokesOf(EDGE, NO_CELEBRATION, new Set(["start"]))
+    ).toStrictEqual([solid("start->a", "none")]);
   });
 
-  it("should draw one locked stroke without a path length when the item it leads to is locked", () => {
+  it("should draw one dashed stroke without a path length when only the item it leads to is done", () => {
     expect(edgeStrokesOf(EDGE, NO_CELEBRATION, new Set(["a"]))).toStrictEqual([
-      LOCKED,
+      DASHED,
     ]);
-  });
-
-  it("should draw an open stroke when a trunk leads to one open item among locked ones", () => {
-    expect(
-      edgeStrokesOf(
-        { id: "start->a", targetIds: ["a", "b"] },
-        NO_CELEBRATION,
-        new Set(["a"])
-      )
-    ).toStrictEqual([open("start->a", "none")]);
-  });
-
-  it("should draw one locked stroke when every item a trunk leads to is locked", () => {
-    expect(
-      edgeStrokesOf(
-        { id: "start->a", targetIds: ["a", "b"] },
-        NO_CELEBRATION,
-        new Set(["a", "b"])
-      )
-    ).toStrictEqual([LOCKED]);
-  });
-
-  it("should draw the open stroke over the locked one when the completion unlocks an item a trunk leads to that is not its first", () => {
-    expect(
-      edgeStrokesOf(
-        { id: "start->a", targetIds: ["a", "b"] },
-        burst(["start->a"], ["b"], "playing"),
-        new Set()
-      )
-    ).toStrictEqual([LOCKED, open("start->a:growth", "grow")]);
-  });
-
-  it("should keep the locked stroke when an item the completion unlocks is locked again while it plays", () => {
-    expect(
-      edgeStrokesOf(EDGE, burst(["start->a"], ["a"], "playing"), new Set(["a"]))
-    ).toStrictEqual([LOCKED]);
-  });
-
-  it("should draw the open stroke waiting over the locked one when a held completion will unlock the item", () => {
-    expect(
-      edgeStrokesOf(EDGE, burst(["start->a"], ["a"], "waiting"), new Set())
-    ).toStrictEqual([LOCKED, open("start->a:growth", "awaitGrow")]);
-  });
-
-  it("should grow the open stroke over the locked one when a playing completion unlocks the item", () => {
-    expect(
-      edgeStrokesOf(EDGE, burst(["start->a"], ["a"], "playing"), new Set())
-    ).toStrictEqual([LOCKED, open("start->a:growth", "grow")]);
   });
 
   it.each([
-    ["waiting", "awaitUnlock"],
-    ["playing", "unlock"],
+    ["waiting", "awaitGrow"],
+    ["playing", "grow"],
   ] satisfies readonly (readonly [CelebrationPhase, EdgeCelebration])[])(
-    "should fade the open stroke in over the locked one when a %s completion unlocks the item along another line",
-    (phase, overlay) => {
+    "should draw the solid stroke over the dashed one when a %s completion grows the line",
+    (phase, growth) => {
       expect(
-        edgeStrokesOf(EDGE, burst(["x->a"], ["a"], phase), new Set())
-      ).toStrictEqual([LOCKED, open("start->a:growth", overlay)]);
+        edgeStrokesOf(EDGE, burst("start->a", phase), new Set(["start"]))
+      ).toStrictEqual([DASHED, solid("start->a:growth", growth)]);
     }
   );
 
-  it("should grow the open stroke as before when a completion grows a line to an item already open", () => {
+  it("should keep one solid stroke when a completion grows another line", () => {
     expect(
-      edgeStrokesOf(EDGE, burst(["start->a"], [], "playing"), new Set())
-    ).toStrictEqual([open("start->a", "grow")]);
+      edgeStrokesOf(EDGE, burst("x->a", "playing"), new Set(["start"]))
+    ).toStrictEqual([solid("start->a", "none")]);
+  });
+
+  it("should keep the dashed stroke alone when the item it leaves is taken back while its completion plays", () => {
+    expect(
+      edgeStrokesOf(EDGE, burst("start->a", "playing"), new Set())
+    ).toStrictEqual([DASHED]);
   });
 });

@@ -1,8 +1,5 @@
 import type { LessonLines, TrackId } from "./graph.ts";
 
-/** What a track's opening lesson is called where its title is the track's name, which alone would name the whole track. */
-export const TRACK_INTRO_NAME = "はじめに";
-
 /** What the guide says in the lesson that opens each track, one bubble per line. */
 export const TRACK_LESSON_LINES = {
   career: [

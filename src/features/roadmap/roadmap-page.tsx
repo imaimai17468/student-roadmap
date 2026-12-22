@@ -24,19 +24,11 @@ import { boxPlaceOf } from "./detail-meta.ts";
 import { glideFrame } from "./glide.ts";
 import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
-import type { LessonAccess, LessonEnding } from "./lesson-access.ts";
-import {
-  lessonAccessOf,
-  lessonAccessOnReturn,
-  lessonOpeningOf,
-} from "./lesson-access.ts";
 import { loadLessonDiagrams } from "./lesson-diagram-trees.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
 import type { LessonStage, LineStep } from "./lesson.ts";
-import { lessonMotionFor } from "./lesson.ts";
-import { blockerPhrases } from "./lock-hint-phrases.ts";
-import { lockedIds, lockOf } from "./lock.ts";
+import { lessonMotionFor, statusOnLessonStart } from "./lesson.ts";
 import { MapBreadcrumb } from "./map-breadcrumb.tsx";
 import { MapControls } from "./map-controls.tsx";
 import { MapTour } from "./map-tour.tsx";
@@ -59,8 +51,8 @@ import {
 } from "./panel.ts";
 import type { ProgressStorage } from "./progress-store.ts";
 import { createProgressStore } from "./progress-store.ts";
-import type { Progress, Status } from "./progress.ts";
-import { EMPTY_PROGRESS, statusOf } from "./progress.ts";
+import type { Status } from "./progress.ts";
+import { doneIdsOf, EMPTY_PROGRESS, statusOf } from "./progress.ts";
 import { createReadLaterStore } from "./read-later-store.ts";
 import { ReadLaterToggle } from "./read-later-toggle.tsx";
 import type { ReadLater } from "./read-later.ts";
@@ -121,13 +113,11 @@ import {
 import { createZoomGrainStore } from "./zoom-grain-store.ts";
 
 const LAYOUT = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
-const ALL_IDS = NODES.map((node) => node.id);
 const NODE_BY_ID = new Map(NODES.map((node) => [node.id, node]));
 const BOX_BY_KEY = new Map(LAYOUT.nodes.map((placed) => [placed.key, placed]));
 const BOX_KEYS_BY_ID = Map.groupBy(LAYOUT.nodes, (placed) => placed.node.id);
 const TITLE_BY_ID = new Map(NODES.map((node) => [node.id, node.title]));
 const BOX_NOTES = boxNotesOf(LAYOUT.nodes, TITLE_BY_ID, EDGES);
-const TRACK_LABELS = new Map(TRACKS.map((track) => [track.id, track.label]));
 const VIEW_CENTER = {
   x: LAYOUT.bounds.x + LAYOUT.bounds.width / 2,
   y: LAYOUT.bounds.y + LAYOUT.bounds.height / 2,
@@ -215,10 +205,6 @@ const SIDE_TRIP_STORIES = sideTripStoriesOf(
   BOX_KEYS_BY_ID,
   BREADCRUMB_PLACES
 );
-
-/** The names of the items that hold the item `id` back at `progress`. */
-const blockersOf = (id: string, progress: Progress): readonly string[] =>
-  blockerPhrases(lockOf(id, EDGES, progress), NODE_BY_ID, TRACK_LABELS, EDGES);
 
 /**
  * Moves the view of the map framed by `element` as `plan` decides from the
@@ -595,7 +581,7 @@ export const RoadmapPage = () => {
     play: playCelebration,
   } = useCelebration();
   const [panel, setPanel] = useState<Panel>(INITIAL_PANEL);
-  const { blockers: openedBlockers, lessonStage } = panel;
+  const { lessonStage } = panel;
   const shownPanel = useRef<Panel>(panel);
   useLayoutEffect(() => {
     shownPanel.current = panel;
@@ -635,7 +621,7 @@ export const RoadmapPage = () => {
 
   const shownNode = NODE_BY_ID.get(panel.nodeId);
   const lessonNode = NODE_BY_ID.get(panel.lessonId);
-  const locked = lockedIds(ALL_IDS, EDGES, progress);
+  const doneIds = useMemo(() => doneIdsOf(progress), [progress]);
   const currentMotion = () =>
     motionFor(prefersReducedMotion(), lastInput.current);
 
@@ -672,7 +658,6 @@ export const RoadmapPage = () => {
     nodeId: string,
     focusesHeading: boolean
   ): Pick => ({
-    blockers: blockersOf(nodeId, progress),
     boxKey,
     focusesHeading,
     motion: currentMotion(),
@@ -795,25 +780,17 @@ export const RoadmapPage = () => {
   };
 
   // Every way of opening a lesson comes through here, naming what it is
-  // opened from, which leaving it goes back to, so a locked item's
-  // lesson opens as a preview, which saves no status, whichever way it is.
+  // opened from, which leaving it goes back to, so each of them records that
+  // the item was started.
   const startLesson = (id: string, opener: LessonOpener) => {
-    const opening = lessonOpeningOf(
-      lockOf(id, EDGES, progress),
-      statusOf(progress, id)
-    );
     const mode = NODE_BY_ID.get(id)?.mode;
     if (mode?.kind === "dialog") {
       void loadLessonDiagrams(mode.lines);
     }
     dropCelebration();
     coveredCelebration.current = NO_CELEBRATION;
-    setPanel((current) =>
-      lessonAskedPanel(current, { access: opening.access, id, opener })
-    );
-    if (opening.access === "recorded") {
-      progressStore.setStatus(id, opening.status);
-    }
+    setPanel((current) => lessonAskedPanel(current, { id, opener }));
+    progressStore.setStatus(id, statusOnLessonStart(statusOf(progress, id)));
     moveLesson(lastInput.current, () => {
       flushSync(() => {
         setPanel(lessonOpenedPanel);
@@ -895,16 +872,9 @@ export const RoadmapPage = () => {
   const returnTo = (stop: TrailStop) => {
     const { reading, view } = stop;
     const followedId = panel.nodeId;
-    const { lessonAccess, lessonId, nodeId } = stop.panel;
+    const { lessonId } = stop.panel;
     const back = (current: Panel) =>
-      returnedPanel(current, stop, {
-        access: lessonAccessOnReturn(
-          lockOf(lessonId, EDGES, progress),
-          lessonAccess
-        ),
-        blockers: blockersOf(nodeId, progress),
-        motion: currentMotion(),
-      });
+      returnedPanel(current, stop, currentMotion());
     if (reading.kind === "details") {
       movePanel(back, CLOSED_GUIDE, () => {
         moveOnMap(mapRef.current, moveView, (rect) => ({
@@ -952,10 +922,7 @@ export const RoadmapPage = () => {
   // Saves the status at once and returns the animation that shows it, which
   // the caller plays when the page is ready for it.
   const changeStatus = (id: string, status: Status): Celebration => {
-    const shown = celebrationOf(
-      { id, progress, status },
-      { edges: LAYOUT.edges, links: EDGES }
-    );
+    const shown = celebrationOf({ id, progress, status }, LAYOUT.edges);
     progressStore.setStatus(id, status);
     return shown;
   };
@@ -983,38 +950,12 @@ export const RoadmapPage = () => {
     leaveCompleted[panel.lessonOpener]();
   };
 
-  // A preview read to its end opens from its first line the next time, as a
-  // completed lesson does.
-  const closePreview = (id: string) => {
-    readingPlaceStore.forget(id);
-    leaveLesson();
-  };
-
-  const endingFor = (id: string): LessonEnding => {
-    const endings = {
-      preview: {
-        access: "preview",
-        onClose: () => {
-          closePreview(id);
-        },
-      },
-      recorded: {
-        access: "recorded",
-        onComplete: () => {
-          completeLesson(id);
-        },
-      },
-    } satisfies Record<LessonAccess, LessonEnding>;
-    return endings[panel.lessonAccess];
-  };
-
   // Picked by the item's kind, so a new kind of item cannot be left without
   // the control that marks it or starts it.
   const actionFor = (node: RoadmapNode): ReactNode => {
     const status = statusOf(progress, node.id);
     const markWith = (kind: MarkedKind) => (
       <StatusPicker
-        blockers={openedBlockers}
         kind={kind}
         onStatusChange={(next: Status) => {
           const shown = changeStatus(node.id, next);
@@ -1030,8 +971,6 @@ export const RoadmapPage = () => {
     const actions = {
       dialog: (
         <LessonStart
-          access={lessonAccessOf(lockOf(node.id, EDGES, progress))}
-          blockers={blockersOf(node.id, progress)}
           onStart={() => {
             startLesson(node.id, "detail");
           }}
@@ -1063,8 +1002,7 @@ export const RoadmapPage = () => {
     lastInput.current = input;
   };
   // The step keys press the lesson's own buttons, so a key and a click take
-  // the same path through the lesson's lines. A step key stops at the end of
-  // a preview, where the button closes it.
+  // the same path through the lesson's lines.
   const lessonStepButtons = {
     next: nextButtonRef,
     previous: previousButtonRef,
@@ -1078,10 +1016,7 @@ export const RoadmapPage = () => {
     leaveLesson,
     search: openSearch,
     stepLesson: (step) => {
-      const button = lessonStepButtons[step].current;
-      if (button?.dataset.lessonNext !== "close") {
-        button?.click();
-      }
+      lessonStepButtons[step].current?.click();
     },
   });
 
@@ -1097,7 +1032,7 @@ export const RoadmapPage = () => {
           boxNotes={BOX_NOTES}
           celebration={celebration}
           layout={LAYOUT}
-          locked={locked}
+          doneIds={doneIds}
           onSelect={select}
           onViewChange={changeView}
           onFocusBox={holdFocusedBox}
@@ -1214,10 +1149,12 @@ export const RoadmapPage = () => {
         <LessonView
           arrival={panel.lessonArrival}
           currentMotion={currentMotion}
-          ending={endingFor(lessonNode.id)}
           lines={lessonNode.mode.lines}
           nextButtonRef={nextButtonRef}
           previousButtonRef={previousButtonRef}
+          onComplete={() => {
+            completeLesson(lessonNode.id);
+          }}
           onLeave={() => {
             leaveLesson();
           }}
@@ -1261,7 +1198,6 @@ export const RoadmapPage = () => {
             links: EDGES,
             nodes: NODE_BY_ID,
             places: BREADCRUMB_PLACES,
-            progress,
           }}
         />
       )}
@@ -1269,7 +1205,6 @@ export const RoadmapPage = () => {
       {searchStage === "open" && (
         <NodeSearchDialog
           boxesById={BOX_KEYS_BY_ID}
-          locked={locked}
           nodes={NODES}
           onClose={closeSearch}
           onPick={showFound}

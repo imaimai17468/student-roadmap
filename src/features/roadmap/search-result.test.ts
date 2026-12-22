@@ -23,7 +23,6 @@ const SOURCES: ResultSources = {
     ["sql", [{ key: "sql" }, { key: "sql@data" }]],
     ["stray", [{ key: "stray" }]],
   ]),
-  locked: new Set(["sql"]),
   places: {
     boxes: new Map(BOXES.map((each) => [each.key, each])),
     categories: [{ id: "ability", label: "能力形成" }],
@@ -42,7 +41,7 @@ describe(resultsOf, () => {
         key: "sql",
         kindLabel: "ToDo",
         path: ["能力形成", "技術を学ぶ"],
-        stateLabel: "ロック中",
+        stateLabel: "未着手",
         title: "SQL",
       },
     ]);
