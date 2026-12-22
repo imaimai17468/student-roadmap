@@ -47,19 +47,12 @@ export const WHOLE_REACH: MapReach = { kind: "whole" };
 export interface MapScope {
   /** Whether a box shows the boxes laid out from it. */
   readonly isOpen: (box: PlacedNode) => boolean;
-  /**
-   * Whether the drawing starts at a box, which draws it whatever the boxes
-   * above it show and leaves those boxes out unless another start reaches
-   * them.
-   */
-  readonly isStart: (box: PlacedNode) => boolean;
   readonly reach: MapReach;
 }
 
-/** Whether `box` is laid out from no other, where the whole map starts. */
-export const isLaidOutFromNone = (
-  box: Pick<PlacedNode, "parentKeys">
-): boolean => Array.isReadonlyArrayEmpty(box.parentKeys);
+/** Whether `box` is laid out from no other, where the drawing starts. */
+const isLaidOutFromNone = (box: Pick<PlacedNode, "parentKeys">): boolean =>
+  Array.isReadonlyArrayEmpty(box.parentKeys);
 
 /** Whether `reach` lets a box `depth` levels below a start box open. */
 const reachOpens = (reach: MapReach, box: PlacedNode, depth: number) =>
@@ -76,7 +69,7 @@ const reachOpens = (reach: MapReach, box: PlacedNode, depth: number) =>
  */
 export const shownMapOf = (
   layout: Pick<GraphLayout, "edges" | "nodes">,
-  { isOpen, isStart, reach }: MapScope
+  { isOpen, reach }: MapScope
 ): ShownMap => {
   const byKey = new Map(layout.nodes.map((box) => [box.key, box]));
   const childrenOf = Array.groupBy(
@@ -100,7 +93,7 @@ export const shownMapOf = (
   // it is not drawn.
   const depthOf = (box: PlacedNode): Option.Option<number> =>
     Option.some(0).pipe(
-      Option.filter(() => isStart(box)),
+      Option.filter(() => isLaidOutFromNone(box)),
       Option.orElse(() =>
         Array.match(
           parentsOf(box).flatMap((parent) =>

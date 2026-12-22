@@ -2,7 +2,7 @@ import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { PlacedEdge, PlacedNode } from "./graph.ts";
 import type { MapScope } from "./shown-map.ts";
-import { isLaidOutFromNone, shownMapOf, WHOLE_REACH } from "./shown-map.ts";
+import { shownMapOf, WHOLE_REACH } from "./shown-map.ts";
 
 const box = (key: string, ...parentKeys: string[]): PlacedNode => ({
   key,
@@ -73,14 +73,12 @@ const openOnly =
 
 const whole = (isOpen: MapScope["isOpen"]): MapScope => ({
   isOpen,
-  isStart: isLaidOutFromNone,
   reach: WHOLE_REACH,
 });
 
 /** Every box open, opened only `depth` levels deep and past it where `kept` names the box. */
 const limited = (depth: number, ...kept: string[]): MapScope => ({
   isOpen: () => true,
-  isStart: isLaidOutFromNone,
   reach: {
     depth,
     isKept: (shown) => kept.includes(shown.key),
@@ -189,19 +187,6 @@ describe(shownMapOf, () => {
     ).toStrictEqual([]);
   });
 
-  it("should draw only the boxes below a start and the lines between them when the drawing starts below the top", () => {
-    const shown = shownMapOf(layout, {
-      isOpen: () => true,
-      isStart: (start) => start.key === "b",
-      reach: WHOLE_REACH,
-    });
-
-    expect([
-      keysOf(shown.nodes),
-      shown.edges.map(({ id }) => id),
-    ]).toStrictEqual([["b", "shared@b", "leaf"], ["b->trunk"]]);
-  });
-
   it("should draw the boxes only as deep as the reach and mark the open boxes it stops at as simplified when the reach is limited", () => {
     const shown = shownMapOf(layout, limited(1));
 
@@ -234,17 +219,6 @@ describe(shownMapOf, () => {
       ["track", "a", "b", "shared"],
       { depth: 2, hidden: 1, kind: "simplified" },
     ]);
-  });
-
-  it("should count the levels from the start box when the drawing starts below the top", () => {
-    expect(
-      keysOf(
-        shownMapOf(layout, {
-          ...limited(1),
-          isStart: (start) => start.key === "b",
-        }).nodes
-      )
-    ).toStrictEqual(["b", "shared@b", "leaf"]);
   });
 
   it("should place a box at the depth of its nearest drawn parent when it sits below parents at different depths", () => {

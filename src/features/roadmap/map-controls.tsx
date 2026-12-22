@@ -5,21 +5,17 @@ import {
   MaximizeIcon,
   MinusIcon,
   PlusIcon,
-  RotateCcwIcon,
 } from "lucide-react";
 import { MapControlButton } from "./map-control-button.tsx";
+import { FIT_COPY } from "./roadmap-ui.content.ts";
 import { TOUR_COPY } from "./tour.content.ts";
 
 interface MapControlsProps {
-  /** What the button that fits the map's drawing into the screen says it fits. */
-  readonly fitLabel: string;
   /** Hides the boxes below every box but the first ones of each track. */
   readonly onCollapseAll: () => void;
   /** Shows every box on the map. */
   readonly onExpandAll: () => void;
   readonly onFit: () => void;
-  /** Shows the map as a first visit does: its branches and its view. */
-  readonly onReset: () => void;
   /** Opens the map tour again from its first step. */
   readonly onReplayTour: () => void;
   readonly onZoomIn: () => void;
@@ -34,12 +30,10 @@ const GROUP_CLASS =
  * the map's branches, above the zoom buttons, each a square icon button.
  */
 export const MapControls = ({
-  fitLabel,
   onCollapseAll,
   onExpandAll,
   onFit,
   onReplayTour,
-  onReset,
   onZoomIn,
   onZoomOut,
 }: MapControlsProps) => (
@@ -56,9 +50,6 @@ export const MapControls = ({
       <MapControlButton label="すべて展開" onPress={onExpandAll}>
         <ChevronsUpDownIcon />
       </MapControlButton>
-      <MapControlButton label="表示をリセット" onPress={onReset}>
-        <RotateCcwIcon />
-      </MapControlButton>
     </div>
     <div aria-label="表示の操作" className={GROUP_CLASS} role="toolbar">
       <MapControlButton label="拡大" onPress={onZoomIn}>
@@ -67,7 +58,7 @@ export const MapControls = ({
       <MapControlButton label="縮小" onPress={onZoomOut}>
         <MinusIcon />
       </MapControlButton>
-      <MapControlButton label={fitLabel} onPress={onFit}>
+      <MapControlButton label={FIT_COPY.label} onPress={onFit}>
         <MaximizeIcon />
       </MapControlButton>
     </div>

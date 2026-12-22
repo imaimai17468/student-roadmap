@@ -188,20 +188,6 @@ export const TAP_SLOP = 6;
 export const GLIDE_DURATION = 400;
 
 /**
- * How a focused part of the map is framed, in CSS pixels unless named: the
- * room kept clear at the top of the map for the trail of the part shown, the
- * margin kept on every side, and the graph units added round the boxes. A
- * part is not zoomed out below `leastReadableShare` of the scale a label is
- * readable at when it is first shown, which keeps a label legible at a glance.
- */
-export const FOCUS_FRAME = {
-  leastReadableShare: 0.5,
-  padding: 24,
-  screenMargin: 24,
-  topClearance: 72,
-};
-
-/**
  * The map tour's geometry. `holePadding` is the room left around the items a
  * step lights up, in graph units, and `holeRadius` the hole's corner radius.
  * The lit items are brought to `anchorShare` of the screen's height, inside a
