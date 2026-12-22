@@ -1209,11 +1209,13 @@ html:has([data-map-canvas]) {
  * the bar so no text moves when it is drawn.
  */
 [data-lesson-whole] {
-  display: grid;
-  align-content: start;
-  gap: 1.25rem;
   font-size: 1.0625rem;
   line-height: 1.9;
+}
+
+[data-lesson-whole-lines] {
+  display: grid;
+  gap: 1.25rem;
 }
 
 @media (min-width: 48rem) {

@@ -117,6 +117,13 @@ export const classifyLineOnScreen = (position: LessonPosition): BubbleContent =>
   classifyLine(Array.lastNonEmpty(position.said));
 
 /**
+ * How the words of a line said for the first time come onto a lesson's card,
+ * as the reader chose: typing in a piece at a time, or with no effect, whole
+ * at once.
+ */
+export type TextEffect = "typing" | "none";
+
+/**
  * How a line's text comes onto the screen: typing in a piece at a time, as
  * the guide says it, or whole at once.
  */
@@ -164,15 +171,20 @@ export const isStandingBubble = (
 
 /**
  * Pick how `line`, said for the first time, comes in with `motion`. A kind
- * that can type in does as the motion says, and one that always comes in
- * whole does so whatever the motion.
+ * that can type in does as the motion says while the reader keeps the typing
+ * effect, and comes in whole once they have turned it off. One that always
+ * comes in whole does so whatever the motion and the effect.
  */
-const pickFirstReveal = (line: LessonLine, motion: Motion): Reveal => {
+const pickFirstReveal = (
+  line: LessonLine,
+  motion: Motion,
+  textEffect: TextEffect
+): Reveal => {
   const reveal = TYPING_OF_KIND[classifyLine(line).kind];
-  if (reveal === "typing") {
+  if (reveal === "typing" && textEffect === "typing") {
     return REVEAL_OF_MOTION[motion];
   }
-  return reveal;
+  return "whole";
 };
 
 /**
@@ -244,7 +256,8 @@ export type LineStep = "next" | "previous";
 /**
  * A lesson as the reader sees it: how far it has got, what its line is doing,
  * the step that brought the line or is taking it away, the motion it moves
- * with, and how much of its text is on screen.
+ * with, how much of its text is on screen, and the text effect the reader
+ * chose for the lines said for the first time.
  */
 export interface LessonScreen {
   readonly motion: Motion;
@@ -252,28 +265,52 @@ export interface LessonScreen {
   readonly reveal: Reveal;
   readonly stage: LineStage;
   readonly step: LineStep;
+  readonly textEffect: TextEffect;
 }
 
 /**
- * A lesson of `lines` as it opens with `motion` on line `place`, counted
- * from 1 and held between the first line and the last. That line is already
- * in place, and types in where the lesson opened with a moving motion and the
- * line has text to type, even on a line the reader reached before, who may
- * have left it before it had typed in.
+ * A lesson of `lines` as it opens with `motion` and `textEffect` on line
+ * `place`, counted from 1 and held between the first line and the last. That
+ * line is already in place, and types in where the lesson opened with a
+ * moving motion, the reader keeps the typing effect, and the line has text to
+ * type, even on a line the reader reached before, who may have left it
+ * before it had typed in.
  */
 export const openScreen = (
   lines: LessonLines,
   motion: Motion,
-  place: number
+  place: number,
+  textEffect: TextEffect
 ): LessonScreen => {
   const position = positionAfter(lines, place);
   return {
     motion: "instant",
     position,
-    reveal: pickFirstReveal(Array.lastNonEmpty(position.said), motion),
+    reveal: pickFirstReveal(
+      Array.lastNonEmpty(position.said),
+      motion,
+      textEffect
+    ),
     stage: "shown",
     step: "next",
+    textEffect,
   };
+};
+
+/**
+ * The lesson once the reader chooses `textEffect`. Turning the effect off
+ * while a line types in shows the whole line at once, and turning it on
+ * leaves the line on screen as it is, so the choice reaches the lines said
+ * after it.
+ */
+export const chooseTextEffect = (
+  screen: LessonScreen,
+  textEffect: TextEffect
+): LessonScreen => {
+  if (textEffect === "none") {
+    return { ...screen, reveal: "whole", textEffect };
+  }
+  return { ...screen, textEffect };
 };
 
 /** How a new line starts: coming in where it moves or fades, in place where it switches at once. */
@@ -296,10 +333,15 @@ const POSITION_AFTER_STEP = {
 const pickRevealAfterStep = (
   step: LineStep,
   motion: Motion,
-  position: LessonPosition
+  position: LessonPosition,
+  textEffect: TextEffect
 ): Reveal => {
   if (step === "next") {
-    return pickFirstReveal(Array.lastNonEmpty(position.said), motion);
+    return pickFirstReveal(
+      Array.lastNonEmpty(position.said),
+      motion,
+      textEffect
+    );
   }
   return "whole";
 };
@@ -311,7 +353,12 @@ const takeStep = (screen: LessonScreen, motion: Motion): LessonScreen => {
     ...screen,
     motion,
     position,
-    reveal: pickRevealAfterStep(screen.step, motion, position),
+    reveal: pickRevealAfterStep(
+      screen.step,
+      motion,
+      position,
+      screen.textEffect
+    ),
     stage: STAGE_OF_NEW_LINE[motion],
   };
 };
@@ -457,18 +504,20 @@ export const numberLines = (lines: LessonLines): readonly NumberedLine[] =>
 
 /**
  * A lesson of `lines` as the reader comes back to its card from reading it
- * whole, on its `count`th line. The reader has read that line, so it stands
- * whole and still.
+ * whole, on its `count`th line, keeping `textEffect` for the lines after it.
+ * The reader has read that line, so it stands whole and still.
  */
 export const resumeScreen = (
   lines: LessonLines,
-  count: number
+  count: number,
+  textEffect: TextEffect
 ): LessonScreen => ({
   motion: "instant",
   position: positionAfter(lines, count),
   reveal: "whole",
   stage: "shown",
   step: "next",
+  textEffect,
 });
 
 /**

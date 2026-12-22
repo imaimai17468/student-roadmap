@@ -56,6 +56,7 @@ import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
 import { StatusPicker } from "./status-picker.tsx";
+import { createTextEffectStore } from "./text-effect-store.ts";
 import { createTourSeenStore } from "./tour-seen-store.ts";
 import { TourSpotlight } from "./tour-spotlight.tsx";
 import { TOUR_STEPS } from "./tour.content.ts";
@@ -123,6 +124,8 @@ const serverProgress = () => EMPTY_PROGRESS;
 const tourSeenStore = createTourSeenStore(browserStorage);
 
 const readingPlaceStore = createReadingPlaceStore(browserStorage);
+
+const textEffectStore = createTextEffectStore(browserStorage);
 
 const viewStore = createViewStore(FIT_VIEW);
 
@@ -739,6 +742,7 @@ export const RoadmapPage = () => {
             readingPlaceStore.keep(shownNode.id, place);
           }}
           startPlace={readingPlaceStore.placeOf(shownNode.id)}
+          textEffect={textEffectStore}
           title={shownNode.title}
         />
       )}

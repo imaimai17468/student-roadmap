@@ -90,6 +90,9 @@ export const LESSON_COPY = {
   revealThought: "考えを見る",
   slide: "スライド",
   start: "はじめる",
+  textEffect: "文字の演出",
+  textEffectNone: "なし",
+  textEffectTyping: "あり",
   whole: "全文",
   wholeText: "話の全文",
 };
