@@ -196,10 +196,12 @@ const anglesOf = (
 
 const overlappingPairs = (points: readonly Point[]) =>
   points.flatMap((left, index) =>
-    points
-      .slice(index + 1)
-      .filter((right) => overlaps(left, right))
-      .map((right) => [left, right])
+    points.slice(index + 1).flatMap((right) => {
+      if (!overlaps(left, right)) {
+        return [];
+      }
+      return [[left, right]];
+    })
   );
 
 /** The box a category's name of `size` keeps clear: its own and the clearance round it. */
@@ -1859,30 +1861,44 @@ describe("layoutGraph's category names", () => {
             .flatMap(edgesOfSector)
             .every(({ from, to }) => !crossesSizedBox(from, to, at, size));
         return [
-          ...[isInside || isOutside]
-            .filter((isWhole) => !isWhole)
-            .map(() => `${sector.category} across a sector's edge`),
-          ...layout.nodes
-            .filter((placed) => boxesMeet(at, size, placed, NODE_SIZE))
-            .map(({ key }) => `${sector.category} on ${key}`),
-          ...layout.edges
-            .filter((edge) => crossesSizedBox(edge.from, edge.to, at, size))
-            .map(({ id }) => `${sector.category} on ${id}`),
-          ...[nearestToHub]
-            .filter((distance) => distance < SECTOR_RADII.inner)
-            .map(() => `${sector.category} on the hub's ring`),
-          ...layout.sectors
-            .filter(
-              (other) =>
-                other !== sector &&
-                boxesMeet(
-                  at,
-                  size,
-                  other.labelAt,
-                  clearBoxOf(other.label, layout.categoryLabelSize)
-                )
-            )
-            .map((other) => `${sector.category} on ${other.category}`),
+          ...[isInside || isOutside].flatMap((isWhole) => {
+            if (isWhole) {
+              return [];
+            }
+            return [`${sector.category} across a sector's edge`];
+          }),
+          ...layout.nodes.flatMap((placed) => {
+            if (!boxesMeet(at, size, placed, NODE_SIZE)) {
+              return [];
+            }
+            return [`${sector.category} on ${placed.key}`];
+          }),
+          ...layout.edges.flatMap((edge) => {
+            if (!crossesSizedBox(edge.from, edge.to, at, size)) {
+              return [];
+            }
+            return [`${sector.category} on ${edge.id}`];
+          }),
+          ...[nearestToHub].flatMap((distance) => {
+            if (distance >= SECTOR_RADII.inner) {
+              return [];
+            }
+            return [`${sector.category} on the hub's ring`];
+          }),
+          ...layout.sectors.flatMap((other) => {
+            const meets =
+              other !== sector &&
+              boxesMeet(
+                at,
+                size,
+                other.labelAt,
+                clearBoxOf(other.label, layout.categoryLabelSize)
+              );
+            if (!meets) {
+              return [];
+            }
+            return [`${sector.category} on ${other.category}`];
+          }),
         ];
       })
     ).toStrictEqual([]);

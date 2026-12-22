@@ -581,6 +581,18 @@ interface Tree {
   readonly weightOf: (node: RoadmapNode) => number;
 }
 
+/** What `keyOf` reads off each `either` edge in `edges`, in their order. */
+export const readEitherEdges = <A>(
+  edges: readonly RoadmapEdge[],
+  keyOf: (edge: RoadmapEdge) => A
+): readonly A[] =>
+  edges.flatMap((edge) =>
+    Option.liftPredicate(edge, ({ kind }) => kind === "either").pipe(
+      Option.map(keyOf),
+      Option.toArray
+    )
+  );
+
 /**
  * The tree `nodes` and `edges` lay out. A comb's room is measured with the
  * comb hung up from the hub, where its branches spread across the ring.
@@ -595,9 +607,7 @@ const treeOf = (
   const nodesOf = (ids: readonly string[]): readonly RoadmapNode[] =>
     ids.flatMap((id) => Option.toArray(Option.fromNullishOr(byId.get(id))));
   const sharedListings = new Set(
-    edges
-      .filter((edge) => edge.kind === "either")
-      .map((edge) => `${edge.from}->${edge.to}`)
+    readEitherEdges(edges, (edge) => `${edge.from}->${edge.to}`)
   );
   /**
    * Whether `to` is laid out from `from`: in the same track, or on a comb
@@ -935,8 +945,12 @@ const reachOver = (
   Option.map(
     Array.head(
       placed
-        .filter(({ track }) => tracks.some((span) => span.track.id === track))
-        .map(({ x, y }) => Math.hypot(x, y))
+        .flatMap(({ track, x, y }) => {
+          if (!tracks.some((span) => span.track.id === track)) {
+            return [];
+          }
+          return [Math.hypot(x, y)];
+        })
         .toSorted((left, right) => right - left)
     ),
     (furthest) => furthest + SECTOR_RADII.beyondOutermost
@@ -1199,17 +1213,24 @@ const blockBoxesOf = (
   places: ReadonlyMap<string, PushedPlace>
 ): readonly BlockBox[] =>
   nodes.flatMap((node) =>
-    [...places]
-      .filter(([, place]) => place.id === node.id)
-      .map(([key, { at, block, hang, parentKeys, track }]): BlockBox => ({
-        block,
-        key,
-        node,
-        parentId: hang.pipe(Option.map((hung) => hung.parentId)),
-        parentKeys,
-        track,
-        ...at,
-      }))
+    [...places].flatMap(
+      ([key, { at, block, hang, id, parentKeys, track }]): BlockBox[] => {
+        if (id !== node.id) {
+          return [];
+        }
+        return [
+          {
+            block,
+            key,
+            node,
+            parentId: hang.pipe(Option.map((hung) => hung.parentId)),
+            parentKeys,
+            track,
+            ...at,
+          },
+        ];
+      }
+    )
   );
 
 /**

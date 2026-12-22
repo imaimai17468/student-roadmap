@@ -91,7 +91,12 @@ const focusedOnMeans = focusedOn(
 );
 
 const startKeys = (target: FocusTarget) =>
-  BOXES.filter(startsTarget(target, PLACES)).map(({ key }) => key);
+  BOXES.flatMap((start) => {
+    if (!startsTarget(target, PLACES)(start)) {
+      return [];
+    }
+    return [start.key];
+  });
 
 const labels = (target: FocusTarget, places: FocusPlaces = PLACES) => {
   const { above, current } = trailOf(target, places);

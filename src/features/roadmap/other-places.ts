@@ -61,18 +61,23 @@ export const boxNotesOf = (
 ): ReadonlyMap<string, readonly string[]> => {
   const shared = sharedIdsOf(boxes);
   return new Map(
-    boxes
-      .filter((box) => shared.has(box.node.id))
-      .map((box): readonly [string, readonly string[]] => [
-        box.key,
+    boxes.flatMap((box): (readonly [string, readonly string[]])[] => {
+      if (!shared.has(box.node.id)) {
+        return [];
+      }
+      return [
         [
-          ...Option.toArray(
-            parentNameOf(box, titles, edges).pipe(
-              Option.map((name) => `${name}${PAGE_COPY.underEnding}`)
-            )
-          ),
-          PAGE_COPY.elsewhereNote,
+          box.key,
+          [
+            ...Option.toArray(
+              parentNameOf(box, titles, edges).pipe(
+                Option.map((name) => `${name}${PAGE_COPY.underEnding}`)
+              )
+            ),
+            PAGE_COPY.elsewhereNote,
+          ],
         ],
-      ])
+      ];
+    })
   );
 };

@@ -29,9 +29,12 @@ const sourcesOf = (
   edges: readonly RoadmapEdge[],
   kind: RoadmapEdge["kind"]
 ): readonly string[] =>
-  edges
-    .filter((edge) => edge.to === id && edge.kind === kind)
-    .map((edge) => edge.from);
+  edges.flatMap((edge) => {
+    if (edge.to !== id || edge.kind !== kind) {
+      return [];
+    }
+    return [edge.from];
+  });
 
 /**
  * An item `either` edges lead to stays locked until any one of their steps
