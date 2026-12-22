@@ -30,7 +30,7 @@ interface NodeDetailProps {
 const NO_BREAK_SPACE = "\u00A0";
 
 const focusOnAttach = (element: HTMLElement | null) => {
-  element?.focus();
+  element?.focus({ preventScroll: true });
 };
 
 // A ref with one identity runs only when the heading is attached, where an

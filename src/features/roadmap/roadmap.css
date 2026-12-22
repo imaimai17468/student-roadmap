@@ -107,6 +107,48 @@ html:has([data-map-canvas]) {
 }
 
 /*
+ * A window too short for the column of controls, such as a phone held
+ * sideways, sets its groups side by side so the topmost stays on screen.
+ */
+@media (max-height: 26rem) {
+  [data-map-controls] {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+/*
+ * The search stands near the top rather than in the middle, so the field
+ * stays where it is while the results under it come and go, and the keyboard
+ * of a phone held upright leaves most of them in view.
+ */
+[data-node-search] {
+  width: min(100% - 1.5rem, 36rem);
+  max-width: none;
+  margin: 0.75rem auto auto;
+}
+
+[data-search-results]:not([data-outcome="idle"]) {
+  height: 42dvh;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 40rem) and (min-height: 40rem) {
+  [data-node-search] {
+    margin-top: 6rem;
+  }
+
+  [data-search-results]:not([data-outcome="idle"]) {
+    height: 24rem;
+  }
+}
+
+[data-node-search]::backdrop {
+  background: var(--map-dim);
+  touch-action: none;
+}
+
+/*
  * The lines between items are drawn in the strong colour, as if inked by hand:
  * a roughened stroke over a faint, wider halo of the same colour. The lines
  * touching the selected item stand out by width alone.
@@ -1881,7 +1923,7 @@ html:has([data-map-canvas]) {
  * where it stands, rising a little where motion is allowed.
  */
 [data-map-part="tour-dim"] {
-  fill: var(--tour-dim);
+  fill: var(--map-dim);
   transition: opacity 200ms var(--motion-ease-out);
 
   @starting-style {

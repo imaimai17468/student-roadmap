@@ -58,6 +58,8 @@ import { MERGED_ITEMS } from "./merged-items.content.ts";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import { NodeDetail } from "./node-detail.tsx";
+import { NodeSearchDialog } from "./node-search-dialog.tsx";
+import type { SearchStage } from "./node-search.ts";
 import { boxNotesOf, otherPlacesOf } from "./other-places.ts";
 import type { Panel } from "./panel.ts";
 import {
@@ -536,6 +538,7 @@ const usePageKeys = (
     readonly close: () => void;
     readonly fit: () => void;
     readonly leaveLesson: () => void;
+    readonly search: () => void;
     readonly stepLesson: (step: LineStep) => void;
   }
 ) => {
@@ -563,6 +566,8 @@ const usePageKeys = (
       actions.stepLesson(shortcut.step);
     } else if (shortcut.kind === "fit") {
       actions.fit();
+    } else if (shortcut.kind === "search") {
+      actions.search();
     } else {
       actions.changeView((current) =>
         applyKeyCommand(current, shortcut.command, VIEW_CENTER)
@@ -597,6 +602,7 @@ export const RoadmapPage = () => {
   const [panel, setPanel] = useState<Panel>(INITIAL_PANEL);
   const { blockers: openedBlockers, lessonStage } = panel;
   const selectedId = selectedIdOf(panel);
+  const [searchStage, setSearchStage] = useState<SearchStage>("closed");
   const startButtonRef = useRef<HTMLButtonElement | null>(null);
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -656,7 +662,7 @@ export const RoadmapPage = () => {
     moveView(towardsBox, clientToViewBox(anchor, LAYOUT.bounds, rect), motion);
   };
 
-  const select = (key: string) => {
+  const pickBox = (key: string, focusesHeading: boolean) => {
     const box = BOX_BY_KEY.get(key);
     if (box === undefined) {
       return;
@@ -669,12 +675,16 @@ export const RoadmapPage = () => {
       pickedPanel(current, {
         blockers: blockersOf(id, progress),
         boxKey: key,
-        focusesHeading: lastInput.current === "keyboard",
+        focusesHeading,
         motion,
         nodeId: id,
       })
     );
     bringIntoView(key, motion);
+  };
+
+  const select = (key: string) => {
+    pickBox(key, lastInput.current === "keyboard");
   };
 
   const close = () => {
@@ -716,16 +726,38 @@ export const RoadmapPage = () => {
     focusBox(key);
   };
 
+  // Opens every branch above the box keyed `key`, so the map draws it.
+  const showBranchesAbove = (key: string) => {
+    showBranches(
+      revealedBranches(branchStore.getSnapshot(), [key], BOX_BY_KEY)
+    );
+  };
+
   // Moves the view to the open item's box under another parent, showing the
   // branches above the box first.
   const showOtherPlace = (key: string) => {
     setPanel((current) =>
       placeShownPanel(current, key, lastInput.current === "keyboard")
     );
-    showBranches(
-      revealedBranches(branchStore.getSnapshot(), [key], BOX_BY_KEY)
-    );
+    showBranchesAbove(key);
     bringIntoView(key, currentMotion());
+  };
+
+  const openSearch = () => {
+    setSearchStage("open");
+  };
+
+  const closeSearch = () => {
+    setSearchStage("closed");
+  };
+
+  // Opens the box picked in the search, showing the branches above it. The
+  // search goes with the field that had focus, so focus moves to the item's
+  // heading however the result was picked.
+  const showFound = (key: string) => {
+    closeSearch();
+    pickBox(key, true);
+    showBranchesAbove(key);
   };
 
   const setLessonStage = (stage: LessonStage) => {
@@ -970,11 +1002,12 @@ export const RoadmapPage = () => {
     next: nextButtonRef,
     previous: previousButtonRef,
   } satisfies Record<LineStep, RefObject<HTMLButtonElement | null>>;
-  usePageKeys(recordInput, surfaceOf(shownTour, lessonStage), {
+  usePageKeys(recordInput, surfaceOf(shownTour, lessonStage, searchStage), {
     changeView,
     close,
     fit,
     leaveLesson,
+    search: openSearch,
     stepLesson: (step) => {
       const button = lessonStepButtons[step].current;
       if (button?.dataset.lessonNext !== "close") {
@@ -1062,6 +1095,7 @@ export const RoadmapPage = () => {
             );
           }}
           onReplayTour={replayTour}
+          onSearch={openSearch}
         />
         <p className="sr-only">{PAGE_COPY.keyboardHint}</p>
       </div>
@@ -1123,6 +1157,18 @@ export const RoadmapPage = () => {
           startPlace={readingPlaceStore.placeOf(shownNode.id)}
           textEffect={textEffectStore}
           title={shownNode.title}
+        />
+      )}
+
+      {searchStage === "open" && (
+        <NodeSearchDialog
+          boxesById={BOX_KEYS_BY_ID}
+          locked={locked}
+          nodes={NODES}
+          onClose={closeSearch}
+          onPick={showFound}
+          places={BREADCRUMB_PLACES}
+          progress={progress}
         />
       )}
 

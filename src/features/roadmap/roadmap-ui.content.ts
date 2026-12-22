@@ -52,7 +52,7 @@ export const PAGE_COPY = {
   alsoUnderEnding: "にもあります",
   elsewhereNote: "ほかの場所にもあります",
   keyboardHint:
-    "Tab で項目を移動し Enter で開く。矢印キーで移動、+ と - で拡大縮小、0 で全体表示（フォーカス中はその範囲の全体）。",
+    "Tab で項目を移動し Enter で開く。矢印キーで移動、+ と - で拡大縮小、0 で全体表示、/ でノードを探す。",
   linksHeading: "参考資料",
   opensInNewTab: "（新しいタブで開きます）",
   title: "いまいまいのエンジニアになるまで",

@@ -288,10 +288,14 @@ export default defineConfig({
       },
     },
     {
-      files: ["config/vitest/setup.ts", "src/shared/testing/render.tsx"],
+      files: [
+        "config/vitest/setup.ts",
+        "src/shared/testing/render.tsx",
+        "src/shared/testing/stand-in-for-dialog.ts",
+      ],
       rules: {
         // vitest.config.mts sets no `globals`, so the import is what defines
-        // `vi` and `onTestFinished` in these two.
+        // `vi` and `onTestFinished` in these files.
         "vitest/no-importing-vitest-globals": "off",
         "vitest/require-top-level-describe": "off",
       },
@@ -301,6 +305,22 @@ export default defineConfig({
       // actions from `index.server.ts`.
       files: ["src/pages/**/index.tsx", "src/pages/**/index.server.ts"],
       rules: { "rules/no-index-filename": "off" },
+    },
+    {
+      // The search is an ARIA combobox. An `<option>` in a `<datalist>` or a
+      // `<select>` holds plain text alone, where a result here shows its
+      // place and state too, so no native tag stands in for these roles.
+      files: [
+        "src/features/roadmap/node-search-dialog.tsx",
+        "src/features/roadmap/search-result-option.tsx",
+      ],
+      rules: { "jsx-a11y/prefer-tag-over-role": "off" },
+    },
+    {
+      // Focus stays in the search field while its results are read, so the
+      // field's key handler picks a result for the keyboard.
+      files: ["src/features/roadmap/search-result-option.tsx"],
+      rules: { "jsx-a11y/click-events-have-key-events": "off" },
     },
     {
       files: ["**/*.d.ts"],
