@@ -20,39 +20,59 @@ const issueMessages = (input: {
   readonly avatar?: File | string;
   readonly name: string;
 }) =>
-  validateStandard(ProfileFormSchema, input).then((result) =>
-    pipe(
-      result.issues ?? [],
-      Array.map(({ message }) => message)
+  validateStandard(ProfileFormSchema, input).pipe(
+    Effect.map((result) =>
+      pipe(
+        result.issues ?? [],
+        Array.map(({ message }) => message)
+      )
     )
   );
 
 describe("the profile form", () => {
-  it("should return the name alone when no avatar was picked", () =>
-    expect(
-      validateStandard(ProfileFormSchema, { name: "Updated User" })
-    ).resolves.toStrictEqual({ value: { name: "Updated User" } }));
+  it.effect("should return the name alone when no avatar was picked", () =>
+    Effect.gen(function* () {
+      const result = yield* validateStandard(ProfileFormSchema, {
+        name: "Updated User",
+      });
 
-  it("should return the file beside the name when the avatar size is acceptable", () => {
-    const avatar = pngFile(1);
+      expect(result).toStrictEqual({ value: { name: "Updated User" } });
+    })
+  );
 
-    return expect(
-      validateStandard(ProfileFormSchema, { avatar, name: "Updated User" })
-    ).resolves.toStrictEqual({ value: { avatar, name: "Updated User" } });
-  });
+  it.effect(
+    "should return the file beside the name when the avatar size is acceptable",
+    () =>
+      Effect.gen(function* () {
+        const avatar = pngFile(1);
 
-  it.each([
+        const result = yield* validateStandard(ProfileFormSchema, {
+          avatar,
+          name: "Updated User",
+        });
+
+        expect(result).toStrictEqual({
+          value: { avatar, name: "Updated User" },
+        });
+      })
+  );
+
+  it.effect.each<readonly [string, string, string]>([
     ["empty", "", "Name is required"],
     [
       "over 50 characters",
       String.repeat(51)("a"),
       "Name must be 50 characters or less",
     ],
-  ])("should reject when the name is %s", (_label, name, message) =>
-    expect(issueMessages({ name })).resolves.toStrictEqual([message])
+  ])("should reject when the name is %s", ([_label, name, message]) =>
+    Effect.gen(function* () {
+      const messages = yield* issueMessages({ name });
+
+      expect(messages).toStrictEqual([message]);
+    })
   );
 
-  it.each([
+  it.effect.each<readonly [string, File | string, string]>([
     ["not a File", "a.png", "No file selected"],
     ["empty", pngFile(0), "No file selected"],
     [
@@ -60,10 +80,12 @@ describe("the profile form", () => {
       pngFile(MAX_AVATAR_BYTES + 1),
       `Avatar must be ${MAX_AVATAR_MEGABYTES}MB or smaller`,
     ],
-  ])("should reject when the avatar is %s", (_label, avatar, message) =>
-    expect(
-      issueMessages({ avatar, name: "Updated User" })
-    ).resolves.toStrictEqual([message])
+  ])("should reject when the avatar is %s", ([_label, avatar, message]) =>
+    Effect.gen(function* () {
+      const messages = yield* issueMessages({ avatar, name: "Updated User" });
+
+      expect(messages).toStrictEqual([message]);
+    })
   );
 });
 
