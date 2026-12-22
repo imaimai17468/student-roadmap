@@ -190,10 +190,22 @@ html:has([data-map-canvas]) {
   background-color: var(--accent);
 }
 
+[data-start-read-later] {
+  --pressed-fill: color-mix(in oklab, var(--secondary), var(--foreground) 6%);
+}
+
+[data-start-read-later]:active {
+  background-color: var(--pressed-fill);
+}
+
 @media (hover: hover) and (pointer: fine) {
   [data-start-choice]:hover,
   [data-goal-item]:hover {
     background-color: var(--accent);
+  }
+
+  [data-start-read-later]:hover {
+    background-color: var(--pressed-fill);
   }
 }
 

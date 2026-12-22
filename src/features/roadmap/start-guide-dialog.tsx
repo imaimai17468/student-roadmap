@@ -11,6 +11,7 @@ import { ReadLaterToggle } from "./read-later-toggle.tsx";
 import { READ_LATER_COPY } from "./read-later.content.ts";
 import type { ReadLater } from "./read-later.ts";
 import { EMPTY_READ_LATER, listedReadLater } from "./read-later.ts";
+import { SavedLessonsButton } from "./saved-lessons-button.tsx";
 import type { ResultSources } from "./search-result.ts";
 import { itemResultsOf } from "./search-result.ts";
 import { SideTripStory } from "./side-trip-story.tsx";
@@ -20,7 +21,6 @@ import { START_GUIDE_COPY } from "./start-guide.content.ts";
 import type {
   Goal,
   OpenStartGuide,
-  StartEntry,
   StartGuideView,
   StartSources,
 } from "./start-guide.ts";
@@ -50,22 +50,23 @@ const HEADING_ID = "start-guide-heading";
 
 const HEADING = `#${HEADING_ID}`;
 
-const SIDE_TRIP_BUTTON = "[data-start-side-trip]";
-
-const READ_LATER_BUTTON = "[data-start-read-later]";
+const SIDE_TRIP_ID = "side-trip";
 
 const choiceButton = (id: string) => `[data-start-choice="${id}"]`;
 
-const showModal = showModalFocusing("[data-start-choice]");
+/** The lessons to read later where some are saved, and the first choice where none is. */
+const FIRST_WAY_IN = "[data-start-read-later], [data-start-choice]";
+
+const showModal = showModalFocusing(FIRST_WAY_IN);
 
 /**
  * The way into the map for a reader who does not know where to start: asks
  * what they want, then lists the items that lead there, which the map can
  * highlight together. A reader who would rather not pick takes a side trip to
  * a lesson drawn for them, and one who saved lessons to read later finds them
- * here. Choosing changes no progress. Escape and the button at the top right
- * put it away, and so does a press outside it where the browser reads
- * `closedby`.
+ * above the choices. Choosing changes no progress. Escape and the button at
+ * the top right put it away, and so does a press outside it where the browser
+ * reads `closedby`.
  */
 export const StartGuideDialog = ({
   guide,
@@ -122,12 +123,9 @@ export const StartGuideDialog = ({
     />
   );
 
-  const cardsView = (
-    entries: readonly StartEntry[],
-    listed = EMPTY_READ_LATER
-  ) => (
+  const readLaterView = (listed: ReadLater) => (
     <ul className="grid gap-3 sm:grid-cols-2" data-start-cards="">
-      {entries.map((entry) => (
+      {itemCardsOf(listed, sources).map((entry) => (
         <StartCard
           entry={entry}
           key={entry.id}
@@ -146,36 +144,33 @@ export const StartGuideDialog = ({
 
   const choosingView = () => (
     <>
-      <StartOptionList
-        onPick={(choice) => {
-          show(viewOfChoice(choice), HEADING);
+      <SavedLessonsButton
+        count={readLater.length}
+        onOpen={() => {
+          show({ held: readLater, kind: "read-later" }, HEADING);
         }}
-        options={START_CHOICES}
       />
-      <ul className="-mx-4 -my-2 flex flex-wrap">
-        <li>
-          <Button
-            data-start-side-trip=""
-            onClick={() => {
+      <StartOptionList
+        onPick={({ open }) => {
+          open();
+        }}
+        options={[
+          ...START_CHOICES.map((choice) => ({
+            id: choice.id,
+            label: choice.label,
+            open: () => {
+              show(viewOfChoice(choice), HEADING);
+            },
+          })),
+          {
+            id: SIDE_TRIP_ID,
+            label: SIDE_TRIP_COPY.label,
+            open: () => {
               move(onSideTrip, HEADING);
-            }}
-            variant="quiet"
-          >
-            {SIDE_TRIP_COPY.label}
-          </Button>
-        </li>
-        <li>
-          <Button
-            data-start-read-later=""
-            onClick={() => {
-              show({ held: readLater, kind: "read-later" }, HEADING);
-            }}
-            variant="quiet"
-          >
-            {READ_LATER_COPY.label}
-          </Button>
-        </li>
-      </ul>
+            },
+          },
+        ]}
+      />
     </>
   );
 
@@ -213,17 +208,6 @@ export const StartGuideDialog = ({
       })).filter(({ items }) => items.length > 0)}
     />
   );
-
-  const readLaterView = (listed: ReadLater) => {
-    if (listed.length === 0) {
-      return (
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {READ_LATER_COPY.empty}
-        </p>
-      );
-    }
-    return cardsView(itemCardsOf(listed, sources), listed);
-  };
 
   // Goes back to `view`, with focus on the control that led on from it.
   const backButton = (label: string, view: StartGuideView, focus: string) => (
@@ -278,7 +262,7 @@ export const StartGuideDialog = ({
       back: backButton(
         START_GUIDE_COPY.chooseAgain,
         { kind: "choosing" },
-        READ_LATER_BUTTON
+        FIRST_WAY_IN
       ),
       content: readLaterView(listedReadLater(readLater, held)),
       title: READ_LATER_COPY.label,
@@ -287,7 +271,7 @@ export const StartGuideDialog = ({
       back: backButton(
         START_GUIDE_COPY.chooseAgain,
         { kind: "choosing" },
-        SIDE_TRIP_BUTTON
+        choiceButton(SIDE_TRIP_ID)
       ),
       content: sideTripView(id),
       title: SIDE_TRIP_COPY.heading,
