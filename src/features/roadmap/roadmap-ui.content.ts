@@ -67,14 +67,13 @@ export const BRANCH_COPY = {
   unit: "項目",
 };
 
-/** The words of narrowing the map to one part of it and leaving that part. */
-export const FOCUS_COPY = {
-  fitScope: "範囲全体を表示",
-  fitWhole: "全体を表示",
-  focus: "この領域にフォーカス",
-  trail: "表示している範囲",
+/** The name of the buttons that fit the whole map on screen. */
+export const FIT_COPY = { label: "全体を表示" };
+
+/** The words of the breadcrumb from the whole map down to the open item. */
+export const BREADCRUMB_COPY = {
+  trail: "開いている項目の位置",
   whole: "全体",
-  wholeBack: "全体に戻る",
 };
 
 /** The words of the contrast material: its colour inputs, its samples and the criteria it checks. */

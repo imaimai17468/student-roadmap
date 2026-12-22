@@ -18,13 +18,13 @@ export interface BranchView {
   readonly overrides: ReadonlyMap<string, BranchState>;
 }
 
-/** The map as a first visit and 「表示をリセット」 show it. */
+/** The map as a first visit shows it. */
 export const OPEN_BRANCHES: BranchView = {
   base: "open",
   overrides: new Map(),
 };
 
-/** The map as 「すべて折り畳む」 leaves it on the whole map. */
+/** The map as 「すべて折り畳む」 leaves it. */
 export const COLLAPSED_BRANCHES: BranchView = {
   base: "collapsed",
   overrides: new Map(),

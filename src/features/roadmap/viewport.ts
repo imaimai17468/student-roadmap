@@ -39,7 +39,7 @@ export interface Rect extends Size {
 export const FIT_VIEW: View = { scale: 1, x: 0, y: 0 };
 
 /** `scale` held between the least and the most the map zooms to. */
-export const clampScale = (scale: number): number =>
+const clampScale = (scale: number): number =>
   Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
 
 /** Zooms by `factor` while keeping `anchor`, in viewBox units, in place. */
@@ -195,7 +195,7 @@ export const initialView = (
   );
 };
 
-/** The view the map opens with and 「表示をリセット」 returns to, zoomed in on the hub where it zooms. */
+/** The view the map opens with, zoomed in on the hub where it zooms. */
 export const openingView = (viewBox: Bounds, rect: Size): View =>
   initialView(viewBox, rect, { x: 0, y: 0 });
 
@@ -299,7 +299,7 @@ export const focusView = (
  * The scale that fits the graph box `box` into `room`, in CSS pixels, where a
  * graph unit takes `ratio` CSS pixels at scale 1.
  */
-export const fittingScale = (box: Bounds, room: Size, ratio: number): number =>
+const fittingScale = (box: Bounds, room: Size, ratio: number): number =>
   Math.min(
     room.width / (box.width * ratio),
     room.height / (box.height * ratio)
