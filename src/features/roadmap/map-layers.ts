@@ -67,7 +67,7 @@ export const mapLayersOf = (
 /**
  * `layers` with what `shown` draws: each layer of boxes keeps those of its
  * boxes `shown` holds, so a box stays in the layer it takes on the whole map
- * however branches open or close, and the lines are those of `shown`.
+ * however much the zoom leaves out, and the lines are those of `shown`.
  */
 export const shownLayersOf = (
   layers: readonly MapLayer[],

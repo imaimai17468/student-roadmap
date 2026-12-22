@@ -106,24 +106,6 @@ export const clientToViewBox = (
   };
 };
 
-/**
- * The client point the graph point `point` is drawn at under `view`, for an
- * SVG whose viewBox is `viewBox` fitted into `rect` with `meet`.
- */
-export const graphToClient = (
-  view: View,
-  point: Point,
-  viewBox: Bounds,
-  rect: Rect
-): Point => {
-  const corner = clientToViewBox({ x: 0, y: 0 }, viewBox, rect);
-  const ratio = pixelsPerUnit(viewBox, rect);
-  return {
-    x: (point.x * view.scale + view.x - corner.x) * ratio,
-    y: (point.y * view.scale + view.y - corner.y) * ratio,
-  };
-};
-
 /** The graph point drawn at the viewBox point `point` under `view`. */
 export const viewBoxToGraph = (view: View, point: Point): Point => ({
   x: (point.x - view.x) / view.scale,

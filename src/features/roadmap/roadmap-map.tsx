@@ -6,17 +6,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import type { BranchMotionStore } from "./branch-motion-store.ts";
-import { drawnMapOf, leavingOf, motionAmong } from "./branch-motion.ts";
-import type { ShownBranchToggle } from "./branch-toggle-shape.ts";
-import {
-  branchToggleGrowthOn,
-  branchToggleTopOf,
-} from "./branch-toggle-shape.ts";
-import { BranchToggle } from "./branch-toggle.tsx";
-import { BROWSER_FRAMES, BROWSER_TIMER } from "./browser-scheduler.ts";
 import { categoryLabelSizeOn } from "./category-label.ts";
-import { boxPlaceOf } from "./detail-meta.ts";
 import { drawingsFor, drawnLayersOf, planeDrawingsOf } from "./drawn-view.ts";
 import type { Gesture } from "./gesture.ts";
 import {
@@ -44,7 +34,6 @@ import {
   MAP_OVERSCAN,
   VIEW_SETTLE_MS,
 } from "./map.tuning.ts";
-import type { Motion } from "./motion.ts";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import type { ShownMap } from "./shown-map.ts";
 import { createViewBatch } from "./view-batch.ts";
@@ -62,36 +51,21 @@ import {
 } from "./viewport.ts";
 import "./roadmap.css";
 
-interface RoadmapMapProps extends Omit<MapNodesProps, "branchMotion"> {
-  /**
-   * The motions of branches the reader opens and closes, which this map
-   * follows on its own, so a step of one draws the map alone again.
-   */
-  readonly branchMotions: Pick<BranchMotionStore, "getSnapshot" | "subscribe">;
-  /** The toggle of the open item's branch, drawn over everything else on the map. */
-  readonly branchToggle: ShownBranchToggle;
-  /** How the toggle of the open item's branch comes in. */
-  readonly branchToggleMotion: Motion;
+interface RoadmapMapProps extends MapNodesProps {
   readonly layout: GraphLayout;
   readonly onViewChange: (update: ViewUpdate) => void;
-  /** Called with the data attributes of an element on the map that takes keyboard focus. */
-  readonly onFocusBox: (dataset: DOMStringMap) => void;
-  /** Called with the key of the box whose branch the reader shows or hides. */
-  readonly onToggleBranch: (key: string) => void;
+  /** Called with the key of a box that takes keyboard focus. */
+  readonly onFocusBox: (key: string) => void;
   /**
    * Called with the view and the map's size on screen once the view comes to
    * rest, when the map is first measured, and when its size changes.
    */
   readonly onViewSettle: (view: View, screen: Size) => void;
-  /**
-   * Draws what goes over the items, inside the map's pan and zoom, under the
-   * toggle of the open item's branch, given how many times that toggle is
-   * grown at the zoom on screen.
-   */
-  readonly renderOverlay: (toggleGrowth: number) => ReactNode;
+  /** Drawn over the items, inside the map's pan and zoom. */
+  readonly overlay: ReactNode;
   /** The map's frame on screen, which a pan or a zoom in progress leaves in place. */
   readonly mapRef: RefObject<HTMLDivElement | null>;
-  /** The boxes and lines of `layout` drawn, with the branches below the boxes. */
+  /** The boxes and lines of `layout` drawn. */
   readonly shown: ShownMap;
   /**
    * The view, which this map follows by moving and scaling its layers. It
@@ -124,19 +98,14 @@ const holdPageStill = (event: TouchEvent) => {
  */
 export const RoadmapMap = ({
   boxNotes,
-  branchMotions,
-  branchOpening,
-  branchToggle,
-  branchToggleMotion,
   celebration,
   layout,
   locked,
   onSelect,
-  onToggleBranch,
   onFocusBox,
   onViewChange,
   onViewSettle,
-  renderOverlay,
+  overlay,
   progress,
   selectedId,
   selectedKey,
@@ -151,11 +120,6 @@ export const RoadmapMap = ({
     viewStore.getSnapshot,
     viewStore.getSnapshot
   );
-  const branchMotion = useSyncExternalStore(
-    branchMotions.subscribe,
-    branchMotions.getSnapshot,
-    branchMotions.getSnapshot
-  );
   const gesture = useRef<Gesture>(IDLE_GESTURE);
   const [screen, setScreen] = useState<MeasuredScreen>(UNMEASURED_SCREEN);
   const { bounds } = layout;
@@ -164,17 +128,9 @@ export const RoadmapMap = ({
     () => mapLayersOf(layout, MAP_LAYER_COUNTS),
     [layout]
   );
-  // What a closing branch hides stays drawn until it has shrunk away. The
-  // drawing changes only when what leaves does, so the layers, and the layers
-  // of boxes a motion leaves alone, are not drawn again on its steps.
-  const leaving = leavingOf(branchMotion);
-  const drawnMap = useMemo(
-    () => drawnMapOf(layout, shownMap, leaving),
-    [layout, leaving, shownMap]
-  );
   const layers = useMemo(
-    () => shownLayersOf(wholeLayers, drawnMap),
-    [wholeLayers, drawnMap]
+    () => shownLayersOf(wholeLayers, shownMap),
+    [wholeLayers, shownMap]
   );
   const [drawnLayers, setDrawnLayers] = useState(() =>
     drawnLayersOf(layers.map(viewStore.getSnapshot))
@@ -189,27 +145,14 @@ export const RoadmapMap = ({
   const layerCount = layers.length;
   const drawnBounds = grownAround(bounds, MAP_OVERSCAN);
 
-  // A press that dragged the map and ends over a box neither opens the box
-  // nor toggles its branch.
-  const unlessDragged = useCallback(
-    (action: "select" | "toggle", key: string) => {
-      if (!isDragging(gesture.current)) {
-        ({ select: onSelect, toggle: onToggleBranch })[action](key);
-      }
-    },
-    [onSelect, onToggleBranch]
-  );
+  // A press that dragged the map and ends over a box does not open the box.
   const selectUnlessDragged = useCallback(
     (key: string) => {
-      unlessDragged("select", key);
+      if (!isDragging(gesture.current)) {
+        onSelect(key);
+      }
     },
-    [unlessDragged]
-  );
-  const toggleUnlessDragged = useCallback(
-    (key: string) => {
-      unlessDragged("toggle", key);
-    },
-    [unlessDragged]
+    [onSelect]
   );
 
   // The frame stays in place while the box inside it moves and scales, so
@@ -229,7 +172,12 @@ export const RoadmapMap = ({
       onViewSettle(opened, opening);
       setDrawnLayers((drawn) => drawnLayersOf(drawn.views.map(() => opened)));
       setScreen(measuredScreenOf(opening));
-      const frames = BROWSER_FRAMES;
+      const frames = {
+        cancel: (frameId: number) => {
+          cancelAnimationFrame(frameId);
+        },
+        request: (callback: () => void) => requestAnimationFrame(callback),
+      };
       const catchUp = createLayerCatchUp(
         Array.from({ length: layerCount }, (_, layer) => layer),
         frames,
@@ -247,7 +195,12 @@ export const RoadmapMap = ({
           onViewSettle(settled, sizeOnScreen());
           catchUp.start(settled);
         },
-        BROWSER_TIMER,
+        {
+          clear: (timerId) => {
+            window.clearTimeout(timerId);
+          },
+          start: (callback, delayMs) => window.setTimeout(callback, delayMs),
+        },
         VIEW_SETTLE_MS,
         () => isPressed(gesture.current)
       );
@@ -285,8 +238,12 @@ export const RoadmapMap = ({
         gesture.current = IDLE_GESTURE;
       };
       const handleFocusIn = (event: FocusEvent) => {
-        if (event.target instanceof SVGElement) {
-          onFocusBox(event.target.dataset);
+        if (!(event.target instanceof SVGElement)) {
+          return;
+        }
+        const { boxKey } = event.target.dataset;
+        if (boxKey !== undefined) {
+          onFocusBox(boxKey);
         }
       };
       const screenObserver = new ResizeObserver(() => {
@@ -379,7 +336,6 @@ export const RoadmapMap = ({
                       viewBox={drawnBounds}
                     >
                       <MapEdgeLayer
-                        branchMotion={branchMotion}
                         celebration={celebration}
                         edges={layer.edges}
                         layerView={layerView}
@@ -402,8 +358,6 @@ export const RoadmapMap = ({
                     >
                       <MapNodes
                         boxNotes={boxNotes}
-                        branchMotion={motionAmong(branchMotion, layer.nodes)}
-                        branchOpening={branchOpening}
                         categories={categories}
                         celebration={celebration}
                         locked={locked}
@@ -419,11 +373,6 @@ export const RoadmapMap = ({
                   );
                 }
                 case "overlay": {
-                  const branchToggleGrowth = branchToggleGrowthOn(
-                    screen,
-                    layerView,
-                    bounds
-                  );
                   return (
                     <MapLayerBox
                       box={box}
@@ -432,30 +381,7 @@ export const RoadmapMap = ({
                       layerView={layerView}
                       viewBox={drawnBounds}
                     >
-                      {renderOverlay(branchToggleGrowth)}
-                      {branchToggle.kind === "shown" && (
-                        <BranchToggle
-                          at={branchToggleTopOf(
-                            branchToggle.box,
-                            branchToggleGrowth
-                          )}
-                          boxKey={branchToggle.box.key}
-                          category={
-                            boxPlaceOf(
-                              branchToggle.box.track,
-                              branchToggle.box.node,
-                              tracks,
-                              categories
-                            ).category
-                          }
-                          growth={branchToggleGrowth}
-                          key={branchToggle.box.key}
-                          mark={branchToggle.mark}
-                          motion={branchToggleMotion}
-                          onToggle={toggleUnlessDragged}
-                          title={branchToggle.box.node.title}
-                        />
-                      )}
+                      {overlay}
                     </MapLayerBox>
                   );
                 }

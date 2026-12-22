@@ -2,8 +2,8 @@ import type { Array } from "effect";
 import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { PlacedNode, RoadmapNode } from "./graph.ts";
-import { BRANCH_TOGGLE, NODE_SIZE, TOUR_GEOMETRY } from "./map.tuning.ts";
-import type { ToggleShown, Tour, TourStep } from "./tour.ts";
+import { NODE_SIZE, TOUR_GEOMETRY } from "./map.tuning.ts";
+import type { Tour, TourStep } from "./tour.ts";
 import {
   cardPlacement,
   CLOSED_TOUR,
@@ -12,16 +12,13 @@ import {
   shownTourOf,
   startedTour,
   surfaceOf,
-  toggleShownOf,
   tourBoxOf,
   tourFrame,
-  tourLitOf,
   tourTargetsOf,
 } from "./tour.ts";
 
-const first: TourStep = { lit: "boxes", targets: ["a"], text: "一つ目" };
+const first: TourStep = { targets: ["a"], text: "一つ目" };
 const second: TourStep = {
-  lit: "boxes",
   targets: ["b", "c"],
   text: "二つ目",
 };
@@ -133,9 +130,7 @@ describe(tourBoxOf, () => {
   ];
 
   it("should cover the named items' boxes with room around them when a step names several", () => {
-    expect(
-      tourBoxOf(nodes, { lit: "boxes", targets: ["a", "b"] }, 1)
-    ).toStrictEqual({
+    expect(tourBoxOf(nodes, ["a", "b"])).toStrictEqual({
       height: 250 + halfHeight * 2,
       width: 140 + halfWidth * 2,
       x: -40 - halfWidth,
@@ -144,26 +139,8 @@ describe(tourBoxOf, () => {
   });
 
   it("should cover one item's box with room around it when the step names one", () => {
-    expect(tourBoxOf(nodes, { lit: "boxes", targets: ["a"] }, 1)).toStrictEqual(
-      {
-        height: halfHeight * 2,
-        width: halfWidth * 2,
-        x: 100 - halfWidth,
-        y: 50 - halfHeight,
-      }
-    );
-  });
-
-  it("should cover the first box of the item and the toggle hanging below it at the size it is drawn when the step lights the toggle", () => {
-    const twice = [
-      placed("a", 100, 50),
-      { ...placed("a", 100, 400), key: "a@b" },
-    ];
-
-    expect(
-      tourBoxOf(twice, { lit: "branch-toggle", targets: ["a"] }, 2)
-    ).toStrictEqual({
-      height: halfHeight * 2 + (BRANCH_TOGGLE.gap + BRANCH_TOGGLE.height) * 2,
+    expect(tourBoxOf(nodes, ["a"])).toStrictEqual({
+      height: halfHeight * 2,
       width: halfWidth * 2,
       x: 100 - halfWidth,
       y: 50 - halfHeight,
@@ -171,9 +148,7 @@ describe(tourBoxOf, () => {
   });
 
   it("should fall back to an item's box on the hub when no named item is on the map", () => {
-    expect(
-      tourBoxOf(nodes, { lit: "boxes", targets: ["gone"] }, 1)
-    ).toStrictEqual({
+    expect(tourBoxOf(nodes, ["gone"])).toStrictEqual({
       height: halfHeight * 2,
       width: halfWidth * 2,
       x: -halfWidth,
@@ -282,54 +257,5 @@ describe(cardPlacement, () => {
       x: screen.width - screenMargin - card.width,
       y: 300 + cardGap,
     });
-  });
-});
-
-describe(toggleShownOf, () => {
-  const nodes = [
-    placed("z", 0, -200),
-    placed("a", 0, 0),
-    { ...placed("a", 0, 200), key: "a@b" },
-  ];
-  const selected: ToggleShown = { key: "picked", motion: "move" };
-  const toggleStep: TourStep = {
-    lit: "branch-toggle",
-    targets: ["a"],
-    text: "開閉",
-  };
-  const onToggleStep: Tour = { index: 0, kind: "open", step: toggleStep };
-
-  it("should draw the toggle at once below the first box of the step's item, past other items' boxes, when the step lights the toggle", () => {
-    expect(toggleShownOf(onToggleStep, nodes, selected)).toStrictEqual({
-      key: "a",
-      motion: "instant",
-    });
-  });
-
-  it.each([
-    ["the tour is closed", CLOSED_TOUR, nodes],
-    ["the step lights boxes alone", startedTour(steps), nodes],
-    ["the step's item is not on the map", onToggleStep, []],
-  ] satisfies [string, Tour, PlacedNode[]][])(
-    "should draw the open item's toggle as it comes when %s",
-    (_, tour, shownNodes) => {
-      expect(toggleShownOf(tour, shownNodes, selected)).toBe(selected);
-    }
-  );
-});
-
-describe(tourLitOf, () => {
-  it("should light what the step lights when the tour is open", () => {
-    expect(
-      tourLitOf({
-        index: 0,
-        kind: "open",
-        step: { lit: "branch-toggle", targets: ["a"], text: "開閉" },
-      })
-    ).toBe("branch-toggle");
-  });
-
-  it("should light the boxes alone when the tour is closed", () => {
-    expect(tourLitOf(CLOSED_TOUR)).toBe("boxes");
   });
 });

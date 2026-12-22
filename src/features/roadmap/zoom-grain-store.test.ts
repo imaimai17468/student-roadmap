@@ -11,18 +11,18 @@ describe(createZoomGrainStore, () => {
   it("should hold no box at the grain it is given when nothing has moved it", () => {
     expect(createZoomGrainStore("detail").getSnapshot()).toStrictEqual({
       grain: "detail",
-      heldKeys: [],
+      heldKey: "",
     });
   });
 
-  it("should move to the new grain with the boxes held last and tell each subscriber once when the label crosses into another grain", () => {
+  it("should move to the new grain with the box held last and tell each subscriber once when the label crosses into another grain", () => {
     const store = createZoomGrainStore("detail");
-    store.hold(["tm-frontend"]);
+    store.hold("tm-frontend");
     const listener = watched(store);
     store.follow(0.5);
 
     expect([store.getSnapshot(), listener.mock.calls.length]).toStrictEqual([
-      { grain: "overview", heldKeys: ["tm-frontend"] },
+      { grain: "overview", heldKey: "tm-frontend" },
       1,
     ]);
   });
@@ -33,7 +33,7 @@ describe(createZoomGrainStore, () => {
 
     expect(store.getSnapshot()).toStrictEqual({
       grain: "overview",
-      heldKeys: [],
+      heldKey: "",
     });
   });
 
@@ -49,26 +49,26 @@ describe(createZoomGrainStore, () => {
     ]).toStrictEqual([true, 0]);
   });
 
-  it("should show the boxes held and tell each subscriber once when they change at a grain that hides boxes", () => {
+  it("should show the box held and tell each subscriber once when it changes at a grain that hides boxes", () => {
     const store = createZoomGrainStore("overview");
     const listener = watched(store);
-    store.hold(["a"]);
-    store.hold(["a"]);
+    store.hold("a");
+    store.hold("a");
 
     expect([store.getSnapshot(), listener.mock.calls.length]).toStrictEqual([
-      { grain: "overview", heldKeys: ["a"] },
+      { grain: "overview", heldKey: "a" },
       1,
     ]);
   });
 
-  it("should tell no one when the boxes held change at a grain that hides none", () => {
+  it("should tell no one when the box held changes at a grain that hides none", () => {
     const store = createZoomGrainStore("detail");
     const listener = watched(store);
-    store.hold(["a"]);
+    store.hold("a");
 
     expect([
-      store.getSnapshot().heldKeys,
+      store.getSnapshot().heldKey,
       listener.mock.calls.length,
-    ]).toStrictEqual([[], 0]);
+    ]).toStrictEqual(["", 0]);
   });
 });
