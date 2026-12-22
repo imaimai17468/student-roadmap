@@ -1,16 +1,20 @@
 import { act, fireEvent, within } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
 import { standInForDialog } from "@/shared/testing/stand-in-for-dialog";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { GOAL_PARTS, START_CHOICES } from "./goals.content.ts";
 import { MAP_OVERSCAN, VIEW_SETTLE_MS } from "./map.tuning.ts";
+import type { Opening } from "./opening.ts";
 import { PROGRESS_STORAGE_KEY } from "./progress-store.ts";
 import { encodeProgress } from "./progress.ts";
 import { READ_LATER_STORAGE_KEY } from "./read-later-store.ts";
 import { encodeReadLater } from "./read-later.ts";
+import { READING_PLACE_STORAGE_KEY } from "./reading-place-store.ts";
 import { RoadmapPage } from "./roadmap-page.tsx";
 import { NODES } from "./roadmap.content.ts";
+import { START_LESSON_LINES } from "./start-lesson.content.ts";
 import { TOUR_SEEN_STORAGE_KEY } from "./tour-seen-store.ts";
 import { pixelsPerUnit } from "./viewport.ts";
 
@@ -49,6 +53,32 @@ const [GROUPED = { chooseAgain: "", group: "", item: "", label: "" }] =
 
 const GROUPED_ITEM_TITLE = TITLES.get(GROUPED.item) ?? "";
 
+const SITE = "いまいまいのエンジニアになるまで";
+
+const START_LINES = START_LESSON_LINES.length;
+
+const idOfKind = (kind: "progress" | "reflection") =>
+  NODES.find((node) => node.mode.kind === kind)?.id ?? "";
+
+const STEP_ID = idOfKind("progress");
+
+const REFLECTION_ID = idOfKind("reflection");
+
+/** A clipboard that takes every text, recording each one. */
+const holdClipboard = () => {
+  const writeText = vi
+    .fn<(text: string) => Promise<void>>()
+    .mockResolvedValue();
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText },
+  });
+  onTestFinished(() => {
+    Reflect.deleteProperty(navigator, "clipboard");
+  });
+  return writeText;
+};
+
 type Saved = Record<string, "doing" | "done">;
 
 const textOf = (progress: Saved) =>
@@ -71,7 +101,11 @@ const openDevice = (progress: Saved, entries = TOUR_SEEN) => {
   vi.spyOn(Storage.prototype, "setItem").mockImplementation((key, value) => {
     saved.set(key, value);
   });
-  return { saveProgress, savedProgress: () => saved.get(PROGRESS_STORAGE_KEY) };
+  return {
+    saveProgress,
+    savedPlace: () => saved.get(READING_PLACE_STORAGE_KEY),
+    savedProgress: () => saved.get(PROGRESS_STORAGE_KEY),
+  };
 };
 
 /**
@@ -79,8 +113,15 @@ const openDevice = (progress: Saved, entries = TOUR_SEEN) => {
  * the tour unless `entries` says otherwise, used from the keyboard, so nothing
  * on it waits for an animation.
  */
-const openPage = (progress: Saved, entries = TOUR_SEEN, Page = RoadmapPage) => {
+const openPage = (
+  progress: Saved,
+  entries = TOUR_SEEN,
+  Page: (props: { readonly opening?: Opening }) => ReactNode = RoadmapPage
+) => {
   giveElementsScrollTo();
+  onTestFinished(() => {
+    window.history.replaceState(null, "", "/");
+  });
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
     LARGE_SCREEN
   );
@@ -120,6 +161,268 @@ const openPage = (progress: Saved, entries = TOUR_SEEN, Page = RoadmapPage) => {
 const countSolidLines = (container: HTMLElement) =>
   container.querySelectorAll('[data-edge-coat="ink"][data-look="solid"]')
     .length;
+
+/** The page as an address that opens `opening` starts it. */
+const openLink = (
+  opening: Opening,
+  progress: Saved = {},
+  entries: readonly (readonly [string, string])[] = []
+) => openPage(progress, entries, () => <RoadmapPage opening={opening} />);
+
+const LINKED_SLIDE: Opening = { id: "start", kind: "slide", place: 3 };
+
+const slidePlaceOf = ({ container }: { readonly container: HTMLElement }) =>
+  container.querySelector("[data-lesson-place]")?.textContent;
+
+/** Completes the lesson of the open item, which forgets the place a test before left in it. */
+const forgetPlace = ({ press }: Pick<ReturnType<typeof openPage>, "press">) => {
+  press("はじめる");
+  press("完了");
+};
+
+const pointerAt = (clientX: number) => ({ clientX, clientY: 0, pointerId: 1 });
+
+const addressShown = () => [window.location.pathname, document.title];
+
+describe("a link to an item", () => {
+  it("should show the item's details with focus on their heading, and no tour, when a new reader opens it", () => {
+    const page = openLink({ id: "start", kind: "item" });
+
+    expect({
+      focused: document.activeElement?.textContent,
+      path: window.location.pathname,
+      tour: page.container.querySelector("[data-map-tour]"),
+    }).toStrictEqual({ focused: "はじめに", path: "/items/start", tour: null });
+  });
+
+  it("should follow what is open in the address and the tab's title, and add nothing to the history, when the reader moves", () => {
+    const page = openPage({});
+    const entries = window.history.length;
+    page.openBox("start");
+    forgetPlace(page);
+    const item = addressShown();
+    page.press("はじめる");
+    page.press("次へ");
+    const slide = addressShown();
+    page.press("メニューに戻る");
+    const back = addressShown();
+    page.press("詳細を閉じる");
+
+    expect({
+      added: window.history.length - entries,
+      seen: [item, slide, back, addressShown()],
+    }).toStrictEqual({
+      added: 0,
+      seen: [
+        ["/items/start", `はじめに | ${SITE}`],
+        ["/items/start/2", `はじめに（2 / ${START_LINES}） | ${SITE}`],
+        ["/items/start", `はじめに | ${SITE}`],
+        ["/", SITE],
+      ],
+    });
+  });
+
+  it("should leave opening a new tab to the browser, and open the item itself otherwise, when a box is clicked", () => {
+    const page = openPage({});
+    const box = page.box("start");
+
+    expect({
+      href: box.getAttribute("href"),
+      modified: [
+        { metaKey: true },
+        { ctrlKey: true },
+        { shiftKey: true },
+        { altKey: true },
+      ].map((modifier) => fireEvent.click(box, modifier)),
+      panel: page.container.querySelector<HTMLElement>("[data-detail-panel]")
+        ?.dataset.detailPanel,
+      plain: fireEvent.click(box),
+    }).toStrictEqual({
+      href: "/items/start",
+      modified: [true, true, true, true],
+      panel: "closed",
+      plain: false,
+    });
+  });
+
+  it("should open nothing, not even in a new tab, when the click ends a drag of the map", () => {
+    const page = openPage({});
+    const box = page.box("start");
+    fireEvent.pointerDown(box, pointerAt(0));
+    fireEvent.pointerMove(box, pointerAt(200));
+    fireEvent.pointerUp(box, pointerAt(200));
+
+    expect({
+      isLeftToBrowser: fireEvent.click(box, { metaKey: true }),
+      path: window.location.pathname,
+    }).toStrictEqual({ isLeftToBrowser: false, path: "/" });
+  });
+
+  it.each([["start"], [STEP_ID], [REFLECTION_ID]])(
+    "should copy the item's link and say so when it is shared from the details of %s",
+    (id) => {
+      const copied = holdClipboard();
+      const page = openLink({ id, kind: "item" });
+      page.press("共有");
+
+      return vi.waitFor(() => {
+        expect({
+          copied: copied.mock.calls,
+          said: page.queryAllByRole("button", { name: "コピーしました" })
+            .length,
+        }).toStrictEqual({
+          copied: [[`${window.location.origin}/items/${id}`]],
+          said: 1,
+        });
+      });
+    }
+  );
+});
+
+describe("a link to a slide", () => {
+  it("should open the slide and change neither the progress nor the kept place when it is only opened and left", () => {
+    const earlier = openPage({});
+    earlier.openBox("tm-frontend");
+    forgetPlace(earlier);
+    earlier.press("はじめる");
+    earlier.press("次へ");
+    earlier.unmount();
+    const kept = '{"tm-frontend":2}';
+    const page = openLink({ id: "tm-frontend", kind: "slide", place: 3 }, {}, [
+      [READING_PLACE_STORAGE_KEY, kept],
+    ]);
+    const opened = slidePlaceOf(page);
+    page.press("メニューに戻る");
+    const left = { place: page.savedPlace(), progress: page.savedProgress() };
+    page.press("はじめる");
+
+    expect({ left, opened, resumed: slidePlaceOf(page) }).toStrictEqual({
+      left: { place: kept, progress: textOf({}) },
+      opened: "3 / 9",
+      resumed: "2 / 9",
+    });
+  });
+
+  it.each([
+    ["次へ", 4],
+    ["前へ", 2],
+  ])(
+    "should record the lesson and the place when %s is pressed",
+    (step, place) => {
+      const page = openLink(LINKED_SLIDE, {}, [
+        [READING_PLACE_STORAGE_KEY, "{}"],
+      ]);
+      page.press(step);
+
+      expect({
+        place: page.savedPlace(),
+        progress: page.savedProgress(),
+      }).toStrictEqual({
+        place: `{"start":${place}}`,
+        progress: textOf({ start: "doing" }),
+      });
+    }
+  );
+
+  it("should record the lesson as done when it is completed", () => {
+    const page = openLink(LINKED_SLIDE);
+    page.press("完了");
+
+    expect(page.savedProgress()).toBe(textOf({ start: "done" }));
+  });
+
+  it("should keep a lesson done when the reader moves in it", () => {
+    const page = openLink(LINKED_SLIDE, { start: "done" });
+    page.press("次へ");
+
+    expect(page.savedProgress()).toBe(textOf({ start: "done" }));
+  });
+});
+
+/** Lets the browser make addresses for files, which jsdom cannot. */
+const giveFilesAddresses = () => {
+  Object.assign(URL, {
+    createObjectURL: () => "blob:slide",
+    revokeObjectURL: () => false,
+  });
+  onTestFinished(() => {
+    Reflect.deleteProperty(URL, "createObjectURL");
+    Reflect.deleteProperty(URL, "revokeObjectURL");
+  });
+};
+
+/** How long the picture may take to show on a busy machine that draws the whole map around it. */
+const PICTURE_WAIT = { timeout: 15_000 };
+
+/** Opens the dialog that shares the linked slide, in a browser that fetches its picture. */
+const openShare = () => {
+  standInForDialog();
+  const drawn = vi
+    .spyOn(globalThis, "fetch")
+    .mockResolvedValue(
+      new Response("drawn", { headers: { "Content-Type": "image/png" } })
+    );
+  giveFilesAddresses();
+  const copied = holdClipboard();
+  const page = openLink(LINKED_SLIDE);
+  // Pressed outside `act`, which would hold back what waits for the picture.
+  page.getByRole("button", { name: "共有" }).click();
+  return page
+    .findByRole("img", { name: `はじめに（3 / ${START_LINES}）` }, PICTURE_WAIT)
+    .then((image) => ({ copied, drawn, image, page }));
+};
+
+describe("sharing a slide", () => {
+  it("should show the slide's picture, asked for once, and offer to save it when it has come", () =>
+    openShare().then(({ drawn, image, page }) => {
+      expect({
+        asked: drawn.mock.calls,
+        saved: page
+          .getByRole("link", { name: "画像を保存" })
+          .getAttribute("download"),
+        shown: image.getAttribute("src"),
+      }).toStrictEqual({
+        asked: [["/og/items/start/3"]],
+        saved: "start-3.png",
+        shown: "blob:slide",
+      });
+    }));
+
+  it("should say the picture is being made when it has not come yet", () => {
+    standInForDialog();
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(new ReadableStream())
+    );
+    const page = openLink(LINKED_SLIDE);
+    page.press("共有");
+
+    expect(
+      page.getByText("画像を用意しています").closest("output")
+    ).toBeInTheDocument();
+  });
+
+  it("should copy the slide's link when it is asked for", () =>
+    openShare().then(({ copied, page }) => {
+      page.press("リンクをコピー");
+
+      expect(copied.mock.calls).toStrictEqual([
+        [`${window.location.origin}/items/start/3`],
+      ]);
+    }));
+
+  it("should close and leave the lesson open on its slide when Escape is pressed and the dialog asks to close", () =>
+    openShare().then(({ page }) => {
+      fireEvent.keyDown(page.getByRole("dialog"), { key: "Escape" });
+      const kept = page.queryAllByRole("dialog").length;
+      page.press("閉じる");
+
+      expect({
+        closed: page.queryAllByRole("dialog").length,
+        kept,
+        place: slidePlaceOf(page),
+      }).toStrictEqual({ closed: 0, kept: 1, place: `3 / ${START_LINES}` });
+    }));
+});
 
 describe("an item before which nothing is done", () => {
   it.each<readonly [string, string]>([

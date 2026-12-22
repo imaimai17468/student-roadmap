@@ -1,4 +1,4 @@
-import { Option, Schema } from "effect";
+import { Function, Option, Schema } from "effect";
 import type { TextEffect } from "./lesson.ts";
 import type { ProgressStorage } from "./progress-store.ts";
 
@@ -24,6 +24,12 @@ export interface TextEffectStore {
   /** Keeps `effect` as the reader's choice for every lesson from now on. */
   readonly keep: (effect: TextEffect) => void;
 }
+
+/** The effect as a page the server drew has it, before the browser can tell what the reader chose. */
+export const UNREAD_TEXT_EFFECT: TextEffectStore = {
+  current: () => DEFAULT_TEXT_EFFECT,
+  keep: Function.constVoid,
+};
 
 /**
  * Keeps the text effect the reader chose in `storage`, so it holds across

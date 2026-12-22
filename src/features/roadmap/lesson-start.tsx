@@ -7,6 +7,8 @@ interface LessonStartProps {
   readonly onStart: () => void;
   /** The control that saves the lesson to read later, beside the one that opens it. */
   readonly readLaterControl: ReactNode;
+  /** The control that shares the item, beside the one that saves it. */
+  readonly shareControl: ReactNode;
   readonly startButtonRef: Ref<HTMLButtonElement>;
   readonly status: Status;
 }
@@ -15,6 +17,7 @@ interface LessonStartProps {
 export const LessonStart = ({
   onStart,
   readLaterControl,
+  shareControl,
   startButtonRef,
   status,
 }: LessonStartProps) => (
@@ -22,11 +25,17 @@ export const LessonStart = ({
     <p className="text-xs font-semibold tracking-wider text-muted-foreground">
       進み具合：{STATUS_LABELS.dialog[status]}
     </p>
-    <div className="flex flex-wrap items-center gap-2">
-      <Button onClick={onStart} ref={startButtonRef} size="lg">
-        {LESSON_COPY.start}
-      </Button>
+    <Button
+      className="self-start"
+      onClick={onStart}
+      ref={startButtonRef}
+      size="lg"
+    >
+      {LESSON_COPY.start}
+    </Button>
+    <div className="-ml-4 flex flex-wrap items-center">
       {readLaterControl}
+      {shareControl}
     </div>
   </div>
 );

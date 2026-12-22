@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 import type { LessonDiagram, LessonLine } from "./graph.ts";
 import type {
   LessonPosition,
@@ -25,6 +25,7 @@ import {
   openScreen,
   pickLineToResume,
   placeHeadingTo,
+  placeOnArrival,
   placeOnScreen,
   positionAfter,
   pressStep,
@@ -710,11 +711,11 @@ describe(screenOnArrival, () => {
     const lines = ["a", "b", "c"] as const;
 
     expect([
-      screenOnArrival({ kind: "opened" }, lines, "move", 2, "typing"),
+      screenOnArrival({ kind: "opened" }, lines, () => "move", 2, "typing"),
       screenOnArrival(
         { kind: "returned", mode: "slide" },
         lines,
-        "move",
+        () => "move",
         2,
         "typing"
       ),
@@ -722,6 +723,33 @@ describe(screenOnArrival, () => {
       openScreen(lines, "move", 2, "typing"),
       resumeScreen(lines, 2, "typing"),
     ]);
+  });
+
+  it("should stand the line whole without asking for a motion when a link opened the lesson", () => {
+    const lines = ["a", "b", "c"] as const;
+    const motionNow = vi.fn<() => Motion>();
+
+    const screen = screenOnArrival(
+      { kind: "linked", place: 2 },
+      lines,
+      motionNow,
+      2,
+      "none"
+    );
+
+    expect({ asked: motionNow.mock.calls, screen }).toStrictEqual({
+      asked: [],
+      screen: resumeScreen(lines, 2, "none"),
+    });
+  });
+});
+
+describe(placeOnArrival, () => {
+  it("should open the line a link names, and otherwise the line the reader left, when the lesson opens", () => {
+    expect([
+      placeOnArrival({ kind: "linked", place: 3 }, 5),
+      placeOnArrival({ kind: "opened" }, 5),
+    ]).toStrictEqual([3, 5]);
   });
 });
 

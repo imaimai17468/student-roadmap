@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Burst } from "./burst.tsx";
 import type { NodeCelebration } from "./celebration.ts";
 import type { CategoryId, PlacedNode, Point } from "./graph.ts";
@@ -7,6 +7,7 @@ import { BOX_RECT, NODE_SIZE } from "./map.tuning.ts";
 import { nodeAriaLabel } from "./node-aria-label.ts";
 import type { Status } from "./progress.ts";
 import { STATUS_LABELS } from "./roadmap-ui.content.ts";
+import { itemPath } from "./share-path.ts";
 import type { StatusMark } from "./status-mark.ts";
 import { statusMarkOf } from "./status-mark.ts";
 
@@ -161,6 +162,10 @@ interface RoadmapNodeProps {
   readonly trackLabel: string;
 }
 
+/** Whether a click asks the browser for a new tab or window, or to save the link, which it then does itself. */
+const opensElsewhere = (event: MouseEvent): boolean =>
+  event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+
 export const RoadmapNode = ({
   category,
   celebration,
@@ -196,8 +201,11 @@ export const RoadmapNode = ({
       data-selected={isSelected}
       data-shared={isShared}
       data-status={shownStatus}
-      href={`#${node.id}`}
+      href={itemPath(node.id)}
       onClick={(event) => {
+        if (opensElsewhere(event)) {
+          return;
+        }
         event.preventDefault();
         onSelect(placed.key);
       }}

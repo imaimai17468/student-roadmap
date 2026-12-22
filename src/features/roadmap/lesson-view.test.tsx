@@ -66,11 +66,13 @@ const renderLesson = (lines: LessonLines) =>
     <LessonView
       arrival={{ kind: "opened" }}
       currentMotion={() => "instant"}
+      id="lesson"
       lines={lines}
       nextButtonRef={createRef()}
       onComplete={noop}
       onLeave={noop}
       onPlaceChange={noop}
+      onShare={noop}
       onShowRelated={noop}
       previousButtonRef={createRef()}
       related={[]}
@@ -129,6 +131,7 @@ describe(LessonView, () => {
       <LessonView
         arrival={{ kind: "opened" }}
         currentMotion={() => "instant"}
+        id="lesson"
         lines={[
           {
             description: "図の説明：料金計算がデータベースに依存している。",
@@ -144,6 +147,7 @@ describe(LessonView, () => {
         onComplete={noop}
         onLeave={noop}
         onPlaceChange={noop}
+        onShare={noop}
         onShowRelated={noop}
         previousButtonRef={createRef()}
         related={[]}
@@ -210,6 +214,7 @@ describe(LessonView, () => {
       <LessonView
         arrival={{ kind: "opened" }}
         currentMotion={() => "instant"}
+        id="lesson"
         lines={["一", "二", "三", "四"]}
         nextButtonRef={createRef()}
         onComplete={noop}
@@ -217,6 +222,7 @@ describe(LessonView, () => {
         onPlaceChange={(place) => {
           places.push(place);
         }}
+        onShare={noop}
         onShowRelated={noop}
         previousButtonRef={createRef()}
         related={[]}
@@ -244,6 +250,7 @@ describe(LessonView, () => {
       <LessonView
         arrival={{ kind: "opened" }}
         currentMotion={() => "move"}
+        id="lesson"
         lines={["一", "二"]}
         nextButtonRef={createRef()}
         onComplete={noop}
@@ -251,6 +258,7 @@ describe(LessonView, () => {
         onPlaceChange={(place) => {
           places.push(place);
         }}
+        onShare={noop}
         onShowRelated={(item, reached) => {
           followed.push([item.id, reached]);
         }}
@@ -286,6 +294,7 @@ describe(LessonView, () => {
       <LessonView
         arrival={{ kind: "opened" }}
         currentMotion={() => "move"}
+        id="lesson"
         lines={["一", "二", "三"]}
         nextButtonRef={createRef()}
         onComplete={noop}
@@ -293,6 +302,7 @@ describe(LessonView, () => {
         onPlaceChange={(place) => {
           places.push(place);
         }}
+        onShare={noop}
         onShowRelated={noop}
         previousButtonRef={createRef()}
         related={[]}
@@ -316,6 +326,7 @@ describe(LessonView, () => {
       <LessonView
         arrival={{ kind: "opened" }}
         currentMotion={() => "move"}
+        id="lesson"
         lines={[
           "前の段落",
           {
@@ -329,6 +340,7 @@ describe(LessonView, () => {
         onComplete={noop}
         onLeave={noop}
         onPlaceChange={noop}
+        onShare={noop}
         onShowRelated={noop}
         previousButtonRef={createRef()}
         related={[]}
@@ -466,11 +478,13 @@ describe(LessonView, () => {
       <LessonView
         arrival={{ kind: "opened" }}
         currentMotion={() => "move"}
+        id="lesson"
         lines={["一", "二"]}
         nextButtonRef={createRef()}
         onComplete={noop}
         onLeave={noop}
         onPlaceChange={noop}
+        onShare={noop}
         onShowRelated={noop}
         previousButtonRef={createRef()}
         related={[]}
@@ -501,11 +515,13 @@ describe(LessonView, () => {
       <LessonView
         arrival={{ kind: "opened" }}
         currentMotion={() => "move"}
+        id="lesson"
         lines={["一", "二"]}
         nextButtonRef={createRef()}
         onComplete={noop}
         onLeave={noop}
         onPlaceChange={noop}
+        onShare={noop}
         onShowRelated={noop}
         previousButtonRef={createRef()}
         related={[]}

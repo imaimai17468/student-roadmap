@@ -10,6 +10,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
+import { AddressBar } from "./address-bar.tsx";
 import { breadcrumbOf } from "./breadcrumb.ts";
 import type { Celebration, CelebrationUpdate } from "./celebration.ts";
 import {
@@ -20,6 +21,8 @@ import {
   NO_CELEBRATION,
   playedUpdate,
 } from "./celebration.ts";
+import { createChangeListeners } from "./change-listeners.ts";
+import { CopyLinkButton } from "./copy-link-button.tsx";
 import { boxPlaceOf } from "./detail-meta.ts";
 import { glideFrame } from "./glide.ts";
 import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
@@ -28,7 +31,11 @@ import { loadLessonDiagrams } from "./lesson-diagram-trees.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
 import type { LessonStage, LineStep } from "./lesson.ts";
-import { lessonMotionFor, statusOnLessonStart } from "./lesson.ts";
+import {
+  lessonMotionFor,
+  placeOnArrival,
+  statusOnLessonStart,
+} from "./lesson.ts";
 import { litBoxOf } from "./lit-box.ts";
 import { MapBreadcrumb } from "./map-breadcrumb.tsx";
 import { MapControls } from "./map-controls.tsx";
@@ -46,11 +53,12 @@ import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import { NodeDetail } from "./node-detail.tsx";
 import { NodeSearchDialog } from "./node-search-dialog.tsx";
+import type { Opening } from "./opening.ts";
+import { MAP_OPENING, openedPanel } from "./opening.ts";
 import { boxNotesOf, otherPlacesOf } from "./other-places.ts";
 import type { LessonOpener, Panel, Pick, TrailStop } from "./panel.ts";
 import {
   closedPanel,
-  INITIAL_PANEL,
   lessonAskedPanel,
   lessonOpenedPanel,
   pickedPanel,
@@ -75,11 +83,20 @@ import { RoadmapMap } from "./roadmap-map.tsx";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 import { keptPathOf, labelPixelsOn, reachOf } from "./semantic-zoom.ts";
+import type { ShareImageHost } from "./share-image.ts";
+import { itemPath, MAP_PATH, pageTitle } from "./share-path.ts";
 import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
 import { shownMapOf } from "./shown-map.ts";
 import { SIDE_TRIP_IDS } from "./side-trip.content.ts";
 import { drawSideTrip, sideTripStoriesOf } from "./side-trip.ts";
+import { SlideShareDialog } from "./slide-share-dialog.tsx";
+import type { SlideShare } from "./slide-share.ts";
+import {
+  endSlideShare,
+  NO_SLIDE_SHARE,
+  startSlideShare,
+} from "./slide-share.ts";
 import { StartGuideDialog } from "./start-guide-dialog.tsx";
 import { StartGuideHint } from "./start-guide-hint.tsx";
 import type { Goal, StartGuide, StartGuideView } from "./start-guide.ts";
@@ -91,7 +108,10 @@ import {
   shownGuideOf,
 } from "./start-guide.ts";
 import { StatusPicker } from "./status-picker.tsx";
-import { createTextEffectStore } from "./text-effect-store.ts";
+import {
+  createTextEffectStore,
+  UNREAD_TEXT_EFFECT,
+} from "./text-effect-store.ts";
 import { createTourSeenStore } from "./tour-seen-store.ts";
 import { TourSpotlight } from "./tour-spotlight.tsx";
 import { TOUR_STEPS } from "./tour.content.ts";
@@ -179,6 +199,30 @@ const tourSeenStore = createTourSeenStore(browserStorage);
 const readingPlaceStore = createReadingPlaceStore(browserStorage);
 
 const textEffectStore = createTextEffectStore(browserStorage);
+
+/** What the lesson takes the reader's text effect from, and whether the browser has taken the page over yet. */
+const LESSON_SETTINGS = {
+  browser: { key: "browser", textEffect: textEffectStore },
+  server: { key: "server", textEffect: UNREAD_TEXT_EFFECT },
+};
+
+// The server and the browser differ in this alone, and it never changes after.
+const subscribeToNothing = createChangeListeners().subscribe;
+
+const browserLessonSettings = () => LESSON_SETTINGS.browser;
+
+const serverLessonSettings = () => LESSON_SETTINGS.server;
+
+const shareImageHost: ShareImageHost = {
+  addressOf: (file) => URL.createObjectURL(file),
+  request: (path) => fetch(path),
+  sample: () => new File([], "slide.png", { type: "image/png" }),
+  sendsTo: () => navigator,
+};
+
+/** The key of the first of the item `id`'s boxes, which its address opens it at. */
+const firstBoxKeyOf = (id: string): string =>
+  BOX_KEYS_BY_ID.get(id)?.[0]?.key ?? "";
 
 const viewStore = createViewStore(FIT_VIEW);
 
@@ -276,6 +320,15 @@ const focusItem = (offer: keyof typeof ITEM_CONTROLS, id: string) => {
   document
     .querySelector<HTMLElement>(`[${ITEM_CONTROLS[offer]}="${CSS.escape(id)}"]`)
     ?.focus();
+};
+
+/** What the address bar and the tab show for the open item `id`, or for the map where it is empty. */
+const addressOf = (id: string) => {
+  const title = TITLE_BY_ID.get(id);
+  if (title === undefined) {
+    return { path: MAP_PATH, title: PAGE_COPY.title };
+  }
+  return { path: itemPath(id), title: pageTitle(title) };
 };
 
 /** The keys of every box of the items `ids`. */
@@ -449,10 +502,12 @@ const useGlidingView = () => {
  * again from the replay button. Whenever a step is shown it moves the view
  * through `moveView` so the step's items sit above the explanation, and
  * `beforeReplay` clears the map before it opens again. `onFirstSkipped` runs when
- * the reader leaves the tour that opened by itself before its last step, which
- * asks how to start.
+ * the reader leaves the first tour this device has shown before its last step,
+ * which asks how to start. The tour stays away until it is asked for where
+ * `opening` brought the reader to something other than the map.
  */
 const useMapTour = (
+  opening: Opening,
   mapRef: RefObject<HTMLDivElement | null>,
   moveView: (update: ViewUpdate, anchor: Point) => void,
   beforeReplay: () => void,
@@ -464,7 +519,11 @@ const useMapTour = (
     tourSeenStore.getSnapshot,
     serverTourSeen
   );
-  const shown = shownTourOf(tour, hasSeen, TOUR_STEPS);
+  const shown = shownTourOf(
+    tour,
+    hasSeen || opening.kind !== "map",
+    TOUR_STEPS
+  );
   const targets = tourTargetsOf(shown);
 
   const onStepShown = useEffectEvent((shownTargets: readonly string[]) => {
@@ -602,7 +661,12 @@ const usePageKeys = (
   }, []);
 };
 
-export const RoadmapPage = () => {
+interface RoadmapPageProps {
+  /** What the address the reader came by opens. */
+  readonly opening?: Opening;
+}
+
+export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   const { changeView, glideTo, restingView } = useGlidingView();
   const {
     celebration,
@@ -610,13 +674,21 @@ export const RoadmapPage = () => {
     hold: holdCelebration,
     play: playCelebration,
   } = useCelebration();
-  const [panel, setPanel] = useState<Panel>(INITIAL_PANEL);
+  const [panel, setPanel] = useState<Panel>(() =>
+    openedPanel(opening, firstBoxKeyOf)
+  );
   const { lessonStage } = panel;
   const shownPanel = useRef<Panel>(panel);
   useLayoutEffect(() => {
     shownPanel.current = panel;
   }, [panel]);
   const selectedId = selectedIdOf(panel);
+  const [slideShare, setSlideShare] = useState<SlideShare>(NO_SLIDE_SHARE);
+  const lessonSettings = useSyncExternalStore(
+    subscribeToNothing,
+    browserLessonSettings,
+    serverLessonSettings
+  );
   const [searchStage, setSearchStage] = useState<DialogStage>("closed");
   const [startGuide, setStartGuide] = useState<StartGuide>(CLOSED_GUIDE);
   const [startHint, setStartHint] = useState<"hidden" | "shown">("hidden");
@@ -688,6 +760,22 @@ export const RoadmapPage = () => {
       focusView(current, target, anchor, LAYOUT.bounds, rect);
     moveView(towardsBox, clientToViewBox(anchor, LAYOUT.bounds, rect), motion);
   };
+
+  // Brings what a shared address opened into view once the map is measured.
+  const onOpened = useEffectEvent(() => {
+    if (opening.kind === "map") {
+      return;
+    }
+    bringIntoView(firstBoxKeyOf(opening.id), "instant");
+    const mode = NODE_BY_ID.get(opening.id)?.mode;
+    if (opening.kind === "slide" && mode?.kind === "dialog") {
+      void loadLessonDiagrams(mode.lines);
+    }
+  });
+
+  useEffect(() => {
+    onOpened();
+  }, []);
 
   const pickOf = (
     boxKey: string,
@@ -963,7 +1051,7 @@ export const RoadmapPage = () => {
     replay: replayTour,
     shown: shownTour,
     skip: skipTour,
-  } = useMapTour(mapRef, moveView, close, () => {
+  } = useMapTour(opening, mapRef, moveView, close, () => {
     setStartHint("shown");
   });
 
@@ -1019,23 +1107,40 @@ export const RoadmapPage = () => {
     leaveCompleted[panel.lessonOpener]();
   };
 
+  // Records that the lesson was started once the reader moves in it, which one
+  // opened by a link has not recorded yet.
+  const keepPlace = (id: string, place: number) => {
+    readingPlaceStore.keep(id, place);
+    const status = statusOf(progress, id);
+    const started = statusOnLessonStart(status);
+    if (started !== status) {
+      progressStore.setStatus(id, started);
+    }
+  };
+
   // Picked by the item's kind, so a new kind of item cannot be left without
   // the control that marks it or starts it.
   const actionFor = (node: RoadmapNode): ReactNode => {
     const status = statusOf(progress, node.id);
+    const shareControl = (
+      <CopyLinkButton look="detail" path={itemPath(node.id)} />
+    );
     const markWith = (kind: MarkedKind) => (
-      <StatusPicker
-        kind={kind}
-        onStatusChange={(next: Status) => {
-          const shown = changeStatus(node.id, next);
-          bringIntoView(panel.boxKey, currentMotion());
-          holdCelebration(node.id, shown);
-          afterDrawnFrame(() => {
-            playCelebration(shown);
-          });
-        }}
-        status={status}
-      />
+      <div className="flex flex-col gap-2">
+        <StatusPicker
+          kind={kind}
+          onStatusChange={(next: Status) => {
+            const shown = changeStatus(node.id, next);
+            bringIntoView(panel.boxKey, currentMotion());
+            holdCelebration(node.id, shown);
+            afterDrawnFrame(() => {
+              playCelebration(shown);
+            });
+          }}
+          status={status}
+        />
+        <div className="-ml-4 flex">{shareControl}</div>
+      </div>
     );
     const actions = {
       dialog: (
@@ -1052,6 +1157,7 @@ export const RoadmapPage = () => {
               }}
             />
           }
+          shareControl={shareControl}
           startButtonRef={startButtonRef}
           status={status}
         />
@@ -1077,7 +1183,11 @@ export const RoadmapPage = () => {
     previous: previousButtonRef,
   } satisfies Record<LineStep, RefObject<HTMLButtonElement | null>>;
   const shownGuide = shownGuideOf(startGuide, lessonStage);
-  const dialogStage = dialogStageOf([shownGuide.kind, searchStage]);
+  const dialogStage = dialogStageOf([
+    shownGuide.kind,
+    searchStage,
+    slideShare.kind,
+  ]);
   usePageKeys(recordInput, surfaceOf(shownTour, lessonStage, dialogStage), {
     changeView,
     close,
@@ -1122,6 +1232,7 @@ export const RoadmapPage = () => {
       data-map-tour-open={shownTour.kind === "open"}
     >
       <h1 className="sr-only">{PAGE_COPY.title}</h1>
+      {lessonStage !== "open" && <AddressBar {...addressOf(selectedId)} />}
 
       <div className="absolute inset-0 -z-10" inert={lessonStage === "open"}>
         <RoadmapMap
@@ -1253,6 +1364,8 @@ export const RoadmapPage = () => {
         <LessonView
           arrival={panel.lessonArrival}
           currentMotion={currentMotion}
+          id={lessonNode.id}
+          key={lessonSettings.key}
           lines={lessonNode.mode.lines}
           nextButtonRef={nextButtonRef}
           previousButtonRef={previousButtonRef}
@@ -1263,7 +1376,20 @@ export const RoadmapPage = () => {
             leaveLesson();
           }}
           onPlaceChange={(place) => {
-            readingPlaceStore.keep(lessonNode.id, place);
+            keepPlace(lessonNode.id, place);
+          }}
+          onShare={(place, total) => {
+            setSlideShare(
+              startSlideShare(
+                {
+                  id: lessonNode.id,
+                  place,
+                  title: lessonNode.title,
+                  total,
+                },
+                shareImageHost
+              )
+            );
           }}
           onShowRelated={(item, reached) => {
             showRelated(item, {
@@ -1273,9 +1399,28 @@ export const RoadmapPage = () => {
             });
           }}
           related={relatedOf(lessonNode.id)}
-          startPlace={readingPlaceStore.placeOf(lessonNode.id)}
-          textEffect={textEffectStore}
+          startPlace={placeOnArrival(
+            panel.lessonArrival,
+            readingPlaceStore.placeOf(lessonNode.id)
+          )}
+          textEffect={lessonSettings.textEffect}
           title={lessonNode.title}
+        />
+      )}
+
+      {slideShare.kind === "open" && (
+        <SlideShareDialog
+          canSend={slideShare.canSend}
+          image={slideShare.image}
+          onClose={() => {
+            setSlideShare(
+              endSlideShare(slideShare, (url) => {
+                URL.revokeObjectURL(url);
+              })
+            );
+          }}
+          path={slideShare.path}
+          title={slideShare.title}
         />
       )}
 

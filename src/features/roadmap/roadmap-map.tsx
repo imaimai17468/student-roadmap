@@ -147,16 +147,6 @@ export const RoadmapMap = ({
   const layerCount = layers.length;
   const drawnBounds = grownAround(bounds, MAP_OVERSCAN);
 
-  // A press that dragged the map and ends over a box does not open the box.
-  const selectUnlessDragged = useCallback(
-    (key: string) => {
-      if (!isDragging(gesture.current)) {
-        onSelect(key);
-      }
-    },
-    [onSelect]
-  );
-
   // The frame stays in place while the box inside it moves and scales, so
   // pointer positions and the map's box on screen are read from the frame.
   const attachFrame = useCallback(
@@ -236,6 +226,14 @@ export const RoadmapMap = ({
         batch.flush();
         gesture.current = releasePointer(gesture.current, event.pointerId);
       };
+      // A press that dragged the map and ends over a box does not open the
+      // box, here or, with a modifier held, in a new tab.
+      const handleClick = (event: MouseEvent) => {
+        if (isDragging(gesture.current)) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      };
       const handleKeyDown = () => {
         gesture.current = IDLE_GESTURE;
       };
@@ -260,6 +258,7 @@ export const RoadmapMap = ({
       // A pointer released over the panel or the controls is let go too.
       window.addEventListener("pointerup", handlePointerUp);
       window.addEventListener("pointercancel", handlePointerUp);
+      element.addEventListener("click", handleClick, { capture: true });
       element.addEventListener("keydown", handleKeyDown);
       element.addEventListener("focusin", handleFocusIn);
       element.addEventListener("touchmove", holdPageStill, { passive: false });
@@ -274,6 +273,7 @@ export const RoadmapMap = ({
         element.removeEventListener("pointermove", handlePointerMove);
         window.removeEventListener("pointerup", handlePointerUp);
         window.removeEventListener("pointercancel", handlePointerUp);
+        element.removeEventListener("click", handleClick, { capture: true });
         element.removeEventListener("keydown", handleKeyDown);
         element.removeEventListener("focusin", handleFocusIn);
         mapRef.current = null;
@@ -363,7 +363,7 @@ export const RoadmapMap = ({
                         categories={categories}
                         celebration={celebration}
                         nodes={layer.nodes}
-                        onSelect={selectUnlessDragged}
+                        onSelect={onSelect}
                         progress={progress}
                         selectedId={selectedId}
                         selectedKey={selectedKey}

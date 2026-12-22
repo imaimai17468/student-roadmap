@@ -1,7 +1,7 @@
-import { XIcon } from "lucide-react";
 import { useRef } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/shared/ui/button";
+import { DialogClose } from "./dialog-close.tsx";
 import { GoalItemList } from "./goal-item-list.tsx";
 import { GOAL_PARTS, START_CHOICES } from "./goals.content.ts";
 import { cardTitleIdOf, SIDE_TRIP_TITLE_ID } from "./guide-card.ts";
@@ -312,14 +312,7 @@ export const StartGuideDialog = ({
           >
             {title}
           </h2>
-          <Button
-            aria-label={START_GUIDE_COPY.close}
-            onClick={onClose}
-            size="icon"
-            variant="ghost"
-          >
-            <XIcon />
-          </Button>
+          <DialogClose label={START_GUIDE_COPY.close} onClose={onClose} />
         </header>
         <div
           className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-5 pt-1 pb-5 sm:px-6 sm:pb-6"
