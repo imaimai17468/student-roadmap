@@ -18,7 +18,6 @@ import {
   isBranchOpen,
   OUTLINE_BRANCHES,
   revealedBranches,
-  toggledBranch,
 } from "./branches.ts";
 import type { Celebration, CelebrationUpdate } from "./celebration.ts";
 import {
@@ -93,9 +92,20 @@ import { createReadingPlaceStore } from "./reading-place-store.ts";
 import { RoadmapMap } from "./roadmap-map.tsx";
 import { FOCUS_COPY, PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
+import {
+  boxKeysOf,
+  grainsToReveal,
+  keptPathOf,
+  labelPixelsOn,
+  pressedBranches,
+  reachOf,
+  revealingView,
+} from "./semantic-zoom.ts";
+import type { NearerGrain } from "./semantic-zoom.ts";
 import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
-import { shownMapOf } from "./shown-map.ts";
+import type { MapReach } from "./shown-map.ts";
+import { shownMapOf, WHOLE_REACH } from "./shown-map.ts";
 import { StatusPicker } from "./status-picker.tsx";
 import { createTextEffectStore } from "./text-effect-store.ts";
 import { createTourSeenStore } from "./tour-seen-store.ts";
@@ -113,7 +123,7 @@ import {
   tourTargetsOf,
 } from "./tour.ts";
 import { createViewStore } from "./view-store.ts";
-import type { Rect, View, ViewUpdate } from "./viewport.ts";
+import type { Rect, Size, View, ViewUpdate } from "./viewport.ts";
 import {
   applyKeyCommand,
   clientToViewBox,
@@ -121,9 +131,11 @@ import {
   FIT_VIEW,
   focusView,
   frameView,
+  graphToClient,
   openingView,
   zoomAt,
 } from "./viewport.ts";
+import { createZoomGrainStore } from "./zoom-grain-store.ts";
 
 const LAYOUT = layoutGraph(NODES, EDGES, TRACKS, CATEGORIES);
 const ALL_IDS = NODES.map((node) => node.id);
@@ -174,6 +186,20 @@ const viewStore = createViewStore(FIT_VIEW);
 
 const branchStore = createBranchStore(browserStorage);
 
+// The page opens zoomed in far enough to read a label on every screen, and
+// the server draws the outline, which no grain limits.
+const grainStore = createZoomGrainStore("detail");
+
+/** Moves the map's grain on to the zoom `view` shows on `screen`. */
+const followZoom = (view: View, screen: Size) => {
+  grainStore.follow(labelPixelsOn(view, LAYOUT.bounds, screen));
+};
+
+/** Keeps drawn the box an element on the map that took keyboard focus belongs to. */
+const holdFocusedBox = (dataset: DOMStringMap) => {
+  grainStore.hold(boxKeysOf(dataset));
+};
+
 // The server cannot read which branches this device opened, so its page
 // shows the outline a first visit shows, and the browser shows the saved
 // branches after hydration.
@@ -191,18 +217,31 @@ const FOCUS_PLACES = {
   tracks: TRACKS,
 };
 
-/** The part of the map drawn under `branches` when it is narrowed to `target`. */
-const shownMapFor = (branches: BranchView, target: FocusTarget) =>
+/**
+ * The part of the map drawn under `branches` when it is narrowed to
+ * `target`, as deep as `reach` opens it.
+ */
+const shownMapFor = (
+  branches: BranchView,
+  target: FocusTarget,
+  reach: MapReach
+) =>
   shownMapOf(LAYOUT, {
     isOpen: (box) => isBranchOpen(branches, box),
     isStart: startsTarget(target, FOCUS_PLACES),
+    reach,
   });
 
-/** Whether the map draws the box keyed `key` as `shown` decides. */
+/**
+ * Whether the map draws the box keyed `key` as `shown` decides at the nearest
+ * zoom. The zoom never hides the open item's box, so it does not decide this.
+ */
 const drawsBox = ({ focus, saved }: MapShown, key: string): boolean =>
-  shownMapFor(branchesOf(focus, saved), targetOf(focus)).nodes.some(
-    (box) => box.key === key
-  );
+  shownMapFor(
+    branchesOf(focus, saved),
+    targetOf(focus),
+    WHOLE_REACH
+  ).nodes.some((box) => box.key === key);
 
 /**
  * The view of what `shown` draws on `rect`, as `scopeViewOf` frames a
@@ -215,7 +254,7 @@ const shownViewOf = (
   rect: Rect
 ): View => {
   const target = targetOf(focus);
-  const { nodes } = shownMapFor(branchesOf(focus, saved), target);
+  const { nodes } = shownMapFor(branchesOf(focus, saved), target, WHOLE_REACH);
 
   return scopeViewOf(
     boxBoundsOf(nodes, LAYOUT.bounds),
@@ -256,6 +295,12 @@ const focusBox = (key: string) => {
   }
 };
 
+/** The keys of every box of the items the tour lights up. */
+const tourBoxKeysOf = (targets: readonly string[]): readonly string[] =>
+  targets.flatMap((id) =>
+    (BOX_KEYS_BY_ID.get(id) ?? []).map((placed) => placed.key)
+  );
+
 /**
  * `branches` with every box the tour lights up shown, so a step whose item
  * sits inside a closed branch still shows it, without changing what is saved.
@@ -263,14 +308,7 @@ const focusBox = (key: string) => {
 const branchesDuringTour = (
   branches: BranchView,
   targets: readonly string[]
-): BranchView =>
-  revealedBranches(
-    branches,
-    targets.flatMap((id) =>
-      (BOX_KEYS_BY_ID.get(id) ?? []).map((placed) => placed.key)
-    ),
-    BOX_BY_KEY
-  );
+): BranchView => revealedBranches(branches, tourBoxKeysOf(targets), BOX_BY_KEY);
 
 // The server cannot tell whether this device has seen the tour, so its page
 // leaves the tour out and the browser opens it after hydration.
@@ -605,6 +643,11 @@ export const RoadmapPage = () => {
     branchStore.getSnapshot,
     serverBranches
   );
+  const { grain, heldKeys } = useSyncExternalStore(
+    grainStore.subscribe,
+    grainStore.getSnapshot,
+    grainStore.getSnapshot
+  );
   const [focus, setFocus] = useState<MapFocus>(WHOLE_MAP);
   const focusTarget = targetOf(focus);
   const trailRef = useRef<HTMLDivElement | null>(null);
@@ -702,15 +745,6 @@ export const RoadmapPage = () => {
     showMap(withShownBranches(currentShown(), next));
   };
 
-  const toggleBranch = (key: string) => {
-    const box = BOX_BY_KEY.get(key);
-    if (box !== undefined) {
-      showBranches(
-        toggledBranch(branchesOf(focus, branchStore.getSnapshot()), box)
-      );
-    }
-  };
-
   // The room the trail takes at the top of the map, measured where it is
   // drawn, and as `FOCUS_FRAME` estimates it where it is not.
   const trailClearance = (rect: Rect): number => {
@@ -741,22 +775,25 @@ export const RoadmapPage = () => {
 
   // Returns to the whole map as it was before it was narrowed: its branches,
   // which the focus left alone, and its view. Keyboard focus goes to the box
-  // the map was narrowed to, where the whole map draws it.
+  // the map was narrowed to, where the whole map draws it, and the zoom keeps
+  // that box drawn until the view comes back.
   const leaveFocus = () => {
     if (focus.kind !== "focused") {
       return;
     }
     const shown = { focus: WHOLE_MAP, saved: branchStore.getSnapshot() };
+    const returnKeys = returnFocusKeysOf(
+      focus.scope,
+      (shownKey) => drawsBox(shown, shownKey),
+      FOCUS_PLACES
+    );
+    grainStore.hold(returnKeys);
     flushSync(() => {
       showMap(shown);
     });
     const { returnView } = focus;
     moveView(() => returnView, VIEW_CENTER);
-    const [returnKey] = returnFocusKeysOf(
-      focus.scope,
-      (shownKey) => drawsBox(shown, shownKey),
-      FOCUS_PLACES
-    );
+    const [returnKey] = returnKeys;
     if (returnKey !== undefined) {
       focusBox(returnKey);
     }
@@ -936,13 +973,64 @@ export const RoadmapPage = () => {
   });
 
   const tourTargets = tourTargetsOf(shownTour);
-  const shownMap = useMemo(() => {
-    const shownBranches = branchesDuringTour(
-      branchesOf(focus, branches),
-      tourTargets
+  const shownBranches = useMemo(
+    () => branchesDuringTour(branchesOf(focus, branches), tourTargets),
+    [branches, focus, tourTargets]
+  );
+  // The boxes a change of zoom keeps drawn, and the boxes above them: the
+  // open item's, the boxes that had keyboard focus when the grain changed,
+  // and the tour's. Joined into one string, so the drawing is worked out
+  // again only when the boxes kept change.
+  const keptPath = keptPathOf(
+    grain,
+    shownBranches.base,
+    [...heldKeys, selectedKeyOf(panel), ...tourBoxKeysOf(tourTargets)],
+    BOX_BY_KEY
+  ).join("\n");
+  const shownReach = useMemo(() => {
+    const kept = new Set(keptPath.split("\n"));
+    return reachOf(grain, shownBranches.base, (box) => kept.has(box.key));
+  }, [grain, keptPath, shownBranches.base]);
+  const shownMap = useMemo(
+    () => shownMapFor(shownBranches, focusTarget, shownReach),
+    [focusTarget, shownBranches, shownReach]
+  );
+
+  // Zooms in round `box`, which stays where it is on screen, until the map
+  // draws at `nearer`.
+  const revealBranch = (box: Point, nearer: NearerGrain) => {
+    moveOnMap(mapRef.current, moveView, (rect) => ({
+      anchor: graphToClient(viewStore.getSnapshot(), box, LAYOUT.bounds, rect),
+      update: (current) =>
+        revealingView(current, nearer, box, LAYOUT.bounds, rect),
+    }));
+  };
+
+  // Opens or closes the branch below the box keyed `key`, and zooms in round
+  // the box where the zoom would still hide the branch, so a press always
+  // shows or hides it.
+  const toggleBranch = (key: string) => {
+    const box = BOX_BY_KEY.get(key);
+    const mark = shownMap.branches.get(key);
+    if (box === undefined || mark === undefined) {
+      return;
+    }
+    const next = pressedBranches(
+      branchesOf(focus, branchStore.getSnapshot()),
+      box,
+      mark
     );
-    return shownMapFor(shownBranches, targetOf(focus));
-  }, [branches, focus, tourTargets]);
+    showBranches(next);
+    const nextShown = shownMapFor(
+      branchesDuringTour(next, tourTargets),
+      focusTarget,
+      shownReach
+    );
+    const [revealed] = grainsToReveal(nextShown.branches, key);
+    if (revealed !== undefined) {
+      revealBranch(box, revealed);
+    }
+  };
 
   const recordInput = (input: InputKind) => {
     lastInput.current = input;
@@ -979,6 +1067,8 @@ export const RoadmapPage = () => {
           onSelect={select}
           onToggleBranch={toggleBranch}
           onViewChange={changeView}
+          onFocusBox={holdFocusedBox}
+          onViewSettle={followZoom}
           overlay={
             shownTour.kind === "open" && (
               <TourSpotlight

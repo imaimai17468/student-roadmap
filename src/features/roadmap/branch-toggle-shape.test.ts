@@ -57,6 +57,12 @@ describe(branchToggleText, () => {
     expect(branchToggleText({ hidden: 42, kind: "closed" })).toBe("+42項目");
   });
 
+  it("should show the count of the boxes hidden when the zoom simplifies the open branch", () => {
+    expect(branchToggleText({ depth: 2, hidden: 7, kind: "simplified" })).toBe(
+      "+7項目"
+    );
+  });
+
   it("should show no text when the branch is open", () => {
     expect(branchToggleText({ kind: "open" })).toBe("");
   });
@@ -66,6 +72,16 @@ describe(branchToggleLabel, () => {
   it("should name the box and count the boxes hidden below it when the branch is closed", () => {
     expect(
       branchToggleLabel("フロントエンド", { hidden: 22, kind: "closed" })
+    ).toBe("フロントエンドの下の22項目");
+  });
+
+  it("should name the box and count the boxes hidden below it when the zoom simplifies the branch", () => {
+    expect(
+      branchToggleLabel("フロントエンド", {
+        depth: 2,
+        hidden: 22,
+        kind: "simplified",
+      })
     ).toBe("フロントエンドの下の22項目");
   });
 

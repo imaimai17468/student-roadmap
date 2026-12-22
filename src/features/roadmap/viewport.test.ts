@@ -16,6 +16,7 @@ import {
   FIT_VIEW,
   focusView,
   frameView,
+  graphToClient,
   graphUnitsPerPixel,
   grownAround,
   initialView,
@@ -74,6 +75,37 @@ describe(centerOn, () => {
       y: 40,
     });
   });
+});
+
+describe(graphToClient, () => {
+  it.each([
+    [
+      "letterboxed top and bottom",
+      { height: 400, left: 10, top: 20, width: 400 },
+    ],
+    [
+      "letterboxed left and right",
+      { height: 100, left: 30, top: 5, width: 600 },
+    ],
+  ])(
+    "should return the client point that reads back as the graph point when the box is %s",
+    (_name, rect) => {
+      const view = { scale: 2.5, x: 40, y: -30 };
+      const point = { x: 120, y: -80 };
+      const back = viewBoxToGraph(
+        view,
+        clientToViewBox(
+          graphToClient(view, point, viewBox, rect),
+          viewBox,
+          rect
+        )
+      );
+      expect([back.x, back.y]).toStrictEqual([
+        expect.closeTo(point.x),
+        expect.closeTo(point.y),
+      ]);
+    }
+  );
 });
 
 describe(clientToViewBox, () => {
