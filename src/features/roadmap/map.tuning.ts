@@ -10,29 +10,33 @@ export const BOX_RECT = {
   y: -NODE_SIZE.height / 2,
 };
 
+/** `BRANCH_TOGGLE.gap`, which its `drop` is built from. */
+const BRANCH_TOGGLE_GAP = 10;
+
 /**
  * The toggle that hangs below the open item's box and shows or hides the
  * boxes below it, in graph units: the gap between the box's lower edge and
  * the top of its pill; how far above where it hangs it starts as it drips
- * out of the box; the pill's height and the room at each end of it; the
- * icon's size and the gap between it and the text; each full-width and
- * half-width character's advance; how far below the pill's middle the text's
- * baseline sits; how far past the pill a press still reaches, to the sides
- * and below; the gap between the pill and its focus ring; and, in CSS
- * pixels, the height the area a press reaches takes on screen at the least,
- * which a zoom drawing it smaller grows it to.
+ * out of the box, which puts its top a little inside that edge; the pill's
+ * height and the room at each end of it; the icon's size and the gap between
+ * it and the text; each full-width and half-width character's advance; how
+ * far below the pill's middle the text's baseline sits; how far past the
+ * pill a press still reaches, to the sides and below; the gap between the
+ * pill and its focus ring; and, in CSS pixels, the height the area a press
+ * reaches takes on screen at the least, which a zoom drawing it smaller
+ * grows it to.
  */
 export const BRANCH_TOGGLE = {
   baseline: 4.5,
-  drop: 10,
+  drop: BRANCH_TOGGLE_GAP + 7,
   focusGap: 3,
   fullWidthAdvance: 13,
-  gap: 3,
+  gap: BRANCH_TOGGLE_GAP,
   halfWidthAdvance: 7.5,
-  height: 24,
-  iconGap: 3,
+  height: 28,
+  iconGap: 5,
   iconSize: 14,
-  padding: 9,
+  padding: 12,
   pressReach: 8,
   screenPressHeight: 32,
 };
