@@ -1036,6 +1036,18 @@ describe("layer-boundaries", () => {
       ],
       [
         "a feature's component",
+        "/repo/src/features/profile/profile-form.tsx",
+        "@/shared/infrastructure/edge-cache",
+        1,
+      ],
+      [
+        "an API route",
+        "/repo/src/routes/og.ts",
+        "@/shared/infrastructure/edge-cache",
+        0,
+      ],
+      [
+        "a feature's component",
         "/repo/src/features/login/sign-in-button.tsx",
         "@/shared/infrastructure/auth/client",
         0,
@@ -1060,6 +1072,7 @@ describe("layer-boundaries", () => {
     );
 
     it.each([
+      "@/shared/infrastructure/edge-cache",
       "@/shared/infrastructure/report-error",
       "@/shared/infrastructure/runtime",
     ])(
@@ -1068,7 +1081,7 @@ describe("layer-boundaries", () => {
         expect(
           messagesFor("/repo/src/features/profile/profile-form.tsx", specifier)
         ).toStrictEqual([
-          "This module runs in the browser, and the request runtime and the error report run only on the server. Reach them from a server module.",
+          "This module runs in the browser, and the request runtime, the error report and the edge cache run only on the server. Reach them from a server module.",
         ]);
       }
     );

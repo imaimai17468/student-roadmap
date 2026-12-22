@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import tailwindcss from "@tailwindcss/vite";
 import { voidReact } from "@void/react/plugin";
 import { defineConfig } from "vite-plus";
@@ -82,6 +83,20 @@ export default defineConfig({
     },
   },
   plugins: [
+    {
+      apply: "build",
+      // Names this build in the key of a page kept in a data center's cache,
+      // so a deploy never answers with the page of the one before it. It runs
+      // last because Void hashes the defines it sees into a build id of its
+      // own, which stays the same where the source does.
+      config: () => ({
+        define: {
+          "import.meta.env.VITE_BUILD_ID": JSON.stringify(randomUUID()),
+        },
+      }),
+      enforce: "post",
+      name: "build-id",
+    },
     mapLayoutPlugin(),
     voidPlugin(
       SMOKE_STATE_DIR === undefined ? {} : { persistTo: SMOKE_STATE_DIR }

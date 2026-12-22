@@ -1,8 +1,8 @@
 import { Effect, Option } from "effect";
 import type { HtmlEscapedString } from "void/html";
 import { html, raw } from "void/html";
+import { serveEdgeCached } from "@/shared/infrastructure/edge-cache";
 import { cacheVersionOf } from "./cache-version.ts";
-import { serveEdgeCached } from "./edge-cache.server.ts";
 import { PREVIEW_IMAGE_RENDER_OPTIONS } from "./preview-image-card.ts";
 import { settledMarkup } from "./settled-markup.ts";
 import type { SharedCard } from "./shared-card.ts";

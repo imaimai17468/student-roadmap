@@ -25,7 +25,7 @@ What else stays: the root layout and the header (without the account menu), the 
 
 ```bash
 rm -f src/auth.ts src/auth.test.ts src/env.ts
-rm -rf src/shared/infrastructure
+rm -rf src/shared/infrastructure/auth
 rm -rf src/data src/domain
 rm -f src/middleware/02.current-user.ts
 rm -rf src/pages/login src/pages/profile src/features/login src/features/profile
@@ -33,18 +33,18 @@ rm -f src/routes/api/avatars.ts
 rm -rf workflows
 rm -rf src/features/user-menu src/shared/ui/user-avatar
 rm -rf src/db
-rm -rf src/shared/testing
+rm -f src/shared/testing/local-bindings.ts
 rm -f config/vitest/cloudflare-workers-stub.ts
 rm -f src/shared/lib/service-keys.test.ts
 ```
 
 Five of these reach further than their names suggest:
 
-- `src/shared/infrastructure/` goes whole, not only `auth/`. The modules beside `auth/` (`runtime.ts` with `makeRunHandler`, and `report-error.ts`) are reached only from `src/data/`, from the server modules of `src/features/profile/`, from `src/shared/testing/error-reports.ts` and from their own tests, all of which step 1 deletes, and `report-error.ts` recognises Drizzle's `DrizzleQueryError` by its fields, which its test builds from `drizzle-orm/errors`. A fork that adds a server handler later can take them back from git history.
+- `src/shared/infrastructure/` loses `auth/` alone. `edge-cache.ts` keeps the preview images (`src/routes/og.ts` and the `site-metadata` feature) and the map's page (`src/features/roadmap/map-page-cache.server.ts`) in the data center's cache, and it runs on `runtime.ts` and `report-error.ts`, so the three stay with their tests. `report-error.ts` recognises Drizzle's `DrizzleQueryError` by its fields, which its test builds from `drizzle-orm/errors`, so delete that branch and its test with the dependency. Nobody can sign in afterwards, so take the `currentUser` parameter out of `serveMapPage` and out of `src/middleware/04.map-page-cache.ts`, which reads it from what the deleted `02.current-user.ts` shared.
 - `workflows/` goes whole. Its one file, `avatar-cleanup.ts`, is the Workflow the avatar writer in `src/features/profile/` schedules to remove the objects a row stopped referencing, so it imports that feature and fails to build without it.
-- `src/shared/testing/` goes whole. Every module that imports one of its helpers sits under a directory step 1 deletes. `local-bindings.ts` there boots Miniflare with the migrations in `src/db/migrations/`, and `config/vitest/cloudflare-workers-stub.ts` exists for the `cloudflare:workers` alias step 3 removes from `vitest.config.mts`.
+- `src/shared/testing/` keeps every helper a remaining test imports, such as `defect.ts` and `error-reports.ts` for the three modules above, and `bun run dead-code` names the ones left with no reader. `local-bindings.ts` there boots Miniflare with the migrations in `src/db/migrations/`, and `config/vitest/cloudflare-workers-stub.ts` exists for the `cloudflare:workers` alias step 3 removes from `vitest.config.mts`.
 - `src/env.ts` declares `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` and nothing else. `BETTER_AUTH_SECRET` is Void's to create on deploy (`guide/auth.md`, Behavior), so no other secret declaration is left to edit.
-- `src/shared/lib/service-keys.test.ts` asserts that a gateway declares a `UserProfiles` service, then checks every service's key. With the gateway gone no module under `src/` declares a service, so its first case fails and the other two check nothing. `ticket-work` step 6 names this file, which step 7 below reconciles.
+- `src/shared/lib/service-keys.test.ts` asserts that a gateway declares a `UserProfiles` service, then checks every service's key. With the gateway gone its first case fails, and `EdgeCache` is the one service left for the other two to check. `ticket-work` step 6 names this file, which step 7 below reconciles.
 
 A test helper sits in a `testing/` directory beside the modules it serves, and `bun run dead-code` reports one that nothing imports. Run `bun run dead-code` after step 1 and delete each helper under a `testing/` directory it reports.
 

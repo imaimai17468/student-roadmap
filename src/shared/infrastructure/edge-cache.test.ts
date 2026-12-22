@@ -9,8 +9,8 @@ import {
   edgeCachedResponse,
   edgeCacheKey,
   serveEdgeCached,
-} from "./edge-cache.server.ts";
-import type { EdgeCachedRoute, NamedCaches } from "./edge-cache.server.ts";
+} from "./edge-cache.ts";
+import type { EdgeCachedRoute, NamedCaches } from "./edge-cache.ts";
 
 const OG_URL = "https://example.com/og";
 const OG_KEY = `${OG_URL}?edge-cache-version=v1`;
@@ -208,6 +208,26 @@ describe(edgeCachedResponse, () => {
             },
           ],
         });
+      })
+  );
+
+  it.effect(
+    "should answer with the render and store nothing when the route keeps the response to its caller",
+    () =>
+      Effect.gen(function* () {
+        const cache = recordingCache(missing, Effect.void);
+        const { pending, route } = recordingRoute();
+
+        const response = yield* answerThrough(
+          cache.layer,
+          new Request(OG_URL),
+          { ...route, copyToStore: () => Option.none() }
+        );
+
+        expect({
+          body: yield* bodyOf(response),
+          pending: pending.length,
+        }).toStrictEqual({ body: RENDERED_BODY, pending: 0 });
       })
   );
 
