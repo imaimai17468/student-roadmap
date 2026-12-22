@@ -36,12 +36,14 @@ describe(statusMarkOf, () => {
     "should give each status its own mark when a %s item shows it",
     (kind) => {
       const marks = marksOf(kind);
+
       expect(new Set(marks).size).toBe(marks.length);
     }
   );
 
   it("should draw a mark no other kind shares when items differ in kind", () => {
     const marks = KINDS.flatMap(marksOf);
+
     expect(new Set(marks).size).toBe(marks.length);
   });
 
@@ -61,6 +63,7 @@ describe(statusMarkOf, () => {
         }),
         "item"
       );
+
       expect(statusMarkOf(kind, status)).toBe(statusMarkOf(kind, read));
     }
   );

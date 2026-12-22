@@ -380,6 +380,7 @@ describe("the roadmap content", () => {
 
   it("should lead from the start to each track's head once, in the tracks' order, when the edges are listed", () => {
     const nodeById = new Map(NODES.map((node) => [node.id, node]));
+
     expect(
       EDGES.filter((edge) => edge.from === "start").map((edge) => {
         const target = nodeById.get(edge.to);
@@ -396,6 +397,7 @@ describe("the roadmap content", () => {
     const order = TRACKS.filter((track) => track.id !== "start").map(
       (track) => track.category
     );
+
     expect(
       order.filter((category, index) => category !== order[index - 1])
     ).toStrictEqual([...new Set(order)]);
@@ -451,6 +453,7 @@ describe("the roadmap content", () => {
 
   it("should give every link an absolute https URL and a label to read when the nodes are listed", () => {
     const links = NODES.flatMap((node) => node.links ?? []);
+
     expect([
       Array.isReadonlyArrayNonEmpty(links),
       links.filter(
@@ -479,6 +482,7 @@ describe("the roadmap content", () => {
 
   it("should lead every step outward when the edges are listed, so no loop locks its items for good", () => {
     const tierOf = new Map(NODES.map((node) => [node.id, node.tier]));
+
     expect(
       EDGES.filter(
         (edge) => (tierOf.get(edge.from) ?? 0) >= (tierOf.get(edge.to) ?? 0)
@@ -513,6 +517,7 @@ describe("the roadmap content", () => {
 
   it("should carry each folded item over to an item on the map and keep no folded item on it, when the merged items are listed", () => {
     const onMap = new Set(NODES.map((node) => node.id));
+
     expect(
       [...MERGED_ITEMS].filter(
         ([folded, kept]) => onMap.has(folded) || !onMap.has(kept)
@@ -524,6 +529,7 @@ describe("the roadmap content", () => {
     const nodeOf = new Map(NODES.map((node) => [node.id, node]));
     const hangsCombs = (id: string) =>
       (nodeOf.get(id)?.branches ?? "ring") !== "ring";
+
     expect(
       NODES.filter(
         (node) =>
@@ -596,6 +602,7 @@ describe("the roadmap content", () => {
         .filter((bubble) => bubble.kind === "mermaid");
     });
     const sources = Map.groupBy(diagrams, (diagram) => diagram.name);
+
     expect(
       [...sources].filter(
         ([, named]) => new Set(named.map(({ source }) => source)).size > 1
@@ -736,6 +743,7 @@ describe("the roadmap content", () => {
 
   it("should write each title once in 技術を学ぶ, but for groups whose items differ, when the track is listed", () => {
     const expertise = NODES.filter((node) => node.track === "expertise");
+
     expect(
       expertise.filter((node) =>
         expertise.some(

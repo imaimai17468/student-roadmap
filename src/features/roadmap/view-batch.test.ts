@@ -48,6 +48,7 @@ describe(createViewBatch, () => {
     const { frames } = manualFrames();
     const apply = vi.fn<(update: ViewUpdate) => void>();
     createViewBatch(apply, frames).queue(moveRight);
+
     expect(apply).not.toHaveBeenCalled();
   });
 
@@ -57,6 +58,7 @@ describe(createViewBatch, () => {
     const batch = createViewBatch(() => {}, frames);
     batch.queue(moveRight);
     batch.queue(double);
+
     expect(request).toHaveBeenCalledOnce();
   });
 
@@ -68,6 +70,7 @@ describe(createViewBatch, () => {
     batch.queue(double);
     batch.queue(moveRight);
     runFrame();
+
     expect(views()).toStrictEqual([{ scale: 2, x: 20, y: 0 }]);
   });
 
@@ -79,6 +82,7 @@ describe(createViewBatch, () => {
     runFrame();
     batch.queue(double);
     runFrame();
+
     expect(views()).toStrictEqual([
       { scale: 1, x: 10, y: 0 },
       { scale: 2, x: 0, y: 0 },
@@ -92,6 +96,7 @@ describe(createViewBatch, () => {
     batch.queue(moveRight);
     batch.cancel();
     runFrame();
+
     expect(apply).not.toHaveBeenCalled();
   });
 
@@ -103,6 +108,7 @@ describe(createViewBatch, () => {
     batch.cancel();
     batch.queue(double);
     runFrame();
+
     expect(views()).toStrictEqual([{ scale: 2, x: 0, y: 0 }]);
   });
 
@@ -114,6 +120,7 @@ describe(createViewBatch, () => {
     batch.flush();
     const atFlush = views();
     runFrame();
+
     expect([atFlush, views()]).toStrictEqual([
       [{ scale: 1, x: 10, y: 0 }],
       [{ scale: 1, x: 10, y: 0 }],
@@ -124,6 +131,7 @@ describe(createViewBatch, () => {
     const { frames } = manualFrames();
     const apply = vi.fn<(update: ViewUpdate) => void>();
     createViewBatch(apply, frames).flush();
+
     expect(apply).not.toHaveBeenCalled();
   });
 });

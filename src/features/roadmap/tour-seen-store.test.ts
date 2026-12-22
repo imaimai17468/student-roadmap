@@ -38,6 +38,7 @@ describe(createTourSeenStore, () => {
         ),
       setItem: () => {},
     };
+
     expect(createTourSeenStore(storage).getSnapshot()).toBeTruthy();
   });
 
@@ -45,6 +46,7 @@ describe(createTourSeenStore, () => {
     const { items, storage } = memoryStorage();
     const store = createTourSeenStore(storage);
     store.markSeen();
+
     expect([
       items.get(TOUR_SEEN_STORAGE_KEY),
       store.getSnapshot(),
@@ -56,6 +58,7 @@ describe(createTourSeenStore, () => {
     const listener = vi.fn<() => void>();
     store.subscribe(listener);
     store.markSeen();
+
     expect(listener).toHaveBeenCalledOnce();
   });
 
@@ -64,6 +67,7 @@ describe(createTourSeenStore, () => {
     const listener = vi.fn<() => void>();
     store.subscribe(listener)();
     store.markSeen();
+
     expect(listener).not.toHaveBeenCalled();
   });
 
@@ -76,6 +80,7 @@ describe(createTourSeenStore, () => {
     });
     const before = store.getSnapshot();
     store.markSeen();
+
     expect([before, store.getSnapshot()]).toStrictEqual([false, true]);
   });
 });

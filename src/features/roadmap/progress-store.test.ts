@@ -37,6 +37,7 @@ describe(createProgressStore, () => {
         ),
       setItem: () => {},
     };
+
     expect(createProgressStore(storage, onMap).getSnapshot()).toStrictEqual(
       new Map([["a", "done"]])
     );
@@ -47,6 +48,7 @@ describe(createProgressStore, () => {
       { getItem: () => Option.getOrNull(Option.none()), setItem: () => {} },
       onMap
     );
+
     expect(store.getSnapshot().size).toBe(0);
   });
 
@@ -55,6 +57,7 @@ describe(createProgressStore, () => {
       memoryStorage('{"a":"done"}').storage,
       onMap
     );
+
     expect(store.getSnapshot()).toBe(store.getSnapshot());
   });
 
@@ -63,12 +66,14 @@ describe(createProgressStore, () => {
     const store = createProgressStore(storage, onMap);
     store.getSnapshot();
     items.set(PROGRESS_STORAGE_KEY, '{"b":"doing"}');
+
     expect(store.getSnapshot()).toStrictEqual(new Map([["b", "doing"]]));
   });
 
   it("should save the status when one is set", () => {
     const { items, storage } = memoryStorage("{}");
     createProgressStore(storage, onMap).setStatus("a", "doing");
+
     expect(items.get(PROGRESS_STORAGE_KEY)).toBe('{"a":"doing"}');
   });
 
@@ -77,6 +82,7 @@ describe(createProgressStore, () => {
     const listener = vi.fn<() => void>();
     store.subscribe(listener);
     store.setStatus("a", "doing");
+
     expect(listener).toHaveBeenCalledOnce();
   });
 
@@ -85,6 +91,7 @@ describe(createProgressStore, () => {
     const listener = vi.fn<() => void>();
     store.subscribe(listener)();
     store.setStatus("a", "doing");
+
     expect(listener).not.toHaveBeenCalled();
   });
 
@@ -94,6 +101,7 @@ describe(createProgressStore, () => {
       onMap
     );
     store.setStatus("a", "done");
+
     expect(store.getSnapshot()).toStrictEqual(new Map([["a", "done"]]));
   });
 
@@ -102,6 +110,7 @@ describe(createProgressStore, () => {
       { getItem: refuse, setItem: () => {} },
       onMap
     );
+
     expect(store.getSnapshot().size).toBe(0);
   });
 
@@ -117,6 +126,7 @@ describe(createProgressStore, () => {
       onMap
     );
     store.setStatus("a", "doing");
+
     expect(store.getSnapshot()).toStrictEqual(
       new Map([
         ["b", "done"],

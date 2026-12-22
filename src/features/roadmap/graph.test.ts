@@ -273,6 +273,7 @@ describe(layoutGraph, () => {
       ])
     );
     const share = (2 * Math.PI - 2 * CATEGORY_GAP) / 5;
+
     expect([at.get("a"), at.get("e"), at.get("f")]).toStrictEqual(
       [
         -Math.PI / 2,
@@ -300,6 +301,7 @@ describe(layoutGraph, () => {
     ).nodes.filter(({ node: laid }) => laid.id === "b" || laid.id === "c");
     const width = networkWidth(5);
     const from = -Math.PI / 2 - width / 2;
+
     expect(
       placed.map(({ x, y }) => roundedAngle(Math.atan2(y, x)))
     ).toStrictEqual(
@@ -331,6 +333,7 @@ describe(layoutGraph, () => {
     ).nodes.map(({ x, y }) => roundedAngle(Math.atan2(y, x)));
     const width = networkWidth(4);
     const from = -Math.PI / 2 - width / 2;
+
     expect(angles).toStrictEqual(
       [
         -Math.PI / 2,
@@ -370,6 +373,7 @@ describe(layoutGraph, () => {
       tracks,
       categories
     );
+
     expect(nodes.map(({ x, y }) => Number.isFinite(x + y))).toStrictEqual([
       true,
       true,
@@ -382,6 +386,7 @@ describe(layoutGraph, () => {
       layout.nodes.map(({ key, x, y }) => [key, { x, y }])
     );
     const trunkEnding = "->trunk";
+
     expect({
       bent: layout.edges
         .filter((edge) => edge.part === "branch" || edge.id.includes("->bus-"))
@@ -418,6 +423,7 @@ describe(layoutGraph, () => {
 
   it("should run no line across a box it does not join when the real roadmap is laid out", () => {
     const layout = REAL_LAYOUT;
+
     expect(
       layout.edges.flatMap((edge) =>
         layout.nodes
@@ -437,6 +443,7 @@ describe(layoutGraph, () => {
     const categoryOf = new Map(
       TRACKS.map((track) => [track.id, track.category])
     );
+
     expect(
       layout.nodes
         .filter((box) => {
@@ -495,6 +502,7 @@ describe(layoutGraph, () => {
       { from: "missing", kind: "next", to: "a" },
       { from: "a", kind: "next", to: "b" },
     ];
+
     expect(
       layoutGraph(
         [node("a", "network", 1), node("b", "expertise", 1)],
@@ -535,6 +543,7 @@ describe(layoutGraph, () => {
     );
     const halfWidth = NODE_SIZE.width / 2 + 40;
     const halfHeight = NODE_SIZE.height / 2 + 40;
+
     expect({
       height: Math.round(bounds.height),
       width: Math.round(bounds.width),
@@ -559,6 +568,7 @@ describe(layoutGraph, () => {
     const ring =
       SECTOR_RADII.inner +
       Math.ceil(reach / CATEGORY_LABEL.ringStep) * CATEGORY_LABEL.ringStep;
+
     expect({
       at: sectors.map(({ labelAt }) => ({
         x: Math.round(labelAt.x) + 0,
@@ -579,6 +589,7 @@ describe(layoutGraph, () => {
       categories
     );
     const quarter = Math.PI / 2;
+
     expect(
       sectors.map(({ category, from, inner, label, outer, to }) => ({
         category,
@@ -657,6 +668,7 @@ describe("layoutGraph's sectors", () => {
       categories
     ).sectors.find((sector) => sector.category === "society");
     const share = (2 * Math.PI - 2 * CATEGORY_GAP) / 3;
+
     expect({
       from: society?.from.toFixed(6),
       outer: society?.outer,
@@ -675,6 +687,7 @@ describe("layoutGraph's sectors", () => {
       twoInOne,
       categories
     ).sectors.find((sector) => sector.category === "society");
+
     expect(society?.steps.map((step) => step.outer)).toStrictEqual([
       ringAt(1) + SECTOR_RADII.beyondOutermost,
       ringAt(3) + SECTOR_RADII.beyondOutermost,
@@ -688,6 +701,7 @@ describe("layoutGraph's sectors", () => {
       twoInOne,
       categories
     ).sectors.find((sector) => sector.category === "society");
+
     expect(society?.steps.map((step) => step.outer)).toStrictEqual([
       ringAt(3) + SECTOR_RADII.beyondOutermost,
       ringAt(3) + SECTOR_RADII.beyondOutermost,
@@ -703,6 +717,7 @@ describe("layoutGraph's sectors", () => {
     );
     const outer = ringAt(3) + SECTOR_RADII.beyondOutermost;
     const end = Math.cos(CATEGORY_GAP / 2) * outer;
+
     expect({
       bottom: Math.round(bounds.y + bounds.height),
       width: Math.round(bounds.width),
@@ -731,6 +746,7 @@ describe("layoutGraph's sectors", () => {
       CATEGORY_LABEL.largest / 2 +
       CATEGORY_LABEL.clearance
     );
+
     expect({
       labelAt: sectors.map(({ labelAt }) => ({
         x: Math.round(labelAt.x) + 0,
@@ -834,6 +850,7 @@ describe(edgePath, () => {
           .filter((_, index) => index % 2 === parity)
           .reduce((sum, value) => sum + value, 0) * 10
       ) / 10;
+
     expect([move, sumOf(0), sumOf(1)]).toStrictEqual(["M10 20", 300, -100]);
   });
 });
@@ -845,6 +862,7 @@ describe(previousOf, () => {
       { from: "c", kind: "next", to: "a" },
       { from: "b", kind: "next", to: "c" },
     ];
+
     expect(previousOf("a", edges)).toStrictEqual(["c"]);
   });
 });
@@ -1157,6 +1175,7 @@ describe("layoutGraph's shares and siblings", () => {
       ]
     );
     const { from, width } = spanOf(3);
+
     expect([angles.get("p"), angles.get("q")]).toStrictEqual(
       [from + width / 3, from + (5 * width) / 6].map(roundedAngle)
     );
@@ -1181,6 +1200,7 @@ describe("layoutGraph's shares and siblings", () => {
       ]
     );
     const { from, width } = spanOf(4);
+
     // The boxes touch their parents' corners, so the nudge that parts them
     // turns each a ten-thousandth of a radian.
     expect(
@@ -1210,6 +1230,7 @@ describe("layoutGraph's shares and siblings", () => {
       ]
     );
     const { from, width } = spanOf(3);
+
     expect([angles.get("y"), angles.get("x")]).toStrictEqual(
       [from + width / 3, from + width / 2].map(roundedAngle)
     );
@@ -1225,6 +1246,7 @@ describe("layoutGraph's shares and siblings", () => {
       ],
       [lead("a", "b"), lead("a", "c"), lead("b", "d")]
     );
+
     expect(angles.get("d")).toBe(angles.get("b"));
   });
 });
@@ -1317,6 +1339,7 @@ describe("layoutGraph's combs within combs", () => {
       ],
       [lead("p", "e"), lead("p", "f"), lead("f", "g")]
     );
+
     expect([at.get("e"), at.get("f"), at.get("g")]).toStrictEqual([
       { x: -across, y: top - row },
       { x: across, y: top - row },
@@ -1335,6 +1358,7 @@ describe("layoutGraph's combs within combs", () => {
       ],
       [lead("p", "g"), lead("p", "h"), lead("g", "g1"), lead("h", "h1")]
     );
+
     expect([at.get("g"), at.get("h")]).toStrictEqual([
       { x: -(across + COMB_GROUP_GAP), y: top - row },
       { x: 2 * across + COMB_GROUP_GAP, y: top - row },
@@ -1353,6 +1377,7 @@ describe("layoutGraph's combs within combs", () => {
       tracks,
       categories
     );
+
     expect(
       edges
         .filter((edge) => edge.targetIds.includes("c"))
@@ -1391,6 +1416,7 @@ describe("layoutGraph's wide combs", () => {
 
   it("should run a bus across each side of a row and rise a branch from it to each item when a node hangs a wide comb", () => {
     const busAt = top - (3 * row) / 4;
+
     expect(
       edges.map(({ from, id, kind, part, targetIds, to }) => ({
         from: { x: Math.round(from.x) + 0, y: Math.round(from.y) },
@@ -1542,6 +1568,7 @@ describe("layoutGraph's lines across tracks", () => {
       tracks,
       categories
     );
+
     expect(
       edges
         .filter((edge) => edge.targetIds.includes("c"))
@@ -1651,6 +1678,7 @@ describe("layoutGraph's comb blocks", () => {
     const { edges, nodes } = crowded("network");
     const { at, bends } = layoutOf(nodes, edges, tracks);
     const row = { x: 0, y: -SEPARATION_BOX.height };
+
     expect({
       apart: Math.round((at.get("q")?.x ?? 0) - (at.get("p")?.x ?? 0)),
       p: bends("p"),
@@ -1665,6 +1693,7 @@ describe("layoutGraph's comb blocks", () => {
   it("should keep two combs in their left-to-right order when they part sideways below the hub", () => {
     const { edges, nodes } = crowded("expertise");
     const { at } = layoutOf(nodes, edges, tracks);
+
     expect(Math.sign((at.get("p")?.x ?? 0) - (at.get("q")?.x ?? 0))).toBe(1);
   });
 
@@ -1687,6 +1716,7 @@ describe("layoutGraph's comb blocks", () => {
       ({ node: laid }) => laid.track === "network"
     );
     const root = network.find(({ key }) => key === "r");
+
     expect({
       outside: network
         .filter(
@@ -1725,6 +1755,7 @@ describe("layoutGraph's comb blocks", () => {
             .flatMap(({ x, y }) => [x, y])
         )
       );
+
     expect({
       outside: layout.nodes
         .filter(({ node: laid }) => laid.track === "network")
@@ -1761,6 +1792,7 @@ describe("layoutGraph's comb blocks", () => {
         { category: "society", id: "network", label: "人脈" },
       ]
     );
+
     expect({
       x: Math.round(at.get("r")?.x ?? Number.NaN) + 0,
       y: Math.round(at.get("r")?.y ?? Number.NaN),
@@ -1808,6 +1840,7 @@ const edgesOfSector = (sector: CategorySector) => {
 describe("layoutGraph's category names", () => {
   it("should set each category's name, with the clearance round it, wholly inside its own sector or wholly outside every sector, and clear of every box, every line, the hub's ring and the other names when the real roadmap is laid out", () => {
     const layout = REAL_LAYOUT;
+
     expect(
       layout.sectors.flatMap((sector) => {
         const size = clearBoxOf(sector.label, layout.categoryLabelSize);
@@ -1861,6 +1894,7 @@ describe("layoutGraph's category names", () => {
       height: 844,
       width: 390,
     });
+
     expect(
       Math.round(categoryLabelSize / unitsPerPixel)
     ).toBeGreaterThanOrEqual(8);
@@ -1880,6 +1914,7 @@ describe("layoutGraph's category names", () => {
     const outer = ringAt(1) + SECTOR_RADII.beyondOutermost;
     const halfWidth =
       (4 * CATEGORY_LABEL.largest * (1 + CATEGORY_LABEL.letterSpacing)) / 2;
+
     expect(
       sectors.map(({ labelAt }) => ({
         x: Math.round(labelAt.x),
@@ -1926,6 +1961,7 @@ describe("layoutGraph's comb order", () => {
         ({ node: placed, x }) => [placed.id, x]
       )
     );
+
     // a's right column stands clear to the left of b's left column.
     expect(
       Math.round((at.get("b0") ?? 0) - (at.get("a1") ?? 0))
@@ -1967,6 +2003,7 @@ describe("layoutGraph's packing", () => {
       (sector) => sector.category === "society"
     );
     const network = layout.nodes.filter(({ track }) => track === "network");
+
     expect({
       outsideOwnAngle: network.some((item) =>
         cornersOf(item, NODE_SIZE).some((corner) =>
@@ -2029,6 +2066,7 @@ describe("layoutGraph's packing", () => {
       twoInOne,
       categories
     );
+
     expect(
       layout.edges.flatMap((edge) =>
         layout.nodes
@@ -2051,6 +2089,7 @@ describe("layoutGraph's item ids", () => {
       tracks,
       categories
     );
+
     expect(nodes.map(({ key }) => key)).toStrictEqual([
       "constructor",
       "toString",

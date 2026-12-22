@@ -94,6 +94,7 @@ describe(shownMapOf, () => {
       layout,
       whole(() => true)
     );
+
     expect([shown.nodes, shown.edges]).toStrictEqual([
       layout.nodes,
       layout.edges,
@@ -105,6 +106,7 @@ describe(shownMapOf, () => {
       layout,
       whole(() => false)
     );
+
     expect([keysOf(shown.nodes), shown.edges]).toStrictEqual([["track"], []]);
   });
 
@@ -130,6 +132,7 @@ describe(shownMapOf, () => {
 
   it("should mark an open box as open and give no mark to a box with nothing laid out from it when both are drawn", () => {
     const { branches } = shownMapOf(layout, whole(openOnly("track", "b")));
+
     expect([branches.get("b"), branches.has("leaf")]).toStrictEqual([
       { kind: "open" },
       false,
@@ -161,6 +164,7 @@ describe(shownMapOf, () => {
       ],
     };
     const rightOpen = shownMapOf(meeting, whole(openOnly("top", "right")));
+
     expect([
       shownMapOf(meeting, whole(openOnly("top"))).branches.get("left"),
       keysOf(rightOpen.nodes),
@@ -191,6 +195,7 @@ describe(shownMapOf, () => {
       isStart: (start) => start.key === "b",
       reach: WHOLE_REACH,
     });
+
     expect([
       keysOf(shown.nodes),
       shown.edges.map(({ id }) => id),
@@ -199,6 +204,7 @@ describe(shownMapOf, () => {
 
   it("should draw the boxes only as deep as the reach and mark the open boxes it stops at as simplified when the reach is limited", () => {
     const shown = shownMapOf(layout, limited(1));
+
     expect([
       keysOf(shown.nodes),
       shown.branches.get("track"),
@@ -223,6 +229,7 @@ describe(shownMapOf, () => {
 
   it("should open a box past the reach and draw the boxes below it when the reach keeps that box", () => {
     const shown = shownMapOf(layout, limited(1, "a"));
+
     expect([keysOf(shown.nodes), shown.branches.get("shared")]).toStrictEqual([
       ["track", "a", "b", "shared"],
       { depth: 2, hidden: 1, kind: "simplified" },
@@ -252,6 +259,7 @@ describe(shownMapOf, () => {
         box("deepest", "under"),
       ],
     };
+
     expect(shownMapOf(uneven, limited(3)).branches.get("under")).toStrictEqual({
       depth: 3,
       hidden: 1,

@@ -112,6 +112,7 @@ describe(sayPrevious, () => {
 
   it("should keep the lesson as it is when the first line is on screen", () => {
     const position: LessonPosition = { said: ["a"], unsaid: ["b"] };
+
     expect(sayPrevious(position)).toBe(position);
   });
 });
@@ -416,6 +417,7 @@ describe("pressStep toward the next line", () => {
 
   it("should keep the lesson as it is when the last line is said", () => {
     const screen = screenOf({ position: AFTER });
+
     expect(pressStepNext(screen, "move")).toBe(screen);
   });
 });
@@ -490,6 +492,7 @@ describe("pressStep toward the line before", () => {
 
   it("should keep the lesson as it is when the first line is on screen, even while it types in", () => {
     const screen = screenOf({ reveal: "typing" });
+
     expect(pressStepPrevious(screen, "move")).toBe(screen);
   });
 });
@@ -524,6 +527,7 @@ describe(settleLine, () => {
 
   it("should keep the lesson as it is when the line stands still", () => {
     const screen = screenOf({ motion: "move" });
+
     expect(settleLine(screen)).toBe(screen);
   });
 });
@@ -541,6 +545,7 @@ describe(showPiece, () => {
 
   it("should keep the line typing when a piece before the last has appeared", () => {
     const screen = screenOf({ reveal: "typing" });
+
     expect(showPiece(screen, { ends: false, order: 0, text: "a" })).toBe(
       screen
     );
@@ -610,6 +615,7 @@ describe(locateLineClick, () => {
     ["scroller", "[data-lesson-code-source] code"],
   ])("should land on %s when the click starts on %s", (target, selector) => {
     const line = lineWithLinkAndDiagram();
+
     expect(locateLineClick(line.querySelector(selector) ?? line)).toBe(target);
   });
 
@@ -714,6 +720,7 @@ describe("the text effect turned off", () => {
 
   it("should bring the next line in typing when the reader turned the effect back on", () => {
     const screen = chooseTextEffect(screenOf({ textEffect: "none" }), "typing");
+
     expect(settleLine(pressStepNext(screen, "move")).reveal).toBe("typing");
   });
 });

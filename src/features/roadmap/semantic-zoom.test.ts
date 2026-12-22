@@ -99,6 +99,7 @@ describe(revealingView, () => {
     const view = { scale: 0.75, x: 10, y: 20 };
     const target = { x: 300, y: -100 };
     const revealed = revealingView(view, "detail", target, wide, SCREEN);
+
     expect([
       labelPixelsOn(revealed, wide, SCREEN),
       target.x * revealed.scale + revealed.x,
@@ -112,6 +113,7 @@ describe(revealingView, () => {
 
   it("should leave the view where it is when it is already that near", () => {
     const view = { scale: 1, x: 3, y: 4 };
+
     expect(
       revealingView(view, "detail", { x: 10, y: 20 }, VIEW_BOX, SCREEN)
     ).toStrictEqual(view);
@@ -194,6 +196,7 @@ describe(grainsToReveal, () => {
       ["open", { kind: "open" }],
       ["closed", { hidden: 4, kind: "closed" }],
     ]);
+
     expect([
       grainsToReveal(branches, "open"),
       grainsToReveal(branches, "closed"),

@@ -39,12 +39,14 @@ const largestOffset = (offsets: readonly number[]): number =>
 describe(sampleHandLine, () => {
   it("should start exactly on `from` and end exactly on `to` when the line has a length", () => {
     const points = sampleHandLine(FROM, LONG_TO, "a->b", EDGE_WAVE);
+
     expect([points.at(0), points.at(-1)]).toStrictEqual([FROM, LONG_TO]);
   });
 
   it("should space the points evenly along the line when the line has a length", () => {
     const points = sampleHandLine(FROM, LONG_TO, "a->b", EDGE_WAVE);
     const step = (LONG_TO.x - FROM.x) / EDGE_WAVE.segments;
+
     expect(
       points.map((point) => Math.round(point.x * 1000) / 1000)
     ).toStrictEqual(
@@ -62,6 +64,7 @@ describe(sampleHandLine, () => {
         )
       )
     );
+
     expect([
       Math.max(...largest) > EDGE_WAVE.maxOffset / 2,
       Math.max(...largest) <= EDGE_WAVE.maxOffset,
@@ -81,6 +84,7 @@ describe(sampleHandLine, () => {
         )
       )
     );
+
     expect([
       Math.max(...largest) > cap / 2,
       Math.max(...largest) <= cap,
@@ -89,6 +93,7 @@ describe(sampleHandLine, () => {
 
   it("should bend the same way across the line when the line runs another way", () => {
     const turned = { x: FROM.x, y: FROM.y + 600 };
+
     expect(
       measureSidewaysOffsets(
         sampleHandLine(FROM, turned, "a->b", EDGE_WAVE),
@@ -172,6 +177,7 @@ describe(sampleRoughLine, () => {
 
   it("should start exactly on `from` and end exactly on `to` when the line has a length", () => {
     const points = sampleRoughLine(FROM, LONG_TO, "a->b", EDGE_WAVE, ROUGH);
+
     expect([points.at(0), points.at(-1)]).toStrictEqual([FROM, LONG_TO]);
   });
 
@@ -183,6 +189,7 @@ describe(sampleRoughLine, () => {
 
   it("should keep the bend's steps when the line is too short for steps of its own", () => {
     const shortTo = { x: FROM.x + ROUGH.step * 2, y: FROM.y };
+
     expect(
       sampleRoughLine(FROM, shortTo, "a->b", EDGE_WAVE, ROUGH)
     ).toHaveLength(EDGE_WAVE.segments + 1);
@@ -192,6 +199,7 @@ describe(sampleRoughLine, () => {
     const largest = KEYS.map((key) =>
       largestOffset(measureRoughShifts(LONG_TO, key, ROUGH))
     );
+
     expect([
       Math.max(...largest) > ROUGH.amplitude * 0.7,
       Math.max(...largest) <= ROUGH.amplitude,
@@ -203,6 +211,7 @@ describe(sampleRoughLine, () => {
     const half = { ...ROUGH, waves: [{ wavelength: 13, weight: 0.5 }] };
     const whole = measureRoughShifts(LONG_TO, "a->b", one);
     const halved = measureRoughShifts(LONG_TO, "a->b", half);
+
     expect([
       largestOffset(whole) > 0.9,
       halved.every(
@@ -215,6 +224,7 @@ describe(sampleRoughLine, () => {
   it("should repeat the shift once per wavelength when the line runs on", () => {
     const one = { ...ROUGH, step: 1, waves: [{ wavelength: 20, weight: 1 }] };
     const shifts = measureRoughShifts(LONG_TO, "a->b", one);
+
     expect(
       Math.abs((shifts[100] ?? Number.NaN) - (shifts[120] ?? Number.NaN))
     ).toBeLessThan(0.01);
@@ -226,6 +236,7 @@ describe(sampleRoughLine, () => {
     const shortTo = { x: FROM.x + 24, y: FROM.y };
     const shifts = measureRoughShifts(shortTo, "a->b", flat);
     const full = shifts[6] ?? Number.NaN;
+
     expect(
       shifts.map((shift) => Math.round((shift / full) * 100) / 100 + 0)
     ).toStrictEqual([0, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, 0]);
@@ -264,6 +275,7 @@ describe(drawPolyline, () => {
       { x: 12.5, y: 0 },
       { x: 11, y: 4 },
     ] satisfies Array.NonEmptyReadonlyArray<LinePoint>;
+
     expect(drawPolyline(points)).toBe("M10 -2.5l2.5 2.5 -1.5 4");
   });
 
@@ -282,6 +294,7 @@ describe(drawPolyline, () => {
       y: index * -0.96,
     }));
     const drawn = endOfPolyline(drawPolyline(points));
+
     expect([
       Math.round(drawn.x * 10) / 10,
       Math.round(drawn.y * 10) / 10,

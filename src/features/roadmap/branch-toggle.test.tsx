@@ -26,6 +26,7 @@ const renderToggle = (
 describe(BranchToggle, () => {
   it("should read as collapsed and show the count when the branch is closed", () => {
     const { toggle } = renderToggle({ hidden: 22, kind: "closed" });
+
     expect([
       toggle.getAttribute("aria-expanded"),
       toggle.getAttribute("aria-label"),
@@ -39,6 +40,7 @@ describe(BranchToggle, () => {
       hidden: 5,
       kind: "simplified",
     });
+
     expect([
       toggle.getAttribute("aria-expanded"),
       toggle.dataset.branch,
@@ -48,6 +50,7 @@ describe(BranchToggle, () => {
 
   it("should read as expanded and show no text when the branch is open", () => {
     const { toggle } = renderToggle({ kind: "open" });
+
     expect([
       toggle.getAttribute("aria-expanded"),
       toggle.textContent,
@@ -57,6 +60,7 @@ describe(BranchToggle, () => {
   it("should toggle the box's branch when it is clicked", () => {
     const { onToggle, toggle } = renderToggle({ kind: "open" });
     fireEvent.click(toggle);
+
     expect(onToggle).toHaveBeenCalledWith("tm-frontend");
   });
 });

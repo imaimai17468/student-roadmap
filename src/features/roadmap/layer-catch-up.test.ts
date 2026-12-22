@@ -59,6 +59,7 @@ describe(withLayerView, () => {
 
   it("should leave every layer as it was when no layer sits at the index", () => {
     const layerViews = [START, START];
+
     expect(withLayerView(layerViews, 2, SETTLED)).toBe(layerViews);
   });
 });
@@ -72,6 +73,7 @@ describe(createLayerCatchUp, () => {
     const afterOneFrame = [...drawn];
     runFrame();
     runFrame();
+
     expect({
       afterOneFrame,
       afterThreeFrames: drawn,
@@ -97,6 +99,7 @@ describe(createLayerCatchUp, () => {
       () => true,
       () => {}
     ).start(SETTLED);
+
     expect(waiting.size).toBe(0);
   });
 
@@ -109,6 +112,7 @@ describe(createLayerCatchUp, () => {
     runFrame();
     current.view = LATER;
     runFrame();
+
     expect({ drawn, waitingFrames: waiting.size }).toStrictEqual({
       drawn: [[0, SETTLED]],
       waitingFrames: 0,
@@ -122,6 +126,7 @@ describe(createLayerCatchUp, () => {
     catchUp.start(LATER);
     const waitingFrames = waiting.size;
     runFrame();
+
     expect({ drawn, waitingFrames }).toStrictEqual({
       drawn: [
         [0, SETTLED],
@@ -137,6 +142,7 @@ describe(createLayerCatchUp, () => {
     runFrame();
     catchUp.stop();
     runFrame();
+
     expect({ drawn, waitingFrames: waiting.size }).toStrictEqual({
       drawn: [[0, SETTLED]],
       waitingFrames: 0,

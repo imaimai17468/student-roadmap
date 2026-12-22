@@ -270,6 +270,7 @@ describe(focusedOn, () => {
       FIT_VIEW,
       PLACES
     );
+
     expect(
       narrowed.kind === "focused" && [
         isBranchOpen(narrowed.branches, BACKEND),
@@ -291,6 +292,7 @@ describe(focusedOn, () => {
       FIT_VIEW,
       PLACES
     );
+
     expect(
       isBranchOpen(branchesOf(again, OUTLINE_BRANCHES), MEANS)
     ).toBeTruthy();
@@ -316,6 +318,7 @@ describe(focusedOn, () => {
       FIT_VIEW,
       PLACES
     );
+
     expect(targetOf(tech)).toStrictEqual(boxTarget("tech"));
   });
 
@@ -329,6 +332,7 @@ describe(focusedOn, () => {
 describe(withShownBranches, () => {
   it("should hand back the same map when the branches it draws are the ones given", () => {
     const shown = { focus: focusedOnMeans, saved: OUTLINE_BRANCHES };
+
     expect(
       withShownBranches(shown, branchesOf(focusedOnMeans, OUTLINE_BRANCHES))
     ).toBe(shown);
@@ -348,6 +352,7 @@ describe(withShownBranches, () => {
       { focus: focusedOnMeans, saved: OUTLINE_BRANCHES },
       EXPANDED_BRANCHES
     );
+
     expect([branchesOf(shown.focus, shown.saved), shown.saved]).toStrictEqual([
       EXPANDED_BRANCHES,
       OUTLINE_BRANCHES,
@@ -362,6 +367,7 @@ describe(revealedEverywhere, () => {
       ["testing"],
       PLACES.boxes
     );
+
     expect([
       isBranchOpen(shown.saved, FRONTEND),
       isBranchOpen(branchesOf(shown.focus, shown.saved), FRONTEND),
@@ -374,6 +380,7 @@ describe(revealedEverywhere, () => {
       ["testing"],
       PLACES.boxes
     );
+
     expect([shown.focus, isBranchOpen(shown.saved, MEANS)]).toStrictEqual([
       WHOLE_MAP,
       true,
@@ -388,6 +395,7 @@ describe(collapsedFor, () => {
 
   it("should keep the focused box open and close the rest when a focused box is collapsed", () => {
     const collapsed = collapsedFor({ key: "means", kind: "box" }, PLACES);
+
     expect(
       [MEANS, FRONTEND].map((each) => isBranchOpen(collapsed, each))
     ).toStrictEqual([true, false]);
@@ -441,6 +449,7 @@ describe(widenedTowards, () => {
       FIT_VIEW,
       PLACES
     );
+
     expect([
       targetOf(widened),
       widened.kind === "focused" && widened.returnView,
@@ -460,6 +469,7 @@ describe(boxBoundsOf, () => {
   it("should span every box with the padding round them when there are boxes", () => {
     const halfWidth = NODE_SIZE.width / 2 + FOCUS_FRAME.padding;
     const halfHeight = NODE_SIZE.height / 2 + FOCUS_FRAME.padding;
+
     expect(
       boxBoundsOf(
         [
@@ -485,6 +495,7 @@ describe(focusFrame, () => {
   it("should keep the trail's room at the top and a margin round the rest when the map is larger than both", () => {
     const { screenMargin } = FOCUS_FRAME;
     const topClearance = 60;
+
     expect(
       focusFrame({ height: 800, left: 10, top: 20, width: 1000 }, topClearance)
     ).toStrictEqual({
@@ -533,6 +544,7 @@ describe(scopeViewOf, () => {
   it("should zoom in no further than a label is readable at and centre the scope when the scope fits at the readable scale", () => {
     const scope = { height: 100, width: 100, x: 200, y: 200 };
     const view = scopeViewOf(scope, start, "readable", frame, viewBox, rect);
+
     expect([view.scale, graphPointAtAnchor(view)]).toStrictEqual([
       readable,
       { x: 250, y: 250 },
@@ -542,6 +554,7 @@ describe(scopeViewOf, () => {
   it("should fit the scope below the readable scale when it fits at the least share", () => {
     const scope = { height: 2500, width: 2500, x: 0, y: 0 };
     const view = scopeViewOf(scope, start, "readable", frame, viewBox, rect);
+
     expect([view.scale, graphPointAtAnchor(view)]).toStrictEqual([
       0.8,
       { x: 1250, y: 1250 },
@@ -551,6 +564,7 @@ describe(scopeViewOf, () => {
   it("should stay at the least share and centre on the start when the scope does not fit at it", () => {
     const scope = { height: 4000, width: 4000, x: 0, y: 0 };
     const view = scopeViewOf(scope, start, "readable", frame, viewBox, rect);
+
     expect([view.scale, graphPointAtAnchor(view)]).toStrictEqual([
       least,
       { x: 5, y: 5 },
@@ -564,6 +578,7 @@ describe(scopeViewOf, () => {
     };
     const scope = { height: 1000, width: 1000, x: 0, y: 0 };
     const view = scopeViewOf(scope, start, "readable", narrow, viewBox, rect);
+
     expect([view.scale, graphPointAtAnchor(view)]).toStrictEqual([
       least,
       { x: 500, y: 500 },
@@ -573,6 +588,7 @@ describe(scopeViewOf, () => {
   it("should zoom out past the least share to fit the whole scope round its centre when the whole scope is framed", () => {
     const scope = { height: 4000, width: 4000, x: 0, y: 0 };
     const view = scopeViewOf(scope, start, "whole", frame, viewBox, rect);
+
     expect([view.scale, graphPointAtAnchor(view)]).toStrictEqual([
       MIN_SCALE,
       { x: 2000, y: 2000 },

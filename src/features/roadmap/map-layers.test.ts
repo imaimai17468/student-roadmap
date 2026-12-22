@@ -75,6 +75,7 @@ describe(mapLayersOf, () => {
 
   it("should split the boxes into runs of about the same size that keep their order when the boxes take several layers", () => {
     const runs = layers.flatMap(nodeRunsOf);
+
     expect({
       inOrder: runs.flat(),
       sizes: runs.map((run) => run.length),

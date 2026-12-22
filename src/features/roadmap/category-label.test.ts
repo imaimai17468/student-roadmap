@@ -178,6 +178,7 @@ describe(placeCategoryLabels, () => {
       640 + (half.width + CATEGORY_LABEL.clearance),
       half.height + CATEGORY_LABEL.clearance
     );
+
     expect(
       placed(
         placeAnySize([sectorOf(-Math.PI / 4, Math.PI / 4, outer)], {
@@ -267,6 +268,7 @@ describe(placeCategoryLabels, () => {
       x: -1600 + 60 * (index % 54),
       y: -1600 + 60 * Math.floor(index / 54),
     })).filter(({ x, y }) => y > -300 || Math.abs(x) > 900);
+
     expect(
       placed(
         placeAnySize(
@@ -286,6 +288,7 @@ describe(placeCategoryLabels, () => {
       x: -1600 + 60 * (index % 54),
       y: -1600 + 60 * Math.floor(index / 54),
     })).filter(({ x, y }) => y > -300 || Math.abs(x) > 900);
+
     expect(
       placed(
         placeAnySize(
