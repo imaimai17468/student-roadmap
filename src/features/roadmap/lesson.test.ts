@@ -13,6 +13,7 @@ import {
   SURFACE_OF_STAGE,
   canPressNext,
   canPressPrevious,
+  chooseTextEffect,
   classifyLine,
   classifyLineClick,
   classifyLineOnScreen,
@@ -172,6 +173,7 @@ const screenOf = (fields: Partial<LessonScreen>): LessonScreen => ({
   reveal: "whole",
   stage: "shown",
   step: "next",
+  textEffect: "typing",
   ...fields,
 });
 
@@ -188,7 +190,7 @@ describe(openScreen, () => {
   ])(
     "should show the first line in place, coming in %s, when the lesson opens with %s",
     (motion, reveal) => {
-      expect(openScreen(["a", "b"], motion, 1)).toStrictEqual(
+      expect(openScreen(["a", "b"], motion, 1, "typing")).toStrictEqual(
         screenOf({ reveal })
       );
     }
@@ -243,7 +245,7 @@ describe("each kind of line coming in", () => {
   ])(
     "should come in %s when the lesson opens moving on %o",
     (_, line, reveal) => {
-      expect(openScreen([line, "b"], "move", 1).reveal).toBe(reveal);
+      expect(openScreen([line, "b"], "move", 1, "typing").reveal).toBe(reveal);
     }
   );
 });
@@ -273,7 +275,7 @@ describe(placeHeadingTo, () => {
 describe("a lesson opening where the reader left it", () => {
   it("should open on the kept line with the lines before it said and the rest still to come when a place is kept", () => {
     expect(
-      openScreen(["a", "b", "c", "d"], "instant", 3).position
+      openScreen(["a", "b", "c", "d"], "instant", 3, "typing").position
     ).toStrictEqual({
       said: ["a", "b", "c"],
       unsaid: ["d"],
@@ -281,19 +283,23 @@ describe("a lesson opening where the reader left it", () => {
   });
 
   it("should bring the kept line in as its own kind says, whole for a diagram, when the lesson opens on it moving", () => {
-    expect(openScreen(["a", DIAGRAM], "move", 2).reveal).toBe("whole");
+    expect(openScreen(["a", DIAGRAM], "move", 2, "typing").reveal).toBe(
+      "whole"
+    );
   });
 
   it("should open on the last line when the kept place lies past the end", () => {
-    expect(openScreen(["a", "b"], "instant", 9).position.unsaid).toStrictEqual(
-      []
-    );
+    expect(
+      openScreen(["a", "b"], "instant", 9, "typing").position.unsaid
+    ).toStrictEqual([]);
   });
 });
 
 describe("a diagram coming in", () => {
   it("should show the first line whole when the lesson opens moving on a diagram, which has no text to type", () => {
-    expect(openScreen([DIAGRAM, "b"], "move", 1).reveal).toBe("whole");
+    expect(openScreen([DIAGRAM, "b"], "move", 1, "typing").reveal).toBe(
+      "whole"
+    );
   });
 
   it("should bring the next line in whole when it is a diagram and switches in at once", () => {
@@ -670,13 +676,62 @@ describe(positionAfter, () => {
 
 describe(resumeScreen, () => {
   it("should stand the line the reader was on whole and still when they come back from reading the lesson whole", () => {
-    expect(resumeScreen(["a", "b", "c"], 2)).toStrictEqual({
+    expect(resumeScreen(["a", "b", "c"], 2, "none")).toStrictEqual({
       motion: "instant",
       position: { said: ["a", "b"], unsaid: ["c"] },
       reveal: "whole",
       stage: "shown",
       step: "next",
+      textEffect: "none",
     } satisfies LessonScreen);
+  });
+});
+
+describe("the text effect turned off", () => {
+  it.each<readonly [Motion]>([["move"], ["fade"], ["instant"]])(
+    "should show the first line whole when the lesson opens with %s and the effect off",
+    (motion) => {
+      expect(openScreen(["a", "b"], motion, 1, "none")).toStrictEqual(
+        screenOf({ textEffect: "none" })
+      );
+    }
+  );
+
+  it("should bring the next line in whole, still moving, when the effect is off", () => {
+    expect(
+      settleLine(
+        screenOf({ motion: "move", stage: "leaving", textEffect: "none" })
+      )
+    ).toStrictEqual(
+      screenOf({
+        motion: "move",
+        position: AFTER,
+        stage: "entering",
+        textEffect: "none",
+      })
+    );
+  });
+
+  it("should bring the next line in typing when the reader turned the effect back on", () => {
+    const screen = chooseTextEffect(screenOf({ textEffect: "none" }), "typing");
+    expect(settleLine(pressStepNext(screen, "move")).reveal).toBe("typing");
+  });
+});
+
+describe(chooseTextEffect, () => {
+  it("should show the whole line at once when the reader turns the effect off while it types in", () => {
+    expect(
+      chooseTextEffect(screenOf({ reveal: "typing" }), "none")
+    ).toStrictEqual(screenOf({ reveal: "whole", textEffect: "none" }));
+  });
+
+  it("should leave a line typing in as it is when the reader turns the effect on", () => {
+    expect(
+      chooseTextEffect(
+        screenOf({ reveal: "typing", textEffect: "none" }),
+        "typing"
+      )
+    ).toStrictEqual(screenOf({ reveal: "typing" }));
   });
 });
 

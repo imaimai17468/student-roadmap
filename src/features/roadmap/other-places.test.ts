@@ -22,6 +22,7 @@ const box = (
   key,
   node: item(id),
   parentId,
+  parentKeys: [],
   track: "expertise",
   x: 0,
   y: 0,

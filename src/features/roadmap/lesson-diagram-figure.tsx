@@ -4,6 +4,7 @@ import { pickDiagramArrival } from "./diagram-step.ts";
 import type { LessonDiagram } from "./graph.ts";
 import { LessonDiagramDrawing } from "./lesson-diagram-drawing.tsx";
 import { loadDiagramTree } from "./lesson-diagram-trees.ts";
+import { LessonFigureCaption } from "./lesson-figure-caption.tsx";
 
 export interface LessonDiagramFigureProps {
   /** What the line before showed of the same diagram, or `none` where it showed none of it. */
@@ -12,7 +13,8 @@ export interface LessonDiagramFigureProps {
 }
 
 /**
- * A diagram in a lesson's bubble, with its description under it. The
+ * A diagram in a lesson's bubble, with its description under it and the
+ * owner's note on it, where it has one, under that. The
  * description is what assistive technology reads, so the drawing itself is
  * hidden from it, and it is what a reader sees where the drawing is missing.
  * A further step of the diagram on the line before is marked as one, so the
@@ -40,9 +42,10 @@ export const LessonDiagramFigure = ({
           </Suspense>
         )}
       </div>
-      <figcaption className="text-muted-foreground">
-        {diagram.description}
-      </figcaption>
+      <LessonFigureCaption
+        description={diagram.description}
+        note={diagram.note}
+      />
     </figure>
   );
 };

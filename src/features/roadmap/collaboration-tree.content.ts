@@ -122,7 +122,7 @@ export const COLLABORATION_OUTLINE: readonly OutlineEntry[] = [
     id: "cw-team",
     lines: COLLABORATION_LESSON_LINES["cw-team"],
     summary:
-      "チームで同じ目的に向かって動くために、一人ひとりが何をするのかを、案内役と話しながら知る。",
+      "自分一人が効率的に仕事を進めることとチームとして成果を生み出すことの違い、互いの力を組み合わせ、他者が活動できる状態を作ることを、案内役と話しながら知る。",
     timing: "チームで活動する前に",
     title: "協働・チームワーク",
     under: [

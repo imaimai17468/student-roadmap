@@ -38,7 +38,8 @@ export interface Rect extends Size {
 
 export const FIT_VIEW: View = { scale: 1, x: 0, y: 0 };
 
-const clampScale = (scale: number): number =>
+/** `scale` held between the least and the most the map zooms to. */
+export const clampScale = (scale: number): number =>
   Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
 
 /** Zooms by `factor` while keeping `anchor`, in viewBox units, in place. */
@@ -102,6 +103,24 @@ export const clientToViewBox = (
   return {
     x: viewBox.x + (client.x - offsetX) / ratio,
     y: viewBox.y + (client.y - offsetY) / ratio,
+  };
+};
+
+/**
+ * The client point the graph point `point` is drawn at under `view`, for an
+ * SVG whose viewBox is `viewBox` fitted into `rect` with `meet`.
+ */
+export const graphToClient = (
+  view: View,
+  point: Point,
+  viewBox: Bounds,
+  rect: Rect
+): Point => {
+  const corner = clientToViewBox({ x: 0, y: 0 }, viewBox, rect);
+  const ratio = pixelsPerUnit(viewBox, rect);
+  return {
+    x: (point.x * view.scale + view.x - corner.x) * ratio,
+    y: (point.y * view.scale + view.y - corner.y) * ratio,
   };
 };
 
@@ -175,6 +194,10 @@ export const initialView = (
     centreOf(viewBox)
   );
 };
+
+/** The view the map opens with and 「表示をリセット」 returns to, zoomed in on the hub where it zooms. */
+export const openingView = (viewBox: Bounds, rect: Size): View =>
+  initialView(viewBox, rect, { x: 0, y: 0 });
 
 export type KeyCommand =
   | { readonly kind: "pan"; readonly delta: Point }
@@ -273,6 +296,16 @@ export const focusView = (
 };
 
 /**
+ * The scale that fits the graph box `box` into `room`, in CSS pixels, where a
+ * graph unit takes `ratio` CSS pixels at scale 1.
+ */
+export const fittingScale = (box: Bounds, room: Size, ratio: number): number =>
+  Math.min(
+    room.width / (box.width * ratio),
+    room.height / (box.height * ratio)
+  );
+
+/**
  * Brings the graph box `box` to the client point `anchor`, at the scale
  * `focusView` would pick, zoomed out where that leaves the box larger than
  * `room`, in CSS pixels.
@@ -287,10 +320,7 @@ export const frameView = (
 ): View => {
   const ratio = pixelsPerUnit(viewBox, rect);
   const readable = Math.max(view.scale, READABLE_PIXELS_PER_UNIT / ratio);
-  const fitting = Math.min(
-    room.width / (box.width * ratio),
-    room.height / (box.height * ratio)
-  );
+  const fitting = fittingScale(box, room, ratio);
   return centerOn(
     clampScale(Math.min(readable, fitting)),
     { x: box.x + box.width / 2, y: box.y + box.height / 2 },
@@ -298,20 +328,17 @@ export const frameView = (
   );
 };
 
+/** A key command that moves the view from where it is. */
+export type MoveCommand = Extract<KeyCommand, { kind: "pan" | "zoom" }>;
+
 /** The view after `command`, zooming around `center` in viewBox units. */
 export const applyKeyCommand = (
   view: View,
-  command: KeyCommand,
+  command: MoveCommand,
   center: Point
 ): View => {
   if (command.kind === "pan") {
     return panBy(view, command.delta);
   }
-  if (command.kind === "zoom") {
-    return zoomAt(view, command.factor, center);
-  }
-  if (command.kind === "fit") {
-    return FIT_VIEW;
-  }
-  return view;
+  return zoomAt(view, command.factor, center);
 };

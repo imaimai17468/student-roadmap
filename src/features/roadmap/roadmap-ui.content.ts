@@ -53,11 +53,27 @@ export const PAGE_COPY = {
   alsoUnderEnding: "にもあります",
   elsewhereNote: "ほかの場所にもあります",
   keyboardHint:
-    "Tab で項目を移動し Enter で開く。矢印キーで移動、+ と - で拡大縮小、0 で全体表示。",
+    "Tab で項目を移動し Enter で開く。矢印キーで移動、+ と - で拡大縮小、0 で全体表示（フォーカス中はその範囲の全体）。",
   linksHeading: "参考資料",
   opensInNewTab: "（新しいタブで開きます）",
   title: "いまいまいのエンジニアになるまで",
   underEnding: "の下",
+};
+
+/** The words of the toggle that shows or hides the boxes below a box on the map. */
+export const BRANCH_COPY = {
+  below: "の下の",
+  unit: "項目",
+};
+
+/** The words of narrowing the map to one part of it and leaving that part. */
+export const FOCUS_COPY = {
+  fitScope: "範囲全体を表示",
+  fitWhole: "全体を表示",
+  focus: "この領域にフォーカス",
+  trail: "表示している範囲",
+  whole: "全体",
+  wholeBack: "全体に戻る",
 };
 
 /** The words of the contrast material: its colour inputs, its samples and the criteria it checks. */
@@ -75,6 +91,40 @@ export const CONTRAST_COPY = {
   textColor: "文字の色",
 };
 
+/**
+ * The words of the sharing material: its two choices, the two forms and their
+ * fields, what a change asks of each form, and what it says about each change.
+ */
+export const SHARING_COPY = {
+  admin: "管理者登録フォーム",
+  approval: "管理者側だけ承認欄が必要になった",
+  approvalField: "承認",
+  changeLegend: "加える変更",
+  customer: "顧客登録フォーム",
+  email: "メールアドレス",
+  fieldFix: "入力欄共通の不具合を直す",
+  fieldsOnly: "フォームを分離し、入力欄だけを共通化",
+  fieldsOnlyBuild: "個別のフォーム ＋ 共通の入力欄",
+  impact: {
+    change: "変更する",
+    check: "影響を確認する",
+    fix: "修正が届く",
+    none: "",
+  },
+  name: "氏名",
+  planLegend: "共通化の方法",
+  submit: "登録",
+  summary: {
+    "approval-fields-only": "管理者フォームを変更すればよい。",
+    "approval-whole-form":
+      "共通フォームの変更と顧客側への影響確認が必要（条件分岐やPropsで分けられる）。",
+    "field-fix": "基礎要素を共通化している両案で修正を共有できる。",
+    idle: "変更を選ぶと、変更が及ぶ範囲が示される。",
+  },
+  wholeForm: "フォーム全体を共通化",
+  wholeFormBuild: "共通フォーム",
+};
+
 export const LESSON_COPY = {
   backToMenu: "メニューに戻る",
   complete: "完了",
@@ -90,6 +140,9 @@ export const LESSON_COPY = {
   revealThought: "考えを見る",
   slide: "スライド",
   start: "はじめる",
+  textEffect: "文字の演出",
+  textEffectNone: "なし",
+  textEffectTyping: "あり",
   whole: "全文",
   wholeText: "話の全文",
 };

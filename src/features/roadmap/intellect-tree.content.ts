@@ -23,7 +23,7 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
     id: "il-logic",
     lines: INTELLECT_LESSON_LINES["il-logic"],
     summary:
-      "筋道を立てて考え、結論がどれだけ確かなのかを判断するための考え方を、案内役と話しながら知る。",
+      "事実・前提・推論を区別し、論理的思考を他者の誤りを指摘するためではなく、自分自身の考えや判断を検討するための能力として身につけることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "論理的思考・推論",
     under: [
@@ -275,7 +275,7 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
     id: "il-language",
     lines: INTELLECT_LESSON_LINES["il-language"],
     summary:
-      "文章から書き手が結論に至るまでの考えをたどることと、書くことで自分の考えを整理することを、案内役と話しながら知る。",
+      "言葉を知ることでそれまで見えていなかった区別に気づけることと、文章や異なる言語を通じて、他者がどのように世界を捉えているのかに触れられることを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "言語・読解",
     under: [
@@ -625,7 +625,7 @@ export const INTELLECT_OUTLINE: readonly OutlineEntry[] = [
     id: "il-ethics",
     lines: INTELLECT_LESSON_LINES["il-ethics"],
     summary:
-      "何が望ましいのかを考え、自分の判断を振り返ることを、案内役と話しながら知る。",
+      "対立する価値に唯一の正解があるとは限らないことと、自分の価値観を認識し、他者の価値観にも向き合いながら自ら判断することを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "倫理・価値判断",
     under: [

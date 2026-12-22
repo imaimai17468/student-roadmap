@@ -10,6 +10,7 @@ import { LessonSlide } from "./lesson-slide.tsx";
 import { LessonWholeText } from "./lesson-whole-text.tsx";
 import type { LineStep, ReadingMode } from "./lesson.ts";
 import {
+  chooseTextEffect,
   openScreen,
   pickLineToResume,
   placeHeadingTo,
@@ -21,6 +22,7 @@ import {
 } from "./lesson.ts";
 import type { Motion } from "./motion.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
+import type { TextEffectStore } from "./text-effect-store.ts";
 
 /**
  * The halftone's own sizes in pixels, which the card's notch and band take
@@ -51,6 +53,11 @@ export interface LessonViewProps {
   readonly previousButtonRef: Ref<HTMLButtonElement>;
   /** The line, counted from 1, the lesson opens on: where the reader left it. */
   readonly startPlace: number;
+  /**
+   * The text effect the reader chose, read as the lesson opens, and where a
+   * new choice is kept for the lessons after this one.
+   */
+  readonly textEffect: TextEffectStore;
   readonly title: string;
 }
 
@@ -70,10 +77,11 @@ export const LessonView = ({
   onPlaceChange,
   previousButtonRef,
   startPlace,
+  textEffect,
   title,
 }: LessonViewProps) => {
   const [screen, setScreen] = useState(() =>
-    openScreen(lines, currentMotion(), startPlace)
+    openScreen(lines, currentMotion(), startPlace, textEffect.current())
   );
   const [mode, setMode] = useState<ReadingMode>("slide");
   const viewRef = useRef<HTMLElement>(null);
@@ -107,7 +115,7 @@ export const LessonView = ({
       maxScrollTop: scroller.scrollHeight - scroller.clientHeight,
       scrollTop: scroller.scrollTop,
     });
-    setScreen(resumeScreen(lines, count));
+    setScreen(resumeScreen(lines, count, screen.textEffect));
     onPlaceChange(count);
     setMode("slide");
   };
@@ -195,6 +203,10 @@ export const LessonView = ({
                 {mode === "slide" && (
                   <LessonSlide
                     nextButtonRef={nextButtonRef}
+                    onChooseTextEffect={(effect) => {
+                      textEffect.keep(effect);
+                      setScreen((current) => chooseTextEffect(current, effect));
+                    }}
                     onPieceShown={(piece) => {
                       setScreen((current) => showPiece(current, piece));
                     }}

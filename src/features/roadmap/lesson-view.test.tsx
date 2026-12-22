@@ -5,8 +5,28 @@ import { render } from "@/shared/testing/render";
 import type { LessonLines } from "./graph.ts";
 import type { ReadingModeSurface } from "./lesson-reading-mode.tsx";
 import { LessonView } from "./lesson-view.tsx";
+import type { TextEffect } from "./lesson.ts";
+import type { TextEffectStore } from "./text-effect-store.ts";
 
 const noop = () => {};
+
+/** A reader who keeps the typing effect and never changes it. */
+const KEEPS_TYPING: TextEffectStore = {
+  current: () => "typing",
+  keep: noop,
+};
+
+/** A store that starts on `effect` and records each choice the reader makes. */
+const recordingStore = (effect: TextEffect) => {
+  const chosen: TextEffect[] = [];
+  const store: TextEffectStore = {
+    current: () => effect,
+    keep: (next) => {
+      chosen.push(next);
+    },
+  };
+  return { chosen, store };
+};
 
 /**
  * jsdom lays nothing out, so it gives an element no `scrollTo`, which the
@@ -52,6 +72,7 @@ const renderLesson = (lines: LessonLines) =>
       onPlaceChange={noop}
       previousButtonRef={createRef()}
       startPlace={1}
+      textEffect={KEEPS_TYPING}
       title="UIライブラリ・フレームワーク"
     />
   );
@@ -121,6 +142,7 @@ describe(LessonView, () => {
         onPlaceChange={noop}
         previousButtonRef={createRef()}
         startPlace={1}
+        textEffect={KEEPS_TYPING}
         title="レイヤーと依存性逆転"
       />
     );
@@ -190,6 +212,7 @@ describe(LessonView, () => {
         }}
         previousButtonRef={createRef()}
         startPlace={3}
+        textEffect={KEEPS_TYPING}
         title="続きから"
       />
     );
@@ -219,6 +242,7 @@ describe(LessonView, () => {
         }}
         previousButtonRef={createRef()}
         startPlace={1}
+        textEffect={KEEPS_TYPING}
         title="動く一歩"
       />
     );
@@ -251,6 +275,7 @@ describe(LessonView, () => {
         onPlaceChange={noop}
         previousButtonRef={createRef()}
         startPlace={1}
+        textEffect={KEEPS_TYPING}
         title="図の出方"
       />
     );
@@ -374,5 +399,61 @@ describe(LessonView, () => {
     expect(container.querySelector("[data-lesson-place]")?.textContent).toBe(
       "4 / 4"
     );
+  });
+
+  it("should show the typing line whole at once and keep the choice when the reader turns the text effect off", () => {
+    giveElementsScrollTo();
+    const { chosen, store } = recordingStore("typing");
+    const { container, getByRole } = render(
+      <LessonView
+        currentMotion={() => "move"}
+        lines={["一", "二"]}
+        nextButtonRef={createRef()}
+        onComplete={noop}
+        onLeave={noop}
+        onPlaceChange={noop}
+        previousButtonRef={createRef()}
+        startPlace={1}
+        textEffect={store}
+        title="文字の演出"
+      />
+    );
+    const typed = () =>
+      container.querySelector<HTMLElement>("[data-lesson-typed]")?.dataset
+        .lessonTyped;
+    const toggle = getByRole("button", { name: "文字の演出" });
+    const before = [typed(), toggle.getAttribute("aria-pressed")];
+
+    fireEvent.click(toggle);
+
+    expect([
+      ...before,
+      typed(),
+      toggle.getAttribute("aria-pressed"),
+      chosen,
+    ]).toStrictEqual(["typing", "true", "whole", "false", ["none"]]);
+  });
+
+  it("should open a lesson with its lines whole when the reader turned the text effect off in an earlier one", () => {
+    giveElementsScrollTo();
+    const { container } = render(
+      <LessonView
+        currentMotion={() => "move"}
+        lines={["一", "二"]}
+        nextButtonRef={createRef()}
+        onComplete={noop}
+        onLeave={noop}
+        onPlaceChange={noop}
+        previousButtonRef={createRef()}
+        startPlace={1}
+        textEffect={recordingStore("none").store}
+        title="文字の演出"
+      />
+    );
+
+    expect(
+      container.querySelector<HTMLElement>("[data-lesson-typed]")?.dataset
+        .lessonTyped
+    ).toBe("whole");
   });
 });

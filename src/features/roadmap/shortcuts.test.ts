@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { KEY_ZOOM_STEP } from "./map.tuning.ts";
 import type { Shortcut, Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
 
@@ -38,13 +39,14 @@ describe(shortcutFor, () => {
       { kind: "none" },
     ],
     [
-      "a map key is pressed",
-      "0",
+      "a key that moves the map is pressed",
+      "+",
       false,
       false,
       "map",
-      { command: { kind: "fit" }, kind: "map" },
+      { command: { factor: KEY_ZOOM_STEP, kind: "zoom" }, kind: "map" },
     ],
+    ["the fit key is pressed", "0", false, false, "map", { kind: "fit" }],
     [
       "a key with no meaning is pressed",
       "x",

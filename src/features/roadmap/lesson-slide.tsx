@@ -3,7 +3,13 @@ import type { AnimationEvent, MouseEvent, Ref } from "react";
 import { cn } from "@/shared/lib/utils";
 import { readDiagramBeforeOnScreen } from "./diagram-step.ts";
 import { LessonBubble } from "./lesson-bubble.tsx";
-import type { LessonScreen, LineStep, TypedPiece } from "./lesson.ts";
+import { LessonTextEffect } from "./lesson-text-effect.tsx";
+import type {
+  LessonScreen,
+  LineStep,
+  TextEffect,
+  TypedPiece,
+} from "./lesson.ts";
 import {
   canPressNext,
   canPressPrevious,
@@ -16,7 +22,7 @@ import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
 /** The look 「前へ」 and 「次へ」 share. */
 const LESSON_STEP_BUTTON =
-  "inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-base font-medium text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 sm:h-10 [&_svg]:size-5";
+  "inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-base whitespace-nowrap font-medium text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 sm:h-10 [&_svg]:size-5";
 
 /**
  * Where focus sits on a control inside the line on screen, such as
@@ -54,6 +60,8 @@ const showLineFromTop = (line: HTMLDivElement | null) => {
 export interface LessonSlideProps {
   /** 「次へ」: the control focus moves to when the lesson opens, and the one → presses. */
   readonly nextButtonRef: Ref<HTMLButtonElement>;
+  /** Called when the reader turns the typing of new lines on or off. */
+  readonly onChooseTextEffect: (effect: TextEffect) => void;
   /** Called as each piece of the line typing in appears. */
   readonly onPieceShown: (piece: TypedPiece) => void;
   /** Called when the line has finished coming in or going away. */
@@ -67,10 +75,11 @@ export interface LessonSlideProps {
 
 /**
  * A lesson read a line at a time: the line said last, where it stands among
- * the lesson's lines, and 「前へ」 and 「次へ」.
+ * the lesson's lines, 「文字の演出」, and 「前へ」 and 「次へ」.
  */
 export const LessonSlide = ({
   nextButtonRef,
+  onChooseTextEffect,
   onPieceShown,
   onSettle,
   onStep,
@@ -132,16 +141,25 @@ export const LessonSlide = ({
         </div>
       </div>
       {/*
-       * 「前へ」 sits above the click area of 「次へ」, so a press on it goes
-       * back and never also moves on.
+       * 「文字の演出」 and 「前へ」 sit above the click area of 「次へ」, so a
+       * press on either does what it says and never also moves on. A phone
+       * has no room for all four in a row, so 「文字の演出」 takes a row of
+       * its own under the others there.
        */}
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 flex-wrap items-center gap-x-2">
         <p
-          className="mr-auto text-sm text-muted-foreground tabular-nums sm:text-base"
+          className="mr-auto text-sm whitespace-nowrap text-muted-foreground tabular-nums sm:mr-0 sm:text-base"
           data-lesson-place=""
         >
           {place.at} / {place.total}
         </p>
+        <div className="order-last basis-full sm:order-0 sm:mr-auto sm:basis-auto">
+          <LessonTextEffect
+            className="relative z-10 -ml-2 cursor-pointer sm:ml-0"
+            effect={screen.textEffect}
+            onChoose={onChooseTextEffect}
+          />
+        </div>
         <button
           aria-disabled={!isPreviousActive}
           data-lesson-previous=""

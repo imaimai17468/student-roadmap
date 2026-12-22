@@ -6,7 +6,7 @@ import {
   READABLE_PIXELS_PER_UNIT,
   WIDE_SCREEN,
 } from "./map.tuning.ts";
-import type { KeyCommand, Size, View } from "./viewport.ts";
+import type { MoveCommand, Size, View } from "./viewport.ts";
 import {
   applyKeyCommand,
   applyPinch,
@@ -16,9 +16,11 @@ import {
   FIT_VIEW,
   focusView,
   frameView,
+  graphToClient,
   graphUnitsPerPixel,
   grownAround,
   initialView,
+  openingView,
   keyCommand,
   panBy,
   pinchOf,
@@ -75,6 +77,37 @@ describe(centerOn, () => {
   });
 });
 
+describe(graphToClient, () => {
+  it.each([
+    [
+      "letterboxed top and bottom",
+      { height: 400, left: 10, top: 20, width: 400 },
+    ],
+    [
+      "letterboxed left and right",
+      { height: 100, left: 30, top: 5, width: 600 },
+    ],
+  ])(
+    "should return the client point that reads back as the graph point when the box is %s",
+    (_name, rect) => {
+      const view = { scale: 2.5, x: 40, y: -30 };
+      const point = { x: 120, y: -80 };
+      const back = viewBoxToGraph(
+        view,
+        clientToViewBox(
+          graphToClient(view, point, viewBox, rect),
+          viewBox,
+          rect
+        )
+      );
+      expect([back.x, back.y]).toStrictEqual([
+        expect.closeTo(point.x),
+        expect.closeTo(point.y),
+      ]);
+    }
+  );
+});
+
 describe(clientToViewBox, () => {
   it.each([
     [
@@ -101,6 +134,15 @@ describe(clientToViewBox, () => {
       expect(clientToViewBox(client, viewBox, rect)).toStrictEqual(expected);
     }
   );
+});
+
+describe(openingView, () => {
+  it("should zoom in on the hub when the screen is too small to read the whole graph", () => {
+    const screen = { height: 844, width: 390 };
+    expect(openingView(viewBox, screen)).toStrictEqual(
+      initialView(viewBox, screen, { x: 0, y: 0 })
+    );
+  });
 });
 
 describe(initialView, () => {
@@ -207,7 +249,7 @@ describe(applyKeyCommand, () => {
   const view = { scale: 2, x: 5, y: 5 };
   const center = { x: 0, y: 0 };
 
-  const cases: readonly (readonly [string, KeyCommand, View])[] = [
+  const cases: readonly (readonly [string, MoveCommand, View])[] = [
     [
       "a pan moves the view",
       { delta: { x: 1, y: 2 }, kind: "pan" },
@@ -218,8 +260,6 @@ describe(applyKeyCommand, () => {
       { factor: 2, kind: "zoom" },
       { scale: 4, x: 10, y: 10 },
     ],
-    ["fit returns to the whole graph", { kind: "fit" }, FIT_VIEW],
-    ["no command leaves the view alone", { kind: "none" }, view],
   ];
 
   it.each(cases)("%s", (_label, command, expected) => {

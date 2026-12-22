@@ -20,6 +20,7 @@ const renderDetail = (shown: RoadmapNode) =>
       action={null}
       category="ability"
       categoryLabel="能力形成"
+      focusControl={null}
       focusesHeading={false}
       node={shown}
       onClose={() => {}}

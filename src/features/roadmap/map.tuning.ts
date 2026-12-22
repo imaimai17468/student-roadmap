@@ -11,6 +11,26 @@ export const BOX_RECT = {
 };
 
 /**
+ * The toggle on a box's edge that shows or hides the boxes below it, in graph
+ * units: the height of its pill; how far in from the end of the box's edge
+ * its centre sits at the most, which keeps it clear of the box's rounded
+ * corner; the room its count takes, `padding` across both ends with each
+ * full-width and half-width character's advance; how far below the centre
+ * the count's baseline sits; half the minus sign's length; and the gap
+ * between the pill and its focus ring.
+ */
+export const BRANCH_TOGGLE = {
+  baseline: 4.5,
+  cornerClearance: 44,
+  focusGap: 4,
+  fullWidthAdvance: 13,
+  halfWidthAdvance: 7.5,
+  height: 24,
+  minusReach: 5,
+  padding: 18,
+};
+
+/**
  * The room a box takes when the layout pulls overlapping boxes apart: its own
  * size and the gap kept clear around it, in graph units.
  */
@@ -114,6 +134,24 @@ export const MAX_SCALE = 24;
  */
 export const READABLE_PIXELS_PER_UNIT = 0.62;
 
+/**
+ * Where the map changes how much it draws as it zooms, measured by how many
+ * CSS pixels tall a box's label stands on screen, where `label` is the
+ * label's font size in graph units. Below `regionLabel` pixels the map draws
+ * the overview, from there the regions, and from `detailLabel` pixels the
+ * detail. A level is entered once the label grows `hysteresis` times past
+ * the size the level begins at, and left once it shrinks that many times
+ * below it, so a zoom that comes to rest near a boundary stays on one level.
+ * `detailLabel` stays below the label's size at `MAX_SCALE` on
+ * `SMALLEST_SCREEN`, about 5.9 pixels, with room for that margin.
+ */
+export const SEMANTIC_ZOOM = {
+  detailLabel: 4,
+  hysteresis: 1.15,
+  label: 15,
+  regionLabel: 2,
+};
+
 /** How far an arrow key moves the view, in viewBox units. */
 export const PAN_STEP = 80;
 
@@ -137,6 +175,20 @@ export const TAP_SLOP = 6;
 
 /** How long the view takes to move to an item picked with a pointer, in milliseconds. */
 export const GLIDE_DURATION = 400;
+
+/**
+ * How a focused part of the map is framed, in CSS pixels unless named: the
+ * room kept clear at the top of the map for the trail of the part shown, the
+ * margin kept on every side, and the graph units added round the boxes. A
+ * part is not zoomed out below `leastReadableShare` of the scale a label is
+ * readable at when it is first shown, which keeps a label legible at a glance.
+ */
+export const FOCUS_FRAME = {
+  leastReadableShare: 0.5,
+  padding: 24,
+  screenMargin: 24,
+  topClearance: 72,
+};
 
 /**
  * The map tour's geometry. `holePadding` is the room left around the items a

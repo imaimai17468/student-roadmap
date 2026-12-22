@@ -144,8 +144,50 @@ describe(LessonBubble, () => {
         container.querySelectorAll("[data-lesson-comparison-heading]"),
         (heading) => heading.textContent
       ),
+      container.querySelector("[data-lesson-comparison-note]"),
       container.querySelectorAll("[data-lesson-piece]").length,
-    ]).toStrictEqual([["目的駆動", "手段駆動"], 0]);
+    ]).toStrictEqual([["目的駆動", "手段駆動"], null, 0]);
+  });
+
+  it("should show three sides of a comparison in as many columns with the note under them, typing nothing, when the comparison has three sides and a note", () => {
+    const { container } = render(
+      <LessonBubble
+        diagramBefore={{ kind: "none" }}
+        bubble={{
+          kind: "comparison",
+          note: "どれから始めてもよい",
+          sides: [
+            { heading: "目的駆動", items: ["作りたいもの"] },
+            { heading: "手段駆動", items: ["使いたい技術"] },
+            { heading: "探索駆動", items: ["興味のあるもの"] },
+          ],
+        }}
+        onPieceShown={noop}
+        reveal="whole"
+      />
+    );
+    const comparison = container.querySelector<HTMLElement>(
+      "[data-lesson-comparison]"
+    );
+
+    expect([
+      Array.from(
+        container.querySelectorAll("[data-lesson-comparison-heading]"),
+        (heading) => heading.textContent
+      ),
+      comparison?.style.getPropertyValue("--lesson-comparison-sides"),
+      Array.from(container.querySelectorAll("section"), (side) =>
+        side.style.getPropertyValue("--lesson-comparison-side-order")
+      ),
+      comparison?.lastElementChild?.textContent,
+      container.querySelectorAll("[data-lesson-piece]").length,
+    ]).toStrictEqual([
+      ["目的駆動", "手段駆動", "探索駆動"],
+      "3",
+      ["0", "1", "2"],
+      "どれから始めてもよい",
+      0,
+    ]);
   });
 
   it("should show a question whole with its thinking folded, typing nothing, when the bubble is a question", () => {
@@ -190,6 +232,37 @@ describe(LessonBubble, () => {
         ?.textContent,
       container.querySelectorAll("[data-lesson-piece]").length,
     ]).toStrictEqual(["DIV", "色を選んで比を見る。", 0]);
+  });
+
+  it("should put the owner's note under the material's description when the material has one", () => {
+    const { container } = render(
+      <LessonBubble
+        bubble={{
+          description: "フォームの共通化を選んで、変更の範囲を見る。",
+          kind: "interactive",
+          name: "sharing",
+          note: "同じ理由で変更されるものを共通化する。",
+        }}
+        diagramBefore={{ kind: "none" }}
+        onPieceShown={noop}
+        reveal="whole"
+      />
+    );
+
+    expect([
+      container.querySelector("[data-lesson-interactive] [data-lesson-sharing]")
+        ?.tagName,
+      Array.from(
+        container.querySelectorAll("[data-lesson-interactive] figcaption p"),
+        (paragraph) => paragraph.textContent
+      ),
+    ]).toStrictEqual([
+      "DIV",
+      [
+        "フォームの共通化を選んで、変更の範囲を見る。",
+        "同じ理由で変更されるものを共通化する。",
+      ],
+    ]);
   });
 
   it("should show code whole, typing nothing, when the bubble is code", () => {
@@ -294,6 +367,30 @@ describe(LessonBubble, () => {
         null,
       ]);
     });
+  });
+
+  it("should set the owner's note on a diagram under its description when the diagram has a note", () => {
+    const { container } = render(
+      <LessonBubble
+        diagramBefore={{ kind: "none" }}
+        bubble={{
+          ...diagramNamed("no-such-diagram"),
+          note: "結果は複数ある。",
+        }}
+        onPieceShown={noop}
+        reveal="whole"
+      />
+    );
+
+    expect(
+      Array.from(
+        container.querySelectorAll("figcaption > p"),
+        (paragraph) => paragraph.textContent
+      )
+    ).toStrictEqual([
+      "図の説明：左では料金計算がデータベースに依存している。",
+      "結果は複数ある。",
+    ]);
   });
 
   it("should show the description alone when no drawing carries the diagram's name", () => {

@@ -68,7 +68,7 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
     id: "cr-company",
     lines: CAREER_LESSON_LINES["cr-company"],
     summary:
-      "個人の能力が事業の価値になり、その価値が分配される仕組みと、AIによってそれがどう変わりうるのかを、案内役と話しながら知る。",
+      "個人の能力や資本、顧客との関係を組み合わせて事業を成立させる企業の仕組みと、組織内の役割分担、意思決定、資源の配分が個人の仕事にどう関わり、AIによってどう変わりうるかを、案内役と話しながら知る。",
     timing: "いつでも",
     title: "企業・組織理解",
     under: [
@@ -314,7 +314,7 @@ export const CAREER_OUTLINE: readonly OutlineEntry[] = [
     id: "cr-longterm",
     lines: CAREER_LESSON_LINES["cr-longterm"],
     summary:
-      "就職したあとも続くキャリアを、どのように見直しながら選んでいくのかを、案内役と話しながら知る。",
+      "就職したあとも続くキャリアを見直しながら選ぶことと、代替されない能力を探し続けるだけでなく、新しい技術によって自分が何を実現できるようになるかという視点を、案内役と話しながら知る。",
     timing: "いつでも",
     title: "長期的なキャリア形成",
     under: [

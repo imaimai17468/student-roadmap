@@ -206,15 +206,58 @@ html:has([data-map-canvas]) {
  * an element with an opacity of its own would add a layer the browser
  * recomposes on every frame the map moves.
  */
-[data-map-part="focus"] {
+[data-map-part="focus"],
+[data-map-part="toggle-focus"] {
   fill: none;
   stroke: var(--ring);
   stroke-width: 3;
   visibility: hidden;
 }
 
-[data-map-node]:focus-visible [data-map-part="focus"] {
+[data-map-node]:focus-visible [data-map-part="focus"],
+[data-branch-toggle]:focus-visible [data-map-part="toggle-focus"] {
   visibility: visible;
+}
+
+/*
+ * The toggle below a box that shows or hides the boxes laid out from it. It
+ * sits on the box's edge in the box's own colours, a step quieter than the
+ * box: while the branch is hidden it reads as the count it hides, and while
+ * shown, as a minus sign in the muted text colour.
+ */
+[data-branch-toggle] {
+  cursor: pointer;
+  outline: none;
+}
+
+[data-map-part="toggle-body"] {
+  fill: var(--card);
+  stroke: color-mix(in oklab, var(--node-color) 60%, var(--foreground));
+  stroke-width: 1.5;
+}
+
+[data-branch="open"] [data-map-part="toggle-body"] {
+  stroke: var(--node-color);
+}
+
+[data-map-part="toggle-text"] {
+  fill: var(--card-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+[data-map-part="toggle-minus"] {
+  stroke: var(--muted-foreground);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-branch-toggle]:hover [data-map-part="toggle-body"] {
+    fill: color-mix(in oklab, var(--node-color) 12%, var(--card));
+  }
 }
 
 [data-map-part="label"] {
@@ -978,15 +1021,24 @@ html:has([data-map-canvas]) {
 }
 
 /*
- * A comparison steps down from the line's size, because two columns of it
- * share the line's width. On a narrow card the second side follows the
- * first. From a tablet the two share one grid of a heading row and an items
- * row, so the headings sit on one line and the items start on one line under
- * them, however long either heading is.
+ * A comparison steps down from the line's size, because its columns share
+ * the line's width. Each side spans a heading row and an items row of one
+ * grid, so where the sides stand in columns the headings sit on one line and
+ * the items start on one line under them, however long any heading is. On a
+ * narrow card there is one column and each side follows the one before it.
+ * Two sides stand in columns from a tablet, and three or more from a wider
+ * screen, where each column still holds about ten characters to a line. The
+ * note that holds across the sides runs under all of them in the muted ink,
+ * as a figure's caption does.
  */
 [data-lesson-comparison] {
+  --lesson-comparison-columns: 1;
   display: grid;
-  gap: 1.5rem;
+  grid-template-columns: repeat(
+    var(--lesson-comparison-columns),
+    minmax(0, 1fr)
+  );
+  gap: 1.5rem 2rem;
 }
 
 [data-lesson-line] [data-lesson-comparison] {
@@ -995,21 +1047,25 @@ html:has([data-map-canvas]) {
 
 [data-lesson-comparison] > section {
   display: grid;
-  align-content: start;
-  gap: 0.75rem;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.75rem;
+}
+
+[data-lesson-comparison-note] {
+  grid-column: 1 / -1;
+  color: var(--muted-foreground);
 }
 
 @media (min-width: 40rem) {
-  [data-lesson-comparison] {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 2rem;
-    row-gap: 0.75rem;
+  [data-lesson-comparison]:not(:has(> section:nth-of-type(3))) {
+    --lesson-comparison-columns: var(--lesson-comparison-sides);
   }
+}
 
-  [data-lesson-comparison] > section {
-    grid-row: span 2;
-    grid-template-rows: subgrid;
+@media (min-width: 56rem) {
+  [data-lesson-comparison] {
+    --lesson-comparison-columns: var(--lesson-comparison-sides);
   }
 }
 
@@ -1177,6 +1233,55 @@ html:has([data-map-canvas]) {
   cursor: pointer;
 }
 
+/*
+ * The sharing material's two forms sit side by side where each gets 14rem
+ * and follow each other where the card is narrower. What a change asks of a
+ * form is drawn in its edge, solid for a form the change alters and dashed
+ * for one it asks to check, and in the fields' edge for a fix that reaches
+ * them, and it is also written beside the form's title, so no colour or
+ * line style carries it alone. The edges switch at once, as feedback on a
+ * press.
+ */
+[data-sharing-forms] {
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+}
+
+[data-sharing-form] {
+  border: 2px solid var(--border);
+}
+
+[data-sharing-form]:is([data-impact="change"], [data-impact="check"]) {
+  border-color: var(--strong);
+}
+
+[data-sharing-form][data-impact="check"] {
+  border-style: dashed;
+}
+
+[data-sharing-field],
+[data-sharing-check] {
+  border: 1px solid var(--input);
+  outline: 2px solid transparent;
+  outline-offset: -1px;
+  background-color: var(--background);
+}
+
+[data-sharing-field] {
+  display: block;
+  block-size: 2rem;
+  border-radius: var(--radius-md);
+}
+
+[data-sharing-check] {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: var(--radius-xs);
+}
+
+[data-sharing-form][data-impact="fix"] [data-sharing-field] {
+  outline-color: var(--strong);
+}
+
 [data-lesson-source] {
   margin-block-start: 0.5em;
   color: var(--muted-foreground);
@@ -1196,11 +1301,13 @@ html:has([data-map-canvas]) {
  * the bar so no text moves when it is drawn.
  */
 [data-lesson-whole] {
-  display: grid;
-  align-content: start;
-  gap: 1.25rem;
   font-size: 1.0625rem;
   line-height: 1.9;
+}
+
+[data-lesson-whole-lines] {
+  display: grid;
+  gap: 1.25rem;
 }
 
 @media (min-width: 48rem) {
@@ -1357,7 +1464,8 @@ html:has([data-map-canvas]) {
 /*
  * A figure on a line the reader moved to by pointer pops in as the owner's
  * thinking does: a diagram, code, a material, an example's box, and each side
- * of a comparison, one after the other, stepping back included. It keys on
+ * of a comparison, one after the other, its note after the last side,
+ * stepping back included. It keys on
  * the motion rather than on the line coming in, so it runs to its end
  * however soon the line settles, and it is dropped as the line goes away,
  * so a figure on a line leaving fades with its words rather than popping
@@ -1372,14 +1480,19 @@ html:has([data-map-canvas]) {
       [data-lesson-code],
       [data-lesson-interactive],
       [data-lesson-example],
-      [data-lesson-comparison] > section
+      [data-lesson-comparison] > section,
+      [data-lesson-comparison-note]
     ) {
     transform-origin: top center;
     animation: lesson-pop 250ms var(--motion-ease-out) both;
   }
 
-  & [data-lesson-comparison] > section + section {
-    animation-delay: 60ms;
+  & [data-lesson-comparison] > section {
+    animation-delay: calc(var(--lesson-comparison-side-order) * 60ms);
+  }
+
+  & [data-lesson-comparison-note] {
+    animation-delay: calc(var(--lesson-comparison-sides) * 60ms);
   }
 
   & :is(path[data-diagram-part="added"], [data-diagram-part="added"] > *) {
