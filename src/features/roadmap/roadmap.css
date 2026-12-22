@@ -343,130 +343,15 @@ html:has([data-map-canvas]) {
  * an element with an opacity of its own would add a layer the browser
  * recomposes on every frame the map moves.
  */
-[data-map-part="focus"],
-[data-map-part="toggle-focus"] {
+[data-map-part="focus"] {
   fill: none;
   stroke: var(--ring);
   stroke-width: 3;
   visibility: hidden;
 }
 
-[data-map-node]:focus-visible [data-map-part="focus"],
-[data-branch-toggle]:focus-visible [data-map-part="toggle-focus"] {
+[data-map-node]:focus-visible [data-map-part="focus"] {
   visibility: visible;
-}
-
-/*
- * The toggle hanging below the open item's box that shows or hides the boxes
- * laid out from it, in the box's own colours, a step quieter than the box.
- * Picked by a pointer, it drips from the middle of the box's lower edge:
- * drawn out of the edge, it stretches downwards as it leaves, then rounds
- * into its pill, which takes the three steps a little past a plain pop's
- * length. Every scale runs from the middle of its top, so it grows away from
- * the box. The drip, the press and the growth each scale a part of their
- * own, so none of them overrides another.
- */
-[data-branch-toggle] {
-  cursor: pointer;
-  outline: none;
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-}
-
-[data-branch-toggle][data-motion="move"] {
-  animation: branch-toggle-drip 250ms var(--motion-ease-out) backwards;
-}
-
-[data-branch-toggle][data-motion="fade"] {
-  animation: branch-toggle-fade 150ms ease backwards;
-}
-
-[data-map-part="toggle-pressable"] {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-  transition: scale 160ms var(--motion-ease-out);
-}
-
-[data-branch-toggle]:active [data-map-part="toggle-pressable"] {
-  scale: 0.97;
-}
-
-/* Grown where the zoom draws it smaller than a finger can find. */
-[data-map-part="toggle-grown"] {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-  scale: var(--branch-toggle-growth);
-}
-
-[data-map-part="toggle-press"] {
-  fill: transparent;
-}
-
-[data-map-part="toggle-body"] {
-  fill: var(--card);
-  stroke: color-mix(in oklab, var(--node-color) 60%, var(--foreground));
-  stroke-width: 1.5;
-}
-
-[data-branch="open"] [data-map-part="toggle-body"] {
-  stroke: var(--node-color);
-}
-
-[data-map-part="toggle-icon"] {
-  fill: none;
-  stroke: var(--card-foreground);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.75;
-}
-
-[data-map-part="toggle-text"] {
-  fill: var(--card-foreground);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-}
-
-[data-branch="open"] [data-map-part="toggle-text"] {
-  fill: var(--muted-foreground);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  [data-branch-toggle]:hover [data-map-part="toggle-body"] {
-    fill: color-mix(in oklab, var(--node-color) 12%, var(--card));
-  }
-}
-
-@keyframes branch-toggle-drip {
-  0% {
-    opacity: 0;
-    translate: 0 calc(var(--branch-toggle-drop) * -1);
-    scale: 0.9;
-  }
-
-  45% {
-    opacity: 1;
-    translate: 0 calc(var(--branch-toggle-drop) * 0.2);
-    scale: 0.92 1.1;
-    animation-timing-function: var(--motion-ease-in-out);
-  }
-
-  75% {
-    translate: 0 0;
-    scale: 1.03 0.97;
-  }
-
-  100% {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-  }
-}
-
-@keyframes branch-toggle-fade {
-  from {
-    opacity: 0;
-  }
 }
 
 [data-map-part="label"] {
@@ -690,18 +575,13 @@ html:has([data-map-canvas]) {
    * and finish with the line step.
    */
   [data-map-edge][data-edge-part="trunk"][data-celebration="grow"] {
-    animation-duration: calc(
-      var(--celebration-grow-duration) * var(--comb-trunk-share)
-    );
+    animation-duration: calc(var(--celebration-grow-duration) * 0.6);
   }
 
   [data-map-edge][data-edge-part="branch"][data-celebration="grow"] {
-    animation-duration: calc(
-      var(--celebration-grow-duration) * (1 - var(--comb-branch-start))
-    );
+    animation-duration: calc(var(--celebration-grow-duration) * 0.5);
     animation-delay: calc(
-      var(--celebration-grow-delay) + var(--celebration-grow-duration) *
-        var(--comb-branch-start)
+      var(--celebration-grow-delay) + var(--celebration-grow-duration) * 0.5
     );
   }
 
@@ -807,86 +687,6 @@ html:has([data-map-canvas]) {
     fill: var(--card);
     stroke: var(--locked-stroke);
   }
-}
-
-/*
- * A branch the reader opens or closes with its toggle moves the boxes and lines
- * it adds or drops, each from the moment and over the time its
- * `--branch-reveal-*` properties give. Each is drawn first where it starts and
- * then where it ends, and a transition plays the change between the two, so a
- * press in the middle turns it back from where it stands. Opening, a line
- * grows from the box above as a clip of its own box opens from the end it
- * leaves, which draws a dashed line out the same way as a solid one, and each
- * box then pops in from a little smaller, overshooting and settling as a
- * completed item's pop does. Closing, a box shrinks away and takes no
- * pointer, and its line draws back into the box above. Under reduced motion
- * the boxes and lines only fade.
- */
-[data-map-node][data-branch-reveal] {
-  --branch-pop: linear(
-    0,
-    0.7 15%,
-    1.3 28%,
-    1.6 40%,
-    1.35 52%,
-    0.8 70%,
-    0.95 85%,
-    1
-  );
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-[data-map-node][data-branch-reveal="hidden"] {
-  opacity: 0;
-  pointer-events: none;
-}
-
-[data-map-node][data-branch-look="move"][data-branch-reveal="hidden"] {
-  scale: 0.9;
-  transition:
-    opacity var(--branch-reveal-duration) var(--motion-ease-out)
-      var(--branch-reveal-delay),
-    scale var(--branch-reveal-duration) var(--motion-ease-out)
-      var(--branch-reveal-delay);
-}
-
-[data-map-node][data-branch-look="move"][data-branch-reveal="shown"] {
-  transition:
-    opacity calc(var(--branch-reveal-duration) * 0.6) var(--motion-ease-out)
-      var(--branch-reveal-delay),
-    scale var(--branch-reveal-duration) var(--branch-pop)
-      var(--branch-reveal-delay);
-}
-
-[data-branch-look="fade"][data-branch-reveal]:is(
-    [data-map-node],
-    [data-map-edge]
-  ) {
-  transition: opacity var(--branch-reveal-duration) ease
-    var(--branch-reveal-delay);
-}
-
-[data-map-edge][data-branch-look="fade"][data-branch-reveal="hidden"] {
-  opacity: 0;
-}
-
-/*
- * A line grows by its clip rather than by a transform, because scaling the
- * stroke would shrink its width and its dashes along with its length, and
- * the clip is measured against the stroke's own box so its round ends stay.
- */
-[data-map-edge][data-branch-look="move"][data-branch-reveal] {
-  transition: clip-path var(--branch-reveal-duration) var(--motion-ease-in-out)
-    var(--branch-reveal-delay);
-}
-
-[data-map-edge][data-branch-look="move"][data-branch-reveal="hidden"] {
-  clip-path: var(--branch-clip-from) stroke-box;
-}
-
-[data-map-edge][data-branch-look="move"][data-branch-reveal="shown"] {
-  clip-path: inset(0) stroke-box;
 }
 
 [data-category="start"] {

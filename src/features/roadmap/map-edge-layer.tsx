@@ -1,5 +1,4 @@
 import { memo } from "react";
-import type { BranchMotion } from "./branch-motion.ts";
 import type { Celebration } from "./celebration.ts";
 import { edgeSizeOn } from "./edge-size.ts";
 import type { Bounds, PlacedEdge } from "./graph.ts";
@@ -8,8 +7,6 @@ import { MapEdges } from "./map-edges.tsx";
 import type { MeasuredScreen, View } from "./viewport.ts";
 
 interface MapEdgeLayerProps {
-  /** The boxes and lines moving because a branch opened or closed. */
-  readonly branchMotion: BranchMotion;
   readonly celebration: Celebration;
   readonly edges: readonly PlacedEdge[];
   /** The view the layer is drawn at. */
@@ -23,7 +20,6 @@ interface MapEdgeLayerProps {
 
 /** A layer of the map's lines, at the widths and dashes `layerView` draws them at. */
 const MapEdgeLayerDrawing = ({
-  branchMotion,
   celebration,
   edges,
   layerView,
@@ -41,7 +37,6 @@ const MapEdgeLayerDrawing = ({
   return (
     <g style={edgeStyle}>
       <MapEdges
-        branchMotion={branchMotion}
         celebration={celebration}
         edges={edges}
         locked={locked}

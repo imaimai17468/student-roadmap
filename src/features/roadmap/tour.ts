@@ -1,29 +1,16 @@
 import { Array, Option } from "effect";
-import { branchToggleBottomOf } from "./branch-toggle-shape.ts";
 import type { Bounds, PlacedNode, Point } from "./graph.ts";
 import type { LessonStage } from "./lesson.ts";
 import { SURFACE_OF_STAGE } from "./lesson.ts";
 import { NODE_SIZE, TOUR_GEOMETRY } from "./map.tuning.ts";
-import type { Motion } from "./motion.ts";
 import type { Surface } from "./shortcuts.ts";
 import type { Rect, Size } from "./viewport.ts";
 
-/**
- * One step of the map tour: the items it lights up, and what it says about
- * them. A step lights up the boxes of its items, or the box of its one item
- * with the toggle the map hangs below it.
- */
-export type TourStep =
-  | {
-      readonly lit: "boxes";
-      readonly targets: Array.NonEmptyReadonlyArray<string>;
-      readonly text: string;
-    }
-  | {
-      readonly lit: "branch-toggle";
-      readonly targets: readonly [string];
-      readonly text: string;
-    };
+/** One step of the map tour: the items it lights up, and what it says about them. */
+export interface TourStep {
+  readonly targets: Array.NonEmptyReadonlyArray<string>;
+  readonly text: string;
+}
 
 /** The map tour, either not shown or showing the step at `index`. */
 export type Tour =
@@ -64,14 +51,6 @@ export const tourTargetsOf = (tour: Tour): readonly string[] => {
     return NO_TARGETS;
   }
   return tour.step.targets;
-};
-
-/** What the tour on screen lights up besides its items' boxes, nothing while it is closed. */
-export const tourLitOf = (tour: Tour): TourStep["lit"] => {
-  if (tour.kind === "closed") {
-    return "boxes";
-  }
-  return tour.step.lit;
 };
 
 /** Whether a dialog other than the tour is on screen over the map. */
@@ -119,109 +98,33 @@ export const nextTourChange = (
   });
 };
 
-/** The box whose branch toggle the map draws, and how the toggle comes in. */
-export interface ToggleShown {
-  readonly key: string;
-  readonly motion: Motion;
-}
-
-/** What a step lights up: the items it names, and what it lights with them. */
-export interface TourLighting {
-  readonly lit: TourStep["lit"];
-  readonly targets: readonly string[];
-}
-
-/** The box a step's toggle hangs below: the first box of the first item it names. */
-const toggleBoxOf = (
-  nodes: readonly PlacedNode[],
-  targets: readonly string[]
-): Option.Option<PlacedNode> =>
-  Option.flatMap(Array.head(targets), (target) =>
-    Array.findFirst(nodes, (placed) => placed.node.id === target)
-  );
-
-/**
- * The toggle the map draws while `tour` is on screen: below the box a step
- * lighting the toggle hangs it from, drawn at once since the step shows it
- * rather than a press, and else `selected`, the open item's.
- */
-export const toggleShownOf = (
-  tour: Tour,
-  nodes: readonly PlacedNode[],
-  selected: ToggleShown
-): ToggleShown => {
-  if (tour.kind === "closed" || tour.step.lit === "boxes") {
-    return selected;
-  }
-  return Option.match(toggleBoxOf(nodes, tour.step.targets), {
-    onNone: () => selected,
-    onSome: (placed) => ({ key: placed.key, motion: "instant" }),
-  });
-};
-
-/**
- * The boxes a step lights up: those of every item it names, or the one box
- * its toggle hangs below.
- */
-const LIT_BOXES = {
-  boxes: (nodes, targets) => {
-    const wanted = new Set(targets);
-    return nodes.filter((placed) => wanted.has(placed.node.id));
-  },
-  "branch-toggle": (nodes, targets) =>
-    Option.toArray(toggleBoxOf(nodes, targets)),
-} satisfies Record<
-  TourStep["lit"],
-  (
-    nodes: readonly PlacedNode[],
-    targets: readonly string[]
-  ) => readonly PlacedNode[]
->;
-
-/**
- * The lowest edge of what a step lights below each of its boxes beyond the
- * box itself, drawn `toggleGrowth` times its own size: nothing for its boxes
- * alone, and the bottom of the toggle hanging below the box.
- */
-const LIT_BELOW = {
-  boxes: () => [],
-  "branch-toggle": (boxes, toggleGrowth) =>
-    boxes.map((box) => branchToggleBottomOf(box, toggleGrowth)),
-} satisfies Record<
-  TourStep["lit"],
-  (boxes: readonly Point[], toggleGrowth: number) => readonly number[]
->;
-
 const HUB: Point = { x: 0, y: 0 };
 
 /**
- * The box `step` lights up, in graph units: the boxes it lights, and the
- * toggle below them, drawn `toggleGrowth` times its own size, where it
- * lights that too, with room around them. Where none of them is on the map
- * it is the box of an item on the hub.
+ * The box a step lights up, in graph units: the boxes of the items it names,
+ * with room around them. Where none of them is on the map it is the box of
+ * an item on the hub.
  */
 export const tourBoxOf = (
   nodes: readonly PlacedNode[],
-  step: TourLighting,
-  toggleGrowth: number
+  targets: readonly string[]
 ): Bounds => {
-  const lit: readonly Point[] = LIT_BOXES[step.lit](nodes, step.targets);
+  const wanted = new Set(targets);
+  const lit: readonly Point[] = nodes.filter((placed) =>
+    wanted.has(placed.node.id)
+  );
   const centers = Array.match(lit, {
     onEmpty: () => [HUB],
     onNonEmpty: (found) => found,
   });
   const xs = centers.map((point) => point.x);
   const ys = centers.map((point) => point.y);
-  const { holePadding } = TOUR_GEOMETRY;
-  const halfWidth = NODE_SIZE.width / 2 + holePadding;
-  const halfHeight = NODE_SIZE.height / 2 + holePadding;
+  const halfWidth = NODE_SIZE.width / 2 + TOUR_GEOMETRY.holePadding;
+  const halfHeight = NODE_SIZE.height / 2 + TOUR_GEOMETRY.holePadding;
   const left = Math.min(...xs) - halfWidth;
   const top = Math.min(...ys) - halfHeight;
   const right = Math.max(...xs) + halfWidth;
-  const bottom = Math.max(
-    Math.max(...ys) + halfHeight,
-    ...LIT_BELOW[step.lit](lit, toggleGrowth).map((edge) => edge + holePadding)
-  );
+  const bottom = Math.max(...ys) + halfHeight;
   return { height: bottom - top, width: right - left, x: left, y: top };
 };
 

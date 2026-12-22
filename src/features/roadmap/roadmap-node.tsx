@@ -1,7 +1,4 @@
 import type { ReactNode } from "react";
-import type { RevealState } from "./branch-motion.ts";
-import { boxRevealAttributesOf } from "./branch-motion.ts";
-import type { BranchOpenCause } from "./branch-opening.ts";
 import { Burst } from "./burst.tsx";
 import type { NodeCelebration } from "./celebration.ts";
 import type { CategoryId, PlacedNode, Point } from "./graph.ts";
@@ -145,8 +142,6 @@ const STATUS_MARKS = {
 } satisfies Record<StatusMark, (at: Point) => ReactNode>;
 
 interface RoadmapNodeProps {
-  /** What opened the box's branch in the last change to the map, or none. */
-  readonly branchOpenedBy: BranchOpenCause | "none";
   /** The category of the track the box sits in, which a box shared from another category takes too. */
   readonly category: CategoryId;
   /** The part the item plays in the completion animation now playing. */
@@ -163,8 +158,6 @@ interface RoadmapNodeProps {
   /** Called with the key of the box picked. */
   readonly onSelect: (key: string) => void;
   readonly placed: PlacedNode;
-  /** Where the box stands in a branch opening or closing on the map. */
-  readonly reveal: RevealState;
   /** The status the item is drawn with, which lags `status` while a celebration waits. */
   readonly shownStatus: Status;
   readonly status: Status;
@@ -172,7 +165,6 @@ interface RoadmapNodeProps {
 }
 
 export const RoadmapNode = ({
-  branchOpenedBy,
   category,
   celebration,
   isCurrent,
@@ -182,7 +174,6 @@ export const RoadmapNode = ({
   notes,
   onSelect,
   placed,
-  reveal,
   shownStatus,
   status,
   trackLabel,
@@ -193,7 +184,6 @@ export const RoadmapNode = ({
   const y = Number(placed.y.toFixed(1));
   return (
     <a
-      {...boxRevealAttributesOf(reveal)}
       aria-label={nodeAriaLabel(
         node.title,
         trackLabel,
@@ -202,7 +192,6 @@ export const RoadmapNode = ({
       )}
       aria-current={isCurrent}
       data-box-key={placed.key}
-      data-branch-opened={branchOpenedBy}
       data-map-node=""
       data-category={category}
       data-celebration={celebration}

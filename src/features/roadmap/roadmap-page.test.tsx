@@ -3,7 +3,7 @@ import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
 import { standInForDialog } from "@/shared/testing/stand-in-for-dialog";
 import { TooltipProvider } from "@/shared/ui/tooltip";
-import { MAP_OVERSCAN } from "./map.tuning.ts";
+import { MAP_OVERSCAN, VIEW_SETTLE_MS } from "./map.tuning.ts";
 import { PROGRESS_STORAGE_KEY } from "./progress-store.ts";
 import { encodeProgress } from "./progress.ts";
 import { READ_LATER_STORAGE_KEY } from "./read-later-store.ts";
@@ -957,6 +957,40 @@ const openTrailPage = (progress: Saved = {}) => {
   };
 };
 
+describe("the map zoomed out until it leaves deep boxes out", () => {
+  it("should draw the box of an item picked in the search when the zoom had left it out", () => {
+    standInForDialog();
+    vi.useFakeTimers();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    const page = openTrailPage();
+    const isDrawn = () =>
+      page.container.querySelector('[data-box-key="lf-unequal-start"]') !==
+      null;
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 1280, 800)
+    );
+    page.press("縮小");
+    act(() => {
+      vi.advanceTimersByTime(VIEW_SETTLE_MS);
+    });
+    const before = isDrawn();
+    fireEvent.keyDown(window, { key: "/" });
+    const field = page.getByRole("combobox", { name: "ノードを探す" });
+    fireEvent.change(field, {
+      target: { value: "成長できる環境は平等ではない" },
+    });
+    fireEvent.keyDown(field, { key: "Enter" });
+
+    expect([before, isDrawn(), page.place().selected]).toStrictEqual([
+      false,
+      true,
+      "lf-unequal-start",
+    ]);
+  });
+});
+
 describe("an item with related items", () => {
   it("should list each related item by its title when its details are open", () => {
     const page = openTrailPage();
@@ -1013,33 +1047,6 @@ describe("an item with related items", () => {
       movedMap: 3,
       saved: "{}",
     });
-  });
-
-  it("should open the branches above the related item alone when they were closed", () => {
-    const page = openTrailPage();
-    const toggleBranchOf = (key: string) => {
-      page.openBox(key);
-      const [toggle = page.container] = page.getAllByRole("button", {
-        name: /の下の\d*項目$/u,
-      });
-      fireEvent.click(toggle);
-    };
-    toggleBranchOf("lf-livelihood");
-    toggleBranchOf("cr-working");
-    page.openBox("te-works");
-    const isDrawn = (key: string) =>
-      page.container.querySelector(`[data-box-key="${key}"]`) !== null;
-    const before = ["lf-unequal-start", "cr-being-evaluated"].map(isDrawn);
-    page.follow("lf-unequal-start");
-    const after = ["lf-unequal-start", "cr-being-evaluated"].map(isDrawn);
-    const { selected } = page.place();
-    toggleBranchOf("cr-working");
-
-    expect([before, after, selected]).toStrictEqual([
-      [false, false],
-      [true, false],
-      "lf-unequal-start",
-    ]);
   });
 
   it("should go back to where the map was heading when the reader followed an item before the map had stopped", () => {

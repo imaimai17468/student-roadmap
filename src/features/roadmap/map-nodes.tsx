@@ -1,8 +1,4 @@
 import { memo } from "react";
-import type { BranchMotion } from "./branch-motion.ts";
-import { boxRevealOf } from "./branch-motion.ts";
-import type { BranchOpening } from "./branch-opening.ts";
-import { openCauseOf } from "./branch-opening.ts";
 import type { Celebration } from "./celebration.ts";
 import { nodeCelebrationOf, shownStatusOf } from "./celebration.ts";
 import { boxPlaceOf } from "./detail-meta.ts";
@@ -12,10 +8,6 @@ import { statusOf } from "./progress.ts";
 import { RoadmapNode } from "./roadmap-node.tsx";
 
 export interface MapNodesProps {
-  /** The boxes and lines moving because a branch opened or closed. */
-  readonly branchMotion: BranchMotion;
-  /** The branches the last change to the map opened, and what opened them. */
-  readonly branchOpening: BranchOpening;
   /** What a screen reader hears after a box's state, by box key. */
   readonly boxNotes: ReadonlyMap<string, readonly string[]>;
   readonly categories: readonly Category[];
@@ -34,8 +26,6 @@ export interface MapNodesProps {
 /** One box for each of `nodes`, the places items sit on the map. */
 const MapNodesLayer = ({
   boxNotes,
-  branchMotion,
-  branchOpening,
   categories,
   celebration,
   locked,
@@ -56,7 +46,6 @@ const MapNodesLayer = ({
     const status = statusOf(progress, placed.node.id);
     return (
       <RoadmapNode
-        branchOpenedBy={openCauseOf(branchOpening, placed.key)}
         category={place.category}
         celebration={nodeCelebrationOf(celebration, placed.node.id)}
         trackLabel={place.trackLabel}
@@ -68,7 +57,6 @@ const MapNodesLayer = ({
         notes={boxNotes.get(placed.key) ?? []}
         onSelect={onSelect}
         placed={placed}
-        reveal={boxRevealOf(branchMotion, placed.key)}
         shownStatus={shownStatusOf(celebration, placed.node.id, status)}
         status={status}
       />

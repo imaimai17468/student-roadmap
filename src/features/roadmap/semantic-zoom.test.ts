@@ -1,35 +1,24 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { BranchBase } from "./branches.ts";
-import { COLLAPSED_BRANCHES, isBranchOpen, OPEN_BRANCHES } from "./branches.ts";
 import { SEMANTIC_ZOOM } from "./map.tuning.ts";
 import {
-  boxKeysOf,
   grainAfter,
   grainHides,
-  grainsToReveal,
-  grainOpening,
   keptPathOf,
   labelPixelsOn,
-  pressedBranches,
   reachOf,
-  revealingView,
 } from "./semantic-zoom.ts";
-import type { BranchMark } from "./shown-map.ts";
 import { WHOLE_REACH } from "./shown-map.ts";
 
 const { detailLabel, hysteresis, regionLabel } = SEMANTIC_ZOOM;
 
-/** A viewBox and a screen on which one graph unit takes one CSS pixel at scale 1. */
-const VIEW_BOX = { height: 100, width: 100, x: 0, y: 0 };
-const SCREEN = { height: 100, width: 100 };
-
 describe(labelPixelsOn, () => {
   it("should scale the label's size in graph units by the pixels a unit takes and by the scale when the view is zoomed", () => {
     expect(
-      labelPixelsOn({ scale: 0.5, x: 0, y: 0 }, VIEW_BOX, {
-        height: 200,
-        width: 200,
-      })
+      labelPixelsOn(
+        { scale: 0.5, x: 0, y: 0 },
+        { height: 100, width: 100, x: 0, y: 0 },
+        { height: 200, width: 200 }
+      )
     ).toBe(SEMANTIC_ZOOM.label);
   });
 });
@@ -63,64 +52,19 @@ describe(grainAfter, () => {
   });
 });
 
-describe(grainOpening, () => {
-  it("should name the farthest grain that opens a box when the box sits at each depth", () => {
-    expect([grainOpening(1), grainOpening(2), grainOpening(3)]).toStrictEqual([
-      "region",
-      "detail",
-      "detail",
-    ]);
-  });
-});
-
-const isKept = () => true;
-
 describe(reachOf, () => {
-  it.each(["open", "collapsed"] satisfies BranchBase[])(
-    "should limit the overview to one level and the regions to two when the base is %s",
-    (base) => {
-      expect([
-        reachOf("overview", base, isKept),
-        reachOf("region", base, isKept),
-      ]).toStrictEqual([
-        { depth: 1, isKept, kind: "limited" },
-        { depth: 2, isKept, kind: "limited" },
-      ]);
-    }
-  );
-
-  it("should open every branch when the grain is the detail or every branch was expanded", () => {
-    expect([
-      reachOf("detail", "open", isKept),
-      reachOf("overview", "expanded", isKept),
-    ]).toStrictEqual([WHOLE_REACH, WHOLE_REACH]);
-  });
-});
-
-describe(revealingView, () => {
-  it("should zoom in round the target, which stays in place, until the label passes the grain's start by the hysteresis squared squared when the view is too far out", () => {
-    const wide = { height: 1000, width: 1000, x: 0, y: 0 };
-    const view = { scale: 0.75, x: 10, y: 20 };
-    const target = { x: 300, y: -100 };
-    const revealed = revealingView(view, "detail", target, wide, SCREEN);
+  it("should limit the overview to one level and the regions to two, and draw every box at the detail, when boxes are kept", () => {
+    const keptKeys = new Set(["a"]);
 
     expect([
-      labelPixelsOn(revealed, wide, SCREEN),
-      target.x * revealed.scale + revealed.x,
-      target.y * revealed.scale + revealed.y,
+      reachOf("overview", keptKeys),
+      reachOf("region", keptKeys),
+      reachOf("detail", keptKeys),
     ]).toStrictEqual([
-      expect.closeTo(detailLabel * hysteresis ** 2),
-      expect.closeTo(target.x * view.scale + view.x),
-      expect.closeTo(target.y * view.scale + view.y),
+      { depth: 1, keptKeys, kind: "limited" },
+      { depth: 2, keptKeys, kind: "limited" },
+      WHOLE_REACH,
     ]);
-  });
-
-  it("should leave the view where it is when it is already that near", () => {
-    const view = { scale: 1, x: 3, y: 4 };
-
-    expect(
-      revealingView(view, "detail", { x: 10, y: 20 }, VIEW_BOX, SCREEN)
-    ).toStrictEqual(view);
   });
 });
 
@@ -132,8 +76,8 @@ describe(keptPathOf, () => {
     ["low", { parentKeys: ["left", "right"] }],
   ]);
 
-  it("should list the boxes and every box above them once, sorted, when the grain limits the branches", () => {
-    expect(keptPathOf("region", "open", ["low", "left"], boxes)).toStrictEqual([
+  it("should list the boxes and every box above them once, sorted, when the grain leaves boxes out", () => {
+    expect(keptPathOf("region", ["low", "left"], boxes)).toStrictEqual([
       "left",
       "low",
       "right",
@@ -142,85 +86,20 @@ describe(keptPathOf, () => {
   });
 
   it("should add nothing for a key when no box holds it", () => {
-    expect(keptPathOf("overview", "open", ["gone", ""], boxes)).toStrictEqual(
-      []
-    );
+    expect(keptPathOf("overview", ["gone", ""], boxes)).toStrictEqual([]);
   });
 
-  it("should keep nothing when the grain limits no branch", () => {
-    expect([
-      keptPathOf("detail", "open", ["low"], boxes),
-      keptPathOf("overview", "expanded", ["low"], boxes),
-    ]).toStrictEqual([[], []]);
-  });
-});
-
-describe(pressedBranches, () => {
-  const area = { key: "area", parentKeys: ["track"] };
-
-  it("should leave the branches as they are when the zoom simplifies the branch", () => {
-    expect(
-      pressedBranches(OPEN_BRANCHES, area, {
-        depth: 1,
-        hidden: 3,
-        kind: "simplified",
-      })
-    ).toBe(OPEN_BRANCHES);
-  });
-
-  it("should open the branch when it is closed", () => {
-    expect(
-      isBranchOpen(
-        pressedBranches(COLLAPSED_BRANCHES, area, {
-          hidden: 3,
-          kind: "closed",
-        }),
-        area
-      )
-    ).toBeTruthy();
+  it("should keep nothing when the grain leaves no box out", () => {
+    expect(keptPathOf("detail", ["low"], boxes)).toStrictEqual([]);
   });
 });
 
 describe(grainHides, () => {
-  it("should tell whether the grain hides any branch when the reader opened it", () => {
+  it("should tell whether any box is left out when the map is drawn at each grain", () => {
     expect([
       grainHides("overview"),
       grainHides("region"),
       grainHides("detail"),
     ]).toStrictEqual([true, true, false]);
-  });
-});
-
-describe(grainsToReveal, () => {
-  it("should list the grain that opens the box when the zoom simplifies its branch", () => {
-    expect(
-      grainsToReveal(
-        new Map([["a", { depth: 1, hidden: 4, kind: "simplified" }]]),
-        "a"
-      )
-    ).toStrictEqual(["region"]);
-  });
-
-  it("should list nothing when the branch is open or closed, or the box has no branch", () => {
-    const branches = new Map<string, BranchMark>([
-      ["open", { kind: "open" }],
-      ["closed", { hidden: 4, kind: "closed" }],
-    ]);
-
-    expect([
-      grainsToReveal(branches, "open"),
-      grainsToReveal(branches, "closed"),
-      grainsToReveal(branches, "leaf"),
-    ]).toStrictEqual([[], [], []]);
-  });
-});
-
-describe(boxKeysOf, () => {
-  it("should read the box key and the toggle key when an element carries them", () => {
-    expect([
-      boxKeysOf({ boxKey: "a" }),
-      boxKeysOf({ toggleKey: "b" }),
-      boxKeysOf({}),
-    ]).toStrictEqual([["a"], ["b"], []]);
   });
 });

@@ -1,6 +1,4 @@
 import {
-  ChevronsDownUpIcon,
-  ChevronsUpDownIcon,
   CircleHelpIcon,
   MaximizeIcon,
   MinusIcon,
@@ -16,10 +14,6 @@ import { START_GUIDE_COPY } from "./start-guide.content.ts";
 import { TOUR_COPY } from "./tour.content.ts";
 
 interface MapControlsProps {
-  /** Hides the boxes below every box but the first ones of each track. */
-  readonly onCollapseAll: () => void;
-  /** Shows every box on the map. */
-  readonly onExpandAll: () => void;
   readonly onFit: () => void;
   /** Opens the map tour again from its first step. */
   readonly onReplayTour: () => void;
@@ -38,11 +32,9 @@ const GROUP_CLASS =
 
 /**
  * The map's square icon buttons, from the top: the ways to an item, the
- * tour's replay, showing and hiding the branches, and the zoom.
+ * tour's replay, and the zoom.
  */
 export const MapControls = ({
-  onCollapseAll,
-  onExpandAll,
   onFit,
   onReplayTour,
   onSearch,
@@ -67,14 +59,6 @@ export const MapControls = ({
     <div className={GROUP_CLASS}>
       <MapControlButton label={TOUR_COPY.replay} onPress={onReplayTour}>
         <CircleHelpIcon />
-      </MapControlButton>
-    </div>
-    <div aria-label="枝の表示" className={GROUP_CLASS} role="toolbar">
-      <MapControlButton label="すべて折り畳む" onPress={onCollapseAll}>
-        <ChevronsDownUpIcon />
-      </MapControlButton>
-      <MapControlButton label="すべて展開" onPress={onExpandAll}>
-        <ChevronsUpDownIcon />
       </MapControlButton>
     </div>
     <div aria-label="表示の操作" className={GROUP_CLASS} role="toolbar">

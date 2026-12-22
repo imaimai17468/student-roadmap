@@ -59,13 +59,6 @@ export const PAGE_COPY = {
   underEnding: "の下",
 };
 
-/** The words of the toggle that shows or hides the boxes below a box on the map. */
-export const BRANCH_COPY = {
-  below: "の下の",
-  close: "閉じる",
-  unit: "項目",
-};
-
 /** The words around the items related to the one being read. */
 export const RELATED_COPY = {
   heading: "関連する話",
