@@ -1790,7 +1790,7 @@ html:has([data-map-canvas]) {
     --band-scale: 1.5;
   }
 
-  [data-lesson-title] {
+  [data-lesson-card] [data-lesson-title] {
     font-size: 3rem;
     line-height: 1.25;
   }
