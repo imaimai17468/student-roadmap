@@ -54,7 +54,5 @@ export const THEME_READS: readonly ThemeRead[] = [
 
 export const THEME_COPY = {
   chooseAgain: "テーマを選び直す",
-  description:
-    "一つの問いを、いくつかの領域の話から眺めます。どれから読んでもかまいません。",
   label: "テーマで読む",
 };
