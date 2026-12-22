@@ -5,7 +5,6 @@ import type { LessonStage } from "./lesson.ts";
 import { SURFACE_OF_STAGE } from "./lesson.ts";
 import { NODE_SIZE, TOUR_GEOMETRY } from "./map.tuning.ts";
 import type { Motion } from "./motion.ts";
-import type { SearchStage } from "./node-search.ts";
 import type { Surface } from "./shortcuts.ts";
 import type { Rect, Size } from "./viewport.ts";
 
@@ -75,17 +74,28 @@ export const tourLitOf = (tour: Tour): TourStep["lit"] => {
   return tour.step.lit;
 };
 
-/** What takes the keys: the tour or the search while it is open, else the lesson's stage. */
+/** Whether a dialog other than the tour is on screen over the map. */
+export type DialogStage = "closed" | "open";
+
+/** Whether any of the dialogs whose stages are `stages` is on screen. */
+export const dialogStageOf = (stages: readonly string[]): DialogStage => {
+  if (stages.every((stage) => stage === "closed")) {
+    return "closed";
+  }
+  return "open";
+};
+
+/** What takes the keys: the tour or a dialog while it is open, else the lesson's stage. */
 export const surfaceOf = (
   tour: Tour,
   stage: LessonStage,
-  search: SearchStage
+  dialog: DialogStage
 ): Surface => {
   if (tour.kind === "open") {
     return "tour";
   }
-  if (search === "open") {
-    return "search";
+  if (dialog === "open") {
+    return "dialog";
   }
   return SURFACE_OF_STAGE[stage];
 };

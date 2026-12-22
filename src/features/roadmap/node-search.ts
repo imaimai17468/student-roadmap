@@ -1,9 +1,6 @@
 import { Array, Option, String } from "effect";
 import type { RoadmapNode } from "./graph.ts";
 
-/** Whether the search is on screen over the map. */
-export type SearchStage = "closed" | "open";
-
 /** The part of an item the search reads. */
 export type SearchedNode = Pick<
   RoadmapNode,

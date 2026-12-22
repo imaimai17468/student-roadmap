@@ -7,6 +7,7 @@ import type { ToggleShown, Tour, TourStep } from "./tour.ts";
 import {
   cardPlacement,
   CLOSED_TOUR,
+  dialogStageOf,
   nextTourChange,
   shownTourOf,
   startedTour,
@@ -109,8 +110,18 @@ describe(surfaceOf, () => {
     ]).toStrictEqual(["lesson", "map"]);
   });
 
-  it("should give the keys to the search when it is open over the map", () => {
-    expect(surfaceOf(CLOSED_TOUR, "closed", "open")).toBe("search");
+  it("should give the keys to a dialog when it is open over the map", () => {
+    expect(surfaceOf(CLOSED_TOUR, "closed", "open")).toBe("dialog");
+  });
+});
+
+describe(dialogStageOf, () => {
+  it("should be open when any one dialog shows something and closed when none does", () => {
+    expect([
+      dialogStageOf(["choosing", "closed"]),
+      dialogStageOf(["closed", "open"]),
+      dialogStageOf(["closed", "closed"]),
+    ]).toStrictEqual(["open", "open", "closed"]);
   });
 });
 

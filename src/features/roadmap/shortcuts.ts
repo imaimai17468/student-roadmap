@@ -4,9 +4,9 @@ import { keyCommand } from "./viewport.ts";
 
 /**
  * What takes the keys: the map with its panel, a lesson over it, or the map
- * tour, the search or an open menu, which handle their own keys.
+ * tour, a dialog or an open menu, which handle their own keys.
  */
-export type Surface = "map" | "lesson" | "menu" | "search" | "tour";
+export type Surface = "map" | "lesson" | "menu" | "dialog" | "tour";
 
 /** What a key pressed anywhere on the page does. */
 export type Shortcut =
@@ -33,8 +33,8 @@ const SEARCH_KEY = "/";
 
 /** The surfaces whose own keys move them alone, so no key reaches the page. */
 const OWN_KEY_SURFACES: ReadonlySet<Surface> = new Set<Surface>([
+  "dialog",
   "menu",
-  "search",
   "tour",
 ]);
 
@@ -45,8 +45,8 @@ const OWN_KEY_SURFACES: ReadonlySet<Surface> = new Set<Surface>([
  * Alt held is left to the browser, so typing a 0 into a text field or zooming
  * the page with Command and + still works. While a lesson is open, Escape leaves it, ← and → step
  * to the line before and the next one, and the map's keys do nothing,
- * because the map is hidden behind it. While the tour, the
- * search or a menu is open no key reaches the page.
+ * because the map is hidden behind it. While the tour, a
+ * dialog or a menu is open no key reaches the page.
  */
 export const shortcutFor = (
   key: string,

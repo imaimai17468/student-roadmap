@@ -110,7 +110,7 @@ html:has([data-map-canvas]) {
  * A window too short for the column of controls, such as a phone held
  * sideways, sets its groups side by side so the topmost stays on screen.
  */
-@media (max-height: 26rem) {
+@media (max-height: 28.25rem) {
   [data-map-controls] {
     flex-direction: row;
     align-items: flex-end;
@@ -126,6 +126,93 @@ html:has([data-map-canvas]) {
   width: min(100% - 1.5rem, 36rem);
   max-width: none;
   margin: 0.75rem auto auto;
+}
+
+/*
+ * The guide keeps one size whatever it shows, so moving between the choices
+ * and their items moves neither its edge nor the buttons under them. It fades
+ * in rising a little when a pointer opens it, and so does each view it
+ * switches to.
+ */
+[data-start-guide] {
+  width: min(100% - 1.5rem, 62rem);
+  max-width: none;
+  height: min(100dvh - 1.5rem, 44rem);
+  max-height: none;
+  margin: auto;
+}
+
+@media (min-width: 40rem) {
+  [data-start-guide] {
+    height: min(100dvh - 1.5rem, 34rem);
+  }
+}
+
+[data-start-guide]::backdrop {
+  background: var(--map-dim);
+  touch-action: none;
+}
+
+[data-start-choice]:active {
+  background-color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-start-choice]:hover {
+    background-color: var(--accent);
+  }
+}
+
+[data-start-guide][data-motion="instant"],
+[data-start-guide][data-motion="instant"] [data-start-guide-view] {
+  transition: none;
+}
+
+/*
+ * The hint stands beside the guide's button, its corner pointing at it, clear
+ * of the start item in the middle of the map. Where the controls stand side
+ * by side it goes above them. It gives its place to the button's tooltip.
+ */
+[data-start-guide-hint] {
+  position: absolute;
+  top: 1rem;
+  left: calc(100% - 0.25rem);
+  width: max-content;
+  max-width: min(24rem, 100vw - 5.5rem);
+}
+
+[data-start-guide-hint]::after {
+  position: absolute;
+  top: 1rem;
+  left: -0.3125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  content: "";
+  background: var(--card);
+  border: solid var(--border);
+  border-width: 0 0 1px 1px;
+  transform: rotate(45deg);
+}
+
+[data-map-controls]:has(:is(button:hover, button:focus-visible))
+  [data-start-guide-hint] {
+  visibility: hidden;
+}
+
+@media (max-height: 28.25rem) {
+  [data-start-guide-hint] {
+    top: auto;
+    bottom: 100%;
+    left: 1rem;
+    max-width: 15rem;
+  }
+
+  [data-start-guide-hint]::after {
+    top: auto;
+    bottom: -0.3125rem;
+    left: 1.125rem;
+    border-width: 0 1px 1px 0;
+  }
 }
 
 [data-search-results]:not([data-outcome="idle"]) {
@@ -852,7 +939,13 @@ html:has([data-map-canvas]) {
   transition: none;
 }
 
-/* A closed panel stays in the page, so it gives up the names a lesson takes. */
+/*
+ * A panel that is closed, or under the guide, stays in the page, so it gives
+ * up the names a lesson takes.
+ */
+:root:has([data-start-guide]) [data-detail-panel] [data-lesson-surface],
+:root:has([data-start-guide]) [data-detail-panel] [data-lesson-title],
+:root:has([data-start-guide]) [data-detail-panel] [data-detail-part],
 [data-detail-panel="closed"] [data-lesson-surface],
 [data-detail-panel="closed"] [data-lesson-title],
 [data-detail-panel="closed"] [data-detail-part] {
@@ -906,6 +999,14 @@ html:has([data-map-canvas]) {
   view-transition-name: detail-body;
 }
 
+[data-detail-part="kind"] {
+  view-transition-name: detail-kind;
+}
+
+[data-detail-part="actions"] {
+  view-transition-name: detail-actions;
+}
+
 ::view-transition-group(lesson-surface),
 ::view-transition-group(lesson-title) {
   animation-delay: 150ms;
@@ -951,13 +1052,17 @@ html:has([data-map-canvas]) {
 
 ::view-transition-old(detail-meta),
 ::view-transition-old(detail-close),
-::view-transition-old(detail-body) {
+::view-transition-old(detail-body),
+::view-transition-old(detail-kind),
+::view-transition-old(detail-actions) {
   animation: detail-part-out 150ms var(--motion-ease-out) both;
 }
 
 ::view-transition-new(detail-meta),
 ::view-transition-new(detail-close),
-::view-transition-new(detail-body) {
+::view-transition-new(detail-body),
+::view-transition-new(detail-kind),
+::view-transition-new(detail-actions) {
   animation: detail-part-in 200ms var(--motion-ease-out) 550ms both;
 }
 
@@ -1956,16 +2061,20 @@ html:has([data-map-canvas]) {
   background: transparent;
 }
 
-[data-map-tour-step] {
+/* What comes on screen over the map where it stands: a step of the tour, the guide and its hint. */
+:is(
+  [data-map-tour-step],
+  [data-start-guide],
+  [data-start-guide-view],
+  [data-start-guide-hint]
+) {
   transition: opacity 200ms var(--motion-ease-out);
 
   @starting-style {
     opacity: 0;
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-map-tour-step] {
+  @media (prefers-reduced-motion: no-preference) {
     transition-property: opacity, transform;
 
     @starting-style {

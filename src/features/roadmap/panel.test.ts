@@ -3,6 +3,7 @@ import type { Panel, Pick } from "./panel.ts";
 import {
   closedPanel,
   INITIAL_PANEL,
+  lessonAskedPanel,
   lessonOpenedPanel,
   pickedPanel,
   placeShownPanel,
@@ -23,6 +24,8 @@ const openPanel: Panel = {
   boxKey: "start",
   focusesHeading: false,
   lessonAccess: "recorded",
+  lessonId: "start",
+  lessonOpener: "detail",
   lessonStage: "open",
   motion: "fade",
   nodeId: "start",
@@ -37,6 +40,8 @@ describe("the panel a page opens with", () => {
       boxKey: "",
       focusesHeading: false,
       lessonAccess: "preview",
+      lessonId: "",
+      lessonOpener: "detail",
       lessonStage: "closed",
       motion: "instant",
       nodeId: "",
@@ -51,6 +56,8 @@ describe(pickedPanel, () => {
     expect(pickedPanel(openPanel, pick)).toStrictEqual({
       ...pick,
       lessonAccess: "recorded",
+      lessonId: "start",
+      lessonOpener: "detail",
       lessonStage: "closed",
       pickCount: 4,
       state: "open",
@@ -102,24 +109,61 @@ describe(selectedIdOf, () => {
   );
 });
 
-describe(lessonOpenedPanel, () => {
-  const panel: Panel = { ...openPanel, lessonStage: "closed" };
+describe(lessonAskedPanel, () => {
+  it("should remember the lesson, how it is read and what it was asked from, and leave the item in the panel, when another item's lesson is asked for", () => {
+    const panel = closedPanel(openPanel, "instant");
 
-  it("should open the lesson, read as asked, when the panel is still open on the item that asked for it", () => {
-    expect(lessonOpenedPanel(panel, "start", "preview")).toStrictEqual({
+    expect(
+      lessonAskedPanel(panel, {
+        access: "preview",
+        id: "tech-explore",
+        opener: "start-guide",
+      })
+    ).toStrictEqual({
       ...panel,
       lessonAccess: "preview",
+      lessonId: "tech-explore",
+      lessonOpener: "start-guide",
+      lessonStage: "asked",
+    });
+  });
+});
+
+describe(lessonOpenedPanel, () => {
+  const asked = lessonAskedPanel(openPanel, {
+    access: "recorded",
+    id: "start",
+    opener: "detail",
+  });
+
+  it("should open the lesson when it is still asked for", () => {
+    expect(lessonOpenedPanel(asked)).toStrictEqual({
+      ...asked,
+      lessonStage: "open",
+    });
+  });
+
+  it("should open the lesson asked for last, read as it was asked for, when two are asked for before the first opens", () => {
+    const askedAgain = lessonAskedPanel(asked, {
+      access: "preview",
+      id: "ex-dig",
+      opener: "start-guide",
+    });
+
+    expect(lessonOpenedPanel(askedAgain)).toMatchObject({
+      lessonAccess: "preview",
+      lessonId: "ex-dig",
       lessonStage: "open",
     });
   });
 
   it.each<readonly [string, Panel]>([
-    ["closed", { ...panel, state: "closed" }],
-    ["moved to another item", { ...panel, nodeId: "ex-dig" }],
+    ["closed", closedPanel(asked, "instant")],
+    ["moved to another item", pickedPanel(asked, pick)],
   ])(
     "should leave the panel as it is when it was %s before the lesson opened",
     (_situation, current) => {
-      expect(lessonOpenedPanel(current, "start", "preview")).toBe(current);
+      expect(lessonOpenedPanel(current)).toBe(current);
     }
   );
 });
