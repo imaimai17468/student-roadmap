@@ -6,6 +6,8 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import type { BranchMotionStore } from "./branch-motion-store.ts";
+import { drawnMapOf, leavingOf, motionAmong } from "./branch-motion.ts";
 import type { ShownBranchToggle } from "./branch-toggle-shape.ts";
 import {
   branchToggleGrowthOn,
@@ -60,7 +62,12 @@ import {
 } from "./viewport.ts";
 import "./roadmap.css";
 
-interface RoadmapMapProps extends MapNodesProps {
+interface RoadmapMapProps extends Omit<MapNodesProps, "branchMotion"> {
+  /**
+   * The motions of branches the reader opens and closes, which this map
+   * follows on its own, so a step of one draws the map alone again.
+   */
+  readonly branchMotions: Pick<BranchMotionStore, "getSnapshot" | "subscribe">;
   /** The toggle of the open item's branch, drawn over everything else on the map. */
   readonly branchToggle: ShownBranchToggle;
   /** How the toggle of the open item's branch comes in. */
@@ -116,6 +123,7 @@ const holdPageStill = (event: TouchEvent) => {
  */
 export const RoadmapMap = ({
   boxNotes,
+  branchMotions,
   branchOpening,
   branchToggle,
   branchToggleMotion,
@@ -142,6 +150,11 @@ export const RoadmapMap = ({
     viewStore.getSnapshot,
     viewStore.getSnapshot
   );
+  const branchMotion = useSyncExternalStore(
+    branchMotions.subscribe,
+    branchMotions.getSnapshot,
+    branchMotions.getSnapshot
+  );
   const gesture = useRef<Gesture>(IDLE_GESTURE);
   const [screen, setScreen] = useState<MeasuredScreen>(UNMEASURED_SCREEN);
   const { bounds } = layout;
@@ -150,9 +163,17 @@ export const RoadmapMap = ({
     () => mapLayersOf(layout, MAP_LAYER_COUNTS),
     [layout]
   );
+  // What a closing branch hides stays drawn until it has shrunk away. The
+  // drawing changes only when what leaves does, so the layers, and the layers
+  // of boxes a motion leaves alone, are not drawn again on its steps.
+  const leaving = leavingOf(branchMotion);
+  const drawnMap = useMemo(
+    () => drawnMapOf(layout, shownMap, leaving),
+    [layout, leaving, shownMap]
+  );
   const layers = useMemo(
-    () => shownLayersOf(wholeLayers, shownMap),
-    [wholeLayers, shownMap]
+    () => shownLayersOf(wholeLayers, drawnMap),
+    [wholeLayers, drawnMap]
   );
   const [drawnLayers, setDrawnLayers] = useState(() =>
     drawnLayersOf(layers.map(viewStore.getSnapshot))
@@ -357,6 +378,7 @@ export const RoadmapMap = ({
                       viewBox={drawnBounds}
                     >
                       <MapEdgeLayer
+                        branchMotion={branchMotion}
                         celebration={celebration}
                         edges={layer.edges}
                         layerView={layerView}
@@ -379,6 +401,7 @@ export const RoadmapMap = ({
                     >
                       <MapNodes
                         boxNotes={boxNotes}
+                        branchMotion={motionAmong(branchMotion, layer.nodes)}
                         branchOpening={branchOpening}
                         categories={categories}
                         celebration={celebration}

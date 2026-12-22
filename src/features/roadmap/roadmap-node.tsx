@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import type { RevealState } from "./branch-motion.ts";
+import { boxRevealAttributesOf } from "./branch-motion.ts";
 import type { BranchOpenCause } from "./branch-opening.ts";
 import { Burst } from "./burst.tsx";
 import type { NodeCelebration } from "./celebration.ts";
@@ -161,6 +163,8 @@ interface RoadmapNodeProps {
   /** Called with the key of the box picked. */
   readonly onSelect: (key: string) => void;
   readonly placed: PlacedNode;
+  /** Where the box stands in a branch opening or closing on the map. */
+  readonly reveal: RevealState;
   /** The status the item is drawn with, which lags `status` while a celebration waits. */
   readonly shownStatus: Status;
   readonly status: Status;
@@ -178,6 +182,7 @@ export const RoadmapNode = ({
   notes,
   onSelect,
   placed,
+  reveal,
   shownStatus,
   status,
   trackLabel,
@@ -188,6 +193,7 @@ export const RoadmapNode = ({
   const y = Number(placed.y.toFixed(1));
   return (
     <a
+      {...boxRevealAttributesOf(reveal)}
       aria-label={nodeAriaLabel(
         node.title,
         trackLabel,

@@ -1,4 +1,5 @@
 import type { ReactNode, SVGProps } from "react";
+import { COMB_GROWTH } from "./branch-motion.tuning.ts";
 import { CELEBRATION_TIMELINE } from "./celebration.ts";
 import type { BoxTransform } from "./drawn-view.ts";
 import { EDGE_HALO, EDGE_LOCKED } from "./edge.tuning.ts";
@@ -9,8 +10,8 @@ import type { View } from "./viewport.ts";
 const { burst, grow, unlock } = CELEBRATION_TIMELINE;
 
 /**
- * The celebration's timeline, the locked lines' opacity and the lines' halo,
- * which the map's stylesheet reads.
+ * The celebration's timeline, how a comb's lines share a growth, the locked
+ * lines' opacity and the lines' halo, which the map's stylesheet reads.
  */
 const MAP_STYLE: MapCustomStyle = {
   "--celebration-burst-delay": `${burst.delay}ms`,
@@ -19,6 +20,8 @@ const MAP_STYLE: MapCustomStyle = {
   "--celebration-grow-duration": `${grow.duration}ms`,
   "--celebration-unlock-delay": `${unlock.delay}ms`,
   "--celebration-unlock-duration": `${unlock.duration}ms`,
+  "--comb-branch-start": `${COMB_GROWTH.branchStart}`,
+  "--comb-trunk-share": `${COMB_GROWTH.trunk}`,
   "--edge-halo-opacity": `${EDGE_HALO.opacity}`,
   "--edge-halo-spread": `${EDGE_HALO.spread}`,
   "--edge-locked-opacity": `${EDGE_LOCKED.opacity}`,

@@ -11,6 +11,8 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/shared/ui/button";
+import { createBranchMotionStore } from "./branch-motion-store.ts";
+import { branchMotionOf } from "./branch-motion.ts";
 import type { BranchOpenCause, BranchOpening } from "./branch-opening.ts";
 import { NO_OPENING, openingOf } from "./branch-opening.ts";
 import { BranchPanelToggle } from "./branch-panel-toggle.tsx";
@@ -24,6 +26,7 @@ import {
   PROGRESS_BRANCHES,
   revealedBranches,
 } from "./branches.ts";
+import { BROWSER_FRAMES, BROWSER_TIMER } from "./browser-scheduler.ts";
 import type { Celebration, CelebrationUpdate } from "./celebration.ts";
 import {
   CELEBRATION_TIMELINE,
@@ -193,6 +196,13 @@ const branchStore = createBranchStore(browserStorage);
 // the server draws every branch closed, as a first visit shows it, which no
 // grain limits.
 const grainStore = createZoomGrainStore("detail");
+
+// The motions of branches the reader opens and closes with a toggle, which
+// any other change to what the map draws stops.
+const branchMotionStore = createBranchMotionStore(
+  BROWSER_FRAMES,
+  BROWSER_TIMER
+);
 
 /** Moves the map's grain on to the zoom `view` shows on `screen`. */
 const followZoom = (view: View, screen: Size) => {
@@ -760,6 +770,7 @@ export const RoadmapPage = () => {
   const showMap = (next: MapShown) => {
     const isCompleteNow = savedCompletion();
     setBranchOpening(NO_OPENING);
+    branchMotionStore.stop();
     if (next.focus !== focus) {
       setFocus(next.focus);
     }
@@ -977,12 +988,13 @@ export const RoadmapPage = () => {
   );
 
   // Keeps, as opened by `cause`, the branches the map draws open once it
-  // shows `next` that `before` marked otherwise.
+  // shows `next` that `before` marked otherwise, and returns what it draws
+  // then.
   const recordOpening = (
     cause: BranchOpenCause,
-    before: ShownMap["branches"],
+    before: ShownMap,
     next: MapShown
-  ) => {
+  ): ShownMap => {
     const isCompleteNow = savedCompletion();
     const after = shownMapFor(
       branchesDuringTour(
@@ -994,7 +1006,8 @@ export const RoadmapPage = () => {
       shownReach,
       isCompleteNow
     );
-    setBranchOpening(openingOf(cause, before, after.branches));
+    setBranchOpening(openingOf(cause, before.branches, after.branches));
+    return after;
   };
 
   // Saves the status at once and returns the animation that shows it, which
@@ -1006,9 +1019,8 @@ export const RoadmapPage = () => {
       { id, progress, status },
       { edges: LAYOUT.edges, links: EDGES }
     );
-    const before = shownMap.branches;
     progressStore.setStatus(id, status);
-    recordOpening("completed", before, currentShown());
+    recordOpening("completed", shownMap, currentShown());
     return shown;
   };
 
@@ -1089,13 +1101,11 @@ export const RoadmapPage = () => {
     );
     const nextMap = withShownBranches(currentShown(), next);
     showMap(nextMap);
-    recordOpening("manual", shownMap.branches, nextMap);
-    const nextShown = shownMapFor(
-      branchesDuringTour(next, tourTargets, isCompleteNow),
-      focusTarget,
-      shownReach,
-      isCompleteNow
+    const nextShown = recordOpening("manual", shownMap, nextMap);
+    branchMotionStore.hold(
+      branchMotionOf(LAYOUT, shownMap, nextShown, currentMotion())
     );
+    branchMotionStore.play();
     const [revealed] = grainsToReveal(nextShown.branches, key);
     if (revealed !== undefined) {
       revealBranch(box, revealed);
@@ -1137,6 +1147,7 @@ export const RoadmapPage = () => {
       <div className="absolute inset-0 -z-10" inert={lessonStage === "open"}>
         <RoadmapMap
           boxNotes={BOX_NOTES}
+          branchMotions={branchMotionStore}
           branchOpening={branchOpening}
           branchToggle={branchToggle}
           branchToggleMotion={panel.motion}
@@ -1201,7 +1212,7 @@ export const RoadmapPage = () => {
               EXPANDED_BRANCHES
             );
             showMap(expanded);
-            recordOpening("expanded", shownMap.branches, expanded);
+            recordOpening("expanded", shownMap, expanded);
           }}
           onReset={() => {
             showMap({ focus: WHOLE_MAP, saved: PROGRESS_BRANCHES });
