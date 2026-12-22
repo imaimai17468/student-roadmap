@@ -6430,10 +6430,15 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-cpp",
             links: [
               {
+                label:
+                  "AtCoder「C++入門 AtCoder Programming Guide for beginners (APG4b)」",
+                url: "https://atcoder.jp/contests/apg4b",
+              },
+              { label: "Learn C++", url: "https://www.learncpp.com/" },
+              {
                 label: "cpprefjp（C++ 日本語リファレンス）",
                 url: "https://cpprefjp.github.io/",
               },
-              { label: "Learn C++", url: "https://www.learncpp.com/" },
             ],
             summary:
               "C++ で小さなプログラムを書いてみる。メモリを自分で管理しながら、速く動くプログラムを書く方法に触れられる。",
@@ -6443,6 +6448,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-be-csharp",
             links: [
+              {
+                label: "Microsoft Learn「C# を使用して最初のコードを記述する」",
+                url: "https://learn.microsoft.com/ja-jp/training/paths/get-started-c-sharp-part-1/",
+              },
               {
                 label: "C# 言語のツアー（Microsoft Learn）",
                 url: "https://learn.microsoft.com/ja-jp/dotnet/csharp/tour-of-csharp/",
@@ -6483,7 +6492,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-ga-unity",
             links: [
-              { label: "Unity Learn", url: "https://learn.unity.com/" },
+              {
+                label: "Unity Learn「3D Beginner Game: Roll-a-Ball」",
+                url: "https://learn.unity.com/project/roll-a-ball",
+              },
+              {
+                label: "Unity Learn「2D Adventure Game: Robot Repair」",
+                url: "https://learn.unity.com/course/2D-adventure-robot-repair",
+              },
               {
                 label: "Unity マニュアル（日本語）",
                 url: "https://docs.unity3d.com/ja/current/Manual/index.html",
@@ -6498,12 +6514,18 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-unreal",
             links: [
               {
-                label: "Unreal Engine ドキュメント（日本語）",
-                url: "https://dev.epicgames.com/documentation/ja-jp/unreal-engine",
+                label:
+                  "Unreal Engine ドキュメント（日本語）「プロジェクトの設定とレベル ブロックアウト」",
+                url: "https://dev.epicgames.com/documentation/ja-jp/unreal-engine/designer-01-project-setup-and-level-blockout-in-unreal-engine",
               },
               {
-                label: "Epic Developer Community「Learning」",
-                url: "https://dev.epicgames.com/community/unreal-engine/learning",
+                label:
+                  "Unreal Engine ドキュメント（日本語）「初めての Unreal Engine」",
+                url: "https://dev.epicgames.com/documentation/ja-jp/unreal-engine/first-hour-in-unreal-engine",
+              },
+              {
+                label: "Unreal Engine ドキュメント（日本語）",
+                url: "https://dev.epicgames.com/documentation/ja-jp/unreal-engine",
               },
             ],
             summary:
@@ -6532,6 +6554,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 label: "Bevy 公式「Quick Start」",
                 url: "https://bevy.org/learn/quick-start/introduction/",
               },
+              {
+                label: "Tainted Coders「Bevy Tutorial: Pong」",
+                url: "https://taintedcoders.com/bevy/tutorials/pong-tutorial",
+              },
             ],
             summary:
               "Rust の Bevy で、小さなゲームを作ってみる。ECS を中心にゲームの状態と処理を組み立てる書き方に触れる。",
@@ -6541,7 +6567,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-ga-raylib",
             links: [
-              { label: "raylib 公式サイト", url: "https://www.raylib.com/" },
+              {
+                label: "raylib Introduction Course",
+                url: "https://github.com/raysan5/raylib-intro-course",
+              },
               {
                 label: "raylib examples",
                 url: "https://www.raylib.com/examples.html",
@@ -6556,12 +6585,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-sdl",
             links: [
               {
-                label: "SDL 公式 Wiki",
-                url: "https://wiki.libsdl.org/SDL3/FrontPage",
+                label:
+                  "Lazy Foo' Productions「Beginning Game Programming v3.0」（SDL3）",
+                url: "https://lazyfoo.net/tutorials/SDL3/index.php",
               },
               {
                 label: "SDL examples",
                 url: "https://examples.libsdl.org/SDL3/",
+              },
+              {
+                label: "SDL 公式 Wiki",
+                url: "https://wiki.libsdl.org/SDL3/FrontPage",
               },
             ],
             summary:
@@ -6572,6 +6606,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-ga-monogame",
             links: [
+              {
+                label: "MonoGame 公式「Building 2D Games with MonoGame」",
+                url: "https://docs.monogame.net/articles/tutorials/building_2d_games/",
+              },
               {
                 label: "MonoGame 公式ドキュメント「Getting Started」",
                 url: "https://docs.monogame.net/articles/getting_started/",
@@ -6608,12 +6646,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-math",
             links: [
               {
-                label: "Essence of linear algebra（3Blue1Brown）",
-                url: "https://www.3blue1brown.com/topics/linear-algebra",
+                label: "WebGLFundamentals「WebGL三次元でカメラ」（日本語）",
+                url: "https://webglfundamentals.org/webgl/lessons/ja/webgl-3d-camera.html",
               },
               {
                 label: "LearnOpenGL「Transformations」",
                 url: "https://learnopengl.com/Getting-started/Transformations",
+              },
+              {
+                label: "Essence of linear algebra（3Blue1Brown）",
+                url: "https://www.3blue1brown.com/topics/linear-algebra",
               },
             ],
             summary:
@@ -6627,6 +6669,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               {
                 label: "LearnOpenGL「Hello Triangle」",
                 url: "https://learnopengl.com/Getting-started/Hello-Triangle",
+              },
+              {
+                label:
+                  "tinyrenderer「Software rendering in 500 lines of bare C++」",
+                url: "https://haqr.eu/tinyrenderer/",
               },
             ],
             summary:
@@ -6677,13 +6724,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-pbr",
             links: [
               {
-                label: "LearnOpenGL「PBR Theory」",
-                url: "https://learnopengl.com/PBR/Theory",
+                label: "three.js Manual「Materials」",
+                url: "https://threejs.org/manual/pages/materials.html",
               },
               {
-                label:
-                  "Physically Based Rendering: From Theory To Implementation",
-                url: "https://pbr-book.org/",
+                label: "LearnOpenGL「PBR Lighting」",
+                url: "https://learnopengl.com/PBR/Lighting",
+              },
+              {
+                label: "LearnOpenGL「PBR Theory」",
+                url: "https://learnopengl.com/PBR/Theory",
               },
             ],
             summary:
@@ -6694,6 +6744,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-ga-gpu-profiling",
             links: [
+              {
+                label:
+                  "WebGPU Fundamentals（日本語）「WebGPU タイミングパフォーマンス」",
+                url: "https://webgpufundamentals.org/webgpu/lessons/ja/webgpu-timing.html",
+              },
               {
                 label: "RenderDoc 公式ドキュメント",
                 url: "https://renderdoc.org/docs/index.html",
@@ -6725,7 +6780,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-ga-vulkan",
             links: [
-              { label: "Vulkan Tutorial", url: "https://vulkan-tutorial.com/" },
+              {
+                label: "Khronos Vulkan Tutorial",
+                url: "https://docs.vulkan.org/tutorial/latest/00_Introduction.html",
+              },
               {
                 label: "Vulkan Guide（Khronos）",
                 url: "https://docs.vulkan.org/guide/latest/index.html",
@@ -6740,12 +6798,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-directx",
             links: [
               {
-                label: "Microsoft Learn「Direct3D 12 グラフィックス」",
-                url: "https://learn.microsoft.com/ja-jp/windows/win32/direct3d12/direct3d-12-graphics",
+                label:
+                  "Microsoft Learn「Direct3D 12 の基本的なコンポーネントの作成」",
+                url: "https://learn.microsoft.com/ja-jp/windows/win32/direct3d12/creating-a-basic-direct3d-12-component",
               },
               {
                 label: "DirectX-Graphics-Samples（GitHub）",
                 url: "https://github.com/microsoft/DirectX-Graphics-Samples",
+              },
+              {
+                label: "Microsoft Learn「Direct3D 12 グラフィックス」",
+                url: "https://learn.microsoft.com/ja-jp/windows/win32/direct3d12/direct3d-12-graphics",
               },
             ],
             summary:
@@ -6756,6 +6819,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-ga-webgpu",
             links: [
+              {
+                label: "Google Codelabs「初めての WebGPU アプリ」",
+                url: "https://codelabs.developers.google.com/your-first-webgpu-app?hl=ja",
+              },
               {
                 label: "WebGPU Fundamentals（日本語）",
                 url: "https://webgpufundamentals.org/webgpu/lessons/ja/",
@@ -6774,12 +6841,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-metal",
             links: [
               {
-                label: "Apple「Metal」ドキュメント",
-                url: "https://developer.apple.com/documentation/metal",
-              },
-              {
                 label: "Apple「Drawing a triangle with Metal 4」",
                 url: "https://developer.apple.com/documentation/metal/drawing-a-triangle-with-metal-4",
+              },
+              {
+                label: "Metal Tutorial「Hello Triangle」",
+                url: "https://metaltutorial.com/Lesson%201%3A%20Hello%20Metal/2.%20Hello%20Triangle/",
+              },
+              {
+                label: "Apple「Metal」ドキュメント",
+                url: "https://developer.apple.com/documentation/metal",
               },
             ],
             summary:
@@ -6801,6 +6872,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-loop",
             links: [
               {
+                label:
+                  "MDN「純粋な JavaScript を使った二次元ブロック崩しゲーム」",
+                url: "https://developer.mozilla.org/ja/docs/Games/Tutorials/2D_breakout_game_pure_JavaScript",
+              },
+              {
                 label: "Game Programming Patterns「Game Loop」",
                 url: "https://gameprogrammingpatterns.com/game-loop.html",
               },
@@ -6818,8 +6894,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-ai",
             links: [
               {
-                label: "Red Blob Games「Introduction to A*」",
-                url: "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+                label: "Unity Learn「Adding AI Navigation」（Roll-a-Ball）",
+                url: "https://learn.unity.com/course/roll-a-ball/tutorial/adding-ai-navigation",
+              },
+              {
+                label: "Red Blob Games「Implementation of A*」",
+                url: "https://www.redblobgames.com/pathfinding/a-star/implementation.html",
               },
               {
                 label: "Game Programming Patterns「State」",
@@ -6835,12 +6915,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-physics",
             links: [
               {
+                label: "The Nature of Code「Forces」",
+                url: "https://natureofcode.com/forces/",
+              },
+              {
                 label: "Gaffer On Games「Integration Basics」",
                 url: "https://gafferongames.com/post/integration_basics/",
               },
               {
-                label: "Box2D 公式ドキュメント",
-                url: "https://box2d.org/documentation/",
+                label: "Box2D 公式「Hello Box2D」",
+                url: "https://box2d.org/documentation/hello.html",
               },
             ],
             summary:
@@ -6869,6 +6953,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-state-machine",
             links: [
               {
+                label: "GDQuest「Make a Finite State Machine in Godot 4」",
+                url: "https://www.gdquest.com/tutorial/godot/design-patterns/finite-state-machine/",
+              },
+              {
                 label: "Game Programming Patterns「State」",
                 url: "https://gameprogrammingpatterns.com/state.html",
               },
@@ -6881,6 +6969,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-ga-frame-time",
             links: [
+              {
+                label:
+                  "Godot 公式ドキュメント（日本語）「プレイヤーのコーディング」",
+                url: "https://docs.godotengine.org/ja/4.x/getting_started/first_2d_game/03.coding_the_player.html",
+              },
+              {
+                label:
+                  "Aleksandr Hovhannisyan「Performant Game Loops in JavaScript」",
+                url: "https://www.aleksandrhovhannisyan.com/blog/javascript-game-loop/",
+              },
               {
                 label: "Fix Your Timestep!（Glenn Fiedler）",
                 url: "https://gafferongames.com/post/fix_your_timestep/",
@@ -6905,6 +7003,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-client-server",
             links: [
               {
+                label: "Colyseus「Phaser: Real Time Multiplayer Tutorial」",
+                url: "https://docs.colyseus.io/learn/tutorial/phaser",
+              },
+              {
                 label: "Gabriel Gambetta「Fast-Paced Multiplayer」",
                 url: "https://www.gabrielgambetta.com/client-server-game-architecture.html",
               },
@@ -6918,13 +7020,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-sync",
             links: [
               {
+                label: "Colyseus「Phaser #2: Linear Interpolation」",
+                url: "https://docs.colyseus.io/learn/tutorial/phaser/linear-interpolation",
+              },
+              {
+                label: "Colyseus「Phaser #3: Client Predicted Input」",
+                url: "https://docs.colyseus.io/learn/tutorial/phaser/client-predicted-input",
+              },
+              {
                 label:
                   "Gabriel Gambetta「Client-Side Prediction and Server Reconciliation」",
                 url: "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html",
-              },
-              {
-                label: "Gabriel Gambetta「Entity Interpolation」",
-                url: "https://www.gabrielgambetta.com/entity-interpolation.html",
               },
             ],
             summary:
@@ -6936,8 +7042,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-latency",
             links: [
               {
-                label: "Gaffer On Games「Networked Physics」",
-                url: "https://gafferongames.com/categories/networked-physics/",
+                label:
+                  "Gabriel Gambetta「Fast-Paced Multiplayer: Sample Code and Live Demo」",
+                url: "https://www.gabrielgambetta.com/client-side-prediction-live-demo.html",
+              },
+              {
+                label:
+                  "Unity Netcode for GameObjects「Testing multiplayer games with artificial network conditions」",
+                url: "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.7/manual/tutorials/testing/testing_with_artificial_conditions.html",
               },
               {
                 label: "Gabriel Gambetta「Lag Compensation」",
@@ -6963,12 +7075,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-modeling",
             links: [
               {
-                label: "Blender マニュアル（日本語）「モデリング」",
-                url: "https://docs.blender.org/manual/ja/latest/modeling/index.html",
+                label: "Blender Studio「Modeling the Watering Can」",
+                url: "https://studio.blender.org/training/blender-fundamentals-45-lts/blender_4-5_lts_modeling-the-watering-can/",
               },
               {
-                label: "Blender Studio「Training」",
-                url: "https://studio.blender.org/training/",
+                label: "Blender マニュアル（日本語）「モデリング」",
+                url: "https://docs.blender.org/manual/ja/latest/modeling/index.html",
               },
             ],
             summary:
@@ -6980,8 +7092,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-blender",
             links: [
               {
-                label: "Blender マニュアル（日本語）",
-                url: "https://docs.blender.org/manual/ja/latest/",
+                label: "Blender Studio「Blender Fundamentals 4.5 LTS」",
+                url: "https://studio.blender.org/training/blender-fundamentals-45-lts/",
+              },
+              {
+                label: "Blender Studio「Importing & Exporting」",
+                url: "https://studio.blender.org/training/blender-fundamentals-45-lts/blender_4-5_lts_importing-exporting/",
               },
               {
                 label:
@@ -6998,6 +7114,15 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-rigging",
             links: [
               {
+                label: "Blender Studio「Creating a Skeleton」",
+                url: "https://studio.blender.org/training/blender-fundamentals-45-lts/blender_4-5_lts_rigging_skeleton/",
+              },
+              {
+                label:
+                  "Godot 公式ドキュメント（日本語）「キャラクターのアニメーション」",
+                url: "https://docs.godotengine.org/ja/4.x/getting_started/first_3d_game/09.adding_animations.html",
+              },
+              {
                 label: "Blender マニュアル（日本語）「リギング」",
                 url: "https://docs.blender.org/manual/ja/latest/animation/armatures/index.html",
               },
@@ -7011,8 +7136,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-sound-assets",
             links: [
               {
-                label: "Godot 公式ドキュメント（日本語）「オーディオ」",
-                url: "https://docs.godotengine.org/ja/4.x/tutorials/audio/index.html",
+                label: "Godot 公式ドキュメント（日本語）「仕上げ」",
+                url: "https://docs.godotengine.org/ja/4.x/getting_started/first_2d_game/07.finishing-up.html",
               },
               {
                 label: "クリエイティブ・コモンズ・ライセンスとは",
@@ -7112,8 +7237,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-unity",
             links: [
               {
-                label: "XR Interaction Toolkit「General setup」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/general-setup.html",
+                label:
+                  "Unity Learn「1.1 - VR Project Setup」（Create with VR）",
+                url: "https://learn.unity.com/course/create-with-vr/unit/vr-basics/tutorial/1-1-vr-project-setup",
               },
               {
                 label: "XR Interaction Simulator",
@@ -7128,6 +7254,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-xr-webxr",
             links: [
+              {
+                label: "Meta「WebXR First Steps」",
+                url: "https://github.com/meta-quest/webxr-first-steps",
+              },
               {
                 label: "WebXR Samples",
                 url: "https://immersive-web.github.io/webxr-samples/",
@@ -7146,8 +7276,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-phone-ar",
             links: [
               {
-                label: "AR Foundation スタートガイド",
-                url: "https://developers.google.com/ar/develop/unity-arf/getting-started-ar-foundation",
+                label: "Unity Learn「Create a plane detection AR app」",
+                url: "https://learn.unity.com/project/create-a-plane-detection-ar-app",
+              },
+              {
+                label:
+                  "C-BA Unity-memo「Unity AR Foundation入門｜スマホ向けARアプリの作り方」",
+                url: "https://cbagames.jp/2026/08/23/unity-ar-foundation-guide/",
               },
               {
                 label: "AR Foundation Samples",
@@ -7162,6 +7297,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-xr-visionos",
             links: [
+              {
+                label:
+                  "Apple「Add depth to your app」（Develop in Swift Tutorials）",
+                url: "https://developer.apple.com/tutorials/develop-in-swift/add-depth-to-your-app",
+              },
               {
                 label: "Apple Developer「Creating your first visionOS app」",
                 url: "https://developer.apple.com/documentation/visionos/creating-your-first-visionos-app",
@@ -7186,8 +7326,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-pose",
             links: [
               {
-                label: "Unity「XR Origin」",
-                url: "https://docs.unity3d.com/ja/6000.0/Manual/xr-origin.html",
+                label:
+                  "MDN「Movement, orientation, and motion: A WebXR example」",
+                url: "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Movement_and_motion",
               },
               {
                 label:
@@ -7203,6 +7344,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-xr-input",
             links: [
+              {
+                label:
+                  "Meta「WebXR First Steps」Chapter 2: Working with Controllers",
+                url: "https://github.com/meta-quest/webxr-first-steps/blob/main/tutorial/chapter2.md",
+              },
               {
                 label: "XR Interaction Simulator",
                 url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/xr-interaction-simulator-overview.html",
@@ -7242,12 +7388,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-anchor",
             links: [
               {
-                label: "AR Foundation「XR Simulation」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/xr-simulation/simulation-getting-started.html",
+                label:
+                  "C-BA Unity-memo「Unity AR Foundation入門｜スマホ向けARアプリの作り方」",
+                url: "https://cbagames.jp/2026/08/23/unity-ar-foundation-guide/",
               },
               {
-                label: "AR Foundation「Plane detection」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/features/plane-detection.html",
+                label: "Immersive Web SDK「Chapter 11: Scene Understanding」",
+                url: "https://iwsdk.dev/guides/11-scene-understanding.html",
               },
               {
                 label: "AR Foundation「Anchors」",
@@ -7263,12 +7410,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-occlusion",
             links: [
               {
-                label: "AR Foundation「Occlusion」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/features/occlusion.html",
+                label: "Immersive Web SDK「Chapter 15: Depth Occlusion」",
+                url: "https://iwsdk.dev/guides/15-depth-occlusion.html",
               },
               {
-                label: "AR Foundation「XR Simulation overview」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/xr-simulation/simulation-overview.html",
+                label: "AR Foundation「Occlusion」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/features/occlusion.html",
               },
             ],
             summary:
@@ -7279,6 +7426,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-xr-light-estimation",
             links: [
+              {
+                label:
+                  "C-BA Unity-memo「Unity AR Foundation入門｜スマホ向けARアプリの作り方」",
+                url: "https://cbagames.jp/2026/08/23/unity-ar-foundation-guide/",
+              },
               {
                 label:
                   "ARCore「Lighting estimation developer guide for Unity (AR Foundation)」",
@@ -7304,12 +7456,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-selection",
             links: [
               {
-                label: "XR Interaction Toolkit「XR Direct Interactor」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/xr-direct-interactor.html",
+                label:
+                  "Unity Learn「2.3 - Near-Far and Ray Interactors」（Create with VR）",
+                url: "https://learn.unity.com/course/create-with-vr/unit/vr-events-and-interactions/tutorial/2-3-near-far-and-ray-interactors",
               },
               {
-                label: "XR Interaction Toolkit「XR Ray Interactor」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/xr-ray-interactor.html",
+                label: "Immersive Web SDK「Chapter 6: Built-in Interactions」",
+                url: "https://iwsdk.dev/guides/06-built-in-interactions.html",
+              },
+              {
+                label: "XR Interaction Toolkit「Near-Far Interactor」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/near-far-interactor.html",
               },
             ],
             summary:
@@ -7320,6 +7477,15 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-xr-grab",
             links: [
+              {
+                label:
+                  "Unity Learn「1.3 - Grabbable GameObjects」（Create with VR）",
+                url: "https://learn.unity.com/course/create-with-vr/unit/vr-basics/tutorial/1-3-grabbable-gameobjects",
+              },
+              {
+                label: "Immersive Web SDK「Chapter 6: Built-in Interactions」",
+                url: "https://iwsdk.dev/guides/06-built-in-interactions.html",
+              },
               {
                 label: "XR Interaction Toolkit「XR Grab Interactable」",
                 url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/xr-grab-interactable.html",
@@ -7334,13 +7500,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-spatial-ui",
             links: [
               {
-                label: "XR Interaction Toolkit「UI setup」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/ui-setup.html",
+                label: "Unity Learn「2.4 - User Interface」（Create with VR）",
+                url: "https://learn.unity.com/course/create-with-vr/unit/vr-events-and-interactions/tutorial/2-4-user-interface-2",
               },
               {
-                label:
-                  "Apple Human Interface Guidelines「Designing for visionOS」",
-                url: "https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos/",
+                label: "XR Interaction Toolkit「Lazy Follow」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/lazy-follow.html",
               },
             ],
             summary:
@@ -7362,12 +7527,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-stereo",
             links: [
               {
-                label: "three.js「StereoEffect」",
-                url: "https://threejs.org/docs/pages/StereoEffect.html",
+                label: "Three.js Demos「Stereo Rig Sandbox」",
+                url: "https://threejsdemos.com/demos/camera/stereo-rig-lab",
               },
               {
                 label: "Chrome DevTools「Analyze runtime performance」",
                 url: "https://developer.chrome.com/docs/devtools/performance?hl=ja",
+              },
+              {
+                label: "three.js「StereoEffect」",
+                url: "https://threejs.org/docs/pages/StereoEffect.html",
               },
             ],
             summary:
@@ -7397,6 +7566,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-locomotion",
             links: [
               {
+                label: "Unity Learn「1.2 - VR Locomotion」（Create with VR）",
+                url: "https://learn.unity.com/course/create-with-vr/unit/vr-basics/tutorial/1-2-vr-locomotion",
+              },
+              {
+                label: "Immersive Web SDK「Chapter 6: Built-in Interactions」",
+                url: "https://iwsdk.dev/guides/06-built-in-interactions.html",
+              },
+              {
                 label: "XR Interaction Toolkit「Locomotion」",
                 url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/locomotion.html",
               },
@@ -7421,8 +7598,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-boundary",
             links: [
               {
-                label: "MDN「XRBoundedReferenceSpace」",
-                url: "https://developer.mozilla.org/ja/docs/Web/API/XRBoundedReferenceSpace",
+                label: "MDN「Using bounded reference spaces」",
+                url: "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Bounded_reference_spaces",
               },
               {
                 label: "MDN「XRSession: end()」",
@@ -7455,8 +7632,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-permission-fallback",
             links: [
               {
-                label: "Apple Developer「Setting up access to ARKit data」",
-                url: "https://developer.apple.com/documentation/visionos/setting-up-access-to-arkit-data",
+                label: "Immersive Web SDK「Camera access」",
+                url: "https://iwsdk.dev/guides/13-camera-access.html",
               },
               {
                 label: "MDN「MediaDevices: getUserMedia() メソッド」",
