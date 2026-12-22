@@ -651,6 +651,7 @@ describe(lessonMotionFor, () => {
 
 describe("the surface of each lesson stage", () => {
   it.each<readonly [LessonStage, Surface]>([
+    ["asked", "map"],
     ["closed", "map"],
     ["open", "lesson"],
   ])("should pick the surface when the stage is %s", (stage, surface) => {

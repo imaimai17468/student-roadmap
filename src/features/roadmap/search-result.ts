@@ -34,7 +34,7 @@ export interface ResultSources {
  * box itself where it goes by `title` there too. The box that opens a track
  * goes by the track's name, so that name stays.
  */
-const pathOf = (
+export const pathOf = (
   key: string,
   title: string,
   places: BreadcrumbPlaces

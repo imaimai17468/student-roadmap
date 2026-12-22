@@ -1,6 +1,7 @@
 import { fireEvent, within } from "@testing-library/react";
 import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
+import { standInForDialog } from "@/shared/testing/stand-in-for-dialog";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { PROGRESS_STORAGE_KEY } from "./progress-store.ts";
 import { encodeProgress } from "./progress.ts";
@@ -26,9 +27,13 @@ type Saved = Record<string, "doing" | "done">;
 const textOf = (progress: Saved) =>
   encodeProgress(new Map(Object.entries(progress)));
 
-/** The storage of a device that has seen the tour, which this page and its other tabs save to. */
-const openDevice = (progress: Saved) => {
-  const saved = new Map([[TOUR_SEEN_STORAGE_KEY, "seen"]]);
+const TOUR_SEEN: readonly (readonly [string, string])[] = [
+  [TOUR_SEEN_STORAGE_KEY, "seen"],
+];
+
+/** The storage of a device, which this page and its other tabs save to, holding `entries` besides the progress. */
+const openDevice = (progress: Saved, entries = TOUR_SEEN) => {
+  const saved = new Map(entries);
   const saveProgress = (next: Saved) => {
     saved.set(PROGRESS_STORAGE_KEY, textOf(next));
   };
@@ -43,25 +48,27 @@ const openDevice = (progress: Saved) => {
 };
 
 /**
- * The page on a device whose saved progress is `progress`, used from the
- * keyboard, so nothing on it waits for an animation.
+ * The page on a device whose saved progress is `progress`, one that has seen
+ * the tour unless `entries` says otherwise, used from the keyboard, so nothing
+ * on it waits for an animation.
  */
-const openPage = (progress: Saved) => {
+const openPage = (progress: Saved, entries = TOUR_SEEN, Page = RoadmapPage) => {
   giveElementsScrollTo();
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
     LARGE_SCREEN
   );
-  const device = openDevice(progress);
+  const device = openDevice(progress, entries);
   const page = render(
     <TooltipProvider>
-      <RoadmapPage />
+      <Page />
     </TooltipProvider>
   );
   fireEvent.keyDown(window, { key: "Tab" });
   const press = (name: string) =>
     fireEvent.click(page.getByRole("button", { name }));
   const box = (key: string) =>
-    page.container.querySelector(`[data-box-key="${key}"]`) ?? page.container;
+    page.container.querySelector<SVGElement>(`[data-box-key="${key}"]`) ??
+    page.container;
   return {
     ...page,
     ...device,
@@ -216,5 +223,226 @@ describe("a step whose earlier items are not done", () => {
           "link"
         ).length > 0,
     }).toStrictEqual({ disabled: [true, true, true], hasLinks: true });
+  });
+});
+
+/** Gives the browser view transitions that show the new page at once and never finish. */
+const neverFinishTransitions = () => {
+  Object.defineProperty(document, "startViewTransition", {
+    configurable: true,
+    value: (update: () => void) => {
+      update();
+      return { finished: { finally: () => {} } };
+    },
+  });
+  onTestFinished(() => {
+    Reflect.deleteProperty(document, "startViewTransition");
+  });
+};
+
+/** The page with the guide to where to start open on the choice `choice`. */
+const openGuide = (choice: string, progress: Saved = {}) => {
+  standInForDialog();
+  const page = openPage(progress);
+  page.press("どこから始める？");
+  page.press(choice);
+  return {
+    ...page,
+    pressOn: (title: string, name: string) =>
+      fireEvent.click(
+        within(page.getByRole("listitem", { name: title })).getByRole(
+          "button",
+          { name }
+        )
+      ),
+  };
+};
+
+/** The control that has focus, by its name and what describes it. */
+const focused = () => [
+  document.activeElement?.textContent,
+  document.activeElement?.getAttribute("aria-describedby")?.split(" ")[0],
+];
+
+describe("the guide to where to start", () => {
+  it.each<readonly [string, readonly string[]]>([
+    [
+      "まだ何がしたいか分からない",
+      ["探索駆動", "勉強の始め方", "技術に触れてみる"],
+    ],
+    [
+      "何かを作ってみたい",
+      ["目的駆動", "個人開発・プロダクト開発", "プロトタイプを作る"],
+    ],
+    [
+      "AIをどう使えばいいか知りたい",
+      ["AIの扱い方", "AIとの向き合い方", "AIを用いた学習"],
+    ],
+    [
+      "学校生活や勉強が気になる",
+      ["学生生活・青春", "学業との向き合い方", "学業と技術活動の両立"],
+    ],
+    [
+      "就職や将来について考えたい",
+      ["社会との接続の仕方", "キャリア選択", "エンジニアにならなくてもいい"],
+    ],
+  ])("should show its items when 「%s」 is chosen", (choice, titles) => {
+    const page = openGuide(choice);
+
+    expect(
+      within(page.getByRole("dialog"))
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent)
+    ).toStrictEqual(titles);
+  });
+
+  it("should return to the card with the progress as it was when a locked lesson is read from it and closed", () => {
+    const page = openGuide("まだ何がしたいか分からない");
+    page.pressOn("勉強の始め方", "先に読む");
+    const isGuideAway = page.queryByRole("dialog") === null;
+    page.readToEnd();
+    page.press("閉じる");
+
+    expect([isGuideAway, focused(), page.savedProgress()]).toStrictEqual([
+      true,
+      ["先に読む", "start-card-te-start"],
+      "{}",
+    ]);
+  });
+
+  it("should save an unlocked lesson as done and return to its card when it is completed from there", () => {
+    const page = openGuide("まだ何がしたいか分からない", {
+      "expertise-intro": "done",
+    });
+    page.pressOn("探索駆動", "読む");
+    page.press("完了");
+
+    expect([focused(), page.savedProgress()]).toStrictEqual([
+      ["読む", "start-card-tech-explore"],
+      textOf({ "expertise-intro": "done", "tech-explore": "done" }),
+    ]);
+  });
+
+  it.each<readonly [string, () => void]>([
+    ["at once", () => {}],
+    ["while the page still moves back to it", neverFinishTransitions],
+  ])(
+    "should show on the map that the lesson completed from it is done when it is closed %s",
+    (_moment, prepare) => {
+      prepare();
+      const page = openGuide("まだ何がしたいか分からない", {
+        "expertise-intro": "done",
+      });
+      // Nothing waits for a frame, so the animation starts as the guide closes.
+      vi.spyOn(window, "requestAnimationFrame").mockImplementation((step) => {
+        step(0);
+        return 0;
+      });
+      fireEvent.pointerDown(window);
+      page.pressOn("探索駆動", "読む");
+      page.press("完了");
+      const part = () => page.box("tech-explore").dataset.celebration;
+      const underGuide = part();
+      page.press("地図を自由に見る");
+
+      expect([underGuide, part()]).toStrictEqual(["awaitBurst", "burst"]);
+    }
+  );
+
+  it("should leave the open item and the progress as they were and focus its button when it is closed after a choice", () => {
+    standInForDialog();
+    const page = openPage({});
+    page.openBox("start");
+    page.press("どこから始める？");
+    page.press("何かを作ってみたい");
+    page.press("地図を自由に見る");
+
+    expect([
+      page.queryByRole("dialog"),
+      document.activeElement?.getAttribute("aria-label"),
+      page.getByRole("heading", { level: 2 }).textContent,
+      page.savedProgress(),
+    ]).toStrictEqual([null, "どこから始める？", "はじめに", "{}"]);
+  });
+
+  it.each<readonly [string, string, string]>([
+    ["何かを作ってみたい", "プロトタイプを作る", "詳細を見る"],
+    ["気になる技術がある", "セキュリティ", "地図で場所を確認する"],
+  ])(
+    "should close and open the item on the map when 「%s」 is chosen and then 「%s」 is asked for with 「%s」",
+    (choice, title, name) => {
+      const page = openGuide(choice);
+      page.pressOn(title, name);
+
+      expect([
+        page.queryByRole("dialog"),
+        document.activeElement?.textContent,
+      ]).toStrictEqual([null, title]);
+    }
+  );
+
+  it("should open in place of the search when the search finds nothing", () => {
+    standInForDialog();
+    const page = openPage({});
+    page.press("ノードを探す");
+    fireEvent.change(page.getByRole("combobox"), {
+      target: { value: "ぬぬぬ" },
+    });
+    fireEvent.click(
+      within(page.getByRole("dialog")).getByRole("button", {
+        name: "どこから始める？",
+      })
+    );
+
+    expect(page.getByRole("dialog")).toHaveAccessibleName(
+      "今、何に興味がありますか？"
+    );
+  });
+
+  it("should focus the choice left when another is to be chosen", () => {
+    const page = openGuide("何かを作ってみたい");
+    page.press("入口を選び直す");
+
+    expect(document.activeElement?.textContent).toBe("何かを作ってみたい");
+  });
+});
+
+const importPage = () => import("./roadmap-page.tsx");
+
+/**
+ * The page from modules of its own, for a first visit: a page keeps that the
+ * tour was seen for the rest of the visit.
+ */
+const loadFirstVisit = () => {
+  vi.resetModules();
+  return importPage();
+};
+
+describe("the hint to the guide", () => {
+  const HINT = "何から始めるか迷ったら、ここから選べます。";
+
+  it("should come once the first tour is over and go when an item is opened", () =>
+    loadFirstVisit().then((firstVisit) => {
+      standInForDialog();
+      const page = openPage({}, [], firstVisit.RoadmapPage);
+      const duringTour = page.queryByText(HINT);
+      page.press("スキップ");
+      const afterTour = page.queryByText(HINT)?.textContent;
+      page.openBox("start");
+
+      expect([duringTour, afterTour, page.queryByText(HINT)]).toStrictEqual([
+        null,
+        HINT,
+        null,
+      ]);
+    }));
+
+  it("should stay away when a reader who has seen the tour replays it", () => {
+    standInForDialog();
+    const page = openPage({});
+    page.press("使い方");
+    page.press("スキップ");
+
+    expect(page.queryByText(HINT)).toBeNull();
   });
 });

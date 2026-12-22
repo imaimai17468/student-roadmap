@@ -17,11 +17,15 @@ import { motionFor } from "./motion.ts";
 import type { Status } from "./progress.ts";
 import type { Surface } from "./shortcuts.ts";
 
-/** Where a lesson stands on the page: not shown, or open over the whole screen. */
-export type LessonStage = "closed" | "open";
+/**
+ * Where a lesson stands on the page: not shown, asked for while the page still
+ * shows what it was opened from, or open over the whole screen.
+ */
+export type LessonStage = "asked" | "closed" | "open";
 
 /** The surface keys act on in each stage. */
 export const SURFACE_OF_STAGE = {
+  asked: "map",
   closed: "map",
   open: "lesson",
 } satisfies Record<LessonStage, Surface>;
@@ -642,7 +646,7 @@ export const statusOnLessonStart = (status: Status): Status => {
 };
 
 /**
- * How the page moves between the panel and the lesson: as `motionFor` says
+ * How the page moves between a lesson and what it was opened from: as `motionFor` says
  * where the browser has view transitions, and at once where it has none.
  */
 export const lessonMotionFor = (

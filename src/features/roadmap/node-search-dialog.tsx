@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import type { RoadmapNode } from "./graph.ts";
+import { MapDialog } from "./map-dialog.tsx";
 import { showModalFocusing } from "./modal-dialog.ts";
 import { SEARCH_ALIASES, SEARCH_COPY } from "./node-search.content.ts";
 import { searchIndexOf, searchNodes } from "./node-search.ts";
@@ -13,12 +14,15 @@ import { searchMessageOf } from "./search-message.ts";
 import { SearchResultOption } from "./search-result-option.tsx";
 import type { ResultSources } from "./search-result.ts";
 import { resultsOf } from "./search-result.ts";
+import { START_GUIDE_COPY } from "./start-guide.content.ts";
 
 interface NodeSearchDialogProps extends ResultSources {
   readonly nodes: readonly RoadmapNode[];
   readonly onClose: () => void;
   /** Opens the box keyed by its argument, once a result is picked. */
   readonly onPick: (key: string) => void;
+  /** Leaves the search for the guide to where to start, offered where nothing matches. */
+  readonly onStartGuide: () => void;
 }
 
 const LIST_ID = "node-search-results";
@@ -37,6 +41,7 @@ export const NodeSearchDialog = ({
   nodes,
   onClose,
   onPick,
+  onStartGuide,
   ...sources
 }: NodeSearchDialogProps) => {
   const [query, setQuery] = useState("");
@@ -78,15 +83,10 @@ export const NodeSearchDialog = ({
   };
 
   return (
-    <dialog
+    <MapDialog
       aria-labelledby="node-search-label"
-      className="rounded-2xl border bg-card p-0 text-card-foreground"
-      closedby="any"
       data-node-search=""
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
+      onClose={onClose}
       ref={showModal}
     >
       <div className="flex flex-col">
@@ -138,6 +138,13 @@ export const NodeSearchDialog = ({
           <output className="px-5 text-xs text-muted-foreground not-empty:pt-3 not-empty:pb-1">
             {searchMessageOf(outcome)}
           </output>
+          {outcome.kind === "missed" && (
+            <div className="px-5 pt-2">
+              <Button onClick={onStartGuide} size="sm" variant="secondary">
+                {START_GUIDE_COPY.label}
+              </Button>
+            </div>
+          )}
           {hasResults && (
             <div
               aria-label={SEARCH_COPY.resultsLabel}
@@ -168,6 +175,6 @@ export const NodeSearchDialog = ({
           )}
         </div>
       </div>
-    </dialog>
+    </MapDialog>
   );
 };

@@ -59,12 +59,12 @@ import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
 import { NodeDetail } from "./node-detail.tsx";
 import { NodeSearchDialog } from "./node-search-dialog.tsx";
-import type { SearchStage } from "./node-search.ts";
 import { boxNotesOf, otherPlacesOf } from "./other-places.ts";
-import type { Panel } from "./panel.ts";
+import type { LessonOpener, Panel } from "./panel.ts";
 import {
   closedPanel,
   INITIAL_PANEL,
+  lessonAskedPanel,
   lessonOpenedPanel,
   pickedPanel,
   placeShownPanel,
@@ -93,14 +93,19 @@ import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
 import type { MapReach, ShownMap } from "./shown-map.ts";
 import { shownMapOf, WHOLE_REACH } from "./shown-map.ts";
+import { StartGuideDialog } from "./start-guide-dialog.tsx";
+import { StartGuideHint } from "./start-guide-hint.tsx";
+import type { StartGuide } from "./start-guide.ts";
+import { CLOSED_GUIDE, returnedGuide, shownGuideOf } from "./start-guide.ts";
 import { StatusPicker } from "./status-picker.tsx";
 import { createTextEffectStore } from "./text-effect-store.ts";
 import { createTourSeenStore } from "./tour-seen-store.ts";
 import { TourSpotlight } from "./tour-spotlight.tsx";
 import { TOUR_STEPS } from "./tour.content.ts";
-import type { Tour, TourLighting } from "./tour.ts";
+import type { DialogStage, Tour, TourLighting } from "./tour.ts";
 import {
   CLOSED_TOUR,
+  dialogStageOf,
   nextTourChange,
   shownTourOf,
   startedTour,
@@ -252,6 +257,13 @@ const focusBox = (key: string) => {
   }
 };
 
+/** Moves keyboard focus to the button of the guide's card that reads the item `id`. */
+const focusStartCard = (id: string) => {
+  document
+    .querySelector<HTMLElement>(`[data-start-action="${CSS.escape(id)}"]`)
+    ?.focus();
+};
+
 /** The keys of every box of the items the tour lights up. */
 const tourBoxKeysOf = (targets: readonly string[]): readonly string[] =>
   targets.flatMap((id) =>
@@ -282,7 +294,7 @@ interface LessonTransitionSlot {
 const lessonTransition: LessonTransitionSlot = { playing: undefined };
 
 /**
- * Runs `update`, which moves between the panel and a lesson, inside a view
+ * Runs `update`, which moves between a lesson and what it was opened from, inside a view
  * transition where `lessonMotionFor` moves or crossfades it, and at once
  * otherwise. `update` flushes its own state, so what it does after that, such
  * as moving focus, sees the new page. The motion is set on the root element
@@ -419,12 +431,14 @@ const useGlidingView = () => {
  * The map tour, which opens by itself on a device that has not seen it and
  * again from the replay button. Whenever a step is shown it moves the view
  * through `moveView` so the step's items sit above the explanation, and
- * `beforeReplay` clears the map before it opens again.
+ * `beforeReplay` clears the map before it opens again. `onFirstSeen` runs when
+ * the tour that opened by itself is over.
  */
 const useMapTour = (
   mapRef: RefObject<HTMLDivElement | null>,
   moveView: (update: ViewUpdate, anchor: Point) => void,
-  beforeReplay: () => void
+  beforeReplay: () => void,
+  onFirstSeen: () => void
 ) => {
   const [tour, setTour] = useState<Tour>(CLOSED_TOUR);
   const hasSeen = useSyncExternalStore(
@@ -482,6 +496,9 @@ const useMapTour = (
   }, [lit, targets]);
 
   const finish = () => {
+    if (!hasSeen) {
+      onFirstSeen();
+    }
     tourSeenStore.markSeen();
     setTour(CLOSED_TOUR);
   };
@@ -602,7 +619,13 @@ export const RoadmapPage = () => {
   const [panel, setPanel] = useState<Panel>(INITIAL_PANEL);
   const { blockers: openedBlockers, lessonStage } = panel;
   const selectedId = selectedIdOf(panel);
-  const [searchStage, setSearchStage] = useState<SearchStage>("closed");
+  const [searchStage, setSearchStage] = useState<DialogStage>("closed");
+  const [startGuide, setStartGuide] = useState<StartGuide>(CLOSED_GUIDE);
+  const [startHint, setStartHint] = useState<"hidden" | "shown">("hidden");
+  const startGuideButtonRef = useRef<HTMLButtonElement | null>(null);
+  // The animation of a lesson completed from the guide, which plays once the
+  // guide no longer covers the map.
+  const coveredCelebration = useRef<Celebration>(NO_CELEBRATION);
   const startButtonRef = useRef<HTMLButtonElement | null>(null);
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -630,6 +653,7 @@ export const RoadmapPage = () => {
   );
 
   const shownNode = NODE_BY_ID.get(panel.nodeId);
+  const lessonNode = NODE_BY_ID.get(panel.lessonId);
   const locked = lockedIds(ALL_IDS, EDGES, progress);
   const currentMotion = () =>
     motionFor(prefersReducedMotion(), lastInput.current);
@@ -671,6 +695,7 @@ export const RoadmapPage = () => {
       node: { id },
     } = box;
     const motion = currentMotion();
+    setStartHint("hidden");
     setPanel((current) =>
       pickedPanel(current, {
         blockers: blockersOf(id, progress),
@@ -689,6 +714,7 @@ export const RoadmapPage = () => {
 
   const close = () => {
     const motion = currentMotion();
+    setStartHint("hidden");
     setPanel((current) => closedPanel(current, motion));
   };
 
@@ -744,6 +770,7 @@ export const RoadmapPage = () => {
   };
 
   const openSearch = () => {
+    setStartHint("hidden");
     setSearchStage("open");
   };
 
@@ -764,6 +791,33 @@ export const RoadmapPage = () => {
     setPanel((current) => ({ ...current, lessonStage: stage }));
   };
 
+  const openStartGuide = () => {
+    setStartHint("hidden");
+    setStartGuide({ kind: "choosing", motion: currentMotion() });
+  };
+
+  // Puts the guide away with a lesson still only asked for, and plays what a
+  // lesson completed from it left waiting on the map.
+  const putStartGuideAway = () => {
+    setStartGuide(CLOSED_GUIDE);
+    setLessonStage("closed");
+    const waiting = coveredCelebration.current;
+    coveredCelebration.current = NO_CELEBRATION;
+    afterDrawnFrame(() => {
+      playCelebration(waiting);
+    });
+  };
+
+  const closeStartGuide = () => {
+    flushSync(putStartGuideAway);
+    startGuideButtonRef.current?.focus();
+  };
+
+  const showStartOnMap = (key: string) => {
+    putStartGuideAway();
+    showFound(key);
+  };
+
   // Commits `stage` at once, so the page shows it before anything that
   // follows reads the page.
   const showLessonStage = (stage: LessonStage) => {
@@ -772,9 +826,10 @@ export const RoadmapPage = () => {
     });
   };
 
-  // Every way of opening a lesson comes through here, so a locked item's
+  // Every way of opening a lesson comes through here, naming what it is
+  // opened from, which leaving it goes back to, so a locked item's
   // lesson opens as a preview, which saves no status, whichever way it is.
-  const startLesson = (id: string) => {
+  const startLesson = (id: string, opener: LessonOpener) => {
     const opening = lessonOpeningOf(
       lockOf(id, EDGES, progress),
       statusOf(progress, id)
@@ -784,23 +839,38 @@ export const RoadmapPage = () => {
       void loadLessonDiagrams(mode.lines);
     }
     dropCelebration();
+    coveredCelebration.current = NO_CELEBRATION;
+    setPanel((current) =>
+      lessonAskedPanel(current, { access: opening.access, id, opener })
+    );
     if (opening.access === "recorded") {
       progressStore.setStatus(id, opening.status);
     }
     moveLesson(lastInput.current, () => {
       flushSync(() => {
-        setPanel((current) => lessonOpenedPanel(current, id, opening.access));
+        setPanel(lessonOpenedPanel);
       });
       nextButtonRef.current?.focus();
     });
   };
 
+  // Moves focus back to the control each opener's lesson was opened with.
+  const focusOpener = {
+    detail: () => {
+      startButtonRef.current?.focus();
+    },
+    "start-guide": () => {
+      focusStartCard(panel.lessonId);
+    },
+  } satisfies Record<LessonOpener, () => void>;
+
   const leaveLesson = (afterMove?: () => void) => {
+    setStartGuide(returnedGuide);
     moveLesson(
       lastInput.current,
       () => {
         showLessonStage("closed");
-        startButtonRef.current?.focus();
+        focusOpener[panel.lessonOpener]();
       },
       afterMove
     );
@@ -811,8 +881,8 @@ export const RoadmapPage = () => {
     next: showNextTourStep,
     replay: replayTour,
     shown: shownTour,
-  } = useMapTour(mapRef, moveView, () => {
-    close();
+  } = useMapTour(mapRef, moveView, close, () => {
+    setStartHint("shown");
   });
 
   const tourTargets = tourTargetsOf(shownTour);
@@ -866,17 +936,27 @@ export const RoadmapPage = () => {
     return shown;
   };
 
-  // Plays the animation a drawn frame after the lesson has closed, so it
-  // starts afresh even where a lesson left from the keyboard closed at once.
+  // From the detail panel, plays the animation a drawn frame after the lesson
+  // has closed, so it starts afresh even where a lesson left from the keyboard
+  // closed at once. From the guide, leaves it to play once the guide closes.
   const completeLesson = (id: string) => {
     readingPlaceStore.forget(id);
     const shown = changeStatus(id, "done");
     holdCelebration(id, shown);
-    leaveLesson(() => {
-      afterDrawnFrame(() => {
-        playCelebration(shown);
-      });
-    });
+    const leaveCompleted = {
+      detail: () => {
+        leaveLesson(() => {
+          afterDrawnFrame(() => {
+            playCelebration(shown);
+          });
+        });
+      },
+      "start-guide": () => {
+        coveredCelebration.current = shown;
+        leaveLesson();
+      },
+    } satisfies Record<LessonOpener, () => void>;
+    leaveCompleted[panel.lessonOpener]();
   };
 
   // A preview read to its end opens from its first line the next time, as a
@@ -929,7 +1009,7 @@ export const RoadmapPage = () => {
           access={lessonAccessOf(lockOf(node.id, EDGES, progress))}
           blockers={blockersOf(node.id, progress)}
           onStart={() => {
-            startLesson(node.id);
+            startLesson(node.id, "detail");
           }}
           startButtonRef={startButtonRef}
           status={status}
@@ -1002,7 +1082,9 @@ export const RoadmapPage = () => {
     next: nextButtonRef,
     previous: previousButtonRef,
   } satisfies Record<LineStep, RefObject<HTMLButtonElement | null>>;
-  usePageKeys(recordInput, surfaceOf(shownTour, lessonStage, searchStage), {
+  const shownGuide = shownGuideOf(startGuide, lessonStage);
+  const dialogStage = dialogStageOf([shownGuide.kind, searchStage]);
+  usePageKeys(recordInput, surfaceOf(shownTour, lessonStage, dialogStage), {
     changeView,
     close,
     fit,
@@ -1077,6 +1159,7 @@ export const RoadmapPage = () => {
         data-map-controls=""
         inert={lessonStage === "open"}
       >
+        <StartGuideHint isShown={startHint === "shown"} />
         <MapControls
           onCollapseAll={() => {
             showBranches(COLLAPSED_BRANCHES);
@@ -1096,6 +1179,8 @@ export const RoadmapPage = () => {
           }}
           onReplayTour={replayTour}
           onSearch={openSearch}
+          onStartGuide={openStartGuide}
+          startGuideButtonRef={startGuideButtonRef}
         />
         <p className="sr-only">{PAGE_COPY.keyboardHint}</p>
       </div>
@@ -1141,22 +1226,47 @@ export const RoadmapPage = () => {
         )}
       </div>
 
-      {shownNode?.mode.kind === "dialog" && lessonStage === "open" && (
+      {lessonNode?.mode.kind === "dialog" && lessonStage === "open" && (
         <LessonView
           currentMotion={currentMotion}
-          ending={endingFor(shownNode.id)}
-          lines={shownNode.mode.lines}
+          ending={endingFor(lessonNode.id)}
+          lines={lessonNode.mode.lines}
           nextButtonRef={nextButtonRef}
           previousButtonRef={previousButtonRef}
           onLeave={() => {
             leaveLesson();
           }}
           onPlaceChange={(place) => {
-            readingPlaceStore.keep(shownNode.id, place);
+            readingPlaceStore.keep(lessonNode.id, place);
           }}
-          startPlace={readingPlaceStore.placeOf(shownNode.id)}
+          startPlace={readingPlaceStore.placeOf(lessonNode.id)}
           textEffect={textEffectStore}
-          title={shownNode.title}
+          title={lessonNode.title}
+        />
+      )}
+
+      {shownGuide.kind !== "closed" && (
+        <StartGuideDialog
+          guide={shownGuide}
+          lessonId={panel.lessonId}
+          onChoose={(choice) => {
+            setStartGuide({ choice, kind: "chosen", motion: currentMotion() });
+          }}
+          onChooseAgain={() => {
+            setStartGuide({ kind: "choosing", motion: currentMotion() });
+          }}
+          onClose={closeStartGuide}
+          onRead={(id) => {
+            startLesson(id, "start-guide");
+          }}
+          onShowOnMap={showStartOnMap}
+          sources={{
+            boxesById: BOX_KEYS_BY_ID,
+            links: EDGES,
+            nodes: NODE_BY_ID,
+            places: BREADCRUMB_PLACES,
+            progress,
+          }}
         />
       )}
 
@@ -1167,6 +1277,10 @@ export const RoadmapPage = () => {
           nodes={NODES}
           onClose={closeSearch}
           onPick={showFound}
+          onStartGuide={() => {
+            closeSearch();
+            openStartGuide();
+          }}
           places={BREADCRUMB_PLACES}
           progress={progress}
         />

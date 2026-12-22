@@ -2,6 +2,12 @@ import type { LessonAccess } from "./lesson-access.ts";
 import type { LessonStage } from "./lesson.ts";
 import type { Motion } from "./motion.ts";
 
+/**
+ * What a lesson is opened from, and so what leaving it goes back to: the
+ * detail panel, or a card of the guide to where to start.
+ */
+export type LessonOpener = "detail" | "start-guide";
+
 /** Whether the detail panel is on screen or put away. */
 type PanelState = "open" | "closed";
 
@@ -20,11 +26,14 @@ export interface Panel {
   readonly boxKey: string;
   readonly focusesHeading: boolean;
   /**
-   * How the lesson opened last is read, held from when it opened, so an item
+   * How the lesson asked for last is read, held from when it was asked for, so an item
    * another tab unlocks meanwhile does not turn a preview into a lesson that
    * counts under the reader.
    */
   readonly lessonAccess: LessonAccess;
+  /** The item whose lesson was opened last, which the panel need not show. */
+  readonly lessonId: string;
+  readonly lessonOpener: LessonOpener;
   readonly lessonStage: LessonStage;
   /** How the panel's last opening or closing plays. */
   readonly motion: Motion;
@@ -43,6 +52,8 @@ export const INITIAL_PANEL: Panel = {
   boxKey: "",
   focusesHeading: false,
   lessonAccess: "preview",
+  lessonId: "",
+  lessonOpener: "detail",
   lessonStage: "closed",
   motion: "instant",
   nodeId: "",
@@ -101,18 +112,33 @@ export const selectedIdOf = (panel: Panel): string =>
 export const selectedKeyOf = (panel: Panel): string =>
   ({ closed: "", open: panel.boxKey })[panel.state];
 
-/**
- * The panel with `nodeId`'s lesson open, read as `access` says. The panel stays as it is where it
- * was closed or moved to another item after the lesson was asked for, so a
- * lesson opens only over the item that asked for it.
- */
-export const lessonOpenedPanel = (
+/** What asking for a lesson decides: whose it is, how it is read and what it is opened from. */
+interface LessonAsk {
+  readonly access: LessonAccess;
+  readonly id: string;
+  readonly opener: LessonOpener;
+}
+
+/** The panel once a lesson is asked for, still showing what it showed. */
+export const lessonAskedPanel = (
   current: Panel,
-  nodeId: string,
-  access: LessonAccess
-): Panel => {
-  if (current.state === "open" && current.nodeId === nodeId) {
-    return { ...current, lessonAccess: access, lessonStage: "open" };
+  { access, id, opener }: LessonAsk
+): Panel => ({
+  ...current,
+  lessonAccess: access,
+  lessonId: id,
+  lessonOpener: opener,
+  lessonStage: "asked",
+});
+
+/**
+ * The panel with the lesson asked for last open. It stays as it is where no
+ * lesson is asked for any longer, because what asked for it was closed or
+ * moved to another item meanwhile.
+ */
+export const lessonOpenedPanel = (current: Panel): Panel => {
+  if (current.lessonStage === "asked") {
+    return { ...current, lessonStage: "open" };
   }
   return current;
 };

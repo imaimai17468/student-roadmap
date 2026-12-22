@@ -29,6 +29,7 @@ const renderSearch = () => {
       nodes={NODES}
       onClose={onClose}
       onPick={onPick}
+      onStartGuide={() => {}}
       places={{ boxes: new Map(), categories: [], tracks: [] }}
       progress={new Map()}
     />
