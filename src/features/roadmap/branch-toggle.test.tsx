@@ -33,6 +33,19 @@ describe(BranchToggle, () => {
     ]).toStrictEqual(["false", "フロントエンドの下の22項目", "+22項目"]);
   });
 
+  it("should read as collapsed and show the count when the zoom simplifies the open branch", () => {
+    const { toggle } = renderToggle({
+      depth: 2,
+      hidden: 5,
+      kind: "simplified",
+    });
+    expect([
+      toggle.getAttribute("aria-expanded"),
+      toggle.dataset.branch,
+      toggle.textContent,
+    ]).toStrictEqual(["false", "simplified", "+5項目"]);
+  });
+
   it("should read as expanded and show no text when the branch is open", () => {
     const { toggle } = renderToggle({ kind: "open" });
     expect([

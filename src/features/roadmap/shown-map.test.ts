@@ -2,7 +2,7 @@ import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { PlacedEdge, PlacedNode } from "./graph.ts";
 import type { MapScope } from "./shown-map.ts";
-import { isLaidOutFromNone, shownMapOf } from "./shown-map.ts";
+import { isLaidOutFromNone, shownMapOf, WHOLE_REACH } from "./shown-map.ts";
 
 const box = (key: string, ...parentKeys: string[]): PlacedNode => ({
   key,
@@ -74,6 +74,18 @@ const openOnly =
 const whole = (isOpen: MapScope["isOpen"]): MapScope => ({
   isOpen,
   isStart: isLaidOutFromNone,
+  reach: WHOLE_REACH,
+});
+
+/** Every box open, opened only `depth` levels deep and past it where `kept` names the box. */
+const limited = (depth: number, ...kept: string[]): MapScope => ({
+  isOpen: () => true,
+  isStart: isLaidOutFromNone,
+  reach: {
+    depth,
+    isKept: (shown) => kept.includes(shown.key),
+    kind: "limited",
+  },
 });
 
 describe(shownMapOf, () => {
@@ -177,10 +189,73 @@ describe(shownMapOf, () => {
     const shown = shownMapOf(layout, {
       isOpen: () => true,
       isStart: (start) => start.key === "b",
+      reach: WHOLE_REACH,
     });
     expect([
       keysOf(shown.nodes),
       shown.edges.map(({ id }) => id),
     ]).toStrictEqual([["b", "shared@b", "leaf"], ["b->trunk"]]);
+  });
+
+  it("should draw the boxes only as deep as the reach and mark the open boxes it stops at as simplified when the reach is limited", () => {
+    const shown = shownMapOf(layout, limited(1));
+    expect([
+      keysOf(shown.nodes),
+      shown.branches.get("track"),
+      shown.branches.get("a"),
+      shown.branches.get("b"),
+    ]).toStrictEqual([
+      ["track", "a", "b"],
+      { kind: "open" },
+      { depth: 1, hidden: 2, kind: "simplified" },
+      { depth: 1, hidden: 2, kind: "simplified" },
+    ]);
+  });
+
+  it("should mark a closed box as closed rather than simplified when the reach stops at it", () => {
+    expect(
+      shownMapOf(layout, {
+        ...limited(1),
+        isOpen: openOnly("track"),
+      }).branches.get("a")
+    ).toStrictEqual({ hidden: 2, kind: "closed" });
+  });
+
+  it("should open a box past the reach and draw the boxes below it when the reach keeps that box", () => {
+    const shown = shownMapOf(layout, limited(1, "a"));
+    expect([keysOf(shown.nodes), shown.branches.get("shared")]).toStrictEqual([
+      ["track", "a", "b", "shared"],
+      { depth: 2, hidden: 1, kind: "simplified" },
+    ]);
+  });
+
+  it("should count the levels from the start box when the drawing starts below the top", () => {
+    expect(
+      keysOf(
+        shownMapOf(layout, {
+          ...limited(1),
+          isStart: (start) => start.key === "b",
+        }).nodes
+      )
+    ).toStrictEqual(["b", "shared@b", "leaf"]);
+  });
+
+  it("should place a box at the depth of its nearest drawn parent when it sits below parents at different depths", () => {
+    const uneven = {
+      edges: [],
+      nodes: [
+        box("top"),
+        box("left", "top"),
+        box("mid", "left"),
+        box("low", "mid", "left"),
+        box("under", "low"),
+        box("deepest", "under"),
+      ],
+    };
+    expect(shownMapOf(uneven, limited(3)).branches.get("under")).toStrictEqual({
+      depth: 3,
+      hidden: 1,
+      kind: "simplified",
+    });
   });
 });

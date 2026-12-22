@@ -22,7 +22,7 @@ export const branchToggleAt = (box: Point): Point => {
 
 /** The text the toggle shows: the count of the boxes it hides, or nothing while they show. */
 export const branchToggleText = (mark: BranchMark): string => {
-  if (mark.kind === "closed") {
+  if (mark.kind !== "open") {
     return `+${mark.hidden}${BRANCH_COPY.unit}`;
   }
   return "";
@@ -34,7 +34,7 @@ export const branchToggleText = (mark: BranchMark): string => {
  * hidden.
  */
 export const branchToggleLabel = (title: string, mark: BranchMark): string => {
-  if (mark.kind === "closed") {
+  if (mark.kind !== "open") {
     return `${title}${BRANCH_COPY.below}${mark.hidden}${BRANCH_COPY.unit}`;
   }
   return `${title}${BRANCH_COPY.below}${BRANCH_COPY.unit}`;

@@ -21,8 +21,9 @@ export interface BranchToggleProps {
 
 /**
  * The control below a box that shows or hides the boxes laid out from it,
- * apart from the box itself, which opens the item's detail. Hidden, it reads
- * as the count of the boxes it hides, and shown, as a minus sign.
+ * apart from the box itself, which opens the item's detail. Hidden, whether
+ * closed or simplified by the zoom, it reads as the count of the boxes it
+ * hides, and shown, as a minus sign.
  */
 export const BranchToggle = ({
   at,
@@ -43,6 +44,7 @@ export const BranchToggle = ({
       aria-label={branchToggleLabel(title, mark)}
       data-branch={mark.kind}
       data-branch-toggle=""
+      data-toggle-key={boxKey}
       data-category={category}
       href={`#${boxKey}`}
       onClick={(event) => {
@@ -66,7 +68,7 @@ export const BranchToggle = ({
         x={x - width / 2}
         y={y - height / 2}
       />
-      {mark.kind === "closed" && (
+      {mark.kind !== "open" && (
         <text data-map-part="toggle-text" x={x} y={y + baseline}>
           {text}
         </text>

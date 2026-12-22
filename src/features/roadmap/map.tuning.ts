@@ -134,6 +134,24 @@ export const MAX_SCALE = 24;
  */
 export const READABLE_PIXELS_PER_UNIT = 0.62;
 
+/**
+ * Where the map changes how much it draws as it zooms, measured by how many
+ * CSS pixels tall a box's label stands on screen, where `label` is the
+ * label's font size in graph units. Below `regionLabel` pixels the map draws
+ * the overview, from there the regions, and from `detailLabel` pixels the
+ * detail. A level is entered once the label grows `hysteresis` times past
+ * the size the level begins at, and left once it shrinks that many times
+ * below it, so a zoom that comes to rest near a boundary stays on one level.
+ * `detailLabel` stays below the label's size at `MAX_SCALE` on
+ * `SMALLEST_SCREEN`, about 5.9 pixels, with room for that margin.
+ */
+export const SEMANTIC_ZOOM = {
+  detailLabel: 4,
+  hysteresis: 1.15,
+  label: 15,
+  regionLabel: 2,
+};
+
 /** How far an arrow key moves the view, in viewBox units. */
 export const PAN_STEP = 80;
 
