@@ -5,6 +5,7 @@ import type { LessonStage } from "./lesson.ts";
 import { SURFACE_OF_STAGE } from "./lesson.ts";
 import { NODE_SIZE, TOUR_GEOMETRY } from "./map.tuning.ts";
 import type { Motion } from "./motion.ts";
+import type { SearchStage } from "./node-search.ts";
 import type { Surface } from "./shortcuts.ts";
 import type { Rect, Size } from "./viewport.ts";
 
@@ -74,10 +75,17 @@ export const tourLitOf = (tour: Tour): TourStep["lit"] => {
   return tour.step.lit;
 };
 
-/** What takes the keys: the tour while it is open, else the lesson's stage. */
-export const surfaceOf = (tour: Tour, stage: LessonStage): Surface => {
+/** What takes the keys: the tour or the search while it is open, else the lesson's stage. */
+export const surfaceOf = (
+  tour: Tour,
+  stage: LessonStage,
+  search: SearchStage
+): Surface => {
   if (tour.kind === "open") {
     return "tour";
+  }
+  if (search === "open") {
+    return "search";
   }
   return SURFACE_OF_STAGE[stage];
 };

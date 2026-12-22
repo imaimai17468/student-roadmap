@@ -109,7 +109,7 @@
   --map-sector-strength: 9%;
   --celebration-star: oklch(0.85 0.13 90);
   --celebration-star-outline: oklch(0.3 0.015 70);
-  --tour-dim: oklch(0.25 0.015 70 / 55%);
+  --map-dim: oklch(0.25 0.015 70 / 55%);
 }
 
 .dark {
@@ -157,7 +157,7 @@
   --map-sector-strength: 10%;
   --celebration-star: oklch(0.85 0.13 90);
   --celebration-star-outline: oklch(0.3 0.015 70);
-  --tour-dim: oklch(0.08 0.005 70 / 70%);
+  --map-dim: oklch(0.08 0.005 70 / 70%);
 }
 
 @layer base {

@@ -5,8 +5,10 @@ import {
   MaximizeIcon,
   MinusIcon,
   PlusIcon,
+  SearchIcon,
 } from "lucide-react";
 import { MapControlButton } from "./map-control-button.tsx";
+import { SEARCH_COPY } from "./node-search.content.ts";
 import { FIT_COPY } from "./roadmap-ui.content.ts";
 import { TOUR_COPY } from "./tour.content.ts";
 
@@ -18,6 +20,8 @@ interface MapControlsProps {
   readonly onFit: () => void;
   /** Opens the map tour again from its first step. */
   readonly onReplayTour: () => void;
+  /** Opens the search for an item. */
+  readonly onSearch: () => void;
   readonly onZoomIn: () => void;
   readonly onZoomOut: () => void;
 }
@@ -26,18 +30,24 @@ const GROUP_CLASS =
   "pointer-events-auto flex flex-col rounded-xl border bg-card p-1";
 
 /**
- * The button that replays the map tour, above the buttons that show and hide
- * the map's branches, above the zoom buttons, each a square icon button.
+ * The map's square icon buttons, from the top: the search, the tour's
+ * replay, showing and hiding the branches, and the zoom.
  */
 export const MapControls = ({
   onCollapseAll,
   onExpandAll,
   onFit,
   onReplayTour,
+  onSearch,
   onZoomIn,
   onZoomOut,
 }: MapControlsProps) => (
   <>
+    <div className={GROUP_CLASS}>
+      <MapControlButton label={SEARCH_COPY.label} onPress={onSearch}>
+        <SearchIcon />
+      </MapControlButton>
+    </div>
     <div className={GROUP_CLASS}>
       <MapControlButton label={TOUR_COPY.replay} onPress={onReplayTour}>
         <CircleHelpIcon />

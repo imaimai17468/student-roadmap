@@ -99,14 +99,18 @@ describe(tourTargetsOf, () => {
 
 describe(surfaceOf, () => {
   it("should give the keys to the tour when it is open, over a lesson", () => {
-    expect(surfaceOf(startedTour(steps), "open")).toBe("tour");
+    expect(surfaceOf(startedTour(steps), "open", "closed")).toBe("tour");
   });
 
   it("should give the keys to the lesson's stage when the tour is closed", () => {
     expect([
-      surfaceOf(CLOSED_TOUR, "open"),
-      surfaceOf(CLOSED_TOUR, "closed"),
+      surfaceOf(CLOSED_TOUR, "open", "closed"),
+      surfaceOf(CLOSED_TOUR, "closed", "closed"),
     ]).toStrictEqual(["lesson", "map"]);
+  });
+
+  it("should give the keys to the search when it is open over the map", () => {
+    expect(surfaceOf(CLOSED_TOUR, "closed", "open")).toBe("search");
   });
 });
 
