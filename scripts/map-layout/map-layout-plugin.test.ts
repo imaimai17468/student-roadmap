@@ -1,11 +1,17 @@
 // @vitest-environment node
 
 import path from "node:path";
-import { resolveConfig } from "vite-plus";
-import { describe, expect, it } from "vite-plus/test";
-import { MAP_LAYOUT } from "../../src/features/roadmap/map-layout.ts";
-import { packLayout } from "../../src/features/roadmap/packed-layout.ts";
 import {
+  loadConfigFromFile,
+  normalizePath,
+  resolveConfig,
+  runnerImport,
+} from "vite-plus";
+import { describe, expect, it } from "vite-plus/test";
+import type * as MapLayoutModule from "../../src/features/roadmap/map-layout.ts";
+import { MAP_LAYOUT } from "../../src/features/roadmap/map-layout.ts";
+import {
+  APP_MODULE_CONFIG,
   loadMapLayout,
   MAP_LAYOUT_MODULE,
   mapLayoutPlugin,
@@ -29,27 +35,37 @@ describe("the build's map layout", () => {
     ).resolves.toStrictEqual([[loadMapLayout], []]);
   });
 
-  it("should hold the layout worked out, and none of the code that works it out, when the map's layout is loaded", async () => {
-    const source = await loadMapLayout(path.resolve(MAP_LAYOUT_MODULE));
-    const packed = JSON.stringify(JSON.stringify(packLayout(MAP_LAYOUT)));
+  it("should export the layout the module works out, without working it out, when the module is built from it", async () => {
+    const id = path.resolve(MAP_LAYOUT_MODULE);
+    const { module } = await runnerImport<typeof MapLayoutModule>(id, {
+      ...APP_MODULE_CONFIG,
+      plugins: [{ load: loadMapLayout, name: "answer" }],
+    });
 
-    expect(source?.split("\n")).toStrictEqual([
-      'import { unpackLayout } from "./packed-layout.ts";',
-      'import { NODES } from "./roadmap.content.ts";',
-      `export const MAP_LAYOUT = unpackLayout(JSON.parse(${packed}), NODES);`,
+    const source = await loadMapLayout(id);
+
+    expect([module.MAP_LAYOUT, source?.includes("layoutGraph")]).toStrictEqual([
+      MAP_LAYOUT,
+      false,
     ]);
-  });
-
-  it("should lose nothing of the layout when it is written as JSON and read back", () => {
-    const packed = packLayout(MAP_LAYOUT);
-    const written = JSON.stringify(packed);
-
-    expect(JSON.parse(written)).toStrictEqual(packed);
   });
 
   it("should leave a module as it is written when it is not the map's layout", async () => {
     await expect(
       loadMapLayout(path.resolve("src/features/roadmap/graph.ts"))
     ).resolves.toBeNull();
+  });
+
+  it("should keep the map out of what restarts the dev server when the app's config is read", async () => {
+    const loaded = await loadConfigFromFile(
+      { command: "serve", mode: "development" },
+      path.resolve("vite.config.ts")
+    );
+
+    expect(
+      loaded?.dependencies.filter((file) =>
+        normalizePath(file).includes("src/features/")
+      )
+    ).toStrictEqual([]);
   });
 });
