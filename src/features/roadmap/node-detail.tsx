@@ -7,7 +7,7 @@ import type { CategoryId, RoadmapNode } from "./graph.ts";
 import type { OtherPlace } from "./other-places.ts";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 
-export interface NodeDetailProps {
+interface NodeDetailProps {
   /** The control that marks the item or starts its lesson, under the summary. */
   readonly action: ReactNode;
   /** The category of the track the open box sits in. */

@@ -51,7 +51,7 @@ import {
 } from "./viewport.ts";
 import "./roadmap.css";
 
-export interface RoadmapMapProps extends MapNodesProps {
+interface RoadmapMapProps extends MapNodesProps {
   readonly layout: GraphLayout;
   readonly onViewChange: (update: ViewUpdate) => void;
   /** Called with the data attributes of an element on the map that takes keyboard focus. */

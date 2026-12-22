@@ -57,7 +57,7 @@ const showLineFromTop = (line: HTMLDivElement | null) => {
   line?.closest("[data-lesson-line-scroller]")?.scrollTo({ top: 0 });
 };
 
-export interface LessonSlideProps {
+interface LessonSlideProps {
   /** 「次へ」: the control focus moves to when the lesson opens, and the one → presses. */
   readonly nextButtonRef: Ref<HTMLButtonElement>;
   /** Called when the reader turns the typing of new lines on or off. */

@@ -8,13 +8,13 @@ import { grainAfter, grainHides } from "./semantic-zoom.ts";
  * because keyboard focus is or was last on them on the map, so a zoom out
  * never takes the focused box off the map.
  */
-export interface GrainSnapshot {
+interface GrainSnapshot {
   readonly grain: ZoomGrain;
   readonly heldKeys: readonly string[];
 }
 
 /** The map's grain, for `useSyncExternalStore`. */
-export interface ZoomGrainStore {
+interface ZoomGrainStore {
   /** Moves the grain on as `grainAfter` does for a label now `labelPixels` tall. */
   readonly follow: (labelPixels: number) => void;
   readonly getSnapshot: () => GrainSnapshot;

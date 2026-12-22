@@ -4,7 +4,7 @@ import { LessonStandingBubble } from "./lesson-standing-bubble.tsx";
 import type { BubbleContent } from "./lesson.ts";
 import { isStandingBubble } from "./lesson.ts";
 
-export interface LessonWholeTextLineProps {
+interface LessonWholeTextLineProps {
   readonly bubble: BubbleContent;
 }
 

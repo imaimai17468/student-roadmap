@@ -7,7 +7,7 @@ import { LESSON_COPY } from "./roadmap-ui.content.ts";
 /** What last opened or closed the thinking: a pointer or a key. */
 type RevealInput = "key" | "pointer";
 
-export interface LessonQuestionRevealProps {
+interface LessonQuestionRevealProps {
   readonly question: LessonQuestion;
 }
 

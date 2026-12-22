@@ -34,7 +34,7 @@ import {
 } from "./viewport.ts";
 
 /** A part of the map the reader narrows the drawing to. */
-export type FocusScope =
+type FocusScope =
   | { readonly kind: "category"; readonly category: CategoryId }
   /** A box and every box laid out below it. */
   | { readonly kind: "box"; readonly key: string };
@@ -74,7 +74,7 @@ export interface FocusPlaces {
 }
 
 /** One step of the trail from the whole map to the scope drawn. */
-export interface FocusCrumb {
+interface FocusCrumb {
   readonly label: string;
   readonly target: FocusTarget;
 }

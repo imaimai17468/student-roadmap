@@ -1,7 +1,7 @@
 import { LessonListItems } from "./lesson-list-items.tsx";
 import type { TextBubble } from "./lesson.ts";
 
-export interface LessonLineSpokenProps {
+interface LessonLineSpokenProps {
   readonly bubble: TextBubble;
 }
 

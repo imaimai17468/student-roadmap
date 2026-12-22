@@ -18,7 +18,7 @@ export type MapLayer =
  * holds the rest, so drawing again a layer of `top` leaves the sectors' and
  * the lines' pixels alone.
  */
-export type MapPlane = "base" | "top";
+type MapPlane = "base" | "top";
 
 /** The plane each kind of layer is painted into. */
 export const PLANE_OF_LAYER = {

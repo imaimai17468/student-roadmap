@@ -5,7 +5,7 @@ import type { MeasuredScreen, View } from "./viewport.ts";
 import { graphUnitsPerPixel } from "./viewport.ts";
 
 /** The widths and dash lengths the map's lines are drawn at, in graph units. */
-export interface EdgeSize {
+interface EdgeSize {
   readonly activeWidth: number;
   readonly dash: number;
   readonly gap: number;

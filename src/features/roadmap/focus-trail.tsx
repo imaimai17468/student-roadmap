@@ -5,7 +5,7 @@ import type { FocusTarget, FocusTrailParts } from "./focus.ts";
 import { WHOLE_TARGET } from "./focus.ts";
 import { FOCUS_COPY } from "./roadmap-ui.content.ts";
 
-export interface FocusTrailProps extends FocusTrailParts {
+interface FocusTrailProps extends FocusTrailParts {
   /** Holds the element of the part drawn, so focus can be moved to it. */
   readonly currentRef: Ref<HTMLElement>;
   /** Draws the part of the map its argument names, the whole map included. */

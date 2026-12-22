@@ -2,7 +2,7 @@ import { Option } from "effect";
 import { createChangeListeners } from "./change-listeners.ts";
 import type { ProgressStorage } from "./progress-store.ts";
 
-export interface TourSeenStore {
+interface TourSeenStore {
   readonly getSnapshot: () => boolean;
   readonly markSeen: () => void;
   readonly subscribe: (listener: () => void) => () => void;

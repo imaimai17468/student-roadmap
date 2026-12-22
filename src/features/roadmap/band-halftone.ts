@@ -19,7 +19,7 @@ export interface Halftone {
 }
 
 /** One horizontal run of pixels in a circle's row: where it starts in the cell and how many pixels it spans. */
-export interface PixelRun {
+interface PixelRun {
   readonly start: number;
   readonly length: number;
 }
@@ -87,7 +87,7 @@ const rowTops = (halftone: Halftone): readonly number[] =>
   );
 
 /** A horizontal strip of pixels on the band, in CSS pixels from its top left. */
-export interface BandRun {
+interface BandRun {
   readonly x: number;
   readonly y: number;
   readonly width: number;

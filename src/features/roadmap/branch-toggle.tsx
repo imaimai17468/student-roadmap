@@ -7,7 +7,7 @@ import type { CategoryId, Point } from "./graph.ts";
 import { BRANCH_TOGGLE } from "./map.tuning.ts";
 import type { BranchMark } from "./shown-map.ts";
 
-export interface BranchToggleProps {
+interface BranchToggleProps {
   /** Where the toggle's centre is drawn, in graph units. */
   readonly at: Point;
   readonly boxKey: string;

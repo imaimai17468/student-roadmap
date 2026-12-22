@@ -4,7 +4,7 @@ import { Option } from "effect";
 export type CopyState = "copied" | "ready";
 
 /** The part of the browser a copy reaches: its clipboard, which a page outside a secure context lacks. */
-export interface ClipboardHost {
+interface ClipboardHost {
   readonly clipboard?: Pick<Clipboard, "writeText">;
 }
 

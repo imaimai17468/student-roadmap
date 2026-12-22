@@ -2,7 +2,7 @@ import type { LessonComparison } from "./graph.ts";
 import { LessonListItems } from "./lesson-list-items.tsx";
 import type { MapCustomStyle } from "./map-custom-style.ts";
 
-export interface LessonComparisonSidesProps {
+interface LessonComparisonSidesProps {
   readonly comparison: LessonComparison;
 }
 

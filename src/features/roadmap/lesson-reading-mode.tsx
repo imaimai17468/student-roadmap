@@ -21,7 +21,7 @@ const LOOK_OF_SURFACE = {
 const BUTTON =
   "px-2.5 py-1 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-export interface LessonReadingModeProps {
+interface LessonReadingModeProps {
   readonly className?: string;
   readonly mode: ReadingMode;
   readonly onReadInSlides: () => void;

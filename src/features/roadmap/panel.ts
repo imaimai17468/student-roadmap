@@ -2,7 +2,7 @@ import type { LessonStage } from "./lesson.ts";
 import type { Motion } from "./motion.ts";
 
 /** Whether the detail panel is on screen or put away. */
-export type PanelState = "open" | "closed";
+type PanelState = "open" | "closed";
 
 /**
  * The item the panel shows and how it shows it. `nodeId` stays on the last

@@ -159,7 +159,7 @@ export interface LessonExample {
 }
 
 /** One of the things a comparison sets side by side: its name and what it says about it. */
-export interface LessonComparisonSide {
+interface LessonComparisonSide {
   readonly heading: string;
   readonly items: Array.NonEmptyReadonlyArray<string>;
 }
@@ -264,7 +264,7 @@ export type MarkedKind = Exclude<NodeMode["kind"], "dialog">;
  * its angle around the hub, or hung on a comb just outside its own box, one
  * item a side in each row or, on a wide comb, two.
  */
-export type Branches = "ring" | "comb" | "wide-comb";
+type Branches = "ring" | "comb" | "wide-comb";
 
 /** How the rows of a comb stand, for each kind of branches that hangs one. */
 const COMB_ROWS = {
@@ -304,7 +304,7 @@ export interface RoadmapNode {
  * several ways into an item listed under more than one parent: the item
  * waits until any one of its `either` edges' items is done.
  */
-export type EdgeKind = "next" | "either";
+type EdgeKind = "next" | "either";
 
 export interface RoadmapEdge {
   readonly from: string;
@@ -363,7 +363,7 @@ export interface PlacedEdge {
  * How a line is drawn: on its own between two items, as the trunk or a bus
  * a comb's branches leave from, or as one branch off a trunk or a bus.
  */
-export type EdgePart = "line" | "trunk" | "branch";
+type EdgePart = "line" | "trunk" | "branch";
 
 export interface Bounds {
   readonly height: number;

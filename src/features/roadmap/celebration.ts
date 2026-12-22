@@ -241,14 +241,14 @@ export const playedUpdate = (
   };
 };
 
-export interface CelebrationDurations {
+interface CelebrationDurations {
   readonly burst: number;
   readonly grow: number;
   readonly unlock: number;
 }
 
 /** When each step starts and how long it plays, in milliseconds. */
-export interface CelebrationTimeline {
+interface CelebrationTimeline {
   readonly burst: { readonly delay: number; readonly duration: number };
   /** When the last step has finished. */
   readonly end: number;
@@ -302,14 +302,14 @@ export const starOutline = (
 };
 
 /** The star a spark is drawn as at a scale of 1. */
-export interface SparkStar {
+interface SparkStar {
   readonly inner: number;
   readonly outer: number;
   readonly points: number;
 }
 
 /** Where a spark comes to rest and the outline of its star around that point. */
-export interface Spark {
+interface Spark {
   readonly outline: string;
   readonly x: number;
   readonly y: number;

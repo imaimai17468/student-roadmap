@@ -108,7 +108,7 @@ export const followPointers = (
  * pressed, such as a mouse moving with no button down, and otherwise the
  * change `followPointers` makes.
  */
-export type PointerMove =
+type PointerMove =
   | { readonly kind: "none" }
   | { readonly kind: "move"; readonly update: ViewUpdate };
 

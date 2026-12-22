@@ -21,7 +21,7 @@ export const formatPlaceLabel = (
     .join(" / ");
 
 /** Where the panel and the map say a box stands: its track's name, and the category it is coloured and named by. */
-export interface BoxPlace {
+interface BoxPlace {
   readonly category: CategoryId;
   readonly categoryLabel: string;
   readonly trackLabel: string;

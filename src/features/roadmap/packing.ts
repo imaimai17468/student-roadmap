@@ -10,7 +10,7 @@ import {
 import type { BoxSize } from "./separation.ts";
 
 /** One box of a block: the id of its item and its centre. */
-export interface PackBox extends Point {
+interface PackBox extends Point {
   readonly id: string;
 }
 

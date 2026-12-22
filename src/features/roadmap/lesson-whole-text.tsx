@@ -54,7 +54,7 @@ const holdLineHere = (
   return letGo;
 };
 
-export interface LessonWholeTextProps {
+interface LessonWholeTextProps {
   /** Which line, counted from 1, the reader was on, marked and scrolled to as the text opens. */
   readonly here: number;
   readonly lines: LessonLines;

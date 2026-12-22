@@ -1,7 +1,7 @@
 import { Option } from "effect";
 
 /** A colour as its red, green and blue channels, each from 0 to 255. */
-export interface Rgb {
+interface Rgb {
   readonly blue: number;
   readonly green: number;
   readonly red: number;

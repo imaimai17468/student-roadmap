@@ -1,4 +1,4 @@
-export interface LessonFigureCaptionProps {
+interface LessonFigureCaptionProps {
   readonly description: string;
   /** What the owner adds about the figure, where they add anything. */
   readonly note?: string | undefined;

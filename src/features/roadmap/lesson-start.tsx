@@ -4,7 +4,7 @@ import { LockHint } from "./lock-hint.tsx";
 import type { Status } from "./progress.ts";
 import { LESSON_COPY, STATUS_LABELS } from "./roadmap-ui.content.ts";
 
-export interface LessonStartProps {
+interface LessonStartProps {
   /**
    * Titles of the steps before this item that are not done yet. While any is
    * left, the control is disabled and names them.

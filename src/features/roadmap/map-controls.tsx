@@ -10,7 +10,7 @@ import {
 import { Button } from "@/shared/ui/button";
 import { TOUR_COPY } from "./tour.content.ts";
 
-export interface MapControlsProps {
+interface MapControlsProps {
   /** What the button that fits the map's drawing into the screen says it fits. */
   readonly fitLabel: string;
   /** Hides the boxes below every box but the first ones of each track. */

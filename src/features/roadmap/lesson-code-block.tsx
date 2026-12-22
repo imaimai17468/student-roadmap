@@ -12,7 +12,7 @@ const COPY_LABEL = {
   ready: LESSON_COPY.copyCode,
 } satisfies Record<CopyState, string>;
 
-export interface LessonCodeBlockProps {
+interface LessonCodeBlockProps {
   readonly code: LessonCode;
 }
 

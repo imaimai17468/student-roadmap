@@ -17,7 +17,7 @@ export interface DiagramElement {
 }
 
 /** A run of text inside an element of a diagram's SVG. */
-export interface DiagramText {
+interface DiagramText {
   readonly kind: "text";
   readonly text: string;
 }

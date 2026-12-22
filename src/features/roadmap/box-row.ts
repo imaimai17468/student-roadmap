@@ -6,7 +6,7 @@ import type { BoxSize } from "./separation.ts";
  * Boxes of one size, their centres sorted from left to right, so the ones
  * level with a spot across are found by reading only as far as the last.
  */
-export interface BoxRow {
+interface BoxRow {
   readonly centres: readonly Point[];
   readonly size: BoxSize;
 }

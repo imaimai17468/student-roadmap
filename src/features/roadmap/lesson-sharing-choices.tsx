@@ -1,7 +1,7 @@
 const CHOICE =
   "rounded-md border border-strong bg-map-card px-3 py-2 text-left text-sm font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-strong aria-pressed:text-on-strong";
 
-export interface LessonSharingChoicesProps<Value extends string> {
+interface LessonSharingChoicesProps<Value extends string> {
   readonly legend: string;
   readonly onValueChange: (value: Value) => void;
   readonly options: readonly (readonly [Value, string])[];

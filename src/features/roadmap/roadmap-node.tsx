@@ -141,7 +141,7 @@ const STATUS_MARKS = {
   "ring-empty": drawRing,
 } satisfies Record<StatusMark, (at: Point) => ReactNode>;
 
-export interface RoadmapNodeProps {
+interface RoadmapNodeProps {
   /** The category of the track the box sits in, which a box shared from another category takes too. */
   readonly category: CategoryId;
   /** The part the item plays in the completion animation now playing. */

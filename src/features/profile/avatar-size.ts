@@ -17,7 +17,7 @@ export const MAX_AVATAR_BYTES = MAX_AVATAR_MEGABYTES * 1024 * 1024;
 export type AvatarSizeRejection = "empty" | "too-large";
 
 /** An upload's byte length is either `"accepted"` or the reason it is rejected. */
-export type AvatarSizeVerdict = "accepted" | AvatarSizeRejection;
+type AvatarSizeVerdict = "accepted" | AvatarSizeRejection;
 
 /**
  * Classifies an upload's byte length as `"accepted"` or an

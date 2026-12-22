@@ -62,7 +62,7 @@ export const surfaceOf = (tour: Tour, stage: LessonStage): Surface => {
 };
 
 /** What moving past the step on screen does: show the next step, or end the tour. */
-export type TourChange =
+type TourChange =
   | { readonly kind: "show"; readonly tour: Tour }
   | { readonly kind: "finish" };
 
@@ -115,7 +115,7 @@ export const tourBoxOf = (
  * into: centred across `rect`, the map's box on screen, and in its upper part,
  * so the explanation fits below them.
  */
-export interface TourFrame {
+interface TourFrame {
   readonly anchor: Point;
   readonly room: Size;
 }
