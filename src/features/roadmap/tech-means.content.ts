@@ -7246,8 +7246,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/xr-simulation/simulation-getting-started.html",
               },
               {
-                label: "ARCore「Fundamental concepts」",
-                url: "https://developers.google.com/ar/develop/fundamentals",
+                label: "AR Foundation「Plane detection」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/features/plane-detection.html",
+              },
+              {
+                label: "AR Foundation「Anchors」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/features/anchors.html",
               },
             ],
             summary:
@@ -7362,8 +7366,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://threejs.org/docs/pages/StereoEffect.html",
               },
               {
-                label: "MDN「Window: requestAnimationFrame() メソッド」",
-                url: "https://developer.mozilla.org/ja/docs/Web/API/Window/requestAnimationFrame",
+                label: "Chrome DevTools「Analyze runtime performance」",
+                url: "https://developer.chrome.com/docs/devtools/performance?hl=ja",
               },
             ],
             summary:
