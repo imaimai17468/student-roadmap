@@ -1,9 +1,9 @@
 import { Array, Equal, Match, Option } from "effect";
-import type { BranchView } from "./branches.ts";
+import type { BoxCompletion, BranchView } from "./branches.ts";
 import {
-  openedBranches,
-  OUTLINE_BRANCHES,
-  revealedBranches,
+  closedBranches,
+  heldOpenBranches,
+  PROGRESS_BRANCHES,
 } from "./branches.ts";
 import type {
   Bounds,
@@ -262,8 +262,9 @@ export const sharedTargetOf = (
 };
 
 /**
- * The map narrowed to `target`, with the boxes its drawing starts at open so
- * the scope shows what lies below them. The branches and the view to return
+ * The map narrowed to `target`, with the boxes its drawing starts at held
+ * open whatever their items' progress, so the scope shows what lies below
+ * them. The branches and the view to return
  * to are kept from `focus` where it is focused already, and taken from
  * `saved` and `view` where it is not. The whole map drops the focus.
  */
@@ -278,7 +279,7 @@ export const focusedOn = (
     return WHOLE_MAP;
   }
   const current = branchesOf(focus, saved);
-  const branches = openedBranches(
+  const branches = heldOpenBranches(
     current,
     [...places.boxes.values()].filter(startsTarget(target, places))
   );
@@ -317,34 +318,24 @@ export const withShownBranches = (
 };
 
 /**
- * `shown` with every box above each of `keys` open both in the saved
- * branches and in the focus, so a box that must be seen shows now and after
- * the reader leaves the focus.
- */
-export const revealedEverywhere = (
-  shown: MapShown,
-  keys: readonly string[],
-  boxes: ReadonlyMap<string, FocusBox>
-): MapShown => {
-  const saved = revealedBranches(shown.saved, keys, boxes);
-  return withShownBranches(
-    { focus: shown.focus, saved },
-    revealedBranches(branchesOf(shown.focus, saved), keys, boxes)
-  );
-};
-
-/**
- * The branches 「すべて折り畳む」 leaves under `target`: the outline, with
- * the boxes the target's drawing starts at open so its first level shows.
+ * The branches 「すべて折り畳む」 leaves under `target`: every box closed, the
+ * reader's own choices dropped, except that a part of the map the reader
+ * narrowed to keeps the boxes its drawing starts at open, so its first level
+ * shows. A box whose item is not complete keeps no override, so it opens once
+ * its item is complete.
  */
 export const collapsedFor = (
   target: FocusTarget,
-  places: FocusPlaces
-): BranchView =>
-  openedBranches(
-    OUTLINE_BRANCHES,
-    [...places.boxes.values()].filter(startsTarget(target, places))
-  );
+  places: FocusPlaces,
+  isComplete: BoxCompletion
+): BranchView => {
+  const boxes = [...places.boxes.values()];
+  const closed = closedBranches(PROGRESS_BRANCHES, boxes, isComplete);
+  if (target.kind === "whole") {
+    return closed;
+  }
+  return heldOpenBranches(closed, boxes.filter(startsTarget(target, places)));
+};
 
 /**
  * Whether the reader can narrow the map to the box keyed `key`: a box with
