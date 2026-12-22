@@ -1,3 +1,4 @@
+import { FocusIcon } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
 import {
   useCallback,
@@ -9,6 +10,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
+import { Button } from "@/shared/ui/button";
 import { createBranchStore } from "./branch-store.ts";
 import type { BranchView } from "./branches.ts";
 import {
@@ -29,6 +31,32 @@ import {
   playedUpdate,
 } from "./celebration.ts";
 import { boxPlaceOf } from "./detail-meta.ts";
+import { FocusTrail } from "./focus-trail.tsx";
+import type {
+  FocusFrame,
+  FocusTarget,
+  MapFocus,
+  MapShown,
+  ScopeFraming,
+} from "./focus.ts";
+import {
+  boxBoundsOf,
+  branchesOf,
+  canFocusOn,
+  collapsedFor,
+  fitViewOf,
+  focusedOn,
+  focusFrame,
+  returnFocusKeysOf,
+  revealedEverywhere,
+  scopeViewOf,
+  startsTarget,
+  targetOf,
+  trailOf,
+  WHOLE_MAP,
+  widenedTowards,
+  withShownBranches,
+} from "./focus.ts";
 import { glideFrame } from "./glide.ts";
 import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
@@ -41,6 +69,7 @@ import { blockerPhrases } from "./lock-hint-phrases.ts";
 import { lockedIds, lockOf } from "./lock.ts";
 import { MapControls } from "./map-controls.tsx";
 import { MapTour } from "./map-tour.tsx";
+import { FOCUS_FRAME } from "./map.tuning.ts";
 import { MERGED_ITEMS } from "./merged-items.content.ts";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
@@ -62,7 +91,7 @@ import type { Status } from "./progress.ts";
 import { EMPTY_PROGRESS, statusOf } from "./progress.ts";
 import { createReadingPlaceStore } from "./reading-place-store.ts";
 import { RoadmapMap } from "./roadmap-map.tsx";
-import { PAGE_COPY } from "./roadmap-ui.content.ts";
+import { FOCUS_COPY, PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
@@ -84,7 +113,7 @@ import {
   tourTargetsOf,
 } from "./tour.ts";
 import { createViewStore } from "./view-store.ts";
-import type { View, ViewUpdate } from "./viewport.ts";
+import type { Rect, View, ViewUpdate } from "./viewport.ts";
 import {
   applyKeyCommand,
   clientToViewBox,
@@ -150,11 +179,82 @@ const branchStore = createBranchStore(browserStorage);
 // branches after hydration.
 const serverBranches = () => OUTLINE_BRANCHES;
 
-/** Whether the map draws the box keyed `key` under `branches`. */
-const drawsBox = (branches: BranchView, key: string): boolean =>
-  shownMapOf(LAYOUT, (box) => isBranchOpen(branches, box)).nodes.some(
+/** What the button that fits the map says it fits, whole or narrowed. */
+const FIT_LABELS = {
+  focused: FOCUS_COPY.fitScope,
+  whole: FOCUS_COPY.fitWhole,
+} satisfies Record<MapFocus["kind"], string>;
+
+const FOCUS_PLACES = {
+  boxes: BOX_BY_KEY,
+  categories: CATEGORIES,
+  tracks: TRACKS,
+};
+
+/** The part of the map drawn under `branches` when it is narrowed to `target`. */
+const shownMapFor = (branches: BranchView, target: FocusTarget) =>
+  shownMapOf(LAYOUT, {
+    isOpen: (box) => isBranchOpen(branches, box),
+    isStart: startsTarget(target, FOCUS_PLACES),
+  });
+
+/** Whether the map draws the box keyed `key` as `shown` decides. */
+const drawsBox = ({ focus, saved }: MapShown, key: string): boolean =>
+  shownMapFor(branchesOf(focus, saved), targetOf(focus)).nodes.some(
     (box) => box.key === key
   );
+
+/**
+ * The view of what `shown` draws on `rect`, as `scopeViewOf` frames a
+ * focused part of the map.
+ */
+const shownViewOf = (
+  { focus, saved }: MapShown,
+  framing: ScopeFraming,
+  frame: FocusFrame,
+  rect: Rect
+): View => {
+  const target = targetOf(focus);
+  const { nodes } = shownMapFor(branchesOf(focus, saved), target);
+
+  return scopeViewOf(
+    boxBoundsOf(nodes, LAYOUT.bounds),
+    boxBoundsOf(
+      nodes.filter(startsTarget(target, FOCUS_PLACES)),
+      LAYOUT.bounds
+    ),
+    framing,
+    frame,
+    LAYOUT.bounds,
+    rect
+  );
+};
+
+/**
+ * Moves the view of the map framed by `element` as `plan` decides from the
+ * map's box on screen, round the client point `plan` names. A map not on the
+ * page yet is left alone.
+ */
+const moveOnMap = (
+  element: HTMLElement | null,
+  moveView: (update: ViewUpdate, anchor: Point) => void,
+  plan: (rect: Rect) => { readonly anchor: Point; readonly update: ViewUpdate }
+) => {
+  if (element === null) {
+    return;
+  }
+  const rect = element.getBoundingClientRect();
+  const { anchor, update } = plan(rect);
+  moveView(update, clientToViewBox(anchor, LAYOUT.bounds, rect));
+};
+
+/** Moves keyboard focus to the box keyed `key` where the map draws it. */
+const focusBox = (key: string) => {
+  const element = document.querySelector(`[data-box-key="${CSS.escape(key)}"]`);
+  if (element instanceof SVGElement) {
+    element.focus();
+  }
+};
 
 /**
  * `branches` with every box the tour lights up shown, so a step whose item
@@ -281,6 +381,7 @@ const useCelebration = () => {
  */
 const useGlidingView = () => {
   const glideFrameId = useRef<number | undefined>(undefined);
+  const glideTarget = useRef<View>(FIT_VIEW);
 
   const stopGlide = useCallback(() => {
     if (glideFrameId.current !== undefined) {
@@ -303,6 +404,7 @@ const useGlidingView = () => {
     stopGlide();
     const from = viewStore.getSnapshot();
     const to = target(from);
+    glideTarget.current = to;
     glideFrameId.current = requestAnimationFrame((startedAt) => {
       const glide = { anchor, from, startedAt, to };
       const step = (now: number) => {
@@ -317,7 +419,16 @@ const useGlidingView = () => {
     });
   };
 
-  return { changeView, glideTo };
+  // The view the map comes to rest at: the end of a glide still playing, or
+  // the view on screen.
+  const restingView = (): View => {
+    if (glideFrameId.current === undefined) {
+      return viewStore.getSnapshot();
+    }
+    return glideTarget.current;
+  };
+
+  return { changeView, glideTo, restingView };
 };
 
 /**
@@ -341,17 +452,15 @@ const useMapTour = (
   const targets = tourTargetsOf(shown);
 
   const onStepShown = useEffectEvent((shownTargets: readonly string[]) => {
-    const element = mapRef.current;
-    if (element === null) {
-      return;
-    }
-    const rect = element.getBoundingClientRect();
-    const { anchor, room } = tourFrame(rect);
     const box = tourBoxOf(LAYOUT.nodes, shownTargets);
-    moveView(
-      (current) => frameView(current, box, anchor, room, LAYOUT.bounds, rect),
-      clientToViewBox(anchor, LAYOUT.bounds, rect)
-    );
+    moveOnMap(mapRef.current, moveView, (rect) => {
+      const { anchor, room } = tourFrame(rect);
+      return {
+        anchor,
+        update: (current) =>
+          frameView(current, box, anchor, room, LAYOUT.bounds, rect),
+      };
+    });
   });
 
   // Frames the step when it is shown and again when the window resizes, which
@@ -416,6 +525,7 @@ const usePageKeys = (
   actions: {
     readonly changeView: (update: ViewUpdate) => void;
     readonly close: () => void;
+    readonly fit: () => void;
     readonly leaveLesson: () => void;
     readonly stepLesson: (step: LineStep) => void;
   }
@@ -442,6 +552,8 @@ const usePageKeys = (
       actions.leaveLesson();
     } else if (shortcut.kind === "stepLesson") {
       actions.stepLesson(shortcut.step);
+    } else if (shortcut.kind === "fit") {
+      actions.fit();
     } else {
       actions.changeView((current) =>
         applyKeyCommand(current, shortcut.command, VIEW_CENTER)
@@ -466,7 +578,7 @@ const usePageKeys = (
 };
 
 export const RoadmapPage = () => {
-  const { changeView, glideTo } = useGlidingView();
+  const { changeView, glideTo, restingView } = useGlidingView();
   const {
     celebration,
     drop: dropCelebration,
@@ -493,6 +605,10 @@ export const RoadmapPage = () => {
     branchStore.getSnapshot,
     serverBranches
   );
+  const [focus, setFocus] = useState<MapFocus>(WHOLE_MAP);
+  const focusTarget = targetOf(focus);
+  const trailRef = useRef<HTMLDivElement | null>(null);
+  const trailCurrentRef = useRef<HTMLElement | null>(null);
 
   const shownNode = NODE_BY_ID.get(panel.nodeId);
   const locked = lockedIds(ALL_IDS, EDGES, progress);
@@ -522,9 +638,9 @@ export const RoadmapPage = () => {
     }
     const rect = element.getBoundingClientRect();
     const anchor = detailAnchor(rect);
-    const focus = (current: View) =>
+    const towardsBox = (current: View) =>
       focusView(current, target, anchor, LAYOUT.bounds, rect);
-    moveView(focus, clientToViewBox(anchor, LAYOUT.bounds, rect), motion);
+    moveView(towardsBox, clientToViewBox(anchor, LAYOUT.bounds, rect), motion);
   };
 
   const select = (key: string) => {
@@ -558,33 +674,148 @@ export const RoadmapPage = () => {
     setPanel((current) => closedPanel(current, motion));
   };
 
-  // Saves `next` and closes the detail panel where `next` hides the box it
-  // was opened from, so the panel never describes a box the map does not draw.
+  const currentShown = (): MapShown => ({
+    focus,
+    saved: branchStore.getSnapshot(),
+  });
+
+  // Keeps the focus and saves the branches `next` holds, and closes the
+  // detail panel where `next` hides the box it was opened from, so the panel
+  // never describes a box the map does not draw.
+  const showMap = (next: MapShown) => {
+    if (next.focus !== focus) {
+      setFocus(next.focus);
+    }
+    if (next.saved !== branchStore.getSnapshot()) {
+      branchStore.save(next.saved);
+    }
+    const motion = currentMotion();
+    setPanel((current) => {
+      if (current.state === "open" && !drawsBox(next, current.boxKey)) {
+        return closedPanel(current, motion);
+      }
+      return current;
+    });
+  };
+
   const showBranches = (next: BranchView) => {
-    if (next === branchStore.getSnapshot()) {
-      return;
-    }
-    branchStore.save(next);
-    if (panel.state === "open" && !drawsBox(next, panel.boxKey)) {
-      close();
-    }
+    showMap(withShownBranches(currentShown(), next));
   };
 
   const toggleBranch = (key: string) => {
     const box = BOX_BY_KEY.get(key);
     if (box !== undefined) {
-      showBranches(toggledBranch(branchStore.getSnapshot(), box));
+      showBranches(
+        toggledBranch(branchesOf(focus, branchStore.getSnapshot()), box)
+      );
     }
   };
 
-  // Moves the view to the open item's box under another parent, showing
-  // the branches above that box first.
+  // The room the trail takes at the top of the map, measured where it is
+  // drawn, and as `FOCUS_FRAME` estimates it where it is not.
+  const trailClearance = (rect: Rect): number => {
+    const trail = trailRef.current;
+    if (trail === null) {
+      return FOCUS_FRAME.topClearance;
+    }
+    return trail.getBoundingClientRect().bottom - rect.top;
+  };
+
+  // Moves the view to the one `viewOf` picks for the room below the trail.
+  const frameMap = (
+    viewOf: (frame: FocusFrame, rect: Rect) => View,
+    motion: Motion
+  ) => {
+    moveOnMap(
+      mapRef.current,
+      (update, anchor) => {
+        moveView(update, anchor, motion);
+      },
+      (rect) => {
+        const frame = focusFrame(rect, trailClearance(rect));
+        const view = viewOf(frame, rect);
+        return { anchor: frame.anchor, update: () => view };
+      }
+    );
+  };
+
+  // Returns to the whole map as it was before it was narrowed: its branches,
+  // which the focus left alone, and its view. Keyboard focus goes to the box
+  // the map was narrowed to, where the whole map draws it.
+  const leaveFocus = () => {
+    if (focus.kind !== "focused") {
+      return;
+    }
+    const shown = { focus: WHOLE_MAP, saved: branchStore.getSnapshot() };
+    flushSync(() => {
+      showMap(shown);
+    });
+    const { returnView } = focus;
+    moveView(() => returnView, VIEW_CENTER);
+    const [returnKey] = returnFocusKeysOf(
+      focus.scope,
+      (shownKey) => drawsBox(shown, shownKey),
+      FOCUS_PLACES
+    );
+    if (returnKey !== undefined) {
+      focusBox(returnKey);
+    }
+  };
+
+  // Narrows the map to `target`, or returns to the whole map, and frames it.
+  const focusOn = (target: FocusTarget) => {
+    if (target.kind === "whole") {
+      leaveFocus();
+      return;
+    }
+    const saved = branchStore.getSnapshot();
+    const shown = {
+      focus: focusedOn(focus, target, saved, restingView(), FOCUS_PLACES),
+      saved,
+    };
+    flushSync(() => {
+      showMap(shown);
+      close();
+    });
+    trailCurrentRef.current?.focus();
+    frameMap(
+      (frame, rect) => shownViewOf(shown, "readable", frame, rect),
+      currentMotion()
+    );
+  };
+
+  // Fits what the map draws, the part it is narrowed to or the whole map,
+  // and puts the detail panel away so it covers none of it.
+  const fit = () => {
+    const shown = currentShown();
+    close();
+    frameMap(
+      (frame, rect) =>
+        fitViewOf(shown.focus, () => shownViewOf(shown, "whole", frame, rect)),
+      "instant"
+    );
+  };
+
+  // Moves the view to the open item's box under another parent, widening the
+  // focus where that box sits outside it and showing the branches above the
+  // box first.
   const showOtherPlace = (key: string) => {
-    showBranches(
-      revealedBranches(branchStore.getSnapshot(), [key], BOX_BY_KEY)
+    const saved = branchStore.getSnapshot();
+    const widened = widenedTowards(
+      focus,
+      key,
+      saved,
+      restingView(),
+      FOCUS_PLACES
     );
     setPanel((current) =>
       placeShownPanel(current, key, lastInput.current === "keyboard")
+    );
+    showMap(
+      withShownBranches(
+        { focus: widened, saved },
+        revealedBranches(branchesOf(widened, saved), [key], BOX_BY_KEY)
+      )
     );
     bringIntoView(key, currentMotion());
   };
@@ -634,9 +865,9 @@ export const RoadmapPage = () => {
       { id, progress, status },
       { edges: LAYOUT.edges, links: EDGES }
     );
-    showBranches(
-      revealedBranches(
-        branchStore.getSnapshot(),
+    showMap(
+      revealedEverywhere(
+        currentShown(),
         grownTowardsKeysOf(shown, LAYOUT.edges),
         BOX_BY_KEY
       )
@@ -699,13 +930,19 @@ export const RoadmapPage = () => {
     next: showNextTourStep,
     replay: replayTour,
     shown: shownTour,
-  } = useMapTour(mapRef, moveView, close);
+  } = useMapTour(mapRef, moveView, () => {
+    close();
+    showMap({ focus: WHOLE_MAP, saved: branchStore.getSnapshot() });
+  });
 
   const tourTargets = tourTargetsOf(shownTour);
   const shownMap = useMemo(() => {
-    const shownBranches = branchesDuringTour(branches, tourTargets);
-    return shownMapOf(LAYOUT, (box) => isBranchOpen(shownBranches, box));
-  }, [branches, tourTargets]);
+    const shownBranches = branchesDuringTour(
+      branchesOf(focus, branches),
+      tourTargets
+    );
+    return shownMapFor(shownBranches, targetOf(focus));
+  }, [branches, focus, tourTargets]);
 
   const recordInput = (input: InputKind) => {
     lastInput.current = input;
@@ -719,6 +956,7 @@ export const RoadmapPage = () => {
   usePageKeys(recordInput, surfaceOf(shownTour, lessonStage), {
     changeView,
     close,
+    fit,
     leaveLesson,
     stepLesson: (step) => {
       lessonStepButtons[step].current?.click();
@@ -761,29 +999,43 @@ export const RoadmapPage = () => {
         />
       </div>
 
+      {focus.kind === "focused" && (
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 flex p-3 sm:p-4 md:right-104"
+          data-focus-trail=""
+          inert={lessonStage === "open"}
+          ref={trailRef}
+        >
+          <FocusTrail
+            {...trailOf(focusTarget, FOCUS_PLACES)}
+            currentRef={trailCurrentRef}
+            onShowPart={focusOn}
+          />
+        </div>
+      )}
+
       <div
         className="pointer-events-none absolute bottom-0 left-0 flex flex-col gap-2 p-3 sm:p-4"
         data-map-controls=""
         inert={lessonStage === "open"}
       >
         <MapControls
+          fitLabel={FIT_LABELS[focus.kind]}
           onCollapseAll={() => {
-            showBranches(OUTLINE_BRANCHES);
+            showBranches(collapsedFor(focusTarget, FOCUS_PLACES));
           }}
           onExpandAll={() => {
             showBranches(EXPANDED_BRANCHES);
           }}
           onReset={() => {
-            showBranches(OUTLINE_BRANCHES);
+            showMap({ focus: WHOLE_MAP, saved: OUTLINE_BRANCHES });
             const element = mapRef.current;
             if (element !== null) {
               const rect = element.getBoundingClientRect();
               changeView(() => openingView(LAYOUT.bounds, rect));
             }
           }}
-          onFit={() => {
-            changeView(() => FIT_VIEW);
-          }}
+          onFit={fit}
           onZoomIn={() => {
             changeView((current) => zoomAt(current, ZOOM_STEP, VIEW_CENTER));
           }}
@@ -814,6 +1066,20 @@ export const RoadmapPage = () => {
               TRACKS,
               CATEGORIES
             )}
+            focusControl={
+              canFocusOn(focus, panel.boxKey, FOCUS_PLACES) && (
+                <Button
+                  className="self-start"
+                  onClick={() => {
+                    focusOn({ key: panel.boxKey, kind: "box" });
+                  }}
+                  variant="outline"
+                >
+                  <FocusIcon aria-hidden="true" />
+                  {FOCUS_COPY.focus}
+                </Button>
+              )
+            }
             node={shownNode}
             onClose={close}
             onShowPlace={showOtherPlace}

@@ -5,6 +5,7 @@ import {
   encodeBranches,
   EXPANDED_BRANCHES,
   isBranchOpen,
+  openedBranches,
   OUTLINE_BRANCHES,
   revealedBranches,
   toggledBranch,
@@ -65,6 +66,19 @@ describe(toggledBranch, () => {
     expect(
       toggledBranch(toggledBranch(EXPANDED_BRANCHES, area), area)
     ).toStrictEqual(EXPANDED_BRANCHES);
+  });
+});
+
+describe(openedBranches, () => {
+  it("should open each box given when the base closes it", () => {
+    const opened = openedBranches(OUTLINE_BRANCHES, [area, topic]);
+    expect(
+      [root, area, topic].map((each) => isBranchOpen(opened, each))
+    ).toStrictEqual([true, true, true]);
+  });
+
+  it("should hand back the same branches when every box given is open already", () => {
+    expect(openedBranches(OUTLINE_BRANCHES, [root])).toBe(OUTLINE_BRANCHES);
   });
 });
 

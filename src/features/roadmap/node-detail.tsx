@@ -15,6 +15,11 @@ export interface NodeDetailProps {
   readonly categoryLabel: string;
   /** Moves focus to the heading when the panel opens, for a keyboard user. */
   readonly focusesHeading: boolean;
+  /**
+   * The control that narrows the map to the box and what lies below it, under
+   * the item's other places, where the box has a part of the map to narrow to.
+   */
+  readonly focusControl: ReactNode;
   readonly node: RoadmapNode;
   readonly onClose: () => void;
   /** Moves the view to the box keyed by its argument. */
@@ -50,6 +55,7 @@ export const NodeDetail = ({
   action,
   category,
   categoryLabel,
+  focusControl,
   focusesHeading,
   node,
   onClose,
@@ -151,6 +157,7 @@ export const NodeDetail = ({
           ))}
         </ul>
       )}
+      {focusControl}
       {action}
     </div>
   </aside>

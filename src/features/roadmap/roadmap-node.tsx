@@ -191,6 +191,7 @@ export const RoadmapNode = ({
         notes
       )}
       aria-current={isCurrent}
+      data-box-key={placed.key}
       data-map-node=""
       data-category={category}
       data-celebration={celebration}

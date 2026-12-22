@@ -19,18 +19,35 @@ export interface ShownMap {
   readonly nodes: readonly PlacedNode[];
 }
 
+/** What decides which boxes of the layout are drawn. */
+export interface MapScope {
+  /** Whether a box shows the boxes laid out from it. */
+  readonly isOpen: (box: PlacedNode) => boolean;
+  /**
+   * Whether the drawing starts at a box, which draws it whatever the boxes
+   * above it show and leaves those boxes out unless another start reaches
+   * them.
+   */
+  readonly isStart: (box: PlacedNode) => boolean;
+}
+
+/** Whether `box` is laid out from no other, where the whole map starts. */
+export const isLaidOutFromNone = (
+  box: Pick<PlacedNode, "parentKeys">
+): boolean => Array.isReadonlyArrayEmpty(box.parentKeys);
+
 /**
- * The boxes and lines of `layout` drawn when `isOpen` says which boxes show
- * the boxes laid out from them. A box laid out from no other is drawn, and
- * any other box is drawn where one of the boxes it is laid out from is drawn
- * and open, so a box shared under several parents is drawn under each parent
- * that shows it and hidden under the rest. A line is drawn where the box it
- * leaves and one of the boxes it leads to are drawn, which drops a comb's
- * trunk, buses and branches once nothing on the comb is drawn.
+ * The boxes and lines of `layout` drawn under `scope`. A box the drawing
+ * starts at is drawn, and any other box is drawn where one of the boxes it is
+ * laid out from is drawn and open, so a box shared under several parents is
+ * drawn under each parent that shows it and hidden under the rest. A line is
+ * drawn where the box it leaves and one of the boxes it leads to are drawn,
+ * which drops a comb's trunk, buses and branches once nothing on the comb is
+ * drawn.
  */
 export const shownMapOf = (
   layout: Pick<GraphLayout, "edges" | "nodes">,
-  isOpen: (box: PlacedNode) => boolean
+  { isOpen, isStart }: MapScope
 ): ShownMap => {
   const byKey = new Map(layout.nodes.map((box) => [box.key, box]));
   const childrenOf = Array.groupBy(
@@ -49,7 +66,7 @@ export const shownMapOf = (
       Option.toArray(Option.fromNullishOr(byKey.get(parentKey)))
     );
   const isBoxDrawn = (box: PlacedNode): boolean =>
-    Array.isReadonlyArrayEmpty(box.parentKeys) ||
+    isStart(box) ||
     parentsOf(box).some((parent) => isOpen(parent) && isBoxDrawn(parent));
   const isDrawn = (key: string): boolean =>
     Option.exists(Option.fromNullishOr(byKey.get(key)), isBoxDrawn);
