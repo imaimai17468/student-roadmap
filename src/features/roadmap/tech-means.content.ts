@@ -7647,6 +7647,62 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           },
         ],
       },
+      {
+        id: "tm-xr-avatar-likeness",
+        lines: TECH_LESSON_LINES["tm-xr-avatar-likeness"],
+        summary:
+          "アバターの写実性だけでは決まらない仮想空間での交流の価値と、利用者が望む表現の違いを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "人に似た姿は必要なのか？",
+      },
+      {
+        id: "tm-xr-arm-fatigue",
+        lines: TECH_LESSON_LINES["tm-xr-arm-fatigue"],
+        summary:
+          "身体を使う操作に伴う疲労と、負担を減らすために操作方法を調整することの難しさを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "手を伸ばし続ける代償",
+      },
+      {
+        id: "tm-xr-sickness-score",
+        lines: TECH_LESSON_LINES["tm-xr-sickness-score"],
+        summary:
+          "VR体験の不快感を単一の指標で評価する際に見落とされる症状や体験の違いを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "酔いを一つの点数で測る？",
+      },
+      {
+        id: "tm-xr-shared-view",
+        lines: TECH_LESSON_LINES["tm-xr-shared-view"],
+        summary:
+          "仮想物体を共有する人たちの視点や注目する場所を、共同作業に応じて設計する考え方を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "同じ模型を見ているか？",
+      },
+      {
+        id: "tm-xr-unseen-workspace",
+        lines: TECH_LESSON_LINES["tm-xr-unseen-workspace"],
+        summary:
+          "同じ現実空間に存在する異なる仮想の作業領域と、互いの場所の使い方を伝えることの意味を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "見えない作業場所の共有",
+      },
+      {
+        id: "tm-xr-who-adapts",
+        lines: TECH_LESSON_LINES["tm-xr-who-adapts"],
+        summary:
+          "XR体験の利用を妨げる要因と、利用者自身の工夫や他者の支援から設計の課題を見つける考え方を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "使うための工夫は誰がする？",
+      },
+      {
+        id: "tm-xr-watching",
+        lines: TECH_LESSON_LINES["tm-xr-watching"],
+        summary:
+          "仮想空間の物語に対して、利用者が自分の望む関わり方を選べるようにする体験設計の考え方を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "触れなくても物語にいられる",
+      },
     ],
   },
   {

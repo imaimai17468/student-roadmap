@@ -1345,7 +1345,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should open XR as a field of its own under 手段駆動, keeping the id its saved progress is under, over six lessons that each lead to steps, when the track is listed", () => {
+  it("should open XR as a field of its own under 手段駆動, keeping the id its saved progress is under, over six lessons that each lead to steps and seven on what makers and researchers of XR found, when the track is listed", () => {
     expect({
       fields: below("tm-ga-xr").map(labelOf),
       isField: below("tech-means").includes("tm-ga-xr"),
@@ -1358,9 +1358,16 @@ describe("the roadmap content", () => {
         "空間インタラクション dialog",
         "知覚・快適性とリアルタイム描画 dialog",
         "現実空間への責任 dialog",
+        "人に似た姿は必要なのか？ dialog",
+        "手を伸ばし続ける代償 dialog",
+        "酔いを一つの点数で測る？ dialog",
+        "同じ模型を見ているか？ dialog",
+        "見えない作業場所の共有 dialog",
+        "使うための工夫は誰がする？ dialog",
+        "触れなくても物語にいられる dialog",
       ],
       isField: true,
-      sizes: [4, 4, 3, 3, 4, 3],
+      sizes: [4, 4, 3, 3, 4, 3, 0, 0, 0, 0, 0, 0, 0],
     });
   });
 
