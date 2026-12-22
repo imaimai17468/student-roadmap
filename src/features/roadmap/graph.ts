@@ -6,6 +6,7 @@ import { combOf } from "./comb.ts";
 import { drawHandLine } from "./hand-line.shape.ts";
 import { cornersOf, isWithin, pointAt, shift } from "./map-geometry.ts";
 import {
+  ARCH_APPROACH,
   BOUNDS_PADDING,
   ARC_SAMPLES,
   CATEGORY_GAP,
@@ -20,7 +21,6 @@ import {
   SECTOR_RADII,
   SEPARATION_BOX,
   SEPARATION_HALF,
-  SEPARATION_REACH,
   SEPARATION_ROUNDS,
   SMALLEST_SCREEN,
 } from "./map.tuning.ts";
@@ -930,41 +930,18 @@ const blocksOf = (places: ReadonlyMap<string, NodePlace>): readonly Block[] =>
 /**
  * How far each block moves out from the hub before the packing. A block whose
  * root `isOver` picks stands over the other blocks of its track, so it starts
- * past the furthest of their boxes as they stand before any such move, clear
- * of every block `isOver` does not pick.
+ * `ARCH_APPROACH` further out, past them, for the packing to bring it in.
  */
 const pushesOf = (
   blocks: readonly Block[],
   isOver: (id: string) => boolean
 ): readonly Point[] =>
-  blocks.map((block) => {
-    const root = Array.headNonEmpty(block.members).place;
-    if (!isOver(root.id)) {
-      return block.push;
+  blocks.map(({ members, push }) => {
+    const { facing, id } = Array.headNonEmpty(members).place;
+    if (isOver(id)) {
+      return shift(push, pointAt(ARCH_APPROACH, facing));
     }
-    const unit = pointAt(1, root.facing);
-    const furthest = Math.max(
-      0,
-      ...blocks.flatMap((other) =>
-        other.members.flatMap(({ place }) => {
-          if (other === block || place.track !== root.track) {
-            return [];
-          }
-          const at = shift(place.at, other.push);
-          return [Math.hypot(at.x, at.y)];
-        })
-      )
-    );
-    const nearest = Math.min(
-      ...block.members.map(({ place }) => {
-        const at = shift(place.at, block.push);
-        return at.x * unit.x + at.y * unit.y;
-      })
-    );
-    return shift(
-      block.push,
-      pointAt(Math.max(0, furthest + SEPARATION_REACH - nearest), root.facing)
-    );
+    return push;
   });
 
 /**

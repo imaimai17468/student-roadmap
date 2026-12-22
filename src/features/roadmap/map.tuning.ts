@@ -25,12 +25,6 @@ export const SEPARATION_HALF = {
   width: SEPARATION_BOX.width / 2,
 };
 
-/** How far apart two boxes' centres keep their `SEPARATION_BOX`es clear of each other whichever way one lies from the other. */
-export const SEPARATION_REACH = Math.hypot(
-  SEPARATION_BOX.height,
-  SEPARATION_BOX.width
-);
-
 /**
  * The rings the tiers past the hub sit on at the least, in graph units: the
  * first ring's distance from the hub, and how far each ring lies beyond the
@@ -210,6 +204,13 @@ export const COMB_UPRIGHT = 0.4;
  * fan and leave its middle to the other branches.
  */
 export const COMB_ARCH = { rise: 0.9, spread: 1.15 };
+
+/**
+ * How much further out than its angle needs an arch's block starts, in graph
+ * units, which leaves it outside the branches beside it. The packing then
+ * brings it in, looking for a clear spot no further out than this start.
+ */
+export const ARCH_APPROACH = 6000;
 
 /** How much of a Japanese character's width a Latin letter, a digit or a space takes in a node's label. */
 export const LABEL_HALF_WIDTH = 0.55;

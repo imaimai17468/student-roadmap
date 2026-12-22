@@ -3,6 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type {
   Category,
   CategorySector,
+  GraphLayout,
   NodeMode,
   NodeRole,
   PlacedEdge,
@@ -194,6 +195,13 @@ const anglesOf = (
     )
   );
 
+/** The first box of item `id` in `layout`. */
+const boxIn = (layout: GraphLayout, id: string): Point =>
+  layout.nodes.find((box) => box.node.id === id) ?? {
+    x: Number.NaN,
+    y: Number.NaN,
+  };
+
 const overlappingPairs = (points: readonly Point[]) =>
   points.flatMap((left, index) =>
     points.slice(index + 1).flatMap((right) => {
@@ -329,28 +337,82 @@ describe(layoutGraph, () => {
       lead("b", "h"),
       lead("c", "i"),
     ];
-    const layout = layoutGraph(archNodes, archEdges, tracks, categories);
-    const boxOf = (id: string): Point =>
-      layout.nodes.find((box) => box.node.id === id) ?? {
-        x: Number.NaN,
-        y: Number.NaN,
-      };
+    const layOutArch = () =>
+      layoutGraph(archNodes, archEdges, tracks, categories);
+    /** Two single items beside an arch of `count` items, whose parent takes the whole of network's angle. */
+    const layOutBesideArch = (count: number) => {
+      const hung = Array.from({ length: count }, (_, index) => `item-${index}`);
+      return layoutGraph(
+        [
+          node("a", "network", 1),
+          node("b", "network", 2),
+          { ...node("arch", "network", 2), branches: "arch" },
+          node("c", "network", 2),
+          ...hung.map((id) => node(id, "network", 3)),
+        ],
+        [
+          ...["b", "arch", "c"].map((id) => lead("a", id)),
+          ...hung.map((id) => lead("arch", id)),
+        ],
+        tracks,
+        categories
+      );
+    };
+
+    it.each([
+      { count: 6, room: 6, why: "the arch is the wider" },
+      { count: 1, room: 2, why: "they are the wider together" },
+    ])(
+      "should give an arch and the branches beside it the room of the wider of the two when $why",
+      ({ count, room }) => {
+        const { sectors } = layOutBesideArch(count);
+        const widths = sectors.map(({ from, to }) => toHundredths(to - from));
+
+        expect(widths).toStrictEqual([toHundredths(networkWidth(room))]);
+      }
+    );
+
+    it("should split the whole angle between the branches beside an arch when the map is laid out", () => {
+      const layout = layOutBesideArch(6);
+      const { from, width } = spanOf(6);
+
+      expect(
+        beside.map((id) => {
+          const { x, y } = boxIn(layout, id);
+          return roundedAngle(Math.atan2(y, x));
+        })
+      ).toStrictEqual(
+        [from + width / 4, from + (3 * width) / 4].map((angle) =>
+          roundedAngle(Math.atan2(Math.sin(angle), Math.cos(angle)))
+        )
+      );
+    });
 
     it("should stand every item on the arch further out than the branches beside it, when the map is laid out", () => {
-      expect(Math.max(...onArch.map((id) => boxOf(id).y))).toBeLessThan(
-        Math.min(...[...beside, "h", "i"].map((id) => boxOf(id).y))
+      const layout = layOutArch();
+
+      expect(Math.max(...onArch.map((id) => boxIn(layout, id).y))).toBeLessThan(
+        Math.min(...[...beside, "h", "i"].map((id) => boxIn(layout, id).y))
       );
     });
 
     it("should centre the arch over the branches beside it, when the map is laid out", () => {
-      expect(Math.round(boxOf("arch").x) + 0).toBe(0);
+      const layout = layOutArch();
+
+      expect(Math.round(boxIn(layout, "arch").x) + 0).toBe(0);
     });
 
     it("should part the branches beside the arch to either side of the line that leads to it, when the map is laid out", () => {
-      expect(beside.map((id) => Math.sign(boxOf(id).x))).toStrictEqual([-1, 1]);
+      const layout = layOutArch();
+
+      expect(beside.map((id) => Math.sign(boxIn(layout, id).x))).toStrictEqual([
+        -1, 1,
+      ]);
     });
 
     it("should leave no two boxes overlapping and run no line across a box it does not join, when the map is laid out", () => {
+      const layout = layOutArch();
+
       expect({
         crossed: layout.edges.flatMap((edge) =>
           layout.nodes
