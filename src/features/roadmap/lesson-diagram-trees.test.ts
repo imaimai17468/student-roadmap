@@ -16,8 +16,7 @@ const NAME = "tm-be-layers-dip";
 const settledRootOf = (loading: Option.Option<Promise<DiagramNode>>) =>
   Option.match(loading, {
     onNone: () => Effect.succeed(Option.none<DiagramNode>()),
-    onSome: (tree) =>
-      Effect.promise(() => tree.then((root) => Option.some(root))),
+    onSome: (tree) => Effect.promise(() => tree).pipe(Effect.map(Option.some)),
   });
 
 describe(loadDiagramTree, () => {

@@ -1142,12 +1142,17 @@ const makeDriver =
     }));
     const running = runExitForOracle(
       runCalls(scenes, jobs).pipe(Effect.provide(TestConsole.layer))
-    ).catch(Exit.die);
-    return runForOracle(releaseUntilSettled(scheduler, running, 0))
-      .then(() => running)
-      .then((exit) => {
-        record(exit, stores, observe);
-      });
+    );
+    return runForOracle(
+      releaseUntilSettled(scheduler, running, 0).pipe(
+        Effect.andThen(Effect.promise(() => running)),
+        Effect.flatMap((exit) =>
+          Effect.sync(() => {
+            record(exit, stores, observe);
+          })
+        )
+      )
+    );
   };
 
 /**
@@ -1728,18 +1733,18 @@ const withKeptObject = (
   trace: readonly Observation[],
   key: string
 ): readonly Observation[] =>
-  trace
-    .filter(
-      (observation) =>
-        !Option.exists(
-          Option.filter(
-            decodeStoreEvent(observation.value),
-            () => observation.checkpoint === "store"
-          ),
-          (event) => event.op === "remove" && event.key === key
-        )
-    )
-    .map((observation) =>
+  trace.flatMap((observation) => {
+    const removesKey = Option.exists(
+      Option.filter(
+        decodeStoreEvent(observation.value),
+        () => observation.checkpoint === "store"
+      ),
+      (event) => event.op === "remove" && event.key === key
+    );
+    if (removesKey) {
+      return [];
+    }
+    return [
       Option.getOrElse(
         Option.map(
           Option.filter(
@@ -1752,8 +1757,9 @@ const withKeptObject = (
           })
         ),
         () => observation
-      )
-    );
+      ),
+    ];
+  });
 
 /** The trace with every report named `name` dropped. */
 const withoutReports = (
