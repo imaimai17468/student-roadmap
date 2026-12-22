@@ -1,8 +1,8 @@
 # 出典の確認状況
 
-外部の発信（研究者、技術者、企業の記事や発表）に基づく 30 本について、出典を一次資料と照らす作業の進み具合を管理する。本文をどう直すか（台帳の「判断」）とは別に記録しており、判断が維持の文章でも、ここで確認が終わるまでは出典を確かめたことにしない。
+外部の発信（研究者、技術者、企業の記事や発表）に基づく 32 本について、出典を一次資料と照らす作業の進み具合を管理する。本文をどう直すか（台帳の「判断」）とは別に記録しており、判断が維持の文章でも、ここで確認が終わるまでは出典を確かめたことにしない。
 
-各文章の段落を、本人の発言として書かれているもの、著者の解釈、著者の独自の考察、学生向けに著者が作った具体例に分けた。分け方は本文と台帳だけから読み取ったもので、一次資料は開いていない。本文から境目が読み取れない段落は、そう書いてある。
+各文章の段落を、本人の発言として書かれているもの、著者の解釈、著者の独自の考察、学生向けに著者が作った具体例に分けた。初回の分類は本文と台帳だけから行い、一次資料は開いていない。それ以降に照合した箇所と確認経路は、各文章の節に記録する。本文から境目が読み取れない段落は、そう書いてある。
 
 ## 確認の決まり
 
@@ -45,7 +45,9 @@
 | [`tm-em-design-automation`](#tm-em-design-automation--自動配線は設計の一部) | 自動配線は設計の一部 | Cody Stetzel | [08](ledger/08-embedded-uiux.md#tm-em-design-automation--自動配線は設計の一部) | 未確認 |
 | [`tm-em-hardware-in-loop`](#tm-em-hardware-in-loop--実機で確かめるべきこと) | 実機で確かめるべきこと | Christian Walter | [08](ledger/08-embedded-uiux.md#tm-em-hardware-in-loop--実機で確かめるべきこと) | 未確認 |
 | [`tm-em-manufacturing`](#tm-em-manufacturing--試作と量産の壁) | 試作と量産の壁 | Nirav Patel | [08](ledger/08-embedded-uiux.md#tm-em-manufacturing--試作と量産の壁) | 未確認 |
+| [`tm-ux-design-output`](#tm-ux-design-output--デザインは出力ではない) | デザインは出力ではない | Karri Saarinen・Brad Frost | [08](ledger/08-embedded-uiux.md#tm-ux-design-output--デザインは出力ではない) | 未確認 |
 | [`tm-ux-friction`](#tm-ux-friction--摩擦にも意味がある) | 摩擦にも意味がある | Laurel Brown | [08](ledger/08-embedded-uiux.md#tm-ux-friction--摩擦にも意味がある) | 未確認 |
+| [`tm-ux-metrics`](#tm-ux-metrics--指標は体験ではない) | 指標は体験ではない | Jeff Sauro・Jim Lewis・Karri Saarinen | [08](ledger/08-embedded-uiux.md#tm-ux-metrics--指標は体験ではない) | 未確認 |
 | [`tm-ux-synthetic-users`](#tm-ux-synthetic-users--aiは利用者になれるか) | AIは利用者になれるか？ | Rachel Banawa | [08](ledger/08-embedded-uiux.md#tm-ux-synthetic-users--aiは利用者になれるか) | 未確認 |
 
 ## 各文章の段落の区別
@@ -394,6 +396,18 @@
 - 学生向けの具体例: **3.**（3D プリンタで電子機器のケースを作り、CAD 上でぴったり収まるように設計する例と公差の積み上げ）。
 - 確かめること: **2.** の断念の理由のうち「経験のある電子工作の愛好家であっても安定して組み立てられない」「壊れやすさを改善する変更が寸法の制約と相容れない」が、Framework のブログの Patel 本人の記述どおりかを照らす。
 
+### tm-ux-design-output — デザインは出力ではない
+
+- 台帳: 08-embedded-uiux
+- 発信者・資料: Karri Saarinen（Linear、2026-04-17、「Output Isn't Design」 https://linear.app/now/output-isn-t-design ）、同氏の「Every Feature Should Earn Its Place」（2026年4月。本人の LinkedIn 投稿 https://www.linkedin.com/posts/karrisaarinen_every-feature-should-earn-its-place-activity-7449158114400174080-LWB- と記事の転載）、Brad Frost（2025-12-16、https://bradfrost.com/blog/post/agentic-design-systems-in-2026/ ）
+- 本文での出典の示し方: **2.** が Saarinen の名前（Linear の共同創業者）、時期（2026年4月）、記事名「Output Isn't Design」を示す。**4.** が「同年4月」と記事名「Every Feature Should Earn Its Place」を示す。**5.** が Frost の名前（Atomic Design で知られる）と時期（2025年12月）を示し、記事名と媒体は示さない
+- 確認状況: 未確認。#202 の執筆時に、執筆担当（ChatGPT）が「Output Isn't Design」と Frost の記事の関連する記述を直接確かめた。「Every Feature Should Earn Its Place」は本人の LinkedIn 投稿と転載で関連する箇所を確かめたが、記事原文の全体は直接確かめていない。段落内のすべての補足と帰属までは照らしていない
+- 本人の発言・資料の要旨として書かれている段落: **2.** 冒頭（出力とデザインの区別、Christopher Alexander に触れた、対象と文脈との関係）、**4.** 第1文（実装が容易でも、機能を製品に持ち続けることには負担が伴う）、**5.** 第2文（デザインシステムをエージェントから参照できるようにし、製品の制約に近い状態で試作・協働できる可能性）
+- 著者の解釈: **2.** 後半（作る過程で理解が深まる）、**4.** 後半（実験と製品に残す決定の区別）、**5.** 後半（AI によって可能になる試行錯誤）。原典の直接の説明と著者による展開の境界は、追加の照合で確かめる
+- 独自の考察: **1.**、**6.**、**7.** と **5.** 冒頭（AI 時代に UI/UX を学ぶ意味、試作と検証、何を実現するためのデザインか）
+- 学生向けの具体例: **3.** と **7.** の学習サービスとランキング、**4.** の設定項目。発信者自身の事例ではなく、本ロードマップの考えを説明する例
+- 確かめること: 「Every Feature Should Earn Its Place」の記事原文で **4.** 第1文を確かめる。**2.**、**4.**、**5.** の後半が原典の説明か著者の展開かを区別する
+
 ### tm-ux-friction — 摩擦にも意味がある
 
 - 台帳: 08-embedded-uiux
@@ -405,6 +419,18 @@
 - 独自の考察: **1.**（摩擦をなくすことが常に望ましいとは限らない）、**3.** 後半（取り消せるかという基準、意味の薄い確認が重要な確認を見過ごさせる）、**5.**（初期値を判断する三つの材料）、**7.**（摩擦が何を守り誰に利益をもたらすかを説明できること）。
 - 学生向けの具体例: **3.** のオンライン文章編集サービス（一文字の削除と共有文書の完全な削除）、**6.** の学習サービス（文章を短くしワンクリックで完了できるようにする例）。
 - 確かめること: **4.** の解約の例が、2023年の書籍 Deceptive Patterns の第19章と「Hard to cancel」の解説のどちらに基づくかを照らし、改稿で時期と媒体を示すならその資料を指す。Laurel Brown の 2025年5月の dscout の記事は #186 と一致するとされているが、**2.** 第2文以降の導入体験の例が記事のものかも併せて確かめる。
+
+### tm-ux-metrics — 指標は体験ではない
+
+- 台帳: 08-embedded-uiux
+- 発信者・資料: Jeff Sauro・Jim Lewis（MeasuringU、2025-04-08、https://measuringu.com/how-to-select-a-ux-metric/ ）、Karri Saarinen（2025-05-27、https://karrisaarinen.com/posts/why-is-quality-so-rare/ ）
+- 本文での出典の示し方: **2.** が Sauro と Lewis の名前（ユーザビリティの定量評価に取り組んできた）と時期（2025年4月の記事）を示し、媒体は示さない。**5.** が Saarinen の名前（Linear の共同創業者）と時期（2025年5月の記事）を示し、媒体は示さない
+- 確認状況: 未確認。#202 の執筆時に、執筆担当（ChatGPT）が MeasuringU の指標の分類と、Saarinen の指標・A/B テストへの批判を、それぞれ原典で部分的に照らした。段落内のすべての補足と帰属までは照らしていない
+- 本人の発言・資料の要旨として書かれている段落: **2.** 冒頭（行動と主観の指標の区別、目的に対応する指標の選択）、**5.** 第1文（成長指標や A/B テストが製品全体の品質判断の代わりになることへの批判）
+- 著者の解釈: **2.** の行動と満足の関係、指標の補完と質問票の測定範囲についての説明、**5.** の局所的なクリック率と画面全体・長期の信頼の対比。どこまでが原典の直接の主張かは、さらに確かめる
+- 独自の考察: **1.**、**4.**、**6.**、**7.**（評価の目的、集計対象の偏り、ランダム化比較実験の価値と限界、評価の設計）
+- 学生向けの具体例: **3.** の予約サービス、**4.** の途中離脱、**5.** のクリック率と画面全体の例。発信者自身の事例と混同しない
+- 確かめること: **2.** と **5.** の補足のうち、どこまでが原典の主張かを原文で区別する
 
 ### tm-ux-synthetic-users — AIは利用者になれるか？
 
@@ -420,7 +446,7 @@
 
 ## 改稿で参照した資料
 
-上の 30 本とは別に、改稿のときに技術的な記述や歴史の説明を資料と照らした文章を記録する。本文には参照リンクを置かないため、あとで確かめ直せるようにここに残す。`tm-ux-metrics` と `tm-ux-design-output` は本文が発信者の見方を伝えるが、上の 30 本のような段落の区別はまだしていない。
+上の 32 本とは別に、改稿のときに技術的な記述や歴史の説明を資料と照らした文章を記録する。本文には参照リンクを置かないため、あとで確かめ直せるようにここに残す。
 
 | ID | タイトル | 照らした記述 | 資料 |
 | --- | --- | --- | --- |
@@ -430,7 +456,5 @@
 | `tm-fe-reactive` | リアクティブでなくてもいい | Remix 3 で通常の変数に状態を持ち、`handle.update()` で更新を要求するモデル | Remix「Interactivity」 https://docs.remix.run/interactivity/ |
 | `tm-fe-inside` | 技術の中身を見る | Vize でコンパイラ・Lint・型チェッカーが解析基盤を共有する設計 | Vize「Static Analysis」 https://vizejs.dev/guide/static-analysis/ |
 | `tm-ai-mlops` | MLOps | データ依存やフィードバックループを含む機械学習システムの技術的負債 | 原著論文（NeurIPS 2015）の概要 https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html |
-| `tm-ux-metrics` | 指標は体験ではない | 行動と主観の両方の指標への言及（MeasuringU）、指標や A/B テストが判断を置き換えることへの批判（Karri Saarinen） | MeasuringU（2025-04-08） https://measuringu.com/how-to-select-a-ux-metric/ 、Karri Saarinen（2025-05-27） https://karrisaarinen.com/posts/why-is-quality-so-rare/ |
-| `tm-ux-design-output` | デザインは出力ではない | 形と文脈の適合（Linear）、デザインシステムを使った AI との協働（Brad Frost）。「Every feature should earn its place」は本人の LinkedIn 投稿と記事の転載で内容を確かめたが、記事原文の全体は照らしていない | Linear（2026-04-17） https://linear.app/now/output-isn-t-design 、Brad Frost（2025-12-16） https://bradfrost.com/blog/post/agentic-design-systems-in-2026/ 、Karri Saarinen の LinkedIn 投稿 https://www.linkedin.com/posts/karrisaarinen_every-feature-should-earn-its-place-activity-7449158114400174080-LWB- |
 
-`ai-safety` と `ai-making` は #200 の改稿を担当した ChatGPT が照らしたもので、PR #213 のレビューで URL を受け取った（2026-12-22）。`tm-fe-ui` から `tm-ux-design-output` までの 6 本は #202 の改稿を担当した ChatGPT が照らしたもので、#202 の引き継ぎコメントで URL を受け取った（2026-12-22）。この 6 本は、記述が資料と一致することを確かめた範囲の記録で、資料の全体を照らしたものではない。
+`ai-safety` と `ai-making` は #200 の改稿を担当した ChatGPT が照らしたもので、PR #213 のレビューで URL を受け取った（2026-12-22）。`tm-fe-ui`、`tm-fe-reactive`、`tm-fe-inside`、`tm-ai-mlops` の 4 本は #202 の改稿を担当した ChatGPT が照らしたもので、#202 の引き継ぎコメントで URL を受け取った（2026-12-22）。この 4 本は、記述が資料と一致することを確かめた範囲の記録で、資料の全体を照らしたものではない。
