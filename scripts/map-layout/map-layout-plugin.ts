@@ -6,21 +6,18 @@ import type * as PackedLayoutModule from "../../src/features/roadmap/packed-layo
 
 export const MAP_LAYOUT_MODULE = "src/features/roadmap/map-layout.ts";
 
-/** How a module of the app is loaded here: by the app's own import paths, and without the app's plugins. */
-export const APP_MODULE_CONFIG = {
-  configFile: false,
-  resolve: { tsconfigPaths: true },
-} as const;
+/** How a module of the app is loaded here, so the ones it imports by the app's own paths (`@/`) are found. */
+export const APP_MODULE_CONFIG = { resolve: { tsconfigPaths: true } };
 
 /** The source of a module that exports `packed` as `map-layout.ts` exports the layout it works out. */
-const mapLayoutSource = (packed: PackedLayoutModule.PackedLayout): string =>
-  [
-    'import { unpackLayout } from "./packed-layout.ts";',
-    'import { NODES } from "./roadmap.content.ts";',
-    // A string handed to `JSON.parse` is read faster than the same object
-    // written as an expression.
-    `export const MAP_LAYOUT = unpackLayout(JSON.parse(${JSON.stringify(JSON.stringify(packed))}), NODES);`,
-  ].join("\n");
+const mapLayoutSource = (packed: PackedLayoutModule.PackedLayout): string => {
+  // A string handed to `JSON.parse` is read faster than the same object
+  // written as an expression.
+  const json = JSON.stringify(JSON.stringify(packed));
+  return `import { unpackLayout } from "./packed-layout.ts";
+import { NODES } from "./roadmap.content.ts";
+export const MAP_LAYOUT = unpackLayout(JSON.parse(${json}), NODES);`;
+};
 
 // `vite.config.ts` reads this module, and Vite restarts the dev server when a
 // module its config imports changes, so the map is loaded by path instead.

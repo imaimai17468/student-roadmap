@@ -10,6 +10,8 @@ import {
 import { describe, expect, it } from "vite-plus/test";
 import type * as MapLayoutModule from "../../src/features/roadmap/map-layout.ts";
 import { MAP_LAYOUT } from "../../src/features/roadmap/map-layout.ts";
+import type * as RoadmapUiModule from "../../src/features/roadmap/roadmap-ui.content.ts";
+import { PAGE_COPY } from "../../src/features/roadmap/roadmap-ui.content.ts";
 import {
   APP_MODULE_CONFIG,
   loadMapLayout,
@@ -48,6 +50,15 @@ describe("the build's map layout", () => {
       MAP_LAYOUT,
       false,
     ]);
+  });
+
+  it("should find what a module imports by the app's own paths when it is loaded for a build", async () => {
+    const { module } = await runnerImport<typeof RoadmapUiModule>(
+      path.resolve("src/features/roadmap/roadmap-ui.content.ts"),
+      APP_MODULE_CONFIG
+    );
+
+    expect(module.PAGE_COPY).toStrictEqual(PAGE_COPY);
   });
 
   it("should leave a module as it is written when it is not the map's layout", async () => {
