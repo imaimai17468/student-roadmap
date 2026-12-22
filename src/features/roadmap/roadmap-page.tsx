@@ -102,6 +102,8 @@ import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
 import type { MapReach, ShownMap } from "./shown-map.ts";
 import { shownMapOf, WHOLE_REACH } from "./shown-map.ts";
+import { SIDE_TRIP_IDS } from "./side-trip.content.ts";
+import { drawSideTrip, sideTripStoriesOf } from "./side-trip.ts";
 import { StartGuideDialog } from "./start-guide-dialog.tsx";
 import { StartGuideHint } from "./start-guide-hint.tsx";
 import type { StartGuide } from "./start-guide.ts";
@@ -232,6 +234,12 @@ const RELATED_SOURCES = {
 /** The items offered to a reader of the item `id`. */
 const relatedOf = (id: string) =>
   relatedItemsOf(id, RELATED_LINKS, RELATED_SOURCES);
+
+const SIDE_TRIP_STORIES = sideTripStoriesOf(
+  SIDE_TRIP_IDS,
+  BOX_KEYS_BY_ID,
+  BREADCRUMB_PLACES
+);
 
 /** The names of the items that hold the item `id` back at `progress`. */
 const blockersOf = (id: string, progress: Progress): readonly string[] =>
@@ -667,6 +675,8 @@ export const RoadmapPage = () => {
   // The animation of a lesson completed from the guide, which plays once the
   // guide no longer covers the map.
   const coveredCelebration = useRef<Celebration>(NO_CELEBRATION);
+  // The lessons side trips have shown while this page is open.
+  const sideTripsShown = useRef<readonly string[]>([]);
   const startButtonRef = useRef<HTMLButtonElement | null>(null);
   const nextButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -836,6 +846,16 @@ export const RoadmapPage = () => {
   const openStartGuide = () => {
     setStartHint("hidden");
     setStartGuide({ kind: "choosing", motion: currentMotion() });
+  };
+
+  const showSideTrip = () => {
+    const { id, shown } = drawSideTrip(
+      SIDE_TRIP_STORIES,
+      sideTripsShown.current,
+      Math.random()
+    );
+    sideTripsShown.current = shown;
+    setStartGuide({ id, kind: "side-trip", motion: currentMotion() });
   };
 
   // Plays what a lesson completed from the guide left waiting on the map.
@@ -1419,6 +1439,7 @@ export const RoadmapPage = () => {
           onShowView={(view) => {
             setStartGuide({ ...view, motion: currentMotion() });
           }}
+          onSideTrip={showSideTrip}
           sources={{
             boxesById: BOX_KEYS_BY_ID,
             links: EDGES,

@@ -36,10 +36,11 @@ export interface ThemeRead {
   readonly label: string;
 }
 
-/** A view of the guide: the choices, what one leads to, the themes, or what one gathers. */
+/** A view of the guide: the choices, what one leads to, the lesson `id` of a side trip, the themes, or what one gathers. */
 export type StartGuideView =
   | { readonly kind: "choosing" }
   | { readonly choice: StartChoice; readonly kind: "chosen" }
+  | { readonly id: string; readonly kind: "side-trip" }
   | { readonly kind: "choosing-theme" }
   | { readonly kind: "theme"; readonly theme: ThemeRead };
 
