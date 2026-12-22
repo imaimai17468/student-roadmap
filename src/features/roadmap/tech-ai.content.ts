@@ -1285,7 +1285,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-human-bottleneck",
         lines: AI_LESSON_LINES["ai-human-bottleneck"],
         summary:
-          "人間が判断するために必要な情報を集める仕事と、判断そのものを分離し、人間が何に時間や注意力を使うのかを設計できることに価値があると、案内役と話しながら知る。",
+          "人間が判断する必要のないことまで人間の判断で支える状態を見直し、人間が価値を感じる仕事に自ら時間を使えるよう設計することを、案内役と話しながら知る。",
         timing: "コーディングエージェントに慣れたら",
         title: "人間をボトルネックにしない",
       },

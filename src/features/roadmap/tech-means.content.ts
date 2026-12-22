@@ -374,7 +374,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-fe-hypermedia",
         lines: TECH_LESSON_LINES["tm-fe-hypermedia"],
         summary:
-          "リンクやフォーム、HTMLの応答といったWeb本来の仕組みを活用し、サーバーとブラウザのどちらで画面や状態を扱えば、実現したい操作を少ない負担で成立させられるかという視点を、案内役と話しながら知る。",
+          "リンクやフォーム、HTMLの応答といったWeb本来の仕組みを活用し、複雑性を取り除くことと別の場所へ移すことを区別しながら、サーバーとブラウザに何を持たせるかを、案内役と話しながら知る。",
         timing: "JavaScript に慣れたら",
         title: "HTML・ハイパーメディア中心の開発",
         under: [
@@ -1002,7 +1002,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-fe-architecture",
         lines: TECH_LESSON_LINES["tm-fe-architecture"],
         summary:
-          "フロントエンドの責務をどのような単位で分割するのかという設計思想と、利用するフレームワークの設計思想がアーキテクチャに与える影響を、案内役と話しながら知る。",
+          "フロントエンドの責務をどの単位で分割し、フレームワークの仕組みや制約をどう活かすか、ユーザーの操作による状態・表示の変化と変更の影響を理解できる構造を作ることを、案内役と話しながら知る。",
         timing: "ある程度の大きさのものを作ったら",
         title: "フロントエンドアーキテクチャ",
         under: [
@@ -1253,7 +1253,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-ux-a11y",
         lines: TECH_LESSON_LINES["tm-ux-a11y"],
         summary:
-          "利用できるかどうかは人の特性だけでなく環境や設計との関係で決まることと、誰を利用者として想定し誰が意思決定に参加できているのかを問い直すことを、案内役と話しながら知る。",
+          "利用できるかどうかは人の特性だけでなく環境や設計との関係で決まり、異なる手段で同じ目的を達成できることと、誰が設計の意思決定に参加できているかを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "アクセシビリティとインクルーシブデザイン",
         under: [
@@ -1323,7 +1323,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-ux-research",
         lines: TECH_LESSON_LINES["tm-ux-research"],
         summary:
-          "作り手が理解できることと利用者が理解できることは異なり、要望をそのまま実装するのではなく、発言と行動の両方を観察して何を解決するべきかを捉えることを、案内役と話しながら知る。",
+          "利用者の要望と行動から何を解決するかを考え、少人数の観察で得られた仮説の確からしさと判断を誤ったときの費用を踏まえて改善することを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "ユーザーリサーチ・評価",
         under: [
@@ -4293,7 +4293,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-in-sre",
         lines: TECH_LESSON_LINES["tm-in-sre"],
         summary:
-          "信頼性と費用のトレードオフと、障害を前提として検知・復旧・学習まで設計し、責任追及だけで終わらせないことを、案内役と話しながら知る。",
+          "信頼性と費用のトレードオフ、障害を前提とした検知・復旧・学習、作ったものを維持し、改善し、ときには安全に終わらせることの意味を、案内役と話しながら知る。",
         timing: "公開したものがあれば",
         title: "SRE",
         under: [
@@ -7113,7 +7113,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
     id: "tm-embedded",
     lines: TECH_LESSON_LINES["tm-embedded"],
     summary:
-      "ソフトウェアと電子回路や機械を組み合わせて、現実世界に働きかける分野のことを、案内役と話しながら知る。",
+      "ソフトウェアと電子回路や機械を組み合わせて現実世界に働きかけることと、設計と実物の差を理解し、物理的な制約のもとで検証することの意味を、案内役と話しながら知る。",
     timing: "いつでも",
     title: "組み込み・ハードウェア",
     under: [
@@ -9067,7 +9067,7 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-de-quality",
         lines: TECH_LESSON_LINES["tm-de-quality"],
         summary:
-          "データから正しい結果を得るにはデータが何を意味するのかを理解する必要があり、ガバナンスは必要な人が適切なデータを使えるようにする取り決めであることを、案内役と話しながら知る。",
+          "データが何を意味するのかを理解し、必要な人が適切なデータを利用できるようにすることと、何を収集・利用しないかを決めることを、案内役と話しながら知る。",
         timing: "データパイプラインを作ったら",
         title: "データ品質・ガバナンス",
         under: [
