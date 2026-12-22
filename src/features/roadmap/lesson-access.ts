@@ -19,6 +19,21 @@ const ACCESS_OF_LOCK = {
 export const lessonAccessOf = (lock: Lock): LessonAccess =>
   ACCESS_OF_LOCK[lock.kind];
 
+/**
+ * How a lesson left while read as `left` is read on going back to it. A
+ * preview stays one, and a lesson that counted no longer does where `lock`
+ * has come to hold it back.
+ */
+export const lessonAccessOnReturn = (
+  lock: Lock,
+  left: LessonAccess
+): LessonAccess => {
+  if (left === "preview") {
+    return left;
+  }
+  return lessonAccessOf(lock);
+};
+
 /** What opening a lesson does: a preview has no status to save. */
 type LessonOpening =
   | { readonly access: "preview" }

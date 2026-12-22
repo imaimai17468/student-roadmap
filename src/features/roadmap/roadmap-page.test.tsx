@@ -1,12 +1,14 @@
-import { fireEvent, within } from "@testing-library/react";
+import { act, fireEvent, within } from "@testing-library/react";
 import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
 import { standInForDialog } from "@/shared/testing/stand-in-for-dialog";
 import { TooltipProvider } from "@/shared/ui/tooltip";
+import { MAP_OVERSCAN } from "./map.tuning.ts";
 import { PROGRESS_STORAGE_KEY } from "./progress-store.ts";
 import { encodeProgress } from "./progress.ts";
 import { RoadmapPage } from "./roadmap-page.tsx";
 import { TOUR_SEEN_STORAGE_KEY } from "./tour-seen-store.ts";
+import { pixelsPerUnit } from "./viewport.ts";
 
 /** A screen large enough for the map to draw every box, where jsdom measures none. */
 const LARGE_SCREEN = new DOMRect(0, 0, 60_000, 44_000);
@@ -526,5 +528,417 @@ describe("the hint to the guide", () => {
     page.press("スキップ");
 
     expect(page.queryByText(HINT)).toBeNull();
+  });
+});
+
+const numbersIn = (text: string | null | undefined): readonly number[] =>
+  (text?.match(/-?[\d.]+(?:e-?\d+)?/gu) ?? []).map(Number);
+
+/**
+ * The view the map shows on `LARGE_SCREEN`: the one its lowest layer is drawn
+ * at, moved and scaled by the box that holds the drawing.
+ */
+const shownViewOf = (container: HTMLElement) => {
+  const plane = container.querySelector<HTMLElement>("[data-map-plane]");
+  const layer = plane?.querySelector("svg");
+  const [left = 0, top = 0, width = 1, height = 1] = numbersIn(
+    layer?.getAttribute("viewBox")
+  );
+  const [x = 0, y = 0, scale = 1] = numbersIn(
+    layer?.querySelector("g")?.getAttribute("transform")
+  );
+  const boxOf = (part: string) =>
+    numbersIn(plane?.style.getPropertyValue(`--map-box-${part}`))[0] ?? 0;
+  const pixels = pixelsPerUnit(
+    {
+      height: height / MAP_OVERSCAN,
+      width: width / MAP_OVERSCAN,
+      x: left,
+      y: top,
+    },
+    LARGE_SCREEN
+  );
+  const boxScale = boxOf("scale");
+  const along = (drawn: number, moved: number, centre: number) =>
+    Math.round(moved / pixels + boxScale * drawn + (1 - boxScale) * centre);
+  return [
+    (scale * boxScale).toFixed(4),
+    along(x, boxOf("x"), left + width / 2),
+    along(y, boxOf("y"), top + height / 2),
+  ].join(" ");
+};
+
+/** Holds each animation frame until `run` plays them all, and every one they ask for, to the end. */
+const holdFrames = () => {
+  const frames: FrameRequestCallback[] = [];
+  vi.spyOn(window, "requestAnimationFrame").mockImplementation((frame) =>
+    frames.push(frame)
+  );
+  vi.spyOn(window, "cancelAnimationFrame").mockImplementation((id) => {
+    frames[id - 1] = () => {};
+  });
+  const clock = { played: 0 };
+  const playRest = (): void => {
+    const frame = frames[clock.played];
+    if (frame !== undefined) {
+      clock.played += 1;
+      frame(clock.played * 100);
+      playRest();
+    }
+  };
+  return {
+    run: () => {
+      act(playRest);
+    },
+  };
+};
+
+/** Gives the page view transitions that wait for `run` before they change it, in the order they were asked for. */
+const holdTransitions = () => {
+  const held: (() => void)[] = [];
+  const runRest = (): void => {
+    const update = held.shift();
+    if (update !== undefined) {
+      update();
+      runRest();
+    }
+  };
+  Object.defineProperty(document, "startViewTransition", {
+    configurable: true,
+    value: (update: () => void) => {
+      held.push(update);
+      return {
+        finished: {
+          finally: (settle: () => void) => {
+            settle();
+          },
+        },
+      };
+    },
+  });
+  onTestFinished(() => {
+    Reflect.deleteProperty(document, "startViewTransition");
+  });
+  return {
+    run: () => {
+      act(runRest);
+    },
+  };
+};
+
+/** `openPage`, with what tells where the reader is on it and what takes them along related items. */
+const openTrailPage = (progress: Saved = {}) => {
+  const page = openPage(progress);
+  const related = (id: string) =>
+    page.container.querySelector<HTMLElement>(`[data-related-id="${id}"]`);
+  const place = () => ({
+    focused: page.container.querySelector<HTMLElement>(
+      "[data-related-id]:focus"
+    )?.dataset.relatedId,
+    lesson: page.container.querySelector("[data-lesson-place]")?.textContent,
+    selected: page.container.querySelector<SVGElement>(
+      '[data-box-key][data-selected="true"]'
+    )?.dataset.boxKey,
+    view: shownViewOf(page.container),
+  });
+  return {
+    ...page,
+    back: () =>
+      page
+        .queryAllByRole("button", { name: /に戻る$/u })
+        .map((button) => button.textContent),
+    follow: (id: string) => {
+      fireEvent.click(related(id) ?? page.container);
+    },
+    place,
+    related,
+  };
+};
+
+describe("an item with related items", () => {
+  it("should list each related item by its title when its details are open", () => {
+    const page = openTrailPage();
+    page.openBox("tm-fe-sharing");
+
+    const list = within(page.getByRole("region", { name: "関連する話" }));
+
+    expect(
+      ["共通化の前提は変わる", "ソフトウェア設計"].map((name) =>
+        list.getAllByRole("button").indexOf(list.getByRole("button", { name }))
+      )
+    ).toStrictEqual([0, 1]);
+  });
+
+  it("should describe a related item by where it stands and why it is related when it is reached", () => {
+    const page = openTrailPage();
+    page.openBox("tm-fe-sharing");
+
+    expect(page.related("tc-design")).toHaveAccessibleDescription(
+      "技術を学ぶ › 共通技術 重複削減の話から、責務や変更の境界をどう設計するかにつながります。"
+    );
+  });
+
+  it("should show no related items when the item has none", () => {
+    const page = openTrailPage();
+    page.openBox("start");
+
+    expect(page.queryByRole("region", { name: "関連する話" })).toBeNull();
+  });
+
+  it("should go back through each item to where the reader was, one at a time, when they followed two in a row", () => {
+    const page = openTrailPage();
+    page.openBox("tm-be-unknown-outcome");
+    fireEvent.keyDown(window, { key: "+" });
+    const first = page.place();
+    page.follow("tm-in-fail-small");
+    const second = page.place();
+    page.follow("tm-em-safe-updates");
+    const third = page.place();
+    page.press("「小さく失敗する」に戻る");
+    const backOnSecond = page.place();
+    page.press("「失敗したとは限らない」に戻る");
+
+    expect({
+      back: page.back(),
+      backOnFirst: page.place(),
+      backOnSecond,
+      movedMap: new Set([first, second, third].map(({ view }) => view)).size,
+      saved: page.savedProgress(),
+    }).toStrictEqual({
+      back: [],
+      backOnFirst: { ...first, focused: "tm-in-fail-small" },
+      backOnSecond: { ...second, focused: "tm-em-safe-updates" },
+      movedMap: 3,
+      saved: "{}",
+    });
+  });
+
+  it("should open the branches above the related item alone when they were closed", () => {
+    const page = openTrailPage();
+    const toggleBranchOf = (key: string) => {
+      page.openBox(key);
+      const [toggle = page.container] = page.getAllByRole("button", {
+        name: /の下の\d*項目$/u,
+      });
+      fireEvent.click(toggle);
+    };
+    toggleBranchOf("lf-livelihood");
+    toggleBranchOf("cr-working");
+    page.openBox("te-works");
+    const isDrawn = (key: string) =>
+      page.container.querySelector(`[data-box-key="${key}"]`) !== null;
+    const before = ["lf-unequal-start", "cr-being-evaluated"].map(isDrawn);
+    page.follow("lf-unequal-start");
+    const after = ["lf-unequal-start", "cr-being-evaluated"].map(isDrawn);
+    const { selected } = page.place();
+    toggleBranchOf("cr-working");
+
+    expect([before, after, selected]).toStrictEqual([
+      [false, false],
+      [true, false],
+      "lf-unequal-start",
+    ]);
+  });
+
+  it("should go back to where the map was heading when the reader followed an item before the map had stopped", () => {
+    const frames = holdFrames();
+    const page = openTrailPage();
+    fireEvent.pointerDown(window);
+    page.openBox("tm-be-unknown-outcome");
+    frames.run();
+    const { view: arrived } = page.place();
+    page.openBox("start");
+    frames.run();
+    page.openBox("tm-be-unknown-outcome");
+    page.follow("tm-in-fail-small");
+    frames.run();
+    page.press("「失敗したとは限らない」に戻る");
+    frames.run();
+
+    expect(page.place().view).toBe(arrived);
+  });
+
+  it.each<readonly [string, (page: ReturnType<typeof openTrailPage>) => void]>([
+    [
+      "picks another item on the map",
+      (page) => {
+        page.openBox("start");
+      },
+    ],
+    [
+      "picks another item in the search",
+      (page) => {
+        fireEvent.keyDown(window, { key: "/" });
+        const field = page.getByRole("combobox", { name: "ノードを探す" });
+        fireEvent.change(field, { target: { value: "はじめに" } });
+        fireEvent.keyDown(field, { key: "Enter" });
+      },
+    ],
+  ])("should offer no way back when the reader %s", (_case, pick) => {
+    standInForDialog();
+    const page = openTrailPage();
+    page.openBox("tm-be-unknown-outcome");
+    page.follow("tm-in-fail-small");
+    const before = page.back();
+    pick(page);
+
+    expect([before, page.back(), page.place().selected]).toStrictEqual([
+      ["「失敗したとは限らない」に戻る"],
+      [],
+      "start",
+    ]);
+  });
+});
+
+describe("the end of a lesson with related items", () => {
+  it("should offer them on the last line alone, and bring the reader back to that line when they follow one", () => {
+    const page = openTrailPage();
+    page.openBox("te-works");
+    const before = page.place();
+    page.press("先に読む");
+    const onFirstLine = page.related("lf-unequal-start");
+    page.readToEnd();
+    const { lesson } = page.place();
+    page.follow("lf-unequal-start");
+    const followed = page.place();
+    page.press("「他者の成果に触れる」に戻る");
+    const back = page.place();
+    page.press("閉じる");
+
+    expect({
+      back,
+      followed: [followed.lesson, followed.selected],
+      onFirstLine,
+      saved: page.savedProgress(),
+    }).toStrictEqual({
+      back: { ...before, focused: "lf-unequal-start", lesson },
+      followed: [undefined, "lf-unequal-start"],
+      onFirstLine: null,
+      saved: "{}",
+    });
+  });
+
+  it("should bring the reader back to the whole text when they followed one from it", () => {
+    const page = openTrailPage();
+    page.openBox("te-works");
+    page.press("先に読む");
+    fireEvent.click(
+      page.getAllByRole("button", { name: "全文" })[0] ?? page.container
+    );
+    page.follow("lf-unequal-start");
+    page.press("「他者の成果に触れる」に戻る");
+
+    expect([
+      page.queryByRole("region", { name: "話の全文" }) === null,
+      page.place().focused,
+    ]).toStrictEqual([false, "lf-unequal-start"]);
+  });
+
+  it("should keep the lesson one that counts, without completing it, when the reader comes back to it", () => {
+    const before = { "tech-explore": "done" } satisfies Saved;
+    const page = openTrailPage(before);
+    page.openBox("te-works");
+    page.press("はじめる");
+    page.readToEnd();
+    page.follow("lf-unequal-start");
+    page.press("「他者の成果に触れる」に戻る");
+    const back = page.savedProgress();
+    page.press("完了");
+
+    expect([back, page.savedProgress()]).toStrictEqual([
+      textOf({ ...before, "te-works": "doing" }),
+      textOf({ ...before, "te-works": "done" }),
+    ]);
+  });
+
+  it("should stay closed with the map in place when the reader closes the details before the page goes back to the lesson", () => {
+    const page = openTrailPage();
+    page.openBox("te-works");
+    page.press("先に読む");
+    page.readToEnd();
+    page.follow("lf-unequal-start");
+    const { view } = page.place();
+    const transitions = holdTransitions();
+    fireEvent.pointerDown(window);
+    page.press("「他者の成果に触れる」に戻る");
+    fireEvent.keyDown(window, { key: "Escape" });
+    transitions.run();
+    const after = page.place();
+    page.openBox("te-works");
+    page.press("先に読む");
+    transitions.run();
+    page.press("閉じる");
+    transitions.run();
+
+    expect([after.lesson, after.selected, after.view]).toStrictEqual([
+      undefined,
+      undefined,
+      view,
+    ]);
+  });
+
+  it("should bring the reader back to the card they read the lesson from when they followed an item from it", () => {
+    const page = openGuide("AIをどう使えばいいか知りたい");
+    page.pressOn("AIを用いた学習", "先に読む");
+    page.readToEnd();
+    fireEvent.click(
+      page.container.querySelector('[data-related-id="te-start-being-bad"]') ??
+        page.container
+    );
+    const isGuideAway = page.queryByRole("dialog") === null;
+    page.press("「AIを用いた学習」に戻る");
+    page.press("閉じる");
+    const onCard = focused();
+    page.press("地図を自由に見る");
+
+    expect([
+      isGuideAway,
+      onCard,
+      page.queryByRole("heading", { level: 2 }),
+      page.savedProgress(),
+    ]).toStrictEqual([
+      true,
+      ["先に読む", "start-card-ai-learning"],
+      null,
+      "{}",
+    ]);
+  });
+
+  it("should show on the map that the lesson is done when it is completed before the page moves to the item followed from it", () => {
+    const page = openGuide("AIをどう使えばいいか知りたい", {
+      "tech-ai": "done",
+    });
+    page.pressOn("AIを用いた学習", "読む");
+    page.readToEnd();
+    const frames = holdFrames();
+    const transitions = holdTransitions();
+    fireEvent.pointerDown(window);
+    fireEvent.click(
+      page.container.querySelector('[data-related-id="te-start-being-bad"]') ??
+        page.container
+    );
+    page.press("完了");
+    const part = () => page.box("ai-learning").dataset.celebration;
+    const waiting = part();
+    transitions.run();
+    frames.run();
+
+    expect([waiting, part()]).toStrictEqual(["awaitBurst", "burst"]);
+  });
+
+  it("should move focus to 「前へ」 when it is pressed with focus on a related item", () => {
+    const page = openTrailPage();
+    page.openBox("te-works");
+    page.press("先に読む");
+    page.readToEnd();
+    const item = page.related("lf-unequal-start");
+    item?.focus();
+    fireEvent.keyDown(window, { key: "ArrowLeft" });
+    const focusedText = document.activeElement?.textContent;
+    const onLineBefore = page.related("lf-unequal-start");
+    page.press("次へ");
+    page.press("閉じる");
+
+    expect([focusedText, onLineBefore]).toStrictEqual(["前へ", null]);
   });
 });

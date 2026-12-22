@@ -55,7 +55,9 @@ const renderOnThirdLine = () => {
   onTestFinished(() => {
     Reflect.deleteProperty(Element.prototype, "scrollTo");
   });
-  const view = render(<LessonWholeText here={3} lines={["一", "二", "三"]} />);
+  const view = render(
+    <LessonWholeText here={3} lines={["一", "二", "三"]} related={null} />
+  );
   const here = view.container.querySelector('[data-lesson-here="true"]');
   const moveHereTo = (top: number) => {
     Object.defineProperty(here, "offsetTop", {

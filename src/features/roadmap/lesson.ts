@@ -508,7 +508,7 @@ export const numberLines = (lines: LessonLines): readonly NumberedLine[] =>
 
 /**
  * A lesson of `lines` as the reader comes back to its card from reading it
- * whole, on its `count`th line, keeping `textEffect` for the lines after it.
+ * whole or from a related item, on its `count`th line, keeping `textEffect` for the lines after it.
  * The reader has read that line, so it stands whole and still.
  */
 export const resumeScreen = (
@@ -523,6 +523,40 @@ export const resumeScreen = (
   step: "next",
   textEffect,
 });
+
+/**
+ * How the reader comes to a lesson: opening it, or back from a related item
+ * they followed from it, to the way they were reading it.
+ */
+export type LessonArrival =
+  | { readonly kind: "opened" }
+  | { readonly kind: "returned"; readonly mode: ReadingMode };
+
+/** The way a lesson is read as the reader comes to it. */
+export const modeOnArrival = (arrival: LessonArrival): ReadingMode => {
+  if (arrival.kind === "returned") {
+    return arrival.mode;
+  }
+  return "slide";
+};
+
+/**
+ * A lesson as the reader comes to it on line `place`: opened as `openScreen`
+ * says, or, for a reader coming back, with the line whole, since they have
+ * read it.
+ */
+export const screenOnArrival = (
+  arrival: LessonArrival,
+  lines: LessonLines,
+  motion: Motion,
+  place: number,
+  textEffect: TextEffect
+): LessonScreen => {
+  if (arrival.kind === "returned") {
+    return resumeScreen(lines, place, textEffect);
+  }
+  return openScreen(lines, motion, place, textEffect);
+};
 
 /**
  * The first line, counted from 1, whose bottom lies below `scrollTop`, where

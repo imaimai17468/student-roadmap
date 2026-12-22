@@ -1,5 +1,11 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import type { AnimationEvent, KeyboardEvent, MouseEvent, Ref } from "react";
+import type {
+  AnimationEvent,
+  KeyboardEvent,
+  MouseEvent,
+  ReactNode,
+  Ref,
+} from "react";
 import { cn } from "@/shared/lib/utils";
 import { readDiagramBeforeOnScreen } from "./diagram-step.ts";
 import type { NextPress } from "./lesson-access.ts";
@@ -15,6 +21,7 @@ import {
   canPressPrevious,
   classifyLineClick,
   classifyLineOnScreen,
+  hasUnsaid,
   locateLineClick,
   placeOnScreen,
 } from "./lesson.ts";
@@ -25,14 +32,14 @@ const LESSON_STEP_BUTTON =
   "inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-base whitespace-nowrap font-medium text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:opacity-50 sm:h-10 [&_svg]:size-5";
 
 /**
- * Where focus sits on a control inside the line on screen, such as
- * 「考えを見る」 or a copy button, it moves to `button`, the step button
+ * Where focus sits on a control inside the line on screen or under it, such
+ * as 「考えを見る」, a copy button or a related item, it moves to `button`, the step button
  * pressed, before the line is replaced, so it is not lost with the line.
  */
 const holdFocusOnStep = (button: HTMLButtonElement) => {
   const line = button
     .closest("[data-lesson-card]")
-    ?.querySelector("#lesson-line");
+    ?.querySelector("[data-lesson-line-scroller]");
   if (line?.contains(document.activeElement) === true) {
     button.focus();
   }
@@ -90,6 +97,8 @@ interface LessonSlideProps {
   readonly onStep: (step: LineStep) => void;
   /** 「前へ」, which ← presses. */
   readonly previousButtonRef: Ref<HTMLButtonElement>;
+  /** What stands under the last line, there as soon as the line is. */
+  readonly related: ReactNode;
   readonly screen: LessonScreen;
 }
 
@@ -106,6 +115,7 @@ export const LessonSlide = ({
   onSettle,
   onStep,
   previousButtonRef,
+  related,
   screen,
 }: LessonSlideProps) => {
   const isNextActive = nextPress.kind === "step";
@@ -162,6 +172,16 @@ export const LessonSlide = ({
             />
           </div>
         </div>
+        {!hasUnsaid(screen.position) && (
+          <div
+            className="w-full px-0.5 pt-6"
+            data-lesson-line-motion={screen.motion}
+            data-lesson-line-stage={screen.stage}
+            data-lesson-line-step={screen.step}
+          >
+            {related}
+          </div>
+        )}
       </div>
       {/*
        * 「文字の演出」 and 「前へ」 sit above the click area of 「次へ」, so a

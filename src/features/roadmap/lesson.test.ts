@@ -28,7 +28,9 @@ import {
   placeOnScreen,
   positionAfter,
   pressStep,
+  modeOnArrival,
   resumeScreen,
+  screenOnArrival,
   sayNext,
   sayPrevious,
   settleLine,
@@ -691,6 +693,35 @@ describe(resumeScreen, () => {
       step: "next",
       textEffect: "none",
     } satisfies LessonScreen);
+  });
+});
+
+describe(modeOnArrival, () => {
+  it("should read the lesson a line at a time when it is opened, and as it was read when the reader comes back", () => {
+    expect([
+      modeOnArrival({ kind: "opened" }),
+      modeOnArrival({ kind: "returned", mode: "whole" }),
+    ]).toStrictEqual(["slide", "whole"]);
+  });
+});
+
+describe(screenOnArrival, () => {
+  it("should type in the line when the lesson is opened, and stand it whole when the reader comes back", () => {
+    const lines = ["a", "b", "c"] as const;
+
+    expect([
+      screenOnArrival({ kind: "opened" }, lines, "move", 2, "typing"),
+      screenOnArrival(
+        { kind: "returned", mode: "slide" },
+        lines,
+        "move",
+        2,
+        "typing"
+      ),
+    ]).toStrictEqual([
+      openScreen(lines, "move", 2, "typing"),
+      resumeScreen(lines, 2, "typing"),
+    ]);
   });
 });
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type { LessonAccess, LessonEnding } from "./lesson-access.ts";
 import {
   lessonAccessOf,
+  lessonAccessOnReturn,
   lessonOpeningOf,
   nextPressOf,
 } from "./lesson-access.ts";
@@ -26,6 +27,20 @@ describe(lessonAccessOf, () => {
     "should read the lesson as a %s one when its lock is %j",
     (access, lock) => {
       expect(lessonAccessOf(lock)).toBe(access);
+    }
+  );
+});
+
+describe(lessonAccessOnReturn, () => {
+  it.each<readonly [LessonAccess, LessonAccess, Lock]>([
+    ["preview", "preview", OPEN],
+    ["preview", "preview", LOCKED],
+    ["recorded", "recorded", OPEN],
+    ["preview", "recorded", LOCKED],
+  ])(
+    "should read the lesson as a %s one when it was left as a %s one and its lock is now %j",
+    (access, left, lock) => {
+      expect(lessonAccessOnReturn(lock, left)).toBe(access);
     }
   );
 });

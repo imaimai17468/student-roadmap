@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { LessonLines } from "./graph.ts";
 import { LessonWholeTextLine } from "./lesson-whole-text-line.tsx";
 import { classifyLine, numberLines } from "./lesson.ts";
@@ -58,13 +59,19 @@ interface LessonWholeTextProps {
   /** Which line, counted from 1, the reader was on, marked and scrolled to as the text opens. */
   readonly here: number;
   readonly lines: LessonLines;
+  /** What stands under the last line. */
+  readonly related: ReactNode;
 }
 
 /**
  * Every line of a lesson at once, read by scrolling, opening with the line
  * the reader was on on the card marked at the top.
  */
-export const LessonWholeText = ({ here, lines }: LessonWholeTextProps) => (
+export const LessonWholeText = ({
+  here,
+  lines,
+  related,
+}: LessonWholeTextProps) => (
   <section
     aria-label={LESSON_COPY.wholeText}
     className="relative min-h-0 flex-1 overflow-y-auto"
@@ -82,5 +89,6 @@ export const LessonWholeText = ({ here, lines }: LessonWholeTextProps) => (
         </div>
       ))}
     </div>
+    <div className="pt-8 pb-2 pl-3.75">{related}</div>
   </section>
 );

@@ -26,6 +26,8 @@ const renderDetail = (shown: RoadmapNode) =>
       onClose={() => {}}
       onShowPlace={() => {}}
       otherPlaces={[]}
+      related={null}
+      returnControl={null}
       trackLabel="技術を学ぶ"
     />
   );
