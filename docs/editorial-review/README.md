@@ -13,6 +13,7 @@
 | [plan.md](plan.md) | #198 の編集計画。重複クラスターごとの役割分担、意図した再登場と不要な反復の区別、#199〜#202 の対象 ID と優先度 |
 | [status.md](status.md) | 全 360 本の対応状況の一覧（ID、タイトル、台帳、判断、文章の役割、構成と読書体験、担当する段階） |
 | [sources.md](sources.md) | 外部の発信に基づく 32 本の出典の確認状況。本人の発言、著者の解釈、独自の考察、学生向けの具体例の区別 |
+| [cross-review.md](cross-review.md) | #202 の完了後の横断レビュー。改稿による主張の変質、論点の重複、出典の残件について、修正が必要なもの・著者の判断が必要なもの・記録のみのもの |
 | [ledger/01-start-and-tech-paths.md](ledger/01-start-and-tech-paths.md) | スタート、技術トラックの入口、目的駆動・探索駆動・共通技術（33 本） |
 | [ledger/02-ai-practice.md](ledger/02-ai-practice.md) | AIの扱い方：全体、学習、モデル・利用環境、ものづくり、開発プロセス（32 本） |
 | [ledger/03-ai-harness-and-verification.md](ledger/03-ai-harness-and-verification.md) | AIの扱い方：ハーネス、タスク・コンテキスト設計、エージェント、並列化、検証、評価（19 本） |
