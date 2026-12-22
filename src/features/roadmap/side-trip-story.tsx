@@ -2,7 +2,7 @@ import { Button } from "@/shared/ui/button";
 import type { GuideCardProps } from "./guide-card.ts";
 import { SIDE_TRIP_TITLE_ID } from "./guide-card.ts";
 import { SIDE_TRIP_COPY } from "./side-trip.content.ts";
-import { START_ACTION_LABELS } from "./start-guide.content.ts";
+import { START_GUIDE_COPY } from "./start-guide.content.ts";
 
 interface SideTripStoryProps extends GuideCardProps {
   readonly onAnother: () => void;
@@ -65,7 +65,7 @@ export const SideTripStory = ({
             onRead(entry.id);
           }}
         >
-          {START_ACTION_LABELS[entry.action]}
+          {START_GUIDE_COPY.read}
         </Button>
         <Button onClick={onAnother} variant="secondary">
           {SIDE_TRIP_COPY.another}

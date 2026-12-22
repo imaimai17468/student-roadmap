@@ -2,8 +2,9 @@ import { Match } from "effect";
 import type { ReactNode } from "react";
 import type { StartGuideView } from "./start-guide.ts";
 
-/** What a view puts on screen under its title, and the button back from it where it has one. */
+/** What a view puts on screen under its title, and, where it has them, the button back from it and the one it leads on with. */
 interface DrawnView {
+  readonly action?: ReactNode;
   readonly back?: ReactNode;
   readonly content: ReactNode;
   readonly title: string;

@@ -1,10 +1,7 @@
 import { Button } from "@/shared/ui/button";
 import type { GuideCardProps } from "./guide-card.ts";
 import { cardTitleIdOf } from "./guide-card.ts";
-import {
-  START_ACTION_LABELS,
-  START_GUIDE_COPY,
-} from "./start-guide.content.ts";
+import { START_GUIDE_COPY } from "./start-guide.content.ts";
 
 interface StartCardProps extends GuideCardProps {
   /** Whether the lesson opened last was this card's, which it grows into and returns to. */
@@ -32,10 +29,8 @@ const LESSON_PARTS = {
 };
 
 /**
- * An item the reader can start from: what it is, where it belongs, and the
- * buttons that read it, show it on the map and save it to read later. A ToDo
- * has nothing to read or to save for later, and its details are on the map, so
- * it has one button, which shows it there.
+ * A lesson the reader can start from: what it is, where it belongs, and the
+ * buttons that read it, show it on the map and save it to read later.
  */
 export const StartCard = ({
   entry,
@@ -46,15 +41,6 @@ export const StartCard = ({
 }: StartCardProps) => {
   const parts = LESSON_PARTS[`${leadsLesson}`];
   const titleId = cardTitleIdOf(entry.id);
-  const showOnMap = () => {
-    onShowOnMap(entry.key);
-  };
-  const act = {
-    detail: showOnMap,
-    read: () => {
-      onRead(entry.id);
-    },
-  }[entry.action];
   return (
     <li
       aria-labelledby={titleId}
@@ -73,9 +59,7 @@ export const StartCard = ({
           <span className="text-xs text-muted-foreground">
             {entry.kindLabel}
           </span>
-          {entry.action !== "detail" && (
-            <div className="-my-2 -mr-2 self-center">{readLaterControl}</div>
-          )}
+          <div className="-my-2 -mr-2 self-center">{readLaterControl}</div>
         </div>
       </div>
       <p
@@ -94,22 +78,24 @@ export const StartCard = ({
         <Button
           aria-describedby={titleId}
           data-start-action={entry.id}
-          onClick={act}
+          onClick={() => {
+            onRead(entry.id);
+          }}
           size="sm"
           variant="secondary"
         >
-          {START_ACTION_LABELS[entry.action]}
+          {START_GUIDE_COPY.read}
         </Button>
-        {entry.action !== "detail" && (
-          <Button
-            aria-describedby={titleId}
-            onClick={showOnMap}
-            size="sm"
-            variant="quiet"
-          >
-            {START_GUIDE_COPY.showOnMap}
-          </Button>
-        )}
+        <Button
+          aria-describedby={titleId}
+          onClick={() => {
+            onShowOnMap(entry.key);
+          }}
+          size="sm"
+          variant="quiet"
+        >
+          {START_GUIDE_COPY.showOnMap}
+        </Button>
       </div>
     </li>
   );

@@ -29,8 +29,17 @@ import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
 import type { LessonStage, LineStep } from "./lesson.ts";
 import { lessonMotionFor, statusOnLessonStart } from "./lesson.ts";
+import { litBoxOf } from "./lit-box.ts";
 import { MapBreadcrumb } from "./map-breadcrumb.tsx";
 import { MapControls } from "./map-controls.tsx";
+import { MapHighlightBar } from "./map-highlight-bar.tsx";
+import { MapHighlightVeil } from "./map-highlight-veil.tsx";
+import type { MapHighlight } from "./map-highlight.ts";
+import {
+  highlightedIdsOf,
+  highlightFrameOf,
+  NO_HIGHLIGHT,
+} from "./map-highlight.ts";
 import { MapTour } from "./map-tour.tsx";
 import { MERGED_ITEMS } from "./merged-items.content.ts";
 import type { InputKind, Motion } from "./motion.ts";
@@ -73,10 +82,11 @@ import { SIDE_TRIP_IDS } from "./side-trip.content.ts";
 import { drawSideTrip, sideTripStoriesOf } from "./side-trip.ts";
 import { StartGuideDialog } from "./start-guide-dialog.tsx";
 import { StartGuideHint } from "./start-guide-hint.tsx";
-import type { StartGuide } from "./start-guide.ts";
+import type { Goal, StartGuide, StartGuideView } from "./start-guide.ts";
 import {
   CLOSED_GUIDE,
   guideHolding,
+  itemIdsOf,
   returnedGuide,
   shownGuideOf,
 } from "./start-guide.ts";
@@ -93,7 +103,6 @@ import {
   shownTourOf,
   startedTour,
   surfaceOf,
-  tourBoxOf,
   tourFrame,
   tourTargetsOf,
 } from "./tour.ts";
@@ -124,7 +133,7 @@ const VIEW_CENTER = {
 };
 const ZOOM_STEP = 1.4;
 const DIM_REACH = 4 * Math.max(LAYOUT.bounds.width, LAYOUT.bounds.height);
-const TOUR_DIMMED = {
+const DIMMED_AREA = {
   height: LAYOUT.bounds.height + DIM_REACH * 2,
   width: LAYOUT.bounds.width + DIM_REACH * 2,
   x: LAYOUT.bounds.x - DIM_REACH,
@@ -224,6 +233,27 @@ const moveOnMap = (
   moveView(update, clientToViewBox(anchor, LAYOUT.bounds, rect));
 };
 
+/**
+ * Moves the view of the map framed by `element` so every box of the items
+ * `ids` fits into the part of the screen `frameOn` picks.
+ */
+const showItemsOnMap = (
+  element: HTMLElement | null,
+  moveView: (update: ViewUpdate, anchor: Point) => void,
+  ids: readonly string[],
+  frameOn: (rect: Rect) => { readonly anchor: Point; readonly room: Size }
+) => {
+  moveOnMap(element, moveView, (rect) => {
+    const { anchor, room } = frameOn(rect);
+    const box = litBoxOf(LAYOUT.nodes, ids);
+    return {
+      anchor,
+      update: (current) =>
+        frameView(current, box, anchor, room, LAYOUT.bounds, rect),
+    };
+  });
+};
+
 /** Moves keyboard focus to the box keyed `key` where the map draws it. */
 const focusBox = (key: string) => {
   const element = document.querySelector(`[data-box-key="${CSS.escape(key)}"]`);
@@ -248,11 +278,15 @@ const focusItem = (offer: keyof typeof ITEM_CONTROLS, id: string) => {
     ?.focus();
 };
 
-/** The keys of every box of the items the tour lights up. */
-const tourBoxKeysOf = (targets: readonly string[]): readonly string[] =>
-  targets.flatMap((id) =>
+/** The keys of every box of the items `ids`. */
+const boxKeysOf = (ids: readonly string[]): readonly string[] =>
+  ids.flatMap((id) =>
     (BOX_KEYS_BY_ID.get(id) ?? []).map((placed) => placed.key)
   );
+
+/** The boxes keyed `keys`, leaving out a key the map does not hold. */
+const boxesOf = (keys: readonly string[]): readonly Point[] =>
+  LAYOUT.nodes.filter((placed) => keys.includes(placed.key));
 
 // The server cannot tell whether this device has seen the tour, so its page
 // leaves the tour out and the browser opens it after hydration.
@@ -433,15 +467,7 @@ const useMapTour = (
   const targets = tourTargetsOf(shown);
 
   const onStepShown = useEffectEvent((shownTargets: readonly string[]) => {
-    moveOnMap(mapRef.current, moveView, (rect) => {
-      const { anchor, room } = tourFrame(rect);
-      const box = tourBoxOf(LAYOUT.nodes, shownTargets);
-      return {
-        anchor,
-        update: (current) =>
-          frameView(current, box, anchor, room, LAYOUT.bounds, rect),
-      };
-    });
+    showItemsOnMap(mapRef.current, moveView, shownTargets, tourFrame);
   });
 
   // Frames the step when it is shown and again when the window resizes, which
@@ -590,7 +616,13 @@ export const RoadmapPage = () => {
   const [searchStage, setSearchStage] = useState<DialogStage>("closed");
   const [startGuide, setStartGuide] = useState<StartGuide>(CLOSED_GUIDE);
   const [startHint, setStartHint] = useState<"hidden" | "shown">("hidden");
+  // The items that stand out on the map until the reader puts that away.
+  const [highlight, setHighlight] = useState<MapHighlight>(NO_HIGHLIGHT);
+  const highlightBarRef = useRef<HTMLElement | null>(null);
   const startGuideButtonRef = useRef<HTMLButtonElement | null>(null);
+  const highlightListButtonRef = useRef<HTMLButtonElement | null>(null);
+  // The button the guide was opened with, which takes focus back when it closes.
+  const guideOpener = useRef<HTMLButtonElement | null>(null);
   // The animation of a lesson completed from the guide, which plays once the
   // guide no longer covers the map.
   const coveredCelebration = useRef<Celebration>(NO_CELEBRATION);
@@ -729,9 +761,17 @@ export const RoadmapPage = () => {
     setPanel((current) => ({ ...current, lessonStage: stage }));
   };
 
-  const openStartGuide = () => {
+  const showStartGuide = (
+    view: StartGuideView,
+    opener: HTMLButtonElement | null
+  ) => {
+    guideOpener.current = opener;
     setStartHint("hidden");
-    setStartGuide({ kind: "choosing", motion: currentMotion() });
+    setStartGuide({ ...view, motion: currentMotion() });
+  };
+
+  const openStartGuide = () => {
+    showStartGuide({ kind: "choosing" }, startGuideButtonRef.current);
   };
 
   const showSideTrip = () => {
@@ -763,12 +803,30 @@ export const RoadmapPage = () => {
 
   const closeStartGuide = () => {
     flushSync(putStartGuideAway);
-    startGuideButtonRef.current?.focus();
+    guideOpener.current?.focus();
   };
 
   const showStartOnMap = (key: string) => {
     putStartGuideAway();
     showFound(key);
+  };
+
+  // Puts the guide and the open item away and shows the whole of what leads
+  // to `goal` on the map, standing out from the rest.
+  const highlightGoal = (goal: Goal) => {
+    const motion = currentMotion();
+    flushSync(() => {
+      putStartGuideAway();
+      close();
+      setHighlight({ goal, kind: "goal", motion });
+    });
+    showItemsOnMap(mapRef.current, moveView, itemIdsOf(goal), highlightFrameOf);
+    highlightBarRef.current?.focus();
+  };
+
+  const clearHighlight = () => {
+    setHighlight(NO_HIGHLIGHT);
+    startGuideButtonRef.current?.focus();
   };
 
   // Commits `stage` at once, so the page shows it before anything that
@@ -906,12 +964,18 @@ export const RoadmapPage = () => {
 
   const tourTargets = tourTargetsOf(shownTour);
   // The boxes a change of zoom keeps drawn, and the boxes above them: the
-  // open item's, the one keyboard focus is or was last on, and the tour's.
+  // open item's, the one keyboard focus is or was last on, the tour's and the
+  // highlighted ones.
   // Joined into one string, so the drawing is worked out
   // again only when the boxes kept change.
   const keptPath = keptPathOf(
     grain,
-    [heldKey, selectedKeyOf(panel), ...tourBoxKeysOf(tourTargets)],
+    [
+      heldKey,
+      selectedKeyOf(panel),
+      ...boxKeysOf(tourTargets),
+      ...boxKeysOf(highlightedIdsOf(highlight)),
+    ],
     BOX_BY_KEY
   ).join("\n");
   const shownMap = useMemo(
@@ -1020,6 +1084,33 @@ export const RoadmapPage = () => {
     },
   });
 
+  // The tour dims the map itself, so what is highlighted waits under it.
+  const drawOverlay = (): ReactNode => {
+    if (shownTour.kind === "open") {
+      return (
+        <TourSpotlight
+          box={litBoxOf(LAYOUT.nodes, shownTour.step.targets)}
+          dimmed={DIMMED_AREA}
+          holeRef={tourHoleRef}
+        />
+      );
+    }
+    if (highlight.kind === "none") {
+      return null;
+    }
+    const highlightedKeys = boxKeysOf(highlightedIdsOf(highlight));
+    const selectedKeys = [selectedKeyOf(panel)].filter(
+      (key) => !highlightedKeys.includes(key)
+    );
+    return (
+      <MapHighlightVeil
+        area={DIMMED_AREA}
+        highlighted={boxesOf(highlightedKeys)}
+        undimmed={boxesOf(selectedKeys)}
+      />
+    );
+  };
+
   return (
     <div
       className="relative isolate h-dvh w-full overflow-hidden bg-map-surface"
@@ -1037,15 +1128,7 @@ export const RoadmapPage = () => {
           onViewChange={changeView}
           onFocusBox={holdFocusedBox}
           onViewSettle={followZoom}
-          overlay={
-            shownTour.kind === "open" && (
-              <TourSpotlight
-                box={tourBoxOf(LAYOUT.nodes, shownTour.step.targets)}
-                dimmed={TOUR_DIMMED}
-                holeRef={tourHoleRef}
-              />
-            )
-          }
+          overlay={drawOverlay()}
           progress={progress}
           selectedId={selectedId}
           selectedKey={selectedKeyOf(panel)}
@@ -1057,19 +1140,35 @@ export const RoadmapPage = () => {
         />
       </div>
 
-      {breadcrumb.kind === "shown" && (
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 flex p-3 sm:p-4 md:right-104"
-          inert={lessonStage === "open"}
-        >
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 flex flex-col items-start gap-2 p-3 sm:p-4 md:right-104"
+        data-map-top=""
+        inert={lessonStage === "open"}
+      >
+        {highlight.kind === "goal" && (
+          <MapHighlightBar
+            barRef={highlightBarRef}
+            label={highlight.goal.label}
+            listButtonRef={highlightListButtonRef}
+            motion={highlight.motion}
+            onClear={clearHighlight}
+            onShowList={() => {
+              showStartGuide(
+                { goal: highlight.goal, kind: "goal" },
+                highlightListButtonRef.current
+              );
+            }}
+          />
+        )}
+        {breadcrumb.kind === "shown" && (
           <MapBreadcrumb
             above={breadcrumb.above}
             current={breadcrumb.current}
             onShowBox={select}
             onShowWhole={showWhole}
           />
-        </div>
-      )}
+        )}
+      </div>
 
       <div
         className="pointer-events-none absolute bottom-0 left-0 flex flex-col items-start gap-2 p-3 sm:p-4"
@@ -1180,6 +1279,7 @@ export const RoadmapPage = () => {
           guide={shownGuide}
           lessonId={panel.lessonId}
           onClose={closeStartGuide}
+          onHighlight={highlightGoal}
           onRead={(id) => {
             startLesson(id, "start-guide");
           }}
@@ -1195,9 +1295,9 @@ export const RoadmapPage = () => {
           readLater={readLater}
           sources={{
             boxesById: BOX_KEYS_BY_ID,
-            links: EDGES,
             nodes: NODE_BY_ID,
             places: BREADCRUMB_PLACES,
+            progress,
           }}
         />
       )}

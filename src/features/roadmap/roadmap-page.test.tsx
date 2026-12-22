@@ -3,12 +3,14 @@ import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
 import { standInForDialog } from "@/shared/testing/stand-in-for-dialog";
 import { TooltipProvider } from "@/shared/ui/tooltip";
+import { GOAL_PARTS, START_CHOICES } from "./goals.content.ts";
 import { MAP_OVERSCAN, VIEW_SETTLE_MS } from "./map.tuning.ts";
 import { PROGRESS_STORAGE_KEY } from "./progress-store.ts";
 import { encodeProgress } from "./progress.ts";
 import { READ_LATER_STORAGE_KEY } from "./read-later-store.ts";
 import { encodeReadLater } from "./read-later.ts";
 import { RoadmapPage } from "./roadmap-page.tsx";
+import { NODES } from "./roadmap.content.ts";
 import { TOUR_SEEN_STORAGE_KEY } from "./tour-seen-store.ts";
 import { pixelsPerUnit } from "./viewport.ts";
 
@@ -25,6 +27,27 @@ const giveElementsScrollTo = () => {
     Reflect.deleteProperty(Element.prototype, "scrollTo");
   });
 };
+
+const TITLES = new Map(NODES.map((node) => [node.id, node.title]));
+
+/** The choices that are goals themselves, read from the data so a test holds whatever they are. */
+const GOALS = START_CHOICES.filter((choice) => choice.kind === "goal");
+
+const [GOAL_ALONE = ""] = GOALS.map(({ label }) => label);
+
+/** The first goal inside a group: the buttons that lead to it and back from it, and an item at its core. */
+const [GROUPED = { chooseAgain: "", group: "", item: "", label: "" }] =
+  START_CHOICES.filter((choice) => choice.kind === "group").flatMap(
+    ({ chooseAgain, goals, label: group }) =>
+      goals.map(({ itemIds, label }) => ({
+        chooseAgain,
+        group,
+        item: itemIds.core?.at(1) ?? "",
+        label,
+      }))
+  );
+
+const GROUPED_ITEM_TITLE = TITLES.get(GROUPED.item) ?? "";
 
 type Saved = Record<string, "doing" | "done">;
 
@@ -192,15 +215,34 @@ const openGuide = (choice: string, progress: Saved = {}) => {
   const page = openPage(progress);
   page.press("どこから始める？");
   page.press(choice);
+  return page;
+};
+
+/** The page on a device that saved the lessons `ids` to read later, with the guide open on them. */
+const openReadLater = (...ids: readonly string[]) => {
+  standInForDialog();
+  const page = openPage({}, [
+    ...TOUR_SEEN,
+    [READ_LATER_STORAGE_KEY, encodeReadLater(ids)],
+  ]);
+  const openList = () => {
+    page.press("どこから始める？");
+    page.press("あとで読む");
+  };
+  openList();
+  const card = (name: string) => within(page.getByRole("listitem", { name }));
   return {
     ...page,
+    card,
+    openList,
     pressOn: (title: string, name: string) =>
-      fireEvent.click(
-        within(page.getByRole("listitem", { name: title })).getByRole(
-          "button",
-          { name }
-        )
-      ),
+      fireEvent.click(card(title).getByRole("button", { name })),
+    titles: () =>
+      within(page.getByRole("dialog"))
+        .queryAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent),
+    toggle: (name: string) =>
+      fireEvent.click(card(name).getByRole("button", { name: "あとで読む" })),
   };
 };
 
@@ -211,39 +253,24 @@ const focused = () => [
 ];
 
 describe("the guide to where to start", () => {
-  it.each<readonly [string, readonly string[]]>([
-    [
-      "まだ何がしたいか分からない",
-      ["探索駆動", "勉強の始め方", "技術に触れてみる"],
-    ],
-    [
-      "何かを作ってみたい",
-      ["目的駆動", "個人開発・プロダクト開発", "プロトタイプを作る"],
-    ],
-    [
-      "AIをどう使えばいいか知りたい",
-      ["AIの扱い方", "AIとの向き合い方", "AIを用いた学習"],
-    ],
-    [
-      "学校生活や勉強が気になる",
-      ["学生生活・青春", "学業との向き合い方", "学業と技術活動の両立"],
-    ],
-    [
-      "就職や将来について考えたい",
-      ["社会との接続の仕方", "キャリア選択", "エンジニアにならなくてもいい"],
-    ],
-  ])("should show its items when 「%s」 is chosen", (choice, titles) => {
-    const page = openGuide(choice);
+  it("should offer the goals and the group of jobs, with a side trip and the lessons to read later below, when it is opened", () => {
+    standInForDialog();
+    const page = openPage({});
+    page.press("どこから始める？");
 
     expect(
       within(page.getByRole("dialog"))
-        .getAllByRole("heading", { level: 3 })
-        .map((heading) => heading.textContent)
-    ).toStrictEqual(titles);
+        .getAllByRole("listitem")
+        .map((item) => item.textContent)
+    ).toStrictEqual([
+      ...START_CHOICES.map(({ label }) => label),
+      "寄り道する",
+      "あとで読む",
+    ]);
   });
 
   it("should return to the card with the lesson in progress when it is read from there and left", () => {
-    const page = openGuide("まだ何がしたいか分からない");
+    const page = openReadLater("te-start");
     page.pressOn("勉強の始め方", "読む");
     const isGuideAway = page.queryByRole("dialog") === null;
     page.press("メニューに戻る");
@@ -256,7 +283,7 @@ describe("the guide to where to start", () => {
   });
 
   it("should save the lesson as done and return to its card when it is completed from there", () => {
-    const page = openGuide("まだ何がしたいか分からない");
+    const page = openReadLater("tech-explore");
     page.pressOn("探索駆動", "読む");
     page.press("完了");
 
@@ -273,9 +300,7 @@ describe("the guide to where to start", () => {
     "should show on the map that the lesson completed from it is done when it is closed %s",
     (_moment, prepare) => {
       prepare();
-      const page = openGuide("まだ何がしたいか分からない", {
-        "expertise-intro": "done",
-      });
+      const page = openReadLater("tech-explore");
       // Nothing waits for a frame, so the animation starts as the guide closes.
       vi.spyOn(window, "requestAnimationFrame").mockImplementation((step) => {
         step(0);
@@ -297,7 +322,7 @@ describe("the guide to where to start", () => {
     const page = openPage({});
     page.openBox("start");
     page.press("どこから始める？");
-    page.press("何かを作ってみたい");
+    page.press(GOAL_ALONE);
     page.press("閉じる");
 
     expect([
@@ -308,21 +333,15 @@ describe("the guide to where to start", () => {
     ]).toStrictEqual([null, "どこから始める？", "はじめに", "{}"]);
   });
 
-  it.each<readonly [string, string, string]>([
-    ["何かを作ってみたい", "プロトタイプを作る", "詳細を見る"],
-    ["気になる技術がある", "セキュリティ", "地図で場所を確認する"],
-  ])(
-    "should close and open the item on the map when 「%s」 is chosen and then 「%s」 is asked for with 「%s」",
-    (choice, title, name) => {
-      const page = openGuide(choice);
-      page.pressOn(title, name);
+  it("should close and open the lesson on the map when a card asks for it there", () => {
+    const page = openReadLater("tech-explore");
+    page.pressOn("探索駆動", "地図で場所を確認する");
 
-      expect([
-        page.queryByRole("dialog"),
-        document.activeElement?.textContent,
-      ]).toStrictEqual([null, title]);
-    }
-  );
+    expect([
+      page.queryByRole("dialog"),
+      document.activeElement?.textContent,
+    ]).toStrictEqual([null, "探索駆動"]);
+  });
 
   it("should open in place of the search when the search finds nothing", () => {
     standInForDialog();
@@ -338,94 +357,200 @@ describe("the guide to where to start", () => {
     );
 
     expect(page.getByRole("dialog")).toHaveAccessibleName(
-      "今、何に興味がありますか？"
+      "今、何がしたいですか？"
     );
   });
 
   it("should focus the choice left when another is to be chosen", () => {
-    const page = openGuide("何かを作ってみたい");
+    const page = openGuide(GOAL_ALONE);
     page.press("入口を選び直す");
 
-    expect(document.activeElement?.textContent).toBe("何かを作ってみたい");
+    expect(document.activeElement?.textContent).toBe(GOAL_ALONE);
+  });
+});
+
+/** The map as `page` highlights it: the goal the bar names, and how many boxes are outlined. */
+const highlightOn = ({ container }: { readonly container: HTMLElement }) => [
+  container.querySelector("[data-map-highlight-bar] span")?.textContent,
+  container.querySelectorAll('[data-map-part="highlight-ring"]').length,
+];
+
+const holesOn = ({ container }: { readonly container: HTMLElement }) =>
+  container
+    .querySelector('[data-map-part="highlight-veil"]')
+    ?.getAttribute("d")
+    ?.split("Z M ").length;
+
+/** The page with the items that lead to a goal inside a group listed in the guide. */
+const openGoal = (progress: Saved = {}) => {
+  const page = openGuide(GROUPED.group, progress);
+  page.press(GROUPED.label);
+  return page;
+};
+
+/** `openGoal` with those items highlighted on the map. */
+const openHighlight = () => {
+  const page = openGoal();
+  page.press("地図で見る");
+  return page;
+};
+
+describe("the goals to look for items by", () => {
+  it("should list what leads to each goal under a heading for each part it holds, when it is chosen", () => {
+    standInForDialog();
+    const page = openPage({});
+    page.press("どこから始める？");
+    const listed = GOALS.map(({ label }) => {
+      page.press(label);
+      const headings = within(page.getByRole("dialog"))
+        .getAllByRole("heading")
+        .map((heading) => heading.textContent);
+      page.press("入口を選び直す");
+      return headings;
+    });
+
+    expect(listed).toStrictEqual(
+      GOALS.map(({ itemIds, label: goal }) => [
+        goal,
+        ...GOAL_PARTS.filter(({ part }) => part in itemIds).map(
+          ({ label }) => label
+        ),
+      ])
+    );
   });
 
-  it.each<readonly [string, string, readonly string[]]>([
-    [
-      "何を測っているのか",
-      "数値や評価は判断を助けますが、測りたい価値そのものではありません。AI、仕事、日々の判断を同じ問いから眺めます。",
-      [
-        "ai-question-metrics",
-        "il-metric-validity",
-        "cr-being-evaluated",
-        "il-beyond-numbers",
-      ],
-    ],
-    [
-      "役に立つことだけが価値か",
-      "学びも遊びも人生の選択も、すべてを技術力や将来の成果で説明する必要はありません。",
-      [
-        "te-beyond",
-        "lf-aimless-value",
-        "lf-not-becoming-engineer",
-        "lf-do-nothing",
-      ],
-    ],
-  ])(
-    "should introduce 「%s」 and show its items when it is chosen among the themes",
-    (theme, introduction, ids) => {
-      const page = openGuide("テーマで読む");
-      page.press(theme);
-      const dialog = page.getByRole("dialog");
-
-      expect([
-        document.activeElement?.textContent,
-        within(dialog).queryByText(introduction) === null,
-        within(dialog)
-          .getAllByRole("heading", { level: 3 })
-          .map((heading) => heading.id),
-      ]).toStrictEqual([theme, false, ids.map((id) => `start-card-${id}`)]);
-    }
-  );
-
-  it("should say which lesson the button reads when a theme holds a lesson", () => {
-    const page = openGuide("テーマで読む");
-    page.press("役に立つことだけが価値か");
+  it("should tell where an item belongs, what it is and how far it has come when it is listed", () => {
+    const page = openGoal({ [GROUPED.item]: "doing" });
 
     expect(
-      within(
-        page.getByRole("listitem", { name: "エンジニアにならなくてもいい" })
-      ).getByRole("button", { name: "読む" })
-    ).toHaveAccessibleDescription("エンジニアにならなくてもいい");
+      page.getByRole("button", { name: GROUPED_ITEM_TITLE })
+    ).toHaveAccessibleDescription(/.+(?:文章|ToDo)・進行中$/u);
   });
 
-  it("should return to the card in the theme when a lesson read from it is left", () => {
-    const page = openGuide("テーマで読む");
-    page.press("役に立つことだけが価値か");
-    page.pressOn("エンジニアにならなくてもいい", "読む");
-    page.press("メニューに戻る");
+  it("should close and open the item on the map when it is picked from the list", () => {
+    const page = openGoal();
+    page.press(GROUPED_ITEM_TITLE);
 
     expect([
-      focused(),
-      page.getByRole("dialog").dataset.motion,
-      page.savedProgress(),
+      page.queryByRole("dialog"),
+      document.activeElement?.textContent,
+      highlightOn(page),
+    ]).toStrictEqual([null, GROUPED_ITEM_TITLE, [undefined, 0]]);
+  });
+
+  it("should focus what each view was left by when the reader goes back from a goal to the choices", () => {
+    const page = openGoal();
+    page.press(GROUPED.chooseAgain);
+    const goal = document.activeElement?.textContent;
+    page.press("入口を選び直す");
+
+    expect([goal, document.activeElement?.textContent]).toStrictEqual([
+      GROUPED.label,
+      GROUPED.group,
+    ]);
+  });
+});
+
+describe("the items highlighted on the map", () => {
+  it("should be outlined on the map with the open item put away and the bar focused when they are asked for", () => {
+    standInForDialog();
+    const page = openPage({});
+    page.openBox("start");
+    page.press("どこから始める？");
+    page.press(GROUPED.group);
+    page.press(GROUPED.label);
+    page.press("地図で見る");
+    const [label, count] = highlightOn(page);
+
+    expect([
+      page.queryByRole("dialog"),
+      label,
+      Number(count) >= 10,
+      page.box("start").dataset.selected,
+      document.activeElement?.getAttribute("aria-label"),
     ]).toStrictEqual([
-      ["読む", "start-card-lf-not-becoming-engineer"],
-      "instant",
-      textOf({ "lf-not-becoming-engineer": "doing" }),
+      null,
+      GROUPED.label,
+      true,
+      "false",
+      `地図でハイライトしている項目：${GROUPED.label}`,
     ]);
   });
 
-  it("should focus what each view was left by when the reader goes back from a theme to the choices", () => {
-    const page = openGuide("テーマで読む");
-    const heading = document.activeElement?.textContent;
-    page.press("失敗をどう扱うか");
-    page.press("テーマを選び直す");
-    const theme = document.activeElement?.textContent;
-    page.press("入口を選び直す");
+  it("should stay, with the open item undimmed but not outlined, when another item is opened", () => {
+    const page = openHighlight();
+    const before = { holes: holesOn(page), shown: highlightOn(page) };
+    page.openBox("start");
 
-    expect([heading, theme, document.activeElement?.textContent]).toStrictEqual(
-      ["テーマで読む", "失敗をどう扱うか", "テーマで読む"]
+    expect([
+      page.box("start").dataset.selected,
+      holesOn(page),
+      highlightOn(page),
+    ]).toStrictEqual(["true", Number(before.holes) + 1, before.shown]);
+  });
+
+  it("should leave as many boxes undimmed as before when one of them is opened", () => {
+    const page = openHighlight();
+    const before = holesOn(page);
+    page.openBox(GROUPED.item);
+
+    expect(holesOn(page)).toBe(before);
+  });
+
+  it("should stay drawn when the map is zoomed out until it leaves deep boxes out", () => {
+    vi.useFakeTimers();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    const page = openGoal();
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 1280, 800)
     );
+    page.press("地図で見る");
+    act(() => {
+      vi.advanceTimersByTime(VIEW_SETTLE_MS);
+    });
+    const isDrawn = () =>
+      page.box(GROUPED.item).dataset.boxKey === GROUPED.item;
+    const whileHighlighted = isDrawn();
+    page.press("ハイライトを解除");
+
+    expect([whileHighlighted, isDrawn()]).toStrictEqual([true, false]);
+  });
+
+  it("should go when the reader puts them away, with focus on the guide's button", () => {
+    const page = openHighlight();
+    page.press("ハイライトを解除");
+
+    expect([
+      highlightOn(page),
+      document.activeElement?.getAttribute("aria-label"),
+    ]).toStrictEqual([[undefined, 0], "どこから始める？"]);
+  });
+
+  it("should stay under their list, and take focus back, when the reader goes back to it and closes it", () => {
+    const page = openHighlight();
+    const before = highlightOn(page);
+    page.press("一覧に戻る");
+    const dialog = page.getByRole("dialog");
+    const name = within(dialog).getByRole("heading", { level: 2 }).textContent;
+    page.press("閉じる");
+
+    expect([
+      name,
+      highlightOn(page),
+      document.activeElement?.getAttribute("aria-label"),
+    ]).toStrictEqual([GROUPED.label, before, "一覧に戻る"]);
+  });
+
+  it("should give way to the tour and come back after it when the tour is replayed", () => {
+    const page = openHighlight();
+    const before = highlightOn(page);
+    page.press("使い方");
+    const [, during] = highlightOn(page);
+    page.press("スキップ");
+
+    expect([during, highlightOn(page)]).toStrictEqual([0, before]);
   });
 });
 
@@ -547,32 +672,6 @@ describe("a side trip", () => {
 
 const saveButton = { name: "あとで読む", pressed: false };
 const savedButton = { name: "あとで読む", pressed: true };
-
-/** The page on a device that saved the lessons `ids` to read later, with the guide open on them. */
-const openReadLater = (...ids: readonly string[]) => {
-  standInForDialog();
-  const page = openPage({}, [
-    ...TOUR_SEEN,
-    [READ_LATER_STORAGE_KEY, encodeReadLater(ids)],
-  ]);
-  const openList = () => {
-    page.press("どこから始める？");
-    page.press("あとで読む");
-  };
-  openList();
-  const card = (name: string) => within(page.getByRole("listitem", { name }));
-  return {
-    ...page,
-    card,
-    openList,
-    titles: () =>
-      within(page.getByRole("dialog"))
-        .queryAllByRole("heading", { level: 3 })
-        .map((heading) => heading.textContent),
-    toggle: (name: string) =>
-      fireEvent.click(card(name).getByRole("button", { name: "あとで読む" })),
-  };
-};
 
 describe("the lessons to read later", () => {
   it("should save the lesson a side trip shows alone when another is asked for after", () => {
@@ -705,27 +804,6 @@ describe("the lessons to read later", () => {
       ["読む", "start-card-start"],
       false,
       textOf({ start: "done" }),
-    ]);
-  });
-
-  it("should save a lesson from its card, and offer that on no ToDo's, when a choice leads to both", () => {
-    const page = openGuide("何かを作ってみたい");
-    page.pressOn("目的駆動", "あとで読む");
-    const cards = page
-      .getAllByRole("listitem")
-      .filter((item) => item.querySelector("[data-start-action]"));
-
-    expect(
-      cards.map((card) => [
-        within(card).getByRole("heading").textContent,
-        within(card)
-          .queryByRole("button", { name: "あとで読む" })
-          ?.getAttribute("aria-pressed"),
-      ])
-    ).toStrictEqual([
-      ["目的駆動", "true"],
-      ["個人開発・プロダクト開発", "false"],
-      ["プロトタイプを作る", undefined],
     ]);
   });
 });
@@ -1123,7 +1201,7 @@ describe("the end of a lesson with related items", () => {
   });
 
   it("should bring the reader back to the card they read the lesson from when they followed an item from it", () => {
-    const page = openGuide("AIをどう使えばいいか知りたい");
+    const page = openReadLater("ai-learning");
     page.pressOn("AIを用いた学習", "読む");
     page.readToEnd();
     fireEvent.click(
@@ -1150,7 +1228,7 @@ describe("the end of a lesson with related items", () => {
   });
 
   it("should show on the map that the lesson is done when it is completed before the page moves to the item followed from it", () => {
-    const page = openGuide("AIをどう使えばいいか知りたい");
+    const page = openReadLater("ai-learning");
     page.pressOn("AIを用いた学習", "読む");
     page.readToEnd();
     const frames = holdFrames();

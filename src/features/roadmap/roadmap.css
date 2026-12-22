@@ -118,6 +118,16 @@ html:has([data-map-canvas]) {
 }
 
 /*
+ * Where the open item's sheet also rises from the bottom, what stands at the
+ * top of the map goes side by side, clear of the open item above the sheet.
+ */
+@media (max-height: 28.25rem) and (max-width: 47.99rem) {
+  [data-map-top] {
+    flex-direction: row;
+  }
+}
+
+/*
  * The search stands near the top rather than in the middle, so the field
  * stays where it is while the results under it come and go, and the keyboard
  * of a phone held upright leaves most of them in view.
@@ -155,21 +165,39 @@ html:has([data-map-canvas]) {
   }
 }
 
+/*
+ * The titles of a goal's items take the room their notes leave. Where the
+ * items belong and what they are stand in columns of their own, under the
+ * title on a narrow screen and beside it on a wider one.
+ */
+[data-goal-items] {
+  grid-template-columns: 1fr auto;
+}
+
+@media (min-width: 40rem) {
+  [data-goal-items] {
+    grid-template-columns: 1fr auto auto;
+  }
+}
+
 [data-start-guide]::backdrop {
   background: var(--map-dim);
   touch-action: none;
 }
 
-[data-start-choice]:active {
+[data-start-choice]:active,
+[data-goal-item]:active {
   background-color: var(--accent);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  [data-start-choice]:hover {
+  [data-start-choice]:hover,
+  [data-goal-item]:hover {
     background-color: var(--accent);
   }
 }
 
+[data-map-highlight-bar][data-motion="instant"],
 [data-start-guide][data-motion="instant"],
 [data-start-guide][data-motion="instant"] [data-start-guide-view],
 [data-start-guide][data-motion="instant"] [data-side-trip-story] {
@@ -1765,15 +1793,31 @@ html:has([data-map-canvas]) {
   }
 }
 
-[data-map-part="tour-hole"] {
+[data-map-part="tour-hole"],
+[data-map-part="highlight-ring"] {
   fill: none;
   stroke: var(--strong);
   stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
 
+/*
+ * What the map highlights keeps its own colours, outlined, and a veil in the
+ * map's surface colour lies over the rest, so every box keeps its category's
+ * hue and its status under it, only fainter. A pointer passes through to the
+ * boxes below. The veil comes and goes at once, because fading it would paint
+ * every box under it again on each frame while the view moves.
+ */
+[data-map-part="highlight"] {
+  pointer-events: none;
+}
+
+[data-map-part="highlight-veil"] {
+  fill: color-mix(in oklab, var(--map-surface) 64%, transparent);
+}
+
 /* The map's own controls do nothing while the tour is open, so they step aside. */
-[data-map-tour-open="true"] [data-map-controls] {
+[data-map-tour-open="true"] :is([data-map-controls], [data-map-top]) {
   visibility: hidden;
 }
 
@@ -1790,13 +1834,14 @@ html:has([data-map-canvas]) {
   background: transparent;
 }
 
-/* What comes on screen over the map where it stands: a step of the tour, the guide, its hint and a side trip's lesson. */
+/* What comes on screen over the map where it stands: a step of the tour, the guide, its hint, a side trip's lesson and the bar naming what the map highlights. */
 :is(
   [data-map-tour-step],
   [data-start-guide],
   [data-start-guide-view],
   [data-start-guide-hint],
-  [data-side-trip-story]
+  [data-side-trip-story],
+  [data-map-highlight-bar]
 ) {
   transition: opacity 200ms var(--motion-ease-out);
 

@@ -173,6 +173,24 @@ export const TOUR_GEOMETRY = {
   screenMargin: 12,
 };
 
+/** The height, in CSS pixels, up to which the map's controls stand side by side, as the page's stylesheet sets them. */
+export const SHORT_SCREEN = 452;
+
+/**
+ * The map while it highlights items. `holePadding` is the room left undimmed
+ * around each box, in graph units, short of the next box, and `holeRadius`
+ * its corner radius. The items are fitted into what `margin` CSS pixels leave
+ * of the screen, below `top`, the bar naming what is highlighted, and right of
+ * `controls`, the map's controls standing in a column or side by side.
+ */
+export const HIGHLIGHT_GEOMETRY = {
+  controls: { column: 76, row: 184 },
+  holePadding: 8,
+  holeRadius: 20,
+  margin: 20,
+  top: 80,
+};
+
 /**
  * How far a comb must face off the horizontal, as a sine, to hang straight
  * up or down rather than across.

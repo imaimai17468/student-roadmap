@@ -78,3 +78,16 @@ export const resultsOf = (
     Option.toArray(searchResultOf(node, sources))
   );
 };
+
+/** The items `ids` as results, in their order, leaving out one the map does not hold. */
+export const itemResultsOf = (
+  ids: readonly string[],
+  nodes: ReadonlyMap<string, Pick<RoadmapNode, "id" | "mode" | "title">>,
+  sources: ResultSources
+): readonly SearchResult[] =>
+  ids.flatMap((id) =>
+    Option.fromNullishOr(nodes.get(id)).pipe(
+      Option.flatMap((node) => searchResultOf(node, sources)),
+      Option.toArray
+    )
+  );

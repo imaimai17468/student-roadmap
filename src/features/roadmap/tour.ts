@@ -1,8 +1,8 @@
 import { Array, Option } from "effect";
-import type { Bounds, PlacedNode, Point } from "./graph.ts";
+import type { Point } from "./graph.ts";
 import type { LessonStage } from "./lesson.ts";
 import { SURFACE_OF_STAGE } from "./lesson.ts";
-import { NODE_SIZE, TOUR_GEOMETRY } from "./map.tuning.ts";
+import { TOUR_GEOMETRY } from "./map.tuning.ts";
 import type { Surface } from "./shortcuts.ts";
 import type { Rect, Size } from "./viewport.ts";
 
@@ -96,36 +96,6 @@ export const nextTourChange = (
     onNone: () => FINISH,
     onSome: (step) => ({ kind: "show", tour: { index, kind: "open", step } }),
   });
-};
-
-const HUB: Point = { x: 0, y: 0 };
-
-/**
- * The box a step lights up, in graph units: the boxes of the items it names,
- * with room around them. Where none of them is on the map it is the box of
- * an item on the hub.
- */
-export const tourBoxOf = (
-  nodes: readonly PlacedNode[],
-  targets: readonly string[]
-): Bounds => {
-  const wanted = new Set(targets);
-  const lit: readonly Point[] = nodes.filter((placed) =>
-    wanted.has(placed.node.id)
-  );
-  const centers = Array.match(lit, {
-    onEmpty: () => [HUB],
-    onNonEmpty: (found) => found,
-  });
-  const xs = centers.map((point) => point.x);
-  const ys = centers.map((point) => point.y);
-  const halfWidth = NODE_SIZE.width / 2 + TOUR_GEOMETRY.holePadding;
-  const halfHeight = NODE_SIZE.height / 2 + TOUR_GEOMETRY.holePadding;
-  const left = Math.min(...xs) - halfWidth;
-  const top = Math.min(...ys) - halfHeight;
-  const right = Math.max(...xs) + halfWidth;
-  const bottom = Math.max(...ys) + halfHeight;
-  return { height: bottom - top, width: right - left, x: left, y: top };
 };
 
 /**
