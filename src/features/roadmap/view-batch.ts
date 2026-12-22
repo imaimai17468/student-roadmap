@@ -59,8 +59,8 @@ export const createViewBatch = (
       }
     },
     queue: (next) => {
-      const before = waiting.update;
-      waiting.update = (view) => next(before(view));
+      const earlier = waiting.update;
+      waiting.update = (view) => next(earlier(view));
       if (Option.isNone(waiting.frameId)) {
         waiting.frameId = Option.some(
           frames.request(() => {
