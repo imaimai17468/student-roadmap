@@ -5,6 +5,7 @@ import {
   decodeProgress,
   EMPTY_PROGRESS,
   encodeProgress,
+  isItemComplete,
   STATUSES_OF_KIND,
   statusOf,
   withStatus,
@@ -138,6 +139,27 @@ describe(statusOf, () => {
   ])("should read the status when the item %s", (_label, progress, status) => {
     expect(statusOf(progress, "a")).toBe(status);
   });
+});
+
+describe(isItemComplete, () => {
+  it.each([
+    ["a lesson done", { kind: "dialog", lines: ["一行"] }, "done", true],
+    ["a lesson started", { kind: "dialog", lines: ["一行"] }, "doing", false],
+    ["a progress item done", { kind: "progress" }, "done", true],
+    ["a progress item started", { kind: "progress" }, "doing", false],
+    ["a reflection item touched", { kind: "reflection" }, "touched", true],
+    ["a reflection item not touched", { kind: "reflection" }, "todo", false],
+  ] satisfies [string, NodeMode, Status, boolean][])(
+    "should tell whether the item is complete when it is %s",
+    (_, mode, status, complete) => {
+      expect(
+        isItemComplete(withStatus(EMPTY_PROGRESS, "x", status), {
+          id: "x",
+          mode,
+        })
+      ).toBe(complete);
+    }
+  );
 });
 
 describe(withStatus, () => {

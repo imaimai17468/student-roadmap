@@ -115,6 +115,7 @@ const holdPageStill = (event: TouchEvent) => {
  */
 export const RoadmapMap = ({
   boxNotes,
+  branchOpening,
   branchToggle,
   branchToggleMotion,
   celebration,
@@ -387,6 +388,7 @@ export const RoadmapMap = ({
                     >
                       <MapNodes
                         boxNotes={boxNotes}
+                        branchOpening={branchOpening}
                         categories={categories}
                         celebration={celebration}
                         locked={locked}

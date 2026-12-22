@@ -1,15 +1,14 @@
 import { Array, Option, Schema } from "effect";
 import type { PlacedNode } from "./graph.ts";
+import type { Progress } from "./progress.ts";
+import { isItemComplete } from "./progress.ts";
 
 /**
  * Which branches a box opens when the reader has not opened or closed it
- * themselves. `outline` opens only the boxes laid out from no other, which
- * shows each track's first item and the areas laid out from it, and
+ * themselves. `progress` opens the boxes whose item is complete, and
  * `expanded` opens every box.
  */
-const BranchBaseSchema = Schema.Literals(["outline", "expanded"]);
-
-export type BranchBase = typeof BranchBaseSchema.Type;
+export type BranchBase = "progress" | "expanded";
 
 /** Whether a box shows the boxes laid out from it. */
 type BranchState = "open" | "closed";
@@ -22,8 +21,8 @@ export interface BranchView {
 }
 
 /** The map as a first visit and 「表示をリセット」 show it. */
-export const OUTLINE_BRANCHES: BranchView = {
-  base: "outline",
+export const PROGRESS_BRANCHES: BranchView = {
+  base: "progress",
   overrides: new Map(),
 };
 
@@ -33,46 +32,82 @@ export const EXPANDED_BRANCHES: BranchView = {
 };
 
 /** The part of a box that decides whether it opens by default. */
-type BranchBox = Pick<PlacedNode, "key" | "parentKeys">;
+type BranchBox = Pick<PlacedNode, "key">;
+
+/** Whether the item of a box is complete, which opens it under `progress`. */
+export type BoxCompletion = (box: BranchBox) => boolean;
+
+/**
+ * Whether the item of the box keyed as `box` is complete in `progress`,
+ * where `boxes` holds that box. A key `boxes` does not hold is not complete.
+ */
+export const completionOf =
+  (
+    progress: Progress,
+    boxes: ReadonlyMap<
+      string,
+      { readonly node: Pick<PlacedNode["node"], "id" | "mode"> }
+    >
+  ): BoxCompletion =>
+  (box) =>
+    Option.exists(Option.fromNullishOr(boxes.get(box.key)), ({ node }) =>
+      isItemComplete(progress, node)
+    );
 
 const BASE_STATES = {
   expanded: () => "open",
-  outline: (box) =>
-    Array.match(box.parentKeys, {
-      onEmpty: () => "open",
-      onNonEmpty: () => "closed",
-    }),
-} satisfies Record<BranchBase, (box: BranchBox) => BranchState>;
+  progress: (box, isComplete) => {
+    if (isComplete(box)) {
+      return "open";
+    }
+    return "closed";
+  },
+} satisfies Record<
+  BranchBase,
+  (box: BranchBox, isComplete: BoxCompletion) => BranchState
+>;
 
 const FLIPPED = {
   closed: "open",
   open: "closed",
 } satisfies Record<BranchState, BranchState>;
 
-const branchStateOf = (branches: BranchView, box: BranchBox): BranchState =>
+/** What a function reads off `box` under `branches`, given which items are complete. */
+type BranchRead<A> = (
+  branches: BranchView,
+  box: BranchBox,
+  isComplete: BoxCompletion
+) => A;
+
+const branchStateOf: BranchRead<BranchState> = (branches, box, isComplete) =>
   Option.getOrElse(Option.fromNullishOr(branches.overrides.get(box.key)), () =>
-    BASE_STATES[branches.base](box)
+    BASE_STATES[branches.base](box, isComplete)
   );
 
-/** Whether `box` shows the boxes laid out from it under `branches`. */
-export const isBranchOpen = (branches: BranchView, box: BranchBox): boolean =>
-  branchStateOf(branches, box) === "open";
+/**
+ * Whether `box` shows the boxes laid out from it under `branches`, where
+ * `isComplete` tells which items are complete.
+ */
+export const isBranchOpen: BranchRead<boolean> = (branches, box, isComplete) =>
+  branchStateOf(branches, box, isComplete) === "open";
 
 /**
  * `branches` with `box` in `state`, or `branches` itself where it is in
- * `state` already. A box left as its base would leave it keeps no override,
- * so the saved overrides hold only what the reader changed.
+ * `state` already. A box its base leaves in `state` keeps no override, so a
+ * box opened or closed on the reader's behalf follows its item's progress
+ * again once the base agrees with it.
  */
 const withBranch = (
   branches: BranchView,
   box: BranchBox,
-  state: BranchState
+  state: BranchState,
+  isComplete: BoxCompletion
 ): BranchView => {
-  if (branchStateOf(branches, box) === state) {
+  if (branchStateOf(branches, box, isComplete) === state) {
     return branches;
   }
   const overrides = new Map(branches.overrides);
-  if (BASE_STATES[branches.base](box) === state) {
+  if (BASE_STATES[branches.base](box, isComplete) === state) {
     overrides.delete(box.key);
   } else {
     overrides.set(box.key, state);
@@ -80,23 +115,73 @@ const withBranch = (
   return { base: branches.base, overrides };
 };
 
-/** `branches` with `box` closed where it is open, and open where it is closed. */
-export const toggledBranch = (
-  branches: BranchView,
-  box: BranchBox
-): BranchView =>
-  withBranch(branches, box, FLIPPED[branchStateOf(branches, box)]);
+/**
+ * `branches` with `box` closed where it is open, and open where it is
+ * closed, kept as the reader's choice even where the base agrees with it, so
+ * a box the reader closed stays closed once its item is complete and a box
+ * they opened stays open once it is not.
+ */
+export const toggledBranch: BranchRead<BranchView> = (
+  branches,
+  box,
+  isComplete
+) => ({
+  base: branches.base,
+  overrides: new Map(branches.overrides).set(
+    box.key,
+    FLIPPED[branchStateOf(branches, box, isComplete)]
+  ),
+});
 
 /**
- * `branches` with each of `boxes` open, or `branches` itself where they are
- * open already.
+ * Sets each of the boxes it is given to `state` in the branches it is
+ * given, handing those branches back where every box is in `state` already.
  */
-export const openedBranches = (
+const settlingTo =
+  (state: BranchState) =>
+  (
+    branches: BranchView,
+    boxes: readonly BranchBox[],
+    isComplete: BoxCompletion
+  ): BranchView =>
+    Array.reduce(boxes, branches, (settled, box) =>
+      withBranch(settled, box, state, isComplete)
+    );
+
+/** `branches` with each of `boxes` open, or `branches` itself where they are open already. */
+export const openedBranches = settlingTo("open");
+
+/**
+ * `branches` with each of `boxes` closed, or `branches` itself where they
+ * are closed already. A box whose item is not complete is closed by its base
+ * and keeps no override, so it opens once its item is complete.
+ */
+export const closedBranches = settlingTo("closed");
+
+/**
+ * `branches` with each of `boxes` held open as a choice of the reader's,
+ * whatever its item's progress, or `branches` itself where each is held open
+ * already.
+ */
+export const heldOpenBranches = (
   branches: BranchView,
   boxes: readonly BranchBox[]
 ): BranchView =>
-  Array.reduce(boxes, branches, (opened, box) =>
-    withBranch(opened, box, "open")
+  Array.match(
+    boxes.filter((box) => branches.overrides.get(box.key) !== "open"),
+    {
+      onEmpty: () => branches,
+      onNonEmpty: (held) => ({
+        base: branches.base,
+        overrides: new Map([
+          ...branches.overrides,
+          ...held.map((box): readonly [string, BranchState] => [
+            box.key,
+            "open",
+          ]),
+        ]),
+      }),
+    }
   );
 
 /**
@@ -107,7 +192,8 @@ export const openedBranches = (
 export const revealedBranches = (
   branches: BranchView,
   keys: readonly string[],
-  boxes: ReadonlyMap<string, BranchBox>
+  boxes: ReadonlyMap<string, Pick<PlacedNode, "key" | "parentKeys">>,
+  isComplete: BoxCompletion
 ): BranchView => {
   const above = (key: string): readonly BranchBox[] =>
     Option.match(Option.fromNullishOr(boxes.get(key)), {
@@ -118,12 +204,29 @@ export const revealedBranches = (
           ...above(parentKey),
         ]),
     });
-  return openedBranches(branches, keys.flatMap(above));
+  return openedBranches(branches, keys.flatMap(above), isComplete);
 };
+
+/**
+ * The bases a save may hold. `outline`, which a save from before the
+ * branches followed progress holds, opened only the boxes laid out from no
+ * other.
+ */
+const StoredBaseSchema = Schema.Literals(["outline", "progress", "expanded"]);
+
+/**
+ * The base each saved base reads as. A save under `outline` reads as
+ * `progress`, keeping the boxes its reader opened and closed.
+ */
+const READ_BASE = {
+  expanded: "expanded",
+  outline: "progress",
+  progress: "progress",
+} satisfies Record<typeof StoredBaseSchema.Type, BranchBase>;
 
 const StoredBranchesSchema = Schema.fromJsonString(
   Schema.Struct({
-    base: BranchBaseSchema,
+    base: StoredBaseSchema,
     closed: Schema.Array(Schema.String),
     open: Schema.Array(Schema.String),
   })
@@ -135,14 +238,14 @@ const encodeStoredBranches = Schema.encodeOption(StoredBranchesSchema);
 
 /**
  * Reads branches saved by `encodeBranches`. Text that is not such a record
- * reads as `OUTLINE_BRANCHES`, and a key no box on the map holds any more
+ * reads as `PROGRESS_BRANCHES`, and a key no box on the map holds any more
  * stays in the record and opens or closes nothing.
  */
 export const decodeBranches = (text: string): BranchView =>
   Option.match(decodeStoredBranches(text), {
-    onNone: () => OUTLINE_BRANCHES,
+    onNone: () => PROGRESS_BRANCHES,
     onSome: ({ base, closed, open }) => ({
-      base,
+      base: READ_BASE[base],
       overrides: new Map([
         ...open.map((key): readonly [string, BranchState] => [key, "open"]),
         ...closed.map((key): readonly [string, BranchState] => [key, "closed"]),

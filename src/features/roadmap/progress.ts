@@ -116,6 +116,23 @@ export const encodeProgress = (progress: Progress): string =>
 export const statusOf = (progress: Progress, id: string): Status =>
   Option.getOrElse(Option.fromNullishOr(progress.get(id)), () => "todo");
 
+/**
+ * The status at which an item of each kind is complete: a lesson or a
+ * progress item once done, and a reflection item, which is never done, once
+ * touched.
+ */
+const COMPLETE_STATUS = {
+  dialog: "done",
+  progress: "done",
+  reflection: "touched",
+} satisfies Record<NodeMode["kind"], Started>;
+
+/** Whether `item` has reached the status that completes an item of its kind. */
+export const isItemComplete = (
+  progress: Progress,
+  item: { readonly id: string; readonly mode: NodeMode }
+): boolean => statusOf(progress, item.id) === COMPLETE_STATUS[item.mode.kind];
+
 /** Sets one item's status, dropping the entry when it goes back to `todo`. */
 export const withStatus = (
   progress: Progress,

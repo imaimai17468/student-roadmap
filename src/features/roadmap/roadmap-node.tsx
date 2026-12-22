@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { BranchOpenCause } from "./branch-opening.ts";
 import { Burst } from "./burst.tsx";
 import type { NodeCelebration } from "./celebration.ts";
 import type { CategoryId, PlacedNode, Point } from "./graph.ts";
@@ -142,6 +143,8 @@ const STATUS_MARKS = {
 } satisfies Record<StatusMark, (at: Point) => ReactNode>;
 
 interface RoadmapNodeProps {
+  /** What opened the box's branch in the last change to the map, or none. */
+  readonly branchOpenedBy: BranchOpenCause | "none";
   /** The category of the track the box sits in, which a box shared from another category takes too. */
   readonly category: CategoryId;
   /** The part the item plays in the completion animation now playing. */
@@ -165,6 +168,7 @@ interface RoadmapNodeProps {
 }
 
 export const RoadmapNode = ({
+  branchOpenedBy,
   category,
   celebration,
   isCurrent,
@@ -192,6 +196,7 @@ export const RoadmapNode = ({
       )}
       aria-current={isCurrent}
       data-box-key={placed.key}
+      data-branch-opened={branchOpenedBy}
       data-map-node=""
       data-category={category}
       data-celebration={celebration}

@@ -1,5 +1,5 @@
 import { Array, Option, Order, pipe } from "effect";
-import type { BranchBase, BranchView } from "./branches.ts";
+import type { BoxCompletion, BranchBase, BranchView } from "./branches.ts";
 import { toggledBranch } from "./branches.ts";
 import type { Bounds, PlacedNode, Point } from "./graph.ts";
 import { SEMANTIC_ZOOM } from "./map.tuning.ts";
@@ -38,12 +38,12 @@ const GRAIN_DEPTH = {
 
 /**
  * Whether the zoom limits how deep the branches open under each base: the
- * outline and what the reader opened from it are limited, and 「すべて展開」
- * shows every branch at every zoom.
+ * branches progress opens and what the reader opened from them are limited,
+ * and 「すべて展開」 shows every branch at every zoom.
  */
 const LIMITS_BASE = {
   expanded: false,
-  outline: true,
+  progress: true,
 } satisfies Record<BranchBase, boolean>;
 
 /**
@@ -181,13 +181,14 @@ export const keptPathOf = (
  */
 export const pressedBranches = (
   branches: BranchView,
-  box: Pick<PlacedNode, "key" | "parentKeys">,
-  mark: BranchMark
+  box: Pick<PlacedNode, "key">,
+  mark: BranchMark,
+  isComplete: BoxCompletion
 ): BranchView => {
   if (mark.kind === "simplified") {
     return branches;
   }
-  return toggledBranch(branches, box);
+  return toggledBranch(branches, box, isComplete);
 };
 
 /**

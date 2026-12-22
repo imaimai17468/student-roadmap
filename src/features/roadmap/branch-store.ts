@@ -2,7 +2,7 @@ import type { BranchView } from "./branches.ts";
 import {
   decodeBranches,
   encodeBranches,
-  OUTLINE_BRANCHES,
+  PROGRESS_BRANCHES,
 } from "./branches.ts";
 import type { SavedStorage, SavedStore } from "./saved-store.ts";
 import { createSavedStore } from "./saved-store.ts";
@@ -22,7 +22,7 @@ export const BRANCHES_STORAGE_KEY = "student-roadmap:map-branches:v1";
 export const createBranchStore = (
   storage: SavedStorage
 ): SavedStore<BranchView> =>
-  createSavedStore(storage, BRANCHES_STORAGE_KEY, OUTLINE_BRANCHES, {
+  createSavedStore(storage, BRANCHES_STORAGE_KEY, PROGRESS_BRANCHES, {
     decode: decodeBranches,
     encode: encodeBranches,
   });
