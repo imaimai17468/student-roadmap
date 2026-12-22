@@ -130,11 +130,12 @@ const startIdsOf = (
   if (kind === "item") {
     return [id];
   }
-  return links
-    .values()
-    .filter((link) => link.from === id)
-    .map((link) => link.to)
-    .toArray();
+  return links.flatMap((link) =>
+    Option.liftPredicate(link, ({ from }) => from === id).pipe(
+      Option.map(({ to }) => to),
+      Option.toArray
+    )
+  );
 };
 
 const cardOf = (id: string, sources: StartSources): Option.Option<StartEntry> =>
