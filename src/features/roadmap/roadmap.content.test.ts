@@ -1319,7 +1319,7 @@ describe("the roadmap content", () => {
     });
   });
 
-  it("should open ゲーム・グラフィックス over its language, engine, graphics, design, networking and asset lessons, XR and eight lessons on designing play, when the track is listed", () => {
+  it("should open ゲーム・グラフィックス over its language, engine, graphics, design, networking and asset lessons and eight lessons on designing play, when the track is listed", () => {
     expect({
       fields: below("tm-game").map(labelOf),
       sizes: below("tm-game").map((id) => below(id).length),
@@ -1332,7 +1332,6 @@ describe("the roadmap content", () => {
         "ゲームの設計と実行 dialog",
         "リアルタイム通信 dialog",
         "アセット制作 dialog",
-        "XR（VR・AR・MR） progress",
         "選ぶ意味を作る dialog",
         "勝率だけでは測れない dialog",
         "生成で世界を描く dialog",
@@ -1342,7 +1341,26 @@ describe("the roadmap content", () => {
         "何を難しくするのか？ dialog",
         "運営終了のその先 dialog",
       ],
-      sizes: [3, 8, 7, 5, 6, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      sizes: [3, 8, 7, 5, 6, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0],
+    });
+  });
+
+  it("should open XR as a field of its own under 手段駆動, keeping the id its saved progress is under, over six lessons that each lead to steps, when the track is listed", () => {
+    expect({
+      fields: below("tm-ga-xr").map(labelOf),
+      isField: below("tech-means").includes("tm-ga-xr"),
+      sizes: below("tm-ga-xr").map((id) => below(id).length),
+    }).toStrictEqual({
+      fields: [
+        "XRの開発環境 dialog",
+        "トラッキングと座標系 dialog",
+        "空間認識と重ね合わせ dialog",
+        "空間インタラクション dialog",
+        "知覚・快適性とリアルタイム描画 dialog",
+        "現実空間への責任 dialog",
+      ],
+      isField: true,
+      sizes: [4, 4, 3, 3, 4, 3],
     });
   });
 

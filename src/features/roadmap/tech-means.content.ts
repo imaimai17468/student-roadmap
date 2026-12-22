@@ -7027,23 +7027,6 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         ],
       },
       {
-        id: "tm-ga-xr",
-        links: [
-          {
-            label: "WebXR Device API（MDN）",
-            url: "https://developer.mozilla.org/ja/docs/Web/API/WebXR_Device_API",
-          },
-          {
-            label: "Unity「XR」マニュアル",
-            url: "https://docs.unity3d.com/ja/current/Manual/XR.html",
-          },
-        ],
-        summary:
-          "VR や AR の機器、またはスマートフォンで、仮想の物体を現実の空間に重ねる体験を作ってみる。頭や手の動きをどう読み取っているのかを調べる。",
-        timing: "ゲームエンジンに慣れたら",
-        title: "XR（VR・AR・MR）",
-      },
-      {
         id: "tm-ga-meaningful-choice",
         lines: TECH_LESSON_LINES["tm-ga-meaningful-choice"],
         summary:
@@ -7106,6 +7089,382 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           "オンラインのゲームの運営終了は、事業や組織の都合で起きることがあり、作品の価値がなくなったことを必ずしも意味せず、運営を終えた後に何が残り、作品を長く楽しめる可能性をどう作れるのかを、案内役と話しながら知る。",
         timing: "いつでも",
         title: "運営終了のその先",
+      },
+    ],
+  },
+  {
+    id: "tm-ga-xr",
+    lines: TECH_LESSON_LINES["tm-ga-xr"],
+    summary:
+      "デジタルな情報を画面の外に置くことで広がる体験の可能性を、案内役と話しながら知る。",
+    timing: "いつでも",
+    title: "XR（VR・AR・MR）",
+    under: [
+      {
+        id: "tm-xr-setup",
+        lines: TECH_LESSON_LINES["tm-xr-setup"],
+        summary:
+          "異なるXR機器の特徴を活かしながら体験を作るための開発環境の考え方を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "XRの開発環境",
+        under: [
+          {
+            id: "tm-xr-unity",
+            links: [
+              {
+                label: "XR Interaction Toolkit「General setup」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/general-setup.html",
+              },
+              {
+                label: "XR Interaction Simulator",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/xr-interaction-simulator-overview.html",
+              },
+            ],
+            summary:
+              "UnityのXR Interaction Toolkitを導入し、シミュレーターを使って仮想空間を見回してみる。専用機器がなくてもXRの入力や視点を扱う開発ができることを知る。",
+            timing: "Unity に触れたら",
+            title: "Unity XR",
+          },
+          {
+            id: "tm-xr-webxr",
+            links: [
+              {
+                label: "WebXR Samples",
+                url: "https://immersive-web.github.io/webxr-samples/",
+              },
+              {
+                label: "MDN「WebXR 機器 API」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/WebXR_Device_API",
+              },
+            ],
+            summary:
+              "WebXRのInline Sessionのサンプルを対応ブラウザで動かし、マウスやタッチ操作で視点を変えたり、表示する物体を変更したりしてみる。WebアプリケーションからXRの表示機能へアクセスする仕組みに触れる。",
+            timing: "Web開発に触れたら",
+            title: "WebXR",
+          },
+          {
+            id: "tm-xr-phone-ar",
+            links: [
+              {
+                label: "AR Foundation スタートガイド",
+                url: "https://developers.google.com/ar/develop/unity-arf/getting-started-ar-foundation",
+              },
+              {
+                label: "AR Foundation Samples",
+                url: "https://github.com/Unity-Technologies/arfoundation-samples",
+              },
+            ],
+            summary:
+              "AR Foundationのサンプルを対応するスマートフォンで動かし、カメラを通して現実空間に仮想物体を表示してみる。身近な機器でも現実空間を利用するアプリケーションを作れることを知る。ARに対応したスマートフォンが要る。",
+            timing: "Unity に触れたら",
+            title: "スマートフォンAR",
+          },
+          {
+            id: "tm-xr-visionos",
+            links: [
+              {
+                label: "Apple Developer「Creating your first visionOS app」",
+                url: "https://developer.apple.com/documentation/visionos/creating-your-first-visionos-app",
+              },
+            ],
+            summary:
+              "XcodeのvisionOS向けプロジェクトをシミュレーターで動かし、空間内に表示されるウィンドウを移動させてみる。ウィンドウを空間の中で扱うアプリケーションの開発に触れる。Apple Silicon 搭載の Mac が要る。",
+            timing: "興味を持ったら",
+            title: "visionOS",
+          },
+        ],
+      },
+      {
+        id: "tm-xr-tracking",
+        lines: TECH_LESSON_LINES["tm-xr-tracking"],
+        summary:
+          "身体や機器の位置と向きを扱うための座標系と、推定された情報の不確かさを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "トラッキングと座標系",
+        under: [
+          {
+            id: "tm-xr-pose",
+            links: [
+              {
+                label: "Unity「XR Origin」",
+                url: "https://docs.unity3d.com/ja/6000.0/Manual/xr-origin.html",
+              },
+              {
+                label:
+                  "MDN「Spaces and reference spaces: Spatial tracking in WebXR」",
+                url: "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Spatial_tracking",
+              },
+            ],
+            summary:
+              "仮想のカメラの位置と向きを数値で表示し、向きだけを反映する場合と、位置の変化も反映する場合の見え方を比べてみる。3DoFと6DoFの違いや、視点の位置を表す座標系について知る。",
+            timing: "3D空間を扱い始めたら",
+            title: "位置・姿勢トラッキング",
+          },
+          {
+            id: "tm-xr-input",
+            links: [
+              {
+                label: "XR Interaction Simulator",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/xr-interaction-simulator-overview.html",
+              },
+            ],
+            summary:
+              "シミュレーター上でコントローラーや手の位置に合わせて仮想物体を動かしてみる。身体や入力機器の位置・向きを取得し、仮想空間の中で利用する仕組みを知る。",
+            timing: "XR のサンプルを動かせたら",
+            title: "入力トラッキング",
+          },
+          {
+            id: "tm-xr-tracking-loss",
+            links: [
+              {
+                label:
+                  "MDN「Spaces and reference spaces: Spatial tracking in WebXR」",
+                url: "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Spatial_tracking",
+              },
+            ],
+            summary:
+              "トラッキング情報が一時的に取得できなくなった状態を模擬し、直前の位置を維持する場合と、追跡対象の表示を消す場合を比べてみる。位置や向きの情報を取得できないときの振る舞いについて考える。",
+            timing: "トラッキングを扱い始めたら",
+            title: "トラッキング喪失",
+          },
+          { also: "tm-ga-math" },
+        ],
+      },
+      {
+        id: "tm-xr-overlay",
+        lines: TECH_LESSON_LINES["tm-xr-overlay"],
+        summary:
+          "コンピュータが認識した現実空間と仮想物体の整合性を保つための考え方を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "空間認識と重ね合わせ",
+        under: [
+          {
+            id: "tm-xr-anchor",
+            links: [
+              {
+                label: "AR Foundation「XR Simulation」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/xr-simulation/simulation-getting-started.html",
+              },
+              {
+                label: "ARCore「Fundamental concepts」",
+                url: "https://developers.google.com/ar/develop/fundamentals",
+              },
+            ],
+            summary:
+              "AR FoundationのXR Simulationで床や机の平面を検出し、アンカーを利用して仮想物体を配置してみる。視点が移動しても物体を同じ場所に存在させるための仕組みを知る。",
+            timing: "AR のサンプルを動かせたら",
+            title: "平面検出・アンカー",
+          },
+          {
+            id: "tm-xr-occlusion",
+            links: [
+              {
+                label: "AR Foundation「Occlusion」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/features/occlusion.html",
+              },
+              {
+                label: "AR Foundation「XR Simulation overview」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/xr-simulation/simulation-overview.html",
+              },
+            ],
+            summary:
+              "模擬された現実空間に仮想物体を置き、手前にある物体が仮想物体を隠す場合と隠さない場合の見え方を比べてみる。現実と仮想の前後関係が、空間の一貫性に与える影響を知る。",
+            timing: "AR で物体を配置できたら",
+            title: "オクルージョン",
+          },
+          {
+            id: "tm-xr-light-estimation",
+            links: [
+              {
+                label:
+                  "ARCore「Lighting estimation developer guide for Unity (AR Foundation)」",
+                url: "https://developers.google.com/ar/develop/unity-arf/lighting-estimation/developer-guide",
+              },
+            ],
+            summary:
+              "現実空間から推定した明るさや光の色を仮想物体の照明に反映し、固定した照明の場合と比べてみる。機器がない場合は模擬した照明情報でも、周囲の光に合わせることによる見え方の変化を確かめられる。",
+            timing: "AR で物体を配置できたら",
+            title: "環境光推定",
+          },
+        ],
+      },
+      {
+        id: "tm-xr-interaction",
+        lines: TECH_LESSON_LINES["tm-xr-interaction"],
+        summary:
+          "身体の動きや空間的な位置関係を踏まえて操作を設計する考え方を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "空間インタラクション",
+        under: [
+          {
+            id: "tm-xr-selection",
+            links: [
+              {
+                label: "XR Interaction Toolkit「XR Direct Interactor」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/xr-direct-interactor.html",
+              },
+              {
+                label: "XR Interaction Toolkit「XR Ray Interactor」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/xr-ray-interactor.html",
+              },
+            ],
+            summary:
+              "近くの物体に直接触れて選択する方法と、離れた物体をレイキャストで指し示して選択する方法を作ってみる。対象との距離によって適した操作方法が変わることを知る。",
+            timing: "XR の入力を扱い始めたら",
+            title: "直接・遠隔選択",
+          },
+          {
+            id: "tm-xr-grab",
+            links: [
+              {
+                label: "XR Interaction Toolkit「XR Grab Interactable」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/xr-grab-interactable.html",
+              },
+            ],
+            summary:
+              "仮想物体をつかみ、手やコントローラーに追従させ、離した場所に置けるようにしてみる。物体をつかんでいる状態や、入力と物体の動きを結び付ける仕組みを知る。",
+            timing: "仮想物体を選択できたら",
+            title: "把持操作",
+          },
+          {
+            id: "tm-xr-spatial-ui",
+            links: [
+              {
+                label: "XR Interaction Toolkit「UI setup」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/ui-setup.html",
+              },
+              {
+                label:
+                  "Apple Human Interface Guidelines「Designing for visionOS」",
+                url: "https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos/",
+              },
+            ],
+            summary:
+              "同じボタンを空間に固定した場合と、視点に追従させた場合を作り、位置や向きを変えたときの見え方を比べてみる。UIの位置や距離が操作のしやすさに関わることを知る。",
+            timing: "3D空間に物体を配置できたら",
+            title: "空間UI",
+          },
+        ],
+      },
+      {
+        id: "tm-xr-comfort",
+        lines: TECH_LESSON_LINES["tm-xr-comfort"],
+        summary:
+          "身体の感覚と仮想空間の見え方のずれを抑えるための描画や体験設計の考え方を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "知覚・快適性とリアルタイム描画",
+        under: [
+          {
+            id: "tm-xr-stereo",
+            links: [
+              {
+                label: "three.js「StereoEffect」",
+                url: "https://threejs.org/docs/pages/StereoEffect.html",
+              },
+              {
+                label: "MDN「Window: requestAnimationFrame() メソッド」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/Window/requestAnimationFrame",
+              },
+            ],
+            summary:
+              "通常のディスプレイ上で、少し離れた二つの視点から同じ3D空間を描画し、映像の違いや単一視点での描画との処理時間の違いを調べてみる。立体的な見え方を作るための視点と、複数の視点を描画する際の負荷について知る。",
+            timing: "3Dカメラを扱えるようになったら",
+            title: "ステレオ描画",
+          },
+          {
+            id: "tm-xr-latency",
+            links: [
+              {
+                label: "MDN「Window: requestAnimationFrame() メソッド」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/Window/requestAnimationFrame",
+              },
+              {
+                label:
+                  "Apple Developer「Analyzing the performance of your visionOS app」",
+                url: "https://developer.apple.com/documentation/visionos/analyzing-the-performance-of-your-visionos-app",
+              },
+            ],
+            summary:
+              "通常のディスプレイ上で模擬した視点の動きを即座に反映する場合と、時間差をつけて反映する場合を並べて表示してみる。フレームの更新頻度が同じでも、入力と表示の間にずれが生まれ得ることを知る。",
+            timing: "視点の制御ができたら",
+            title: "視点追従・遅延",
+          },
+          {
+            id: "tm-xr-locomotion",
+            links: [
+              {
+                label: "XR Interaction Toolkit「Locomotion」",
+                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/locomotion.html",
+              },
+            ],
+            summary:
+              "仮想空間を連続的に移動する方法と、指定した場所へ瞬間的に移動する方法をシミュレーター上で作り比べてみる。利用者の身体を実際に移動させずに、仮想空間内を移動させる方法の違いを知る。",
+            timing: "XR の入力を扱い始めたら",
+            title: "ロコモーション",
+          },
+          { also: "tm-ga-frame-time" },
+        ],
+      },
+      {
+        id: "tm-xr-responsibility",
+        lines: TECH_LESSON_LINES["tm-xr-responsibility"],
+        summary:
+          "XRが扱う生活空間や身体の情報、利用者と周囲の人への配慮を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "現実空間への責任",
+        under: [
+          {
+            id: "tm-xr-boundary",
+            links: [
+              {
+                label: "MDN「XRBoundedReferenceSpace」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/XRBoundedReferenceSpace",
+              },
+              {
+                label: "MDN「XRSession: end()」",
+                url: "https://developer.mozilla.org/en-US/docs/Web/API/XRSession/end",
+              },
+            ],
+            summary:
+              "模擬した活動範囲の境界に近づいたときに警告を表示し、いつでも体験を中断できる小さなデモを作ってみる。現実の身体が存在する場所を意識した体験設計について考える。",
+            timing: "仮想空間を作れたら",
+            title: "活動境界・没入解除",
+          },
+          {
+            id: "tm-xr-spatial-data",
+            links: [
+              {
+                label: "Immersive Web「WebXR Privacy and Security Explainer」",
+                url: "https://immersive-web.github.io/webxr/privacy-security-explainer.html",
+              },
+              {
+                label: "Apple Developer「Setting up access to ARKit data」",
+                url: "https://developer.apple.com/documentation/visionos/setting-up-access-to-arkit-data",
+              },
+            ],
+            summary:
+              "自分が作った、あるいは作ってみたいXRアプリケーションについて、取得する空間や身体の情報、その保存先・送信先を図にしてみる。体験の実現に必要な情報と、取得や保存を省略できる情報を考える。",
+            timing: "いつでも",
+            title: "空間データの扱い",
+          },
+          {
+            id: "tm-xr-permission-fallback",
+            links: [
+              {
+                label: "Apple Developer「Setting up access to ARKit data」",
+                url: "https://developer.apple.com/documentation/visionos/setting-up-access-to-arkit-data",
+              },
+              {
+                label: "MDN「MediaDevices: getUserMedia() メソッド」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/MediaDevices/getUserMedia",
+              },
+            ],
+            summary:
+              "カメラや空間認識の利用を許可しなかった状態を模擬し、通常の3D表示や手動での物体配置など、センサー情報を利用しない操作に切り替えられるようにしてみる。利用者が情報の提供を選択できる体験設計について考える。",
+            timing: "センサー情報を扱い始めたら",
+            title: "権限拒否時の代替体験",
+          },
+        ],
       },
     ],
   },
