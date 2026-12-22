@@ -525,10 +525,12 @@ export const resumeScreen = (
 });
 
 /**
- * How the reader comes to a lesson: opening it, or back from a related item
- * they followed from it, to the way they were reading it.
+ * How the reader comes to a lesson: opening it, by a link to the line
+ * `place`, counted from 1, or back from a related item they followed from it,
+ * to the way they were reading it.
  */
 export type LessonArrival =
+  | { readonly kind: "linked"; readonly place: number }
   | { readonly kind: "opened" }
   | { readonly kind: "returned"; readonly mode: ReadingMode };
 
@@ -540,22 +542,35 @@ export const modeOnArrival = (arrival: LessonArrival): ReadingMode => {
   return "slide";
 };
 
+/** The line, counted from 1, a lesson opens on: the one a link names, or `kept`, where the reader left it. */
+export const placeOnArrival = (
+  arrival: LessonArrival,
+  kept: number
+): number => {
+  if (arrival.kind === "linked") {
+    return arrival.place;
+  }
+  return kept;
+};
+
 /**
  * A lesson as the reader comes to it on line `place`: opened as `openScreen`
- * says, or, for a reader coming back, with the line whole, since they have
- * read it.
+ * says, with the motion `motionNow` tells, or, for a reader coming back, with
+ * the line whole, since they have read it. A line a link names stands whole
+ * too, so the server draws the slide the reader asked for, and asks for no
+ * motion, which only a browser knows.
  */
 export const screenOnArrival = (
   arrival: LessonArrival,
   lines: LessonLines,
-  motion: Motion,
+  motionNow: () => Motion,
   place: number,
   textEffect: TextEffect
 ): LessonScreen => {
-  if (arrival.kind === "returned") {
-    return resumeScreen(lines, place, textEffect);
+  if (arrival.kind === "opened") {
+    return openScreen(lines, motionNow(), place, textEffect);
   }
-  return openScreen(lines, motion, place, textEffect);
+  return resumeScreen(lines, place, textEffect);
 };
 
 /**

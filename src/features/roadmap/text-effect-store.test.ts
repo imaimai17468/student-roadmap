@@ -4,6 +4,7 @@ import type { ProgressStorage } from "./progress-store.ts";
 import {
   createTextEffectStore,
   TEXT_EFFECT_STORAGE_KEY,
+  UNREAD_TEXT_EFFECT,
 } from "./text-effect-store.ts";
 
 const memoryStorage = (saved: readonly (readonly [string, string])[] = []) => {
@@ -82,5 +83,13 @@ describe(createTextEffectStore, () => {
     store.keep("none");
 
     expect(store.current()).toBe("none");
+  });
+});
+
+describe("the text effect the server draws with", () => {
+  it("should stay the default when a choice is made before the browser has taken over", () => {
+    UNREAD_TEXT_EFFECT.keep("none");
+
+    expect(UNREAD_TEXT_EFFECT.current()).toBe("typing");
   });
 });

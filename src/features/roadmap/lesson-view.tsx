@@ -1,7 +1,8 @@
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, Share2Icon } from "lucide-react";
 import type { CSSProperties, Ref } from "react";
 import { useRef, useState } from "react";
 import { Button } from "@/shared/ui/button";
+import { AddressBar } from "./address-bar.tsx";
 import { BAND_HALFTONE_PATH } from "./band-halftone.ts";
 import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
@@ -26,6 +27,8 @@ import type { Motion } from "./motion.ts";
 import type { RelatedItem } from "./related-items.ts";
 import { RelatedList } from "./related-list.tsx";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
+import { pageTitle, slidePath, slideTitle } from "./share-path.ts";
+import { SHARE_COPY } from "./share.content.ts";
 import type { TextEffectStore } from "./text-effect-store.ts";
 
 /**
@@ -49,6 +52,8 @@ interface LessonViewProps {
   readonly arrival: LessonArrival;
   /** The motion a change the reader starts now plays with. */
   readonly currentMotion: () => Motion;
+  /** The item the lesson belongs to, which its slides' addresses name. */
+  readonly id: string;
   readonly lines: LessonLines;
   /** 「次へ」: the control focus moves to when the lesson opens, and the one → presses. */
   readonly nextButtonRef: Ref<HTMLButtonElement>;
@@ -62,6 +67,8 @@ interface LessonViewProps {
    * counts once the reader goes back to the card or follows a related item.
    */
   readonly onPlaceChange: (place: number) => void;
+  /** Called with the line, counted from 1, the reader asks to share, and how many the lesson has. */
+  readonly onShare: (place: number, total: number) => void;
   /** Called with the related item the reader picked, and where in the lesson they were. */
   readonly onShowRelated: (item: RelatedItem, reached: LessonReached) => void;
   /** 「前へ」, which ← presses. */
@@ -88,11 +95,13 @@ interface LessonViewProps {
 export const LessonView = ({
   arrival,
   currentMotion,
+  id,
   lines,
   nextButtonRef,
   onComplete,
   onLeave,
   onPlaceChange,
+  onShare,
   onShowRelated,
   previousButtonRef,
   related,
@@ -104,14 +113,14 @@ export const LessonView = ({
     screenOnArrival(
       arrival,
       lines,
-      currentMotion(),
+      currentMotion,
       startPlace,
       textEffect.current()
     )
   );
   const [mode, setMode] = useState(() => modeOnArrival(arrival));
   const viewRef = useRef<HTMLElement>(null);
-  const here = placeOnScreen(screen.position).at;
+  const { at: here, total } = placeOnScreen(screen.position);
   const step = (lineStep: LineStep) => {
     const motion = currentMotion();
     onPlaceChange(placeHeadingTo(pressStep(screen, lineStep, motion)));
@@ -169,6 +178,10 @@ export const LessonView = ({
       data-dotted-surface=""
       ref={viewRef}
     >
+      <AddressBar
+        path={slidePath(id, here)}
+        title={pageTitle(slideTitle(title, here, total))}
+      />
       <div className="flex items-center justify-between gap-3">
         <Button
           className="-ml-2"
@@ -179,13 +192,26 @@ export const LessonView = ({
           <ArrowLeftIcon />
           {LESSON_COPY.backToMenu}
         </Button>
-        <LessonReadingMode
-          className="sm:hidden"
-          mode={mode}
-          onReadInSlides={readInSlides}
-          onReadWhole={readWhole}
-          surface="page"
-        />
+        <div className="flex items-center">
+          <Button
+            className="sm:-mr-2"
+            data-lesson-part="share"
+            onClick={() => {
+              onShare(placeReached(), total);
+            }}
+            variant="quiet"
+          >
+            <Share2Icon aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">{SHARE_COPY.share}</span>
+          </Button>
+          <LessonReadingMode
+            className="sm:hidden"
+            mode={mode}
+            onReadInSlides={readInSlides}
+            onReadWhole={readWhole}
+            surface="page"
+          />
+        </div>
       </div>
 
       <div className="flex min-h-0 flex-1">

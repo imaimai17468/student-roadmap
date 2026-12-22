@@ -279,10 +279,13 @@ describe("smoke", () => {
       EXPECTED_DOCUMENT_HEADERS,
       EXPECTED_DOCUMENT_HEADERS,
       EXPECTED_DOCUMENT_HEADERS,
+      EXPECTED_DOCUMENT_HEADERS,
+      EXPECTED_DOCUMENT_HEADERS,
+      EXPECTED_DOCUMENT_HEADERS,
     ]);
   });
 
-  it("should request every page route, the favicon, the avatar path and the preview image when the smoke run boots the Worker", () => {
+  it("should request every page route, the favicon, the avatar path, the preview image and the shared addresses when the smoke run boots the Worker", () => {
     expect(ROUTES.map((route) => route.path)).toStrictEqual([
       "/",
       "/login",
@@ -291,6 +294,15 @@ describe("smoke", () => {
       "/profile",
       "/api/avatars",
       "/og",
+      "/items/tm-frontend",
+      "/items/start/2",
+      "/items/nw-own-views",
+      "/items/start/999",
+      "/items/no-such-item",
+      "/og/items/tm-frontend",
+      "/og/items/start/2",
+      "/og/items/no-such-item",
+      "/og/items/start/999",
     ]);
   });
 
