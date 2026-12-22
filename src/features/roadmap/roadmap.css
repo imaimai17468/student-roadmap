@@ -132,7 +132,7 @@ html:has([data-map-canvas]) {
  * The guide keeps one size whatever it shows, so moving between the choices
  * and their items moves neither its edge nor the buttons under them. It fades
  * in rising a little when a pointer opens it, and so does each view it
- * switches to.
+ * switches to and each lesson a side trip changes to.
  */
 [data-start-guide] {
   width: min(100% - 1.5rem, 62rem);
@@ -171,7 +171,8 @@ html:has([data-map-canvas]) {
 }
 
 [data-start-guide][data-motion="instant"],
-[data-start-guide][data-motion="instant"] [data-start-guide-view] {
+[data-start-guide][data-motion="instant"] [data-start-guide-view],
+[data-start-guide][data-motion="instant"] [data-side-trip-story] {
   transition: none;
 }
 
@@ -2074,12 +2075,13 @@ html:has([data-map-canvas]) {
   background: transparent;
 }
 
-/* What comes on screen over the map where it stands: a step of the tour, the guide and its hint. */
+/* What comes on screen over the map where it stands: a step of the tour, the guide, its hint and a side trip's lesson. */
 :is(
   [data-map-tour-step],
   [data-start-guide],
   [data-start-guide-view],
-  [data-start-guide-hint]
+  [data-start-guide-hint],
+  [data-side-trip-story]
 ) {
   transition: opacity 200ms var(--motion-ease-out);
 

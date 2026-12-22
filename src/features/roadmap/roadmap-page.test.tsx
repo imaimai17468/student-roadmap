@@ -491,6 +491,122 @@ describe("the guide to where to start", () => {
   });
 });
 
+/**
+ * The page with the guide open on a side trip, whose first lesson is
+ * 「共通化の罠」 where `random` is 0 and 「他者との向き合い方」 where it is near 1.
+ */
+const openSideTrip = (random: number, progress: Saved = {}) => {
+  vi.spyOn(Math, "random").mockReturnValue(random);
+  standInForDialog();
+  const page = openPage(progress);
+  page.press("どこから始める？");
+  page.press("寄り道する");
+  return {
+    ...page,
+    story: () => page.getByRole("heading", { level: 3 }).textContent,
+  };
+};
+
+describe("a side trip", () => {
+  it("should offer one lesson with what it is about and where it belongs, and focus its heading, when it is asked for", () => {
+    const page = openSideTrip(0);
+
+    expect([
+      document.activeElement?.textContent,
+      page.getByRole("article").textContent,
+      page.getByRole("button", { name: "先に読む" }),
+    ]).toStrictEqual([
+      "こんな話もあります",
+      expect.stringMatching(
+        /^能力形成 › 技術を学ぶ › 手段駆動 › フロントエンド共通化の罠共通化は/u
+      ),
+      page.getByRole("button", {
+        description:
+          "共通化の罠 先に読めます。進捗を記録するには前の項目を完了してください。",
+      }),
+    ]);
+  });
+
+  it("should show a lesson not shown yet each time, on from the last when the guide was closed between, until all sixteen were", () => {
+    const page = openSideTrip(0.99);
+    const first = page.story();
+    page.press("地図を自由に見る");
+    page.press("どこから始める？");
+    page.press("寄り道する");
+    const later = Array.from({ length: 15 }, () => {
+      const shown = page.story();
+      page.press("別の話");
+      return shown;
+    });
+
+    expect(new Set([first, ...later]).size).toBe(16);
+  });
+
+  it("should keep the focus on 「別の話」 and show the next lesson from its top when it is pressed", () => {
+    const page = openSideTrip(0.99);
+    const scrollTo = vi.spyOn(Element.prototype, "scrollTo");
+    const another = page.getByRole("button", { name: "別の話" });
+    another.focus();
+    page.press("別の話");
+
+    expect([
+      document.activeElement === another,
+      scrollTo.mock.calls,
+    ]).toStrictEqual([true, [[{ top: 0 }]]]);
+  });
+
+  it("should return to the same lesson with the progress as it was when it is read ahead and closed", () => {
+    const page = openSideTrip(0.99);
+    const before = page.story();
+    page.press("先に読む");
+    const isGuideAway = page.queryByRole("dialog") === null;
+    page.readToEnd();
+    page.press("閉じる");
+
+    expect([
+      isGuideAway,
+      page.story(),
+      focused(),
+      page.savedProgress(),
+    ]).toStrictEqual([true, before, ["先に読む", "side-trip-title"], "{}"]);
+  });
+
+  it("should save an unlocked lesson as done when it is completed from there", () => {
+    const page = openSideTrip(0.99, { start: "done" });
+    page.press("読む");
+    page.press("完了");
+
+    expect([page.story(), focused(), page.savedProgress()]).toStrictEqual([
+      "他者との向き合い方",
+      ["読む", "side-trip-title"],
+      textOf(
+        Object.fromEntries([
+          ["start", "done"],
+          ["collaboration-intro", "done"],
+        ])
+      ),
+    ]);
+  });
+
+  it("should close and open the lesson on the map when it is asked for there", () => {
+    const page = openSideTrip(0.99);
+    const title = page.story();
+    page.press("地図で見る");
+
+    expect([
+      page.queryByRole("dialog"),
+      document.activeElement?.textContent,
+    ]).toStrictEqual([null, title]);
+  });
+
+  it("should focus its button when the reader goes back to the ways in", () => {
+    const page = openSideTrip(0.99);
+    page.press("入口を選び直す");
+
+    expect(document.activeElement?.textContent).toBe("寄り道する");
+  });
+});
+
 const importPage = () => import("./roadmap-page.tsx");
 
 /**

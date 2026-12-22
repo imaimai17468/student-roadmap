@@ -5,6 +5,8 @@ import { Button } from "@/shared/ui/button";
 import { MapDialog } from "./map-dialog.tsx";
 import { showModalFocusing } from "./modal-dialog.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
+import { SideTripStory } from "./side-trip-story.tsx";
+import { SIDE_TRIP_COPY } from "./side-trip.content.ts";
 import { StartCard } from "./start-card.tsx";
 import { START_CHOICES, START_GUIDE_COPY } from "./start-guide.content.ts";
 import type {
@@ -27,6 +29,8 @@ interface StartGuideDialogProps {
   readonly onRead: (id: string) => void;
   readonly onShowOnMap: (key: string) => void;
   readonly onShowView: (view: StartGuideView) => void;
+  /** Shows a lesson the reader did not ask for, another one each time. */
+  readonly onSideTrip: () => void;
   readonly sources: StartSources;
 }
 
@@ -35,6 +39,8 @@ const HEADING_ID = "start-guide-heading";
 const HEADING = `#${HEADING_ID}`;
 
 const PREVIEW_NOTE_ID = "start-guide-preview-note";
+
+const SIDE_TRIP_BUTTON = "[data-start-side-trip]";
 
 const THEMES_BUTTON = "[data-start-themes]";
 
@@ -47,7 +53,8 @@ const showModal = showModalFocusing("[data-start-choice]");
 /**
  * The way into the map for a reader who does not know where to start: asks
  * what they are interested in, then shows the items that answer leads to. A
- * reader who would rather follow a question picks a theme instead. Nothing
+ * reader who would rather follow a question picks a theme instead, and one who
+ * would rather not pick takes a side trip to a lesson drawn for them. Nothing
  * chosen here is saved. Escape and 「地図を自由に見る」 put it away, and so does
  * a press outside it where the browser reads `closedby`.
  */
@@ -58,17 +65,31 @@ export const StartGuideDialog = ({
   onRead,
   onShowOnMap,
   onShowView,
+  onSideTrip,
   sources,
 }: StartGuideDialogProps) => {
   const viewsRef = useRef<HTMLDivElement | null>(null);
 
   // The button pressed goes with the view it was on, so focus moves to what
-  // `focus` selects in the next one.
-  const show = (view: StartGuideView, focus: string) => {
-    flushSync(() => {
-      onShowView(view);
-    });
+  // `focus` selects in the one `change` shows.
+  const move = (change: () => void, focus: string) => {
+    flushSync(change);
     viewsRef.current?.querySelector<HTMLElement>(focus)?.focus();
+  };
+
+  const show = (view: StartGuideView, focus: string) => {
+    move(() => {
+      onShowView(view);
+    }, focus);
+  };
+
+  // The next lesson is read from its title, which the buttons under a long one
+  // may have been scrolled away from.
+  const showAnotherStory = () => {
+    onSideTrip();
+    viewsRef.current
+      ?.querySelector("[data-start-guide-view]")
+      ?.scrollTo({ top: 0 });
   };
 
   const cardsView = (
@@ -114,6 +135,17 @@ export const StartGuideDialog = ({
       <ul className="-mx-4 -my-2 flex flex-wrap">
         <li>
           <Button
+            data-start-side-trip=""
+            onClick={() => {
+              move(onSideTrip, HEADING);
+            }}
+            variant="quiet"
+          >
+            {SIDE_TRIP_COPY.label}
+          </Button>
+        </li>
+        <li>
+          <Button
             data-start-themes=""
             onClick={() => {
               show({ kind: "choosing-theme" }, HEADING);
@@ -124,6 +156,22 @@ export const StartGuideDialog = ({
           </Button>
         </li>
       </ul>
+    </>
+  );
+
+  // Keyed alike for every lesson, so 「別の話」 keeps the focus as it changes them.
+  const sideTripView = (id: string) => (
+    <>
+      <StartViewHeader id={HEADING_ID} title={SIDE_TRIP_COPY.heading} />
+      {itemCardsOf([id], sources).map((entry) => (
+        <SideTripStory
+          entry={entry}
+          key="story"
+          onAnother={showAnotherStory}
+          onRead={onRead}
+          onShowOnMap={onShowOnMap}
+        />
+      ))}
     </>
   );
 
@@ -170,6 +218,14 @@ export const StartGuideDialog = ({
         choiceButton(choice.id)
       ),
       content: cardsView(choice.label, startCardsOf(choice, sources)),
+    }),
+    "side-trip": ({ id }) => ({
+      back: backButton(
+        START_GUIDE_COPY.chooseAgain,
+        { kind: "choosing" },
+        SIDE_TRIP_BUTTON
+      ),
+      content: sideTripView(id),
     }),
     theme: ({ theme }) => ({
       back: backButton(
