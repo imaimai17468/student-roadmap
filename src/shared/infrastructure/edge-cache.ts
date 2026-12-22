@@ -2,6 +2,7 @@ import { Context, Effect, Layer, Option } from "effect";
 import type { Cause } from "effect";
 import { reportError } from "@/shared/infrastructure/report-error";
 import { makeRunHandler } from "@/shared/infrastructure/runtime";
+import { settle } from "@/shared/lib/settled";
 
 const EDGE_CACHE_NAME = "edge-cache";
 
@@ -31,7 +32,7 @@ export class EdgeCache extends Context.Service<
       response: Response
     ) => Effect.Effect<void, Cause.UnknownError>;
   }
->()("student-roadmap/features/site-metadata/edge-cache.server/EdgeCache") {
+>()("student-roadmap/shared/infrastructure/edge-cache/EdgeCache") {
   /**
    * The cache `storage` opens. `storage` is read on each call, inside the
    * call's failure handling, so a runtime with no `caches` global fails each
@@ -76,13 +77,18 @@ export const edgeCacheKey = (url: string, version: string): Request => {
 
 /** How a cached route makes its response and keeps the request alive. */
 export interface EdgeCachedRoute {
+  /** The copy of a rendered response to store, or none for one no other caller may be answered with. A whole copy of any response where this is left out. */
+  readonly copyToStore?: (response: Response) => Option.Option<Response>;
   /** Makes the response anew, for a miss and for any request but a GET. */
-  readonly render: () => Response;
+  readonly render: () => Promise<Response> | Response;
   /** Names what `render` makes, so a change to it misses the cache. */
   readonly version: Effect.Effect<string>;
   /** Keeps the request alive until the write to the cache settles. */
   readonly waitUntil: (pending: Promise<void>) => void;
 }
+
+const wholeCopy = (response: Response): Option.Option<Response> =>
+  Option.some(response.clone());
 
 const EDGE_CACHE_READ_FAILED = "edgeCache.readFailed";
 const EDGE_CACHE_WRITE_FAILED = "edgeCache.writeFailed";
@@ -99,13 +105,14 @@ const EDGE_CACHE_WRITE_FAILED = "edgeCache.writeFailed";
  */
 export const edgeCachedResponse = Effect.fn("edgeCachedResponse")(function* (
   request: Request,
-  route: EdgeCachedRoute
+  { copyToStore = wholeCopy, render, version, waitUntil }: EdgeCachedRoute
 ) {
+  const rendered = Effect.suspend(() => settle(render()));
   if (request.method !== "GET") {
-    return route.render();
+    return yield* rendered;
   }
   const cache = yield* EdgeCache;
-  const key = edgeCacheKey(request.url, yield* route.version);
+  const key = edgeCacheKey(request.url, yield* version);
   const cached = yield* cache
     .match(key)
     .pipe(
@@ -118,19 +125,25 @@ export const edgeCachedResponse = Effect.fn("edgeCachedResponse")(function* (
   if (Option.isSome(cached)) {
     return cached.value;
   }
-  const response = route.render();
+  const response = yield* rendered;
   const context = yield* Effect.context();
-  route.waitUntil(
-    Effect.runPromiseWith(context)(
-      cache
-        .put(key, response.clone())
-        .pipe(
-          Effect.catchTag("UnknownError", (failure) =>
-            reportError(EDGE_CACHE_WRITE_FAILED, failure.cause)
+  yield* Option.match(copyToStore(response), {
+    onNone: () => Effect.void,
+    onSome: (copy) =>
+      Effect.sync(() => {
+        waitUntil(
+          Effect.runPromiseWith(context)(
+            cache
+              .put(key, copy)
+              .pipe(
+                Effect.catchTag("UnknownError", (failure) =>
+                  reportError(EDGE_CACHE_WRITE_FAILED, failure.cause)
+                )
+              )
           )
-        )
-    )
-  );
+        );
+      }),
+  });
   return response;
 });
 

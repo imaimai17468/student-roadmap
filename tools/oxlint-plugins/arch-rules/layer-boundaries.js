@@ -18,7 +18,7 @@ const BROWSER_PATH_BANS = [
 ];
 
 const SERVER_RUNTIME_MESSAGE =
-  "This module runs in the browser, and the request runtime and the error report run only on the server. Reach them from a server module.";
+  "This module runs in the browser, and the request runtime, the error report and the edge cache run only on the server. Reach them from a server module.";
 
 // What a module that reaches the browser bundle may not import, beyond what a
 // route may not: the server's request runtime, which sits beside the browser's
@@ -32,6 +32,10 @@ const BROWSER_BUNDLE_PATH_BANS = [
   {
     message: SERVER_RUNTIME_MESSAGE,
     target: "src/shared/infrastructure/report-error",
+  },
+  {
+    message: SERVER_RUNTIME_MESSAGE,
+    target: "src/shared/infrastructure/edge-cache",
   },
 ];
 
