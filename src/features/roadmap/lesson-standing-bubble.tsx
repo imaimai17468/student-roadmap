@@ -14,7 +14,7 @@ export interface LessonStandingBubbleProps {
 
 /**
  * A bubble that stands whole, drawn the same on the card and in the whole
- * text: a comparison of two sides, code with its description, a question
+ * text: a comparison of its sides, code with its description, a question
  * with the owner's thinking folded under it, a material to work with, or a
  * diagram with its description.
  */

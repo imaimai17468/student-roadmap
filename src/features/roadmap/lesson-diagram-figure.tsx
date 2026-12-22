@@ -12,7 +12,8 @@ export interface LessonDiagramFigureProps {
 }
 
 /**
- * A diagram in a lesson's bubble, with its description under it. The
+ * A diagram in a lesson's bubble, with its description under it and the
+ * owner's note on it, where it has one, under that. The
  * description is what assistive technology reads, so the drawing itself is
  * hidden from it, and it is what a reader sees where the drawing is missing.
  * A further step of the diagram on the line before is marked as one, so the
@@ -40,8 +41,11 @@ export const LessonDiagramFigure = ({
           </Suspense>
         )}
       </div>
-      <figcaption className="text-muted-foreground">
-        {diagram.description}
+      <figcaption className="grid gap-2 text-muted-foreground">
+        <p>{diagram.description}</p>
+        {diagram.note !== undefined && (
+          <p data-lesson-figure-note="">{diagram.note}</p>
+        )}
       </figcaption>
     </figure>
   );

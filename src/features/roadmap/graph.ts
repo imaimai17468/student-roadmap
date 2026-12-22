@@ -118,11 +118,14 @@ export interface LessonList {
  * `shown`, where given, lists the Mermaid ids of the nodes and subgraphs this
  * line shows, so lines that repeat one diagram build it up a step at a time;
  * an edge shows once both its ends do. Without it the whole diagram shows.
+ * `note`, where given, is what the owner adds about the diagram, shown under
+ * its description.
  */
 export interface LessonDiagram {
   readonly description: string;
   readonly kind: "mermaid";
   readonly name: string;
+  readonly note?: string;
   readonly shown?: Array.NonEmptyReadonlyArray<string>;
   readonly source: string;
 }
@@ -155,19 +158,25 @@ export interface LessonExample {
   readonly text: string;
 }
 
-/** One of the two things a comparison sets side by side: its name and what it says about it. */
+/** One of the things a comparison sets side by side: its name and what it says about it. */
 export interface LessonComparisonSide {
   readonly heading: string;
   readonly items: Array.NonEmptyReadonlyArray<string>;
 }
 
 /**
- * Two ideas or choices set side by side, each under its own heading, so the
- * reader sees where they differ.
+ * Two or more ideas or choices set side by side, each under its own heading,
+ * in no order of rank, so the reader sees where they differ. `note`, where
+ * given, says what holds across all of them, under the sides.
  */
 export interface LessonComparison {
   readonly kind: "comparison";
-  readonly sides: readonly [LessonComparisonSide, LessonComparisonSide];
+  readonly note?: string;
+  readonly sides: readonly [
+    LessonComparisonSide,
+    LessonComparisonSide,
+    ...LessonComparisonSide[],
+  ];
 }
 
 /**

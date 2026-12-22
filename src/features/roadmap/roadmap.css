@@ -978,15 +978,24 @@ html:has([data-map-canvas]) {
 }
 
 /*
- * A comparison steps down from the line's size, because two columns of it
- * share the line's width. On a narrow card the second side follows the
- * first. From a tablet the two share one grid of a heading row and an items
- * row, so the headings sit on one line and the items start on one line under
- * them, however long either heading is.
+ * A comparison steps down from the line's size, because its columns share
+ * the line's width. Each side spans a heading row and an items row of one
+ * grid, so where the sides stand in columns the headings sit on one line and
+ * the items start on one line under them, however long any heading is. On a
+ * narrow card there is one column and each side follows the one before it.
+ * Two sides stand in columns from a tablet, and three or more from a wider
+ * screen, where each column still holds about ten characters to a line. The
+ * note that holds across the sides runs under all of them in the muted ink,
+ * as a figure's caption does.
  */
 [data-lesson-comparison] {
+  --lesson-comparison-columns: 1;
   display: grid;
-  gap: 1.5rem;
+  grid-template-columns: repeat(
+    var(--lesson-comparison-columns),
+    minmax(0, 1fr)
+  );
+  gap: 1.5rem 2rem;
 }
 
 [data-lesson-line] [data-lesson-comparison] {
@@ -995,21 +1004,25 @@ html:has([data-map-canvas]) {
 
 [data-lesson-comparison] > section {
   display: grid;
-  align-content: start;
-  gap: 0.75rem;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.75rem;
+}
+
+[data-lesson-comparison-note] {
+  grid-column: 1 / -1;
+  color: var(--muted-foreground);
 }
 
 @media (min-width: 40rem) {
-  [data-lesson-comparison] {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 2rem;
-    row-gap: 0.75rem;
+  [data-lesson-comparison]:not(:has(> section:nth-of-type(3))) {
+    --lesson-comparison-columns: var(--lesson-comparison-sides);
   }
+}
 
-  [data-lesson-comparison] > section {
-    grid-row: span 2;
-    grid-template-rows: subgrid;
+@media (min-width: 56rem) {
+  [data-lesson-comparison] {
+    --lesson-comparison-columns: var(--lesson-comparison-sides);
   }
 }
 
@@ -1357,7 +1370,8 @@ html:has([data-map-canvas]) {
 /*
  * A figure on a line the reader moved to by pointer pops in as the owner's
  * thinking does: a diagram, code, a material, an example's box, and each side
- * of a comparison, one after the other, stepping back included. It keys on
+ * of a comparison, one after the other, its note after the last side,
+ * stepping back included. It keys on
  * the motion rather than on the line coming in, so it runs to its end
  * however soon the line settles, and it is dropped as the line goes away,
  * so a figure on a line leaving fades with its words rather than popping
@@ -1372,14 +1386,19 @@ html:has([data-map-canvas]) {
       [data-lesson-code],
       [data-lesson-interactive],
       [data-lesson-example],
-      [data-lesson-comparison] > section
+      [data-lesson-comparison] > section,
+      [data-lesson-comparison-note]
     ) {
     transform-origin: top center;
     animation: lesson-pop 250ms var(--motion-ease-out) both;
   }
 
-  & [data-lesson-comparison] > section + section {
-    animation-delay: 60ms;
+  & [data-lesson-comparison] > section {
+    animation-delay: calc(var(--lesson-comparison-side-order) * 60ms);
+  }
+
+  & [data-lesson-comparison-note] {
+    animation-delay: calc(var(--lesson-comparison-sides) * 60ms);
   }
 
   & :is(path[data-diagram-part="added"], [data-diagram-part="added"] > *) {

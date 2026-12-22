@@ -92,6 +92,34 @@ describe("a structured line read whole by LessonWholeTextLine", () => {
     ]);
   });
 
+  it("should set each of three sides under its own heading, in order, with the note after them, when the comparison has three sides and a note", () => {
+    const { container } = render(
+      <LessonWholeTextLine
+        bubble={{
+          kind: "comparison",
+          note: "どれから始めてもよい",
+          sides: [
+            { heading: "目的駆動", items: ["作りたいもの"] },
+            { heading: "手段駆動", items: ["使いたい技術"] },
+            { heading: "探索駆動", items: ["興味のあるもの"] },
+          ],
+        }}
+      />
+    );
+
+    expect(
+      Array.from(
+        container.querySelectorAll("[data-lesson-comparison] > *"),
+        (part) => part.querySelector("h3")?.textContent ?? part.textContent
+      )
+    ).toStrictEqual([
+      "目的駆動",
+      "手段駆動",
+      "探索駆動",
+      "どれから始めてもよい",
+    ]);
+  });
+
   it("should set code as written when the line is code", () => {
     const { container } = render(
       <LessonWholeTextLine

@@ -1,4 +1,4 @@
-import { Array, String } from "effect";
+import { Array, Option, String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { MarkedKind, NodeMode } from "./graph.ts";
 import type { BubbleContent } from "./lesson.ts";
@@ -19,20 +19,53 @@ const groupsBelow = (id: string) =>
     group: labelOf(group),
     steps: below(group).map(labelOf),
   }));
-/** Each diagram in the lessons: its lesson, its name, and the line said before it. */
-const DIAGRAM_PLACES = NODES.flatMap((node) => {
-  if (node.mode.kind !== "dialog") {
-    return [];
-  }
-  const { lines } = node.mode;
-  return lines.flatMap((line, index) => {
+/**
+ * Each line of the lessons that `isPlaced` picks: its lesson, the line
+ * itself, and the line said before it and after it, none where it opens or
+ * closes the lesson.
+ */
+const placesOf = (isPlaced: (bubble: BubbleContent) => boolean) =>
+  NODES.flatMap((node) => {
+    if (node.mode.kind !== "dialog") {
+      return [];
+    }
+    const { lines } = node.mode;
+    return lines.flatMap((line, index) => {
+      if (!isPlaced(classifyLine(line))) {
+        return [];
+      }
+      return [
+        {
+          after: lines.slice(index + 1, index + 2),
+          before: lines.slice(Math.max(index - 1, 0), index),
+          lesson: node.id,
+          line,
+        },
+      ];
+    });
+  });
+/** Each diagram in the lessons, by its lesson, its name and its note, with the lines said around it. */
+const DIAGRAM_PLACES = placesOf((bubble) => bubble.kind === "mermaid").flatMap(
+  ({ after, before, lesson, line }) => {
     const bubble = classifyLine(line);
     if (bubble.kind !== "mermaid") {
       return [];
     }
-    return [{ before: lines[index - 1], lesson: node.id, name: bubble.name }];
-  });
-});
+    return [
+      {
+        after,
+        before,
+        lesson,
+        name: bubble.name,
+        notes: Option.toArray(Option.fromUndefinedOr(bubble.note)),
+      },
+    ];
+  }
+);
+/** Each sentence set apart, quotation and comparison in the lessons, with the lines around it. */
+const SET_APART_PLACES = placesOf((bubble) =>
+  ["statement", "quote", "comparison"].includes(bubble.kind)
+);
 
 /** What `groupsBelow` gives for groups that are lessons over items of the kind `kind`. */
 const asGroupsOf =
@@ -293,7 +326,10 @@ const requiredWordsOf = (bubble: BubbleContent): readonly string[] => {
     return [bubble.text];
   }
   if (bubble.kind === "comparison") {
-    return bubble.sides.map((side) => side.heading);
+    return [
+      ...bubble.sides.map((side) => side.heading),
+      ...Option.toArray(Option.fromUndefinedOr(bubble.note)),
+    ];
   }
   if (bubble.kind === "code") {
     return [bubble.language, bubble.description, bubble.source];
@@ -508,9 +544,12 @@ describe("the roadmap content", () => {
             return bubble.description;
           }
           if (bubble.kind === "comparison") {
-            return bubble.sides
-              .map((side) => [side.heading, ...side.items].join("\n"))
-              .join("\n\n");
+            return [
+              ...bubble.sides.map((side) =>
+                [side.heading, ...side.items].join("\n")
+              ),
+              ...Option.toArray(Option.fromUndefinedOr(bubble.note)),
+            ].join("\n\n");
           }
           if (bubble.kind === "list") {
             return bubble.items.join("\n");
@@ -559,30 +598,112 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should show each diagram right after the paragraph it illustrates when the lessons with diagrams are listed, as the owner placed them", () => {
+  it("should show each diagram, with the owner's note on it where it has one, between the paragraphs the owner placed it between when the lessons with diagrams are listed, so no paragraph shifts around it", () => {
     expect(DIAGRAM_PLACES).toStrictEqual([
       {
-        before:
+        after: [
+          "この違いは単に記述量や好みの違いではありません。状態を変更したという事実と、UIにその変更が反映されたという事実を、どのように一致させるのか。その責任をどこに置くのかという設計上の違いです。",
+        ],
+        before: [
           "例えば、一覧の件数と一覧そのものが、同じデータを参照しているとします。自動更新の仕組みを利用すれば、それぞれがデータの変化に反応するように設計できます。一方で、明示的な更新を行う場合には、どの処理の後でどの範囲を更新するのかを、自分たちで決めることができます。不要な更新を省くことができる反面、更新を要求し忘れるという問題も考慮する必要があります。",
+        ],
         lesson: "tm-fe-reactive",
         name: "tm-fe-reactive",
+        notes: [],
       },
       {
-        before:
+        after: [
+          "例えば、ルーティングやデータベースへの接続が簡潔に書ける環境でも、誰が注文を取り消せるのか、取り消しと返金をどう関連づけるのかは自分たちで設計しなければなりません。フレームワークの規約が担う責務と、業務上の判断を担うコードの責務を切り分けます。",
+        ],
+        before: [
           "フレームワークが提供する安全性と、アプリケーションが実現しなければならない安全性は異なります。",
+        ],
         lesson: "tm-be-web-framework",
         name: "tm-be-web-framework",
+        notes: [],
       },
       {
-        before: "これが、依存性逆転の原則を利用した設計の一例です。",
+        after: [
+          "Hexagonal Architecture、Onion Architecture、Clean Architectureなどは、それぞれ異なる背景を持ちながらも、アプリケーションの重要なロジックを、外部の技術的な事情から独立させようとする思想を共有しています。",
+        ],
+        before: ["これが、依存性逆転の原則を利用した設計の一例です。"],
         lesson: "tm-be-layers-dip",
         name: "tm-be-layers-dip",
+        notes: [],
       },
       {
-        before:
+        after: [
+          "この状態で何も考えずに再試行すると、最初の処理が完了していた場合には申し込みを二重に作る可能性があります。反対に再試行しなければ、本来成功できたはずの申し込みを諦めることになります。通信の失敗は、業務上の失敗と同じではないのです。",
+        ],
+        before: [
+          "イベントへの申し込みを送信した直後に通信が切れた場合、リクエストがサーバーに届かなかったのか、処理の途中で停止したのか、申し込み自体は完了していたものの応答だけが届かなかったのかは、利用者から観測できる情報だけでは分からないことがあります。",
+        ],
+        lesson: "tm-be-unknown-outcome",
+        name: "tm-be-unknown-outcome",
+        notes: [
+          "通信が失敗したように見えても、業務処理の結果は複数あり得る。結果不明のまま再試行する場合、同一操作を識別する仕組みが必要になる。",
+        ],
+      },
+      {
+        after: [
+          "たとえば、金額を計算するプログラムであれば、個別の入力に対する出力を確認するだけでなく、合計金額が満たすべき性質を定義し、さまざまな入力を生成して、その性質に反する事例を探すProperty-based Testingという方法もあります。ただし、テストで反例が見つからなかったことは、すべての入力に対してその性質が成立することの証明ではありません。",
+        ],
+        before: [
           "型システムによって表現できる性質、静的解析によって検出できる問題、実行結果から確認できる振る舞い、計測によって判断できる性能など、確認したいものによって適切な検証方法は異なります。",
+        ],
         lesson: "ai-verification",
         name: "ai-verification",
+        notes: [],
+      },
+    ]);
+  });
+
+  it("should set apart each sentence, quotation and comparison between the paragraphs the owner placed it between when the lessons are listed, so no paragraph shifts around it", () => {
+    expect(SET_APART_PLACES).toStrictEqual([
+      {
+        after: [
+          "どの道を通るか、どこで立ち止まるか、あるいは地図にない道を進むかは、自分自身で決めてください。",
+        ],
+        before: [
+          "道に迷ったり、寄り道をしたり、一見役に立たないことに没頭したりする経験には、最短距離を進むだけでは得られない価値があります。",
+        ],
+        lesson: "start",
+        line: {
+          kind: "statement",
+          text: "このロードマップは、学びを管理するためのものではなく、方向を見失ったときに立ち返るための地図です。",
+        },
+      },
+      {
+        after: [
+          "近年は、技術はあくまで手段であり、目的から逆算して技術を選択することが重要だという考え方が、特に強調されているように感じます。実現したいことに対して適切な技術を選ぶという意味では、私もこの考え方に同意しています。",
+        ],
+        before: [
+          "このロードマップでは、それぞれを目的駆動、手段駆動、探索駆動と呼んでいます。",
+        ],
+        lesson: "expertise-intro",
+        line: {
+          kind: "comparison",
+          note: "相互に移行でき、どれから始めてもよい",
+          sides: [
+            { heading: "目的駆動", items: ["作りたいものから手段を探す"] },
+            { heading: "手段駆動", items: ["使いたい技術から可能性を探す"] },
+            {
+              heading: "探索駆動",
+              items: ["まだ分からなくても興味のあるものに触れる"],
+            },
+          ],
+        },
+      },
+      {
+        after: [],
+        before: [
+          "このロードマップを通じて技術や社会について理解を深め、その結果としてエンジニアとは異なる道を選んだのであれば、私はそれも、このロードマップが役割を果たした結果だと考えています。",
+        ],
+        lesson: "lf-not-becoming-engineer",
+        line: {
+          kind: "statement",
+          text: "皆さんの人生の目的は、エンジニアになることではありません。エンジニアになることは、皆さんの人生に存在する数多くの選択肢の一つです。",
+        },
       },
     ]);
   });
