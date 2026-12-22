@@ -347,7 +347,7 @@ describe("the guide to where to start", () => {
       page.press("完了");
       const part = () => page.box("tech-explore").dataset.celebration;
       const underGuide = part();
-      page.press("地図を自由に見る");
+      page.press("閉じる");
 
       expect([underGuide, part()]).toStrictEqual(["awaitBurst", "burst"]);
     }
@@ -359,7 +359,7 @@ describe("the guide to where to start", () => {
     page.openBox("start");
     page.press("どこから始める？");
     page.press("何かを作ってみたい");
-    page.press("地図を自由に見る");
+    page.press("閉じる");
 
     expect([
       page.queryByRole("dialog"),
@@ -448,7 +448,7 @@ describe("the guide to where to start", () => {
     }
   );
 
-  it("should say what reading ahead means on the button that does when a theme holds a locked lesson", () => {
+  it("should say which lesson the button reads ahead when a theme holds a locked lesson", () => {
     const page = openGuide("テーマで読む");
     page.press("役に立つことだけが価値か");
 
@@ -456,9 +456,7 @@ describe("the guide to where to start", () => {
       within(
         page.getByRole("listitem", { name: "エンジニアにならなくてもいい" })
       ).getByRole("button", { name: "先に読む" })
-    ).toHaveAccessibleDescription(
-      "エンジニアにならなくてもいい 先に読めます。進捗を記録するには前の項目を完了してください。"
-    );
+    ).toHaveAccessibleDescription("エンジニアにならなくてもいい");
   });
 
   it("should return to the card in the theme when a lesson read from it is closed", () => {
@@ -534,7 +532,7 @@ describe("a side trip", () => {
     const first = page.story();
     page.press("別の話");
     const second = page.story();
-    page.press("地図を自由に見る");
+    page.press("閉じる");
     page.press("どこから始める？");
     page.press("寄り道する");
 
@@ -711,7 +709,7 @@ describe("the lessons to read later", () => {
     page.press("あとで読む");
     const putBack = page.titles();
     page.toggle("勉強の始め方");
-    page.press("地図を自由に見る");
+    page.press("閉じる");
     page.openList();
 
     expect({
@@ -1193,7 +1191,7 @@ describe("the end of a lesson with related items", () => {
     page.press("「AIを用いた学習」に戻る");
     page.press("閉じる");
     const onCard = focused();
-    page.press("地図を自由に見る");
+    page.press("閉じる");
 
     expect([
       isGuideAway,

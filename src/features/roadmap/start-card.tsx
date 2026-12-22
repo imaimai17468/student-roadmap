@@ -9,8 +9,6 @@ import {
 interface StartCardProps extends GuideCardProps {
   /** Whether the lesson opened last was this card's, which it grows into and returns to. */
   readonly leadsLesson: boolean;
-  /** The id of the text saying what reading ahead means. */
-  readonly noteId: string;
 }
 
 /** The names under which the lesson's transition moves a card's parts, as it moves the detail panel's. */
@@ -42,7 +40,6 @@ const LESSON_PARTS = {
 export const StartCard = ({
   entry,
   leadsLesson,
-  noteId,
   onRead,
   onShowOnMap,
   readLaterControl,
@@ -60,11 +57,6 @@ export const StartCard = ({
     readAhead: () => {
       onRead(entry.id);
     },
-  }[entry.action];
-  const describedBy = {
-    detail: titleId,
-    read: titleId,
-    readAhead: `${titleId} ${noteId}`,
   }[entry.action];
   return (
     <li
@@ -103,7 +95,7 @@ export const StartCard = ({
         {...parts.actions}
       >
         <Button
-          aria-describedby={describedBy}
+          aria-describedby={titleId}
           data-start-action={entry.id}
           onClick={act}
           size="sm"

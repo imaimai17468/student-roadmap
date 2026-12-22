@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { XIcon } from "lucide-react";
 import { useRef } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/shared/ui/button";
@@ -9,7 +9,6 @@ import { ReadLaterToggle } from "./read-later-toggle.tsx";
 import { READ_LATER_COPY } from "./read-later.content.ts";
 import type { ReadLater } from "./read-later.ts";
 import { EMPTY_READ_LATER, listedReadLater } from "./read-later.ts";
-import { LESSON_COPY } from "./roadmap-ui.content.ts";
 import { SideTripStory } from "./side-trip-story.tsx";
 import { SIDE_TRIP_COPY } from "./side-trip.content.ts";
 import { StartCard } from "./start-card.tsx";
@@ -22,7 +21,6 @@ import type {
 } from "./start-guide.ts";
 import { itemCardsOf, startCardsOf } from "./start-guide.ts";
 import { StartOptionList } from "./start-option-list.tsx";
-import { StartViewHeader } from "./start-view-header.tsx";
 import { drawnViewOf } from "./start-view.ts";
 import { THEME_COPY, THEME_READS } from "./theme-reads.content.ts";
 
@@ -46,15 +44,11 @@ const HEADING_ID = "start-guide-heading";
 
 const HEADING = `#${HEADING_ID}`;
 
-const PREVIEW_NOTE_ID = "start-guide-preview-note";
-
 const SIDE_TRIP_BUTTON = "[data-start-side-trip]";
 
 const THEMES_BUTTON = "[data-start-themes]";
 
 const READ_LATER_BUTTON = "[data-start-read-later]";
-
-const NOTE_CLASS = "text-sm leading-relaxed text-muted-foreground";
 
 const choiceButton = (id: string) => `[data-start-choice="${id}"]`;
 
@@ -66,8 +60,8 @@ const showModal = showModalFocusing("[data-start-choice]");
  * reader who would rather follow a question picks a theme instead, one who
  * would rather not pick takes a side trip to a lesson drawn for them, and one
  * who saved lessons to read later finds them here. Choosing changes no
- * progress. Escape and 「地図を自由に見る」 put it away, and so does
- * a press outside it where the browser reads `closedby`.
+ * progress. Escape and the button at the top right put it away, and so does a
+ * press outside it where the browser reads `closedby`.
  */
 export const StartGuideDialog = ({
   guide,
@@ -84,7 +78,7 @@ export const StartGuideDialog = ({
   const viewsRef = useRef<HTMLDivElement | null>(null);
   const savedIds = new Set(readLater);
 
-  // The button pressed goes with the view it was on, so focus moves to what
+  // The button pressed may go with the view it was on, so focus moves to what
   // `focus` selects in the one `change` shows.
   const move = (change: () => void, focus: string) => {
     flushSync(change);
@@ -124,45 +118,29 @@ export const StartGuideDialog = ({
   );
 
   const cardsView = (
-    title: string,
     entries: readonly StartEntry[],
-    introduction?: ReactNode,
     listed = EMPTY_READ_LATER
   ) => (
-    <>
-      <StartViewHeader id={HEADING_ID} title={title}>
-        {introduction}
-        {entries.some((entry) => entry.action === "readAhead") && (
-          <p className={NOTE_CLASS} id={PREVIEW_NOTE_ID}>
-            {LESSON_COPY.previewNote}
-          </p>
-        )}
-      </StartViewHeader>
-      <ul className="grid gap-3 sm:grid-cols-2" data-start-cards="">
-        {entries.map((entry) => (
-          <StartCard
-            entry={entry}
-            key={entry.id}
-            leadsLesson={entry.id === lessonId}
-            noteId={PREVIEW_NOTE_ID}
-            onRead={onRead}
-            onShowOnMap={onShowOnMap}
-            readLaterControl={readLaterControlOf(
-              entry.id,
-              cardTitleIdOf(entry.id),
-              listed
-            )}
-          />
-        ))}
-      </ul>
-    </>
+    <ul className="grid gap-3 sm:grid-cols-2" data-start-cards="">
+      {entries.map((entry) => (
+        <StartCard
+          entry={entry}
+          key={entry.id}
+          leadsLesson={entry.id === lessonId}
+          onRead={onRead}
+          onShowOnMap={onShowOnMap}
+          readLaterControl={readLaterControlOf(
+            entry.id,
+            cardTitleIdOf(entry.id),
+            listed
+          )}
+        />
+      ))}
+    </ul>
   );
 
   const choosingView = () => (
     <>
-      <StartViewHeader id={HEADING_ID} title={START_GUIDE_COPY.heading}>
-        <p className={NOTE_CLASS}>{START_GUIDE_COPY.description}</p>
-      </StartViewHeader>
       <StartOptionList
         onPick={(choice) => {
           show({ choice, kind: "chosen" }, HEADING);
@@ -210,7 +188,6 @@ export const StartGuideDialog = ({
   // Keyed alike for every lesson, so 「別の話」 keeps the focus as it changes them.
   const sideTripView = (id: string) => (
     <>
-      <StartViewHeader id={HEADING_ID} title={SIDE_TRIP_COPY.heading} />
       {itemCardsOf([id], sources).map((entry) => (
         <SideTripStory
           entry={entry}
@@ -225,33 +202,23 @@ export const StartGuideDialog = ({
   );
 
   const choosingThemeView = () => (
-    <>
-      <StartViewHeader id={HEADING_ID} title={THEME_COPY.label}>
-        <p className={NOTE_CLASS}>{THEME_COPY.description}</p>
-      </StartViewHeader>
-      <StartOptionList
-        onPick={(theme) => {
-          show({ kind: "theme", theme }, HEADING);
-        }}
-        options={THEME_READS}
-      />
-    </>
+    <StartOptionList
+      onPick={(theme) => {
+        show({ kind: "theme", theme }, HEADING);
+      }}
+      options={THEME_READS}
+    />
   );
 
   const readLaterView = (listed: ReadLater) => {
     if (listed.length === 0) {
       return (
-        <StartViewHeader id={HEADING_ID} title={READ_LATER_COPY.label}>
-          <p className={NOTE_CLASS}>{READ_LATER_COPY.empty}</p>
-        </StartViewHeader>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {READ_LATER_COPY.empty}
+        </p>
       );
     }
-    return cardsView(
-      READ_LATER_COPY.label,
-      itemCardsOf(listed, sources),
-      <p className={NOTE_CLASS}>{READ_LATER_COPY.note}</p>,
-      listed
-    );
+    return cardsView(itemCardsOf(listed, sources), listed);
   };
 
   // Goes back to `view`, with focus on the control that led on from it.
@@ -266,8 +233,11 @@ export const StartGuideDialog = ({
     </Button>
   );
 
-  const { back, content } = drawnViewOf(guide, {
-    choosing: () => ({ content: choosingView() }),
+  const { back, content, title } = drawnViewOf(guide, {
+    choosing: () => ({
+      content: choosingView(),
+      title: START_GUIDE_COPY.heading,
+    }),
     "choosing-theme": () => ({
       back: backButton(
         START_GUIDE_COPY.chooseAgain,
@@ -275,6 +245,7 @@ export const StartGuideDialog = ({
         THEMES_BUTTON
       ),
       content: choosingThemeView(),
+      title: THEME_COPY.label,
     }),
     chosen: ({ choice }) => ({
       back: backButton(
@@ -282,7 +253,8 @@ export const StartGuideDialog = ({
         { kind: "choosing" },
         choiceButton(choice.id)
       ),
-      content: cardsView(choice.label, startCardsOf(choice, sources)),
+      content: cardsView(startCardsOf(choice, sources)),
+      title: choice.label,
     }),
     "read-later": ({ held }) => ({
       back: backButton(
@@ -291,6 +263,7 @@ export const StartGuideDialog = ({
         READ_LATER_BUTTON
       ),
       content: readLaterView(listedReadLater(readLater, held)),
+      title: READ_LATER_COPY.label,
     }),
     "side-trip": ({ id }) => ({
       back: backButton(
@@ -299,6 +272,7 @@ export const StartGuideDialog = ({
         SIDE_TRIP_BUTTON
       ),
       content: sideTripView(id),
+      title: SIDE_TRIP_COPY.heading,
     }),
     theme: ({ theme }) => ({
       back: backButton(
@@ -306,11 +280,13 @@ export const StartGuideDialog = ({
         { kind: "choosing-theme" },
         choiceButton(theme.id)
       ),
-      content: cardsView(
-        theme.label,
-        itemCardsOf(theme.itemIds, sources),
-        <p className="leading-relaxed">{theme.introduction}</p>
+      content: (
+        <>
+          <p className="leading-relaxed">{theme.introduction}</p>
+          {cardsView(itemCardsOf(theme.itemIds, sources))}
+        </>
       ),
+      title: theme.label,
     }),
   });
 
@@ -323,18 +299,33 @@ export const StartGuideDialog = ({
       ref={showModal}
     >
       <div className="flex h-full flex-col" ref={viewsRef}>
+        <header className="flex items-start justify-between gap-3 pt-4 pr-3 pb-2 pl-5 sm:pt-5 sm:pr-4 sm:pl-6">
+          <h2
+            className="w-fit py-1 text-xl leading-snug font-bold tracking-tight outline-none"
+            id={HEADING_ID}
+            key={title}
+            tabIndex={-1}
+          >
+            {title}
+          </h2>
+          <Button
+            aria-label={START_GUIDE_COPY.close}
+            onClick={onClose}
+            size="icon"
+            variant="ghost"
+          >
+            <XIcon />
+          </Button>
+        </header>
         <div
-          className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain p-5 sm:p-6"
+          className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-5 pt-1 pb-5 sm:px-6 sm:pb-6"
           data-start-guide-view=""
           key={guide.kind}
         >
           {content}
         </div>
-        <footer className="flex items-center justify-between gap-3 border-t px-3 py-2 sm:px-4">
+        <footer className="flex border-t px-3 py-2 empty:hidden sm:px-4">
           {back}
-          <Button className="ml-auto" onClick={onClose} variant="quiet">
-            {START_GUIDE_COPY.close}
-          </Button>
         </footer>
       </div>
     </MapDialog>

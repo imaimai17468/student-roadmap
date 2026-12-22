@@ -60,9 +60,7 @@ export const START_CHOICES: readonly StartChoice[] = [
 
 export const START_GUIDE_COPY = {
   chooseAgain: "入口を選び直す",
-  close: "地図を自由に見る",
-  description:
-    "決まっていなくても大丈夫です。ここで選ぶのは学ぶ順番ではなく、最初の入口です。いつでも別の入口に移れます。",
+  close: "閉じる",
   heading: "今、何に興味がありますか？",
   hint: "何から始めるか迷ったら、ここから選べます。",
   label: "どこから始める？",
