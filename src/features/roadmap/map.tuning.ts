@@ -19,6 +19,17 @@ export const SEPARATION_BOX = {
   width: NODE_SIZE.width + 24,
 };
 
+/**
+ * The room a box takes against the boxes of another comb's block, in graph
+ * units: wide enough that no branch of one tree reaches in between the
+ * branches of the next, and the trees read as apart. A line between two
+ * blocks keeps out of the same room.
+ */
+export const BLOCK_SEPARATION_BOX = {
+  height: NODE_SIZE.height + 200,
+  width: NODE_SIZE.width + 200,
+};
+
 /** Half of `SEPARATION_BOX` each way, the room a box keeps round its centre. */
 export const SEPARATION_HALF = {
   height: SEPARATION_BOX.height / 2,

@@ -7,6 +7,7 @@ import { drawHandLine } from "./hand-line.shape.ts";
 import { cornersOf, isWithin, pointAt, shift } from "./map-geometry.ts";
 import {
   ARCH_APPROACH,
+  BLOCK_SEPARATION_BOX,
   BOUNDS_PADDING,
   ARC_SAMPLES,
   CATEGORY_GAP,
@@ -1404,8 +1405,10 @@ export const layoutGraph = (
       LINKS_OF[stroke.part](stroke)
     ),
     {
+      between: BLOCK_SEPARATION_BOX,
       box: SEPARATION_BOX,
       inner: SECTOR_RADII.inner,
+      line: BLOCK_SEPARATION_BOX,
       node: NODE_SIZE,
       search: PACKING_SEARCH,
     }
