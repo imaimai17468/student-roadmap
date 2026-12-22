@@ -11,7 +11,9 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/shared/ui/button";
+import { BranchPanelToggle } from "./branch-panel-toggle.tsx";
 import { createBranchStore } from "./branch-store.ts";
+import { shownBranchToggleOf } from "./branch-toggle-shape.ts";
 import type { BranchView } from "./branches.ts";
 import {
   EXPANDED_BRANCHES,
@@ -1032,6 +1034,12 @@ export const RoadmapPage = () => {
     }
   };
 
+  const branchToggle = shownBranchToggleOf(
+    selectedKeyOf(panel),
+    shownMap.branches,
+    BOX_BY_KEY
+  );
+
   const recordInput = (input: InputKind) => {
     lastInput.current = input;
   };
@@ -1061,6 +1069,8 @@ export const RoadmapPage = () => {
       <div className="absolute inset-0 -z-10" inert={lessonStage === "open"}>
         <RoadmapMap
           boxNotes={BOX_NOTES}
+          branchToggle={branchToggle}
+          branchToggleMotion={panel.motion}
           celebration={celebration}
           layout={LAYOUT}
           locked={locked}
@@ -1148,6 +1158,17 @@ export const RoadmapPage = () => {
         {shownNode !== undefined && lessonStage !== "open" && (
           <NodeDetail
             action={actionFor(shownNode)}
+            branchControl={
+              branchToggle.kind === "shown" && (
+                <BranchPanelToggle
+                  mark={branchToggle.mark}
+                  onToggle={() => {
+                    toggleBranch(branchToggle.box.key);
+                  }}
+                  title={shownNode.title}
+                />
+              )
+            }
             focusesHeading={panel.focusesHeading}
             key={panel.pickCount}
             {...boxPlaceOf(
