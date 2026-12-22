@@ -5,7 +5,7 @@ import { LessonWords } from "./lesson-words.tsx";
 import type { BubbleContent, Reveal, TypedPiece } from "./lesson.ts";
 import { isStandingBubble } from "./lesson.ts";
 
-export interface LessonBubbleProps {
+interface LessonBubbleProps {
   readonly bubble: BubbleContent;
   /** For a diagram, what the line before showed of it, so a step brings in only its new parts. */
   readonly diagramBefore: DiagramBefore;

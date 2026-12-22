@@ -199,7 +199,7 @@ export const initialView = (
 export const openingView = (viewBox: Bounds, rect: Size): View =>
   initialView(viewBox, rect, { x: 0, y: 0 });
 
-export type KeyCommand =
+type KeyCommand =
   | { readonly kind: "pan"; readonly delta: Point }
   | { readonly kind: "zoom"; readonly factor: number }
   | { readonly kind: "fit" }
@@ -230,7 +230,7 @@ export const keyCommand = (key: string): KeyCommand =>
 export const wheelFactor = (deltaY: number): number =>
   Math.exp(-deltaY / WHEEL_ZOOM_DISTANCE);
 
-export interface Pinch {
+interface Pinch {
   readonly center: Point;
   readonly distance: number;
 }

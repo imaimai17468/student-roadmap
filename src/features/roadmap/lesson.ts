@@ -80,7 +80,7 @@ export const hasSaidBefore = (position: LessonPosition): boolean =>
  * A bubble of words that types in a character at a time: a paragraph, a
  * sentence set apart, a quotation, or an example.
  */
-export type RunningBubble =
+type RunningBubble =
   | { readonly kind: "paragraph"; readonly text: string }
   | LessonStatement
   | LessonQuote
@@ -468,7 +468,7 @@ export const canPressPrevious = (screen: LessonScreen): boolean =>
 export type ReadingMode = "slide" | "whole";
 
 /** Where the line on screen stands among the lesson's lines, counted from 1. */
-export interface LinePlace {
+interface LinePlace {
   readonly at: number;
   readonly total: number;
 }
@@ -493,7 +493,7 @@ export const placeHeadingTo = (screen: LessonScreen): number => {
 };
 
 /** A line of a lesson with its place among the lesson's lines, counted from 1. */
-export interface NumberedLine {
+interface NumberedLine {
   readonly line: LessonLine;
   readonly place: number;
 }
@@ -540,7 +540,7 @@ const pickLineAtTop = (
  * How a lesson read whole is scrolled as the reader leaves it, in pixels
  * measured from the top of its first line.
  */
-export interface WholeTextScroll {
+interface WholeTextScroll {
   /** Which line, counted from 1, the text opened on. */
   readonly here: number;
   /** Where the top of the line the text opened on lies. */
@@ -577,7 +577,7 @@ export const pickLineToResume = (scroll: WholeTextScroll): number => {
 };
 
 /** What a click on the line does: move to the next line, or nothing. */
-export type LineClick = "next" | "none";
+type LineClick = "next" | "none";
 
 /**
  * What a click on the line lands on: its text, a link in it, a control in it

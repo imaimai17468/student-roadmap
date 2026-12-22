@@ -6,7 +6,7 @@ import type { LessonPosition } from "./lesson.ts";
 import { classifyLine } from "./lesson.ts";
 
 /** Which nodes and subgraphs of a diagram a line shows: all of them, or some, by their Mermaid ids. */
-export type DiagramShown =
+type DiagramShown =
   | { readonly kind: "all" }
   | { readonly ids: ReadonlySet<string>; readonly kind: "some" };
 
@@ -210,7 +210,7 @@ export const readDiagramBeforeOnScreen = (
  * a further step of the diagram on the line before, where only its new parts
  * come in.
  */
-export type DiagramArrival = "step" | "whole";
+type DiagramArrival = "step" | "whole";
 
 /** How a diagram arrives after `before`. */
 export const pickDiagramArrival = (before: DiagramBefore): DiagramArrival => {

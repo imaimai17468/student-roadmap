@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
-export interface LessonExampleBoxProps {
+interface LessonExampleBoxProps {
   readonly children: ReactNode;
 }
 

@@ -28,7 +28,7 @@ const withPlace = (
   return next;
 };
 
-export interface ReadingPlaceStore {
+interface ReadingPlaceStore {
   /** Forgets where the reader was in `lessonId`, so it opens from its first line again. */
   readonly forget: (lessonId: string) => void;
   /** Keeps `place`, counted from 1, as the line the reader is on in `lessonId`; a place of 1 or less keeps nothing. */

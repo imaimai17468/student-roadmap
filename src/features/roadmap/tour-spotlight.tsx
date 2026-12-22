@@ -3,7 +3,7 @@ import { useId } from "react";
 import type { Bounds } from "./graph.ts";
 import { TOUR_GEOMETRY } from "./map.tuning.ts";
 
-export interface TourSpotlightProps {
+interface TourSpotlightProps {
   /** The part of the map left undimmed, in graph units. */
   readonly box: Bounds;
   /** The dimmed area, in graph units, large enough to cover the screen at any zoom. */

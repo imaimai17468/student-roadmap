@@ -7,7 +7,7 @@ export interface FrameScheduler {
   readonly request: (callback: () => void) => number;
 }
 
-export interface ViewBatch {
+interface ViewBatch {
   /** Drops the updates waiting for the next frame. */
   readonly cancel: () => void;
   /**

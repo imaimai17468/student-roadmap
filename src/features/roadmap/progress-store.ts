@@ -13,7 +13,7 @@ export interface ProgressStorage {
   readonly setItem: Storage["setItem"];
 }
 
-export interface ProgressStore {
+interface ProgressStore {
   readonly getSnapshot: () => Progress;
   readonly setStatus: (id: string, status: Status) => void;
   readonly subscribe: (listener: () => void) => () => void;

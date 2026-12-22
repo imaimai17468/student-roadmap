@@ -43,7 +43,7 @@ export const viewBetween = (
 };
 
 /** The view a glide shows on a frame, and whether it has reached its end. */
-export type GlideFrame =
+type GlideFrame =
   | { readonly kind: "moving"; readonly view: View }
   | { readonly kind: "arrived"; readonly view: View };
 

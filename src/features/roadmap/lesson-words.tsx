@@ -18,7 +18,7 @@ const ELEMENTS_OF_KIND = {
   statement: { copy: "span", piece: "span" },
 } satisfies Record<TextBubble["kind"], CopyElements>;
 
-export interface LessonWordsProps {
+interface LessonWordsProps {
   readonly bubble: TextBubble;
   /** Called as each piece of a line typing in appears. */
   readonly onPieceShown: (piece: TypedPiece) => void;

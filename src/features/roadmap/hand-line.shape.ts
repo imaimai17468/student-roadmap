@@ -10,7 +10,7 @@ export interface LinePoint {
  * One sine wave of a line's bend: its weight, and the range of half
  * wavelengths it fits across the line, from `start` to `start + spread`.
  */
-export interface Wave {
+interface Wave {
   readonly spread: number;
   readonly start: number;
   readonly weight: number;
@@ -29,7 +29,7 @@ export interface LineWave {
 }
 
 /** One sine wave of a stroke's roughness: its length in graph units and its weight. */
-export interface RoughWave {
+interface RoughWave {
   readonly wavelength: number;
   readonly weight: number;
 }

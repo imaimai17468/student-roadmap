@@ -6,7 +6,7 @@ import { LessonDiagramDrawing } from "./lesson-diagram-drawing.tsx";
 import { loadDiagramTree } from "./lesson-diagram-trees.ts";
 import { LessonFigureCaption } from "./lesson-figure-caption.tsx";
 
-export interface LessonDiagramFigureProps {
+interface LessonDiagramFigureProps {
   /** What the line before showed of the same diagram, or `none` where it showed none of it. */
   readonly before: DiagramBefore;
   readonly diagram: LessonDiagram;

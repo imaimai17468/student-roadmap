@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 
-export interface LessonListItemsProps extends ComponentPropsWithoutRef<"ul"> {
+interface LessonListItemsProps extends ComponentPropsWithoutRef<"ul"> {
   readonly items: readonly string[];
 }
 

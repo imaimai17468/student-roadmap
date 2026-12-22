@@ -8,7 +8,7 @@ import type { BoxSize } from "./separation.ts";
  * `right` across it. Back towards where the trunk starts, every item reaches
  * half a box.
  */
-export interface Reach {
+interface Reach {
   readonly ahead: number;
   readonly left: number;
   readonly right: number;
@@ -23,7 +23,7 @@ export interface CombItem {
 }
 
 /** Where an item on a comb sits, and where its branch leaves the trunk or a bus. */
-export interface CombPlace {
+interface CombPlace {
   readonly at: Point;
   readonly bend: Point;
 }
@@ -32,7 +32,7 @@ export interface CombPlace {
  * A line across a row that carries branches out to items standing more
  * than one column from the trunk, and the indices of the items hung on it.
  */
-export interface Bus {
+interface Bus {
   readonly from: Point;
   readonly items: Array.NonEmptyReadonlyArray<number>;
   readonly to: Point;

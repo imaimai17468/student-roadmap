@@ -2,7 +2,7 @@ import type { LessonInteractive } from "./graph.ts";
 import { INTERACTIVE_MATERIALS } from "./interactive-materials.ts";
 import { LessonFigureCaption } from "./lesson-figure-caption.tsx";
 
-export interface LessonInteractiveFigureProps {
+interface LessonInteractiveFigureProps {
   readonly interactive: LessonInteractive;
 }
 

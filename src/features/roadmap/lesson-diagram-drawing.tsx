@@ -16,7 +16,7 @@ const buildNode = (node: DiagramNode): ReactNode => {
   );
 };
 
-export interface LessonDiagramDrawingProps {
+interface LessonDiagramDrawingProps {
   /** What the line before showed of the same diagram, so the parts new in this step can be told apart. */
   readonly before: DiagramBefore;
   readonly diagram: Pick<LessonDiagram, "name" | "shown">;

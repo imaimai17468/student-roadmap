@@ -6,7 +6,7 @@ import { LessonInteractiveFigure } from "./lesson-interactive-figure.tsx";
 import { LessonQuestionReveal } from "./lesson-question-reveal.tsx";
 import type { StandingBubble } from "./lesson.ts";
 
-export interface LessonStandingBubbleProps {
+interface LessonStandingBubbleProps {
   readonly bubble: StandingBubble;
   /** For a diagram, what the line before showed of it. */
   readonly diagramBefore: DiagramBefore;

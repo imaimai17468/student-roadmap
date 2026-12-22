@@ -34,7 +34,7 @@ const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
   "--halftone-height": `${BAND_HALFTONE.height}px`,
 };
 
-export interface LessonViewProps {
+interface LessonViewProps {
   /** The motion a change the reader starts now plays with. */
   readonly currentMotion: () => Motion;
   readonly lines: LessonLines;

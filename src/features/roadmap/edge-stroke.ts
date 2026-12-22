@@ -10,7 +10,7 @@ import { edgeCelebrationOf } from "./celebration.ts";
  * so it measures itself along the line with `pathLength`; a locked one does
  * not grow and leaves it out, so its dashes are measured in graph units.
  */
-export type EdgeStrokeAttributes =
+type EdgeStrokeAttributes =
   | { readonly "data-celebration": "none"; readonly "data-look": "locked" }
   | {
       readonly "data-celebration": EdgeCelebration;
@@ -24,7 +24,7 @@ export interface EdgeStroke {
   readonly key: string;
 }
 
-export interface StrokedEdge {
+interface StrokedEdge {
   readonly id: string;
   readonly targetIds: readonly string[];
 }

@@ -1,5 +1,5 @@
 /** The listeners a store tells when what it holds changes. */
-export interface ChangeListeners {
+interface ChangeListeners {
   readonly notify: () => void;
   readonly subscribe: (listener: () => void) => () => void;
 }

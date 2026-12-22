@@ -14,7 +14,7 @@ const NEXT_EFFECT = {
   typing: "none",
 } satisfies Record<TextEffect, TextEffect>;
 
-export interface LessonTextEffectProps {
+interface LessonTextEffectProps {
   readonly className?: string;
   readonly effect: TextEffect;
   readonly onChoose: (effect: TextEffect) => void;

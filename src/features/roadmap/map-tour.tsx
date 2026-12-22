@@ -11,7 +11,7 @@ import { TOUR_COPY } from "./tour.content.ts";
 import { cardPlacement } from "./tour.ts";
 import type { ViewStore } from "./view-store.ts";
 
-export interface MapTourProps {
+interface MapTourProps {
   /** Where the step is in the tour, counted from 0. */
   readonly index: number;
   readonly isLast: boolean;

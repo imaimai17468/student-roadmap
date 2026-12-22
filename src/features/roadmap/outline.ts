@@ -16,7 +16,7 @@ import { TIERS } from "./graph.ts";
  * An item written once in an outline: what the map shows for it, the lines
  * the guide speaks where it is a lesson, and the items listed under it.
  */
-export interface OutlineItem {
+interface OutlineItem {
   readonly id: string;
   readonly lines?: LessonLines;
   readonly links?: Array.NonEmptyReadonlyArray<ItemLink>;
@@ -27,7 +27,7 @@ export interface OutlineItem {
 }
 
 /** An item written elsewhere, listed again under one more parent by its id. */
-export interface OutlineReference {
+interface OutlineReference {
   readonly also: string;
 }
 
@@ -41,7 +41,7 @@ export interface OutlineRoot {
   readonly track: TrackId;
 }
 
-export interface OutlineGraph {
+interface OutlineGraph {
   readonly edges: readonly RoadmapEdge[];
   readonly nodes: readonly RoadmapNode[];
 }

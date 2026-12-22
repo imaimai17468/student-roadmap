@@ -4,7 +4,7 @@ import type { Status } from "./progress.ts";
 import { STATUSES_OF_KIND } from "./progress.ts";
 import { PICKER_LEGENDS, STATUS_LABELS } from "./roadmap-ui.content.ts";
 
-export interface StatusPickerProps {
+interface StatusPickerProps {
   /**
    * Titles of the steps before this item that are not done yet. While any is
    * left, the control is disabled and names them.

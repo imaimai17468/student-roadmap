@@ -1,5 +1,13 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
+  // `ignoreDependencies` below leaves out @effect/tsgo (run as the
+  // `effect-tsgo` binary) and tsrs (whose pin scripts/check-toolchain-pins.entry.ts
+  // compares), which fallow 3.34 reported as unused, so an older fallow stops
+  // here instead.
+  // A value of 3.34.0 or later also tells fallow that each `*` in the globs
+  // below matches within one folder, as they are written: shadcn writes its
+  // files directly in src/shared/ui/.
+  "minimumVersion": "3.59.1",
   // Framework and package.json entries are discovered; these are the ones
   // discovery cannot see. Void loads the pages, API routes, middleware,
   // Workflows and auth config by file name. Only the files Void reads are named under src/pages/,
@@ -42,12 +50,6 @@
     "@shadcn/lint",
     "@totto2727/oxlint",
     "oxlint-tailwindcss",
-    // Run as the `effect-tsgo` binary and read for its `schema.json` by path,
-    // so no import names it.
-    "@effect/tsgo",
-    // Restates the exact tsrs version vite-plus depends on, so the pin check
-    // can compare the two.
-    "tsrs",
     // Run as `bunx cf` for the Cloudflare operations no `void` command
     // covers, so no import names it.
     "cf",

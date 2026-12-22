@@ -50,7 +50,7 @@ export const ProfileFormSchema = Schema.toStandardSchemaV1(
   })
 );
 
-export type ProfileFormFields = typeof ProfileFormSchema.Type;
+type ProfileFormFields = typeof ProfileFormSchema.Type;
 
 /** The upload's failure, or the name write that preceded a stored avatar. */
 const afterUpload = (
@@ -92,7 +92,7 @@ const saveFields = ({ avatar, ...data }: ProfileFormFields) =>
   );
 
 /** What a page answers for each way a profile save can end. */
-export interface ProfileSaveAnswers<Failed, Saved> {
+interface ProfileSaveAnswers<Failed, Saved> {
   readonly failed: (message: string) => Failed;
   /** Takes the caller as the write left them, for the page the save renders. */
   readonly saved: (currentUser: CurrentUser) => Saved;

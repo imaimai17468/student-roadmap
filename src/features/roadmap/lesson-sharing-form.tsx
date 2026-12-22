@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { SHARING_COPY } from "./roadmap-ui.content.ts";
 import type { FormImpact } from "./sharing-scope.ts";
 
-export interface LessonSharingFormProps {
+interface LessonSharingFormProps {
   /** What the form is built from under the plan the reader chose. */
   readonly build: string;
   /** The fields a change adds to this form alone, under the ones both forms have. */

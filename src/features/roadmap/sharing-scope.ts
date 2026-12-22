@@ -20,14 +20,14 @@ export type SharingChange = "none" | "approval" | "field-fix";
 export type FormImpact = "none" | "change" | "check" | "fix";
 
 /** What the material says about a change under a plan, by the words it shows. */
-export type SharingSummary =
+type SharingSummary =
   | "idle"
   | "approval-whole-form"
   | "approval-fields-only"
   | "field-fix";
 
 /** How far a change reaches under a plan: what it asks of each form, whether the administrator's form shows the approval field, and what the material says about it. */
-export interface SharingScope {
+interface SharingScope {
   readonly admin: FormImpact;
   readonly customer: FormImpact;
   readonly hasApprovalField: boolean;
