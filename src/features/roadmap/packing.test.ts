@@ -5,8 +5,10 @@ import type { PackBlock, PackLink, PackStyle } from "./packing.ts";
 import { pullsOf } from "./packing.ts";
 
 const style: PackStyle = {
+  between: { height: 10, width: 10 },
   box: { height: 10, width: 10 },
   inner: 0,
+  line: { height: 8, width: 8 },
   node: { height: 8, width: 8 },
   search: { passes: 1, refinements: 5, steps: 4, turns: [0] },
 };
@@ -127,6 +129,132 @@ describe(pullsOf, () => {
     ).toStrictEqual({ x: 0, y: 20 });
   });
 
+  it("should stop a block by the room kept between blocks rather than the one inside a block when the two differ", () => {
+    // The wall runs from the hub out to 60, so the room of 25 between blocks
+    // stops the block at 85, where the room of 10 would let it in to 70.
+    const wall = fixed("w", column(0, [0, 10, 20, 30, 40, 50, 60]));
+    const [, move] = pullsOf([wall, single("a", { x: 0, y: -160 }, 20)], [], {
+      ...style,
+      between: { height: 25, width: 25 },
+      search: { ...style.search, refinements: 12 },
+    });
+
+    expect(Math.round(move?.y ?? Number.NaN)).toBe(75);
+  });
+
+  it("should stop a block where the line it leads to another block clears a third block's run when it moves in", () => {
+    const hub = { x: 0, y: 0 };
+    const crossing: PackBlock = {
+      ...fixed("r", [{ x: 60, y: -30 }]),
+      runs: [{ from: { x: 60, y: -30 }, joins: ["r"], to: { x: 20, y: -30 } }],
+    };
+    const start = { x: 0, y: -100 };
+    const moveWith = (turns: readonly number[], blocks: readonly PackBlock[]) =>
+      pullsOf(
+        [fixed("h", [hub]), single("a", start, 50), ...blocks],
+        [link([hub, 0], [start, 1], ["h", "a"])],
+        turning(turns)
+      )[1];
+    const clockwise = Math.PI / 4;
+
+    // Turned clockwise, the line from the hub runs across the third block's
+    // run, so the block stays where it stands with that run in the way.
+    expect({
+      across: rounded(Array.of(moveWith([clockwise], [crossing]) ?? hub)),
+      free: rounded(Array.of(moveWith([clockwise], []) ?? hub)),
+    }).toStrictEqual({
+      across: [{ x: 0, y: 0 }],
+      free: [{ x: 35.36, y: 64.64 }],
+    });
+  });
+
+  it.each([
+    { at: "first", hubIndex: 1, movedIndex: 0 },
+    { at: "last", hubIndex: 0, movedIndex: 3 },
+  ])(
+    "should move a block listed $at when a line between two other blocks already crosses a third block's run elsewhere",
+    ({ hubIndex, movedIndex }) => {
+      const hub = { x: 0, y: 0 };
+      const far = { x: 100, y: 0 };
+      const crossed: PackBlock = {
+        ...fixed("r", [{ x: 50, y: 60 }]),
+        runs: [{ from: { x: 50, y: 60 }, joins: ["r"], to: { x: 50, y: -20 } }],
+      };
+      const others = [fixed("h", [hub]), fixed("f", [far]), crossed];
+      const moving = single("a", { x: 0, y: -100 }, 40);
+      const blocks = others.toSpliced(movedIndex, 0, moving);
+
+      expect(
+        rounded(
+          pullsOf(
+            blocks,
+            [link([hub, hubIndex], [far, hubIndex + 1], ["h", "f"])],
+            style
+          )
+        )[movedIndex]
+      ).toStrictEqual({ x: 0, y: 60 });
+    }
+  );
+
+  it("should let a line meet the runs of the two blocks it joins when either moves in", () => {
+    const hub = { x: 0, y: 0 };
+    const start = { x: 0, y: -100 };
+    const block: PackBlock = {
+      ...single("a", start, 40),
+      runs: [{ from: start, joins: ["a"], to: { x: 0, y: -140 } }],
+    };
+    const blocks = [fixed("h", [hub]), block];
+
+    expect({
+      leading: lastMove(
+        pullsOf(blocks, [link([start, 1], [hub, 0], ["a", "h"])], style)
+      ),
+      led: lastMove(
+        pullsOf(blocks, [link([hub, 0], [start, 1], ["h", "a"])], style)
+      ),
+    }).toStrictEqual({ leading: { x: 0, y: 60 }, led: { x: 0, y: 60 } });
+  });
+
+  it("should stop a block where its own run clears a line between two other blocks when it moves in", () => {
+    const hub = { x: 0, y: 0 };
+    const far = { x: 100, y: 0 };
+    const start = { x: 50, y: -100 };
+    const block: PackBlock = {
+      ...single("a", start, 5),
+      runs: [{ from: start, joins: ["a"], to: { x: 50, y: -60 } }],
+    };
+    const move = lastMove(
+      pullsOf(
+        [fixed("h", [hub]), fixed("f", [far]), block],
+        [link([hub, 0], [far, 1], ["h", "f"])],
+        { ...style, search: { ...style.search, refinements: 12 } }
+      )
+    );
+
+    // The run reaches 40 past the block towards the line, so the block stops
+    // 40 short of it.
+    expect(Math.round(move?.y ?? Number.NaN)).toBe(60);
+  });
+
+  it("should move a block when the line it leads to another block passes by the end of a third block's run", () => {
+    const hub = { x: 0, y: 0 };
+    const start = { x: 120, y: -40 };
+    const beside: PackBlock = {
+      ...fixed("r", [{ x: 60, y: -90 }]),
+      runs: [{ from: { x: 60, y: -90 }, joins: ["r"], to: { x: 60, y: -30 } }],
+    };
+
+    expect(
+      lastMove(
+        pullsOf(
+          [fixed("h", [hub]), beside, single("a", start, Math.hypot(90, 30))],
+          [link([hub, 0], [start, 2], ["h", "a"])],
+          style
+        )
+      )
+    ).toStrictEqual({ x: -30, y: 10 });
+  });
+
   it("should let a block pass beside another block's boxes when they stand exactly a gap's room apart", () => {
     expect(
       lastMove(
@@ -153,6 +281,7 @@ describe(pullsOf, () => {
           [],
           {
             ...style,
+            between: { height: 2, width: 10 },
             box: { height: 2, width: 10 },
             node: { height: 1, width: 8 },
           }

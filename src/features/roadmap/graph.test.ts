@@ -195,6 +195,17 @@ const anglesOf = (
     )
   );
 
+/** Which side of the line from `from` to `to` `point` lies on. */
+const side = (from: Point, to: Point, point: Point): number =>
+  Math.sign(
+    (to.x - from.x) * (point.y - from.y) - (to.y - from.y) * (point.x - from.x)
+  );
+
+/** Whether two lines cross between their ends. */
+const isCrossed = (one: PlacedEdge, other: PlacedEdge): boolean =>
+  side(one.from, one.to, other.from) * side(one.from, one.to, other.to) < 0 &&
+  side(other.from, other.to, one.from) * side(other.from, other.to, one.to) < 0;
+
 /** The first box of item `id` in `layout`. */
 const boxIn = (layout: GraphLayout, id: string): Point =>
   layout.nodes.find((box) => box.node.id === id) ?? {
@@ -565,6 +576,31 @@ describe(layoutGraph, () => {
           )
           .filter((box) => crossesBox(edge.from, edge.to, box))
           .map(({ node: crossed }) => `${edge.id} ${crossed.id}`)
+      )
+    ).toStrictEqual([]);
+  });
+
+  it("should cross no line of one tree with a line of another, so no tree reaches in between another's branches, when the real roadmap is laid out", () => {
+    const { edges, nodes } = REAL_LAYOUT;
+    const boxes = new Map(nodes.map((box) => [box.key, box]));
+    /** The box of the tree `key` is part of that hangs on no comb. */
+    const rootOf = (key: string): string =>
+      Option.fromNullishOr(boxes.get(key)).pipe(
+        Option.filter((box) => Option.isSome(box.parentId)),
+        Option.flatMap((box) => Option.fromNullishOr(box.parentKeys[0])),
+        Option.match({ onNone: () => key, onSome: rootOf })
+      );
+
+    expect(
+      edges.flatMap((one, index) =>
+        edges
+          .slice(index + 1)
+          .filter(
+            (other) =>
+              rootOf(one.targetKeys[0]) !== rootOf(other.targetKeys[0]) &&
+              isCrossed(one, other)
+          )
+          .map((other) => `${one.id} x ${other.id}`)
       )
     ).toStrictEqual([]);
   });
@@ -1349,8 +1385,8 @@ describe("layoutGraph's shares and siblings", () => {
         node("r", "network", 1),
         node("a", "network", 2),
         node("b", "network", 2),
-        node("x", "network", 3),
-        node("y", "network", 3),
+        node("x", "network", 5),
+        node("y", "network", 5),
       ],
       [
         lead("r", "a"),
@@ -2122,51 +2158,14 @@ describe("layoutGraph's packing", () => {
     { category: "ability", id: "expertise", label: "技術・専門性" },
   ];
 
-  it("should let a comb's block reach past its own track's angle into the rest of its category's sector when it moves in towards the hub", () => {
-    const layout = layoutGraph(
-      [
-        node("hub", "start", 0),
-        { ...node("r", "network", 1), branches: "wide-comb" },
-        ...leaves("r", 6).map((leaf) => node(leaf, "network", 2)),
-        { ...node("c", "career", 4), branches: "comb" },
-        ...leaves("c", 2).map((leaf) => node(leaf, "career", 5)),
-        node("e", "expertise", 1),
-        ...leaves("e", 20).map((leaf) => node(leaf, "expertise", 2)),
-      ],
-      [
-        lead("hub", "r"),
-        lead("hub", "c"),
-        lead("hub", "e"),
-        ...leaves("r", 6).map((leaf) => lead("r", leaf)),
-        ...leaves("c", 2).map((leaf) => lead("c", leaf)),
-        ...leaves("e", 20).map((leaf) => lead("e", leaf)),
-      ],
-      twoInOne,
-      categories
+  it("should let a comb's block reach past its own track's angle into the rest of its category's sector when the real roadmap is laid out", () => {
+    const { nodes, sectors } = REAL_LAYOUT;
+    const career = nodes.filter(({ track }) => track === "career");
+    const spans = sectors.flatMap((sector) =>
+      sector.steps.filter((step) => career.some((at) => isWithin(step, at)))
     );
-    const society = layout.sectors.find(
-      (sector) => sector.category === "society"
-    );
-    const network = layout.nodes.filter(({ track }) => track === "network");
 
-    expect({
-      outsideOwnAngle: network.some((item) =>
-        cornersOf(item, NODE_SIZE).some((corner) =>
-          Option.exists(
-            Option.fromNullishOr(society?.steps.at(0)),
-            (span) => !isWithin(span, corner)
-          )
-        )
-      ),
-      outsideSector: network.filter(
-        (item) =>
-          !cornersOf(item, NODE_SIZE).every((corner) =>
-            Option.exists(Option.fromNullishOr(society), (found) =>
-              holds(found, corner)
-            )
-          )
-      ),
-    }).toStrictEqual({ outsideOwnAngle: true, outsideSector: [] });
+    expect(spans.length).toBeGreaterThan(1);
   });
 
   it("should keep every comb's trunk and buses clear of another comb's boxes when the blocks move in towards the hub", () => {

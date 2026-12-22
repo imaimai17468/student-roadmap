@@ -55,16 +55,20 @@ export interface PackBlock {
 
 /**
  * What the packing keeps and how it looks. `box` is the room a box takes with
- * the gap kept round it, `node` the box a line must not cross, and `inner`
- * the radius every corner stays outside. Every block is tried `passes` times;
- * each time at `steps` distances from its least one out to where it stands,
- * on each of `turns`, the angles in radians it may turn around the hub, and
- * the first clear distance is refined by `refinements` halvings towards the
- * step before it.
+ * the gap kept round it inside its block, `between` the wider room it takes
+ * against another block's boxes, so the blocks read as apart, and `line` the
+ * room round it a line between two blocks keeps out of. `node` is the box
+ * itself, which a run must not cross, and `inner` the radius every corner
+ * stays outside. Every block is tried `passes` times; each time at `steps`
+ * distances from its least one out to where it stands, on each of `turns`,
+ * the angles in radians it may turn around the hub, and the first clear
+ * distance is refined by `refinements` halvings towards the step before it.
  */
 export interface PackStyle {
+  readonly between: BoxSize;
   readonly box: BoxSize;
   readonly inner: number;
+  readonly line: BoxSize;
   readonly node: BoxSize;
   readonly search: {
     readonly passes: number;
@@ -103,8 +107,9 @@ const replacedAt = (
  * Moves each block, keeping its shape, to where its box furthest from the
  * hub comes nearest the hub while the block stays clear: every corner of its
  * boxes inside its range and at least `style.inner` from the hub, no box
- * closer to another block's box than `style.box` allows, no run or link it
- * carries crossing a box it does not join, and no box of its own across
+ * closer to another block's box than `style.between` allows, no run or link it
+ * carries crossing a box it does not join, no link crossing another block's
+ * run, and no box of its own across
  * another block's run or a link between other blocks. A block that is clear
  * where it stands moves only where that brings its furthest box in by more
  * than a row, so one that already sits close keeps its place. One that is not
@@ -126,7 +131,7 @@ export const pullsOf = (
     crossed: readonly PackBox[]
   ): boolean =>
     crossed.some(
-      (box) => !joins.includes(box.id) && crossesBox(from, to, box, style.node)
+      (box) => !joins.includes(box.id) && crossesBox(from, to, box, style.line)
     );
   // Each run as the rectangle a box's centre must stay outside of to keep
   // clear of it: the one spanning the run's two ends, grown by half a box
@@ -172,8 +177,8 @@ export const pullsOf = (
       mine.body.block.boxes.every((box) =>
         theirs.body.block.boxes.every(
           (other) =>
-            Math.abs(other.x + apart.x - box.x) >= style.box.width ||
-            Math.abs(other.y + apart.y - box.y) >= style.box.height
+            Math.abs(other.x + apart.x - box.x) >= style.between.width ||
+            Math.abs(other.y + apart.y - box.y) >= style.between.height
         )
       ) &&
       isRunsClearOf(mine.body, theirs.body.block.boxes, apart) &&
@@ -183,6 +188,39 @@ export const pullsOf = (
       })
     );
   };
+  /**
+   * Whether `line`, joining the blocks at `ends`, crosses a run of another
+   * block standing at `offsets`, where the block at `moved` carries the line
+   * or the run.
+   */
+  const isAcrossRuns = (
+    [from, to]: readonly [Point, Point],
+    ends: readonly number[],
+    moved: number,
+    offsets: readonly Point[]
+  ): boolean =>
+    Array.zip(bodies, offsets).some(
+      ([body, by], at) =>
+        !ends.includes(at) &&
+        (at === moved || ends.includes(moved)) &&
+        body.block.runs.some((run) =>
+          crossesBox(
+            from,
+            to,
+            shift(
+              {
+                x: (run.from.x + run.to.x) / 2,
+                y: (run.from.y + run.to.y) / 2,
+              },
+              by
+            ),
+            {
+              height: Math.abs(run.to.y - run.from.y),
+              width: Math.abs(run.to.x - run.from.x),
+            }
+          )
+        )
+    );
   /**
    * Whether `body`, the block at `index`, is clear once moved by `by`, the
    * other blocks standing at `offsets`.
@@ -234,6 +272,12 @@ export const pullsOf = (
                 [shift(link.from, fromBy), shift(link.to, toBy)],
                 link.joins,
                 crossable(link)
+              ) ||
+              isAcrossRuns(
+                [shift(link.from, fromBy), shift(link.to, toBy)],
+                [link.fromBlock, link.toBlock],
+                index,
+                placedAt
               )
           )
       )
