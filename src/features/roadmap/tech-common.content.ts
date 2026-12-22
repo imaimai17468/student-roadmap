@@ -5,17 +5,420 @@ import { TECH_LESSON_LINES } from "./tech-lessons.content.ts";
 export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tc-git",
-    links: [
-      { label: "Pro Git（日本語版）", url: "https://git-scm.com/book/ja/v2" },
-      {
-        label: "Learn Git Branching（日本語）",
-        url: "https://learngitbranching.js.org/?locale=ja",
-      },
-    ],
+    lines: TECH_LESSON_LINES["tc-git"],
     summary:
-      "Git で変更の履歴を残し、GitHub で人とコードを共有してみる。前の状態に戻したり、別々に進めた変更をまとめたりできるようになる。",
+      "変更の履歴を残すことで広がる開発の進め方と、GitとGitHubの役割を、案内役と話しながら知る。",
     timing: "いつでも",
     title: "Git・GitHub",
+    under: [
+      {
+        id: "tc-git-record",
+        lines: TECH_LESSON_LINES["tc-git-record"],
+        summary:
+          "変更をどのような単位で記録し、後から使える履歴を残すかを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "変更を記録する",
+        under: [
+          {
+            id: "tc-git-repository",
+            links: [
+              {
+                label: "サル先生のGit入門「新しいリポジトリを作成する」",
+                url: "https://backlog.com/ja/git-tutorial/intro/07/",
+              },
+              {
+                label: "Pro Git「Git リポジトリの取得」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-Git-%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%AE%E5%8F%96%E5%BE%97",
+              },
+              {
+                label: "Pro Git「最初のGitの構成」",
+                url: "https://git-scm.com/book/ja/v2/%E4%BD%BF%E3%81%84%E5%A7%8B%E3%82%81%E3%82%8B-%E6%9C%80%E5%88%9D%E3%81%AEGit%E3%81%AE%E6%A7%8B%E6%88%90",
+              },
+            ],
+            summary:
+              "練習用のフォルダでgit initを実行し、別の練習用リポジトリをgit cloneで複製してみる。Gitで管理される作業場所の作り方と、既存の履歴を取得して作業を始める方法が分かる。",
+            timing: "いつでも",
+            title: "リポジトリ",
+          },
+          {
+            id: "tc-git-commit",
+            links: [
+              {
+                label: "サル先生のGit入門「ファイルをコミットする」",
+                url: "https://backlog.com/ja/git-tutorial/intro/08/",
+              },
+              {
+                label: "Pro Git「変更内容のリポジトリへの記録」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E5%A4%89%E6%9B%B4%E5%86%85%E5%AE%B9%E3%81%AE%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%B8%E3%81%AE%E8%A8%98%E9%8C%B2",
+              },
+            ],
+            summary:
+              "練習用リポジトリで複数のファイルを変更し、そのうちの一部をgit addで選んで、git commitで記録してみる。ファイルを保存することと、変更を選んで履歴に残すことの違いが分かる。",
+            timing: "リポジトリを作ったら",
+            title: "コミット",
+          },
+          {
+            id: "tc-git-history",
+            links: [
+              {
+                label: "GitHub Skills「Introduction to Git」（英語）",
+                url: "https://github.com/skills/introduction-to-git",
+              },
+              {
+                label: "Pro Git「コミット履歴の閲覧」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E3%82%B3%E3%83%9F%E3%83%83%E3%83%88%E5%B1%A5%E6%AD%B4%E3%81%AE%E9%96%B2%E8%A6%A7",
+              },
+              {
+                label: "Pro Git「変更内容のリポジトリへの記録」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E5%A4%89%E6%9B%B4%E5%86%85%E5%AE%B9%E3%81%AE%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%B8%E3%81%AE%E8%A8%98%E9%8C%B2",
+              },
+            ],
+            summary:
+              "いくつかのコミットを作り、git status、git diff、git log、git showで現在の変更と過去の変更を調べてみる。どのファイルが変わったのか、いつ目的の変更が加わったのかを、Gitの記録から確認できるようになる。",
+            timing: "何度かコミットしたら",
+            title: "差分と履歴の確認",
+          },
+          {
+            id: "tc-git-ignore",
+            links: [
+              {
+                label: "Pro Git「変更内容のリポジトリへの記録」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E5%A4%89%E6%9B%B4%E5%86%85%E5%AE%B9%E3%81%AE%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%B8%E3%81%AE%E8%A8%98%E9%8C%B2",
+              },
+              {
+                label: "Git 公式「gitignore」（英語）",
+                url: "https://git-scm.com/docs/gitignore",
+              },
+            ],
+            summary:
+              "練習用リポジトリに生成ファイルや架空の設定ファイルを作り、.gitignoreに記述して管理対象から外してみる。すでに追跡されているファイルには.gitignoreの追加だけでは効果がないことも確かめる。",
+            timing: "管理したくないファイルができたら",
+            title: ".gitignore",
+          },
+          {
+            id: "tc-git-branch",
+            links: [
+              {
+                label: "サル先生のGit入門「ブランチを作成する」",
+                url: "https://backlog.com/ja/git-tutorial/stepup/07/",
+              },
+              {
+                label: "Learn Git Branching（日本語）",
+                url: "https://learngitbranching.js.org/?locale=ja",
+              },
+              {
+                label: "Git 公式「git-switch」（英語）",
+                url: "https://git-scm.com/docs/git-switch",
+              },
+            ],
+            summary:
+              "git switch -cで新しいブランチを作り、そこでコミットした後、元のブランチに切り替えてファイルの状態を比べてみる。ブランチごとに異なる変更を進められることと、ブランチがコミットを指していることが分かる。",
+            timing: "何度かコミットしたら",
+            title: "ブランチ",
+          },
+        ],
+      },
+      {
+        id: "tc-git-remote",
+        lines: TECH_LESSON_LINES["tc-git-remote"],
+        summary:
+          "手元とリモートのリポジトリがそれぞれ持つ履歴と、その間で変更をやり取りする仕組みを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "リモートとGitHub",
+        under: [
+          {
+            id: "tc-git-origin",
+            links: [
+              {
+                label: "Pro Git「リモートでの作業」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E3%81%A7%E3%81%AE%E4%BD%9C%E6%A5%AD",
+              },
+              {
+                label: "Git 公式「git-remote」（英語）",
+                url: "https://git-scm.com/docs/git-remote",
+              },
+            ],
+            summary:
+              "自分の練習用GitHubリポジトリをクローンし、git remote -vでoriginが指すURLを確認した後、git remote renameで別の名前に変更してみる。originは複製元に付けられたリモートの名前であり、変更可能であることが分かる。",
+            timing: "リポジトリをクローンしたら",
+            title: "リモートとorigin",
+          },
+          {
+            id: "tc-git-sync",
+            links: [
+              {
+                label: "Learn Git Branching（日本語）",
+                url: "https://learngitbranching.js.org/?locale=ja",
+              },
+              {
+                label: "Pro Git「リモートブランチ」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E6%A9%9F%E8%83%BD-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81",
+              },
+            ],
+            summary:
+              "自分の練習用リポジトリを二つのフォルダにクローンし、片方で変更をプッシュして、もう片方でfetchとpullを順に試してみる。リモートの情報を取得すること、自分のブランチに変更を取り込むこと、自分の変更をリモートへ送ることの違いが分かる。",
+            timing: "リモートを登録したら",
+            title: "fetch・pull・push",
+          },
+          {
+            id: "tc-git-pull-request",
+            links: [
+              {
+                label: "GitHub Skills「Introduction to GitHub」（英語）",
+                url: "https://github.com/skills/introduction-to-github",
+              },
+              {
+                label: "GitHub Docs「Hello World」",
+                url: "https://docs.github.com/ja/get-started/using-github/hello-world",
+              },
+              {
+                label: "GitHub Docs「プルリクエストについて」",
+                url: "https://docs.github.com/ja/pull-requests/get-started/about-pull-requests",
+              },
+            ],
+            summary:
+              "自分の練習用GitHubリポジトリでブランチを作り、変更を加えてプルリクエストを開き、差分を確認してからマージしてみる。どのブランチからどのブランチへ変更を取り込む提案なのかを、GitHub上で確認できるようになる。",
+            timing: "いつでも",
+            title: "プルリクエスト",
+          },
+        ],
+      },
+      {
+        id: "tc-git-combine",
+        lines: TECH_LESSON_LINES["tc-git-combine"],
+        summary:
+          "異なる変更を取り込むときに、履歴の形やほかの人の作業への影響を考える視点を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "履歴をまとめる",
+        under: [
+          {
+            id: "tc-git-merge-rebase",
+            links: [
+              {
+                label: "Learn Git Branching（日本語）",
+                url: "https://learngitbranching.js.org/?locale=ja",
+              },
+              {
+                label: "サル先生のGit入門「rebaseでマージする」",
+                url: "https://backlog.com/ja/git-tutorial/stepup/13/",
+              },
+              {
+                label: "Pro Git「リベース」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E6%A9%9F%E8%83%BD-%E3%83%AA%E3%83%99%E3%83%BC%E3%82%B9",
+              },
+            ],
+            summary:
+              "二つのブランチで変更が分岐した状態を練習用リポジトリに作り、同じ変更をmergeとrebaseでそれぞれ取り込んで、コミットのつながりとIDを比べてみる。ファイルの状態が同じになっても、履歴の形が異なることが分かる。",
+            timing: "ブランチを使ったら",
+            title: "merge・rebase",
+          },
+          {
+            id: "tc-git-conflict",
+            links: [
+              {
+                label: "サル先生のGit入門「マージでの衝突を解決する」",
+                url: "https://backlog.com/ja/git-tutorial/stepup/12/",
+              },
+              {
+                label: "GitHub Skills「Resolve merge conflicts」（英語）",
+                url: "https://github.com/skills/resolve-merge-conflicts",
+              },
+              {
+                label: "Pro Git「ブランチとマージの基本」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E6%A9%9F%E8%83%BD-%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E3%81%A8%E3%83%9E%E3%83%BC%E3%82%B8%E3%81%AE%E5%9F%BA%E6%9C%AC",
+              },
+            ],
+            summary:
+              "練習用リポジトリの二つのブランチで同じファイルの同じ行に異なる変更を加え、マージ時のコンフリクトを意図的に起こしてみる。両方の変更を確認して解消したり、マージを中断したりすることで、Gitが自動で判断できない変更の扱い方が分かる。",
+            timing: "ブランチを使ったら",
+            title: "コンフリクトの解消",
+          },
+          {
+            id: "tc-git-rebase-interactive",
+            links: [
+              {
+                label: "サル先生のGit入門「rebase -i でコミットをまとめる」",
+                url: "https://backlog.com/ja/git-tutorial/stepup/32/",
+              },
+              {
+                label: "Learn Git Branching（日本語）",
+                url: "https://learngitbranching.js.org/?locale=ja",
+              },
+              {
+                label: "Pro Git「歴史の書き換え」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%81%95%E3%81%BE%E3%81%96%E3%81%BE%E3%81%AA%E3%83%84%E3%83%BC%E3%83%AB-%E6%AD%B4%E5%8F%B2%E3%81%AE%E6%9B%B8%E3%81%8D%E6%8F%9B%E3%81%88",
+              },
+            ],
+            summary:
+              "練習用リポジトリの未共有のブランチに複数のコミットを作り、対話的リベースでコミットをまとめたり、メッセージを変更したりしてみる。作業の結果を維持しながら履歴を整理できることと、コミットのIDが変わることを確かめる。",
+            timing: "コミットをまとめたくなったら",
+            title: "rebase -i",
+          },
+          {
+            id: "tc-git-cherry-pick",
+            links: [
+              {
+                label: "サル先生のGit入門「cherry-pick」",
+                url: "https://backlog.com/ja/git-tutorial/stepup/31/",
+              },
+              {
+                label: "Learn Git Branching（日本語）",
+                url: "https://learngitbranching.js.org/?locale=ja",
+              },
+              {
+                label: "Git 公式「git-cherry-pick」（英語）",
+                url: "https://git-scm.com/docs/git-cherry-pick",
+              },
+            ],
+            summary:
+              "練習用リポジトリの一方のブランチに複数の独立した変更を記録し、そのうち一つのコミットの変更を別のブランチにcherry-pickで取り込んでみる。ブランチ全体を統合せずに、目的の変更を新しいコミットとして取り込めることが分かる。",
+            timing: "ブランチを使ったら",
+            title: "cherry-pick",
+          },
+        ],
+      },
+      {
+        id: "tc-git-undo",
+        lines: TECH_LESSON_LINES["tc-git-undo"],
+        summary:
+          "どの状態に戻りたいのか、何を残しておきたいのかによって異なる、変更の取り消し方と復元の可能性を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "取り消しと復元",
+        under: [
+          {
+            id: "tc-git-restore",
+            links: [
+              {
+                label: "Git 公式「git-restore」（英語）",
+                url: "https://git-scm.com/docs/git-restore/",
+              },
+              {
+                label: "Pro Git「作業のやり直し」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E4%BD%9C%E6%A5%AD%E3%81%AE%E3%82%84%E3%82%8A%E7%9B%B4%E3%81%97",
+              },
+            ],
+            summary:
+              "練習用ファイルを変更してステージングした後、git restore --stagedでコミットの対象から外し、git restoreでファイルの変更も取り消してみる。記録する対象から変更を外すことと、作業中の変更自体を失うことの違いが分かる。",
+            timing: "コミットを試したら",
+            title: "未コミットの変更の取り消し",
+          },
+          {
+            id: "tc-git-reset-revert",
+            links: [
+              {
+                label: "サル先生のGit入門「revert」",
+                url: "https://backlog.com/ja/git-tutorial/stepup/29/",
+              },
+              {
+                label: "サル先生のGit入門「reset」",
+                url: "https://backlog.com/ja/git-tutorial/stepup/30/",
+              },
+              {
+                label: "Learn Git Branching（日本語）",
+                url: "https://learngitbranching.js.org/?locale=ja",
+              },
+            ],
+            summary:
+              "練習用リポジトリに同じ履歴を持つ二つのブランチを用意し、一方ではgit reset --soft HEAD~1、もう一方ではgit revert HEADを試してみる。コミットを履歴から外して変更を手元に残す方法と、打ち消す変更を新しいコミットにする方法の違いが分かる。",
+            timing: "コミットを取り消したくなったら",
+            title: "コミットの取り消し",
+          },
+          {
+            id: "tc-git-stash",
+            links: [
+              {
+                label: "Pro Git「作業の隠しかたと消しかた」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%81%95%E3%81%BE%E3%81%96%E3%81%BE%E3%81%AA%E3%83%84%E3%83%BC%E3%83%AB-%E4%BD%9C%E6%A5%AD%E3%81%AE%E9%9A%A0%E3%81%97%E3%81%8B%E3%81%9F%E3%81%A8%E6%B6%88%E3%81%97%E3%81%8B%E3%81%9F",
+              },
+              {
+                label: "Git 公式「git-stash」（英語）",
+                url: "https://git-scm.com/docs/git-stash.html",
+              },
+            ],
+            summary:
+              "練習用リポジトリの追跡済みファイルを変更し、git stashで変更を退避した後、別のブランチで作業してから元のブランチに戻り、git stash applyで取り出してみる。作業途中の変更をコミットせずに一時保存できることが分かる。",
+            timing: "作業を中断したくなったら",
+            title: "stash",
+          },
+          {
+            id: "tc-git-reflog",
+            links: [
+              {
+                label: "Git 公式「git-reflog」（英語）",
+                url: "https://git-scm.com/docs/git-reflog",
+              },
+            ],
+            summary:
+              "練習用リポジトリでコミットを作り、resetでブランチを以前の位置に戻した後、git reflogから移動前のコミットを探して新しいブランチを作ってみる。通常の履歴から見つけにくくなったコミットを、手元の参照の移動記録から復元できる場合があることを知る。",
+            timing: "resetを試したら",
+            title: "reflog",
+          },
+        ],
+      },
+      {
+        id: "tc-git-secrets",
+        lines: TECH_LESSON_LINES["tc-git-secrets"],
+        summary:
+          "秘密情報がGitの履歴に残ってしまったときに、被害の拡大を防ぐための対応と履歴を扱う際の注意点を、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "履歴に残った秘密情報",
+        under: [
+          {
+            id: "tc-git-revoke",
+            links: [
+              {
+                label:
+                  "GitHub Skills「Introduction to secret scanning」（英語）",
+                url: "https://github.com/skills/introduction-to-secret-scanning",
+              },
+              {
+                label:
+                  "GitHub Docs「シークレット スキャンからのアラートの解決」",
+                url: "https://docs.github.com/ja/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/resolving-alerts",
+              },
+              {
+                label: "GitHub Docs「リポジトリからの機微なデータの削除」",
+                url: "https://docs.github.com/ja/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+              },
+            ],
+            summary:
+              "架空のトークンが練習用リポジトリで公開された場面を想定し、古いトークンを無効にして、新しいトークンだけを受け付ける状態にする処理を手元で模擬してみる。履歴から情報を消すより先に、漏れた情報を使ったアクセスを防ぐ理由が分かる。",
+            timing: "APIキーを知ったら",
+            title: "鍵の無効化・再発行",
+          },
+          {
+            id: "tc-git-purge",
+            links: [
+              {
+                label: "GitHub Docs「リポジトリからの機微なデータの削除」",
+                url: "https://docs.github.com/ja/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+              },
+            ],
+            summary:
+              "外部に公開していない練習用リポジトリに架空の値を書いた.envをコミットし、ファイルを削除した後も以前のコミットに残っていることを確かめ、新しくクローンした練習用の複製でgit-filter-repoによる除去を試してみる。ファイルの削除と履歴の書き換えの違いを知り、書き換え前の複製には情報が残っていることも確認する。",
+            timing: "履歴の書き換えを知ったら",
+            title: "履歴からの除去",
+          },
+          {
+            id: "tc-git-pre-commit",
+            links: [
+              {
+                label: "Pro Git「Git フック」",
+                url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA-Git-%E3%83%95%E3%83%83%E3%82%AF",
+              },
+              {
+                label: "GitHub Docs「プッシュプロテクション」",
+                url: "https://docs.github.com/ja/code-security/concepts/secret-security/push-protection",
+              },
+            ],
+            summary:
+              "練習用リポジトリのソースコードに架空の秘密情報を書き、コミットする前にgit diff --cachedで見つける仕組みや、特定の文字列を検出したらコミットを中断するGitフックを試してみる。自分で変更を確認する方法と、機械的な検査による事故の予防方法が分かる。",
+            timing: "コミットを試したら",
+            title: "コミット前の検査",
+          },
+        ],
+      },
+    ],
   },
   {
     id: "tc-cli",
