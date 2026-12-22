@@ -28,15 +28,25 @@ export interface StartChoice {
   readonly starts: readonly Start[];
 }
 
-/** What the guide shows, and how that came on screen. */
-export type StartGuide =
-  | { readonly kind: "closed" }
-  | { readonly kind: "choosing"; readonly motion: Motion }
-  | {
-      readonly choice: StartChoice;
-      readonly kind: "chosen";
-      readonly motion: Motion;
-    };
+/** A question to read by, and the items that look at it from different fields, in no order to follow. */
+export interface ThemeRead {
+  readonly id: string;
+  readonly introduction: string;
+  readonly itemIds: readonly string[];
+  readonly label: string;
+}
+
+/** A view of the guide: the choices, what one leads to, the themes, or what one gathers. */
+export type StartGuideView =
+  | { readonly kind: "choosing" }
+  | { readonly choice: StartChoice; readonly kind: "chosen" }
+  | { readonly kind: "choosing-theme" }
+  | { readonly kind: "theme"; readonly theme: ThemeRead };
+
+/** The guide on screen, and how the view it shows came there. */
+export type OpenStartGuide = StartGuideView & { readonly motion: Motion };
+
+export type StartGuide = { readonly kind: "closed" } | OpenStartGuide;
 
 export const CLOSED_GUIDE: StartGuide = { kind: "closed" };
 
@@ -65,7 +75,7 @@ export const shownGuideOf = (
 /** What a card's first button does: opens the lesson one way or the other, or shows an item that has none. */
 type StartAction = "detail" | "read" | "readAhead";
 
-/** An item a choice leads to, as its card shows it. */
+/** An item a choice or a theme leads to, as its card shows it. */
 export interface StartEntry {
   readonly action: StartAction;
   readonly id: string;
@@ -139,11 +149,19 @@ const cardOf = (id: string, sources: StartSources): Option.Option<StartEntry> =>
     }))
   );
 
-/** The cards of the items `choice` leads to, leaving out one the map does not hold. */
+/** The cards of the items `ids`, in their order, leaving out one the map does not hold. */
+export const itemCardsOf = (
+  ids: readonly string[],
+  sources: StartSources
+): readonly StartEntry[] =>
+  ids.flatMap((id) => Option.toArray(cardOf(id, sources)));
+
+/** The cards of the items `choice` leads to. */
 export const startCardsOf = (
   choice: StartChoice,
   sources: StartSources
 ): readonly StartEntry[] =>
-  choice.starts
-    .flatMap((start) => startIdsOf(start, sources.links))
-    .flatMap((id) => Option.toArray(cardOf(id, sources)));
+  itemCardsOf(
+    choice.starts.flatMap((start) => startIdsOf(start, sources.links)),
+    sources
+  );

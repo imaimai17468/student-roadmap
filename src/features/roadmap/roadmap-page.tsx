@@ -1249,17 +1249,14 @@ export const RoadmapPage = () => {
         <StartGuideDialog
           guide={shownGuide}
           lessonId={panel.lessonId}
-          onChoose={(choice) => {
-            setStartGuide({ choice, kind: "chosen", motion: currentMotion() });
-          }}
-          onChooseAgain={() => {
-            setStartGuide({ kind: "choosing", motion: currentMotion() });
-          }}
           onClose={closeStartGuide}
           onRead={(id) => {
             startLesson(id, "start-guide");
           }}
           onShowOnMap={showStartOnMap}
+          onShowView={(view) => {
+            setStartGuide({ ...view, motion: currentMotion() });
+          }}
           sources={{
             boxesById: BOX_KEYS_BY_ID,
             links: EDGES,

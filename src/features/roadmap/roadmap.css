@@ -148,6 +148,13 @@ html:has([data-map-canvas]) {
   }
 }
 
+/* Four cards stand two by two, since three to a row would leave the last alone. */
+@media (min-width: 64rem) {
+  [data-start-cards]:not(:has(> :nth-child(4):last-child)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 [data-start-guide]::backdrop {
   background: var(--map-dim);
   touch-action: none;
