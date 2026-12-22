@@ -70,6 +70,10 @@ export default defineConfig({
     // one, and now covers the suites that did not. It does not reach timers or
     // the DOM.
     restoreMocks: true,
+    // A test that draws the whole map page and presses through it takes up to
+    // 2 seconds on a laptop, and passes Vitest's default limit of 5 on a CI
+    // runner with coverage on.
+    testTimeout: 20_000,
     // `isolate: false` shares a worker between files, so an `import.meta.env`
     // stub a test leaves behind reaches the files that run after it.
     unstubEnvs: true,
