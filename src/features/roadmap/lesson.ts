@@ -1,4 +1,4 @@
-import { Array, Predicate, Schema } from "effect";
+import { Array, Predicate } from "effect";
 import type {
   LessonCode,
   LessonComparison,
@@ -121,8 +121,7 @@ export const classifyLineOnScreen = (position: LessonPosition): BubbleContent =>
  * as the reader chose: typing in a piece at a time, or with no effect, whole
  * at once.
  */
-export const TextEffectSchema = Schema.Literals(["typing", "none"]);
-export type TextEffect = typeof TextEffectSchema.Type;
+export type TextEffect = "typing" | "none";
 
 /**
  * How a line's text comes onto the screen: typing in a piece at a time, as

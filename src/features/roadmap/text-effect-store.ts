@@ -1,6 +1,5 @@
 import { Option, Schema } from "effect";
 import type { TextEffect } from "./lesson.ts";
-import { TextEffectSchema } from "./lesson.ts";
 import type { ProgressStorage } from "./progress-store.ts";
 
 /** The effect a reader who never chose one reads with. */
@@ -12,7 +11,12 @@ const DEFAULT_TEXT_EFFECT: TextEffect = "typing";
  */
 export const TEXT_EFFECT_STORAGE_KEY = "student-roadmap:text-effect:v1";
 
-const decodeTextEffect = Schema.decodeUnknownOption(TextEffectSchema);
+/**
+ * The saved text that reads as a choice. Turning the effect off is the one
+ * choice that differs from the default, so a saved "typing" reads the same as
+ * nothing saved.
+ */
+const decodeTextEffect = Schema.decodeUnknownOption(Schema.Literals(["none"]));
 
 export interface TextEffectStore {
   /** The effect the reader chose last, or the default where they never chose one. */
@@ -24,7 +28,7 @@ export interface TextEffectStore {
 /**
  * Keeps the text effect the reader chose in `storage`, so it holds across
  * lessons, visits and tabs: a choice saved in another tab wins over the one
- * this tab made. Text that is not one of the effects reads as no choice.
+ * this tab made.
  * Where storage refuses to save the reader's choice, the choice made during
  * this visit wins over whatever storage holds until a later choice is saved
  * or the page closes.
