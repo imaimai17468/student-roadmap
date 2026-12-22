@@ -521,6 +521,11 @@ const openGuide = (choice: string, progress: Saved = {}) => {
   return page;
 };
 
+/** Presses the guide's way to the lessons saved to read later, which are `count`. */
+const pressSaved = (page: ReturnType<typeof openPage>, count: number) => {
+  page.press(`あとで読む${count}件`);
+};
+
 /** The page on a device that saved the lessons `ids` to read later, with the guide open on them. */
 const openReadLater = (...ids: readonly string[]) => {
   standInForDialog();
@@ -528,11 +533,11 @@ const openReadLater = (...ids: readonly string[]) => {
     ...TOUR_SEEN,
     [READ_LATER_STORAGE_KEY, encodeReadLater(ids)],
   ]);
-  const openList = () => {
+  const openList = (count: number) => {
     page.press("どこから始める？");
-    page.press("あとで読む");
+    pressSaved(page, count);
   };
-  openList();
+  openList(ids.length);
   const card = (name: string) => within(page.getByRole("listitem", { name }));
   return {
     ...page,
@@ -555,20 +560,40 @@ const focused = () => [
   document.activeElement?.getAttribute("aria-describedby")?.split(" ")[0],
 ];
 
+const CHOICE_LABELS = [
+  ...START_CHOICES.map(({ label }) => label),
+  "寄り道する",
+];
+
+/** The words on the buttons of the guide, in order, the one that closes it first. */
+const waysIn = (page: ReturnType<typeof openPage>) =>
+  within(page.getByRole("dialog"))
+    .getAllByRole("button")
+    .map((button) => button.textContent);
+
 describe("the guide to where to start", () => {
-  it("should offer the goals and the group of jobs, with a side trip and the lessons to read later below, when it is opened", () => {
+  it("should offer the goals, the group of jobs and a side trip alone, with focus on the first, when no lesson is saved to read later", () => {
     standInForDialog();
     const page = openPage({});
     page.press("どこから始める？");
 
-    expect(
-      within(page.getByRole("dialog"))
-        .getAllByRole("listitem")
-        .map((item) => item.textContent)
-    ).toStrictEqual([
-      ...START_CHOICES.map(({ label }) => label),
-      "寄り道する",
-      "あとで読む",
+    expect([waysIn(page), document.activeElement?.textContent]).toStrictEqual([
+      ["", ...CHOICE_LABELS],
+      CHOICE_LABELS[0],
+    ]);
+  });
+
+  it("should offer the lessons saved to read later before the choices, with how many there are and focus on them, when some are saved", () => {
+    standInForDialog();
+    const page = openPage({}, [
+      ...TOUR_SEEN,
+      [READ_LATER_STORAGE_KEY, encodeReadLater(["te-start", "te-beyond"])],
+    ]);
+    page.press("どこから始める？");
+
+    expect([waysIn(page), document.activeElement?.textContent]).toStrictEqual([
+      ["", "あとで読む2件", ...CHOICE_LABELS],
+      "あとで読む2件",
     ]);
   });
 
@@ -984,7 +1009,7 @@ describe("the lessons to read later", () => {
     page.press("別の話");
     const isNextSaved = page.queryByRole("button", savedButton) !== null;
     page.press("入口を選び直す");
-    page.press("あとで読む");
+    pressSaved(page, 1);
 
     expect([isNextSaved, page.story()]).toStrictEqual([false, title]);
   });
@@ -999,11 +1024,7 @@ describe("the lessons to read later", () => {
     fireEvent.click(page.getByRole("button", saveButton));
     const isShownSaved = page.queryByRole("button", savedButton) !== null;
     page.press("どこから始める？");
-    fireEvent.click(
-      within(page.getByRole("dialog")).getByRole("button", {
-        name: "あとで読む",
-      })
-    );
+    pressSaved(page, 2);
 
     expect({
       ids: within(page.getByRole("dialog"))
@@ -1025,14 +1046,12 @@ describe("the lessons to read later", () => {
     expect(page.queryByRole("button", { name: "あとで読む" })).toBeNull();
   });
 
-  it("should say how to save when nothing is saved", () => {
-    const page = openReadLater();
+  it("should focus the first choice when the reader goes back after taking off every lesson", () => {
+    const page = openReadLater("te-start");
+    page.toggle("勉強の始め方");
+    page.press("入口を選び直す");
 
-    expect([
-      page.titles(),
-      page.queryByText(/まだ何も保存していません/u) === null,
-      document.activeElement?.textContent,
-    ]).toStrictEqual([[], false, "あとで読む"]);
+    expect(focused()[0]).toBe(CHOICE_LABELS[0]);
   });
 
   it("should offer to put a lesson back until the list is left when it is taken off", () => {
@@ -1045,11 +1064,11 @@ describe("the lessons to read later", () => {
     page.toggle("勉強の始め方");
     page.press("入口を選び直す");
     const focusedLabel = document.activeElement?.textContent;
-    page.press("あとで読む");
+    pressSaved(page, 2);
     const putBack = page.titles();
     page.toggle("勉強の始め方");
     page.press("閉じる");
-    page.openList();
+    page.openList(1);
 
     expect({
       focusedLabel,
@@ -1057,7 +1076,7 @@ describe("the lessons to read later", () => {
       putBack,
       takenOff,
     }).toStrictEqual({
-      focusedLabel: "あとで読む",
+      focusedLabel: "あとで読む2件",
       left: ["探索駆動"],
       putBack: ["勉強の始め方", "探索駆動"],
       takenOff: [["勉強の始め方", "探索駆動"], null],
