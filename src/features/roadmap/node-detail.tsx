@@ -10,6 +10,8 @@ import { PAGE_COPY } from "./roadmap-ui.content.ts";
 interface NodeDetailProps {
   /** The control that marks the item or starts its lesson, under the summary. */
   readonly action: ReactNode;
+  /** The control that shows or hides the boxes below the item's box, under the heading, where the box has any. */
+  readonly branchControl: ReactNode;
   /** The category of the track the open box sits in. */
   readonly category: CategoryId;
   readonly categoryLabel: string;
@@ -53,6 +55,7 @@ const HEADING_REF = {
  */
 export const NodeDetail = ({
   action,
+  branchControl,
   category,
   categoryLabel,
   focusControl,
@@ -88,6 +91,7 @@ export const NodeDetail = ({
         >
           {node.title}
         </h2>
+        {branchControl}
       </div>
       <Button
         aria-label="詳細を閉じる"

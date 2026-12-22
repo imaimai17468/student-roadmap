@@ -11,6 +11,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/shared/ui/button";
+import { BranchPanelToggle } from "./branch-panel-toggle.tsx";
 import { createBranchStore } from "./branch-store.ts";
 import { shownBranchToggleOf } from "./branch-toggle-shape.ts";
 import type { BranchView } from "./branches.ts";
@@ -1157,6 +1158,17 @@ export const RoadmapPage = () => {
         {shownNode !== undefined && lessonStage !== "open" && (
           <NodeDetail
             action={actionFor(shownNode)}
+            branchControl={
+              branchToggle.kind === "shown" && (
+                <BranchPanelToggle
+                  mark={branchToggle.mark}
+                  onToggle={() => {
+                    toggleBranch(branchToggle.box.key);
+                  }}
+                  title={shownNode.title}
+                />
+              )
+            }
             focusesHeading={panel.focusesHeading}
             key={panel.pickCount}
             {...boxPlaceOf(

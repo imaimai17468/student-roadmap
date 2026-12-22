@@ -18,6 +18,7 @@ const renderDetail = (shown: RoadmapNode) =>
   render(
     <NodeDetail
       action={null}
+      branchControl={null}
       category="ability"
       categoryLabel="能力形成"
       focusControl={null}
