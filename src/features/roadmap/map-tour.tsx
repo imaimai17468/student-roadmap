@@ -7,6 +7,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { Button } from "@/shared/ui/button";
+import { showModalFocusing } from "./modal-dialog.ts";
 import { TOUR_COPY } from "./tour.content.ts";
 import { cardPlacement } from "./tour.ts";
 import type { ViewStore } from "./view-store.ts";
@@ -25,15 +26,7 @@ interface MapTourProps {
   readonly viewStore: ViewStore;
 }
 
-// Opening the dialog focuses its first control, so focus is then moved on to
-// 「次へ」.
-const showModal = (element: HTMLDialogElement) => {
-  element.showModal();
-  element.querySelector<HTMLButtonElement>("[data-map-tour-next]")?.focus();
-  return () => {
-    element.close();
-  };
-};
+const showModal = showModalFocusing("[data-map-tour-next]");
 
 const NEXT_LABEL = {
   false: TOUR_COPY.next,
