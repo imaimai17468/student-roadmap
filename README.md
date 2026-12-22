@@ -92,7 +92,7 @@ src/
 
 - フレームワーク: [Void](https://void.cloud) の Void Pages と `@void/react`（React 19）。データはページの loader が読み、フォームは `useForm` で action へ送る
 - サーバー側の処理: [Effect](https://effect.website) v4（`src/data/` と機能の `*.server.ts` が受け持つ認可とデータアクセス）
-- 言語: TypeScript 7.1（beta）。型を使う lint と型検査は [tsrs](https://github.com/oxc-project/tsrs) が受け持つ
+- 言語: TypeScript 7.1（RC）。型を使う lint と型検査は [tsrs](https://github.com/oxc-project/tsrs) が受け持つ
 - スタイル: Tailwind CSS v4、shadcn/ui
 - 認証: Void が受け持つ Better Auth（Google OAuth。dev ビルドに限り、固定ユーザーでワンクリックログインできる）
 - データベース: Cloudflare D1（`void/db` 経由の Drizzle ORM）
