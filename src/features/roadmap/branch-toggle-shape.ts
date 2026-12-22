@@ -1,35 +1,63 @@
-import type { Point } from "./graph.ts";
+import { Option } from "effect";
+import type { Bounds, PlacedNode, Point } from "./graph.ts";
 import { BRANCH_TOGGLE, NODE_SIZE } from "./map.tuning.ts";
 import { BRANCH_COPY } from "./roadmap-ui.content.ts";
 import type { BranchMark } from "./shown-map.ts";
+import type { MeasuredScreen, View } from "./viewport.ts";
+import { graphUnitsPerPixel } from "./viewport.ts";
 
 /**
- * Where the toggle of the branch below `box` is drawn: on the box's lower
- * edge where the box lies below the hub and its upper edge otherwise, moved
- * along that edge towards the side facing away from the hub, where the boxes
- * laid out from it lie, and clear of the label inside the box.
+ * Whether the map draws the toggle of a branch, and for which box: only the
+ * open item's box has one, and only where boxes are laid out from it.
  */
-export const branchToggleAt = (box: Point): Point => {
-  const x =
-    box.x +
-    Math.cos(Math.atan2(box.y, box.x)) *
-      (NODE_SIZE.width / 2 - BRANCH_TOGGLE.cornerClearance);
-  if (box.y > 0) {
-    return { x, y: box.y + NODE_SIZE.height / 2 };
-  }
-  return { x, y: box.y - NODE_SIZE.height / 2 };
-};
+export type ShownBranchToggle =
+  | { readonly kind: "none" }
+  | {
+      readonly kind: "shown";
+      readonly box: PlacedNode;
+      readonly mark: BranchMark;
+    };
 
-/** The text the toggle shows: the count of the boxes it hides, or nothing while they show. */
+const NO_TOGGLE: ShownBranchToggle = { kind: "none" };
+
+/**
+ * The toggle the map draws for the box keyed `selectedKey`, the open item's
+ * box or empty while no item is open, among `boxes`, whose branches
+ * `branches` marks.
+ */
+export const shownBranchToggleOf = (
+  selectedKey: string,
+  branches: ReadonlyMap<string, BranchMark>,
+  boxes: ReadonlyMap<string, PlacedNode>
+): ShownBranchToggle =>
+  Option.all({
+    box: Option.fromNullishOr(boxes.get(selectedKey)),
+    mark: Option.fromNullishOr(branches.get(selectedKey)),
+  }).pipe(
+    Option.match({
+      onNone: () => NO_TOGGLE,
+      onSome: ({ box, mark }): ShownBranchToggle => ({
+        box,
+        kind: "shown",
+        mark,
+      }),
+    })
+  );
+
+/**
+ * What the toggle's pill shows besides its icon: the count of the boxes it
+ * hides while the branch is hidden, whether closed or simplified by the
+ * zoom, and the word for closing it while the branch shows.
+ */
 export const branchToggleText = (mark: BranchMark): string => {
   if (mark.kind !== "open") {
-    return `+${mark.hidden}${BRANCH_COPY.unit}`;
+    return `+${mark.hidden}`;
   }
-  return "";
+  return BRANCH_COPY.close;
 };
 
 /**
- * What a screen reader hears for the toggle below the box titled `title`,
+ * What a screen reader hears for the toggle of the box titled `title`,
  * before its expanded state: the boxes below it, counted while they are
  * hidden.
  */
@@ -43,16 +71,92 @@ export const branchToggleLabel = (title: string, mark: BranchMark): string => {
 const HALF_WIDTH = /[ -~]/gu;
 
 /**
- * The width of the toggle's pill for `text`, in graph units: a half-width
- * character takes about half a full-width one's room, and an empty text
- * leaves a circle.
+ * The width of the toggle's pill holding the icon and `text`, in graph
+ * units: a half-width character takes about half a full-width one's room.
  */
 export const branchToggleWidth = (text: string): number => {
   const fullWidth = text.replaceAll(HALF_WIDTH, "").length;
-  return Math.max(
-    BRANCH_TOGGLE.height,
-    BRANCH_TOGGLE.padding +
-      (text.length - fullWidth) * BRANCH_TOGGLE.halfWidthAdvance +
-      fullWidth * BRANCH_TOGGLE.fullWidthAdvance
+  const { fullWidthAdvance, halfWidthAdvance, iconGap, iconSize, padding } =
+    BRANCH_TOGGLE;
+  return (
+    padding * 2 +
+    iconSize +
+    iconGap +
+    (text.length - fullWidth) * halfWidthAdvance +
+    fullWidth * fullWidthAdvance
   );
+};
+
+/** Where the toggle of the branch below `box` hangs: the middle of its pill's top, just below the middle of the box's lower edge. */
+export const branchToggleTopOf = (box: Point): Point => ({
+  x: box.x,
+  y: box.y + NODE_SIZE.height / 2 + BRANCH_TOGGLE.gap,
+});
+
+/**
+ * How many times the toggle is grown on `screen`, the map's box on screen,
+ * under `view`, so the area a press reaches is at least
+ * `BRANCH_TOGGLE.screenPressHeight` pixels tall; never shrunk, and left as
+ * it is while that box is not measured yet.
+ */
+export const branchToggleGrowthOn = (
+  screen: MeasuredScreen,
+  view: View,
+  viewBox: Bounds
+): number =>
+  screen.pipe(
+    Option.map((measured) =>
+      Math.max(
+        1,
+        (BRANCH_TOGGLE.screenPressHeight *
+          graphUnitsPerPixel(view, viewBox, measured)) /
+          (BRANCH_TOGGLE.height + BRANCH_TOGGLE.pressReach)
+      )
+    ),
+    Option.getOrElse(() => 1)
+  );
+
+/** One chevron of the toggle's icon: its three points on a 24-unit grid. */
+type Chevron = readonly [number, number, number, number, number, number];
+
+/**
+ * The two chevrons of the toggle's icon, Lucide's chevrons-up-down and
+ * chevrons-down-up: pointing apart while the branch is hidden, whether
+ * closed or simplified by the zoom, and together while it shows.
+ */
+const CHEVRONS = {
+  closed: [
+    [7, 15, 12, 20, 17, 15],
+    [7, 9, 12, 4, 17, 9],
+  ],
+  open: [
+    [7, 20, 12, 15, 17, 20],
+    [7, 4, 12, 9, 17, 4],
+  ],
+  simplified: [
+    [7, 15, 12, 20, 17, 15],
+    [7, 9, 12, 4, 17, 9],
+  ],
+} satisfies Record<BranchMark["kind"], readonly Chevron[]>;
+
+const ICON_GRID = 24;
+
+/** The path of the toggle's icon for `mark`, `size` units square with its top left at `at`. */
+export const branchToggleIconPath = (
+  mark: BranchMark,
+  at: Point,
+  size: number
+): string => {
+  const scale = size / ICON_GRID;
+  const pointAt = (gridX: number, gridY: number) =>
+    `${at.x + gridX * scale} ${at.y + gridY * scale}`;
+  return CHEVRONS[mark.kind]
+    .map(([x0, y0, x1, y1, x2, y2]) =>
+      [
+        `M ${pointAt(x0, y0)}`,
+        `L ${pointAt(x1, y1)}`,
+        `L ${pointAt(x2, y2)}`,
+      ].join(" ")
+    )
+    .join(" ");
 };

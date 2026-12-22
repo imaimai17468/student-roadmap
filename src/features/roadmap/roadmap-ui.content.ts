@@ -63,6 +63,7 @@ export const PAGE_COPY = {
 /** The words of the toggle that shows or hides the boxes below a box on the map. */
 export const BRANCH_COPY = {
   below: "の下の",
+  close: "閉じる",
   unit: "項目",
 };
 

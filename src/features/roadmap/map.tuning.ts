@@ -11,23 +11,30 @@ export const BOX_RECT = {
 };
 
 /**
- * The toggle on a box's edge that shows or hides the boxes below it, in graph
- * units: the height of its pill; how far in from the end of the box's edge
- * its centre sits at the most, which keeps it clear of the box's rounded
- * corner; the room its count takes, `padding` across both ends with each
- * full-width and half-width character's advance; how far below the centre
- * the count's baseline sits; half the minus sign's length; and the gap
- * between the pill and its focus ring.
+ * The toggle that hangs below the open item's box and shows or hides the
+ * boxes below it, in graph units: the gap between the box's lower edge and
+ * the top of its pill; how far above where it hangs it starts as it drips
+ * out of the box; the pill's height and the room at each end of it; the
+ * icon's size and the gap between it and the text; each full-width and
+ * half-width character's advance; how far below the pill's middle the text's
+ * baseline sits; how far past the pill a press still reaches, to the sides
+ * and below; the gap between the pill and its focus ring; and, in CSS
+ * pixels, the height the area a press reaches takes on screen at the least,
+ * which a zoom drawing it smaller grows it to.
  */
 export const BRANCH_TOGGLE = {
   baseline: 4.5,
-  cornerClearance: 44,
-  focusGap: 4,
+  drop: 10,
+  focusGap: 3,
   fullWidthAdvance: 13,
+  gap: 3,
   halfWidthAdvance: 7.5,
   height: 24,
-  minusReach: 5,
-  padding: 18,
+  iconGap: 3,
+  iconSize: 14,
+  padding: 9,
+  pressReach: 8,
+  screenPressHeight: 32,
 };
 
 /**

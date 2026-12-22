@@ -6,7 +6,14 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import type { ShownBranchToggle } from "./branch-toggle-shape.ts";
+import {
+  branchToggleGrowthOn,
+  branchToggleTopOf,
+} from "./branch-toggle-shape.ts";
+import { BranchToggle } from "./branch-toggle.tsx";
 import { categoryLabelSizeOn } from "./category-label.ts";
+import { boxPlaceOf } from "./detail-meta.ts";
 import { drawingsFor, drawnLayersOf, planeDrawingsOf } from "./drawn-view.ts";
 import type { Gesture } from "./gesture.ts";
 import {
@@ -34,6 +41,7 @@ import {
   MAP_OVERSCAN,
   VIEW_SETTLE_MS,
 } from "./map.tuning.ts";
+import type { Motion } from "./motion.ts";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import type { ShownMap } from "./shown-map.ts";
 import { createViewBatch } from "./view-batch.ts";
@@ -52,16 +60,25 @@ import {
 import "./roadmap.css";
 
 interface RoadmapMapProps extends MapNodesProps {
+  /** The toggle of the open item's branch, drawn over everything else on the map. */
+  readonly branchToggle: ShownBranchToggle;
+  /** How the toggle of the open item's branch comes in. */
+  readonly branchToggleMotion: Motion;
   readonly layout: GraphLayout;
   readonly onViewChange: (update: ViewUpdate) => void;
   /** Called with the data attributes of an element on the map that takes keyboard focus. */
   readonly onFocusBox: (dataset: DOMStringMap) => void;
+  /** Called with the key of the box whose branch the reader shows or hides. */
+  readonly onToggleBranch: (key: string) => void;
   /**
    * Called with the view and the map's size on screen once the view comes to
    * rest, when the map is first measured, and when its size changes.
    */
   readonly onViewSettle: (view: View, screen: Size) => void;
-  /** Drawn over the items, inside the map's pan and zoom. */
+  /**
+   * Drawn over the items, inside the map's pan and zoom, under the toggle of
+   * the open item's branch.
+   */
   readonly overlay?: ReactNode;
   /** The map's frame on screen, which a pan or a zoom in progress leaves in place. */
   readonly mapRef: RefObject<HTMLDivElement | null>;
@@ -98,6 +115,8 @@ const holdPageStill = (event: TouchEvent) => {
  */
 export const RoadmapMap = ({
   boxNotes,
+  branchToggle,
+  branchToggleMotion,
   celebration,
   layout,
   locked,
@@ -368,13 +387,11 @@ export const RoadmapMap = ({
                     >
                       <MapNodes
                         boxNotes={boxNotes}
-                        branches={shownMap.branches}
                         categories={categories}
                         celebration={celebration}
                         locked={locked}
                         nodes={layer.nodes}
                         onSelect={selectUnlessDragged}
-                        onToggleBranch={toggleUnlessDragged}
                         progress={progress}
                         selectedId={selectedId}
                         selectedKey={selectedKey}
@@ -394,6 +411,30 @@ export const RoadmapMap = ({
                       viewBox={drawnBounds}
                     >
                       {overlay}
+                      {branchToggle.kind === "shown" && (
+                        <BranchToggle
+                          at={branchToggleTopOf(branchToggle.box)}
+                          boxKey={branchToggle.box.key}
+                          category={
+                            boxPlaceOf(
+                              branchToggle.box.track,
+                              branchToggle.box.node,
+                              tracks,
+                              categories
+                            ).category
+                          }
+                          growth={branchToggleGrowthOn(
+                            screen,
+                            layerView,
+                            bounds
+                          )}
+                          key={branchToggle.box.key}
+                          mark={branchToggle.mark}
+                          motion={branchToggleMotion}
+                          onToggle={toggleUnlessDragged}
+                          title={branchToggle.box.node.title}
+                        />
+                      )}
                     </MapLayerBox>
                   );
                 }
