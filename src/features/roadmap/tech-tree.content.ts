@@ -47,7 +47,7 @@ export const TECH_DRIVERS = {
     track: "expertise",
   } satisfies RoadmapNode,
   means: {
-    branches: "wide-comb",
+    branches: "arch",
     category: "ability",
     id: "tech-means",
     mode: { kind: "dialog", lines: DRIVER_LESSON_LINES.means },

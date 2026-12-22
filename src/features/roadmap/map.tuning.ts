@@ -93,7 +93,7 @@ const DEGREE = Math.PI / 180;
  * refine the first clear distance.
  */
 export const PACKING_SEARCH = {
-  passes: 1,
+  passes: 2,
   refinements: 4,
   steps: 12,
   turns: [0, 6, -6, 12, -12].map((degrees) => degrees * DEGREE),
@@ -196,6 +196,21 @@ export const HIGHLIGHT_GEOMETRY = {
  * up or down rather than across.
  */
 export const COMB_UPRIGHT = 0.4;
+
+/**
+ * The arch 手段駆動 hangs its fields on. Its bus follows the top of an ellipse
+ * reaching `spread` times as far to each side as the outermost field stands,
+ * and `rise` times that far up, so the fields stand along the outside of the
+ * fan and leave its middle to the other branches.
+ */
+export const COMB_ARCH = { rise: 0.9, spread: 1.15 };
+
+/**
+ * How much further out than its angle needs an arch's block starts, in graph
+ * units, which leaves it outside the branches beside it. The packing then
+ * brings it in, looking for a clear spot no further out than this start.
+ */
+export const ARCH_APPROACH = 6000;
 
 /** How much of a Japanese character's width a Latin letter, a digit or a space takes in a node's label. */
 export const LABEL_HALF_WIDTH = 0.55;
