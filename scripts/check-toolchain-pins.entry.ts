@@ -6,6 +6,8 @@
  * one side without the other splits the graph the restatement exists to keep
  * single. This compares the two sides and fails on every disagreement.
  */
+import { createRequire } from "node:module";
+import { Schema } from "effect";
 import vitePlus from "../node_modules/vite-plus/package.json" with { type: "json" };
 import voidPackage from "../node_modules/void/package.json" with { type: "json" };
 import manifest from "../package.json" with { type: "json" };
@@ -32,12 +34,21 @@ const exactVersionOf = (spec: string | undefined): string | undefined =>
 const coreVersionOf = (spec: string | undefined): string | undefined =>
   spec?.replace(`npm:${CORE}@`, "");
 
+const TsrsManifest = Schema.Struct({
+  tsrs: Schema.Struct({ typescriptVersion: Schema.String }),
+  version: Schema.String,
+});
+
 /**
- * tsrs names its release after the TypeScript release it ports, with a
- * `.tsrsN` suffix: `7.1.0-beta.tsrs2` ports `7.1.0-beta`.
+ * The manifest of the tsrs that vite-plus bundles. Its `tsrs.typescriptVersion`
+ * names the TypeScript release it ports, which tsrs's own version does not:
+ * `7.1.0-rc.5` ports `7.1.1-rc`.
  */
-const portedTypeScriptOf = (spec: string | undefined): string | undefined =>
-  exactVersionOf(spec)?.replace(/\.tsrs\d+$/u, "");
+const bundledTsrs = Schema.decodeUnknownSync(TsrsManifest)(
+  createRequire(import.meta.resolve("vite-plus/package.json"))(
+    "tsrs/package.json"
+  )
+);
 
 /**
  * Void's `^0.45.4` resolves to the direct `0.45.4` only while that is its
@@ -101,10 +112,10 @@ const PINS: readonly Pin[] = [
     source: VITE_PLUS,
   },
   {
-    bundled: portedTypeScriptOf(bundled.tsrs),
+    bundled: bundledTsrs.tsrs.typescriptVersion,
     declared: exactVersionOf(declared.typescript),
     label: "devDependencies.typescript (the release tsrs ports)",
-    source: VITE_PLUS,
+    source: `tsrs ${bundledTsrs.version}`,
   },
   {
     bundled: floorVersionOf(voidPackage.dependencies["drizzle-orm"]),

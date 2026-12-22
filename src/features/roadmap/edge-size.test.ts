@@ -37,6 +37,7 @@ describe(edgeSizeOn, () => {
   it("should size the lines for the zoom when the screen is measured", () => {
     // 400 pixels show the 2000-unit-wide viewBox, 5 units to a pixel.
     const screen = measuredScreenOf({ height: 1000, width: 400 });
+
     expect(edgeSizeOn(FIT_VIEW, viewBox, screen)).toStrictEqual(edgeSizeAt(5));
   });
 });

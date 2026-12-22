@@ -44,6 +44,7 @@ describe(zoomAt, () => {
   it("should keep the graph point under the anchor when zooming in", () => {
     const anchor = { x: 100, y: 50 };
     const view = { scale: 1, x: 10, y: 20 };
+
     expect(
       rounded(viewBoxToGraph(zoomAt(view, 2, anchor), anchor))
     ).toStrictEqual(rounded(viewBoxToGraph(view, anchor)));
@@ -100,6 +101,7 @@ describe(graphToClient, () => {
           rect
         )
       );
+
       expect([back.x, back.y]).toStrictEqual([
         expect.closeTo(point.x),
         expect.closeTo(point.y),
@@ -139,6 +141,7 @@ describe(clientToViewBox, () => {
 describe(openingView, () => {
   it("should zoom in on the hub when the screen is too small to read the whole graph", () => {
     const screen = { height: 844, width: 390 };
+
     expect(openingView(viewBox, screen)).toStrictEqual(
       initialView(viewBox, screen, { x: 0, y: 0 })
     );
@@ -388,6 +391,7 @@ describe(frameView, () => {
         viewBox,
         half
       ).scale;
+
     expect([
       frame({ height: 100, width: 100 }, { height: 1000, width: 1000 }),
       frame({ height: 10, width: 1000 }, { height: 1000, width: 400 }),

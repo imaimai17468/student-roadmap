@@ -9,6 +9,7 @@ describe(createChangeListeners, () => {
     listeners.subscribe(first);
     listeners.subscribe(second);
     listeners.notify();
+
     expect([first.mock.calls.length, second.mock.calls.length]).toStrictEqual([
       1, 1,
     ]);
@@ -19,6 +20,7 @@ describe(createChangeListeners, () => {
     const listener = vi.fn<() => void>();
     listeners.subscribe(listener)();
     listeners.notify();
+
     expect(listener).not.toHaveBeenCalled();
   });
 });

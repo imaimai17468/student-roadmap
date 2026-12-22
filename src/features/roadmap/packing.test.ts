@@ -75,6 +75,7 @@ describe(pullsOf, () => {
       ...single("a", { x: 0, y: -100 }, 0),
       range: Option.some({ from: -Math.PI / 2 - 0.1, to: -Math.PI / 2 + 0.1 }),
     };
+
     // A corner 4 across and 4 nearer the hub lies on the range's edge when
     // the centre lies 4 / tan(0.1) + 4, about 43.9, from the hub. The first
     // clear step out is 50, and five halvings back towards 25 settle on
@@ -90,6 +91,7 @@ describe(pullsOf, () => {
       ...single("a", { x: 0, y: -100 }, 0),
       range: Option.some({ from: -Math.PI, to: Math.PI / 2 }),
     };
+
     // The nearer corners clear 44 once the centre lies 4 + √(44² - 4²), about
     // 47.8, from the hub. The first clear step out is 50, and five halvings
     // back towards 25 settle on 48.44.
@@ -154,6 +156,7 @@ describe(pullsOf, () => {
 
   it("should stop a block where the line it leads to another block clears the boxes between them when it moves in", () => {
     const top = { x: 0, y: -150 };
+
     expect(
       lastMove(
         pullsOf(
@@ -171,6 +174,7 @@ describe(pullsOf, () => {
 
   it("should stop a block where the line another block leads to it clears the boxes between them when it moves in", () => {
     const top = { x: 0, y: -150 };
+
     expect(
       lastMove(
         pullsOf(
@@ -189,6 +193,7 @@ describe(pullsOf, () => {
   it("should stop a block where it clears a line between two other blocks when it moves in", () => {
     const hub = { x: 0, y: 0 };
     const end = { x: 0, y: -50 };
+
     expect(
       lastMove(
         pullsOf(
@@ -207,6 +212,7 @@ describe(pullsOf, () => {
   it("should move a block when a line between two other blocks already crosses a third block's box elsewhere", () => {
     const hub = { x: 0, y: 0 };
     const end = { x: 0, y: -50 };
+
     expect(
       lastMove(
         pullsOf(
@@ -229,6 +235,7 @@ describe(pullsOf, () => {
       least: 20,
       runs: [{ from: { x: 0, y: -100 }, joins: ["a"], to: { x: 0, y: -160 } }],
     };
+
     expect(
       lastMove(pullsOf([fixed("z", [{ x: 0, y: -50 }]), block], [], style))
     ).toStrictEqual({ x: 0, y: 40 });
@@ -239,6 +246,7 @@ describe(pullsOf, () => {
       ...fixed("z", column(0, [20, 80])),
       runs: [{ from: { x: 0, y: -20 }, joins: ["z"], to: { x: 0, y: -80 } }],
     };
+
     // Between 30 and 70 no box overlaps, but the run crosses the box, so it
     // stops at 90, a row past the box at 80.
     expect(
@@ -253,6 +261,7 @@ describe(pullsOf, () => {
         { from: { x: 0, y: -20 }, joins: ["z", "a"], to: { x: 0, y: -80 } },
       ],
     };
+
     expect(
       lastMove(pullsOf([strung, single("a", { x: 0, y: -120 }, 40)], [], style))
     ).toStrictEqual({ x: 0, y: 80 });
@@ -263,6 +272,7 @@ describe(pullsOf, () => {
     // from it, 10 / sin(0.5), about 20.9, from the hub. The first clear step
     // out is 40, and five halvings back towards 20 settle on 21.25.
     const turned = 21.25;
+
     expect(
       lastMove(
         pullsOf(
@@ -290,6 +300,7 @@ describe(pullsOf, () => {
       [],
       turning([0.5, -0.5])
     );
+
     expect(Math.sign(move?.x ?? 0)).toBe(-1);
   });
 
@@ -305,6 +316,7 @@ describe(pullsOf, () => {
       ],
     };
     const [move] = pullsOf([block], [], turning([0.5, -0.5]));
+
     expect(Math.sign(move?.x ?? 0)).toBe(-1);
   });
 
@@ -322,6 +334,7 @@ describe(pullsOf, () => {
       [link([hub, 0], [{ x: 0, y: -100 }, 1], ["h", "a"])],
       turning([0.5, -0.5])
     );
+
     expect(Math.sign(move?.x ?? 0)).toBe(-1);
   });
 
@@ -330,6 +343,7 @@ describe(pullsOf, () => {
       ...fixed("b", column(0, [100, 112])),
       least: 20,
     };
+
     // The large block comes in to 20, and the single box stops a row past
     // the large block's far box, at 42.5, where five halvings land.
     expect(
@@ -345,6 +359,7 @@ describe(pullsOf, () => {
       ...fixed("b", column(0, [100, 112])),
       least: 20,
     };
+
     // The large block first stops at 70, behind s at 60. Once s has come in
     // to 30, the second pass brings the large block in to 40.31, the first
     // spot five halvings find that clears s by a row.
@@ -364,6 +379,7 @@ describe(pullsOf, () => {
       ...single("a", { x: 100, y: 0 }, 20),
       runs: [{ from: { x: 100, y: 0 }, joins: ["a"], to: { x: 140, y: 0 } }],
     };
+
     expect(
       lastMove(pullsOf([fixed("z", [{ x: 144, y: 0 }]), block], [], style))
     ).toStrictEqual({ x: 0, y: 0 });
@@ -374,6 +390,7 @@ describe(pullsOf, () => {
       ...single("a", { x: 100, y: 0 }, 20),
       runs: [{ from: { x: 100, y: 0 }, joins: ["a"], to: { x: 100, y: -40 } }],
     };
+
     expect(
       lastMove(pullsOf([fixed("z", [{ x: 100, y: -44 }]), block], [], style))
     ).toStrictEqual({ x: 0, y: 0 });
@@ -384,6 +401,7 @@ describe(pullsOf, () => {
       ...single("a", { x: 100, y: 0 }, 40),
       runs: [{ from: { x: 100, y: 0 }, joins: ["a"], to: { x: 60, y: 0 } }],
     };
+
     // The run's near end clears the box at 30 once the block stands past 74.
     // The first clear step out is 85, and five halvings back towards 70
     // settle on 74.22.
@@ -400,6 +418,7 @@ describe(pullsOf, () => {
       ]),
       runs: [{ from: { x: 20, y: 0 }, joins: ["z"], to: { x: 80, y: 0 } }],
     };
+
     expect(
       lastMove(pullsOf([strung, single("a", { x: 120, y: 0 }, 40)], [], style))
     ).toStrictEqual({ x: -30, y: 0 });
@@ -430,6 +449,7 @@ describe(pullsOf, () => {
     };
     const [move] = pullsOf([block], [], style);
     const furthest = Math.max(200 - (move?.y ?? 0), 50 + (move?.y ?? 0));
+
     expect(furthest).toBeLessThan(190);
   });
 
@@ -445,6 +465,7 @@ describe(pullsOf, () => {
         { id: "b", x: 50, y: -120 },
       ],
     };
+
     expect(lastMove(pullsOf([strung, block], [], style))).toStrictEqual({
       x: 0,
       y: 30,

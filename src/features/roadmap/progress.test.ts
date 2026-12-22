@@ -29,6 +29,7 @@ const progressOf = (
 describe(decodeProgress, () => {
   it("should read back what encodeProgress wrote when the text is a saved record", () => {
     const progress = progressOf({ a: "doing", b: "doing", r: "touched" });
+
     expect(decodeProgress(encodeProgress(progress), onMap)).toStrictEqual(
       progress
     );
@@ -44,6 +45,7 @@ describe(decodeProgress, () => {
 
   it("should drop unknown items, unknown statuses and todo entries when the save holds them", () => {
     const text = '{"a":"done","b":"someday","c":"todo","gone":"done"}';
+
     expect(decodeProgress(text, onMap)).toStrictEqual(
       progressOf({ a: "done" })
     );
@@ -51,6 +53,7 @@ describe(decodeProgress, () => {
 
   it("should read a reflection item saved as started or done as touched when the save predates its becoming one", () => {
     const text = '{"r":"doing","s":"done","t":"touched"}';
+
     expect(decodeProgress(text, onMap)).toStrictEqual(
       progressOf({ r: "touched", s: "touched", t: "touched" })
     );
@@ -64,6 +67,7 @@ describe(decodeProgress, () => {
 
   it("should drop a touched entry on a lesson or a progress item when the save holds one", () => {
     const text = '{"a":"touched","b":"touched","c":"done"}';
+
     expect(decodeProgress(text, onMap)).toStrictEqual(
       progressOf({ c: "done" })
     );
@@ -78,6 +82,7 @@ describe(decodeProgress, () => {
         ["lost", "z"],
       ]),
     };
+
     expect(
       decodeProgress('{"old":"done","gone":"touched","lost":"done"}', merged)
     ).toStrictEqual(progressOf({ a: "done" }));
@@ -85,6 +90,7 @@ describe(decodeProgress, () => {
 
   it("should keep the item's own entry over one carried from a folded item when the save holds both", () => {
     const merged = { kinds: known, mergedInto: new Map([["old", "a"]]) };
+
     expect({
       after: decodeProgress('{"a":"doing","old":"done"}', merged),
       before: decodeProgress('{"old":"done","a":"doing"}', merged),
@@ -113,6 +119,7 @@ describe("the status labels", () => {
         }),
         "x"
       );
+
       expect(STATUS_LABELS[kind][saved]).toBe(STATUS_LABELS[kind][read]);
     }
   );
@@ -143,6 +150,7 @@ describe(withStatus, () => {
   it("should leave the given map untouched when a status is set", () => {
     const progress = progressOf({ a: "done" });
     withStatus(progress, "b", "doing");
+
     expect(progress).toStrictEqual(progressOf({ a: "done" }));
   });
 

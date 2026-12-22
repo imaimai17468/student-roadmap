@@ -130,6 +130,7 @@ describe(filterLinesCrossing, () => {
       id: "beside",
       to: { x: 5, y: 10 },
     };
+
     expect(
       filterLinesCrossing([through, beside, along], { x: 0, y: 0 }, box).map(
         (line) => line.id

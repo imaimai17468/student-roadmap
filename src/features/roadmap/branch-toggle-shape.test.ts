@@ -47,6 +47,7 @@ describe(branchToggleAt, () => {
     "should sit on the box's edge towards the side facing away from the hub when the box lies %s",
     (_, box, at) => {
       const found = branchToggleAt(box);
+
       expect({ x: Math.round(found.x) + 0, y: found.y }).toStrictEqual(at);
     }
   );
@@ -99,6 +100,7 @@ describe(branchToggleWidth, () => {
 
   it("should hold the count with each character at its own advance inside the padding when the count is drawn", () => {
     const { fullWidthAdvance, halfWidthAdvance, padding } = BRANCH_TOGGLE;
+
     expect(branchToggleWidth("+42項目")).toBe(
       padding + 3 * halfWidthAdvance + 2 * fullWidthAdvance
     );

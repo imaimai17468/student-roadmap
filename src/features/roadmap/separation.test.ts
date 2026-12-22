@@ -89,6 +89,7 @@ describe(separateBoxes, () => {
       { x: 0, y: 0 },
       { x: 0, y: 0 },
     ];
+
     expect(separateBoxes(points, box, 0)).toBe(points);
   });
 
@@ -120,6 +121,7 @@ describe(separateBoxes, () => {
       { x: 0, y: 0 },
       { x: 100 - 127 / 4096, y: 0 },
     ];
+
     expect(separateBoxes(points, box, 3)).toBe(points);
   });
 
@@ -128,6 +130,7 @@ describe(separateBoxes, () => {
       { x: 0, y: 0 },
       { x: 100 - 2 / 64, y: 0 },
     ];
+
     expect(separateBoxes(points, box, 1)).not.toBe(points);
   });
 });

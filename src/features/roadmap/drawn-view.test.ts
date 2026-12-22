@@ -68,6 +68,7 @@ describe("drawingsFor: the view each layer is drawn at", () => {
       viewBox,
       UNMEASURED_SCREEN
     );
+
     expect(shown.drawings.map((drawing) => drawing.view)).toStrictEqual([
       view,
       view,
@@ -85,11 +86,13 @@ describe("drawingsFor: the view each layer is drawn at", () => {
 
   it("should draw the view itself when a pan leaves the drawing's middle on any side", () => {
     const pans = pansBy(AHEAD_SCREENS + 0.001);
+
     expect(pans.map(loneLayerAt)).toStrictEqual(pans.map((pan) => [pan]));
   });
 
   it("should draw the view itself when a pan passes the overscan's edge on any side", () => {
     const pans = pansBy(EDGE_SCREENS + 0.001);
+
     expect(pans.map(loneLayerAt)).toStrictEqual(pans.map((pan) => [pan]));
   });
 
@@ -111,6 +114,7 @@ describe("drawingsFor: the view each layer is drawn at", () => {
 
   it("should draw the view itself when a zoom in leaves the overscan", () => {
     const view = { scale: 4, x: 9000, y: 0 };
+
     expect(loneLayerAt(view)).toStrictEqual([view]);
   });
 });
@@ -137,6 +141,7 @@ describe("drawingsFor: the layers drawn again", () => {
       viewBox,
       screen
     );
+
     expect({
       drawings: shown.drawings.map(({ layer, view }) => [layer, view]),
       isSameLayers: shown.drawn === layers,
@@ -158,6 +163,7 @@ describe("drawingsFor: the layers drawn again", () => {
       viewBox,
       screen
     );
+
     expect(shown.drawn.views).toStrictEqual([pastEdge, closeView]);
   });
 
@@ -169,6 +175,7 @@ describe("drawingsFor: the layers drawn again", () => {
       viewBox,
       screen
     );
+
     expect(shown.drawn).toStrictEqual({
       aheadAt: Option.some(nearEdge),
       views: [nearEdge, drawn],
@@ -187,6 +194,7 @@ describe("drawingsFor: the layers drawn again", () => {
       viewBox,
       screen
     );
+
     expect(shown.drawn).toBe(layers);
   });
 
@@ -199,6 +207,7 @@ describe("drawingsFor: the layers drawn again", () => {
       viewBox,
       screen
     );
+
     expect(shown.drawn.views).toStrictEqual([nearEdge, moved]);
   });
 
@@ -210,6 +219,7 @@ describe("drawingsFor: the layers drawn again", () => {
       viewBox,
       screen
     );
+
     expect(shown.drawn.views).toStrictEqual([pastEdge, pastEdge]);
   });
 
@@ -221,6 +231,7 @@ describe("drawingsFor: the layers drawn again", () => {
       viewBox,
       screen
     );
+
     expect(shown.drawn.aheadAt).toStrictEqual(Option.some(nearEdge));
   });
 });
@@ -238,6 +249,7 @@ describe("drawingsFor: the box holding each layer", () => {
       screen
     );
     const point = { x: 300, y: -700 };
+
     expect(
       drawings.map((drawing) =>
         toFixed(placedBy(drawing.box, offCentreAt(drawing.view, point)))
@@ -253,6 +265,7 @@ describe("drawingsFor: the box holding each layer", () => {
       viewBox,
       UNMEASURED_SCREEN
     );
+
     expect(drawings.map(({ box }) => box)).toStrictEqual([
       { scale: 1, x: 0, y: 0 },
     ]);
@@ -266,6 +279,7 @@ describe("drawingsFor: the box holding each layer", () => {
       viewBox,
       screen
     );
+
     expect(shown.drawings.map(({ box }) => box.x)).toStrictEqual([
       50 * PIXELS_PER_UNIT,
       -50 * PIXELS_PER_UNIT,
@@ -330,6 +344,7 @@ describe(planeDrawingsOf, () => {
       viewBox,
       screen
     );
+
     expect(planes.map(({ plane }) => plane)).toStrictEqual([
       "lower",
       "upper",
@@ -344,6 +359,7 @@ describe(planeDrawingsOf, () => {
   it("should move each plane as its first layer's box when the view moves", () => {
     const view = { scale: 1.8, x: 40, y: 20 };
     const drawings = drawingsAt(view);
+
     expect(planesAt(view).map(({ box }) => box)).toStrictEqual([
       drawings[0]?.box,
       drawings[2]?.box,
@@ -359,6 +375,7 @@ describe(planeDrawingsOf, () => {
   it("should show each layer where its own box would when the layer is placed inside its plane", () => {
     const view = { scale: 1.8, x: 40, y: 20 };
     const point = { x: 30, y: 170 };
+
     expect(
       planesAt(view).flatMap(({ box, layers }) =>
         layers.map(({ placement }) =>
@@ -385,6 +402,7 @@ describe(planeDrawingsOf, () => {
       UNMEASURED_SCREEN
     );
     const unmoved = { scale: 1, x: 0, y: 0 };
+
     expect([
       ...planes.map(({ box }) => box),
       ...placementsOf(planes),

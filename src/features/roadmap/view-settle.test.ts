@@ -58,6 +58,7 @@ describe(watchViewSettle, () => {
     const { elapse, onSettle, store } = watch();
     store.show(ZOOMED);
     elapse(DELAY_MS);
+
     expect(onSettle.mock.calls).toStrictEqual([[ZOOMED]]);
   });
 
@@ -65,6 +66,7 @@ describe(watchViewSettle, () => {
     const { elapse, onSettle, store } = watch();
     store.show(PANNED);
     elapse(DELAY_MS);
+
     expect(onSettle.mock.calls).toStrictEqual([[PANNED]]);
   });
 
@@ -72,6 +74,7 @@ describe(watchViewSettle, () => {
     const { elapse, onSettle, store } = watch();
     store.show(ZOOMED);
     elapse(DELAY_MS - 1);
+
     expect(onSettle).not.toHaveBeenCalled();
   });
 
@@ -82,12 +85,14 @@ describe(watchViewSettle, () => {
     store.show(PANNED);
     elapse(DELAY_MS - 50);
     elapse(50);
+
     expect(onSettle.mock.calls).toStrictEqual([[PANNED]]);
   });
 
   it("should start no wait when the store shows the view it already shows", () => {
     const { onSettle, store, waits } = watch();
     store.show(store.getSnapshot());
+
     expect([waits.size, onSettle.mock.calls.length]).toStrictEqual([0, 0]);
   });
 
@@ -97,6 +102,7 @@ describe(watchViewSettle, () => {
     stop();
     store.show(PANNED);
     elapse(DELAY_MS);
+
     expect([waits.size, onSettle.mock.calls.length]).toStrictEqual([0, 0]);
   });
 
@@ -106,6 +112,7 @@ describe(watchViewSettle, () => {
     elapse(DELAY_MS);
     store.show(PANNED);
     elapse(DELAY_MS);
+
     expect(onSettle.mock.calls).toStrictEqual([[ZOOMED], [PANNED]]);
   });
 
@@ -114,6 +121,7 @@ describe(watchViewSettle, () => {
     pointer.isDown = true;
     store.show(ZOOMED);
     elapse(DELAY_MS * 3);
+
     expect(onSettle).not.toHaveBeenCalled();
   });
 
@@ -124,6 +132,7 @@ describe(watchViewSettle, () => {
     elapse(DELAY_MS * 2);
     pointer.isDown = false;
     elapse(DELAY_MS);
+
     expect(onSettle.mock.calls).toStrictEqual([[PANNED]]);
   });
 });

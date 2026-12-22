@@ -23,6 +23,7 @@ const double = (point: Point): Point => ({ x: point.x * 2, y: point.y * 2 });
 describe(pressPointer, () => {
   it("should count travel from zero when the first pointer goes down after a drag", () => {
     const afterDrag = { pointers: new Map(), travel: 50 };
+
     expect(
       trackPointer(pressPointer(afterDrag, 1, { x: 10, y: 10 }), 1, {
         x: 13,
@@ -36,6 +37,7 @@ describe(pressPointer, () => {
       x: 3,
       y: 4,
     });
+
     expect(pressPointer(moved, 2, { x: 9, y: 9 }).travel).toBe(5);
   });
 });
@@ -89,6 +91,7 @@ describe(releasePointer, () => {
       x: 20,
       y: 0,
     });
+
     expect(isDragging(releasePointer(dragged, 1))).toBeTruthy();
   });
 });
@@ -97,6 +100,7 @@ describe(followPointers, () => {
   it("should pan in viewBox units when one pointer moves", () => {
     const before = pressPointer(IDLE_GESTURE, 1, { x: 3, y: 5 });
     const after = trackPointer(before, 1, { x: 13, y: 9 });
+
     expect(followPointers(FIT_VIEW, before, after, double)).toStrictEqual({
       scale: 1,
       x: 20,
@@ -110,6 +114,7 @@ describe(followPointers, () => {
       y: 0,
     });
     const after = trackPointer(before, 2, { x: 20, y: 0 });
+
     expect(followPointers(FIT_VIEW, before, after, identity)).toStrictEqual({
       scale: 2,
       x: 0,
@@ -207,6 +212,7 @@ describe("a touch gesture on the map", () => {
       { at: { x: 0, y: 0 }, id: 1, kind: "down" },
       { at: { x: 30, y: 0 }, id: 1, kind: "move" },
     ];
+
     expect(
       play([...dragged, { at: { x: 100, y: 0 }, id: 2, kind: "down" }])
     ).toStrictEqual(play(dragged));

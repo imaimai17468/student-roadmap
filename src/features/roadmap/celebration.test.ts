@@ -85,6 +85,7 @@ describe(celebrationOf, () => {
       part: "trunk",
       targetIds: ["b", "a"],
     };
+
     expect(celebrationOf(change(), { edges: [trunk], links })).toStrictEqual(
       burst("start", ["start->trunk"], ["a"])
     );
@@ -97,6 +98,7 @@ describe(celebrationOf, () => {
       part: "trunk",
       targetIds: ["b"],
     };
+
     expect(celebrationOf(change(), { edges: [trunk], links })).toStrictEqual(
       burst("start", [], [])
     );
@@ -137,6 +139,7 @@ describe(grownTowardsKeysOf, () => {
       { id: "start", progress: new Map(), status: "done" },
       graph
     );
+
     expect(grownTowardsKeysOf(shown, graph.edges)).toStrictEqual(["a", "d"]);
   });
 
@@ -246,6 +249,7 @@ describe(heldUpdate, () => {
 
   it("should show the celebration when it plays something", () => {
     const held = burst("start", [], []);
+
     expect(heldUpdate(playing, "start", held)).toStrictEqual({
       celebration: held,
       kind: "show",
@@ -321,6 +325,7 @@ describe(sparksAround, () => {
       x: Math.round(spark.x) + 0,
       y: Math.round(spark.y) + 0,
     }));
+
     expect(rounded).toStrictEqual([
       { x: 0, y: -15 },
       { x: 25, y: 0 },

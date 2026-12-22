@@ -342,6 +342,7 @@ describe(LessonBubble, () => {
 
   it("should draw the diagram hidden from assistive technology with its description under it, and type nothing, when the bubble is a diagram", () => {
     expect.hasAssertions();
+
     return renderOnceDrawn(
       "tm-be-layers-dip",
       <LessonBubble

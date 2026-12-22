@@ -59,6 +59,7 @@ describe(shownTourOf, () => {
 
   it("should keep the step the reader is on when the tour is open", () => {
     const open: Tour = { index: 1, kind: "open", step: second };
+
     expect(shownTourOf(open, false, steps)).toBe(open);
   });
 });
@@ -172,6 +173,7 @@ describe(cardPlacement, () => {
 
   it("should place the card right up to the bottom margin when it just fits below", () => {
     const top = screen.height - screenMargin - card.height - cardGap - 100;
+
     expect(
       cardPlacement({ height: 100, left: 600, top, width: 200 }, card, screen)
     ).toStrictEqual({ x: 550, y: top + 100 + cardGap });
@@ -179,6 +181,7 @@ describe(cardPlacement, () => {
 
   it("should place the card above the hole when it would run into the bottom margin below", () => {
     const top = screen.height - screenMargin - card.height - cardGap - 100 + 1;
+
     expect(
       cardPlacement({ height: 100, left: 600, top, width: 200 }, card, screen)
     ).toStrictEqual({ x: 550, y: top - cardGap - card.height });
@@ -196,6 +199,7 @@ describe(cardPlacement, () => {
 
   it("should place the card right down to the top margin when it just fits above", () => {
     const top = screenMargin + card.height + cardGap;
+
     expect(
       cardPlacement(
         { height: screen.height, left: 600, top, width: 200 },

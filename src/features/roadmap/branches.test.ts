@@ -44,6 +44,7 @@ describe(isBranchOpen, () => {
         base: "outline",
         overrides: new Map([["root", override]]),
       };
+
       expect(isBranchOpen(branches, root)).toBe(open);
     }
   );
@@ -72,6 +73,7 @@ describe(toggledBranch, () => {
 describe(openedBranches, () => {
   it("should open each box given when the base closes it", () => {
     const opened = openedBranches(OUTLINE_BRANCHES, [area, topic]);
+
     expect(
       [root, area, topic].map((each) => isBranchOpen(opened, each))
     ).toStrictEqual([true, true, true]);
@@ -89,6 +91,7 @@ describe(revealedBranches, () => {
       ["topic"],
       boxes
     );
+
     expect(
       [root, area, topic].map((each) => isBranchOpen(revealed, each))
     ).toStrictEqual([true, true, false]);
@@ -96,6 +99,7 @@ describe(revealedBranches, () => {
 
   it("should open a box above the one shown that the reader closed when it shows that box", () => {
     const closed = toggledBranch(OUTLINE_BRANCHES, root);
+
     expect(
       isBranchOpen(revealedBranches(closed, ["area"], boxes), root)
     ).toBeTruthy();
@@ -133,6 +137,7 @@ describe(decodeBranches, () => {
         ["topic", "open"],
       ]),
     };
+
     expect(decodeBranches(encodeBranches(branches))).toStrictEqual({
       base: "expanded",
       overrides: new Map([

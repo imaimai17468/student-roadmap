@@ -289,6 +289,7 @@ const nodeOf = (id: string, mode: RoadmapNode["mode"]): RoadmapNode => ({
   title: id,
   track: "start",
 });
+
 describe(collectLessonDiagrams, () => {
   it("should find the diagrams among the lessons' lines when some items have no lesson", () => {
     const nodes = [
@@ -298,6 +299,7 @@ describe(collectLessonDiagrams, () => {
         lines: ["a", { items: ["b"], kind: "list" }, DIAGRAM],
       }),
     ];
+
     expect(collectLessonDiagrams(nodes)).toStrictEqual([DIAGRAM]);
   });
 
@@ -311,6 +313,7 @@ describe(collectLessonDiagrams, () => {
         ],
       }),
     ];
+
     expect(collectLessonDiagrams(nodes).map(({ name }) => name)).toStrictEqual([
       "a-to-b",
     ]);

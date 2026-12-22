@@ -69,6 +69,7 @@ describe(outlineGraph, () => {
     const links: Array.NonEmptyReadonlyArray<ItemLink> = [
       { label: "読みもの", url: "https://example.com/" },
     ];
+
     expect(
       outlineGraph(root, [
         { id: "read", links, summary: "", timing: "", title: "" },
@@ -122,6 +123,7 @@ describe(withSharedEdges, () => {
       { from: "a", kind: "next", to: "own" },
       { from: "b", kind: "either", to: "shared" },
     ];
+
     expect(withSharedEdges(edges)).toStrictEqual([
       { from: "a", kind: "either", to: "shared" },
       { from: "a", kind: "next", to: "own" },

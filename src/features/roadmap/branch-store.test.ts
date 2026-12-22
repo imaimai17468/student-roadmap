@@ -44,6 +44,7 @@ describe(createBranchStore, () => {
         ),
       setItem: () => {},
     };
+
     expect(createBranchStore(storage).getSnapshot()).toStrictEqual(
       EXPANDED_BRANCHES
     );
@@ -54,6 +55,7 @@ describe(createBranchStore, () => {
       memoryStorage(Option.some('{"base":"expanded","open":[],"closed":[]}'))
         .storage
     );
+
     expect(store.getSnapshot()).toBe(store.getSnapshot());
   });
 
@@ -63,6 +65,7 @@ describe(createBranchStore, () => {
     const listener = vi.fn<() => void>();
     store.subscribe(listener);
     store.save(oneOpened);
+
     expect([
       items.get(BRANCHES_STORAGE_KEY),
       listener.mock.calls.length,
@@ -90,6 +93,7 @@ describe(createBranchStore, () => {
     });
     store.getSnapshot();
     store.save(oneOpened);
+
     expect(store.getSnapshot()).toBe(oneOpened);
   });
 });

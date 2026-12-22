@@ -31,17 +31,20 @@ describe(createTextEffectStore, () => {
     const { storage } = memoryStorage([
       ["student-roadmap:text-effect:v1", "none"],
     ]);
+
     expect(createTextEffectStore(storage).current()).toBe("none");
   });
 
   it("should type lines in when the saved text is not an effect", () => {
     const { storage } = memoryStorage([[TEXT_EFFECT_STORAGE_KEY, "slow"]]);
+
     expect(createTextEffectStore(storage).current()).toBe("typing");
   });
 
   it("should read the chosen effect in a later lesson when the reader chose one", () => {
     const { items, storage } = memoryStorage();
     createTextEffectStore(storage).keep("none");
+
     expect([
       items.get(TEXT_EFFECT_STORAGE_KEY),
       createTextEffectStore(storage).current(),
@@ -56,6 +59,7 @@ describe(createTextEffectStore, () => {
       },
     });
     store.keep("none");
+
     expect(store.current()).toBe("none");
   });
 
@@ -64,6 +68,7 @@ describe(createTextEffectStore, () => {
     const thisTab = createTextEffectStore(storage);
     thisTab.keep("none");
     createTextEffectStore(storage).keep("typing");
+
     expect(thisTab.current()).toBe("typing");
   });
 
@@ -75,6 +80,7 @@ describe(createTextEffectStore, () => {
       },
     });
     store.keep("none");
+
     expect(store.current()).toBe("none");
   });
 });
