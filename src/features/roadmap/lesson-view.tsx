@@ -1,10 +1,13 @@
-import { ArrowLeftIcon, SquareCheckIcon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 import type { CSSProperties, Ref } from "react";
 import { useRef, useState } from "react";
 import { Button } from "@/shared/ui/button";
 import { BAND_HALFTONE_PATH } from "./band-halftone.ts";
 import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
+import type { LessonEnding } from "./lesson-access.ts";
+import { nextPressOf } from "./lesson-access.ts";
+import { LessonComplete } from "./lesson-complete.tsx";
 import { LessonReadingMode } from "./lesson-reading-mode.tsx";
 import { LessonSlide } from "./lesson-slide.tsx";
 import { LessonWholeText } from "./lesson-whole-text.tsx";
@@ -37,10 +40,14 @@ const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
 interface LessonViewProps {
   /** The motion a change the reader starts now plays with. */
   readonly currentMotion: () => Motion;
+  /**
+   * What ends the lesson: 「完了」, there from the first line on, or in a
+   * preview 「閉じる」, which takes the place of 「次へ」 on the last line.
+   */
+  readonly ending: LessonEnding;
   readonly lines: LessonLines;
   /** 「次へ」: the control focus moves to when the lesson opens, and the one → presses. */
   readonly nextButtonRef: Ref<HTMLButtonElement>;
-  readonly onComplete: () => void;
   readonly onLeave: () => void;
   /**
    * Called with the line, counted from 1, the card is on or heading to
@@ -65,14 +72,15 @@ interface LessonViewProps {
  * A dialog item's lesson over the whole screen: a card the guide speaks from,
  * with the guide at its top left, the title in its top band, and only the
  * line said last in its body, or, once the reader switches to 「全文」,
- * every line at once. 「完了」 can be pressed from the first line on. It opens
- * on the line the reader left it on, and reports each line the card moves to.
+ * every line at once. A lesson that counts has 「完了」, which can be
+ * pressed from the first line on, and a preview closes from its last line. It
+ * opens on the line the reader left it on, and reports each line the card moves to.
  */
 export const LessonView = ({
   currentMotion,
+  ending,
   lines,
   nextButtonRef,
-  onComplete,
   onLeave,
   onPlaceChange,
   previousButtonRef,
@@ -203,6 +211,7 @@ export const LessonView = ({
                 {mode === "slide" && (
                   <LessonSlide
                     nextButtonRef={nextButtonRef}
+                    nextPress={nextPressOf(screen, ending)}
                     onChooseTextEffect={(effect) => {
                       textEffect.keep(effect);
                       setScreen((current) => chooseTextEffect(current, effect));
@@ -247,30 +256,13 @@ export const LessonView = ({
         </div>
       </div>
 
-      <button
-        aria-describedby="lesson-complete-note"
-        aria-labelledby="lesson-complete-label"
-        className="grid w-58 shrink-0 self-end overflow-hidden rounded-lg border border-strong"
-        data-lesson-finish=""
-        data-lesson-part="finish"
-        onClick={onComplete}
-        type="button"
-      >
-        <span
-          className="flex items-center justify-center gap-2 bg-strong font-semibold text-on-strong"
-          data-lesson-finish-main=""
-        >
-          <SquareCheckIcon aria-hidden="true" className="size-4.5" />
-          <span id="lesson-complete-label">{LESSON_COPY.complete}</span>
-        </span>
-        <span
-          className="flex items-center justify-center bg-map-card text-xs whitespace-nowrap text-muted-foreground"
-          data-lesson-finish-note=""
-          id="lesson-complete-note"
-        >
-          {LESSON_COPY.completeNote}
-        </span>
-      </button>
+      {ending.access === "recorded" && (
+        <LessonComplete
+          onComplete={() => {
+            ending.onComplete();
+          }}
+        />
+      )}
     </section>
   );
 };

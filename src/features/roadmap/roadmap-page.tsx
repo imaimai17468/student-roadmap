@@ -42,11 +42,13 @@ import { boxPlaceOf } from "./detail-meta.ts";
 import { glideFrame } from "./glide.ts";
 import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { layoutGraph } from "./graph.ts";
+import type { LessonAccess, LessonEnding } from "./lesson-access.ts";
+import { lessonAccessOf, lessonOpeningOf } from "./lesson-access.ts";
 import { loadLessonDiagrams } from "./lesson-diagram-trees.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
 import type { LessonStage, LineStep } from "./lesson.ts";
-import { lessonMotionFor, statusOnLessonStart } from "./lesson.ts";
+import { lessonMotionFor } from "./lesson.ts";
 import { blockerPhrases } from "./lock-hint-phrases.ts";
 import { lockedIds, lockOf } from "./lock.ts";
 import { MapBreadcrumb } from "./map-breadcrumb.tsx";
@@ -69,7 +71,7 @@ import {
 } from "./panel.ts";
 import type { ProgressStorage } from "./progress-store.ts";
 import { createProgressStore } from "./progress-store.ts";
-import type { Status } from "./progress.ts";
+import type { Progress, Status } from "./progress.ts";
 import { EMPTY_PROGRESS, statusOf } from "./progress.ts";
 import { createReadingPlaceStore } from "./reading-place-store.ts";
 import { RoadmapMap } from "./roadmap-map.tsx";
@@ -203,6 +205,10 @@ const BREADCRUMB_PLACES = {
   categories: CATEGORIES,
   tracks: TRACKS,
 };
+
+/** The names of the items that hold the item `id` back at `progress`. */
+const blockersOf = (id: string, progress: Progress): readonly string[] =>
+  blockerPhrases(lockOf(id, EDGES, progress), NODE_BY_ID, TRACK_LABELS, EDGES);
 
 /** The part of the map drawn under `branches`, as deep as `reach` opens it. */
 const shownMapFor = (branches: BranchView, reach: MapReach) =>
@@ -661,12 +667,7 @@ export const RoadmapPage = () => {
     const motion = currentMotion();
     setPanel((current) =>
       pickedPanel(current, {
-        blockers: blockerPhrases(
-          lockOf(id, EDGES, progress),
-          NODE_BY_ID,
-          TRACK_LABELS,
-          EDGES
-        ),
+        blockers: blockersOf(id, progress),
         boxKey: key,
         focusesHeading: lastInput.current === "keyboard",
         motion,
@@ -739,16 +740,24 @@ export const RoadmapPage = () => {
     });
   };
 
+  // Every way of opening a lesson comes through here, so a locked item's
+  // lesson opens as a preview, which saves no status, whichever way it is.
   const startLesson = (id: string) => {
+    const opening = lessonOpeningOf(
+      lockOf(id, EDGES, progress),
+      statusOf(progress, id)
+    );
     const mode = NODE_BY_ID.get(id)?.mode;
     if (mode?.kind === "dialog") {
       void loadLessonDiagrams(mode.lines);
     }
     dropCelebration();
-    progressStore.setStatus(id, statusOnLessonStart(statusOf(progress, id)));
+    if (opening.access === "recorded") {
+      progressStore.setStatus(id, opening.status);
+    }
     moveLesson(lastInput.current, () => {
       flushSync(() => {
-        setPanel((current) => lessonOpenedPanel(current, id));
+        setPanel((current) => lessonOpenedPanel(current, id, opening.access));
       });
       nextButtonRef.current?.focus();
     });
@@ -838,6 +847,31 @@ export const RoadmapPage = () => {
     });
   };
 
+  // A preview read to its end opens from its first line the next time, as a
+  // completed lesson does.
+  const closePreview = (id: string) => {
+    readingPlaceStore.forget(id);
+    leaveLesson();
+  };
+
+  const endingFor = (id: string): LessonEnding => {
+    const endings = {
+      preview: {
+        access: "preview",
+        onClose: () => {
+          closePreview(id);
+        },
+      },
+      recorded: {
+        access: "recorded",
+        onComplete: () => {
+          completeLesson(id);
+        },
+      },
+    } satisfies Record<LessonAccess, LessonEnding>;
+    return endings[panel.lessonAccess];
+  };
+
   // Picked by the item's kind, so a new kind of item cannot be left without
   // the control that marks it or starts it.
   const actionFor = (node: RoadmapNode): ReactNode => {
@@ -860,7 +894,8 @@ export const RoadmapPage = () => {
     const actions = {
       dialog: (
         <LessonStart
-          blockers={openedBlockers}
+          access={lessonAccessOf(lockOf(node.id, EDGES, progress))}
+          blockers={blockersOf(node.id, progress)}
           onStart={() => {
             startLesson(node.id);
           }}
@@ -929,7 +964,8 @@ export const RoadmapPage = () => {
     lastInput.current = input;
   };
   // The step keys press the lesson's own buttons, so a key and a click take
-  // the same path through the lesson's lines.
+  // the same path through the lesson's lines. A step key stops at the end of
+  // a preview, where the button closes it.
   const lessonStepButtons = {
     next: nextButtonRef,
     previous: previousButtonRef,
@@ -940,7 +976,10 @@ export const RoadmapPage = () => {
     fit,
     leaveLesson,
     stepLesson: (step) => {
-      lessonStepButtons[step].current?.click();
+      const button = lessonStepButtons[step].current;
+      if (button?.dataset.lessonNext !== "close") {
+        button?.click();
+      }
     },
   });
 
@@ -1071,12 +1110,10 @@ export const RoadmapPage = () => {
       {shownNode?.mode.kind === "dialog" && lessonStage === "open" && (
         <LessonView
           currentMotion={currentMotion}
+          ending={endingFor(shownNode.id)}
           lines={shownNode.mode.lines}
           nextButtonRef={nextButtonRef}
           previousButtonRef={previousButtonRef}
-          onComplete={() => {
-            completeLesson(shownNode.id);
-          }}
           onLeave={() => {
             leaveLesson();
           }}

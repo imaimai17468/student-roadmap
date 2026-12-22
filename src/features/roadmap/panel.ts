@@ -1,3 +1,4 @@
+import type { LessonAccess } from "./lesson-access.ts";
 import type { LessonStage } from "./lesson.ts";
 import type { Motion } from "./motion.ts";
 
@@ -18,6 +19,12 @@ export interface Panel {
   /** The key of the item's box the view follows, which of its boxes on the map it was opened from or moved to. */
   readonly boxKey: string;
   readonly focusesHeading: boolean;
+  /**
+   * How the lesson opened last is read, held from when it opened, so an item
+   * another tab unlocks meanwhile does not turn a preview into a lesson that
+   * counts under the reader.
+   */
+  readonly lessonAccess: LessonAccess;
   readonly lessonStage: LessonStage;
   /** How the panel's last opening or closing plays. */
   readonly motion: Motion;
@@ -35,6 +42,7 @@ export const INITIAL_PANEL: Panel = {
   blockers: [],
   boxKey: "",
   focusesHeading: false,
+  lessonAccess: "preview",
   lessonStage: "closed",
   motion: "instant",
   nodeId: "",
@@ -53,6 +61,7 @@ export interface Pick {
 
 /** The panel opened on a picked item, with any lesson put away. */
 export const pickedPanel = (current: Panel, pick: Pick): Panel => ({
+  ...current,
   ...pick,
   lessonStage: "closed",
   pickCount: current.pickCount + 1,
@@ -93,13 +102,17 @@ export const selectedKeyOf = (panel: Panel): string =>
   ({ closed: "", open: panel.boxKey })[panel.state];
 
 /**
- * The panel with `nodeId`'s lesson open. The panel stays as it is where it
+ * The panel with `nodeId`'s lesson open, read as `access` says. The panel stays as it is where it
  * was closed or moved to another item after the lesson was asked for, so a
  * lesson opens only over the item that asked for it.
  */
-export const lessonOpenedPanel = (current: Panel, nodeId: string): Panel => {
+export const lessonOpenedPanel = (
+  current: Panel,
+  nodeId: string,
+  access: LessonAccess
+): Panel => {
   if (current.state === "open" && current.nodeId === nodeId) {
-    return { ...current, lessonStage: "open" };
+    return { ...current, lessonAccess: access, lessonStage: "open" };
   }
   return current;
 };

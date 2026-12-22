@@ -22,6 +22,7 @@ const openPanel: Panel = {
   blockers: [],
   boxKey: "start",
   focusesHeading: false,
+  lessonAccess: "recorded",
   lessonStage: "open",
   motion: "fade",
   nodeId: "start",
@@ -35,6 +36,7 @@ describe("the panel a page opens with", () => {
       blockers: [],
       boxKey: "",
       focusesHeading: false,
+      lessonAccess: "preview",
       lessonStage: "closed",
       motion: "instant",
       nodeId: "",
@@ -48,6 +50,7 @@ describe(pickedPanel, () => {
   it("should open on the picked item with the lesson put away and the pick counted when an item is picked", () => {
     expect(pickedPanel(openPanel, pick)).toStrictEqual({
       ...pick,
+      lessonAccess: "recorded",
       lessonStage: "closed",
       pickCount: 4,
       state: "open",
@@ -102,9 +105,10 @@ describe(selectedIdOf, () => {
 describe(lessonOpenedPanel, () => {
   const panel: Panel = { ...openPanel, lessonStage: "closed" };
 
-  it("should open the lesson when the panel is still open on the item that asked for it", () => {
-    expect(lessonOpenedPanel(panel, "start")).toStrictEqual({
+  it("should open the lesson, read as asked, when the panel is still open on the item that asked for it", () => {
+    expect(lessonOpenedPanel(panel, "start", "preview")).toStrictEqual({
       ...panel,
+      lessonAccess: "preview",
       lessonStage: "open",
     });
   });
@@ -115,7 +119,7 @@ describe(lessonOpenedPanel, () => {
   ])(
     "should leave the panel as it is when it was %s before the lesson opened",
     (_situation, current) => {
-      expect(lessonOpenedPanel(current, "start")).toBe(current);
+      expect(lessonOpenedPanel(current, "start", "preview")).toBe(current);
     }
   );
 });

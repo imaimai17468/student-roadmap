@@ -1,7 +1,8 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import type { AnimationEvent, MouseEvent, Ref } from "react";
+import type { AnimationEvent, KeyboardEvent, MouseEvent, Ref } from "react";
 import { cn } from "@/shared/lib/utils";
 import { readDiagramBeforeOnScreen } from "./diagram-step.ts";
+import type { NextPress } from "./lesson-access.ts";
 import { LessonBubble } from "./lesson-bubble.tsx";
 import { LessonTextEffect } from "./lesson-text-effect.tsx";
 import type {
@@ -11,7 +12,6 @@ import type {
   TypedPiece,
 } from "./lesson.ts";
 import {
-  canPressNext,
   canPressPrevious,
   classifyLineClick,
   classifyLineOnScreen,
@@ -52,6 +52,20 @@ const settleOnOwnAnimation = (
   }
 };
 
+/** The whole card presses the button where it steps through the lines, and only the button itself closes. */
+const NEXT_REACH = {
+  close: "cursor-pointer text-foreground",
+  rest: "after:absolute after:inset-0 after:cursor-default",
+  step: "after:absolute after:inset-0 after:cursor-pointer",
+} satisfies Record<NextPress["kind"], string>;
+
+/** A key held down to run through the lines stops at the end instead of closing the lesson. */
+const ignoreHeldKey = (event: KeyboardEvent, nextPress: NextPress) => {
+  if (event.repeat && nextPress.kind === "close") {
+    event.preventDefault();
+  }
+};
+
 /** Each new line starts at its top, however far the one before it was scrolled. */
 const showLineFromTop = (line: HTMLDivElement | null) => {
   line?.closest("[data-lesson-line-scroller]")?.scrollTo({ top: 0 });
@@ -60,6 +74,12 @@ const showLineFromTop = (line: HTMLDivElement | null) => {
 interface LessonSlideProps {
   /** 「次へ」: the control focus moves to when the lesson opens, and the one → presses. */
   readonly nextButtonRef: Ref<HTMLButtonElement>;
+  /**
+   * What pressing 「次へ」 does. Where it closes the lesson the button reads
+   * 「閉じる」, only a press on the button itself closes, and the rest of the
+   * card no longer presses it.
+   */
+  readonly nextPress: NextPress;
   /** Called when the reader turns the typing of new lines on or off. */
   readonly onChooseTextEffect: (effect: TextEffect) => void;
   /** Called as each piece of the line typing in appears. */
@@ -75,10 +95,12 @@ interface LessonSlideProps {
 
 /**
  * A lesson read a line at a time: the line said last, where it stands among
- * the lesson's lines, 「文字の演出」, and 「前へ」 and 「次へ」.
+ * the lesson's lines, 「文字の演出」, and 「前へ」 and 「次へ」, which closes a
+ * preview once its last line is shown.
  */
 export const LessonSlide = ({
   nextButtonRef,
+  nextPress,
   onChooseTextEffect,
   onPieceShown,
   onSettle,
@@ -86,7 +108,8 @@ export const LessonSlide = ({
   previousButtonRef,
   screen,
 }: LessonSlideProps) => {
-  const isNextActive = canPressNext(screen);
+  const isNextActive = nextPress.kind === "step";
+  const isClosing = nextPress.kind === "close";
   const isPreviousActive = canPressPrevious(screen);
   const place = placeOnScreen(screen.position);
   const clickLine = (event: MouseEvent<HTMLDivElement>) => {
@@ -179,21 +202,34 @@ export const LessonSlide = ({
         </button>
         <button
           aria-describedby="lesson-line"
-          aria-disabled={!isNextActive}
-          data-lesson-next=""
+          aria-disabled={nextPress.kind === "rest"}
+          data-lesson-next={nextPress.kind}
           className={cn(
             LESSON_STEP_BUTTON,
-            "after:absolute after:inset-0 after:cursor-pointer aria-disabled:after:cursor-default"
+            "min-w-21 justify-center",
+            NEXT_REACH[nextPress.kind]
           )}
           onClick={(event) => {
+            if (nextPress.kind === "close") {
+              nextPress.onClose();
+              return;
+            }
             holdFocusOnStep(event.currentTarget);
             onStep("next");
+          }}
+          onKeyDown={(event) => {
+            ignoreHeldKey(event, nextPress);
           }}
           ref={nextButtonRef}
           type="button"
         >
-          {LESSON_COPY.next}
-          <ChevronRightIcon aria-hidden="true" />
+          {isClosing && LESSON_COPY.close}
+          {!isClosing && (
+            <>
+              {LESSON_COPY.next}
+              <ChevronRightIcon aria-hidden="true" />
+            </>
+          )}
         </button>
       </div>
     </>
