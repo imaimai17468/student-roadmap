@@ -819,10 +819,19 @@ const loadFirstVisit = () => {
   return importPage();
 };
 
+/** Moves the first tour on to its last step. */
+const pressToLastStep = (page: ReturnType<typeof openPage>) => {
+  page.press("次へ");
+  page.press("次へ");
+  page.press("次へ");
+};
+
 describe("the hint to the guide", () => {
   const HINT = "何から始めるか迷ったら、ここから選べます。";
+  const LAST_STEP = "どこから始めますか？";
+  const GUIDE_HEADING = "今、何がしたいですか？";
 
-  it("should come once the first tour is over and go when an item is opened", () =>
+  it("should come once the first tour is skipped and go when an item is opened", () =>
     loadFirstVisit().then((firstVisit) => {
       standInForDialog();
       const page = openPage({}, [], firstVisit.RoadmapPage);
@@ -836,6 +845,34 @@ describe("the hint to the guide", () => {
         HINT,
         null,
       ]);
+    }));
+
+  it("should stay away when the reader chooses to look around the map at the end of the first tour", () =>
+    loadFirstVisit().then((firstVisit) => {
+      standInForDialog();
+      const page = openPage({}, [], firstVisit.RoadmapPage);
+      pressToLastStep(page);
+      page.press("自分で探す");
+
+      expect([
+        page.queryByText(HINT),
+        page.queryByText(LAST_STEP),
+        page.queryByText(GUIDE_HEADING),
+      ]).toStrictEqual([null, null, null]);
+    }));
+
+  it("should give way to the guide itself when the reader chooses to start from what they want at the end of the first tour", () =>
+    loadFirstVisit().then((firstVisit) => {
+      standInForDialog();
+      const page = openPage({}, [], firstVisit.RoadmapPage);
+      pressToLastStep(page);
+      page.press("やりたいことから選ぶ");
+
+      expect([
+        page.queryByText(HINT),
+        page.queryByText(LAST_STEP),
+        page.getByText(GUIDE_HEADING).textContent,
+      ]).toStrictEqual([null, null, GUIDE_HEADING]);
     }));
 
   it("should stay away when a reader who has seen the tour replays it", () => {

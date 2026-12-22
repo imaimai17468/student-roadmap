@@ -448,14 +448,15 @@ const useGlidingView = () => {
  * The map tour, which opens by itself on a device that has not seen it and
  * again from the replay button. Whenever a step is shown it moves the view
  * through `moveView` so the step's items sit above the explanation, and
- * `beforeReplay` clears the map before it opens again. `onFirstSeen` runs when
- * the tour that opened by itself is over.
+ * `beforeReplay` clears the map before it opens again. `onFirstSkipped` runs when
+ * the reader leaves the tour that opened by itself before its last step, which
+ * asks how to start.
  */
 const useMapTour = (
   mapRef: RefObject<HTMLDivElement | null>,
   moveView: (update: ViewUpdate, anchor: Point) => void,
   beforeReplay: () => void,
-  onFirstSeen: () => void
+  onFirstSkipped: () => void
 ) => {
   const [tour, setTour] = useState<Tour>(CLOSED_TOUR);
   const hasSeen = useSyncExternalStore(
@@ -486,9 +487,6 @@ const useMapTour = (
   }, [targets]);
 
   const finish = () => {
-    if (!hasSeen) {
-      onFirstSeen();
-    }
     tourSeenStore.markSeen();
     setTour(CLOSED_TOUR);
   };
@@ -508,6 +506,12 @@ const useMapTour = (
       setTour(startedTour(TOUR_STEPS));
     },
     shown,
+    skip: () => {
+      if (!hasSeen) {
+        onFirstSkipped();
+      }
+      finish();
+    },
   };
 };
 
@@ -958,6 +962,7 @@ export const RoadmapPage = () => {
     next: showNextTourStep,
     replay: replayTour,
     shown: shownTour,
+    skip: skipTour,
   } = useMapTour(mapRef, moveView, close, () => {
     setStartHint("shown");
   });
@@ -1322,10 +1327,15 @@ export const RoadmapPage = () => {
           holeRef={tourHoleRef}
           index={shownTour.index}
           isLast={shownTour.index === TOUR_STEPS.length - 1}
+          onChooseGoal={() => {
+            finishTour();
+            openStartGuide();
+          }}
+          onExplore={finishTour}
           onNext={() => {
             showNextTourStep(shownTour.index);
           }}
-          onSkip={finishTour}
+          onSkip={skipTour}
           stepCount={TOUR_STEPS.length}
           text={shownTour.step.text}
           viewStore={viewStore}
