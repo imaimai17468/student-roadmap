@@ -42,12 +42,11 @@ export const PICKER_LEGENDS = {
   reflection: "記録",
 } satisfies Record<MarkedKind, string>;
 
-/** How the hint under a locked item's control ends, after its blockers' names. */
+/** How the hint under a locked marked item's control ends, after its blockers' names. */
 export const LOCKED_HINT_ENDINGS = {
-  dialog: "を完了すると着手できます。",
   progress: "を完了すると着手できます。",
   reflection: "を完了すると印をつけられます。",
-} satisfies Record<NodeMode["kind"], string>;
+} satisfies Record<MarkedKind, string>;
 
 export const PAGE_COPY = {
   alsoUnderEnding: "にもあります",
@@ -128,6 +127,7 @@ export const SHARING_COPY = {
 
 export const LESSON_COPY = {
   backToMenu: "メニューに戻る",
+  close: "閉じる",
   complete: "完了",
   completeNote: "全部聞かなくても完了できます",
   copiedCode: "コピーしました",
@@ -136,7 +136,10 @@ export const LESSON_COPY = {
   guideName: "いまいまい",
   log: "案内役の話",
   next: "次へ",
+  previewBlockers: "前の項目：",
+  previewNote: "先に読めます。進捗を記録するには前の項目を完了してください。",
   previous: "前へ",
+  readAhead: "先に読む",
   readingMode: "読み方",
   revealThought: "考えを見る",
   slide: "スライド",

@@ -14,3 +14,7 @@ globalThis.ResizeObserver = ResizeObserverStub;
 // jsdom は scrollTo を実装せず、呼ばれるたびに "Not implemented" を出す。
 // Void Pages のクライアントルーターが遷移とスクロール復元のたびに呼ぶ。
 vi.stubGlobal("scrollTo", vi.fn<() => void>());
+
+// jsdom は matchMedia を持たない。ロードマップのページが、動きを減らす設定かを
+// 読むのに使う。
+vi.stubGlobal("matchMedia", (media: string) => ({ matches: false, media }));
