@@ -695,6 +695,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   const [highlight, setHighlight] = useState<MapHighlight>(NO_HIGHLIGHT);
   const highlightBarRef = useRef<HTMLElement | null>(null);
   const startGuideButtonRef = useRef<HTMLButtonElement | null>(null);
+  const readLaterButtonRef = useRef<HTMLButtonElement | null>(null);
   const highlightListButtonRef = useRef<HTMLButtonElement | null>(null);
   // The button the guide was opened with, which takes focus back when it closes.
   const guideOpener = useRef<HTMLButtonElement | null>(null);
@@ -863,6 +864,13 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
 
   const openStartGuide = () => {
     showStartGuide({ kind: "choosing" }, startGuideButtonRef.current);
+  };
+
+  const openReadLater = () => {
+    showStartGuide(
+      { held: readLater, kind: "read-later" },
+      readLaterButtonRef.current
+    );
   };
 
   const showSideTrip = () => {
@@ -1290,7 +1298,6 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
         data-map-controls=""
         inert={lessonStage === "open"}
       >
-        <StartGuideHint isShown={startHint === "shown"} />
         <MapControls
           onFit={fit}
           onZoomIn={() => {
@@ -1301,10 +1308,14 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
               zoomAt(current, 1 / ZOOM_STEP, VIEW_CENTER)
             );
           }}
+          onReadLater={openReadLater}
           onReplayTour={replayTour}
           onSearch={openSearch}
           onStartGuide={openStartGuide}
+          readLaterButtonRef={readLaterButtonRef}
+          readLaterCount={readLater.length}
           startGuideButtonRef={startGuideButtonRef}
+          startGuideHint={<StartGuideHint isShown={startHint === "shown"} />}
         />
         <p className="sr-only">{PAGE_COPY.keyboardHint}</p>
       </div>

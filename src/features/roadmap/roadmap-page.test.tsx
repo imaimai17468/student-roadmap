@@ -521,28 +521,23 @@ const openGuide = (choice: string, progress: Saved = {}) => {
   return page;
 };
 
-/** Presses the guide's way to the lessons saved to read later, which are `count`. */
+/** Presses the map's button for the lessons saved to read later, which are `count`. */
 const pressSaved = (page: ReturnType<typeof openPage>, count: number) => {
-  page.press(`あとで読む${count}件`);
+  page.press(`あとで読む ${count}件`);
 };
 
-/** The page on a device that saved the lessons `ids` to read later, with the guide open on them. */
+/** The page on a device that saved the lessons `ids` to read later, with their list open. */
 const openReadLater = (...ids: readonly string[]) => {
   standInForDialog();
   const page = openPage({}, [
     ...TOUR_SEEN,
     [READ_LATER_STORAGE_KEY, encodeReadLater(ids)],
   ]);
-  const openList = (count: number) => {
-    page.press("どこから始める？");
-    pressSaved(page, count);
-  };
-  openList(ids.length);
+  pressSaved(page, ids.length);
   const card = (name: string) => within(page.getByRole("listitem", { name }));
   return {
     ...page,
     card,
-    openList,
     pressOn: (title: string, name: string) =>
       fireEvent.click(card(title).getByRole("button", { name })),
     titles: () =>
@@ -569,27 +564,13 @@ const waysIn = (page: ReturnType<typeof openPage>) =>
     .map((button) => button.textContent);
 
 describe("the guide to where to start", () => {
-  it("should offer the lessons to read later and a side trip before the choices, with focus on the first choice, when no lesson is saved", () => {
+  it("should offer a side trip before the choices, with focus on the first choice, when it opens", () => {
     standInForDialog();
     const page = openPage({});
     page.press("どこから始める？");
 
     expect([waysIn(page), document.activeElement?.textContent]).toStrictEqual([
-      ["", "あとで読む0件", "寄り道する", ...CHOICE_LABELS],
-      CHOICE_LABELS[0],
-    ]);
-  });
-
-  it("should tell how many lessons are saved to read later when some are", () => {
-    standInForDialog();
-    const page = openPage({}, [
-      ...TOUR_SEEN,
-      [READ_LATER_STORAGE_KEY, encodeReadLater(["te-start", "te-beyond"])],
-    ]);
-    page.press("どこから始める？");
-
-    expect([waysIn(page), document.activeElement?.textContent]).toStrictEqual([
-      ["", "あとで読む2件", "寄り道する", ...CHOICE_LABELS],
+      ["", "寄り道する", ...CHOICE_LABELS],
       CHOICE_LABELS[0],
     ]);
   });
@@ -998,6 +979,20 @@ describe("a side trip", () => {
 const saveButton = { name: "あとで読む", pressed: false };
 const savedButton = { name: "あとで読む", pressed: true };
 
+/** Whether the bookmark on the map's button for the lessons to read later is filled where `ids` are saved. */
+const isBookmarkFilled = (...ids: readonly string[]) => {
+  const page = openPage({}, [
+    ...TOUR_SEEN,
+    [READ_LATER_STORAGE_KEY, encodeReadLater(ids)],
+  ]);
+  const isFilled =
+    page
+      .getByRole("button", { name: `あとで読む ${ids.length}件` })
+      .querySelector(".fill-primary") !== null;
+  page.unmount();
+  return isFilled;
+};
+
 describe("the lessons to read later", () => {
   it("should save the lesson a side trip shows alone when another is asked for after", () => {
     const page = openSideTrip(0);
@@ -1005,7 +1000,7 @@ describe("the lessons to read later", () => {
     page.press("あとで読む");
     page.press("別の話");
     const isNextSaved = page.queryByRole("button", savedButton) !== null;
-    page.press("入口を選び直す");
+    page.press("閉じる");
     pressSaved(page, 1);
 
     expect([isNextSaved, page.story()]).toStrictEqual([false, title]);
@@ -1020,7 +1015,6 @@ describe("the lessons to read later", () => {
     page.openBox("expertise-intro");
     fireEvent.click(page.getByRole("button", saveButton));
     const isShownSaved = page.queryByRole("button", savedButton) !== null;
-    page.press("どこから始める？");
     pressSaved(page, 2);
 
     expect({
@@ -1053,12 +1047,38 @@ describe("the lessons to read later", () => {
     ]).toStrictEqual([[], false, "あとで読む"]);
   });
 
-  it("should focus the way to the list when the reader goes back after taking off every lesson", () => {
+  it("should have a button in the map's menu, under the tour's and above the guide's, that tells how many there are when some are saved", () => {
+    const page = openPage({}, [
+      ...TOUR_SEEN,
+      [READ_LATER_STORAGE_KEY, encodeReadLater(["te-start", "te-beyond"])],
+    ]);
+
+    expect(
+      within(
+        page.container.querySelector<HTMLElement>("[data-map-controls]") ??
+          page.container
+      )
+        .getAllByRole("button")
+        .slice(0, 3)
+        .map((button) => button.getAttribute("aria-label"))
+    ).toStrictEqual(["使い方", "あとで読む 2件", "どこから始める？"]);
+  });
+
+  it("should fill the bookmark of their button only when a lesson is saved", () => {
+    expect([isBookmarkFilled(), isBookmarkFilled("te-start")]).toStrictEqual([
+      false,
+      true,
+    ]);
+  });
+
+  it("should give focus back to their button when they are closed after every lesson is taken off", () => {
     const page = openReadLater("te-start");
     page.toggle("勉強の始め方");
-    page.press("入口を選び直す");
+    page.press("閉じる");
 
-    expect(focused()[0]).toBe("あとで読む0件");
+    expect(document.activeElement?.getAttribute("aria-label")).toBe(
+      "あとで読む 0件"
+    );
   });
 
   it("should offer to put a lesson back until the list is left when it is taken off", () => {
@@ -1069,21 +1089,18 @@ describe("the lessons to read later", () => {
       page.card("勉強の始め方").queryByRole("button", savedButton),
     ];
     page.toggle("勉強の始め方");
-    page.press("入口を選び直す");
-    const focusedLabel = document.activeElement?.textContent;
+    page.press("閉じる");
     pressSaved(page, 2);
     const putBack = page.titles();
     page.toggle("勉強の始め方");
     page.press("閉じる");
-    page.openList(1);
+    pressSaved(page, 1);
 
     expect({
-      focusedLabel,
       left: page.titles(),
       putBack,
       takenOff,
     }).toStrictEqual({
-      focusedLabel: "あとで読む2件",
       left: ["探索駆動"],
       putBack: ["勉強の始め方", "探索駆動"],
       takenOff: [["勉強の始め方", "探索駆動"], null],
