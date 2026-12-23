@@ -22,18 +22,24 @@ describe(loadDiagramTree, () => {
     "should hand back one loading SVG tree when the same name is loaded twice, so a component reading it does not load it again",
     () =>
       Effect.gen(function* () {
-        const first = loadDiagramTree(NAME);
+        const first = loadDiagramTree(NAME, "wide");
         const root = yield* settledRootOf(Option.fromNullishOr(first));
 
         expect([
-          first === loadDiagramTree(NAME),
+          first === loadDiagramTree(NAME, "wide"),
           root.pipe(Option.map(({ kind }) => kind)),
         ]).toStrictEqual([true, Option.some("element")]);
       })
   );
 
+  it("should hand back a drawing of its own for each form when both forms of a diagram load", () => {
+    expect(loadDiagramTree(NAME, "narrow")).not.toBe(
+      loadDiagramTree(NAME, "wide")
+    );
+  });
+
   it("should hand back nothing when no drawing carries the name", () => {
-    expect(loadDiagramTree("no-such-diagram")).toBeNull();
+    expect(loadDiagramTree("no-such-diagram", "wide")).toBeNull();
   });
 });
 
@@ -47,19 +53,19 @@ describe(loadDiagramTreeFrom, () => {
         const trees: DiagramTreeLoaders = {
           "./lost.diagram.json": () => new Response("{").json(),
         };
-        const first = loadDiagramTreeFrom(trees, "lost");
+        const first = loadDiagramTreeFrom(trees, "lost", "wide");
         const root = yield* settledRootOf(Option.fromNullishOr(first));
 
         expect([
           root,
-          first === loadDiagramTreeFrom(trees, "lost"),
+          first === loadDiagramTreeFrom(trees, "lost", "wide"),
         ]).toStrictEqual([Option.some({ kind: "text", text: "" }), false]);
       })
   );
 });
 
 describe(loadLessonDiagrams, () => {
-  it("should start loading each diagram among the lines when a lesson opens, leaving the words alone", () => {
+  it("should start loading both forms of each diagram among the lines when a lesson opens, leaving the words alone", () => {
     expect(
       loadLessonDiagrams([
         "段落",
@@ -68,9 +74,13 @@ describe(loadLessonDiagrams, () => {
           description: "図の説明",
           kind: "mermaid",
           name: "tm-fe-reactive",
+          narrowSource: "flowchart TB",
           source: "flowchart LR",
         },
       ])
-    ).toStrictEqual([loadDiagramTree("tm-fe-reactive")]);
+    ).toStrictEqual([
+      loadDiagramTree("tm-fe-reactive", "wide"),
+      loadDiagramTree("tm-fe-reactive", "narrow"),
+    ]);
   });
 });

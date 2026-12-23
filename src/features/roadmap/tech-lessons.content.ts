@@ -677,6 +677,15 @@ export const TECH_LESSON_LINES = {
         "図の説明：左では料金計算がデータベースの実装に直接依存している。右では料金計算はアプリケーション側で定義したデータ取得の契約にだけ依存し、データベースの実装がその契約を満たす。矢印はソースコード上の依存の向きを表す。",
       kind: "mermaid",
       name: "tm-be-layers-dip",
+      narrowSource: `flowchart TB
+    subgraph BEFORE[直接依存する]
+      B1[料金計算] --> B2[データベースの実装]
+    end
+    subgraph AFTER[依存を逆転する]
+      C1[料金計算] --> C2[データ取得の契約]
+      C3[データベース<br/>の実装] -.->|契約を満たす| C2
+    end
+    BEFORE ~~~ AFTER`,
       source: `flowchart LR
     subgraph BEFORE[直接依存する]
       B1[料金計算] --> B2[データベースの実装]
@@ -798,6 +807,14 @@ export const TECH_LESSON_LINES = {
         "図の説明：申し込みを送信したあと通信が切れたとき、サーバーに届かなかった場合、処理の途中で停止した場合、処理は完了したが応答が届かなかった場合のいずれも、利用者からは結果が不明になる。",
       kind: "mermaid",
       name: "tm-be-unknown-outcome",
+      narrowSource: `flowchart TB
+  A[申し込みを送信] --> B[通信が切れた]
+  B --> C[サーバーに<br/>届かなかった]
+  B ---> D[処理の途中で<br/>停止した]
+  B --> E[処理は<br/>完了したが<br/>応答が<br/>届かなかった]
+  C --> F[利用者からは結果が不明]
+  D --> F
+  E --> F`,
       note: "通信が失敗したように見えても、業務処理の結果は複数あり得る。結果不明のまま再試行する場合、同一操作を識別する仕組みが必要になる。",
       source: `flowchart TD
   A[申し込みを送信] --> B[通信が切れた]
@@ -835,6 +852,17 @@ export const TECH_LESSON_LINES = {
         "図の説明：リクエストはフレームワークのルーティングと入力の形式の検証を通ったあと、業務上受け付けてよいか、トランザクションと同時実行、業務上の不変条件という、アプリケーションが担う判断を経てレスポンスになる。",
       kind: "mermaid",
       name: "tm-be-web-framework",
+      narrowSource: `flowchart TB
+    R[リクエスト] --> F1
+    subgraph FW[フレームワークが提供するもの]
+      F1[ルーティング] --> F2[入力の形式の検証]
+    end
+    F2 --> A1
+    subgraph APP[アプリケーションが担うもの]
+      A1[業務上受け付けてよいか] --> A2[トランザクションと<br/>同時実行]
+      A2 --> A3[業務上の不変条件]
+    end
+    A3 --> S[レスポンス]`,
       source: `flowchart LR
     R[リクエスト] --> F1
     subgraph FW[フレームワークが提供するもの]
@@ -1336,6 +1364,18 @@ export const TECH_LESSON_LINES = {
         "図の説明：自動的な更新では、件数の表示と一覧がそれぞれデータの変化に反応する。明示的な更新では、処理がデータを変えたあとに更新を要求し、どの範囲を更新するかを開発者が決める。",
       kind: "mermaid",
       name: "tm-fe-reactive",
+      narrowSource: `flowchart TB
+    subgraph AUTO[自動的な更新]
+      D1[データ] --> N1[件数の表示]
+      D1 --> L1[一覧]
+    end
+    subgraph MANUAL[明示的な更新]
+      P[処理] --> D2[データを変更]
+      P -->|更新を要求| U[更新する範囲<br/>を決める]
+      U --> N2[件数の表示]
+      U --> L2[一覧]
+    end
+    AUTO ~~~ MANUAL`,
       source: `flowchart LR
     subgraph AUTO[自動的な更新]
       D1[データ] --> N1[件数の表示]

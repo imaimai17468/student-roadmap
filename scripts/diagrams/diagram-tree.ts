@@ -1,10 +1,16 @@
 import { createHash } from "node:crypto";
 import { Option, Schema } from "effect";
+import { findPart } from "../../src/features/roadmap/diagram-step.ts";
 import type {
   LessonDiagram,
   RoadmapNode,
 } from "../../src/features/roadmap/graph.ts";
-import { diagramFileName } from "../../src/features/roadmap/lesson-diagram-file.ts";
+import type { DiagramForm } from "../../src/features/roadmap/lesson-diagram-file.ts";
+import {
+  DIAGRAM_FORMS,
+  diagramFileName,
+  diagramSvgId,
+} from "../../src/features/roadmap/lesson-diagram-file.ts";
 import { classifyLine } from "../../src/features/roadmap/lesson.ts";
 import type {
   DiagramElement,
@@ -15,17 +21,51 @@ import type {
 export const DIAGRAM_DIRECTORY = "src/features/roadmap";
 
 /**
- * How mermaid-cli draws every diagram: labels as SVG text in M PLUS 3, the
- * app's face, at 16px, in mermaid's classic look, never wrapped on their own,
- * and with the strict security level.
+ * How mermaid-cli draws a diagram in each form: labels as SVG text in
+ * M PLUS 3, the app's face, at 16px, in mermaid's classic look, never wrapped
+ * on their own, and with the strict security level. The narrow form packs its
+ * boxes as closely as its lines stay apart, with mermaid's `layered` layout,
+ * because its default one keeps its own wider spacing whatever is set here.
  */
-export const DIAGRAM_MERMAID_CONFIG = {
-  flowchart: { wrappingWidth: 400 },
-  htmlLabels: false,
-  look: "classic",
-  securityLevel: "strict",
-  themeVariables: { fontFamily: '"M PLUS 3"', fontSize: "16px" },
-} as const;
+const MERMAID_CONFIG = {
+  narrow: {
+    flowchart: {
+      diagramPadding: 1,
+      minNodeWidth: 0,
+      nodeSpacing: 6,
+      padding: 3,
+      rankSpacing: 20,
+      subGraphTitleMargin: { bottom: 8, top: 4 },
+      wrappingWidth: 400,
+    },
+    htmlLabels: false,
+    layout: "layered",
+    look: "classic",
+    securityLevel: "strict",
+    themeVariables: { fontFamily: '"M PLUS 3"', fontSize: "16px" },
+  },
+  wide: {
+    flowchart: { wrappingWidth: 400 },
+    htmlLabels: false,
+    look: "classic",
+    securityLevel: "strict",
+    themeVariables: { fontFamily: '"M PLUS 3"', fontSize: "16px" },
+  },
+} as const satisfies Record<DiagramForm, unknown>;
+
+/**
+ * The widest a narrow drawing may be, in pixels. The whole text of a lesson
+ * leaves a diagram 231px on a 320px phone, the least room it gets, and a
+ * drawing this wide shrunk to that keeps its 16px labels at 13px.
+ */
+export const NARROW_MAX_WIDTH = 284;
+
+/**
+ * The diagrams, by name, whose narrow form cannot be brought under
+ * `NARROW_MAX_WIDTH` and may scroll sideways on a phone.
+ */
+export const DIAGRAMS_WIDER_THAN_A_PHONE: ReadonlySet<string> =
+  new Set<string>();
 
 /** The lesson diagrams among `nodes`, in the order the lessons and their lines run. */
 export const collectLessonDiagrams = (
@@ -47,12 +87,58 @@ export const collectLessonDiagrams = (
   ).values(),
 ];
 
+/** One drawing to make: a diagram in one form, with what it is drawn from and where it is kept. */
+export interface DrawingPlan {
+  readonly config: (typeof MERMAID_CONFIG)[DiagramForm];
+  readonly file: string;
+  readonly form: DiagramForm;
+  /** The widest it may be, in pixels, or none where it may be any width. */
+  readonly maxWidth: Option.Option<number>;
+  readonly source: string;
+  readonly svgId: string;
+}
+
+const pickMaxWidth = (
+  name: string,
+  form: DiagramForm,
+  widerThanAPhone: ReadonlySet<string>
+): Option.Option<number> =>
+  form === "narrow" && !widerThanAPhone.has(name)
+    ? Option.some(NARROW_MAX_WIDTH)
+    : Option.none();
+
+/**
+ * The drawings `diagram` is kept as, one for each form. The narrow one may be
+ * any width where `widerThanAPhone` names the diagram.
+ */
+export const planDrawings = (
+  diagram: Pick<LessonDiagram, "name" | "narrowSource" | "source">,
+  widerThanAPhone: ReadonlySet<string>
+) => {
+  const plan = (form: DiagramForm, source: string): DrawingPlan => ({
+    config: MERMAID_CONFIG[form],
+    file: diagramFileName(diagram.name, form),
+    form,
+    maxWidth: pickMaxWidth(diagram.name, form, widerThanAPhone),
+    source,
+    svgId: diagramSvgId(diagram.name, form),
+  });
+  return {
+    narrow: plan("narrow", diagram.narrowSource),
+    wide: plan("wide", diagram.source),
+  } satisfies Record<DiagramForm, DrawingPlan>;
+};
+
 /** The drawings among `files` that none of `diagrams` is drawn to. */
 export const findOrphanDiagramFiles = (
   files: readonly string[],
   diagrams: readonly LessonDiagram[]
 ): readonly string[] => {
-  const drawn = new Set(diagrams.map(({ name }) => diagramFileName(name)));
+  const drawn = new Set(
+    diagrams.flatMap(({ name }) =>
+      DIAGRAM_FORMS.map((form) => diagramFileName(name, form))
+    )
+  );
   return files.filter(
     (file) => file.endsWith(".diagram.json") && !drawn.has(file)
   );
@@ -62,9 +148,12 @@ export const findOrphanDiagramFiles = (
  * The hash a drawing records, naming the exact source and the settings it
  * was drawn with, so a change to either leaves the drawing stale.
  */
-const hashDiagramSource = (source: string): string =>
+const hashDiagramSource = ({
+  config,
+  source,
+}: Pick<DrawingPlan, "config" | "source">): string =>
   createHash("sha256")
-    .update(`${JSON.stringify(DIAGRAM_MERMAID_CONFIG)}\n${source}`)
+    .update(`${JSON.stringify(config)}\n${source}`)
     .digest("hex");
 
 const SOURCE_HASH = "data-source-sha256";
@@ -154,9 +243,12 @@ const DIAGRAM_CLASSES: ReadonlySet<string> = new Set([
   "text-outer-tspan",
 ]);
 
+/** The property the root carries the width it was drawn at in. */
+const WIDTH_PROPERTY = "--diagram-width";
+
 /** The CSS properties a drawing's inline styles may set, named as React names them. */
 const DIAGRAM_STYLE_PROPERTIES: ReadonlySet<string> = new Set([
-  "--diagram-width",
+  WIDTH_PROPERTY,
   "stroke",
   "strokeDasharray",
   "strokeDashoffset",
@@ -272,18 +364,50 @@ const convertChildren = (
     return [];
   });
 
+const isEdgeLayer = (node: DiagramNode): boolean =>
+  node.kind === "element" &&
+  String(node.attributes.className).split(" ").includes("edgePaths");
+
 /**
- * Turn `svg`, the SVG root mermaid-cli drew from `source`, into the drawing
+ * `nodes` with the lines before everything else, so they are painted under
+ * the subgraphs' titles. A narrow diagram runs downwards, so a line into a
+ * subgraph crosses its title, which the stylesheet then sets on the card.
+ */
+const paintLinesFirst = (
+  nodes: readonly DiagramNode[]
+): readonly DiagramNode[] => {
+  const ordered = [
+    ...nodes.filter(isEdgeLayer),
+    ...nodes.filter((node) => !isEdgeLayer(node)),
+  ];
+  return ordered.map((node) =>
+    node.kind === "text"
+      ? node
+      : { ...node, children: paintLinesFirst(node.children) }
+  );
+};
+
+/** How the parts of a drawing are ordered, in each form. */
+const ORDER_PARTS = {
+  narrow: paintLinesFirst,
+  wide: (nodes) => nodes,
+} satisfies Record<
+  DiagramForm,
+  (nodes: readonly DiagramNode[]) => readonly DiagramNode[]
+>;
+
+/**
+ * Turn `svg`, the SVG root mermaid-cli drew for `plan`, into the drawing
  * committed beside the lessons: the tree of elements React builds, with each
  * attribute named as React names it and each inline style as an object.
  * Mermaid's stylesheet goes, because the app's stylesheet colours the drawing
  * in its place. The root keeps only its view box, records the hash of
- * `source`, and carries the width it was drawn at, the view box's third
+ * its source, and carries the width it was drawn at, the view box's third
  * number, as `--diagram-width`, which the app's stylesheet sizes it from.
  */
 export const convertDiagramSvg = (
   svg: Element,
-  source: string
+  plan: Pick<DrawingPlan, "config" | "form" | "source">
 ): DiagramElement => {
   // A root with no view box reads as "null", which has no third number.
   const viewBox = String(svg.getAttribute("viewBox"));
@@ -297,10 +421,10 @@ export const convertDiagramSvg = (
       .flatMap(({ value }) => urlTargetsOf(value))
   );
   return {
-    attributes: { [SOURCE_HASH]: hashDiagramSource(source), viewBox },
-    children: convertChildren(svg, usedMarkers),
+    attributes: { [SOURCE_HASH]: hashDiagramSource(plan), viewBox },
+    children: ORDER_PARTS[plan.form](convertChildren(svg, usedMarkers)),
     kind: "element",
-    style: { "--diagram-width": `${width}px` },
+    style: { [WIDTH_PROPERTY]: `${width}px` },
     tag: "svg",
   };
 };
@@ -329,7 +453,8 @@ export type DiagramProblem =
   | { readonly kind: "reference"; readonly value: string }
   | { readonly kind: "stale" }
   | { readonly kind: "style"; readonly name: string }
-  | { readonly kind: "tag"; readonly name: string };
+  | { readonly kind: "tag"; readonly name: string }
+  | { readonly kind: "too-wide"; readonly width: number };
 
 const elementsOf = (node: DiagramNode): readonly DiagramElement[] => {
   if (node.kind === "text") {
@@ -369,11 +494,30 @@ const findElementProblems =
       .map((value): DiagramProblem => ({ kind: "reference", value })),
   ];
 
+const decodeDrawing = (json: string): Option.Option<DiagramNode> =>
+  Schema.decodeUnknownOption(Schema.fromJsonString(DiagramNodeSchema))(json);
+
+/** The width `root` was drawn at, the third number of its view box, where that is over `maxWidth`. */
+const findExcessWidth = (
+  root: DiagramNode,
+  maxWidth: Option.Option<number>
+): readonly DiagramProblem[] => {
+  if (root.kind === "text") {
+    return [];
+  }
+  const width = Number(String(root.attributes.viewBox).split(" ").at(2));
+  if (!Option.exists(maxWidth, (most) => width > most)) {
+    return [];
+  }
+  return [{ kind: "too-wide", width }];
+};
+
 /**
- * Find what is wrong with `json`, the text of the drawing committed for a
- * diagram whose source is `source`: missing where none was committed,
+ * Find what is wrong with `json`, the text of the drawing committed for
+ * `plan`: missing where none was committed,
  * malformed where it is not an element tree in JSON, stale where it was
- * drawn from another source or with other settings, and, for each element, a
+ * drawn from another source or with other settings, too wide where it is
+ * wider than its form may be, and, for each element, a
  * tag, an attribute, a class or a style property outside the ones a drawing
  * may hold, and a value that reaches outside the drawing. The app builds a
  * drawing's elements with each attribute as a prop, so a drawing with none of
@@ -382,23 +526,21 @@ const findElementProblems =
  */
 export const findDiagramProblems = (
   json: string | undefined,
-  source: string
+  plan: Pick<DrawingPlan, "config" | "maxWidth" | "source">
 ): readonly DiagramProblem[] => {
   if (json === undefined) {
     return [{ kind: "missing" }];
   }
-  const decoded = Schema.decodeUnknownOption(
-    Schema.fromJsonString(DiagramNodeSchema)
-  )(json);
-  return Option.match(decoded, {
+  return Option.match(decodeDrawing(json), {
     onNone: (): readonly DiagramProblem[] => [{ kind: "malformed" }],
     onSome: (root) => {
       const elements = elementsOf(root);
       const recordedHash = elements[0]?.attributes[SOURCE_HASH];
       return [
         ...[recordedHash]
-          .filter((hash) => hash !== hashDiagramSource(source))
+          .filter((hash) => hash !== hashDiagramSource(plan))
           .map((): DiagramProblem => ({ kind: "stale" })),
+        ...findExcessWidth(root, plan.maxWidth),
         ...elements.flatMap(
           findElementProblems(
             new Set(
@@ -412,4 +554,99 @@ export const findDiagramProblems = (
       ];
     },
   });
+};
+
+const textOf = (node: DiagramNode): string =>
+  node.kind === "text" ? node.text : node.children.map(textOf).join("");
+
+const classesOf = ({ attributes }: DiagramElement): readonly string[] =>
+  String(attributes.className).split(" ");
+
+/** The class mermaid gives a link written as `~~~`, which places boxes and draws no line. */
+const INVISIBLE_LINK = "edge-thickness-invisible";
+
+const isDrawn = (element: DiagramElement): boolean =>
+  !classesOf(element).includes(INVISIBLE_LINK);
+
+/**
+ * What `element`, one of a part's, says of how the part looks: the pattern of
+ * a line, the head it ends in, and the shape of a box, without `svgId`, which
+ * is the drawing's own.
+ */
+const readLook = (
+  element: DiagramElement,
+  svgId: string
+): readonly string[] => {
+  const classes = classesOf(element);
+  return [
+    ...classes.filter((name) => name.startsWith("edge-pattern-")),
+    ...Object.entries(element.attributes)
+      .filter(([name]) => name === "markerEnd")
+      .map(([, value]) => value.replace(svgId, "")),
+    ...classes
+      .filter((name) => name === "label-container")
+      .map(() => element.tag),
+  ];
+};
+
+/**
+ * Each node, subgraph and edge `json` draws, by its kind and Mermaid id: its
+ * words, without the breaks between their lines, and then how it looks.
+ */
+const readParts = (
+  json: string,
+  svgId: string
+): ReadonlyMap<string, string> => {
+  const parts = Option.toArray(decodeDrawing(json))
+    .flatMap(elementsOf)
+    .filter(isDrawn)
+    .flatMap((element) =>
+      Option.toArray(findPart(element, svgId)).map(({ id, kind }) => ({
+        look: elementsOf(element).flatMap((inner) => readLook(inner, svgId)),
+        part: `${kind} ${id}`,
+        words: textOf(element).replaceAll(/\s/gu, ""),
+      }))
+    );
+  // An edge is a line and a label, two elements that carry one id.
+  return new Map(
+    [...Map.groupBy(parts, ({ part }) => part)].map(
+      ([part, elements]) =>
+        [
+          part,
+          [
+            elements.map(({ words }) => words).join(""),
+            ...elements.flatMap(({ look }) => look),
+          ].join(" "),
+        ] as const
+    )
+  );
+};
+
+/** A part whose words or look differ between a diagram's two forms, with none where a form leaves it out. */
+export interface FormMismatch {
+  readonly narrow: Option.Option<string>;
+  readonly part: string;
+  readonly wide: Option.Option<string>;
+}
+
+/**
+ * The nodes, subgraphs and edges the two drawings of one diagram do not
+ * share: a part only one of them holds, or one that differs in the other in
+ * its words, its line's pattern or head, or its box's shape. Where words break
+ * does not count, nor does a link written as `~~~`. Which subgraph a node
+ * stands in is not compared, because a drawing holds the two side by side.
+ */
+export const findFormMismatches = (
+  drawings: Readonly<Record<DiagramForm, string>>,
+  plans: Readonly<Record<DiagramForm, Pick<DrawingPlan, "svgId">>>
+): readonly FormMismatch[] => {
+  const wide = readParts(drawings.wide, plans.wide.svgId);
+  const narrow = readParts(drawings.narrow, plans.narrow.svgId);
+  return [...new Set([...wide.keys(), ...narrow.keys()])]
+    .filter((part) => wide.get(part) !== narrow.get(part))
+    .map((part) => ({
+      narrow: Option.fromNullishOr(narrow.get(part)),
+      part,
+      wide: Option.fromNullishOr(wide.get(part)),
+    }));
 };

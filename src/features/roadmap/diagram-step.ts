@@ -1,6 +1,7 @@
 import { Array, Option } from "effect";
 import type { DiagramElement, DiagramNode } from "@/shared/lib/diagram-tree.ts";
 import type { LessonDiagram, LessonLine } from "./graph.ts";
+import type { DiagramForm } from "./lesson-diagram-file.ts";
 import { diagramSvgId } from "./lesson-diagram-file.ts";
 import type { LessonPosition } from "./lesson.ts";
 import { classifyLine } from "./lesson.ts";
@@ -121,11 +122,17 @@ const markPart = (
   return { ...attributes, "data-diagram-part": part };
 };
 
-/** The Mermaid id of the node, subgraph or edge `element` draws, and which kind it is. */
-const findPart = (
+/** A node, subgraph or edge of a diagram, by its Mermaid id. */
+interface DiagramPart {
+  readonly id: string;
+  readonly kind: PartKind;
+}
+
+/** The node, subgraph or edge `element` draws in a drawing whose SVG has the id `prefix`. */
+export const findPart = (
   element: DiagramElement,
   prefix: string
-): Option.Option<{ readonly id: string; readonly kind: PartKind }> => {
+): Option.Option<DiagramPart> => {
   const dataId = Option.fromNullishOr(element.attributes["data-id"]);
   if (Option.isSome(dataId)) {
     return Option.some({ id: dataId.value, kind: "edge" });
@@ -156,7 +163,7 @@ const findPart = (
 };
 
 /**
- * The drawing of `diagram` as a step shows it: each node, subgraph, edge and
+ * The drawing of `diagram` in `form` as a step shows it: each node, subgraph, edge and
  * edge label it does not show yet marked `hidden`, and each one it shows for
  * the first time since `before` marked `added`, through the
  * `data-diagram-part` attribute the stylesheet reads. The layout stays the
@@ -165,10 +172,11 @@ const findPart = (
 export const markDiagramStep = (
   tree: DiagramNode,
   diagram: Pick<LessonDiagram, "name" | "shown">,
-  before: DiagramBefore
+  before: DiagramBefore,
+  form: DiagramForm
 ): DiagramNode => {
   const shown = readShown(diagram);
-  const prefix = diagramSvgId(diagram.name);
+  const prefix = diagramSvgId(diagram.name, form);
   const mark = (node: DiagramNode): DiagramNode => {
     if (node.kind === "text") {
       return node;

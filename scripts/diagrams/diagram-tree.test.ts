@@ -1,21 +1,23 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type {
   LessonDiagram,
   RoadmapNode,
 } from "../../src/features/roadmap/graph.ts";
-import {
-  diagramFileName,
-  diagramSvgId,
-} from "../../src/features/roadmap/lesson-diagram-file.ts";
+import { diagramSvgId } from "../../src/features/roadmap/lesson-diagram-file.ts";
 import { NODES } from "../../src/features/roadmap/roadmap.content.ts";
 import {
+  DIAGRAMS_WIDER_THAN_A_PHONE,
   DIAGRAM_DIRECTORY,
+  NARROW_MAX_WIDTH,
   collectLessonDiagrams,
   convertDiagramSvg,
   findDiagramProblems,
+  findFormMismatches,
   findOrphanDiagramFiles,
+  planDrawings,
 } from "./diagram-tree.ts";
 
 const SOURCE = "flowchart LR\n    a --> b";
@@ -24,8 +26,11 @@ const DIAGRAM: LessonDiagram = {
   description: "図の説明：a から b に進む。",
   kind: "mermaid",
   name: "a-to-b",
+  narrowSource: "flowchart TB\n    a --> b",
   source: SOURCE,
 };
+
+const PLANS = planDrawings(DIAGRAM, new Set());
 
 const parseSvg = (svg: string): Element =>
   new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
@@ -121,7 +126,7 @@ const CONVERTED = {
 
 describe(convertDiagramSvg, () => {
   it("should keep the elements, text and styles React draws, keep the data-id naming each part, record the source, and leave mermaid's stylesheet, filters, unused arrowheads and other data out when an SVG is drawn", () => {
-    expect(convertDiagramSvg(parseSvg(RENDERED), SOURCE)).toStrictEqual(
+    expect(convertDiagramSvg(parseSvg(RENDERED), PLANS.wide)).toStrictEqual(
       CONVERTED
     );
   });
@@ -130,7 +135,7 @@ describe(convertDiagramSvg, () => {
     expect(() =>
       convertDiagramSvg(
         parseSvg('<svg xmlns="http://www.w3.org/2000/svg"/>'),
-        SOURCE
+        PLANS.wide
       )
     ).toThrow("no view box");
   });
@@ -160,47 +165,271 @@ const drawingWith = (
 
 const CONVERTED_JSON = JSON.stringify(CONVERTED);
 
+/** The class of each element of `svg`'s root group, as `form` orders them. */
+const paintedIn = (form: "narrow" | "wide", svg: string) => {
+  const [root] = convertDiagramSvg(parseSvg(svg), PLANS[form]).children;
+  return root?.kind === "element"
+    ? root.children.map((node) =>
+        node.kind === "text" ? node.text : node.attributes.className
+      )
+    : [];
+};
+
+describe("the order a drawing's parts are painted in", () => {
+  const LAYERS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><g>a<g class="clusters"/><g class="edges edgePaths"/><g class="nodes"/></g></svg>`;
+
+  it("should put the lines under the groups' titles they cross when the form is the narrow one", () => {
+    expect(paintedIn("narrow", LAYERS)).toStrictEqual([
+      "edges edgePaths",
+      "a",
+      "clusters",
+      "nodes",
+    ]);
+  });
+
+  it("should stay as mermaid drew it when the form is the wide one", () => {
+    expect(paintedIn("wide", LAYERS)).toStrictEqual([
+      "a",
+      "clusters",
+      "edges edgePaths",
+      "nodes",
+    ]);
+  });
+});
+
+/** The text of a narrow drawing `width` wide, drawn from the narrow source. */
+const narrowDrawingOf = (width: number): string =>
+  JSON.stringify(
+    convertDiagramSvg(
+      parseSvg(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 9"/>`
+      ),
+      PLANS.narrow
+    )
+  );
+
+describe("the width of a narrow drawing", () => {
+  it("should keep 16px labels at 13px or more when the widest one allowed is shrunk to the 231px a 320px phone leaves it", () => {
+    expect(
+      [NARROW_MAX_WIDTH, NARROW_MAX_WIDTH + 1].map(
+        (width) => (16 * 231) / width >= 13
+      )
+    ).toStrictEqual([true, false]);
+  });
+
+  it("should be no problem when it is as wide as a phone holds", () => {
+    expect(
+      findDiagramProblems(narrowDrawingOf(NARROW_MAX_WIDTH), PLANS.narrow)
+    ).toStrictEqual([]);
+  });
+
+  it("should be a problem that names the width when it is wider than a phone holds", () => {
+    expect(
+      findDiagramProblems(narrowDrawingOf(NARROW_MAX_WIDTH + 1), PLANS.narrow)
+    ).toStrictEqual([{ kind: "too-wide", width: NARROW_MAX_WIDTH + 1 }]);
+  });
+
+  it("should be no problem when the diagram is one named to scroll sideways on a phone", () => {
+    expect(
+      findDiagramProblems(
+        narrowDrawingOf(NARROW_MAX_WIDTH + 1),
+        planDrawings(DIAGRAM, new Set(["a-to-b"])).narrow
+      )
+    ).toStrictEqual([]);
+  });
+});
+
+/** What stands in a drawing cut down to its nodes `a` and `b` and the line between them. */
+interface DrawnParts {
+  readonly a?: string;
+  readonly extra?: string;
+  readonly label?: string;
+}
+
+/** The text of a drawing of `DIAGRAM` in `form`, holding `parts`. */
+const drawnIn = (
+  form: "narrow" | "wide",
+  { a = "", extra = "", label = "" }: DrawnParts
+): string => {
+  const id = PLANS[form].svgId;
+  return JSON.stringify(
+    convertDiagramSvg(
+      parseSvg(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><g class="cluster" id="${id}-G"><text>枠</text></g><path class="flowchart-link" data-id="L_a_b_0"/><g class="label" data-id="L_a_b_0"><text>${label}</text></g><g class="node" id="${id}-flowchart-a-0"><text>${a}</text></g>${extra}</svg>`
+      ),
+      PLANS[form]
+    )
+  );
+};
+
+const mismatchesOf = (wide: DrawnParts, narrow: DrawnParts) =>
+  findFormMismatches(
+    { narrow: drawnIn("narrow", narrow), wide: drawnIn("wide", wide) },
+    PLANS
+  );
+
+describe(findFormMismatches, () => {
+  it("should find nothing when the two forms differ only in where their words break and in links that draw no line", () => {
+    expect(
+      mismatchesOf(
+        { a: "<tspan>通信が切れた</tspan>", label: "はい" },
+        {
+          a: "<tspan>通信が</tspan> <tspan>切れた</tspan>",
+          extra: '<path class="edge-thickness-invisible" data-id="L_b_c_0"/>',
+          label: "はい",
+        }
+      )
+    ).toStrictEqual([]);
+  });
+
+  it("should name the box and the line, with what each form says, when the narrow one is worded otherwise", () => {
+    expect(
+      mismatchesOf({ a: "通 信", label: "はい" }, { a: "接 続", label: "" })
+    ).toStrictEqual([
+      {
+        narrow: Option.some(""),
+        part: "edge L_a_b_0",
+        wide: Option.some("はい"),
+      },
+      {
+        narrow: Option.some("接続"),
+        part: "node a",
+        wide: Option.some("通信"),
+      },
+    ]);
+  });
+
+  it.each<
+    readonly [string, (id: string) => string, (id: string) => string, string]
+  >([
+    [
+      "a line lost its head",
+      (id) =>
+        `<marker id="${id}_pointEnd"/><path data-id="L_b_a_0" marker-end="url(#${id}_pointEnd)"/>`,
+      () => '<path data-id="L_b_a_0"/>',
+      "edge L_b_a_0",
+    ],
+    [
+      "a dotted line turned solid",
+      () => '<path class="edge-pattern-dotted" data-id="L_b_a_0"/>',
+      () => '<path class="edge-pattern-solid" data-id="L_b_a_0"/>',
+      "edge L_b_a_0",
+    ],
+    [
+      "a box changed its shape",
+      (id) =>
+        `<g class="node" id="${id}-flowchart-b-1"><polygon class="label-container"/></g>`,
+      (id) =>
+        `<g class="node" id="${id}-flowchart-b-1"><rect class="label-container"/></g>`,
+      "node b",
+    ],
+  ])(
+    "should name the part when %s in the narrow form",
+    (_change, wide, narrow, part) => {
+      const same = mismatchesOf(
+        { extra: wide(PLANS.wide.svgId) },
+        { extra: wide(PLANS.narrow.svgId) }
+      );
+      const changed = mismatchesOf(
+        { extra: wide(PLANS.wide.svgId) },
+        { extra: narrow(PLANS.narrow.svgId) }
+      );
+
+      expect([same, changed.map((mismatch) => mismatch.part)]).toStrictEqual([
+        [],
+        [part],
+      ]);
+    }
+  );
+
+  it("should say the words on a line and the head it ends in, without the form's own id, when the narrow form leaves it out", () => {
+    const id = PLANS.wide.svgId;
+
+    expect(
+      mismatchesOf(
+        {
+          extra: `<marker id="${id}_pointEnd"/><path data-id="L_b_a_0" marker-end="url(#${id}_pointEnd)"/><g data-id="L_b_a_0"><text>戻る</text></g>`,
+        },
+        {}
+      )
+    ).toStrictEqual([
+      {
+        narrow: Option.none(),
+        part: "edge L_b_a_0",
+        wide: Option.some("戻る url(#_pointEnd)"),
+      },
+    ]);
+  });
+
+  it("should name a line when only one of the forms draws it", () => {
+    const line = '<path class="flowchart-link" data-id="L_b_a_0"/>';
+
+    expect([
+      mismatchesOf({ extra: line }, {}),
+      mismatchesOf({}, { extra: line }),
+    ]).toStrictEqual([
+      [
+        {
+          narrow: Option.none(),
+          part: "edge L_b_a_0",
+          wide: Option.some(""),
+        },
+      ],
+      [
+        {
+          narrow: Option.some(""),
+          part: "edge L_b_a_0",
+          wide: Option.none(),
+        },
+      ],
+    ]);
+  });
+});
+
 describe(findDiagramProblems, () => {
   it("should find nothing when the drawing was drawn from the source and holds only what a drawing may", () => {
-    expect(findDiagramProblems(CONVERTED_JSON, SOURCE)).toStrictEqual([]);
+    expect(findDiagramProblems(CONVERTED_JSON, PLANS.wide)).toStrictEqual([]);
   });
 
   it("should find nothing when a quoted url() in capitals points at an element of the drawing", () => {
     expect(
       findDiagramProblems(
         drawingWith({ attributes: { id: "m", markerEnd: "URL( '#m')" } }),
-        SOURCE
+        PLANS.wide
       )
     ).toStrictEqual([]);
   });
 
   it("should find it missing when no drawing was committed", () => {
-    expect(findDiagramProblems(undefined, SOURCE)).toStrictEqual([
+    expect(findDiagramProblems(undefined, PLANS.wide)).toStrictEqual([
       { kind: "missing" },
     ]);
   });
 
   it("should find it malformed when the file is not an element tree", () => {
-    expect(findDiagramProblems('{"tag":"svg"}', SOURCE)).toStrictEqual([
+    expect(findDiagramProblems('{"tag":"svg"}', PLANS.wide)).toStrictEqual([
       { kind: "malformed" },
     ]);
   });
 
   it("should find it stale when it was drawn from another source", () => {
     expect(
-      findDiagramProblems(CONVERTED_JSON, `${SOURCE}\n    b --> c`)
+      findDiagramProblems(CONVERTED_JSON, {
+        ...PLANS.wide,
+        source: `${SOURCE}\n    b --> c`,
+      })
     ).toStrictEqual([{ kind: "stale" }]);
   });
 
   it("should find it malformed when a run of text carries no text", () => {
-    expect(findDiagramProblems('{"kind":"text"}', SOURCE)).toStrictEqual([
+    expect(findDiagramProblems('{"kind":"text"}', PLANS.wide)).toStrictEqual([
       { kind: "malformed" },
     ]);
   });
 
   it("should find it stale when its root is text rather than an element", () => {
     expect(
-      findDiagramProblems('{"kind":"text","text":"a"}', SOURCE)
+      findDiagramProblems('{"kind":"text","text":"a"}', PLANS.wide)
     ).toStrictEqual([{ kind: "stale" }]);
   });
 
@@ -275,7 +504,7 @@ describe(findDiagramProblems, () => {
       { kind: "reference", value: "url('data:image/svg+xml,a')" },
     ],
   ])("should refuse the drawing when it holds %s", (_part, tree, problem) => {
-    expect(findDiagramProblems(tree, SOURCE)).toStrictEqual([problem]);
+    expect(findDiagramProblems(tree, PLANS.wide)).toStrictEqual([problem]);
   });
 });
 
@@ -321,19 +550,28 @@ describe(collectLessonDiagrams, () => {
 });
 
 describe(findOrphanDiagramFiles, () => {
-  it("should find the drawings no diagram is drawn to when other files sit beside them", () => {
+  it("should find the drawings of either form no diagram is drawn to when other files sit beside them", () => {
     expect(
       findOrphanDiagramFiles(
-        ["a-to-b.diagram.json", "gone.diagram.json", "lesson.ts"],
+        [
+          "a-to-b.diagram.json",
+          "a-to-b.narrow.diagram.json",
+          "gone.diagram.json",
+          "gone.narrow.diagram.json",
+          "lesson.ts",
+        ],
         [DIAGRAM]
       )
-    ).toStrictEqual(["gone.diagram.json"]);
+    ).toStrictEqual(["gone.diagram.json", "gone.narrow.diagram.json"]);
   });
 });
 
 describe(diagramSvgId, () => {
-  it("should prefix the diagram's name when it names the SVG, so the ids inside two drawings never meet", () => {
-    expect(diagramSvgId("a-to-b")).toBe("diagram-a-to-b");
+  it("should prefix the diagram's name by its form when it names the SVG, so the ids inside two drawings in one page never meet", () => {
+    expect([
+      diagramSvgId("a-to-b", "wide"),
+      diagramSvgId("a-to-b", "narrow"),
+    ]).toStrictEqual(["diagram-a-to-b", "narrow-diagram-a-to-b"]);
   });
 });
 
@@ -344,18 +582,40 @@ describe("the drawings committed beside the lessons", () => {
     DIAGRAM_DIRECTORY
   );
   const diagrams = collectLessonDiagrams(NODES);
-  const readDrawing = (name: string): string | undefined => {
-    const file = path.join(directory, diagramFileName(name));
+  const readDrawing = (fileName: string): string | undefined => {
+    const file = path.join(directory, fileName);
     return existsSync(file) ? readFileSync(file, "utf-8") : undefined;
   };
 
-  it("should hold a drawing for every diagram, drawn from its source and holding only what a drawing may, when `bun run diagrams` has run since the sources last changed", () => {
+  it("should hold a drawing in each form for every diagram, drawn from its source, no wider than its form may be and holding only what a drawing may, when `bun run diagrams` has run since the sources last changed", () => {
+    const plans = diagrams.flatMap((diagram) =>
+      Object.values(planDrawings(diagram, DIAGRAMS_WIDER_THAN_A_PHONE))
+    );
+
     expect(
-      diagrams.map(({ name, source }) => ({
-        name,
-        problems: findDiagramProblems(readDrawing(name), source),
+      plans.map((plan) => ({
+        file: plan.file,
+        problems: findDiagramProblems(readDrawing(plan.file), plan),
       }))
-    ).toStrictEqual(diagrams.map(({ name }) => ({ name, problems: [] })));
+    ).toStrictEqual(plans.map(({ file }) => ({ file, problems: [] })));
+  });
+
+  it("should show the same boxes, lines and words, drawn alike, in both forms when a diagram is written for each", () => {
+    expect(
+      diagrams.map((diagram) => {
+        const plans = planDrawings(diagram, DIAGRAMS_WIDER_THAN_A_PHONE);
+        return {
+          mismatches: findFormMismatches(
+            {
+              narrow: String(readDrawing(plans.narrow.file)),
+              wide: String(readDrawing(plans.wide.file)),
+            },
+            plans
+          ),
+          name: diagram.name,
+        };
+      })
+    ).toStrictEqual(diagrams.map(({ name }) => ({ mismatches: [], name })));
   });
 
   it("should hold no drawing when no diagram names it", () => {

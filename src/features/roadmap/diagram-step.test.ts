@@ -78,6 +78,7 @@ const WHOLE: LessonDiagram = {
   description: "図の説明",
   kind: "mermaid",
   name: "steps",
+  narrowSource: "flowchart TB",
   source: "flowchart LR",
 };
 
@@ -104,17 +105,22 @@ const marks = (tree: DiagramNode): readonly (readonly [string, string])[] => {
 
 describe(markDiagramStep, () => {
   it("should mark nothing when a line shows the whole diagram arriving whole", () => {
-    expect(marks(markDiagramStep(TREE, WHOLE, { kind: "none" }))).toStrictEqual(
-      []
-    );
+    expect(
+      marks(markDiagramStep(TREE, WHOLE, { kind: "none" }, "wide"))
+    ).toStrictEqual([]);
   });
 
   it("should hide what a first step leaves out, edges with an end left out and their labels included, and mark nothing as new when the step arrives whole", () => {
     expect(
       marks(
-        markDiagramStep(TREE, diagramShowing(["G", "A", "B_1"]), {
-          kind: "none",
-        })
+        markDiagramStep(
+          TREE,
+          diagramShowing(["G", "A", "B_1"]),
+          {
+            kind: "none",
+          },
+          "wide"
+        )
       )
     ).toStrictEqual([
       ["L_B_1_C_0", "hidden"],
@@ -128,7 +134,12 @@ describe(markDiagramStep, () => {
 
     expect(
       marks(
-        markDiagramStep(TREE, diagramShowing(["G", "A", "B_1", "C"]), before)
+        markDiagramStep(
+          TREE,
+          diagramShowing(["G", "A", "B_1", "C"]),
+          before,
+          "wide"
+        )
       )
     ).toStrictEqual([
       ["diagram-steps-G", "added"],
@@ -138,10 +149,40 @@ describe(markDiagramStep, () => {
     ]);
   });
 
+  it("should hide and bring in the same parts when the drawing is the narrow form, whose ids start otherwise", () => {
+    const narrow = element("svg", { id: "narrow-diagram-steps" }, [
+      element("g", { className: "cluster", id: "narrow-diagram-steps-G" }),
+      element("path", { "data-id": "L_A_C_0" }),
+      element("g", {
+        className: "node default",
+        id: "narrow-diagram-steps-flowchart-A-0",
+      }),
+      element("g", {
+        className: "node default",
+        id: "narrow-diagram-steps-flowchart-C-1",
+      }),
+    ]);
+
+    expect(
+      marks(
+        markDiagramStep(
+          narrow,
+          diagramShowing(["G", "A"]),
+          { ids: new Set(["A"]), kind: "some" },
+          "narrow"
+        )
+      )
+    ).toStrictEqual([
+      ["narrow-diagram-steps-G", "added"],
+      ["L_A_C_0", "hidden"],
+      ["narrow-diagram-steps-flowchart-C-1", "hidden"],
+    ]);
+  });
+
   it("should mark nothing as added when the step before showed the whole diagram", () => {
-    expect(marks(markDiagramStep(TREE, WHOLE, { kind: "all" }))).toStrictEqual(
-      []
-    );
+    expect(
+      marks(markDiagramStep(TREE, WHOLE, { kind: "all" }, "wide"))
+    ).toStrictEqual([]);
   });
 });
 
@@ -239,7 +280,14 @@ describe("an edge into an id that another id is a prefix of", () => {
     ]);
 
     expect(
-      marks(markDiagramStep(tree, diagramShowing(["A", "B"]), { kind: "none" }))
+      marks(
+        markDiagramStep(
+          tree,
+          diagramShowing(["A", "B"]),
+          { kind: "none" },
+          "wide"
+        )
+      )
     ).toStrictEqual([["L_A_B_0_0", "hidden"]]);
   });
 });
