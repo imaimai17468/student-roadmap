@@ -823,40 +823,52 @@ html:has([data-map-canvas]) {
   animation-timing-function: var(--motion-ease-in-out);
 }
 
-::view-transition-new(lesson-menu),
-::view-transition-new(lesson-share),
-::view-transition-new(lesson-mode),
-::view-transition-new(lesson-finish),
-::view-transition-new(lesson-guide),
-::view-transition-new(lesson-body) {
-  animation: lesson-part-in 250ms var(--motion-ease-out) 600ms both;
+/*
+ * While the lesson is on the page, its parts come in and the panel's go out.
+ * Once it has left, the panel's come in and the lesson's go out. Each rule
+ * matches in one direction only: with rules that matched in both, WebKit
+ * showed the parts coming in at once from the second move on, over a box
+ * still growing or shrinking. It appears to keep the finished animation of a
+ * part whose rule also matched during the move before.
+ */
+:root:has([data-lesson-card]) {
+  &::view-transition-old(detail-return),
+  &::view-transition-old(detail-meta),
+  &::view-transition-old(detail-close),
+  &::view-transition-old(detail-body),
+  &::view-transition-old(detail-kind),
+  &::view-transition-old(detail-actions) {
+    animation: detail-part-out 150ms var(--motion-ease-out) both;
+  }
+
+  &::view-transition-new(lesson-menu),
+  &::view-transition-new(lesson-share),
+  &::view-transition-new(lesson-mode),
+  &::view-transition-new(lesson-finish),
+  &::view-transition-new(lesson-guide),
+  &::view-transition-new(lesson-body) {
+    animation: lesson-part-in 250ms var(--motion-ease-out) 600ms both;
+  }
 }
 
-::view-transition-old(lesson-menu),
-::view-transition-old(lesson-share),
-::view-transition-old(lesson-mode),
-::view-transition-old(lesson-finish),
-::view-transition-old(lesson-guide),
-::view-transition-old(lesson-body) {
-  animation: lesson-part-out 150ms var(--motion-ease-out) both;
-}
+:root:not(:has([data-lesson-card])) {
+  &::view-transition-old(lesson-menu),
+  &::view-transition-old(lesson-share),
+  &::view-transition-old(lesson-mode),
+  &::view-transition-old(lesson-finish),
+  &::view-transition-old(lesson-guide),
+  &::view-transition-old(lesson-body) {
+    animation: lesson-part-out 150ms var(--motion-ease-out) both;
+  }
 
-::view-transition-old(detail-return),
-::view-transition-old(detail-meta),
-::view-transition-old(detail-close),
-::view-transition-old(detail-body),
-::view-transition-old(detail-kind),
-::view-transition-old(detail-actions) {
-  animation: detail-part-out 150ms var(--motion-ease-out) both;
-}
-
-::view-transition-new(detail-return),
-::view-transition-new(detail-meta),
-::view-transition-new(detail-close),
-::view-transition-new(detail-body),
-::view-transition-new(detail-kind),
-::view-transition-new(detail-actions) {
-  animation: detail-part-in 200ms var(--motion-ease-out) 550ms both;
+  &::view-transition-new(detail-return),
+  &::view-transition-new(detail-meta),
+  &::view-transition-new(detail-close),
+  &::view-transition-new(detail-body),
+  &::view-transition-new(detail-kind),
+  &::view-transition-new(detail-actions) {
+    animation: detail-part-in 200ms var(--motion-ease-out) 550ms both;
+  }
 }
 
 @keyframes detail-part-out {
