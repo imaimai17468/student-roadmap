@@ -12,19 +12,26 @@ const diagramNamed = (name: string): LessonDiagram => ({
   description: "図の説明：左では料金計算がデータベースに依存している。",
   kind: "mermaid",
   name,
+  narrowSource: "flowchart TB",
   source: "flowchart LR\n    a --> b",
 });
 
 /**
- * Render `element` once the drawing named `name` has loaded. Under the act
- * environment Testing Library sets, a render that suspends is not retried
- * when its promise settles, so `waitFor` would wait in vain. The first render
- * suspends on the drawing, which has React mark the promise with the drawing
- * once it settles, and the render after the load draws it at once.
+ * Render `element` once both drawings of the diagram named `name` have
+ * loaded. Under the act environment Testing Library sets, a render that
+ * suspends is not retried when its promise settles, so `waitFor` would wait
+ * in vain. Each render suspends on the first drawing React has not read yet
+ * and has React mark its promise once it settles, so a render follows the
+ * load of each form, and the last one draws both at once.
  */
 const renderOnceDrawn = (name: string, element: ReactElement) => {
   render(element);
-  return loadDiagramTree(name)?.then(() => render(element));
+  return loadDiagramTree(name, "wide")
+    ?.then(() => {
+      render(element);
+      return loadDiagramTree(name, "narrow");
+    })
+    .then(() => render(element));
 };
 
 describe(LessonBubble, () => {
@@ -357,18 +364,45 @@ describe(LessonBubble, () => {
         container
           .querySelector("[data-lesson-diagram]")
           ?.getAttribute("aria-hidden"),
-        container
-          .querySelector("[data-lesson-diagram] > svg")
-          ?.getAttribute("viewBox"),
+        Array.from(
+          container.querySelectorAll<HTMLElement>(
+            "[data-lesson-diagram] > [data-diagram-form]"
+          ),
+          (drawn) => [
+            drawn.dataset.diagramForm,
+            drawn.querySelector("svg")?.getAttribute("viewBox"),
+          ]
+        ),
         container.querySelector("[data-lesson-piece], .sr-only"),
       ]).toStrictEqual([
         "図の説明：左では料金計算がデータベースに依存している。",
         "true",
-        "4 1 1216 239.5",
+        [
+          ["wide", "4 1 1216 239.5"],
+          ["narrow", "-1 -1 234 367.5999755859375"],
+        ],
         null,
       ]);
     });
   });
+
+  it("should give no two elements one id when both forms of a diagram are in the page", () =>
+    renderOnceDrawn(
+      "tm-be-layers-dip",
+      <LessonBubble
+        diagramBefore={{ kind: "none" }}
+        bubble={diagramNamed("tm-be-layers-dip")}
+        onPieceShown={noop}
+        reveal="typing"
+      />
+    )?.then(({ container }) => {
+      const ids = Array.from(
+        container.querySelectorAll("[id]"),
+        ({ id }) => id
+      );
+
+      expect(ids).toStrictEqual([...new Set(ids)]);
+    }));
 
   it("should set the owner's note on a diagram under its description when the diagram has a note", () => {
     const { container } = render(

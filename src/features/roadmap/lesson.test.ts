@@ -76,6 +76,7 @@ const DIAGRAM: LessonDiagram = {
   description: "図の説明：a から b に進む。",
   kind: "mermaid",
   name: "a-to-b",
+  narrowSource: "flowchart TB",
   source: "flowchart LR\n    a --> b",
 };
 

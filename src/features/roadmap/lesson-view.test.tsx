@@ -139,6 +139,7 @@ describe(LessonView, () => {
             // No drawing carries this name, so the box the drawing sits in
             // renders at once, empty, with nothing to load.
             name: "no-drawing",
+            narrowSource: "flowchart TB",
             source: "flowchart LR\n    a --> b",
           },
           "次の段落",
@@ -388,6 +389,7 @@ describe(LessonView, () => {
         description: "図の説明",
         kind: "mermaid",
         name: "no-drawing",
+        narrowSource: "flowchart TB",
         source: "flowchart LR\n    a --> b",
       },
     ]);

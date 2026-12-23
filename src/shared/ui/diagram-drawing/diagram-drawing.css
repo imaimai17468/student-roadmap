@@ -39,6 +39,17 @@
   transform: translateY(0.75em);
 }
 
+/*
+ * In the narrow form a line into a group runs down through its label, so the
+ * label is outlined in the card's colour and the line breaks around it.
+ */
+[data-diagram-form="narrow"] .cluster-label text {
+  stroke: var(--map-card);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
 [data-diagram] .flowchart-link {
   fill: none;
   stroke: var(--muted-foreground);

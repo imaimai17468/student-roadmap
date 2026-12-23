@@ -242,10 +242,11 @@ const DIAGRAM = {
   description: "shows",
   kind: "mermaid",
   name: "tm-be-layers-dip",
+  narrowSource: "flowchart TB",
   source: "x",
 } as const;
 
-/** The marks on the parts of `node`. */
+/** The mark on each marked part of `node`, with the id that names the part. */
 const marksIn = (node: DiagramNode): readonly string[] => {
   if (node.kind === "text") {
     return [];
@@ -253,6 +254,8 @@ const marksIn = (node: DiagramNode): readonly string[] => {
   return [
     ...Option.toArray(
       Option.fromNullishOr(node.attributes["data-diagram-part"])
+    ).map(
+      (mark) => `${mark} ${node.attributes["data-id"] ?? node.attributes.id}`
     ),
     ...node.children.flatMap(marksIn),
   ];
@@ -311,7 +314,15 @@ describe("the diagram of a slide in its picture", () => {
 
         expect([whole, step].map(marksOf)).toStrictEqual([
           new Set(),
-          new Set(["hidden"]),
+          new Set([
+            "hidden diagram-tm-be-layers-dip-AFTER",
+            "hidden L_C1_C2_0",
+            "hidden L_C3_C2_0",
+            "hidden L_BEFORE_AFTER_0",
+            "hidden diagram-tm-be-layers-dip-flowchart-C1-2",
+            "hidden diagram-tm-be-layers-dip-flowchart-C2-3",
+            "hidden diagram-tm-be-layers-dip-flowchart-C3-4",
+          ]),
         ]);
       })
   );

@@ -115,9 +115,11 @@ export interface LessonList {
 }
 
 /**
- * A diagram the guide shows in one bubble, written in Mermaid. `name` names
- * the SVG drawn from `source` that sits beside the lessons, and `description`
- * says in words what the diagram shows, for a reader who cannot see it.
+ * A diagram the guide shows in one bubble, written in Mermaid twice: `source`
+ * for a wide card, and `narrowSource` for a phone, holding the same nodes,
+ * subgraphs, edges, ids and words, laid out downwards. `name` names the two
+ * SVGs drawn from them that sit beside the lessons, and `description` says in
+ * words what the diagram shows, for a reader who cannot see it.
  * `shown`, where given, lists the Mermaid ids of the nodes and subgraphs this
  * line shows, so lines that repeat one diagram build it up a step at a time;
  * an edge shows once both its ends do. Without it the whole diagram shows.
@@ -128,6 +130,7 @@ export interface LessonDiagram {
   readonly description: string;
   readonly kind: "mermaid";
   readonly name: string;
+  readonly narrowSource: string;
   readonly note?: string;
   readonly shown?: Array.NonEmptyReadonlyArray<string>;
   readonly source: string;

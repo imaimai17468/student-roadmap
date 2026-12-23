@@ -1430,14 +1430,18 @@ html:has([data-map-canvas]) {
 
 /*
  * A diagram takes the card's whole width rather than the line length a
- * paragraph keeps, up to the width it was drawn at. On a touch screen it
- * shrinks no further than three quarters of that, so its 16px labels stay at
- * 12px or more, and past that it scrolls sideways in its own box under a
- * swipe, which ends there rather than going back a page. With a mouse or a
- * trackpad, where the reader may scroll with keys alone, it always fits the
- * card, and the browser's zoom enlarges it. Its labels take the app's face at
- * 16px with no added tracking, the setting the boxes around them were sized
- * for.
+ * paragraph keeps, up to the width it was drawn at. It is in the page in two
+ * forms, and the width its box gets picks one: the narrow one, which runs
+ * downwards, and from 60rem the wide one, because a drawing up to 1280px wide
+ * fits there without scrolling on a touch screen too, where a wider one still
+ * scrolls until the card holds three quarters of it. On a touch screen a
+ * drawing shrinks no further than keeps its 16px labels at 12px in the wide
+ * form and 13px in the narrow one, and past that it scrolls sideways in its
+ * own box under a swipe, which ends there rather than going back a page. With
+ * a mouse or a trackpad, where the reader may scroll with keys alone, it
+ * always fits the card, and the browser's zoom enlarges it. Its labels take
+ * the app's face at 16px with no added tracking, the setting the boxes around
+ * them were sized for.
  */
 [data-lesson-line]:has([data-lesson-figure]) {
   max-inline-size: none;
@@ -1455,6 +1459,7 @@ html:has([data-map-canvas]) {
 }
 
 [data-lesson-diagram] {
+  container: lesson-diagram / inline-size;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   cursor: auto;
@@ -1470,9 +1475,27 @@ html:has([data-map-canvas]) {
   letter-spacing: normal;
 }
 
+[data-diagram-form="wide"] {
+  display: none;
+}
+
+@container lesson-diagram (min-width: 60rem) {
+  [data-diagram-form="wide"] {
+    display: block;
+  }
+
+  [data-diagram-form="narrow"] {
+    display: none;
+  }
+}
+
 @media (pointer: coarse) {
-  [data-lesson-diagram] svg {
+  [data-diagram-form="wide"] svg {
     min-width: calc(var(--diagram-width) * 0.75);
+  }
+
+  [data-diagram-form="narrow"] svg {
+    min-width: calc(var(--diagram-width) * 0.8125);
   }
 }
 

@@ -605,7 +605,7 @@ describe("the roadmap content", () => {
     ).toStrictEqual([]);
   });
 
-  it("should draw each diagram name from one source when the diagrams are listed, so the steps of a diagram share its file and no two diagrams do", () => {
+  it("should draw each diagram name from one pair of sources when the diagrams are listed, so the steps of a diagram share its file and no two diagrams do", () => {
     const diagrams = NODES.flatMap((node) => {
       if (node.mode.kind !== "dialog") {
         return [];
@@ -618,7 +618,12 @@ describe("the roadmap content", () => {
 
     expect(
       [...sources].filter(
-        ([, named]) => new Set(named.map(({ source }) => source)).size > 1
+        ([, named]) =>
+          new Set(
+            named.map(
+              ({ narrowSource, source }) => `${source}\n\n${narrowSource}`
+            )
+          ).size > 1
       )
     ).toStrictEqual([]);
   });

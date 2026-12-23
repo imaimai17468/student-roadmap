@@ -1313,6 +1313,18 @@ getAuthorized(id, auth);`,
         "図の説明：AI が実装した成果物を、型検査、静的解析、テスト、計測という異なる方法で確かめる。満たすべき性質を満たしていれば任せられ、満たしていなければ実装に戻る。",
       kind: "mermaid",
       name: "ai-verification",
+      narrowSource: `flowchart TB
+    A[AIによる実装] --> B[成果物]
+    B --> C1[型<br/>検査]
+    B --> C2[静的<br/>解析]
+    B --> C3[テスト]
+    B --> C4[計測]
+    C1 --> D{満たすべき<br/>性質を<br/>満たすか}
+    C2 --> D
+    C3 --> D
+    C4 --> D
+    D -->|はい| E[任せられる]
+    D -->|いいえ| A`,
       source: `flowchart LR
     A[AIによる実装] --> B[成果物]
     B --> C1[型検査]

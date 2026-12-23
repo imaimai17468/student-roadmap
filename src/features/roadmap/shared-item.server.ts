@@ -260,7 +260,7 @@ const sharedPageAt = (address: SharedAddress): Option.Option<SharedPage> => {
 
 /** `diagram` with `tree`, its drawing, as its slide shows it, or its description where `tree` draws nothing. */
 export const drawnDiagram = (diagram: LessonDiagram, tree: DiagramNode) => {
-  const drawing = markDiagramStep(tree, diagram, { kind: "none" });
+  const drawing = markDiagramStep(tree, diagram, { kind: "none" }, "wide");
   if (drawing.kind === "text") {
     return describedPicture(diagram);
   }
@@ -281,14 +281,17 @@ export const loadDrawing = (picture: Picture): Effect.Effect<DrawnPicture> => {
     return Effect.succeed(picture);
   }
   const { diagram } = picture;
-  return Option.match(Option.fromNullishOr(loadDiagramTree(diagram.name)), {
-    onNone: () => Effect.succeed(describedPicture(diagram)),
-    onSome: (tree) =>
-      Effect.map(
-        Effect.promise(() => tree),
-        (loaded) => drawnDiagram(diagram, loaded)
-      ),
-  });
+  return Option.match(
+    Option.fromNullishOr(loadDiagramTree(diagram.name, "wide")),
+    {
+      onNone: () => Effect.succeed(describedPicture(diagram)),
+      onSome: (tree) =>
+        Effect.map(
+          Effect.promise(() => tree),
+          (loaded) => drawnDiagram(diagram, loaded)
+        ),
+    }
+  );
 };
 
 type DrawnCard =
