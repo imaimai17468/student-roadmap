@@ -110,37 +110,31 @@ export const RELATED_LINKS: readonly RelatedLink[] = [
   {
     fromId: "tp-hackathon",
     reason:
-      "他者と同じ場でコードを書き、相談しながら一つのものを作る話は、普段のチーム開発にもつながります。",
-    toId: "tp-team",
-  },
-  {
-    fromId: "tp-hackathon-day",
-    reason:
-      "その場で生まれる作品の面白さは、他の学生が実際に作ったものを見てみると分かることもあります。",
-    toId: "te-works-students",
-  },
-  {
-    fromId: "tp-hackathon-win",
-    reason:
-      "制限時間や審査基準の中で勝ちを目指す面白さは、ほかの技術競技にも通じます。",
+      "制限時間やルールに合わせて技術を駆使し、勝つための戦略を考える点は、ほかの技術競技にも共通します。",
     toId: "tp-contest",
-  },
-  {
-    fromId: "tp-hackathon-time",
-    reason:
-      "実装が速くなったときに開発のどこに時間がかかるのか、という問いにつながります。",
-    toId: "ai-bottleneck",
-  },
-  {
-    fromId: "tp-hackathon-behind-demo",
-    reason:
-      "作ったものや取り組んだ課題を、限られた時間で他者に伝えて評価してもらう点でつながります。",
-    toId: "cr-presenting",
   },
   {
     fromId: "tp-hackathon-for-whom",
     reason:
-      "参加者と主催者の双方から場を見ることで、自分たちが開くイベントのルールを考えられます。",
+      "ハッカソンの目的と実際の審査や運営を一致させるには、イベントを設計する側の視点が必要です。",
     toId: "nw-run-events",
+  },
+  {
+    fromId: "tp-hackathon-win",
+    reason:
+      "受賞という指標が示すものと示さないものを区別する考え方は、評価指標そのものを疑うことにつながります。",
+    toId: "ai-question-metrics",
+  },
+  {
+    fromId: "tp-hackathon-behind-demo",
+    reason:
+      "技術的な主張を実演や計測結果で裏付けるという考え方は、検証の根拠を問うことにつながります。",
+    toId: "ai-verification-not-self-report",
+  },
+  {
+    fromId: "tp-hackathon-day",
+    reason:
+      "利用者に届けると決めた後の設計や検証、運用は、個人開発・プロダクト開発の論点につながります。",
+    toId: "tp-product",
   },
 ];

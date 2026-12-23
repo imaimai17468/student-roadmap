@@ -11,4 +11,5 @@ export const MERGED_ITEMS: ReadonlyMap<string, string> = new Map([
   ["lf-absorbing", "lf-childhood-likes"],
   ["lf-past-choices", "lf-then-and-now"],
   ["lf-success-criteria", "lf-own-deadline"],
+  ["tp-hackathon-time", "tp-hackathon-behind-demo"],
 ]);
