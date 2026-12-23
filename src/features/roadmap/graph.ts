@@ -1,4 +1,4 @@
-import { Array, Option, pipe, Record, Schema } from "effect";
+import { Array, Option, Record, Schema } from "effect";
 import type { SectorToLabel } from "./category-label.ts";
 import { labelHalfSize, placeCategoryLabels } from "./category-label.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
@@ -1111,12 +1111,6 @@ interface Stroke {
   readonly toBlock: number;
 }
 
-/** A box hung on a comb: its item's id and its own key. */
-interface HungBox {
-  readonly id: string;
-  readonly key: string;
-}
-
 /** A box, and the block it moves with. */
 interface BlockBox extends PlacedNode {
   readonly block: number;
@@ -1131,31 +1125,24 @@ const trunksOf = (
   places: ReadonlyMap<string, PushedPlace>
 ): readonly Trunk[] => {
   const hungFrom = Array.groupBy(
-    [...places].flatMap(([hungKey, place]) =>
-      Option.toArray(place.hang).map(
-        (hang): HungBox & { readonly parent: string } => ({
-          id: place.id,
-          key: hungKey,
-          parent: hang.parent,
-        })
-      )
+    [...places.values()].flatMap((place) =>
+      Option.toArray(place.hang).map(({ parent }) => ({ id: place.id, parent }))
     ),
     ({ parent }) => parent
   );
   return [...places].flatMap(([key, place]) => {
-    const hung = Option.getOrElse(
-      Record.get(hungFrom, key),
-      (): readonly HungBox[] => []
+    const hungIds = Option.toArray(Record.get(hungFrom, key)).flatMap((hung) =>
+      hung.map(({ id }) => id)
     );
     const strokeTo = (
       id: string,
       from: Point,
       to: Point,
-      targets: readonly HungBox[]
+      targets: readonly string[]
     ): readonly Trunk[] =>
       Option.toArray(
         Option.liftPredicate(targets, Array.isReadonlyArrayNonEmpty)
-      ).map((found): Trunk => ({
+      ).map((targetIds): Trunk => ({
         block: place.block,
         edge: {
           from,
@@ -1163,24 +1150,14 @@ const trunksOf = (
           kind: "next",
           part: "trunk",
           sourceId: place.id,
-          targetIds: pipe(
-            found,
-            Array.map((target) => target.id)
-          ),
+          targetIds,
           to,
         },
       }));
     return Option.toArray(place.trunkEnd).flatMap((end) => [
-      ...strokeTo(`${key}->trunk`, place.at, end, hung),
+      ...strokeTo(`${key}->trunk`, place.at, end, hungIds),
       ...place.buses.flatMap((bus, index) =>
-        strokeTo(
-          `${key}->bus-${index}`,
-          bus.from,
-          bus.to,
-          bus.targetIds.flatMap((id) =>
-            Option.toArray(Array.findFirst(hung, (other) => other.id === id))
-          )
-        )
+        strokeTo(`${key}->bus-${index}`, bus.from, bus.to, bus.targetIds)
       ),
     ]);
   });
