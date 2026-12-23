@@ -1,6 +1,6 @@
-import { BookmarkIcon } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { READ_LATER_COPY } from "./read-later.content.ts";
+import { SavedBookmark } from "./saved-bookmark.tsx";
 
 interface ReadLaterToggleProps {
   /** The id of the text naming the lesson, where the button stands among other lessons'. */
@@ -16,11 +16,6 @@ const LOOKS = {
   labelled: { size: "lg", text: "" },
 } as const;
 
-const ICON_CLASS = {
-  false: "",
-  true: "fill-primary text-primary",
-} satisfies Record<`${boolean}`, string>;
-
 /** Saves a lesson to read later, or takes it off: the bookmark is filled while it is saved. */
 export const ReadLaterToggle = ({
   describedBy,
@@ -35,7 +30,7 @@ export const ReadLaterToggle = ({
     size={LOOKS[look].size}
     variant="quiet"
   >
-    <BookmarkIcon aria-hidden="true" className={ICON_CLASS[`${isSaved}`]} />
+    <SavedBookmark isSaved={isSaved} />
     <span className={LOOKS[look].text}>{READ_LATER_COPY.label}</span>
   </Button>
 );
