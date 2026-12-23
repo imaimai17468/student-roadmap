@@ -282,15 +282,19 @@ describe("smoke", () => {
       EXPECTED_DOCUMENT_HEADERS,
       EXPECTED_DOCUMENT_HEADERS,
       EXPECTED_DOCUMENT_HEADERS,
+      EXPECTED_DOCUMENT_HEADERS,
     ]);
   });
 
-  it("should request every page route, the favicon, the avatar path, the preview image and the shared addresses when the smoke run boots the Worker", () => {
+  it("should request every page route, the favicon, the search engine files, the avatar path, the preview image and the shared addresses when the smoke run boots the Worker", () => {
     expect(ROUTES.map((route) => route.path)).toStrictEqual([
       "/",
       "/login",
       "/login?error=access_denied",
       "/favicon.svg",
+      "/robots.txt",
+      "/sitemap.xml",
+      "/items/tm-frontend?from=smoke",
       "/profile",
       "/api/avatars",
       "/og",
