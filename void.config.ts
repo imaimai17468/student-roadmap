@@ -14,6 +14,12 @@ export default defineConfig({
     meta: [
       { charset: "utf-8" },
       { content: "width=device-width, initial-scale=1", name: "viewport" },
+      // Google Search Console reads this again from time to time, and the
+      // owner loses access to the site's search data once it is gone.
+      {
+        content: "dWFmaY1xz1Fq4z8At1IHH3YdnXul8kJH-C7X_XWBxOA",
+        name: "google-site-verification",
+      },
     ],
   },
   routing: { typedRoutes: true },
