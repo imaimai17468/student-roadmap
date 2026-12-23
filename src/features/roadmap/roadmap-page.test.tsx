@@ -1,5 +1,6 @@
 import { act, fireEvent, within } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
 import { standInForDialog } from "@/shared/testing/stand-in-for-dialog";
@@ -187,6 +188,35 @@ const forgetPlace = ({ press }: Pick<ReturnType<typeof openPage>, "press">) => {
 const pointerAt = (clientX: number) => ({ clientX, clientY: 0, pointerId: 1 });
 
 const addressShown = () => [window.location.pathname, document.title];
+
+/** The bytes of a page Google's crawler reads before it stops. */
+const CRAWLED_BYTES = 2_000_000;
+
+/** The page as the server sends it, before the browser has measured the screen. */
+const serverPage = () =>
+  renderToString(
+    <TooltipProvider>
+      <RoadmapPage opening={LINKED_SLIDE} />
+    </TooltipProvider>
+  );
+
+describe("the page a search engine reads", () => {
+  it("should end before the crawler stops reading when it opens on a lesson", () => {
+    expect(new TextEncoder().encode(serverPage()).length).toBeLessThan(
+      CRAWLED_BYTES
+    );
+  });
+
+  it("should show every line of the map in one path when the browser has not measured the screen yet", () => {
+    const page = new DOMParser().parseFromString(serverPage(), "text/html");
+
+    expect(
+      [...page.querySelectorAll("[data-map-edge]")].map((line) =>
+        line.getAttribute("d")?.startsWith("M")
+      )
+    ).toStrictEqual([true]);
+  });
+});
 
 describe("a link to an item", () => {
   it("should show the item's details with focus on their heading, and no tour, when a new reader opens it", () => {

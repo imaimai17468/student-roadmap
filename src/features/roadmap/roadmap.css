@@ -298,7 +298,8 @@ html:has([data-map-canvas]) {
 /*
  * The lines between items are drawn in the strong colour, as if inked by hand:
  * a roughened stroke over a faint, wider halo of the same colour. The lines
- * touching the selected item stand out by width alone.
+ * touching the selected item stand out by width alone. Until the screen is
+ * measured, all of them are one straight, dashed path with no halo.
  */
 [data-map-edge] {
   fill: none;

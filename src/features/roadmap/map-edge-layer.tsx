@@ -1,8 +1,10 @@
 import { memo } from "react";
 import type { Celebration } from "./celebration.ts";
+import { edgeDrawingOf } from "./edge-drawing.ts";
 import { edgeSizeOn } from "./edge-size.ts";
 import type { Bounds, PlacedEdge } from "./graph.ts";
 import type { MapCustomStyle } from "./map-custom-style.ts";
+import { MapEdgeSketch } from "./map-edge-sketch.tsx";
 import { MapEdges } from "./map-edges.tsx";
 import type { MeasuredScreen, View } from "./viewport.ts";
 
@@ -30,6 +32,7 @@ const MapEdgeLayerDrawing = ({
   viewBox,
 }: MapEdgeLayerProps) => {
   const size = edgeSizeOn(layerView, viewBox, screen);
+  const drawing = edgeDrawingOf(edges, screen);
   const edgeStyle: MapCustomStyle = {
     "--edge-active-width": `${size.activeWidth}`,
     "--edge-dash-pattern": `${size.dash} ${size.gap}`,
@@ -37,12 +40,15 @@ const MapEdgeLayerDrawing = ({
   };
   return (
     <g style={edgeStyle}>
-      <MapEdges
-        celebration={celebration}
-        doneIds={doneIds}
-        edges={edges}
-        selectedId={selectedId}
-      />
+      {drawing.kind === "sketch" && <MapEdgeSketch path={drawing.path} />}
+      {drawing.kind === "strokes" && (
+        <MapEdges
+          celebration={celebration}
+          doneIds={doneIds}
+          edges={edges}
+          selectedId={selectedId}
+        />
+      )}
     </g>
   );
 };
