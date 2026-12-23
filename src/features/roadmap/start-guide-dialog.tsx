@@ -13,7 +13,6 @@ import { ReadLaterToggle } from "./read-later-toggle.tsx";
 import { READ_LATER_COPY } from "./read-later.content.ts";
 import type { ReadLater } from "./read-later.ts";
 import { EMPTY_READ_LATER, listedReadLater } from "./read-later.ts";
-import { SavedBookmark } from "./saved-bookmark.tsx";
 import type { ResultSources } from "./search-result.ts";
 import { itemResultsOf } from "./search-result.ts";
 import { SideTripStory } from "./side-trip-story.tsx";
@@ -53,22 +52,24 @@ const HEADING_ID = "start-guide-heading";
 
 const HEADING = `#${HEADING_ID}`;
 
-const SIDE_WAYS = { readLater: "read-later", sideTrip: "side-trip" };
-
-const sideWayButton = (name: string) => `[data-start-side-way="${name}"]`;
+const SIDE_WAY = "[data-start-side-way]";
 
 const choiceButton = (id: string) => `[data-start-choice="${id}"]`;
 
-const showModal = showModalFocusing("[data-start-choice]");
+// The first choice, or the heading of a view that offers none.
+const showModal = showModalFocusing(
+  `[data-start-choice], [data-start-guide]:not(:has([data-start-choice])) ${HEADING}`
+);
 
 /**
  * The way into the map for a reader who does not know where to start: asks
  * what they want, then lists the items that lead there, which the map can
- * highlight together. Above the choices, and apart from them because neither
- * answers the question, stand the lessons saved to read later and a side trip
- * to a lesson drawn for a reader who would rather not pick. Choosing changes no
- * progress. Escape and the button at the top right put it away, and so does a
- * press outside it where the browser reads `closedby`.
+ * highlight together. Above the choices, and apart from them because it does
+ * not answer the question, stands a side trip to a lesson drawn for a reader
+ * who would rather not pick. It also shows the lessons saved to read later,
+ * which the map opens it on. Choosing changes no progress. Escape and the
+ * button at the top right put it away, and so does a press outside it where
+ * the browser reads `closedby`.
  */
 export const StartGuideDialog = ({
   guide,
@@ -146,25 +147,13 @@ export const StartGuideDialog = ({
 
   const choosingView = () => (
     <>
-      <div className="grid shrink-0 gap-3 sm:grid-cols-2">
-        <StartSideWay
-          count={READ_LATER_COPY.count(readLater.length)}
-          icon={<SavedBookmark isSaved={readLater.length > 0} />}
-          label={READ_LATER_COPY.label}
-          name={SIDE_WAYS.readLater}
-          onOpen={() => {
-            show({ held: readLater, kind: "read-later" }, HEADING);
-          }}
-        />
-        <StartSideWay
-          icon={<ShuffleIcon aria-hidden="true" />}
-          label={SIDE_TRIP_COPY.label}
-          name={SIDE_WAYS.sideTrip}
-          onOpen={() => {
-            move(onSideTrip, HEADING);
-          }}
-        />
-      </div>
+      <StartSideWay
+        icon={<ShuffleIcon aria-hidden="true" />}
+        label={SIDE_TRIP_COPY.label}
+        onOpen={() => {
+          move(onSideTrip, HEADING);
+        }}
+      />
       <StartOptionList
         onPick={(choice) => {
           show(viewOfChoice(choice), HEADING);
@@ -259,11 +248,6 @@ export const StartGuideDialog = ({
       title: goal.label,
     }),
     "read-later": ({ held }) => ({
-      back: backButton(
-        START_GUIDE_COPY.chooseAgain,
-        { kind: "choosing" },
-        sideWayButton(SIDE_WAYS.readLater)
-      ),
       content: readLaterView(listedReadLater(readLater, held)),
       title: READ_LATER_COPY.label,
     }),
@@ -271,7 +255,7 @@ export const StartGuideDialog = ({
       back: backButton(
         START_GUIDE_COPY.chooseAgain,
         { kind: "choosing" },
-        sideWayButton(SIDE_WAYS.sideTrip)
+        SIDE_WAY
       ),
       content: sideTripView(id),
       title: SIDE_TRIP_COPY.heading,

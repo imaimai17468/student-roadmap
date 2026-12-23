@@ -110,7 +110,7 @@ html:has([data-map-canvas]) {
  * A window too short for the column of controls, such as a phone held
  * sideways, sets its groups side by side so the topmost stays on screen.
  */
-@media (max-height: 28.25rem) {
+@media (max-height: 30.5rem) {
   [data-map-controls] {
     flex-direction: row;
     align-items: flex-end;
@@ -121,7 +121,7 @@ html:has([data-map-canvas]) {
  * Where the open item's sheet also rises from the bottom, what stands at the
  * top of the map goes side by side, clear of the open item above the sheet.
  */
-@media (max-height: 28.25rem) and (max-width: 47.99rem) {
+@media (max-height: 30.5rem) and (max-width: 47.99rem) {
   [data-map-top] {
     flex-direction: row;
   }
@@ -219,12 +219,13 @@ html:has([data-map-canvas]) {
 /*
  * The hint stands beside the guide's button, its corner pointing at it, clear
  * of the start item in the middle of the map. Where the controls stand side
- * by side it goes above them. It gives its place to the button's tooltip.
+ * by side it stands above them without its corner, clear of the group beside
+ * it. It gives its place to the button's tooltip.
  */
 [data-start-guide-hint] {
   position: absolute;
-  top: 1rem;
-  left: calc(100% - 0.25rem);
+  top: 0;
+  left: calc(100% + 0.75rem);
   width: max-content;
   max-width: min(24rem, 100vw - 5.5rem);
 }
@@ -247,19 +248,16 @@ html:has([data-map-canvas]) {
   visibility: hidden;
 }
 
-@media (max-height: 28.25rem) {
+@media (max-height: 30.5rem) {
   [data-start-guide-hint] {
     top: auto;
-    bottom: 100%;
-    left: 1rem;
+    bottom: calc(100% + 3.0625rem);
+    left: -3.6875rem;
     max-width: 15rem;
   }
 
   [data-start-guide-hint]::after {
-    top: auto;
-    bottom: -0.3125rem;
-    left: 1.125rem;
-    border-width: 0 1px 1px 0;
+    content: none;
   }
 }
 

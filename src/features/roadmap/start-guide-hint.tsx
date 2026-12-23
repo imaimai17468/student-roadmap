@@ -6,7 +6,7 @@ import { START_GUIDE_COPY } from "./start-guide.content.ts";
  * hears the hint when it comes.
  */
 export const StartGuideHint = ({ isShown }: { readonly isShown: boolean }) => (
-  <output className="absolute inset-0">
+  <output className="pointer-events-none absolute inset-0">
     {isShown && (
       <span
         className="block rounded-xl border bg-card px-3 py-2 text-sm leading-relaxed break-keep text-card-foreground"
