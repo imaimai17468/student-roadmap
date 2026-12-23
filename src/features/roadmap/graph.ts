@@ -117,7 +117,7 @@ export interface LessonList {
 /**
  * A diagram the guide shows in one bubble, written in Mermaid twice: `source`
  * for a wide card, and `narrowSource` for a phone, holding the same nodes,
- * subgraphs, edges, ids and words, laid out downwards. `name` names the two
+ * subgraphs, edges, ids and words, laid out to fit its width. `name` names the two
  * SVGs drawn from them that sit beside the lessons, and `description` says in
  * words what the diagram shows, for a reader who cannot see it.
  * `shown`, where given, lists the Mermaid ids of the nodes and subgraphs this

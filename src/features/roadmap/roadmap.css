@@ -1431,8 +1431,8 @@ html:has([data-map-canvas]) {
 /*
  * A diagram takes the card's whole width rather than the line length a
  * paragraph keeps, up to the width it was drawn at. It is in the page in two
- * forms, and the width its box gets picks one: the narrow one, which runs
- * downwards, and from 60rem the wide one, because a drawing up to 1280px wide
+ * forms, and the width its box gets picks one: the narrow one, laid out
+ * for a phone, and from 60rem the wide one, because a drawing up to 1280px wide
  * fits there without scrolling on a touch screen too, where a wider one still
  * scrolls until the card holds three quarters of it. On a touch screen a
  * drawing shrinks no further than keeps its 16px labels at 12px in the wide

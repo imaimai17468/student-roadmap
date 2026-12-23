@@ -23,7 +23,7 @@ A diagram is written twice in its line, `source` for a wide card and `narrowSour
 
 **Write `source` with `flowchart LR` where the steps run in a line.** Its labels shrink with the card, so the fewer boxes stand in a row, the larger they read. At 1280px the card is about 1,070px wide, and a drawing up to about 1,300px wide keeps its 16px labels at 13px there.
 
-**Write `narrowSource` with `flowchart TB`, at most 284px wide.** That keeps its labels at 16px on a 390px phone and at 13px or more on a 320px one, with nothing to scroll sideways. Aim for 450px or less in height, which is what a slide shows of it at 390×844 before the reader scrolls. A label never wraps on its own, so put `<br/>` between words, never inside one, where a line runs past about 12 characters, or about 6 where three boxes share a row.
+**Write `narrowSource` with `flowchart TB`, at most 284px wide.** Use `flowchart LR` only where the boxes form separate pairs, or where two subgraphs that each run `direction TB` stand side by side, because both stay within that width and are shorter than a column. The width keeps its labels at 16px on a 390px phone and at 13px or more on a 320px one, with nothing to scroll sideways. Aim for 450px or less in height, which is what a slide shows of it at 390×844 before the reader scrolls. A label never wraps on its own, so put `<br/>` between words, never inside one, where a line runs past about 12 characters, or about 6 where three boxes share a row.
 
 Where the drawing is still too wide, change the placement and keep every branch:
 
