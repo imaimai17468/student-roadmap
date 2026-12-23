@@ -790,6 +790,10 @@ html:has([data-map-canvas]) {
   view-transition-name: detail-close;
 }
 
+[data-detail-part="share"] {
+  view-transition-name: detail-share;
+}
+
 [data-detail-part="body"] {
   view-transition-name: detail-body;
 }
@@ -843,6 +847,7 @@ html:has([data-map-canvas]) {
   &::view-transition-old(detail-return),
   &::view-transition-old(detail-meta),
   &::view-transition-old(detail-close),
+  &::view-transition-old(detail-share),
   &::view-transition-old(detail-body),
   &::view-transition-old(detail-kind),
   &::view-transition-old(detail-actions) {
@@ -872,6 +877,7 @@ html:has([data-map-canvas]) {
   &::view-transition-new(detail-return),
   &::view-transition-new(detail-meta),
   &::view-transition-new(detail-close),
+  &::view-transition-new(detail-share),
   &::view-transition-new(detail-body),
   &::view-transition-new(detail-kind),
   &::view-transition-new(detail-actions) {

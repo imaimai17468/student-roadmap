@@ -16,7 +16,7 @@ export const StatusPicker = ({
   onStatusChange,
   status,
 }: StatusPickerProps) => (
-  <fieldset className="flex min-w-0 grow flex-col gap-2">
+  <fieldset className="flex min-w-0 flex-col gap-2">
     <legend className="pb-2 text-xs font-semibold tracking-wider text-muted-foreground">
       {PICKER_LEGENDS[kind]}
     </legend>
