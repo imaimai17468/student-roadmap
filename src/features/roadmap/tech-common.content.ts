@@ -493,7 +493,7 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         id: "tc-no-silver-bullet",
         lines: TECH_LESSON_LINES["tc-no-silver-bullet"],
         summary:
-          "Fred Brooks の『No Silver Bullet』が分けた本質的な複雑性と偶発的な複雑性と、一つの技術にあらゆる問題の解決を期待するべきではないことを、案内役と話しながら知る。",
+          "ソフトウェアの本質的な複雑性と偶発的な複雑性の違いと、一つの技術にあらゆる問題の解決を期待するべきではないことを、案内役と話しながら知る。",
         timing: "ある程度の大きさのものを作ったら",
         title: "銀の弾丸はない",
       },
