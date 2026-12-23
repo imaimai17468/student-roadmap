@@ -72,6 +72,12 @@ const drawRing = (at: Point) => (
   <circle cx={at.x} cy={at.y} data-map-part="mark" r="8" />
 );
 
+/** The middle of a speech bubble's body, up from the mark's point because the tail hangs below the body. */
+const BUBBLE_MIDDLE = (BUBBLE_BODY.depth - 8) / 2;
+
+/** How far below the point it is handed a check's middle falls. */
+const CHECK_DROP = 0.3;
+
 const drawCheck = (at: Point) => (
   <path
     d={`M ${at.x - 4} ${at.y + 0.5} l 2.8 2.9 l 5.4 -6.2`}
@@ -128,7 +134,7 @@ const STATUS_MARKS = {
   "bubble-full": (at) => (
     <>
       <path d={traceBubble(at, 1)} data-map-part="mark-fill" />
-      {drawCheck({ x: at.x, y: at.y - 0.9 })}
+      {drawCheck({ x: at.x, y: at.y + BUBBLE_MIDDLE - CHECK_DROP })}
     </>
   ),
   "bubble-half": (at) => drawHalfFilled(at, drawBubble(at), BUBBLE_BODY),
