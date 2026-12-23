@@ -2,6 +2,7 @@ import { act, fireEvent, within } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it, onTestFinished } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
+import { TooltipProvider } from "@/shared/ui/tooltip";
 import type { LessonLines } from "./graph.ts";
 import type { ReadingModeSurface } from "./lesson-reading-mode.tsx";
 import { LessonView } from "./lesson-view.tsx";
@@ -63,23 +64,25 @@ const pressReadingMode = (
 
 const renderLesson = (lines: LessonLines) =>
   render(
-    <LessonView
-      arrival={{ kind: "opened" }}
-      currentMotion={() => "instant"}
-      id="lesson"
-      lines={lines}
-      nextButtonRef={createRef()}
-      onComplete={noop}
-      onLeave={noop}
-      onPlaceChange={noop}
-      onShare={noop}
-      onShowRelated={noop}
-      previousButtonRef={createRef()}
-      related={[]}
-      startPlace={1}
-      textEffect={KEEPS_TYPING}
-      title="UIライブラリ・フレームワーク"
-    />
+    <TooltipProvider>
+      <LessonView
+        arrival={{ kind: "opened" }}
+        currentMotion={() => "instant"}
+        id="lesson"
+        lines={lines}
+        nextButtonRef={createRef()}
+        onComplete={noop}
+        onLeave={noop}
+        onPlaceChange={noop}
+        onShare={noop}
+        onShowRelated={noop}
+        previousButtonRef={createRef()}
+        related={[]}
+        startPlace={1}
+        textEffect={KEEPS_TYPING}
+        title="UIライブラリ・フレームワーク"
+      />
+    </TooltipProvider>
   );
 
 /**
@@ -128,31 +131,33 @@ describe(LessonView, () => {
   it("should stay on code when the reader clicks on its source, and move on only from 「次へ」", () => {
     giveElementsScrollTo();
     const { container, getByRole } = render(
-      <LessonView
-        arrival={{ kind: "opened" }}
-        currentMotion={() => "instant"}
-        id="lesson"
-        lines={[
-          {
-            description: "1 を出す",
-            kind: "code",
-            language: "TypeScript",
-            source: "log(1)",
-          },
-          "次の段落",
-        ]}
-        nextButtonRef={createRef()}
-        onComplete={noop}
-        onLeave={noop}
-        onPlaceChange={noop}
-        onShare={noop}
-        onShowRelated={noop}
-        previousButtonRef={createRef()}
-        related={[]}
-        startPlace={1}
-        textEffect={KEEPS_TYPING}
-        title="コードの読み方"
-      />
+      <TooltipProvider>
+        <LessonView
+          arrival={{ kind: "opened" }}
+          currentMotion={() => "instant"}
+          id="lesson"
+          lines={[
+            {
+              description: "1 を出す",
+              kind: "code",
+              language: "TypeScript",
+              source: "log(1)",
+            },
+            "次の段落",
+          ]}
+          nextButtonRef={createRef()}
+          onComplete={noop}
+          onLeave={noop}
+          onPlaceChange={noop}
+          onShare={noop}
+          onShowRelated={noop}
+          previousButtonRef={createRef()}
+          related={[]}
+          startPlace={1}
+          textEffect={KEEPS_TYPING}
+          title="コードの読み方"
+        />
+      </TooltipProvider>
     );
     const shownLine = () =>
       container.querySelector(
@@ -209,25 +214,27 @@ describe(LessonView, () => {
     giveElementsScrollTo();
     const places: number[] = [];
     const { container, getByRole } = render(
-      <LessonView
-        arrival={{ kind: "opened" }}
-        currentMotion={() => "instant"}
-        id="lesson"
-        lines={["一", "二", "三", "四"]}
-        nextButtonRef={createRef()}
-        onComplete={noop}
-        onLeave={noop}
-        onPlaceChange={(place) => {
-          places.push(place);
-        }}
-        onShare={noop}
-        onShowRelated={noop}
-        previousButtonRef={createRef()}
-        related={[]}
-        startPlace={3}
-        textEffect={KEEPS_TYPING}
-        title="続きから"
-      />
+      <TooltipProvider>
+        <LessonView
+          arrival={{ kind: "opened" }}
+          currentMotion={() => "instant"}
+          id="lesson"
+          lines={["一", "二", "三", "四"]}
+          nextButtonRef={createRef()}
+          onComplete={noop}
+          onLeave={noop}
+          onPlaceChange={(place) => {
+            places.push(place);
+          }}
+          onShare={noop}
+          onShowRelated={noop}
+          previousButtonRef={createRef()}
+          related={[]}
+          startPlace={3}
+          textEffect={KEEPS_TYPING}
+          title="続きから"
+        />
+      </TooltipProvider>
     );
     const openedOn = container.querySelector(
       "[data-lesson-place]"
@@ -245,35 +252,37 @@ describe(LessonView, () => {
     const places: number[] = [];
     const followed: unknown[] = [];
     const { getByRole } = render(
-      <LessonView
-        arrival={{ kind: "opened" }}
-        currentMotion={() => "move"}
-        id="lesson"
-        lines={["一", "二"]}
-        nextButtonRef={createRef()}
-        onComplete={noop}
-        onLeave={noop}
-        onPlaceChange={(place) => {
-          places.push(place);
-        }}
-        onShare={noop}
-        onShowRelated={(item, reached) => {
-          followed.push([item.id, reached]);
-        }}
-        previousButtonRef={createRef()}
-        related={[
-          {
-            id: "b",
-            key: "b",
-            place: [],
-            reason: "理由。",
-            title: "つながる話",
-          },
-        ]}
-        startPlace={2}
-        textEffect={KEEPS_TYPING}
-        title="話"
-      />
+      <TooltipProvider>
+        <LessonView
+          arrival={{ kind: "opened" }}
+          currentMotion={() => "move"}
+          id="lesson"
+          lines={["一", "二"]}
+          nextButtonRef={createRef()}
+          onComplete={noop}
+          onLeave={noop}
+          onPlaceChange={(place) => {
+            places.push(place);
+          }}
+          onShare={noop}
+          onShowRelated={(item, reached) => {
+            followed.push([item.id, reached]);
+          }}
+          previousButtonRef={createRef()}
+          related={[
+            {
+              id: "b",
+              key: "b",
+              place: [],
+              reason: "理由。",
+              title: "つながる話",
+            },
+          ]}
+          startPlace={2}
+          textEffect={KEEPS_TYPING}
+          title="話"
+        />
+      </TooltipProvider>
     );
 
     fireEvent.click(getByRole("button", { name: "前へ" }));
@@ -289,25 +298,27 @@ describe(LessonView, () => {
     giveElementsScrollTo();
     const places: number[] = [];
     const { getByRole } = render(
-      <LessonView
-        arrival={{ kind: "opened" }}
-        currentMotion={() => "move"}
-        id="lesson"
-        lines={["一", "二", "三"]}
-        nextButtonRef={createRef()}
-        onComplete={noop}
-        onLeave={noop}
-        onPlaceChange={(place) => {
-          places.push(place);
-        }}
-        onShare={noop}
-        onShowRelated={noop}
-        previousButtonRef={createRef()}
-        related={[]}
-        startPlace={1}
-        textEffect={KEEPS_TYPING}
-        title="動く一歩"
-      />
+      <TooltipProvider>
+        <LessonView
+          arrival={{ kind: "opened" }}
+          currentMotion={() => "move"}
+          id="lesson"
+          lines={["一", "二", "三"]}
+          nextButtonRef={createRef()}
+          onComplete={noop}
+          onLeave={noop}
+          onPlaceChange={(place) => {
+            places.push(place);
+          }}
+          onShare={noop}
+          onShowRelated={noop}
+          previousButtonRef={createRef()}
+          related={[]}
+          startPlace={1}
+          textEffect={KEEPS_TYPING}
+          title="動く一歩"
+        />
+      </TooltipProvider>
     );
 
     // The first press shows the typing line whole, and the second sends it
@@ -321,31 +332,33 @@ describe(LessonView, () => {
   it("should keep a line coming in until its own animation ends when a figure in it ends its pop first", () => {
     giveElementsScrollTo();
     const { container, getByRole } = render(
-      <LessonView
-        arrival={{ kind: "opened" }}
-        currentMotion={() => "move"}
-        id="lesson"
-        lines={[
-          "前の段落",
-          {
-            description: "1 を出す",
-            kind: "code",
-            language: "TypeScript",
-            source: "log(1)",
-          },
-        ]}
-        nextButtonRef={createRef()}
-        onComplete={noop}
-        onLeave={noop}
-        onPlaceChange={noop}
-        onShare={noop}
-        onShowRelated={noop}
-        previousButtonRef={createRef()}
-        related={[]}
-        startPlace={1}
-        textEffect={KEEPS_TYPING}
-        title="図の出方"
-      />
+      <TooltipProvider>
+        <LessonView
+          arrival={{ kind: "opened" }}
+          currentMotion={() => "move"}
+          id="lesson"
+          lines={[
+            "前の段落",
+            {
+              description: "1 を出す",
+              kind: "code",
+              language: "TypeScript",
+              source: "log(1)",
+            },
+          ]}
+          nextButtonRef={createRef()}
+          onComplete={noop}
+          onLeave={noop}
+          onPlaceChange={noop}
+          onShare={noop}
+          onShowRelated={noop}
+          previousButtonRef={createRef()}
+          related={[]}
+          startPlace={1}
+          textEffect={KEEPS_TYPING}
+          title="図の出方"
+        />
+      </TooltipProvider>
     );
     const stage = () =>
       container.querySelector<HTMLElement>("[data-lesson-line-stage]")?.dataset
@@ -468,23 +481,25 @@ describe(LessonView, () => {
     giveElementsScrollTo();
     const { chosen, store } = recordingStore("typing");
     const { container, getByRole } = render(
-      <LessonView
-        arrival={{ kind: "opened" }}
-        currentMotion={() => "move"}
-        id="lesson"
-        lines={["一", "二"]}
-        nextButtonRef={createRef()}
-        onComplete={noop}
-        onLeave={noop}
-        onPlaceChange={noop}
-        onShare={noop}
-        onShowRelated={noop}
-        previousButtonRef={createRef()}
-        related={[]}
-        startPlace={1}
-        textEffect={store}
-        title="文字の演出"
-      />
+      <TooltipProvider>
+        <LessonView
+          arrival={{ kind: "opened" }}
+          currentMotion={() => "move"}
+          id="lesson"
+          lines={["一", "二"]}
+          nextButtonRef={createRef()}
+          onComplete={noop}
+          onLeave={noop}
+          onPlaceChange={noop}
+          onShare={noop}
+          onShowRelated={noop}
+          previousButtonRef={createRef()}
+          related={[]}
+          startPlace={1}
+          textEffect={store}
+          title="文字の演出"
+        />
+      </TooltipProvider>
     );
     const typed = () =>
       container.querySelector<HTMLElement>("[data-lesson-typed]")?.dataset
@@ -505,23 +520,25 @@ describe(LessonView, () => {
   it("should open a lesson with its lines whole when the reader turned the text effect off in an earlier one", () => {
     giveElementsScrollTo();
     const { container } = render(
-      <LessonView
-        arrival={{ kind: "opened" }}
-        currentMotion={() => "move"}
-        id="lesson"
-        lines={["一", "二"]}
-        nextButtonRef={createRef()}
-        onComplete={noop}
-        onLeave={noop}
-        onPlaceChange={noop}
-        onShare={noop}
-        onShowRelated={noop}
-        previousButtonRef={createRef()}
-        related={[]}
-        startPlace={1}
-        textEffect={recordingStore("none").store}
-        title="文字の演出"
-      />
+      <TooltipProvider>
+        <LessonView
+          arrival={{ kind: "opened" }}
+          currentMotion={() => "move"}
+          id="lesson"
+          lines={["一", "二"]}
+          nextButtonRef={createRef()}
+          onComplete={noop}
+          onLeave={noop}
+          onPlaceChange={noop}
+          onShare={noop}
+          onShowRelated={noop}
+          previousButtonRef={createRef()}
+          related={[]}
+          startPlace={1}
+          textEffect={recordingStore("none").store}
+          title="文字の演出"
+        />
+      </TooltipProvider>
     );
 
     expect(

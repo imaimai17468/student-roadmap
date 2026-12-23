@@ -1663,6 +1663,11 @@ html:has([data-map-canvas]) {
   grid-template-rows: 2.4375rem 1.3125rem;
 }
 
+/* The square beside 「完了」 is as wide as 「完了」 is tall, its border included. */
+[data-lesson-share] {
+  width: calc(3.75rem + 2px);
+}
+
 [data-lesson-finish-main] {
   font-size: 0.9375rem;
 }
@@ -1702,6 +1707,10 @@ html:has([data-map-canvas]) {
     grid-template-rows: 3rem 1.5rem;
   }
 
+  [data-lesson-share] {
+    width: calc(4.5rem + 2px);
+  }
+
   [data-lesson-finish-main] {
     font-size: 1.125rem;
   }
@@ -1716,7 +1725,7 @@ html:has([data-map-canvas]) {
   }
 }
 
-[data-lesson-finish]:focus-visible {
+:is([data-lesson-finish], [data-lesson-share]):focus-visible {
   outline: 2px solid var(--strong);
   outline-offset: 2px;
 }

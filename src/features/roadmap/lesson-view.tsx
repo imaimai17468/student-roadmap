@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, Share2Icon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 import type { CSSProperties, Ref } from "react";
 import { useRef, useState } from "react";
 import { Button } from "@/shared/ui/button";
@@ -8,6 +8,7 @@ import { BAND_HALFTONE } from "./band.tuning.ts";
 import type { LessonLines } from "./graph.ts";
 import { LessonComplete } from "./lesson-complete.tsx";
 import { LessonReadingMode } from "./lesson-reading-mode.tsx";
+import { LessonShare } from "./lesson-share.tsx";
 import { LessonSlide } from "./lesson-slide.tsx";
 import { LessonWholeText } from "./lesson-whole-text.tsx";
 import type { LessonArrival, LineStep, ReadingMode } from "./lesson.ts";
@@ -28,7 +29,6 @@ import type { RelatedItem } from "./related-items.ts";
 import { RelatedList } from "./related-list.tsx";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 import { pageTitle, slidePath, slideTitle } from "./share-path.ts";
-import { SHARE_COPY } from "./share.content.ts";
 import type { TextEffectStore } from "./text-effect-store.ts";
 
 /**
@@ -192,26 +192,13 @@ export const LessonView = ({
           <ArrowLeftIcon />
           {LESSON_COPY.backToMenu}
         </Button>
-        <div className="flex items-center">
-          <Button
-            className="sm:-mr-2"
-            data-lesson-part="share"
-            onClick={() => {
-              onShare(placeReached(), total);
-            }}
-            variant="quiet"
-          >
-            <Share2Icon aria-hidden="true" />
-            <span className="sr-only sm:not-sr-only">{SHARE_COPY.share}</span>
-          </Button>
-          <LessonReadingMode
-            className="sm:hidden"
-            mode={mode}
-            onReadInSlides={readInSlides}
-            onReadWhole={readWhole}
-            surface="page"
-          />
-        </div>
+        <LessonReadingMode
+          className="sm:hidden"
+          mode={mode}
+          onReadInSlides={readInSlides}
+          onReadWhole={readWhole}
+          surface="page"
+        />
       </div>
 
       <div className="flex min-h-0 flex-1">
@@ -322,7 +309,14 @@ export const LessonView = ({
         </div>
       </div>
 
-      <LessonComplete onComplete={onComplete} />
+      <div className="flex shrink-0 justify-end gap-2">
+        <LessonShare
+          onShare={() => {
+            onShare(placeReached(), total);
+          }}
+        />
+        <LessonComplete onComplete={onComplete} />
+      </div>
     </section>
   );
 };
