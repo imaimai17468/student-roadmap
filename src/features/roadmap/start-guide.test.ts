@@ -14,6 +14,7 @@ import {
   itemIdsOf,
   returnedGuide,
   shownGuideOf,
+  unreadLessonIdsOf,
   viewBefore,
   viewOfChoice,
 } from "./start-guide.ts";
@@ -179,5 +180,35 @@ describe(shownGuideOf, () => {
 
   it("should show no guide when a lesson is open over it", () => {
     expect(shownGuideOf(guide, "open")).toStrictEqual({ kind: "closed" });
+  });
+});
+
+describe(unreadLessonIdsOf, () => {
+  const ids = ["web", "build", "means", "reflect"];
+
+  it("should name the lessons in their order and none of the other items when nothing is done", () => {
+    expect(unreadLessonIdsOf(ids, SOURCES.nodes, new Map())).toStrictEqual([
+      "web",
+      "means",
+    ]);
+  });
+
+  it("should leave out an item the map does not hold when it is listed", () => {
+    expect(
+      unreadLessonIdsOf(["unlisted", "web"], SOURCES.nodes, new Map())
+    ).toStrictEqual(["web"]);
+  });
+
+  it("should leave out a lesson that is done and keep one in progress when both are listed", () => {
+    expect(
+      unreadLessonIdsOf(
+        ids,
+        SOURCES.nodes,
+        new Map([
+          ["means", "done"],
+          ["web", "doing"],
+        ])
+      )
+    ).toStrictEqual(["web"]);
   });
 });

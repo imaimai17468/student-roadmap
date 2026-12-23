@@ -75,3 +75,28 @@ export const toggledReadLater = (
   const kept = new Set([id, ...saved]);
   return listedReadLater(saved, listed).filter((other) => kept.has(other));
 };
+
+/** Whether every one of the lessons `ids` is saved. */
+export const areAllSaved = (
+  saved: ReadLater,
+  ids: readonly string[]
+): boolean => {
+  const savedIds = new Set(saved);
+  return ids.every((id) => savedIds.has(id));
+};
+
+/**
+ * `saved` without the lessons `ids` where it holds them all, or with those it
+ * lacks put first, in their order.
+ */
+export const allToggledReadLater = (
+  saved: ReadLater,
+  ids: readonly string[]
+): ReadLater => {
+  if (areAllSaved(saved, ids)) {
+    const taken = new Set(ids);
+    return saved.filter((id) => !taken.has(id));
+  }
+  const savedIds = new Set(saved);
+  return [...ids.filter((id) => !savedIds.has(id)), ...saved];
+};

@@ -39,17 +39,21 @@ const GOALS = START_CHOICES.filter((choice) => choice.kind === "goal");
 
 const [GOAL_ALONE = ""] = GOALS.map(({ label }) => label);
 
-/** The first goal inside a group: the buttons that lead to it and back from it, and an item at its core. */
-const [GROUPED = { chooseAgain: "", group: "", item: "", label: "" }] =
-  START_CHOICES.filter((choice) => choice.kind === "group").flatMap(
-    ({ chooseAgain, goals, label: group }) =>
-      goals.map(({ itemIds, label }) => ({
-        chooseAgain,
-        group,
-        item: itemIds.core?.at(1) ?? "",
-        label,
-      }))
-  );
+/** The first goal inside a group: the buttons that lead to it and back from it, an item at its core, and its lessons in the order they are listed. */
+const [
+  GROUPED = { chooseAgain: "", group: "", item: "", label: "", lessons: [] },
+] = START_CHOICES.filter((choice) => choice.kind === "group").flatMap(
+  ({ chooseAgain, goals, label: group }) =>
+    goals.map(({ itemIds, label }) => ({
+      chooseAgain,
+      group,
+      item: itemIds.core?.at(1) ?? "",
+      label,
+      lessons: GOAL_PARTS.flatMap(({ part }) => itemIds[part] ?? []).filter(
+        (id) => NODES.find((node) => node.id === id)?.mode.kind === "dialog"
+      ),
+    }))
+);
 
 const GROUPED_ITEM_TITLE = TITLES.get(GROUPED.item) ?? "";
 
@@ -694,6 +698,14 @@ const openGoal = (progress: Saved = {}) => {
   return page;
 };
 
+/** The guide's button that saves every lesson of a goal to read later: its name and how many it saves, none where it is not offered. */
+const saveAllOn = (page: ReturnType<typeof openPage>) => {
+  const name =
+    page.queryByRole("button", { name: /^文章\d+件をあとで読む$/u })
+      ?.textContent ?? "";
+  return { count: Number(/\d+/u.exec(name)?.[0] ?? 0), name };
+};
+
 /** `openGoal` with those items highlighted on the map. */
 const openHighlight = () => {
   const page = openGoal();
@@ -742,6 +754,53 @@ describe("the goals to look for items by", () => {
       document.activeElement?.textContent,
       highlightOn(page),
     ]).toStrictEqual([null, GROUPED_ITEM_TITLE, [undefined, 0]]);
+  });
+
+  it("should save every lesson of a goal to read later, and take them off when it is pressed again", () => {
+    const page = openGoal();
+    const { name, count } = saveAllOn(page);
+    page.press(name);
+    const isPressed =
+      page.queryByRole("button", { name, pressed: true }) !== null;
+    page.press("閉じる");
+    const savedCount = page.queryByRole("button", {
+      name: `あとで読む ${count}件`,
+    });
+    page.press("どこから始める？");
+    page.press(GROUPED.group);
+    page.press(GROUPED.label);
+    page.press(name);
+    page.press("閉じる");
+
+    expect([
+      count > 1,
+      isPressed,
+      savedCount === null,
+      page.queryByRole("button", { name: "あとで読む 0件" }) === null,
+      page.savedProgress(),
+    ]).toStrictEqual([true, true, false, false, "{}"]);
+  });
+
+  it("should list the lessons to read later in the order the goal lists them when they are saved at once", () => {
+    const page = openGoal();
+    const { count, name } = saveAllOn(page);
+    page.press(name);
+    page.press("閉じる");
+    pressSaved(page, count);
+
+    expect(
+      within(page.getByRole("dialog"))
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent)
+    ).toStrictEqual(GROUPED.lessons.map((id) => TITLES.get(id)));
+  });
+
+  it("should offer no way to save a goal's lessons when all of them are done", () => {
+    const page = openGoal(
+      Object.fromEntries(NODES.map(({ id }) => [id, "done"]))
+    );
+
+    expect(saveAllOn(page)).toStrictEqual({ count: 0, name: "" });
   });
 
   it("should focus what each view was left by when the reader goes back from a goal to the choices", () => {
