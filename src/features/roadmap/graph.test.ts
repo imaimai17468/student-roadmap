@@ -158,6 +158,19 @@ const crossesBox = (from: Point, to: Point, center: Point): boolean => {
   return Math.max(0, xLow, yLow) <= Math.min(1, xHigh, yHigh);
 };
 
+/** Each line of `layout` that crosses the box of an item it does not join, with that item. */
+const crossings = (layout: GraphLayout): readonly string[] =>
+  layout.edges.flatMap((edge) =>
+    layout.nodes
+      .filter(
+        ({ node: crossed }) =>
+          // A trunk runs on into the items hung on it, which it joins.
+          ![edge.sourceId, ...edge.targetIds].includes(crossed.id)
+      )
+      .filter((placed) => crossesBox(edge.from, edge.to, placed))
+      .map(({ node: crossed }) => `${edge.id} ${crossed.id}`)
+  );
+
 /** Whether `point` lies inside `sector`: within its angle, past its inner arc, and inside the outer edge of the step at its angle. */
 const holds = (sector: CategorySector, point: Point): boolean => {
   const radius = Math.hypot(point.x, point.y);
@@ -564,20 +577,7 @@ describe(layoutGraph, () => {
   });
 
   it("should run no line across a box it does not join when the real roadmap is laid out", () => {
-    const layout = REAL_LAYOUT;
-
-    expect(
-      layout.edges.flatMap((edge) =>
-        layout.nodes
-          .filter(
-            ({ node: crossed }) =>
-              // A trunk runs on into the items hung on it, which it joins.
-              ![edge.sourceId, ...edge.targetIds].includes(crossed.id)
-          )
-          .filter((box) => crossesBox(edge.from, edge.to, box))
-          .map(({ node: crossed }) => `${edge.id} ${crossed.id}`)
-      )
-    ).toStrictEqual([]);
+    expect(crossings(REAL_LAYOUT)).toStrictEqual([]);
   });
 
   it("should cross no line of one tree with a line of another, so no tree reaches in between another's branches, when the real roadmap is laid out", () => {
@@ -590,15 +590,21 @@ describe(layoutGraph, () => {
         Option.flatMap((box) => Option.fromNullishOr(box.parentKeys[0])),
         Option.match({ onNone: () => key, onSome: rootOf })
       );
+    /** The root of the tree `edge` is part of, read off its id: from the box a trunk or a bus leaves, or the box any other line reaches. */
+    const treeOf = ({ id, part }: PlacedEdge): string => {
+      const [source = "", target = ""] = id.split("->");
+      if (part === "trunk") {
+        return rootOf(source);
+      }
+      return rootOf(target);
+    };
 
     expect(
       edges.flatMap((one, index) =>
         edges
           .slice(index + 1)
           .filter(
-            (other) =>
-              rootOf(one.targetKeys[0]) !== rootOf(other.targetKeys[0]) &&
-              isCrossed(one, other)
+            (other) => treeOf(one) !== treeOf(other) && isCrossed(one, other)
           )
           .map((other) => `${one.id} x ${other.id}`)
       )
@@ -688,9 +694,7 @@ describe(layoutGraph, () => {
         kind: "next",
         part: "line",
         sourceId: "a",
-        sourceKey: "a",
         targetIds: ["b"],
-        targetKeys: ["b"],
         to: { x: 0, y: ringAt(1) },
       },
     ]);
@@ -1004,9 +1008,7 @@ describe(edgePath, () => {
       kind: "next",
       part: "line",
       sourceId: "a",
-      sourceKey: "a",
       targetIds: ["b"],
-      targetKeys: ["b"],
       to: { x: 310, y: -80 },
     });
     const [move = "", steps = ""] = path.split("l");
@@ -1292,9 +1294,7 @@ describe(touchesItem, () => {
     kind: "next",
     part: "line",
     sourceId: "a",
-    sourceKey: "a",
     targetIds: ["b"],
-    targetKeys: ["b"],
     to: { x: 1, y: 1 },
   };
 
@@ -1569,15 +1569,27 @@ describe("layoutGraph's wide combs", () => {
     categories
   );
 
-  it("should lead each bus to the keys of the boxes hung on its side of the row when a node hangs a wide comb", () => {
+  it("should lead a trunk and its buses only to the items hung on the comb when one of its items sits on an inner tier", () => {
+    const layout = layoutGraph(
+      [
+        { ...node("p", "network", 2), branches: "wide-comb" },
+        node("a", "network", 1),
+        node("b", "network", 3),
+        node("c", "network", 3),
+      ],
+      [lead("p", "a"), lead("p", "b"), lead("p", "c")],
+      tracks,
+      categories
+    );
+
     expect(
-      edges
+      layout.edges
         .filter((edge) => edge.part === "trunk")
-        .map(({ id, sourceKey, targetKeys }) => [id, sourceKey, targetKeys])
+        .map(({ id, targetIds }) => [id, targetIds])
     ).toStrictEqual([
-      ["p->trunk", "p", ["a", "b", "c"]],
-      ["p->bus-0", "p", ["a", "b"]],
-      ["p->bus-1", "p", ["c"]],
+      ["p->trunk", ["b", "c"]],
+      ["p->bus-0", ["b"]],
+      ["p->bus-1", ["c"]],
     ]);
   });
 
@@ -1701,20 +1713,6 @@ describe("layoutGraph's shared items", () => {
         ["d", ["q"]],
       ]
     );
-  });
-
-  it("should name the boxes each line leaves and leads to by their keys when an item is listed twice", () => {
-    expect(
-      edges.map(({ id, sourceKey, targetKeys }) => [id, sourceKey, targetKeys])
-    ).toStrictEqual([
-      ["p->trunk", "p", ["c"]],
-      ["q->trunk", "q", ["c@q", "d"]],
-      ["r->p", "r", ["p"]],
-      ["r->q", "r", ["q"]],
-      ["p->c", "p", ["c"]],
-      ["q->c@q", "q", ["c@q"]],
-      ["q->d", "q", ["d"]],
-    ]);
   });
 });
 
@@ -2151,10 +2149,10 @@ describe("layoutGraph's comb order", () => {
 });
 
 describe("layoutGraph's packing", () => {
-  const twoInOne: readonly Track[] = [
+  const careerFirst: readonly Track[] = [
     { category: "start", id: "start", label: "はじめに" },
-    { category: "society", id: "network", label: "人脈・社会的資産" },
     { category: "society", id: "career", label: "キャリア・社会理解" },
+    { category: "society", id: "network", label: "人脈・社会的資産" },
     { category: "ability", id: "expertise", label: "技術・専門性" },
   ];
 
@@ -2168,60 +2166,69 @@ describe("layoutGraph's packing", () => {
     expect(spans.length).toBeGreaterThan(1);
   });
 
-  it("should keep every comb's trunk and buses clear of another comb's boxes when the blocks move in towards the hub", () => {
-    const combsOf = (
-      ids: readonly string[],
-      track: RoadmapNode["track"],
-      tier: RoadmapNode["tier"]
-    ) => ids.map((id) => comb(id, tier, track));
+  it("should keep an item off another comb's trunk when the trunk runs on past the boxes beside it", () => {
+    // The comb "deep" hangs its leaves far to one side of the trunk of "p".
+    // The other side holds "foot" at the trunk's start and "last" at its end,
+    // so no box beside the trunk keeps an item off it in between.
+    const deepLeaves = leaves("deep", 20);
+    const wideLeaves = leaves("wide", 2);
     const layout = layoutGraph(
       [
-        node("hub", "start", 0),
-        { ...node("n0", "network", 1), branches: "wide-comb" },
-        comb("n0k0", 2),
-        ...["n0k1", "n0k2", "n0k3"].map((id) => node(id, "network", 2)),
-        comb("n1", 1),
-        ...["n1k2", "n1k4"].map((id) => node(id, "network", 2)),
-        ...combsOf(["c0", "c1"], "career", 1),
-        ...combsOf(["c0k3", "c1k1", "c1k2"], "career", 2),
-        ...["c0k3g0", "c1k1g3", "c1k2g1", "c1k2g2"].map((id) =>
-          node(id, "career", 3)
-        ),
-        comb("e0", 1, "expertise"),
-        comb("e0k0", 2, "expertise"),
-        node("e0k0g0", "expertise", 3),
-        node("e0k4", "expertise", 2),
+        comb("p", 1),
+        node("foot", "network", 2),
+        comb("deep", 2),
+        comb("last", 2),
+        ...deepLeaves.map((id) => node(id, "network", 3)),
+        comb("wide", 3),
+        node("lastLeaf", "network", 3),
+        ...wideLeaves.map((id) => node(id, "network", 4)),
+        ...leaves("beside", 2).map((id) => node(id, "career", 2)),
+        ...leaves("across", 14).map((id) => node(id, "expertise", 1)),
       ],
       [
-        ...["n0", "n1", "c0", "c1", "e0"].map((id) => lead("hub", id)),
-        ...["n0k0", "n0k1", "n0k2", "n0k3"].map((id) => lead("n0", id)),
-        ...["n1k2", "n1k4"].map((id) => lead("n1", id)),
-        lead("c0", "c0k3"),
-        lead("c0k3", "c0k3g0"),
-        lead("c1", "c1k1"),
-        lead("c1k1", "c1k1g3"),
-        lead("c1", "c1k2"),
-        lead("c1k2", "c1k2g1"),
-        lead("c1k2", "c1k2g2"),
-        lead("e0", "e0k0"),
-        lead("e0k0", "e0k0g0"),
-        lead("e0", "e0k4"),
+        ...["foot", "deep", "last"].map((id) => lead("p", id)),
+        ...[...deepLeaves, "wide"].map((id) => lead("deep", id)),
+        ...wideLeaves.map((id) => lead("wide", id)),
+        lead("last", "lastLeaf"),
       ],
-      twoInOne,
+      careerFirst,
       categories
     );
 
-    expect(
-      layout.edges.flatMap((edge) =>
-        layout.nodes
-          .filter(
-            ({ node: crossed }) =>
-              ![edge.sourceId, ...edge.targetIds].includes(crossed.id)
-          )
-          .filter((placed) => crossesBox(edge.from, edge.to, placed))
-          .map(({ node: crossed }) => `${edge.id} ${crossed.id}`)
-      )
-    ).toStrictEqual([]);
+    expect(crossings(layout)).toStrictEqual([]);
+  });
+
+  it("should keep an item off another comb's bus when the bus of an arch runs past the boxes hung on it", () => {
+    const layout = layoutGraph(
+      [
+        node("c0", "career", 1),
+        ...leaves("c0k", 2).map((id) => node(id, "career", 3)),
+        ...leaves("c0k0g", 2).map((id) => node(id, "career", 4)),
+        { ...node("c1", "career", 2), branches: "arch" },
+        node("c1k0", "career", 3),
+        { ...node("c1k1", "career", 3), branches: "wide-comb" },
+        ...leaves("c1k1g", 3).map((id) => node(id, "career", 4)),
+        comb("c1k2", 3, "career"),
+        node("c1k2g0", "career", 4),
+        comb("c2", 2, "career"),
+        comb("c2k0", 3, "career"),
+        ...leaves("c2k0g", 2).map((id) => node(id, "career", 4)),
+        ...leaves("across", 2).map((id) => node(id, "expertise", 1)),
+      ],
+      [
+        ...leaves("c0k", 2).map((id) => lead("c0", id)),
+        ...leaves("c0k0g", 2).map((id) => lead("c0k0", id)),
+        ...leaves("c1k", 3).map((id) => lead("c1", id)),
+        ...leaves("c1k1g", 3).map((id) => lead("c1k1", id)),
+        lead("c1k2", "c1k2g0"),
+        lead("c2", "c2k0"),
+        ...leaves("c2k0g", 2).map((id) => lead("c2k0", id)),
+      ],
+      careerFirst,
+      categories
+    );
+
+    expect(crossings(layout)).toStrictEqual([]);
   });
 });
 
