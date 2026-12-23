@@ -61,11 +61,11 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "ai-gemini",
             links: [
-              { label: "Gemini", url: "https://gemini.google.com/" },
               {
-                label: "Gemini API「Gemini models」",
-                url: "https://aistudio.google.com/docs/models?hl=ja",
+                label: "Gemini アプリ ヘルプ「Gemini アプリを使用する」",
+                url: "https://support.google.com/gemini/answer/13275745?hl=ja",
               },
+              { label: "Gemini", url: "https://gemini.google.com/" },
             ],
             summary:
               "Google の Gemini に、質問や文章の要約、コードの説明を頼んでみる。同じ頼みごとをほかのモデルにもして、答え方の違いを比べる。",
@@ -149,12 +149,12 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             id: "ai-open-weight",
             links: [
               {
-                label: "Hugging Face「Models」",
-                url: "https://huggingface.co/models",
+                label: "LLM-jp「日本語LLMまとめ」",
+                url: "https://llm-jp.github.io/awesome-japanese-llm/",
               },
               {
-                label: "Open LLM Leaderboard",
-                url: "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard",
+                label: "Hugging Face「Models」",
+                url: "https://huggingface.co/models",
               },
             ],
             summary:
@@ -166,10 +166,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             id: "ai-ollama",
             links: [
               {
+                label:
+                  "gihyo.jp「ローカルLLMの実行ツールであるOllamaをUbuntuで動かす」",
+                url: "https://gihyo.jp/admin/serial/01/ubuntu-recipe/0825",
+              },
+              {
                 label: "Ollama 公式ドキュメント「Quickstart」",
                 url: "https://docs.ollama.com/quickstart",
               },
-              { label: "Ollama「Models」", url: "https://ollama.com/search" },
             ],
             summary:
               "Ollama でモデルを手元のパソコンにダウンロードし、ターミナルから話しかけてみる。ネットワークにつながずに答えが返ることを確かめる。",
@@ -180,8 +184,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             id: "ai-lm-studio",
             links: [
               {
-                label: "LM Studio 公式ドキュメント",
-                url: "https://lmstudio.ai/docs/app",
+                label: "PC Watch「無料で使える「LM Studio」でローカルLLM入門」",
+                url: "https://pc.watch.impress.co.jp/docs/topic/feature/2090806.html",
               },
             ],
             summary:
@@ -193,12 +197,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             id: "ai-llama-cpp",
             links: [
               {
-                label: "llama.cpp（GitHub）",
-                url: "https://github.com/ggml-org/llama.cpp",
+                label:
+                  "PC Watch「あなたのPCスペックにドンピシャな「ローカルLLM」の選び方」",
+                url: "https://pc.watch.impress.co.jp/docs/topic/feature/2123979.html",
               },
               {
-                label: "llama.cpp「quantize」（GitHub）",
-                url: "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+                label: "llama.cpp（GitHub）",
+                url: "https://github.com/ggml-org/llama.cpp",
               },
             ],
             summary:
@@ -245,8 +250,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://openrouter.ai/docs/quickstart",
               },
               {
-                label: "OpenRouter「Models」",
-                url: "https://openrouter.ai/models",
+                label: "OpenRouter「AI モデルの比較」",
+                url: "https://openrouter.ai/ja/models",
               },
             ],
             summary:
@@ -258,8 +263,9 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             id: "ai-self-hosting",
             links: [
               {
-                label: "vLLM「Online Serving」",
-                url: "https://docs.vllm.ai/en/latest/serving/online_serving/#openai-compatible-server",
+                label:
+                  "Fusic 技術ブログ「Qwen3-30Bを動かし、社内LANにOpenAI互換APIとしてvLLMで公開してみた」",
+                url: "https://zenn.dev/fusic/articles/779af66b5810a9",
               },
               {
                 label: "llama.cpp「llama-server」",
@@ -301,8 +307,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://platform.claude.com/docs/ja/build-with-claude/extended-thinking",
               },
               {
-                label: "OpenAI「Reasoning models」",
-                url: "https://developers.openai.com/api/docs/guides/reasoning",
+                label: "OpenAI「リーズニングモデル」",
+                url: "https://developers.openai.com/ja-JP/api/docs/guides/reasoning",
               },
             ],
             summary:
@@ -318,8 +324,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://platform.claude.com/docs/ja/about-claude/pricing",
               },
               {
-                label: "Artificial Analysis",
-                url: "https://artificialanalysis.ai/",
+                label: "Artificial Analysis（日本語）",
+                url: "https://artificialanalysis.ai/ja",
               },
             ],
             summary:
@@ -377,7 +383,7 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             links: [
               {
                 label: "Codex のドキュメント「Codex CLI」",
-                url: "https://learn.chatgpt.com/docs/codex/cli",
+                url: "https://learn.chatgpt.com/ja-JP/docs/codex/cli",
               },
               {
                 label: "Codex CLI（GitHub）",
@@ -410,6 +416,10 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             id: "ai-opencode",
             links: [
               {
+                label: "OpenCode 公式ドキュメント（V1 日本語版）「はじめに」",
+                url: "https://opencode.ai/v1/docs/ja/",
+              },
+              {
                 label: "OpenCode 公式ドキュメント",
                 url: "https://opencode.ai/docs/",
               },
@@ -422,6 +432,10 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "ai-pi",
             links: [
+              {
+                label: "AI Heartland「pi coding agentとは」",
+                url: "https://ai-heartland.com/agent/pi-coding-agent/",
+              },
               {
                 label: "Pi（GitHub）",
                 url: "https://github.com/earendil-works/pi",
@@ -471,12 +485,12 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             id: "ai-antigravity",
             links: [
               {
-                label: "Google Antigravity",
-                url: "https://antigravity.google/",
+                label: "Google Codelabs「Google Antigravity のスタートガイド」",
+                url: "https://codelabs.developers.google.com/getting-started-google-antigravity?hl=ja",
               },
               {
-                label: "Google Antigravity ドキュメント「Get started」",
-                url: "https://antigravity.google/docs/getting-started/",
+                label: "Google Antigravity",
+                url: "https://antigravity.google/",
               },
             ],
             summary:
@@ -541,8 +555,9 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-context-engineering",
         links: [
           {
-            label: "Effective context engineering for AI agents（Anthropic）",
-            url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+            label:
+              "Zenn「コンテキストエンジニアリングとは？「思い通りに動くAI」を実現するコツ」",
+            url: "https://zenn.dev/tmasuyama1114/articles/context_engineering",
           },
         ],
         summary:
@@ -554,9 +569,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-progressive-disclosure",
         links: [
           {
-            label:
-              "Equipping agents for the real world with Agent Skills（Anthropic）",
-            url: "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+            label: "Claude のドキュメント「Agent Skills」",
+            url: "https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview",
           },
           {
             label: "Agent Skills「Specification」",
@@ -588,10 +602,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-agents-md",
         links: [
-          { label: "AGENTS.md", url: "https://agents.md/" },
           {
             label: "Claude Code「Claude があなたのプロジェクトを記憶する方法」",
             url: "https://code.claude.com/docs/ja/memory",
+          },
+          {
+            label: "Codex のドキュメント「AGENTS.md によるカスタム指示」",
+            url: "https://learn.chatgpt.com/ja-JP/docs/agent-configuration/agents-md",
           },
         ],
         summary:
@@ -602,10 +619,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-agent-skills",
         links: [
-          { label: "Agent Skills", url: "https://agentskills.io/home" },
           {
             label: "Claude Code「Claude をスキルで拡張する」",
             url: "https://code.claude.com/docs/ja/skills",
+          },
+          {
+            label: "Codex のドキュメント「スキルの作成」",
+            url: "https://learn.chatgpt.com/ja-JP/docs/build-skills",
           },
         ],
         summary:
@@ -621,8 +641,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             url: "https://code.claude.com/docs/ja/memory",
           },
           {
-            label: "Effective context engineering for AI agents（Anthropic）",
-            url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+            label: "Claude Code「コンテキストウィンドウを探索する」",
+            url: "https://code.claude.com/docs/ja/context-window",
           },
         ],
         summary:
@@ -684,13 +704,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-mcp",
         links: [
           {
-            label: "Model Context Protocol「Introduction」",
-            url: "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
-          },
-          {
             label:
               "Claude Code「MCP を使用して Claude Code をツールに接続する」",
             url: "https://code.claude.com/docs/ja/mcp",
+          },
+          {
+            label: "Zenn「ModelContextProtocol tools入門」",
+            url: "https://zenn.dev/jinjer_techblog/articles/64062a1adc2a5b",
           },
         ],
         summary:
@@ -706,8 +726,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             url: "https://platform.claude.com/docs/ja/agents-and-tools/tool-use/overview",
           },
           {
-            label: "OpenAI「Function calling」",
-            url: "https://developers.openai.com/api/docs/guides/function-calling",
+            label: "OpenAI「Function Calling」",
+            url: "https://developers.openai.com/ja-JP/api/docs/guides/function-calling",
           },
         ],
         summary:
@@ -732,8 +752,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-agent-cli",
         links: [
           {
-            label: "Writing effective tools for agents（Anthropic）",
-            url: "https://www.anthropic.com/research/writing-tools-for-agents",
+            label: "Zenn「AIエージェントに使わせるCLIの設計原則8選」",
+            url: "https://zenn.dev/assign/articles/b3d1d07d385b87",
           },
           {
             label: "Command Line Interface Guidelines",
@@ -749,10 +769,15 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-architecture-constraints",
         links: [
           {
-            label: "dependency-cruiser（GitHub）",
-            url: "https://github.com/sverweij/dependency-cruiser",
+            label:
+              "Zenn「「依存方向ゲート」でアーキテクチャの退行をCIで止める」",
+            url: "https://zenn.dev/tokium_dev/articles/ai-harness-dependency-gate",
           },
-          { label: "ArchUnit", url: "https://www.archunit.org/" },
+          {
+            label:
+              "AkiTechBlog「ArchUnit で Java のソースコードのアーキテクチャのテストをしよう」",
+            url: "https://ak-tech.hatenablog.com/entry/2025/04/20/235102",
+          },
         ],
         summary:
           "どのファイルがどのファイルを読んでよいかといった構造の決まりを、ツールで自動的に確かめられるようにする。エージェントが決まりを破ったときに、すぐ気づけることを確かめる。",
@@ -763,10 +788,10 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-lint",
         links: [
           {
-            label: "ESLint「Getting Started」",
-            url: "https://eslint.org/docs/latest/use/getting-started",
+            label:
+              "サバイバルTypeScript「ESLintでTypeScriptのコーディング規約チェックを自動化しよう」",
+            url: "https://typescriptbook.jp/tutorials/eslint",
           },
-          { label: "typescript-eslint", url: "https://typescript-eslint.io/" },
         ],
         summary:
           "Lint や型検査などの静的解析を設定し、エージェントが書いたコードにかけてみる。動かす前に見つかる誤りが、どれくらいあるのかを確かめる。",
@@ -858,12 +883,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-run-check",
         links: [
           {
-            label: "Playwright 公式ドキュメント",
-            url: "https://playwright.dev/docs/intro",
+            label:
+              "ICS MEDIA「AIがChromeを自分で見る時代へ。Chrome DevTools for agents入門」",
+            url: "https://ics.media/entry/260727/",
           },
           {
-            label: "Chrome DevTools MCP（GitHub）",
-            url: "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+            label:
+              "Zenn「QA・スクショ・デモ動画までブラウザ操作を丸投げする(Playwright MCP / CLI)」",
+            url: "https://zenn.dev/m16_llc/articles/claude-code-playwright-qa",
           },
         ],
         summary:
@@ -875,12 +902,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-debug-tools",
         links: [
           {
-            label: "Chrome DevTools MCP（GitHub）",
-            url: "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+            label:
+              "DevelopersIO「Chrome DevTools MCPサーバーでAIエージェントからブラウザの中身を確認できるようにする」",
+            url: "https://dev.classmethod.jp/articles/chrome-devtools-mcp-setup/",
           },
           {
-            label: "Playwright MCP（GitHub）",
-            url: "https://github.com/microsoft/playwright-mcp",
+            label:
+              "i-plug Tech Blog「Claude Code × Playwright MCPでローカルの動作確認からバグ発見まで任せてみた話」",
+            url: "https://iplug-tech.hatenablog.com/entry/2026/03/18/090000",
           },
         ],
         summary:
@@ -892,8 +921,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-e2e",
         links: [
           {
-            label: "Playwright 公式ドキュメント「Writing tests」",
-            url: "https://playwright.dev/docs/writing-tests",
+            label: "ICS MEDIA「PlaywrightではじめるE2Eテスト入門（前編）」",
+            url: "https://ics.media/entry/251226/",
           },
         ],
         summary:
@@ -905,12 +934,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-property-based",
         links: [
           {
-            label: "fast-check 公式ドキュメント",
-            url: "https://fast-check.dev/",
+            label:
+              "azukiazusa.dev「TypeScript 製プロパティベーステストフレームワーク fast-check 入門」",
+            url: "https://azukiazusa.dev/blog/fast-check-property-based-testing/",
           },
           {
-            label: "Hypothesis 公式ドキュメント",
-            url: "https://hypothesis.readthedocs.io/",
+            label:
+              "DevelopersIO「HypothesisでProperty-Based Testingを始めてみた」",
+            url: "https://dev.classmethod.jp/articles/pbt-hypothesis-python/",
           },
         ],
         summary:
@@ -922,8 +953,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-differential",
         links: [
           {
-            label: "Differential testing（Wikipedia）",
-            url: "https://en.wikipedia.org/wiki/Differential_testing",
+            label: "Oisix Creator’s Blog「転ばぬ先の杖としての差分テスト」",
+            url: "https://creators.oisix.co.jp/entry/2026/11/17/165651",
           },
         ],
         summary:
@@ -935,12 +966,12 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-performance",
         links: [
           {
-            label: "hyperfine（GitHub）",
-            url: "https://github.com/sharkdp/hyperfine",
+            label: "Chrome DevTools「ランタイム パフォーマンスを分析する」",
+            url: "https://developer.chrome.com/docs/devtools/performance?hl=ja",
           },
           {
-            label: "web.dev「Learn Performance」",
-            url: "https://web.dev/learn/performance",
+            label: "hyperfine（GitHub）",
+            url: "https://github.com/sharkdp/hyperfine",
           },
         ],
         summary:
@@ -991,8 +1022,9 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             url: "https://platform.claude.com/docs/ja/test-and-evaluate/develop-tests",
           },
           {
-            label: "Demystifying evals for AI agents（Anthropic）",
-            url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+            label:
+              "Zenn「AnthropicのAIエージェント評価「Demystifying evals for AI agents」を理解する」",
+            url: "https://zenn.dev/ttks/articles/0d2b16606b59f9",
           },
         ],
         summary:
@@ -1004,12 +1036,12 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-rubric",
         links: [
           {
-            label: "LLM Evaluation Guidebook（Hugging Face）",
-            url: "https://huggingface.co/spaces/OpenEvals/evaluation-guidebook",
-          },
-          {
             label: "Claude のドキュメント「成功基準を定義し、評価を構築する」",
             url: "https://platform.claude.com/docs/ja/test-and-evaluate/develop-tests",
+          },
+          {
+            label: "LLM Evaluation Guidebook（Hugging Face）",
+            url: "https://huggingface.co/spaces/OpenEvals/evaluation-guidebook",
           },
         ],
         summary:
@@ -1021,8 +1053,9 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-harness-comparison",
         links: [
           {
-            label: "Demystifying evals for AI agents（Anthropic）",
-            url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+            label:
+              "RevComm Tech Blog「コーディングベンチマークの高スコアは何を意味するのか？」",
+            url: "https://tech.revcomm.co.jp/understanding-coding-benchmarks",
           },
           { label: "SWE-bench", url: "https://www.swebench.com/" },
         ],
@@ -1048,12 +1081,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-regression-eval",
         links: [
           {
-            label: "Demystifying evals for AI agents（Anthropic）",
-            url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+            label:
+              "Zenn「AnthropicのAIエージェント評価「Demystifying evals for AI agents」を理解する」",
+            url: "https://zenn.dev/ttks/articles/0d2b16606b59f9",
           },
           {
-            label: "promptfoo 公式ドキュメント",
-            url: "https://www.promptfoo.dev/docs/intro/",
+            label: "OpenAI「Promptfoo での評価の実行と比較」",
+            url: "https://developers.openai.com/ja-JP/api/docs/guides/promptfoo-evals",
           },
         ],
         summary:
@@ -1065,12 +1099,12 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-eval-overfitting",
         links: [
           {
-            label: "LLM Evaluation Guidebook（Hugging Face）",
-            url: "https://huggingface.co/spaces/OpenEvals/evaluation-guidebook",
+            label: "グッドハートの法則（Wikipedia）",
+            url: "https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%83%E3%83%89%E3%83%8F%E3%83%BC%E3%83%88%E3%81%AE%E6%B3%95%E5%89%87",
           },
           {
-            label: "Goodhart's law（Wikipedia）",
-            url: "https://en.wikipedia.org/wiki/Goodhart%27s_law",
+            label: "LLM Evaluation Guidebook（Hugging Face）",
+            url: "https://huggingface.co/spaces/OpenEvals/evaluation-guidebook",
           },
         ],
         summary:
@@ -1134,12 +1168,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-multi-agent",
         links: [
           {
-            label: "How we built our multi-agent research system（Anthropic）",
-            url: "https://www.anthropic.com/research/multi-agent-research-system",
+            label: "Claude Code「カスタムサブエージェントの作成」",
+            url: "https://code.claude.com/docs/ja/sub-agents",
           },
           {
-            label: "Building effective agents（Anthropic）",
-            url: "https://www.anthropic.com/research/building-effective-agents",
+            label:
+              "Microsoft Learn「AI エージェント オーケストレーション パターン」",
+            url: "https://learn.microsoft.com/ja-jp/azure/architecture/ai-ml/guide/ai-agent-design-patterns",
           },
         ],
         summary:
@@ -1151,12 +1186,12 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-task-split",
         links: [
           {
-            label: "How we built our multi-agent research system（Anthropic）",
-            url: "https://www.anthropic.com/research/multi-agent-research-system",
-          },
-          {
             label: "Claude Code「一般的なワークフロー」",
             url: "https://code.claude.com/docs/ja/common-workflows",
+          },
+          {
+            label: "Claude Code「Claude Code セッションのチームを調整する」",
+            url: "https://code.claude.com/docs/ja/agent-teams",
           },
         ],
         summary:
@@ -1168,8 +1203,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-git-worktree",
         links: [
           {
-            label: "Git ドキュメント「git-worktree」",
-            url: "https://git-scm.com/docs/git-worktree",
+            label: "Claude Code「worktree を使用して並列セッションを実行する」",
+            url: "https://code.claude.com/docs/ja/worktrees",
           },
           {
             label: "Claude Code「一般的なワークフロー」",
@@ -1183,7 +1218,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "ai-orca",
-        links: [{ label: "Orca", url: "https://orca.dev/" }],
+        links: [
+          {
+            label: "Kiva Tech Blog「Orca のススメ。実務での活用事例を公開」",
+            url: "https://zenn.dev/kiva/articles/7b3bd2887ad228",
+          },
+          { label: "Orca", url: "https://orca.dev/" },
+        ],
         summary:
           "Orca で、いくつものエージェントを作業ごとのフォルダで同時に動かしてみる。それぞれの進み具合を一つの画面で追い、終わったものから確かめる。",
         timing: "Git Worktree を使ったら",
@@ -1192,6 +1233,11 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-t3-code",
         links: [
+          {
+            label:
+              "Qiita「Claude CodeとCodexを併用したくて、OrcaとT3 Codeを比べてみた」",
+            url: "https://qiita.com/hibiki_987kk/items/22239cd57eea6100dbdf",
+          },
           {
             label: "T3 Code（GitHub）",
             url: "https://github.com/pingdotgg/t3code",
@@ -1223,6 +1269,11 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-long-running",
         links: [
           {
+            label:
+              "Zenn「Claude Codeで理解する「ハーネス」入門から設計・実践まで」",
+            url: "https://zenn.dev/shirochan/articles/7b6f7bb878fe68",
+          },
+          {
             label: "Effective harnesses for long-running agents（Anthropic）",
             url: "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
           },
@@ -1246,10 +1297,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-spec-driven",
         links: [
           {
-            label: "Spec Kit（GitHub）",
-            url: "https://github.com/github/spec-kit",
+            label: "Zenn「Spec Kitで仕様駆動開発を始めよう」",
+            url: "https://zenn.dev/haru_iida/articles/github-spec-kit-guide",
           },
-          { label: "Kiro「Specs」", url: "https://kiro.dev/docs/specs/" },
+          {
+            label: "AWS ブログ「Kiro のご紹介」",
+            url: "https://aws.amazon.com/jp/blogs/news/introducing-kiro/",
+          },
         ],
         summary:
           "コードを書く前に仕様を文章で決め、その仕様からエージェントに実装とテストを作らせてみる。仕様を直すと、実装もそれに合わせて直せることを確かめる。",
@@ -1314,8 +1368,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             url: "https://code.claude.com/docs/ja/permissions",
           },
           {
-            label: "Codex「Sandbox」（GitHub）",
-            url: "https://github.com/openai/codex/blob/main/docs/sandbox.md",
+            label: "Codex のドキュメント「エージェントの承認とセキュリティ」",
+            url: "https://learn.chatgpt.com/ja-JP/docs/agent-approvals-security",
           },
         ],
         summary:
@@ -1327,12 +1381,12 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-canary",
         links: [
           {
-            label: "CanaryRelease（Martin Fowler）",
-            url: "https://martinfowler.com/bliki/CanaryRelease.html",
+            label: "AWS「カナリアデプロイ」",
+            url: "https://docs.aws.amazon.com/ja_jp/whitepapers/latest/overview-deployment-options/canary-deployments.html",
           },
           {
-            label: "Google SRE Workbook「Canarying Releases」",
-            url: "https://sre.google/workbook/canarying-releases/",
+            label: "Google Cloud「カナリア デプロイ戦略を使用する」",
+            url: "https://docs.cloud.google.com/deploy/docs/deployment-strategies/canary?hl=ja",
           },
         ],
         summary:
@@ -1363,10 +1417,15 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-workflow",
         links: [
           {
-            label: "Building effective agents（Anthropic）",
-            url: "https://www.anthropic.com/research/building-effective-agents",
+            label:
+              "フューチャー「セルフホストしたn8nで簡単なチャットボットを作ってみる」",
+            url: "https://blog.future.ad.jp/n8n-hands-on-02",
           },
-          { label: "n8n 公式ドキュメント", url: "https://docs.n8n.io/" },
+          {
+            label:
+              "Singularity Society「Building Effective Agents を実務に落とす」",
+            url: "https://singularitysociety.org/articles/tech-blog/2026-10-01-building-effective-agents-practical/",
+          },
         ],
         summary:
           "手作業で繰り返している作業を一つ選び、AI を組み込んだ手順として自動で動くようにする。どこまで任せられ、どこで人の判断が要るのかを確かめる。",
@@ -1381,8 +1440,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             url: "https://docs.github.com/ja/actions/reference/workflows-and-actions/events-that-trigger-workflows",
           },
           {
-            label: "Cloudflare Workers「Cron Triggers」",
-            url: "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+            label: "ChatGPT のドキュメント「スケジュール済みタスク」",
+            url: "https://learn.chatgpt.com/ja-JP/docs/automations",
           },
         ],
         summary:
@@ -1394,10 +1453,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-external-services",
         links: [
           {
-            label: "Model Context Protocol「Introduction」",
-            url: "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+            label:
+              "Claude Code「MCP を使用して Claude Code をツールに接続する」",
+            url: "https://code.claude.com/docs/ja/mcp",
           },
-          { label: "Slack API ドキュメント", url: "https://docs.slack.dev/" },
+          {
+            label: "Slack「日本語のドキュメント」",
+            url: "https://docs.slack.dev/ja-jp/",
+          },
         ],
         summary:
           "チャットやカレンダーなど、普段使っているサービスと AI の処理をつないでみる。サービスの API から読める情報と書き込める操作を調べる。",
@@ -1412,8 +1475,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             url: "https://platform.claude.com/docs/ja/build-with-claude/structured-outputs",
           },
           {
-            label: "OpenAI「Structured Outputs」",
-            url: "https://developers.openai.com/api/docs/guides/structured-outputs",
+            label: "OpenAI「モデルの構造化出力」",
+            url: "https://developers.openai.com/ja-JP/api/docs/guides/structured-outputs",
           },
         ],
         summary:
@@ -1425,12 +1488,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-run-history",
         links: [
           {
-            label: "OpenTelemetry GenAI semantic conventions（GitHub）",
-            url: "https://github.com/open-telemetry/semantic-conventions-genai",
+            label: "Zenn「Langfuse v4 で LLM アプリを計測・改善する」",
+            url: "https://zenn.dev/takish/articles/ebb7cb6a230e2a",
           },
           {
-            label: "Langfuse 公式ドキュメント",
-            url: "https://langfuse.com/docs",
+            label:
+              "Legalscapeテックブログ「OpenTelemetryによるAI Agentの監視」",
+            url: "https://tech.legalscape.co.jp/entry/otel-genai-semconv",
           },
         ],
         summary:
@@ -1442,12 +1506,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-failure-recovery",
         links: [
           {
-            label: "Temporal 公式ドキュメント",
-            url: "https://docs.temporal.io/",
+            label:
+              "DMM Developers Blog「失敗しても、続きから。TemporalでつくるDMMオンラインサロンの新基盤」",
+            url: "https://developersblog.dmm.com/entry/2026/12/10/110000",
           },
           {
-            label: "Stripe「Idempotent requests」",
-            url: "https://docs.stripe.com/api/idempotent_requests",
+            label: "Qiita「AI自動化における冪等性設計」",
+            url: "https://qiita.com/blinkgroup_jp/items/ee107a1fe5e3bb16cf0e",
           },
         ],
         summary:
@@ -1473,8 +1538,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             url: "https://code.claude.com/docs/ja/sandboxing",
           },
           {
-            label: "Codex「Sandbox」（GitHub）",
-            url: "https://github.com/openai/codex/blob/main/docs/sandbox.md",
+            label: "Codex のドキュメント「サンドボックス」",
+            url: "https://learn.chatgpt.com/ja-JP/docs/sandboxing",
           },
         ],
         summary:
@@ -1491,8 +1556,9 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             url: "https://code.claude.com/docs/ja/permissions",
           },
           {
-            label: "OWASP Top 10 for LLM Applications「Excessive Agency」",
-            url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+            label:
+              "Zenn「LLM06：過剰なエージェンシーとは？AIに任せすぎると危険な理由」",
+            url: "https://zenn.dev/monkey_gineer/articles/security-llm-06-excessive-agency",
           },
         ],
         summary:
@@ -1504,12 +1570,13 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-prompt-injection",
         links: [
           {
-            label: "OWASP Top 10 for LLM Applications「Prompt Injection」",
-            url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+            label:
+              "Qiita「2025版 OWASP LLMアプリケーションのトップ10 全文翻訳」",
+            url: "https://qiita.com/akiraokusawa/items/dcadb724e067233db569",
           },
           {
-            label: "Simon Willison「Prompt injection」の記事一覧",
-            url: "https://simonwillison.net/tags/prompt-injection/",
+            label: "Zenn「AIエージェントを狙う間接プロンプトインジェクション」",
+            url: "https://zenn.dev/76hata/articles/indirect-prompt-injection-data-boundary-design",
           },
         ],
         summary:
@@ -1556,8 +1623,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             url: "https://code.claude.com/docs/ja/monitoring-usage",
           },
           {
-            label: "OpenTelemetry GenAI semantic conventions（GitHub）",
-            url: "https://github.com/open-telemetry/semantic-conventions-genai",
+            label: "Zenn「AIエージェントの行動を可視化する」",
+            url: "https://zenn.dev/76hata/articles/agentic-observability-tracing-activity-stream",
           },
         ],
         summary:
@@ -1619,7 +1686,10 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "ai-sparring",
         links: [
-          { label: "Claude Academy", url: "https://academy.claude.com/" },
+          {
+            label: "Study Valley「探究学習で生成AIを壁打ち相手にする方法」",
+            url: "https://blog.studyvalley.jp/2025/11/07/inquiry-learning-ai-support-method/",
+          },
         ],
         summary:
           "自分の考えを AI に話し、反論や見落としを挙げてもらう。答えを出してもらうのではなく、自分の考えを確かめる相手として使ってみる。",
@@ -1630,8 +1700,8 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-understanding-check",
         links: [
           {
-            label: "ChatGPT「Study mode」の紹介（OpenAI）",
-            url: "https://openai.com/index/chatgpt-study-mode/",
+            label: "「ChatGPT に学習モードが登場」（OpenAI）",
+            url: "https://openai.com/ja-JP/index/chatgpt-study-mode/",
           },
         ],
         summary:
@@ -1643,12 +1713,12 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
         id: "ai-research",
         links: [
           {
-            label: "Claude takes research to new places（Anthropic）",
-            url: "https://claude.com/resources/articles/research",
+            label: "京都産業大学「生成AI利用ガイドライン」",
+            url: "https://www.kyoto-su.ac.jp/torikumi/ai-basic-stance/ai-guideline/",
           },
           {
-            label: "How we built our multi-agent research system（Anthropic）",
-            url: "https://www.anthropic.com/research/multi-agent-research-system",
+            label: "Claude takes research to new places（Anthropic）",
+            url: "https://claude.com/resources/articles/research",
           },
         ],
         summary:

@@ -61,10 +61,6 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
             id: "tc-git-history",
             links: [
               {
-                label: "GitHub Skills「Introduction to Git」（英語）",
-                url: "https://github.com/skills/introduction-to-git",
-              },
-              {
                 label: "Pro Git「コミット履歴の閲覧」",
                 url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E3%82%B3%E3%83%9F%E3%83%83%E3%83%88%E5%B1%A5%E6%AD%B4%E3%81%AE%E9%96%B2%E8%A6%A7",
               },
@@ -86,8 +82,8 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E5%A4%89%E6%9B%B4%E5%86%85%E5%AE%B9%E3%81%AE%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%B8%E3%81%AE%E8%A8%98%E9%8C%B2",
               },
               {
-                label: "Git 公式「gitignore」（英語）",
-                url: "https://git-scm.com/docs/gitignore",
+                label: "Git 公式「gitignore」",
+                url: "https://git-scm.com/docs/gitignore/ja",
               },
             ],
             summary:
@@ -107,8 +103,9 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://learngitbranching.js.org/?locale=ja",
               },
               {
-                label: "Git 公式「git-switch」（英語）",
-                url: "https://git-scm.com/docs/git-switch",
+                label:
+                  "Qiita「git checkout はもう迷わない。git switch / git restore を実例で理解する」",
+                url: "https://qiita.com/softbase/items/da6e96699f64243765d9",
               },
             ],
             summary:
@@ -134,8 +131,8 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E3%81%A7%E3%81%AE%E4%BD%9C%E6%A5%AD",
               },
               {
-                label: "Git 公式「git-remote」（英語）",
-                url: "https://git-scm.com/docs/git-remote",
+                label: "GitHub Docs「リモートリポジトリを管理する」",
+                url: "https://docs.github.com/ja/get-started/git-basics/managing-remote-repositories",
               },
             ],
             summary:
@@ -163,10 +160,6 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tc-git-pull-request",
             links: [
-              {
-                label: "GitHub Skills「Introduction to GitHub」（英語）",
-                url: "https://github.com/skills/introduction-to-github",
-              },
               {
                 label: "GitHub Docs「Hello World」",
                 url: "https://docs.github.com/ja/get-started/using-github/hello-world",
@@ -220,8 +213,9 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://backlog.com/ja/git-tutorial/stepup/12/",
               },
               {
-                label: "GitHub Skills「Resolve merge conflicts」（英語）",
-                url: "https://github.com/skills/resolve-merge-conflicts",
+                label:
+                  "GitHub Docs「コマンド ラインを使用してマージ コンフリクトを解決する」",
+                url: "https://docs.github.com/ja/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line",
               },
               {
                 label: "Pro Git「ブランチとマージの基本」",
@@ -265,10 +259,6 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
                 label: "Learn Git Branching（日本語）",
                 url: "https://learngitbranching.js.org/?locale=ja",
               },
-              {
-                label: "Git 公式「git-cherry-pick」（英語）",
-                url: "https://git-scm.com/docs/git-cherry-pick",
-              },
             ],
             summary:
               "練習用リポジトリの一方のブランチに複数の独立した変更を記録し、そのうち一つのコミットの変更を別のブランチにcherry-pickで取り込んでみる。ブランチ全体を統合せずに、目的の変更を新しいコミットとして取り込めることが分かる。",
@@ -289,8 +279,9 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
             id: "tc-git-restore",
             links: [
               {
-                label: "Git 公式「git-restore」（英語）",
-                url: "https://git-scm.com/docs/git-restore/",
+                label:
+                  "Qiita「git checkout はもう迷わない。git switch / git restore を実例で理解する」",
+                url: "https://qiita.com/softbase/items/da6e96699f64243765d9",
               },
               {
                 label: "Pro Git「作業のやり直し」",
@@ -330,10 +321,6 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
                 label: "Pro Git「作業の隠しかたと消しかた」",
                 url: "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%81%95%E3%81%BE%E3%81%96%E3%81%BE%E3%81%AA%E3%83%84%E3%83%BC%E3%83%AB-%E4%BD%9C%E6%A5%AD%E3%81%AE%E9%9A%A0%E3%81%97%E3%81%8B%E3%81%9F%E3%81%A8%E6%B6%88%E3%81%97%E3%81%8B%E3%81%9F",
               },
-              {
-                label: "Git 公式「git-stash」（英語）",
-                url: "https://git-scm.com/docs/git-stash.html",
-              },
             ],
             summary:
               "練習用リポジトリの追跡済みファイルを変更し、git stashで変更を退避した後、別のブランチで作業してから元のブランチに戻り、git stash applyで取り出してみる。作業途中の変更をコミットせずに一時保存できることが分かる。",
@@ -344,8 +331,8 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
             id: "tc-git-reflog",
             links: [
               {
-                label: "Git 公式「git-reflog」（英語）",
-                url: "https://git-scm.com/docs/git-reflog",
+                label: "Pro Git「メンテナンスとデータリカバリ」",
+                url: "https://git-scm.com/book/ja/v2/Git%E3%81%AE%E5%86%85%E5%81%B4-%E3%83%A1%E3%83%B3%E3%83%86%E3%83%8A%E3%83%B3%E3%82%B9%E3%81%A8%E3%83%87%E3%83%BC%E3%82%BF%E3%83%AA%E3%82%AB%E3%83%90%E3%83%AA",
               },
             ],
             summary:
@@ -366,11 +353,6 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tc-git-revoke",
             links: [
-              {
-                label:
-                  "GitHub Skills「Introduction to secret scanning」（英語）",
-                url: "https://github.com/skills/introduction-to-secret-scanning",
-              },
               {
                 label:
                   "GitHub Docs「シークレット スキャンからのアラートの解決」",
@@ -428,8 +410,8 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         url: "https://missing-semester-jp.github.io/",
       },
       {
-        label: "The Linux Command Line（William Shotts）",
-        url: "https://linuxcommand.org/tlcl.php",
+        label: "MDN「コマンドライン短期集中講座」",
+        url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Environment_setup/Command_line",
       },
     ],
     summary:
@@ -440,6 +422,10 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tc-editor",
     links: [
+      {
+        label: "ファブラボ西播磨「VSCode 基本操作マニュアル」",
+        url: "https://fablab-westharima.jp/manual/vscode",
+      },
       {
         label: "Visual Studio Code のドキュメント",
         url: "https://code.visualstudio.com/docs",
@@ -458,8 +444,8 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         url: "https://missing-semester-jp.github.io/2020/debugging-profiling/",
       },
       {
-        label: "Visual Studio Code「Debugging」",
-        url: "https://code.visualstudio.com/docs/debugtest/debugging",
+        label: "エンベーダー「初心者にもわかる「VSCode」デバッグの使い方」",
+        url: "https://envader.plus/article/547",
       },
     ],
     summary:
@@ -471,10 +457,14 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
     id: "tc-test",
     links: [
       {
-        label: "The Practical Test Pyramid（Martin Fowler）",
-        url: "https://martinfowler.com/articles/practical-test-pyramid.html",
+        label: "サバイバルTypeScript「Vitestでテストを書こう」",
+        url: "https://typescriptbook.jp/tutorials/vitest",
       },
-      { label: "Vitest 公式ドキュメント", url: "https://vitest.dev/guide/" },
+      {
+        label:
+          "gihyo.jp「テストピラミッド ～自動テストの信頼性を中長期的に保つ最適なバランス～」",
+        url: "https://gihyo.jp/dev/serial/01/savanna-letter/0005",
+      },
     ],
     summary:
       "書いたプログラムが期待どおりに動くことを、自動で確かめるテストを書いてみる。変更したあとも壊れていないことを、すぐに確かめられるようになる。",
@@ -562,12 +552,13 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         id: "tc-fcis",
         links: [
           {
-            label: "Boundaries（Gary Bernhardt）",
-            url: "https://www.destroyallsoftware.com/talks/boundaries",
+            label:
+              "モチヤ「ロジックは内、副作用は外 Functional Core / Imperative Shell入門」",
+            url: "https://www.mochiya.ad.jp/blog/system-dev/detail/283",
           },
           {
-            label: "Functional Core, Imperative Shell（Gary Bernhardt）",
-            url: "https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell",
+            label: "Boundaries（Gary Bernhardt）",
+            url: "https://www.destroyallsoftware.com/talks/boundaries",
           },
         ],
         summary:
@@ -587,12 +578,12 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         id: "tc-bdd",
         links: [
           {
-            label: "Introducing BDD（Dan North）",
-            url: "https://dannorth.net/introducing-bdd/",
+            label: "BDDの導入（Dan North、日本語訳）",
+            url: "https://digitalsoul.hatenadiary.org/entry/20090819/1250686015",
           },
           {
-            label: "Cucumber「Gherkin Reference」",
-            url: "https://cucumber.io/docs/gherkin/reference/",
+            label: "Beekle「Gherkin（ガーキン）入門」",
+            url: "https://beekle.jp/knowledge/gherkin-bdd-introduction",
           },
         ],
         summary:
@@ -621,7 +612,10 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tc-formal-spec-verification",
         links: [
-          { label: "Learn TLA+", url: "https://learntla.com/" },
+          {
+            label: "IPA「厳密な仕様記述入門」（PDF）",
+            url: "https://www.ipa.go.jp/archive/digital/iot-en-ci/keishikisyuho/hjuojm000000m6wx-att/000026829.pdf",
+          },
           {
             label: "Practical Alloy",
             url: "https://practicalalloy.github.io/",
@@ -636,12 +630,12 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         id: "tc-formal-properties",
         links: [
           {
-            label: "Learn TLA+「Invariants」",
-            url: "https://learntla.com/core/invariants.html",
+            label: "MOXBOX「PlusCal: 証明アプローチ」",
+            url: "https://mu2197.tokyo/mox/lang/tla+/pluscal/proof/index.html",
           },
           {
-            label: "Learn TLA+「Temporal Properties」",
-            url: "https://learntla.com/core/temporal-logic.html",
+            label: "形式的手法の基礎と応用「模型検査入門」",
+            url: "https://itdojp.github.io/formal-methods-book/chapters/chapter08/",
           },
         ],
         summary:
@@ -653,8 +647,8 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         id: "tc-formal-pre-post",
         links: [
           {
-            label: "Dafny 公式チュートリアル「Getting Started with Dafny」",
-            url: "https://dafny.org/latest/OnlineTutorial/guide",
+            label: "Zenn「Getting Started with Dafny: A Guide」（日本語訳）",
+            url: "https://zenn.dev/tmiya/articles/a88728b9f1c703",
           },
           {
             label: "契約プログラミング（Wikipedia）",
@@ -669,10 +663,13 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tc-formal-model-checking",
         links: [
-          { label: "Learn TLA+", url: "https://learntla.com/" },
           {
-            label: "Specifying Systems（Leslie Lamport）",
-            url: "https://lamport.azurewebsites.net/tla/book.html",
+            label: "形式的手法の基礎と応用「模型検査入門」",
+            url: "https://itdojp.github.io/formal-methods-book/chapters/chapter08/",
+          },
+          {
+            label: "計測と制御「モデル検査入門」（PDF）",
+            url: "https://www.jstage.jst.go.jp/article/sicejl/48/11/48_797/_pdf",
           },
         ],
         summary:
@@ -684,8 +681,8 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         id: "tc-formal-theorem-proving",
         links: [
           {
-            label: "Theorem Proving in Lean 4",
-            url: "https://lean-lang.org/theorem_proving_in_lean4/",
+            label: "Theorem Proving in Lean 4 日本語訳",
+            url: "https://aconite-ac.github.io/theorem_proving_in_lean4_ja/",
           },
           {
             label: "Natural Number Game",
@@ -701,10 +698,13 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         id: "tc-formal-tla",
         links: [
           {
+            label: "MOXBOX「TLA+ と PlusCal」",
+            url: "https://mu2197.tokyo/mox/lang/tla+/index.html",
+          },
+          {
             label: "TLA+ 公式サイト",
             url: "https://lamport.azurewebsites.net/tla/tla.html",
           },
-          { label: "Learn TLA+", url: "https://learntla.com/" },
         ],
         summary:
           "並行処理や分散システムなどの仕様を記述し、モデル検査で確かめるための言語 TLA+ を学ぶ。公式サイトの例を動かし、複数の処理が同時に動くときの振る舞いを確かめる。",
@@ -715,12 +715,13 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         id: "tc-formal-alloy",
         links: [
           {
-            label: "Practical Alloy",
-            url: "https://practicalalloy.github.io/",
+            label:
+              "形式的手法の基礎と応用「軽量形式的手法入門 - Alloy で始める仕様記述」",
+            url: "https://itdojp.github.io/formal-methods-book/chapters/chapter04/",
           },
           {
-            label: "Alloy 公式ドキュメント",
-            url: "https://alloy.readthedocs.io/",
+            label: "KAYAC Engineers’ Blog「Alloy 6 による仕様検証」",
+            url: "https://techblog.kayac.com/spec-verification-for-social-game-with-alloy6",
           },
         ],
         summary:
@@ -732,10 +733,13 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
         id: "tc-formal-lean",
         links: [
           {
-            label: "Theorem Proving in Lean 4",
-            url: "https://lean-lang.org/theorem_proving_in_lean4/",
+            label: "Theorem Proving in Lean 4 日本語訳",
+            url: "https://aconite-ac.github.io/theorem_proving_in_lean4_ja/",
           },
-          { label: "Lean 公式「Learn」", url: "https://lean-lang.org/learn/" },
+          {
+            label: "Lean by Example",
+            url: "https://lean-ja.github.io/lean-by-example/",
+          },
         ],
         summary:
           "定理証明や数学的な形式化に使われる言語 Lean を学ぶ。『Theorem Proving in Lean 4』を読み進め、簡単な証明を書いてみる。",
@@ -745,6 +749,10 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tc-formal-dafny",
         links: [
+          {
+            label: "Zenn「Getting Started with Dafny: A Guide」（日本語訳）",
+            url: "https://zenn.dev/tmiya/articles/a88728b9f1c703",
+          },
           {
             label: "Dafny 公式チュートリアル「Getting Started with Dafny」",
             url: "https://dafny.org/latest/OnlineTutorial/guide",
@@ -761,12 +769,12 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
     id: "tc-review",
     links: [
       {
-        label: "Google「Engineering Practices: Code Review」",
-        url: "https://google.github.io/eng-practices/review/",
+        label: "Google「コードレビュー開発者ガイド」（日本語訳）",
+        url: "https://fujiharuka.github.io/google-eng-practices-ja/ja/review/",
       },
       {
-        label: "Conventional Comments",
-        url: "https://conventionalcomments.org/",
+        label: "lacolaco’s marginalia「Conventional Comments」",
+        url: "https://blog.lacolaco.net/posts/conventional-comments",
       },
     ],
     summary:
@@ -777,10 +785,13 @@ export const TECH_COMMON_OUTLINE: readonly OutlineEntry[] = [
   {
     id: "tc-docs",
     links: [
-      { label: "Diátaxis", url: "https://diataxis.fr/" },
       {
-        label: "Google Technical Writing コース",
-        url: "https://developers.google.com/tech-writing?hl=ja",
+        label: "MyEnigma「Diátaxis(ダイアタクシス)によるドキュメント分類入門」",
+        url: "https://myenigma.hatenablog.com/entry/2024/09/16/183209",
+      },
+      {
+        label: "サイボウズ「テクニカルライティングの基本 2023年版」",
+        url: "https://speakerdeck.com/naohiro_nakata/technicalwriting2023",
       },
     ],
     summary:

@@ -113,7 +113,10 @@ export const TECH_HACKATHON_OUTLINE: readonly OutlineEntry[] = [
         id: "tp-hackathon-find",
         links: [
           { label: "connpass", url: "https://connpass.com/" },
-          { label: "Devpost", url: "https://devpost.com/hackathons" },
+          {
+            label: "HackCommons「学生向けのハッカソン・コンテスト」",
+            url: "https://hackcommons.com/hackathons/students",
+          },
         ],
         summary:
           "開催目的や参加条件、審査がある場合はその基準を確かめながら、自分が経験したいことに合うハッカソンを探す。",
@@ -122,7 +125,12 @@ export const TECH_HACKATHON_OUTLINE: readonly OutlineEntry[] = [
       },
       {
         id: "tp-hackathon-join",
-        links: [{ label: "Devpost", url: "https://devpost.com/hackathons" }],
+        links: [
+          {
+            label: "JPHACKS「参加に不安がある方へ」",
+            url: "https://jphacks.com/for-beginner/",
+          },
+        ],
         summary:
           "申し込んで参加し、作るものを決める。普段は選ばない技術に挑戦する機会にもできる。",
         timing: "開催を見つけたら",
@@ -140,8 +148,8 @@ export const TECH_HACKATHON_OUTLINE: readonly OutlineEntry[] = [
             id: "tp-hackathon-host",
             links: [
               {
-                label: "Hackathon Planning Kit（英語）",
-                url: "https://hackathon-planning-kit.org/",
+                label: "Doorkeeper「ハッカソンとは？」（7STEP のやり方）",
+                url: "https://www.doorkeeper.jp/blog/hackathon",
               },
             ],
             summary:
@@ -170,8 +178,8 @@ export const TECH_HACKATHON_OUTLINE: readonly OutlineEntry[] = [
             id: "tp-hackathon-mock-judge",
             links: [
               {
-                label: "MLHの標準ルール（英語）",
-                url: "https://github.com/MLH/mlh-policies/blob/main/standard-hackathon-rules.md",
+                label: "技育展2024（審査基準）",
+                url: "https://talent.supporterz.jp/geekten/2024/",
               },
             ],
             summary:
@@ -200,7 +208,10 @@ export const TECH_HACKATHON_OUTLINE: readonly OutlineEntry[] = [
             id: "tp-hackathon-read-code",
             links: [
               { label: "ProtoPedia", url: "https://protopedia.net/" },
-              { label: "Devpost", url: "https://devpost.com/software" },
+              {
+                label: "Topa'z「プロジェクト」",
+                url: "https://topaz.dev/projects",
+              },
             ],
             summary:
               "過去のハッカソンで気になった作品の発表を見て、公開されているコードも開いてみる。紹介された機能がどこで実装されているか、一つたどってみる。",

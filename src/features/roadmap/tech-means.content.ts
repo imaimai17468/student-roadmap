@@ -127,8 +127,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-svelte",
             links: [
               {
-                label: "Svelte 公式チュートリアル",
-                url: "https://svelte.dev/tutorial",
+                label: "Svelte 公式チュートリアル（日本語）",
+                url: "https://svelte.jp/tutorial/svelte/welcome-to-svelte",
               },
             ],
             summary:
@@ -157,12 +157,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-solid",
             links: [
               {
-                label: "Solid 公式チュートリアル",
-                url: "https://docs.solidjs.com/tutorial/",
+                label:
+                  "モナカプレス「SolidJS入門：リアクティブで高速なUIフレームワークを学ぼう」",
+                url: "https://press.monaca.io/atsushi/34012",
               },
               {
-                label: "Solid 公式ドキュメント",
-                url: "https://docs.solidjs.com/",
+                label: "Solid 公式チュートリアル",
+                url: "https://docs.solidjs.com/tutorial/",
               },
             ],
             summary:
@@ -191,6 +192,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-qwik",
             links: [
               {
+                label: "Zenn「Qwikの基本概念である Resumable を理解する」",
+                url: "https://zenn.dev/aiji42/articles/fafa354f79660d",
+              },
+              {
                 label: "Qwik 公式チュートリアル",
                 url: "https://qwik.dev/tutorial/welcome/overview/",
               },
@@ -207,7 +212,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-fe-lit",
             links: [
-              { label: "Lit 公式の学習ページ", url: "https://lit.dev/learn/" },
+              {
+                label:
+                  "ICS MEDIA「Web Components × Litが便利! ReactでもVueでも、どこでも使えるコンポーネントを作ろう」",
+                url: "https://ics.media/entry/260303/",
+              },
             ],
             summary:
               "Lit の公式チュートリアルで、Web Components として動く部品を作ってみる。作った部品を、ほかのフレームワークの画面の中でも使えるかを確かめる。",
@@ -218,8 +227,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-alpine",
             links: [
               {
-                label: "Alpine.js 公式ドキュメント「Start Here」",
-                url: "https://alpinejs.dev/start-here",
+                label: "とほほのWWW入門「とほほのAlpine.js入門」",
+                url: "https://www.tohoho-web.com/ex/alpine.html",
               },
             ],
             summary:
@@ -240,11 +249,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-fe-nextjs",
             links: [
-              { label: "Next.js Learn", url: "https://nextjs.org/learn" },
               {
-                label: "Next.js 公式ドキュメント",
-                url: "https://nextjs.org/docs",
+                label:
+                  "Next.jsの考え方「クライアントとサーバーのバンドル境界」（Zenn）",
+                url: "https://zenn.dev/akfm/books/nextjs-basic-principle/viewer/part_2_bundle_boundary",
               },
+              { label: "Next.js Learn", url: "https://nextjs.org/learn" },
             ],
             summary:
               "Next.js の公式チュートリアルでアプリケーションを作ってみる。React Server Components で、どのコードがサーバーで動き、どのコードがブラウザで動くのかという境界を確かめる。",
@@ -255,8 +265,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-nuxt",
             links: [
               {
-                label: "Nuxt 公式ドキュメント",
-                url: "https://nuxt.com/docs/getting-started/introduction",
+                label: "Nuxt 公式チュートリアル（日本語）",
+                url: "https://learn.nuxt.com/ja",
               },
             ],
             summary:
@@ -268,12 +278,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-sveltekit",
             links: [
               {
-                label: "SvelteKit 公式チュートリアル",
-                url: "https://svelte.dev/tutorial/kit",
+                label: "SvelteKit 公式チュートリアル（日本語）",
+                url: "https://svelte.jp/tutorial/kit/introducing-sveltekit",
               },
               {
-                label: "SvelteKit 公式ドキュメント",
-                url: "https://svelte.dev/docs/kit",
+                label: "SvelteKit 公式ドキュメント（日本語）",
+                url: "https://svelte.jp/docs/kit/introduction",
               },
             ],
             summary:
@@ -285,12 +295,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-react-router",
             links: [
               {
-                label: "React Router 公式チュートリアル「Address Book」",
-                url: "https://reactrouter.com/tutorials/address-book",
+                label: "React Router v7 日本語版「アドレス帳」",
+                url: "https://react-router-docs-ja.techtalk.jp/tutorials/address-book",
               },
               {
-                label: "React Router 公式ドキュメント",
-                url: "https://reactrouter.com/",
+                label: "React Router v7 ドキュメント 日本語版",
+                url: "https://react-router-docs-ja.techtalk.jp/",
               },
             ],
             summary:
@@ -302,8 +312,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-tanstack-start",
             links: [
               {
-                label: "TanStack Start 公式ドキュメント",
-                url: "https://tanstack.com/start/latest/docs/framework/react/overview",
+                label:
+                  "azukiazusa.dev「フルスタックフレームワーク TanStack Start を試してみた」",
+                url: "https://azukiazusa.dev/blog/try-tanstack-start",
               },
             ],
             summary:
@@ -315,8 +326,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-remix3",
             links: [
               {
-                label: "Wake up, Remix!（Remix Blog）",
-                url: "https://remix.run/blog/wake-up-remix",
+                label: "Zenn「Remix v3 beta を触ってみる」",
+                url: "https://zenn.dev/coji/articles/remix-3-beta-firstlook",
               },
               { label: "Remix 公式サイト", url: "https://remix.run/" },
             ],
@@ -411,11 +422,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-fe-htmx",
             links: [
-              { label: "htmx 公式ドキュメント", url: "https://htmx.org/docs/" },
               {
-                label: "Hypermedia Systems",
-                url: "https://hypermedia.systems/",
+                label: "アールエフェクト「人気急上昇中のHTMXの基礎を学ぶ」",
+                url: "https://reffect.co.jp/html/html-first-time",
               },
+              { label: "htmx 公式ドキュメント", url: "https://htmx.org/docs/" },
             ],
             summary:
               "htmx の公式ドキュメントに沿って、サーバーから返した HTML で画面の一部を書き換えてみる。JSON を受け取って画面を組み立てる場合と、書くコードがどう違うかを比べる。",
@@ -426,8 +437,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-datastar",
             links: [
               {
-                label: "Datastar 公式ガイド",
-                url: "https://data-star.dev/guide/getting_started",
+                label:
+                  "Zenn「Datastar入門：HTMXとAlpine.jsのいいとこ取りをした次世代ハイパーメディアフレームワーク」",
+                url: "https://zenn.dev/nonejp/articles/86f22c9e194c23",
               },
             ],
             summary:
@@ -439,8 +451,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-jquery",
             links: [
               {
-                label: "jQuery Learning Center",
-                url: "https://learn.jquery.com/",
+                label: "とほほのWWW入門「とほほのjQuery入門」",
+                url: "https://www.tohoho-web.com/js/jquery/index.htm",
               },
             ],
             summary:
@@ -478,7 +490,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-fe-whatwg",
             links: [
-              { label: "WHATWG FAQ", url: "https://whatwg.org/faq" },
+              {
+                label:
+                  "Publickey「HTML標準仕様の策定についてW3CとWHATWGが合意発表」",
+                url: "https://www.publickey1.jp/blog/19/htmlw3cwhatwgwhatwghtml.html",
+              },
               {
                 label: "WHATWG Working Mode",
                 url: "https://whatwg.org/working-mode",
@@ -493,8 +509,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-tc39",
             links: [
               {
-                label: "TC39 Process Document",
-                url: "https://tc39.es/process-document/",
+                label: "JavaScript Primer「ECMAScript」",
+                url: "https://jsprimer.net/basic/ecmascript/",
               },
               {
                 label: "TC39 Proposals",
@@ -510,8 +526,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-ietf",
             links: [
               {
-                label: "IETF「Introduction to the IETF」",
-                url: "https://www.ietf.org/about/introduction/",
+                label: "JPNIC「IETFとは」",
+                url: "https://www.nic.ad.jp/ja/basics/terms/ietf.html",
               },
               { label: "RFC Editor", url: "https://www.rfc-editor.org/" },
             ],
@@ -524,12 +540,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-html-ls",
             links: [
               {
-                label: "HTML Living Standard",
-                url: "https://html.spec.whatwg.org/multipage/",
+                label: "HTML Standard 日本語訳",
+                url: "https://momdo.github.io/html/",
               },
               {
-                label: "HTML Living Standard（開発者向け版）",
-                url: "https://html.spec.whatwg.org/dev/",
+                label: "HTML Standard 開発者向け版 日本語訳",
+                url: "https://momdo.github.io/html/dev/",
               },
             ],
             summary:
@@ -541,8 +557,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-css-specs",
             links: [
               {
-                label: "CSS Snapshot（W3C）",
-                url: "https://www.w3.org/TR/css/",
+                label: "CSS Snapshot 2026 日本語訳",
+                url: "https://momdo.github.io/css-2026/",
               },
               {
                 label: "CSS Working Group Editor's Drafts",
@@ -558,8 +574,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-dom-standard",
             links: [
               {
-                label: "DOM Living Standard",
-                url: "https://dom.spec.whatwg.org/",
+                label: "DOM Standard 日本語訳",
+                url: "https://triple-underscore.github.io/DOM4-ja.html",
               },
             ],
             summary:
@@ -645,7 +661,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-fe-wai",
             links: [
-              { label: "W3C WAI 公式サイト", url: "https://www.w3.org/WAI/" },
+              {
+                label:
+                  "W3C WAI「W3Cのアクセシビリティと標準技術の紹介動画」（日本語）",
+                url: "https://www.w3.org/WAI/videos/standards-and-benefits/ja",
+              },
             ],
             summary:
               "W3C WAI の資料で、アクセシビリティに関する規格やガイドラインの全体像を知る。",
@@ -660,8 +680,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://waic.jp/translations/WCAG22/",
               },
               {
-                label: "Understanding WCAG 2.2（W3C WAI）",
-                url: "https://www.w3.org/WAI/WCAG22/Understanding/",
+                label: "WCAG 2.2 解説書（WAIC 日本語訳）",
+                url: "https://waic.jp/translations/WCAG22/Understanding/",
               },
             ],
             summary:
@@ -673,12 +693,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-wcag3",
             links: [
               {
-                label: "W3C Accessibility Guidelines (WCAG) 3.0",
-                url: "https://www.w3.org/TR/wcag-3.0/",
+                label: "WCAG 3 イントロダクション（W3C WAI・日本語）",
+                url: "https://www.w3.org/WAI/standards-guidelines/wcag/wcag3-intro/ja",
               },
               {
-                label: "WCAG 3 Introduction",
-                url: "https://www.w3.org/WAI/standards-guidelines/wcag/wcag3-intro/",
+                label: "W3C Accessibility Guidelines (WCAG) 3.0",
+                url: "https://www.w3.org/TR/wcag-3.0/",
               },
             ],
             summary:
@@ -704,8 +724,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-wai-aria",
             links: [
               {
-                label: "WAI-ARIA 1.2",
-                url: "https://www.w3.org/TR/wai-aria-1.2/",
+                label: "WAI-ARIA 1.2 日本語訳",
+                url: "https://momdo.github.io/wai-aria-1.2/",
               },
               {
                 label: "MDN「ARIA」",
@@ -721,6 +741,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-apg",
             links: [
               {
+                label:
+                  "WAI-ARIA オーサリング・プラクティス 1.1（WAIC 日本語訳）",
+                url: "https://waic.jp/translations/2019/NOTE-wai-aria-practices-1.1-20190207/",
+              },
+              {
                 label: "ARIA Authoring Practices Guide",
                 url: "https://www.w3.org/WAI/ARIA/apg/",
               },
@@ -734,8 +759,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-aam",
             links: [
               {
-                label: "Core Accessibility API Mappings 1.2",
-                url: "https://www.w3.org/TR/core-aam-1.2/",
+                label: "ARIA in HTML 日本語訳",
+                url: "https://momdo.github.io/html-aria/",
               },
               {
                 label: "HTML Accessibility API Mappings",
@@ -751,8 +776,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-atag-uaag",
             links: [
               {
-                label: "ATAG Overview（W3C WAI）",
-                url: "https://www.w3.org/WAI/standards-guidelines/atag/",
+                label: "ATAG 2.0（WAIC 日本語訳）",
+                url: "https://waic.jp/translations/ATAG20/",
               },
               {
                 label: "UAAG Overview（W3C WAI）",
@@ -768,8 +793,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-accname",
             links: [
               {
-                label: "Accessible Name and Description Computation 1.2",
-                url: "https://www.w3.org/TR/accname-1.2/",
+                label:
+                  "Accessible Name and Description Computation 1.2 日本語訳",
+                url: "https://momdo.github.io/accname-1.2/",
               },
             ],
             summary:
@@ -780,6 +806,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-fe-keyboard-focus",
             links: [
+              {
+                label:
+                  "WAI-ARIA オーサリング・プラクティス 1.1「キーボード・インターフェースの開発」（WAIC 日本語訳）",
+                url: "https://waic.jp/translations/2019/NOTE-wai-aria-practices-1.1-20190207/#keyboard",
+              },
               {
                 label: "APG「Developing a Keyboard Interface」",
                 url: "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
@@ -815,12 +846,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-contrast",
             links: [
               {
-                label: "Understanding Contrast (Minimum)（W3C WAI）",
-                url: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+                label:
+                  "WCAG 2.2 解説書「コントラスト (最低限)」（WAIC 日本語訳）",
+                url: "https://waic.jp/translations/WCAG22/Understanding/contrast-minimum",
               },
               {
-                label: "Understanding Use of Color（W3C WAI）",
-                url: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+                label: "WCAG 2.2 解説書「色の使用」（WAIC 日本語訳）",
+                url: "https://waic.jp/translations/WCAG22/Understanding/use-of-color",
               },
               {
                 label: "WebAIM Contrast Checker",
@@ -836,12 +868,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-reflow",
             links: [
               {
-                label: "Understanding Reflow（W3C WAI）",
-                url: "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+                label: "WCAG 2.2 解説書「リフロー」（WAIC 日本語訳）",
+                url: "https://waic.jp/translations/WCAG22/Understanding/reflow",
               },
               {
-                label: "Understanding Resize Text（W3C WAI）",
-                url: "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+                label:
+                  "WCAG 2.2 解説書「テキストのサイズ変更」（WAIC 日本語訳）",
+                url: "https://waic.jp/translations/WCAG22/Understanding/resize-text",
               },
             ],
             summary:
@@ -857,8 +890,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.mozilla.org/ja/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
               },
               {
-                label: "Understanding Animation from Interactions（W3C WAI）",
-                url: "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+                label:
+                  "WCAG 2.2 解説書「インタラクションによるアニメーション」（WAIC 日本語訳）",
+                url: "https://waic.jp/translations/WCAG22/Understanding/animation-from-interactions",
               },
             ],
             summary:
@@ -870,12 +904,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-forms-errors",
             links: [
               {
-                label: "Forms Tutorial（W3C WAI）",
-                url: "https://www.w3.org/WAI/tutorials/forms/",
+                label: "MDN「フォームの構築方法」",
+                url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form",
               },
               {
-                label: "Understanding Error Identification（W3C WAI）",
-                url: "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+                label: "WCAG 2.2 解説書「エラーの特定」（WAIC 日本語訳）",
+                url: "https://waic.jp/translations/WCAG22/Understanding/error-identification",
               },
             ],
             summary:
@@ -913,9 +947,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-a11y-audit",
             links: [
               {
-                label:
-                  "WCAG-EM（Website Accessibility Conformance Evaluation Methodology）",
-                url: "https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/",
+                label: "WAIC「JIS X 8341-3:2016 試験実施ガイドライン」",
+                url: "https://waic.jp/docs/jis2016/test-guidelines/202012/",
               },
               {
                 label: "ウェブアクセシビリティ導入ガイドブック（デジタル庁）",
@@ -933,8 +966,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-fe-perf",
         links: [
           {
-            label: "web.dev「Learn Performance」",
-            url: "https://web.dev/learn/performance",
+            label: "web.dev「パフォーマンスの学習へようこそ！」",
+            url: "https://web.dev/learn/performance/welcome?hl=ja",
           },
           {
             label: "web.dev「Core Web Vitals」",
@@ -970,7 +1003,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             label: "MDN「WebAssembly」",
             url: "https://developer.mozilla.org/ja/docs/WebAssembly",
           },
-          { label: "WebAssembly 公式サイト", url: "https://webassembly.org/" },
+          {
+            label: "MDN「Rust から WebAssembly にコンパイル」",
+            url: "https://developer.mozilla.org/ja/docs/WebAssembly/Guides/Rust_to_Wasm",
+          },
         ],
         summary:
           "C や Rust などで書いたプログラムを、ブラウザの中で動かす WebAssembly を試す。JavaScript だけでは重い処理をどう速くできるのかを確かめる。",
@@ -981,16 +1017,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-fe-test",
         links: [
           {
-            label: "Testing Library 公式ドキュメント",
-            url: "https://testing-library.com/docs/",
+            label:
+              "サバイバルTypeScript「Reactコンポーネントのテストを書こう」",
+            url: "https://typescriptbook.jp/tutorials/vitest-component-test",
+          },
+          {
+            label: "サバイバルTypeScript「Vitestでテストを書こう」",
+            url: "https://typescriptbook.jp/tutorials/vitest",
           },
           {
             label: "Playwright 公式ドキュメント",
             url: "https://playwright.dev/docs/intro",
-          },
-          {
-            label: "Vitest 公式ドキュメント",
-            url: "https://vitest.dev/guide/",
           },
         ],
         summary:
@@ -1010,8 +1047,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-package-by-layer",
             links: [
               {
-                label: "Package by Feature（Philipp Hauer）",
-                url: "https://phauer.com/2020/package-by-feature/",
+                label: "Zenn「package by feature のススメ」",
+                url: "https://zenn.dev/pandanoir/articles/d74d317f2b3caf",
               },
             ],
             summary:
@@ -1023,8 +1060,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-package-by-feature",
             links: [
               {
-                label: "Package by Feature（Philipp Hauer）",
-                url: "https://phauer.com/2020/package-by-feature/",
+                label:
+                  "atama plus techblog「フロントエンドのディレクトリ構成を整理してコードの凝集度を高める」",
+                url: "https://zenn.dev/atamaplus/articles/frontend-package-by-feature",
               },
               {
                 label: "Bulletproof React「Project Structure」",
@@ -1040,8 +1078,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-vsa",
             links: [
               {
-                label: "Vertical Slice Architecture（Jimmy Bogard）",
-                url: "https://www.jimmybogard.com/vertical-slice-architecture/",
+                label:
+                  "numajapan diaries「Vertical Slice Architectureが変える構造設計の見方」",
+                url: "https://numajapan.hatenablog.com/entry/2026/06/04/131755",
               },
             ],
             summary:
@@ -1053,8 +1092,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-fsd",
             links: [
               {
-                label: "Feature-Sliced Design 公式ドキュメント",
-                url: "https://feature-sliced.design/",
+                label:
+                  "Feature-Sliced Design 公式ドキュメント「概要」（日本語）",
+                url: "https://feature-sliced.design/ja/docs/get-started/overview",
               },
             ],
             summary:
@@ -1074,8 +1114,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-fe-mvc-mvvm",
             links: [
               {
-                label: "GUI Architectures（Martin Fowler）",
-                url: "https://martinfowler.com/eaaDev/uiArchs.html",
+                label: "Zenn「起源から整理するGUIアーキテクチャパターン」",
+                url: "https://zenn.dev/chooyan/articles/3b1105edd58f20",
               },
             ],
             summary:
@@ -1163,12 +1203,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ux-hierarchy",
             links: [
               {
-                label: "Visual Hierarchy in UX（Nielsen Norman Group）",
-                url: "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+                label: "U-Site「UXにおける視覚的階層：定義」",
+                url: "https://u-site.jp/alertbox/visual-hierarchy-ux-definition",
               },
               {
-                label: "web.dev「Learn Responsive Design」",
-                url: "https://web.dev/learn/design",
+                label: "デジタル庁デザインシステム「余白」",
+                url: "https://design.digital.go.jp/dads/foundations/spacing/",
               },
             ],
             summary:
@@ -1180,12 +1220,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ux-type-color",
             links: [
               {
-                label: "Material Design 3「Typography」",
-                url: "https://m3.material.io/styles/typography/overview",
+                label: "デジタル庁デザインシステム「タイポグラフィ」",
+                url: "https://design.digital.go.jp/dads/foundations/typography/",
               },
               {
-                label: "Material Design 3「Color」",
-                url: "https://m3.material.io/styles/color/system/overview",
+                label: "デジタル庁デザインシステム「カラー」",
+                url: "https://design.digital.go.jp/dads/foundations/color/",
               },
               {
                 label: "WebAIM Contrast Checker",
@@ -1217,13 +1257,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         links: [
           {
             label:
-              "When to Use Which User-Experience Research Methods（Nielsen Norman Group）",
-            url: "https://www.nngroup.com/articles/which-ux-research-methods/",
+              "U-Site「ユーザーエクスペリエンス調査、どの手法をいつ使うべきか」",
+            url: "https://u-site.jp/alertbox/which-ux-research-methods",
           },
           {
-            label:
-              "Thinking Aloud: The #1 Usability Tool（Nielsen Norman Group）",
-            url: "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/",
+            label: "U-Site「ユーザーテスト（ユーザビリティテスト）とは」",
+            url: "https://u-site.jp/usability/evaluation/usability-test",
           },
         ],
         summary:
@@ -1235,13 +1274,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-ux-ia",
         links: [
           {
-            label:
-              "Information Architecture: Study Guide（Nielsen Norman Group）",
-            url: "https://www.nngroup.com/articles/ia-study-guide/",
+            label: "U-Site「情報アーキテクチャ（IA）とナビゲーションの違い」",
+            url: "https://u-site.jp/alertbox/ia-vs-navigation",
           },
           {
-            label: "Card Sorting（Nielsen Norman Group）",
-            url: "https://www.nngroup.com/articles/card-sorting-definition/",
+            label:
+              "U-Site「カードソーティング：より良い情報アーキテクチャのために、ユーザーのメンタルモデルを明らかにしよう」",
+            url: "https://u-site.jp/alertbox/card-sorting-definition",
           },
         ],
         summary:
@@ -1261,9 +1300,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ux-universal",
             links: [
               {
-                label:
-                  "The 7 Principles（Centre for Excellence in Universal Design）",
-                url: "https://universaldesign.ie/about-universal-design/the-7-principles",
+                label: "京都市「ユニバーサルデザイン（UD）とは」",
+                url: "https://www.city.kyoto.lg.jp/hokenfukushi/page/0000026494.html",
               },
             ],
             summary:
@@ -1275,8 +1313,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ux-inclusive",
             links: [
               {
-                label: "Microsoft Inclusive Design",
-                url: "https://inclusive.microsoft.design/",
+                label:
+                  "Web Designing「「みんなのためのデザイン」の実現をめざす基礎知識」",
+                url: "https://webdesigning.book.mynavi.jp/article/6758/",
               },
             ],
             summary:
@@ -1288,13 +1327,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ux-participatory",
             links: [
               {
+                label: "U-Site「ユーザビリティテストの基礎」",
+                url: "https://u-site.jp/alertbox/usability-testing-101",
+              },
+              {
                 label:
                   "Involving Users in Web Projects for Better, Easier Accessibility（W3C WAI）",
                 url: "https://www.w3.org/WAI/planning/involving-users/",
-              },
-              {
-                label: "Usability Testing 101（Nielsen Norman Group）",
-                url: "https://www.nngroup.com/articles/usability-testing-101/",
               },
             ],
             summary:
@@ -1308,10 +1347,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-ux-interaction",
         links: [
-          { label: "Laws of UX", url: "https://lawsofux.com/" },
           {
-            label: "APG「Dialog (Modal) Pattern」",
-            url: "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+            label:
+              "U-Site「システム状態の可視性（ユーザビリティヒューリスティックNo.1）」",
+            url: "https://u-site.jp/alertbox/visibility-system-status",
+          },
+          {
+            label: "SmartHR Design System「モーダルなUI」",
+            url: "https://smarthr.design/products/design-patterns/modal-ui/",
           },
         ],
         summary:
@@ -1331,12 +1374,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ux-interview",
             links: [
               {
-                label: "User Interviews 101（Nielsen Norman Group）",
-                url: "https://www.nngroup.com/articles/user-interviews/",
+                label:
+                  "U-Site「ユーザーインタビュー：実施の理由・方法・タイミング」",
+                url: "https://u-site.jp/alertbox/user-interviews",
               },
               {
-                label: "Field Studies（Nielsen Norman Group）",
-                url: "https://www.nngroup.com/articles/field-studies/",
+                label:
+                  "U-Site「コンテキスト手法を実施するタイミング：フィールド調査と日記調査」",
+                url: "https://u-site.jp/alertbox/context-methods-field-diary-studies",
               },
             ],
             summary:
@@ -1348,13 +1393,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ux-prototyping",
             links: [
               {
-                label:
-                  "UX Prototypes: Low Fidelity vs. High Fidelity（Nielsen Norman Group）",
-                url: "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/",
+                label: "U-Site「UXプロトタイプ：低忠実度か高忠実度か」",
+                url: "https://u-site.jp/alertbox/ux-prototype-hi-lo-fidelity",
               },
               {
-                label: "Paper Prototyping（Nielsen Norman Group）",
-                url: "https://www.nngroup.com/articles/paper-prototyping/",
+                label:
+                  "U-Site「ペーパープロトタイピング：実装前のユーザデータ収集」",
+                url: "https://u-site.jp/alertbox/20030414",
               },
             ],
             summary:
@@ -1366,13 +1411,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ux-usability-test",
             links: [
               {
-                label: "Usability Testing 101（Nielsen Norman Group）",
-                url: "https://www.nngroup.com/articles/usability-testing-101/",
+                label: "U-Site「ユーザビリティテストの基礎」",
+                url: "https://u-site.jp/alertbox/usability-testing-101",
               },
               {
-                label:
-                  "Why You Only Need to Test with 5 Users（Nielsen Norman Group）",
-                url: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+                label: "U-Site「5人のユーザーでテストすれば十分な理由」",
+                url: "https://u-site.jp/alertbox/20000319",
               },
             ],
             summary:
@@ -1394,12 +1438,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ux-tokens",
             links: [
               {
-                label: "Design Tokens Format Module（W3C Community Group）",
-                url: "https://www.designtokens.org/tr/drafts/format/",
+                label:
+                  "Think IT「「デザイントークン」の階層構造でUI設計を「標準化」する」",
+                url: "https://thinkit.co.jp/article/38032",
               },
               {
-                label: "Material Design 3「Design tokens」",
-                url: "https://m3.material.io/foundations/design-tokens/overview",
+                label: "Design Tokens Format Module（W3C Community Group）",
+                url: "https://www.designtokens.org/tr/drafts/format/",
               },
             ],
             summary:
@@ -1411,8 +1456,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ux-components",
             links: [
               {
-                label: "Figma Learn「Create and use variants」",
-                url: "https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants",
+                label: "Figma Learn「バリアントの作成と使用」",
+                url: "https://help.figma.com/hc/ja/articles/360056440594",
               },
               {
                 label: "Component Driven User Interfaces",
@@ -1534,8 +1579,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://go-tour-jp.appspot.com/",
               },
               {
-                label: "Go 公式チュートリアル",
-                url: "https://go.dev/doc/tutorial/",
+                label:
+                  "Zenn「net/httpパッケージで、HTTPサーバーを構築してみた」",
+                url: "https://zenn.dev/s_shin/articles/go-http-server-guide",
               },
             ],
             summary:
@@ -1561,8 +1607,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-java",
             links: [
               {
-                label: "dev.java「Learn Java」",
-                url: "https://dev.java/learn/",
+                label: "JavaDrive「Java入門」",
+                url: "https://www.javadrive.jp/start/",
               },
             ],
             summary:
@@ -1610,12 +1656,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://typescriptbook.jp/",
               },
               {
-                label: "type-challenges",
-                url: "https://github.com/type-challenges/type-challenges",
-              },
-              {
-                label: "TypeScript Handbook",
-                url: "https://www.typescriptlang.org/docs/handbook/intro.html",
+                label: "type-challenges（日本語）",
+                url: "https://github.com/type-challenges/type-challenges/blob/main/README.ja.md",
               },
             ],
             summary:
@@ -1637,8 +1679,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-nodejs",
             links: [
               {
-                label: "Node.js 公式「Learn」",
-                url: "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+                label: "MDN「フレームワークなしの Node.js サーバー」",
+                url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Extensions/Server-side/Node_server_without_framework",
               },
               {
                 label: "Node.js API ドキュメント「HTTP」",
@@ -1654,8 +1696,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-deno",
             links: [
               {
-                label: "Deno 公式ドキュメント",
-                url: "https://docs.deno.com/runtime/",
+                label:
+                  "ひよペンIT用語「Denoの始め方 — TypeScriptを動かし、必要な権限を確かめる」",
+                url: "https://alteil.net/blog/deno-getting-started/",
               },
               {
                 label: "Deno 公式ドキュメント「Security and permissions」",
@@ -1685,8 +1728,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-workerd",
             links: [
               {
-                label: "Cloudflare Workers「Get started」",
-                url: "https://developers.cloudflare.com/workers/get-started/guide/",
+                label:
+                  "KayのLogBook「初めてのWorkers開発（Hello Worldからデプロイまで）」",
+                url: "https://kaylog.io/cloudflare/deploy-first-worker/",
               },
               {
                 label: "workerd（GitHub）",
@@ -1738,6 +1782,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-nestjs",
             links: [
               {
+                label: "ENECHANGE Developer Blog「NestJS入門」",
+                url: "https://tech.enechange.co.jp/entry/2025/12/05/120000",
+              },
+              {
                 label: "NestJS 公式ドキュメント「First steps」",
                 url: "https://docs.nestjs.com/first-steps",
               },
@@ -1750,6 +1798,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-be-hono",
             links: [
+              {
+                label: "Hono の作者による「Cloudflare Workers ワークショップ」",
+                url: "https://workshop.yusuke.run/20251028",
+              },
               { label: "Hono 公式ドキュメント", url: "https://hono.dev/docs/" },
             ],
             summary:
@@ -1761,12 +1813,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-elysia",
             links: [
               {
-                label: "Elysia 公式ドキュメント「Quick Start」",
-                url: "https://elysiajs.com/quick-start",
+                label: "Qiita「ElysiaからEnd-to-End型安全の世界を覗いてみる」",
+                url: "https://qiita.com/knot/items/18d5c2b4c6d3927d1d2b",
               },
               {
-                label: "Elysia 公式ドキュメント「End-to-End Type Safety」",
-                url: "https://elysiajs.com/eden/overview",
+                label: "Elysia 公式ドキュメント「Quick Start」",
+                url: "https://elysiajs.com/quick-start",
               },
             ],
             summary:
@@ -1795,6 +1847,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-flask",
             links: [
               {
+                label: "Flask ドキュメント（日本語訳）「チュートリアル」",
+                url: "https://msiz07-flask-docs-ja.readthedocs.io/ja/latest/tutorial/index.html",
+              },
+              {
                 label: "Flask 公式チュートリアル",
                 url: "https://flask.palletsprojects.com/en/stable/tutorial/",
               },
@@ -1821,8 +1877,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-spring-boot",
             links: [
               {
-                label: "Spring 公式ガイド「Building a RESTful Web Service」",
-                url: "https://spring.io/guides/gs/rest-service",
+                label:
+                  "Spring 公式ガイド（日本語訳）「RESTful Web サービスの構築」",
+                url: "https://spring.pleiades.io/guides/gs/rest-service/",
               },
             ],
             summary:
@@ -1834,8 +1891,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-quarkus",
             links: [
               {
-                label: "Quarkus 公式ガイド「Getting Started」",
-                url: "https://quarkus.io/guides/getting-started",
+                label:
+                  "Quarkus 公式ガイド（日本語）「Creating your first application」",
+                url: "https://ja.quarkus.io/guides/getting-started/",
               },
             ],
             summary:
@@ -1888,8 +1946,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-sinatra",
             links: [
               {
-                label: "Sinatra 公式ドキュメント（日本語）",
-                url: "https://sinatrarb.com/intro-ja.html",
+                label: "Sinatra 公式ドキュメント「README」",
+                url: "https://sinatra.run/intro.html",
               },
             ],
             summary:
@@ -1901,8 +1959,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-laravel",
             links: [
               {
-                label: "Laravel 公式ドキュメント",
-                url: "https://laravel.com/docs",
+                label: "Laravel ドキュメント（日本語訳）「インストール」",
+                url: "https://readouble.com/laravel/13.x/ja/installation.html",
               },
             ],
             summary:
@@ -1914,8 +1972,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-symfony",
             links: [
               {
-                label: "Symfony 公式ドキュメント「Getting Started」",
-                url: "https://symfony.com/doc/current/setup.html",
+                label:
+                  "Symfony 公式「The Fast Track - 基礎から最速で学ぶ Symfony 入門」",
+                url: "https://symfony.com/doc/current/the-fast-track/ja/index.html",
               },
               {
                 label: "Symfony Packages",
@@ -1931,12 +1990,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-go-net-http",
             links: [
               {
-                label: "Go 公式ドキュメント「net/http」",
-                url: "https://pkg.go.dev/net/http",
+                label:
+                  "Zenn「net/httpパッケージで、HTTPサーバーを構築してみた」",
+                url: "https://zenn.dev/s_shin/articles/go-http-server-guide",
               },
               {
-                label: "Go 公式チュートリアル「Writing Web Applications」",
-                url: "https://go.dev/doc/articles/wiki/",
+                label: "Go 公式ドキュメント「net/http」",
+                url: "https://pkg.go.dev/net/http",
               },
             ],
             summary:
@@ -1961,8 +2021,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-echo",
             links: [
               {
-                label: "Echo 公式ドキュメント「Quickstart」",
-                url: "https://echo.labstack.com/guide/quickstart/",
+                label: "Echo 公式ドキュメント「クイックスタート」",
+                url: "https://echo.labstack.com/ja/guide/quickstart/",
               },
             ],
             summary:
@@ -1973,6 +2033,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-be-chi",
             links: [
+              {
+                label: "Zenn「【ルーティング】Goでchiする」",
+                url: "https://zenn.dev/shibata/articles/25fba3adee2a44",
+              },
               { label: "chi 公式ドキュメント", url: "https://go-chi.io/" },
             ],
             summary:
@@ -2001,6 +2065,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-actix-web",
             links: [
               {
+                label: "Zenn「Actix Web に入門して REST API サーバーを作る」",
+                url: "https://zenn.dev/collabostyle/articles/77f4f8528ded1c",
+              },
+              {
                 label: "Actix Web 公式ドキュメント「Getting Started」",
                 url: "https://actix.rs/docs/getting-started",
               },
@@ -2013,6 +2081,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-be-rocket",
             links: [
+              {
+                label:
+                  "Zenn「元PythonエンジニアがRustのRocket+SQLxでWebAPI書いてみた」",
+                url: "https://zenn.dev/levtech/articles/49c0834b7f2757",
+              },
               { label: "Rocket 公式ガイド", url: "https://rocket.rs/guide/" },
             ],
             summary:
@@ -2067,7 +2140,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-be-sql",
             links: [
-              { label: "SQLZOO", url: "https://sqlzoo.net/" },
+              {
+                label: "SQLZOO「SELECT basics」（日本語）",
+                url: "https://sqlzoo.net/wiki/SELECT_basics/ja",
+              },
               {
                 label: "PostgreSQL 日本語ドキュメント「SQL 言語」",
                 url: "https://www.postgresql.jp/document/current/html/tutorial-sql.html",
@@ -2134,8 +2210,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://www.postgresql.jp/document/current/html/transaction-iso.html",
               },
               {
-                label: "Hermitage（分離レベルの挙動を比べるテスト）",
-                url: "https://github.com/ept/hermitage",
+                label: "Zenn「PostgreSQLのトランザクション分離レベルを試す」",
+                url: "https://zenn.dev/bellwood4486/articles/postgresql-trans-iso-level",
               },
             ],
             summary:
@@ -2152,8 +2228,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://www.postgresql.jp/document/current/html/high-availability.html",
               },
               {
-                label: "Vitess「Sharding」",
-                url: "https://vitess.io/docs/reference/features/sharding/",
+                label: "Microsoft Learn「シャーディング パターン」",
+                url: "https://learn.microsoft.com/ja-jp/azure/architecture/patterns/sharding",
               },
             ],
             summary:
@@ -2165,8 +2241,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-consistency",
             links: [
               {
-                label: "Jepsen「Consistency Models」",
-                url: "https://jepsen.io/consistency",
+                label: "Microsoft Learn「Azure Cosmos DB の整合性レベル」",
+                url: "https://learn.microsoft.com/ja-jp/azure/cosmos-db/consistency-levels",
               },
             ],
             summary:
@@ -2199,6 +2275,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 id: "tm-be-mysql",
                 links: [
                   {
+                    label: "MySQL 8.0 リファレンスマニュアル「チュートリアル」",
+                    url: "https://dev.mysql.com/doc/refman/8.0/ja/tutorial.html",
+                  },
+                  {
                     label: "MySQL 公式マニュアル「Tutorial」",
                     url: "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html",
                   },
@@ -2212,8 +2292,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 id: "tm-be-mariadb",
                 links: [
                   {
-                    label: "MariaDB 公式ドキュメント",
-                    url: "https://mariadb.com/docs/",
+                    label: "JavaDrive「MariaDB入門」",
+                    url: "https://www.javadrive.jp/mariadb/",
                   },
                   {
                     label: "MariaDB vs MySQL: Compatibility",
@@ -2229,12 +2309,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 id: "tm-be-sqlite",
                 links: [
                   {
-                    label: "SQLite 公式「Appropriate Uses For SQLite」",
-                    url: "https://www.sqlite.org/whentouse.html",
+                    label: "JavaDrive「SQLite入門」",
+                    url: "https://www.javadrive.jp/sqlite/",
                   },
                   {
-                    label: "SQLite 公式「SQLite In 5 Minutes Or Less」",
-                    url: "https://www.sqlite.org/quickstart.html",
+                    label: "SQLite 公式「Appropriate Uses For SQLite」",
+                    url: "https://www.sqlite.org/whentouse.html",
                   },
                 ],
                 summary:
@@ -2260,6 +2340,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 id: "tm-be-oracle",
                 links: [
                   {
+                    label:
+                      "Qiita「【Docker】Oracle AI Database 26ai Free環境を構築する」",
+                    url: "https://qiita.com/kamajiro/items/f4afe62bf7f4646f042e",
+                  },
+                  {
                     label: "Get Started with Oracle Database（無償版）",
                     url: "https://www.oracle.com/database/free/get-started/",
                   },
@@ -2273,14 +2358,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 id: "tm-be-distributed-sql",
                 links: [
                   {
-                    label:
-                      "Spanner: Google's Globally-Distributed Database（論文）",
-                    url: "https://research.google/pubs/spanner-googles-globally-distributed-database-2/",
+                    label: "Google Cloud「Spanner: TrueTime と外部整合性」",
+                    url: "https://docs.cloud.google.com/spanner/docs/true-time-external-consistency?hl=ja",
                   },
                   {
                     label:
-                      "CockroachDB 公式ドキュメント「Architecture Overview」",
-                    url: "https://docs.cockroachlabs.com/docs/stable/architecture/overview",
+                      "Qiita「【CockroachDB】分散SQLデータベースの仕組みを図解」",
+                    url: "https://qiita.com/hmy8727/items/a2388642153dfd1a9ccf",
                   },
                 ],
                 summary:
@@ -2302,12 +2386,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 id: "tm-be-redis",
                 links: [
                   {
-                    label: "Redis 公式ドキュメント「Get started」",
-                    url: "https://redis.io/docs/latest/get-started/",
+                    label: "Microsoft Learn「Cache-Aside パターン」",
+                    url: "https://learn.microsoft.com/ja-jp/azure/architecture/patterns/cache-aside",
                   },
                   {
-                    label: "Redis 公式ドキュメント「Client-side caching」",
-                    url: "https://redis.io/docs/latest/develop/reference/client-side-caching/",
+                    label: "Redis 公式ドキュメント「Get started」",
+                    url: "https://redis.io/docs/latest/get-started/",
                   },
                 ],
                 summary:
@@ -2318,6 +2402,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               {
                 id: "tm-be-valkey",
                 links: [
+                  {
+                    label: "knmts.com「Valkey（Redis）と etcd を試す」",
+                    url: "https://knmts.com/463/",
+                  },
                   {
                     label: "Valkey 公式ドキュメント「Quick start guide」",
                     url: "https://valkey.io/topics/quickstart/",
@@ -2400,8 +2488,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 id: "tm-be-neo4j",
                 links: [
                   {
-                    label: "Neo4j GraphAcademy",
-                    url: "https://graphacademy.neo4j.com/",
+                    label:
+                      "Qiita「Neo4jのCypher入門：グラフデータベースを7ステップで操作しよう」",
+                    url: "https://qiita.com/Tadataka_Takahashi/items/10b8f8fc5e2e863cbe29",
                   },
                   {
                     label: "Neo4j 公式ドキュメント「Getting Started」",
@@ -2427,8 +2516,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 id: "tm-be-duckdb",
                 links: [
                   {
-                    label: "DuckDB 公式ドキュメント",
-                    url: "https://duckdb.org/docs/",
+                    label:
+                      "Zenn「DuckDBとは？MySQL/PostgreSQLとの違いを手を動かして理解する」",
+                    url: "https://zenn.dev/toshiro3/articles/duckdb-introduction",
                   },
                 ],
                 summary:
@@ -2441,13 +2531,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 links: [
                   {
                     label:
-                      "ClickHouse 公式チュートリアル（ニューヨークのタクシーのデータセット）",
-                    url: "https://clickhouse.com/docs/get-started/sample-datasets/nyc-taxi",
+                      "ClickHouse 公式「ニューヨークのタクシーデータセットを用いた地理空間分析」",
+                    url: "https://clickhouse.com/docs/ja/get-started/sample-datasets/nyc-taxi",
                   },
                   {
                     label:
-                      "ClickHouse 公式ドキュメント「Why is ClickHouse so fast?」",
-                    url: "https://clickhouse.com/docs/get-started/about/why-clickhouse-is-so-fast",
+                      "ClickHouse 公式ドキュメント「ClickHouse はなぜこれほど高速なのか？」",
+                    url: "https://clickhouse.com/docs/ja/get-started/about/why-clickhouse-is-so-fast",
                   },
                 ],
                 summary:
@@ -2481,8 +2571,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                     url: "https://docs.snowflake.com/ja/user-guide-getting-started",
                   },
                   {
-                    label: "Snowflake Developer Guides",
-                    url: "https://www.snowflake.com/en/developers/guides/",
+                    label:
+                      "Snowflake 公式チュートリアル「Snowflakeを20分で紹介」",
+                    url: "https://docs.snowflake.com/ja/user-guide/tutorials/snowflake-in-20minutes",
                   },
                 ],
                 summary:
@@ -2545,6 +2636,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 links: [
                   {
                     label:
+                      "Zenn「Elasticsearchで古典和歌の検索体験を上げてみる」",
+                    url: "https://zenn.dev/moepyxxx/articles/c904ce8d114364",
+                  },
+                  {
+                    label:
                       "Elasticsearch 公式ドキュメント「Get started with Query DSL search and filters」",
                     url: "https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-filter-tutorial",
                   },
@@ -2558,6 +2654,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 id: "tm-be-opensearch",
                 links: [
                   {
+                    label:
+                      "Zenn「OpenSearch入門：Docker Composeで構築 → 検索・マッピング・ISM」",
+                    url: "https://zenn.dev/secondselection/articles/beginner-openserach",
+                  },
+                  {
                     label: "OpenSearch 公式ドキュメント「Getting started」",
                     url: "https://docs.opensearch.org/latest/getting-started/",
                   },
@@ -2570,6 +2671,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               {
                 id: "tm-be-meilisearch",
                 links: [
+                  {
+                    label: "まくろぐ「Meilisearch サーチエンジンを使ってみる」",
+                    url: "https://maku.blog/p/bo8q8p7/",
+                  },
                   {
                     label: "Meilisearch 公式ドキュメント「First Project」",
                     url: "https://www.meilisearch.com/docs/getting_started/first_project",
@@ -2614,12 +2719,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 id: "tm-be-milvus",
                 links: [
                   {
-                    label: "Milvus 公式ドキュメント「Quickstart」",
-                    url: "https://milvus.io/docs/quickstart.md",
+                    label: "Milvus 公式ドキュメント「クイックスタート」",
+                    url: "https://milvus.io/docs/ja/quickstart.md",
                   },
                   {
-                    label: "Milvus 公式ドキュメント「Index Explained」",
-                    url: "https://milvus.io/docs/index-explained.md",
+                    label: "Milvus 公式ドキュメント「インデックスの解説」",
+                    url: "https://milvus.io/docs/ja/index-explained.md",
                   },
                 ],
                 summary:
@@ -2683,12 +2788,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-be-distributed",
         links: [
           {
-            label: "MIT 6.5840 Distributed Systems",
-            url: "https://pdos.csail.mit.edu/6.824/",
+            label: "Amazon Builders' Library「分散システムの課題」",
+            url: "https://aws.amazon.com/jp/builders-library/challenges-with-distributed-systems/",
           },
           {
-            label: "Fallacies of distributed computing（Wikipedia）",
-            url: "https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing",
+            label: "分散コンピューティングの落とし穴（Wikipedia）",
+            url: "https://ja.wikipedia.org/wiki/%E5%88%86%E6%95%A3%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E8%90%BD%E3%81%A8%E3%81%97%E7%A9%B4",
           },
         ],
         summary:
@@ -2716,8 +2821,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-layered",
             links: [
               {
-                label: "Common web application architectures（Microsoft）",
-                url: "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+                label:
+                  "一般的な Web アプリケーション アーキテクチャ（Microsoft Learn）",
+                url: "https://learn.microsoft.com/ja-jp/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
               },
             ],
             summary:
@@ -2729,8 +2835,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-clean",
             links: [
               {
-                label: "The Clean Architecture（Robert C. Martin）",
-                url: "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+                label:
+                  "クリーンアーキテクチャ（The Clean Architecture の日本語訳）",
+                url: "https://blog.tai2.net/the_clean_architecture.html",
               },
             ],
             summary:
@@ -2755,8 +2862,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-hexagonal",
             links: [
               {
-                label: "Hexagonal Architecture（Alistair Cockburn）",
-                url: "https://alistair.cockburn.us/hexagonal-architecture",
+                label:
+                  "ヘキサゴナルアーキテクチャ（Hexagonal architecture の日本語訳）",
+                url: "https://blog.tai2.net/hexagonal_architexture.html",
               },
             ],
             summary:
@@ -2784,8 +2892,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-modular-monolith",
             links: [
               {
-                label: "MonolithFirst（Martin Fowler）",
-                url: "https://martinfowler.com/bliki/MonolithFirst.html",
+                label:
+                  "イタンジ「Railsモジュラーモノリスの依存関係を見える化する」",
+                url: "https://tech.itandi.co.jp/entry/2026/03/02/151419",
               },
               {
                 label: "Shopify「Deconstructing the Monolith」",
@@ -2801,10 +2910,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-microservices",
             links: [
               {
-                label: "Microservices（Martin Fowler, James Lewis）",
-                url: "https://martinfowler.com/articles/microservices.html",
+                label: "James Lewis / Martin Fowler「Microservices」日本語訳",
+                url: "https://kimitok.hateblo.jp/entry/2014/11/09/211820",
               },
-              { label: "microservices.io", url: "https://microservices.io/" },
+              {
+                label:
+                  "マイクロサービスのサービス間通信の設計（Microsoft Learn）",
+                url: "https://learn.microsoft.com/ja-jp/azure/architecture/microservices/design/interservice-communication",
+              },
             ],
             summary:
               "異なる責務を持つサービスを、独立して開発、デプロイ、運用できるようにする構成を学ぶ。サービス間の通信が失敗したときに何が起こるのかを考えてみる。",
@@ -2815,8 +2928,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-eda",
             links: [
               {
-                label: 'What do you mean by "Event-Driven"?（Martin Fowler）',
-                url: "https://martinfowler.com/articles/201701-event-driven.html",
+                label:
+                  "イベント駆動型アーキテクチャ スタイル（Microsoft Learn）",
+                url: "https://learn.microsoft.com/ja-jp/azure/architecture/guide/architecture-styles/event-driven",
               },
             ],
             summary:
@@ -2828,12 +2942,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-cqrs",
             links: [
               {
-                label: "CQRS（Martin Fowler）",
-                url: "https://martinfowler.com/bliki/CQRS.html",
-              },
-              {
                 label: "CQRS パターン（Microsoft Learn）",
                 url: "https://learn.microsoft.com/ja-jp/azure/architecture/patterns/cqrs",
+              },
+              {
+                label: "CQRS パターン（AWS 規範ガイダンス）",
+                url: "https://docs.aws.amazon.com/ja_jp/prescriptive-guidance/latest/modernization-data-persistence/cqrs-pattern.html",
               },
             ],
             summary:
@@ -2845,12 +2959,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-event-sourcing",
             links: [
               {
-                label: "Event Sourcing（Martin Fowler）",
-                url: "https://martinfowler.com/eaaDev/EventSourcing.html",
-              },
-              {
                 label: "イベント ソーシング パターン（Microsoft Learn）",
                 url: "https://learn.microsoft.com/ja-jp/azure/architecture/patterns/event-sourcing",
+              },
+              {
+                label: "イベントソーシングパターン（AWS 規範ガイダンス）",
+                url: "https://docs.aws.amazon.com/ja_jp/prescriptive-guidance/latest/cloud-design-patterns/event-sourcing.html",
               },
             ],
             summary:
@@ -2864,8 +2978,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-be-test",
         links: [
           {
-            label: "The Practical Test Pyramid（Martin Fowler）",
-            url: "https://martinfowler.com/articles/practical-test-pyramid.html",
+            label: "FastAPI 公式ドキュメント「テスト」",
+            url: "https://fastapi.tiangolo.com/ja/tutorial/testing/",
           },
           {
             label: "Testcontainers 公式ドキュメント",
@@ -2955,10 +3069,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-in-linux",
         links: [
           {
+            label: "とほほのWWW入門「とほほのLinux入門」",
+            url: "https://www.tohoho-web.com/linux/index.html",
+          },
+          {
             label: "The Linux Command Line（William Shotts）",
             url: "https://linuxcommand.org/tlcl.php",
           },
-          { label: "Linux Journey", url: "https://labex.io/linuxjourney" },
         ],
         summary:
           "Linux のコマンドで、ファイルの操作やプログラムの実行をしてみる。多くのサーバーで使われている環境に慣れる。",
@@ -2969,8 +3086,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-in-shell",
         links: [
           {
-            label: "Bash Reference Manual（GNU）",
-            url: "https://www.gnu.org/software/bash/manual/bash.html",
+            label: "とほほのWWW入門「とほほのBash入門」",
+            url: "https://www.tohoho-web.com/ex/shell.html",
           },
           { label: "ShellCheck", url: "https://www.shellcheck.net/" },
         ],
@@ -2991,9 +3108,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-tcpip",
             links: [
               {
-                label:
-                  "Computer Networks: A Systems Approach「Internet Architecture」",
-                url: "https://book.systemsapproach.org/foundation/architecture.html",
+                label: "ネットワークエンジニアとして「TCP/IPとは」",
+                url: "https://www.infraexpert.com/study/tcpip.html",
               },
               {
                 label: "MDN「ブラウザーの動作の仕組み」",
@@ -3009,9 +3125,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-tcp-udp-quic",
             links: [
               {
-                label:
-                  "Computer Networks: A Systems Approach「End-to-End Protocols」",
-                url: "https://book.systemsapproach.org/e2e.html",
+                label: "ネットワークエンジニアとして「UDPとは」",
+                url: "https://www.infraexpert.com/study/tcpip12.html",
               },
               {
                 label: "HTTP/3 explained（Daniel Stenberg）",
@@ -3027,8 +3142,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-dns",
             links: [
               {
-                label: "How DNS Works（DNSimple のマンガ）",
-                url: "https://dnsimple.com/comics/how-dns-works/",
+                label: "JPRS「DNSのしくみと動作原理」",
+                url: "https://jprs.jp/related-info/guide/topics-column/no10.html",
               },
               {
                 label: "Cloudflare Learning Center「DNS とは？」",
@@ -3048,8 +3163,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-tls",
             links: [
               {
-                label: "The Illustrated TLS 1.3 Connection",
-                url: "https://tls13.xargs.org/",
+                label:
+                  "PKIちゃんねる「TLSハンドシェイクとは：TLS 1.3の鍵共有と証明書認証を図解」",
+                url: "https://pki-channel.com/ja/articles/what-is-tls-handshake",
               },
               {
                 label: "Let's Encrypt「はじめる」",
@@ -3070,8 +3186,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 label:
-                  "Computer Networks: A Systems Approach「Internetworking」",
-                url: "https://book.systemsapproach.org/internetworking/basic-ip.html",
+                  "ネットワークエンジニアとして「サブネットマスクとサブネットの違い」",
+                url: "https://www.infraexpert.com/study/ip6.html",
               },
             ],
             summary:
@@ -3083,12 +3199,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-routing-nat",
             links: [
               {
-                label: "Computer Networks: A Systems Approach「Routing」",
-                url: "https://book.systemsapproach.org/internetworking/routing.html",
-              },
-              {
                 label: "Cloudflare Learning Center「ルーティングとは？」",
                 url: "https://www.cloudflare.com/ja-jp/learning/network-layer/what-is-routing/",
+              },
+              {
+                label: "JPNIC インターネット10分講座「経路制御」",
+                url: "https://www.nic.ad.jp/ja/newsletter/No38/0800.html",
               },
               {
                 label: "ネットワークアドレス変換（Wikipedia）",
@@ -3121,8 +3237,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-nginx",
             links: [
               {
-                label: "nginx 公式「Beginner's Guide」",
-                url: "https://nginx.org/en/docs/beginners_guide.html",
+                label: "とほほのWWW入門「とほほのNginx入門」",
+                url: "https://www.tohoho-web.com/ex/nginx.html",
               },
               {
                 label: "NGINX Reverse Proxy（F5 ドキュメント）",
@@ -3182,8 +3298,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-vm",
             links: [
               {
-                label: "VirtualBox 公式マニュアル",
-                url: "https://www.virtualbox.org/manual/",
+                label:
+                  "gihyo.jp「Windows 11のHyper-VにUbuntu 24.04 LTSをインストールする」",
+                url: "https://gihyo.jp/admin/serial/01/ubuntu-recipe/0844",
               },
               {
                 label: "Multipass 公式ドキュメント",
@@ -3198,6 +3315,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-in-container-internals",
             links: [
+              {
+                label: "gihyo.jp「LXCで学ぶコンテナ入門 第2回 名前空間とは？」",
+                url: "https://gihyo.jp/admin/serial/01/linux_containers/0002",
+              },
+              {
+                label: "gihyo.jp「LXCで学ぶコンテナ入門 第3回 cgroupとは？」",
+                url: "https://gihyo.jp/admin/serial/01/linux_containers/0003",
+              },
               {
                 label: "Linux namespaces（man7.org）",
                 url: "https://man7.org/linux/man-pages/man7/namespaces.7.html",
@@ -3216,8 +3341,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-docker",
             links: [
               {
-                label: "Docker 公式ドキュメント「Docker Learn」",
-                url: "https://docs.docker.com/learn/",
+                label:
+                  "Docker ドキュメント日本語化プロジェクト「アプリケーションのコンテナ化」",
+                url: "https://docs.docker.jp/get-started/02_our_app.html",
               },
               {
                 label: "Docker ドキュメント日本語化プロジェクト",
@@ -3233,6 +3359,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-compose",
             links: [
               {
+                label:
+                  "Docker ドキュメント日本語化プロジェクト「Compose を始めましょう」",
+                url: "https://docs.docker.jp/compose/gettingstarted.html",
+              },
+              {
                 label: "Docker Compose 公式ドキュメント",
                 url: "https://docs.docker.com/compose/",
               },
@@ -3246,8 +3377,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-podman",
             links: [
               {
-                label: "Podman 公式ドキュメント「Getting Started」",
-                url: "https://podman.io/docs",
+                label: "とほほのWWW入門「Podman」",
+                url: "https://www.tohoho-web.com/docker/podman.html",
               },
               {
                 label: "Podman 公式チュートリアル「Rootless Podman」",
@@ -3276,6 +3407,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-helm",
             links: [
               {
+                label:
+                  "Helm 公式ドキュメント「クイックスタートガイド」（v3 日本語版）",
+                url: "https://helm.sh/ja/docs/v3/intro/quickstart/",
+              },
+              {
+                label:
+                  "Helm 公式ドキュメント「Chart テンプレートガイド 入門」（v3 日本語版）",
+                url: "https://helm.sh/ja/docs/v3/chart_template_guide/getting_started/",
+              },
+              {
                 label: "Helm 公式ドキュメント「Quickstart」",
                 url: "https://helm.sh/ja/docs/intro/quickstart/",
               },
@@ -3303,8 +3444,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://azure.microsoft.com/ja-jp/resources/cloud-computing-dictionary/types-of-cloud-computing",
               },
               {
-                label: "The NIST Definition of Cloud Computing（SP 800-145）",
-                url: "https://csrc.nist.gov/pubs/sp/800/145/final",
+                label:
+                  "IPA「NISTによるクラウドコンピューティングの定義」（SP 800-145 日本語訳、PDF）",
+                url: "https://www.ipa.go.jp/security/reports/oversea/nist/ug65p90000019cp4-att/begoj9000000buyd.pdf",
               },
             ],
             summary:
@@ -3319,7 +3461,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 label: "AWS 無料利用枠",
                 url: "https://aws.amazon.com/jp/free/",
               },
-              { label: "AWS Skill Builder", url: "https://skillbuilder.aws/" },
+              {
+                label: "Amazon EC2 の使用を開始する（AWS ドキュメント）",
+                url: "https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/EC2_GetStarted.html",
+              },
             ],
             summary:
               "AWS で、サーバーやストレージを用意して動かしてみる。無料で使える範囲と料金の仕組みを先に確かめる。",
@@ -3361,8 +3506,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-cloudflare",
             links: [
               {
-                label: "Cloudflare Workers「Get started」",
-                url: "https://developers.cloudflare.com/workers/get-started/guide/",
+                label:
+                  "KayのLogBook「初めてのWorkers開発（Hello Worldからデプロイまで）」",
+                url: "https://kaylog.io/cloudflare/deploy-first-worker/",
               },
               {
                 label: "Cloudflare Workers の料金",
@@ -3494,8 +3640,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://docs.aws.amazon.com/ja_jp/AmazonS3/latest/userguide/Welcome.html",
               },
               {
-                label: "Cloudflare R2 ドキュメント",
-                url: "https://developers.cloudflare.com/r2/",
+                label:
+                  "Google Cloud「コンソールでオブジェクト ストレージを確認する」",
+                url: "https://docs.cloud.google.com/storage/docs/discover-object-storage-console?hl=ja",
               },
             ],
             summary:
@@ -3525,8 +3672,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://docs.aws.amazon.com/ja_jp/AmazonRDS/latest/UserGuide/Welcome.html",
               },
               {
-                label: "Cloudflare D1 ドキュメント",
-                url: "https://developers.cloudflare.com/d1/",
+                label:
+                  "Google Cloud「Cloud Shell から Cloud SQL for PostgreSQL に接続する」",
+                url: "https://docs.cloud.google.com/sql/docs/postgres/connect-instance-cloud-shell?hl=ja",
               },
             ],
             summary:
@@ -3610,12 +3758,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://docs.aws.amazon.com/ja_jp/eventbridge/latest/userguide/eb-what-is.html",
               },
               {
-                label: "Cloudflare Workers「Cron Triggers」",
-                url: "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+                label: "EventBridge スケジューラの開始方法（AWS ドキュメント）",
+                url: "https://docs.aws.amazon.com/ja_jp/scheduler/latest/UserGuide/getting-started.html",
               },
               {
-                label: "Cloudflare Queues「Delivery guarantees」",
-                url: "https://developers.cloudflare.com/queues/reference/delivery-guarantees/",
+                label: "AWS Lambda「関数を使用するためのベストプラクティス」",
+                url: "https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/best-practices.html",
               },
             ],
             summary:
@@ -3637,12 +3785,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-vps",
             links: [
               {
-                label: "さくらのVPS マニュアル",
-                url: "https://manual.sakura.ad.jp/vps/",
+                label: "さくらのVPS マニュアル「サーバー作成後の最初の手順」",
+                url: "https://manual.sakura.ad.jp/vps/support/technical/first-steps.html",
               },
               {
-                label: "DigitalOcean「Initial Server Setup with Ubuntu」",
-                url: "https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu",
+                label: "さくらのVPS マニュアル",
+                url: "https://manual.sakura.ad.jp/vps/",
               },
             ],
             summary:
@@ -3654,8 +3802,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-vercel",
             links: [
               {
-                label: "Vercel 公式ドキュメント「Getting Started」",
-                url: "https://vercel.com/docs/getting-started-with-vercel",
+                label:
+                  "DevelopersIO「VercelにReactアプリケーションをデプロイしてみた」",
+                url: "https://dev.classmethod.jp/articles/shoma-deploying-react-application-on-vercel/",
               },
               { label: "Vercel の料金", url: "https://vercel.com/pricing" },
             ],
@@ -3668,8 +3817,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-netlify",
             links: [
               {
-                label: "Netlify 公式ドキュメント「Choose your path」",
-                url: "https://docs.netlify.com/start/choose-your-path/",
+                label: "Vite 公式ドキュメント「静的サイトのデプロイ」",
+                url: "https://ja.vite.dev/guide/static-deploy",
               },
               {
                 label: "Netlify の料金",
@@ -3719,8 +3868,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-flyio",
             links: [
               {
-                label: "Fly.io 公式ドキュメント「Getting Started」",
-                url: "https://docs.fly.io/getting-started",
+                label:
+                  "Under the Snow「Fly.ioを使う前に見ておきたい仕組みと料金」",
+                url: "https://blog.voltz.work/posts/fly-io-cloud-platform-complete-guide/",
               },
               {
                 label: "Fly.io の料金",
@@ -3780,8 +3930,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-ci",
             links: [
               {
-                label: "Continuous Integration（Martin Fowler）",
-                url: "https://martinfowler.com/articles/continuousIntegration.html",
+                label: "GitHub Docs「継続的インテグレーション」",
+                url: "https://docs.github.com/ja/actions/get-started/continuous-integration",
               },
             ],
             summary:
@@ -3793,8 +3943,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-cd",
             links: [
               {
-                label: "Continuous Delivery（Martin Fowler）",
-                url: "https://martinfowler.com/bliki/ContinuousDelivery.html",
+                label: "Martin Fowler's Bliki 日本語版「継続的デリバリー」",
+                url: "https://bliki-ja.github.io/ContinuousDelivery",
               },
               {
                 label: "DORA「Continuous delivery」",
@@ -3842,8 +3992,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-gitops",
             links: [
               {
-                label: "OpenGitOps「GitOps Principles」",
-                url: "https://opengitops.dev/",
+                label:
+                  "Azure Kubernetes Service 向け GitOps（Microsoft Learn）",
+                url: "https://learn.microsoft.com/ja-jp/azure/architecture/example-scenario/gitops-aks/gitops-blueprint-aks",
               },
             ],
             summary:
@@ -3855,8 +4006,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-argocd",
             links: [
               {
-                label: "Argo CD 公式ドキュメント「Getting Started」",
-                url: "https://argo-cd.readthedocs.io/en/stable/getting_started/",
+                label:
+                  "DevelopersIO「ローカル環境でKubernetesクラスタを構築し、Argo CDでGitOpsデプロイを体験してみた」",
+                url: "https://dev.classmethod.jp/articles/local-argocd-gitopps/",
               },
               {
                 label: "Argo CD 公式ドキュメント「Automated Sync Policy」",
@@ -3872,12 +4024,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-deploy-strategy",
             links: [
               {
-                label: "CanaryRelease（Martin Fowler）",
-                url: "https://martinfowler.com/bliki/CanaryRelease.html",
+                label: "AWS「デプロイ戦略」（AWS での DevOps の概要）",
+                url: "https://docs.aws.amazon.com/ja_jp/whitepapers/latest/introduction-devops-aws/deployment-strategies.html",
               },
               {
-                label: "BlueGreenDeployment（Martin Fowler）",
-                url: "https://martinfowler.com/bliki/BlueGreenDeployment.html",
+                label:
+                  "Publickey「Blue-Green Deployment」とは何か、マーチン・ファウラー氏の解説",
+                url: "https://www.publickey1.jp/blog/14/blue-green_deployment.html",
               },
             ],
             summary:
@@ -3889,8 +4042,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "ai-rollback",
             links: [
               {
-                label: "Google SRE Book「Release Engineering」",
-                url: "https://sre.google/sre-book/release-engineering/",
+                label:
+                  "Google Cloud「ロールバック、段階的なロールアウト、トラフィックの移行」",
+                url: "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration?hl=ja",
               },
             ],
             summary:
@@ -3912,8 +4066,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-terraform",
             links: [
               {
-                label: "Terraform 公式チュートリアル",
-                url: "https://developer.hashicorp.com/terraform/tutorials",
+                label:
+                  "Google Cloud「Terraform を使用して Compute Engine VM インスタンスを作成する」",
+                url: "https://docs.cloud.google.com/docs/terraform/create-vm-instance?hl=ja",
               },
             ],
             summary:
@@ -3925,12 +4080,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-opentofu",
             links: [
               {
-                label: "OpenTofu 公式ドキュメント",
-                url: "https://opentofu.org/docs/",
+                label: "y-ohgi's blog「OpenTofuことはじめ」",
+                url: "https://y-ohgi.blog/entry/2024/12/31/OpenTofu%E3%81%93%E3%81%A8%E3%81%AF%E3%81%98%E3%82%81",
               },
               {
-                label: "OpenTofu Manifesto",
-                url: "https://opentofu.org/manifesto/",
+                label: "Terraform使いがOpenTofuについて入門してみる",
+                url: "https://blog.masasuzu.net/entry/2025/02/04/185305",
               },
             ],
             summary:
@@ -3942,8 +4097,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-pulumi",
             links: [
               {
-                label: "Pulumi 公式ドキュメント「Get Started」",
-                url: "https://www.pulumi.com/docs/get-started/",
+                label: "Terraform使いがPulumiに入門しました",
+                url: "https://blog.masasuzu.net/entry/2023/12/16/000000",
               },
             ],
             summary:
@@ -3959,8 +4114,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://docs.aws.amazon.com/ja_jp/cdk/v2/guide/home.html",
               },
               {
-                label: "AWS CDK Workshop",
-                url: "https://catalog.us-east-1.prod.workshops.aws/workshops/10141411-0192-4021-afa8-2436f3c66bd8/en-US",
+                label:
+                  "チュートリアル: 最初の AWS CDK アプリを作成する（AWS ドキュメント）",
+                url: "https://docs.aws.amazon.com/ja_jp/cdk/v2/guide/hello-world.html",
               },
             ],
             summary:
@@ -4002,8 +4158,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-drift",
             links: [
               {
-                label: "Terraform 公式チュートリアル「Manage resource drift」",
-                url: "https://developer.hashicorp.com/terraform/tutorials/state/resource-drift",
+                label:
+                  "Qiita「planとplan -refresh-onlyの結果で、ドリフトを2種類に分類する」",
+                url: "https://qiita.com/eureka_/items/40e0b4ced50375a91f62",
               },
               {
                 label: "CloudFormation「スタックのドリフトの検出」",
@@ -4046,8 +4203,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://opentelemetry.io/ja/docs/",
               },
               {
-                label: "OpenTelemetry「Collector」",
-                url: "https://opentelemetry.io/docs/collector/",
+                label: "OpenTelemetry「コレクター」",
+                url: "https://opentelemetry.io/ja/docs/collector/",
               },
             ],
             summary:
@@ -4058,6 +4215,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-be-prometheus",
             links: [
+              {
+                label: "とほほのWWW入門「とほほのPrometheus入門」",
+                url: "https://www.tohoho-web.com/ex/prometheus.html",
+              },
               {
                 label: "Prometheus 公式ドキュメント「Getting started」",
                 url: "https://prometheus.io/docs/prometheus/latest/getting_started/",
@@ -4076,6 +4237,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-grafana",
             links: [
               {
+                label:
+                  "IIJ Bootcamp「Prometheusでアプリケーションを監視してみよう」",
+                url: "https://iij.github.io/bootcamp/cicd_infra/prometheus/",
+              },
+              {
                 label: "Grafana 公式ドキュメント「Get started」",
                 url: "https://grafana.com/docs/grafana/latest/fundamentals/getting-started/",
               },
@@ -4089,8 +4255,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-loki",
             links: [
               {
-                label: "Grafana Loki 公式ドキュメント「Get started」",
-                url: "https://grafana.com/docs/loki/latest/get-started/",
+                label:
+                  "SIOS Tech Lab「Grafana Loki 入門 (2) Grafana Loki のインストール」",
+                url: "https://tech-lab.sios.jp/archives/57693",
               },
             ],
             summary:
@@ -4115,8 +4282,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-sentry",
             links: [
               {
-                label: "Sentry 公式ドキュメント",
-                url: "https://docs.sentry.io/",
+                label: "gihyo.jp「Sentryで始めるエラートラッキング」",
+                url: "https://gihyo.jp/article/2024/06/misskey-13",
               },
               {
                 label: "Sentry「Breadcrumbs」",
@@ -4206,8 +4373,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-secrets",
             links: [
               {
-                label: "OWASP Secrets Management Cheat Sheet",
-                url: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+                label: "GitHub Docs「GitHub Actions でのシークレットの使用」",
+                url: "https://docs.github.com/ja/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
               },
               {
                 label: "GitHub「シークレット スキャン」",
@@ -4301,8 +4468,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-sli-slo-sla",
             links: [
               {
-                label: "Google SRE Book「Service Level Objectives」",
-                url: "https://sre.google/sre-book/service-level-objectives/",
+                label:
+                  "Google Cloud「SRE の基本（2021 年版）: SLI、SLA、SLO の比較」",
+                url: "https://cloud.google.com/blog/ja/products/devops-sre/sre-fundamentals-sli-vs-slo-vs-sla",
               },
             ],
             summary:
@@ -4314,8 +4482,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-error-budget",
             links: [
               {
-                label: "Google SRE Workbook「Implementing SLOs」",
-                url: "https://sre.google/workbook/implementing-slos/",
+                label:
+                  "Google Cloud「サービスのモニタリングにおけるコンセプト」",
+                url: "https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring?hl=ja",
               },
               {
                 label: "Google SRE Workbook「Error Budget Policy」",
@@ -4387,12 +4556,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-incident",
             links: [
               {
-                label: "Google SRE Book「Managing Incidents」",
-                url: "https://sre.google/sre-book/managing-incidents/",
+                label: "PagerDuty Incident Response Documentation 日本語版",
+                url: "https://ueokande.github.io/incident-response-docs-ja/",
               },
               {
-                label: "PagerDuty「Incident Response Guide」",
-                url: "https://docs.pagerduty.com/ops-guides/incident-response-guide",
+                label: "Google Cloud「インシデントと問題を管理する」",
+                url: "https://docs.cloud.google.com/architecture/framework/operational-excellence/manage-incidents-and-problems?hl=ja",
               },
               {
                 label: "danluu/post-mortems（公開ポストモーテム集）",
@@ -4408,8 +4577,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-in-postmortem",
             links: [
               {
-                label: "Google SRE Book「Postmortem Culture」",
-                url: "https://sre.google/sre-book/postmortem-culture/",
+                label:
+                  "PagerDuty Incident Response Documentation 日本語版「ポストモーテムプロセス」",
+                url: "https://ueokande.github.io/incident-response-docs-ja/after/post_mortem_process/",
               },
               {
                 label: "danluu/post-mortems（公開ポストモーテム集）",
@@ -4506,13 +4676,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-linear",
             links: [
               {
-                label:
-                  "Mathematics for Machine Learning（Deisenroth, Faisal, Ong）",
-                url: "https://mml-book.github.io/",
+                label: "線形代数のエッセンス（3Blue1BrownJapan）",
+                url: "https://www.youtube.com/playlist?list=PL5WufEA7WHQGX7Su06JzbPDXUQGOd0wlq",
               },
               {
-                label: "Essence of linear algebra（3Blue1Brown）",
-                url: "https://www.3blue1brown.com/topics/linear-algebra",
+                label: "Dive into Deep Learning 日本語版「線形代数」",
+                url: "https://ja.d2l.ai/chapter_preliminaries/linear-algebra.html",
               },
             ],
             summary:
@@ -4524,13 +4693,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-calculus",
             links: [
               {
-                label: "Essence of calculus（3Blue1Brown）",
-                url: "https://www.3blue1brown.com/topics/calculus",
+                label: "Chainer チュートリアル「微分の基礎」",
+                url: "https://tutorials.chainer.org/ja/04_Basics_of_Differential.html",
               },
               {
-                label:
-                  "Mathematics for Machine Learning（Deisenroth, Faisal, Ong）",
-                url: "https://mml-book.github.io/",
+                label: "Dive into Deep Learning 日本語版「微分積分」",
+                url: "https://ja.d2l.ai/chapter_preliminaries/calculus.html",
               },
             ],
             summary:
@@ -4559,12 +4727,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-optimization",
             links: [
               {
-                label: "Convex Optimization（Boyd, Vandenberghe）",
-                url: "https://web.stanford.edu/~boyd/cvxbook/",
+                label: "Dive into Deep Learning 日本語版「最適化アルゴリズム」",
+                url: "https://ja.d2l.ai/chapter_optimization/index.html",
               },
               {
-                label: "Dive into Deep Learning「Optimization Algorithms」",
-                url: "https://d2l.ai/chapter_optimization/index.html",
+                label: "Dive into Deep Learning 日本語版「制約付き最適化」",
+                url: "https://ja.d2l.ai/chapter_mdl-optimization/mdl-constrained-optimization-duality.html",
               },
             ],
             summary:
@@ -4579,8 +4747,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-ai-data",
         links: [
           {
-            label: "pandas 公式「Getting started tutorials」",
-            url: "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+            label: "東京大学 Pythonプログラミング入門「pandasライブラリ」",
+            url: "https://utokyo-ipp.github.io/7/7-1.html",
           },
           {
             label: "Kaggle Learn「Data Cleaning」",
@@ -4608,8 +4776,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developers.google.com/machine-learning/crash-course?hl=ja",
               },
               {
-                label: "scikit-learn「Supervised learning」",
-                url: "https://scikit-learn.org/stable/supervised_learning.html",
+                label:
+                  "東京大学 Pythonプログラミング入門「scikit-learnライブラリ」",
+                url: "https://utokyo-ipp.github.io/7/7-2.html",
               },
             ],
             summary:
@@ -4621,8 +4790,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-unsupervised",
             links: [
               {
-                label: "scikit-learn「Unsupervised learning」",
-                url: "https://scikit-learn.org/stable/unsupervised_learning.html",
+                label:
+                  "東京大学 Pythonプログラミング入門「scikit-learnライブラリ」",
+                url: "https://utokyo-ipp.github.io/7/7-2.html",
               },
             ],
             summary:
@@ -4634,13 +4804,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-self-supervised",
             links: [
               {
+                label: "Hugging Face LLM Course「マスク言語モデルの微調整」",
+                url: "https://huggingface.co/learn/llm-course/ja/chapter7/3",
+              },
+              {
                 label:
                   "Self-supervised learning: The dark matter of intelligence（Meta AI）",
                 url: "https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/",
-              },
-              {
-                label: "Dive into Deep Learning「Pretraining」",
-                url: "https://d2l.ai/chapter_natural-language-processing-pretraining/index.html",
               },
             ],
             summary:
@@ -4652,8 +4822,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-rl",
             links: [
               {
-                label: "Hugging Face Deep RL Course",
-                url: "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+                label: "慶應義塾大学 情報基礎２「人工知能を育てよう」",
+                url: "https://takashihattori.github.io/sfc-fit2-rl/",
               },
               {
                 label: "Gymnasium 公式ドキュメント",
@@ -4725,8 +4895,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developers.google.com/machine-learning/clustering?hl=ja",
               },
               {
-                label: "scikit-learn「Clustering」",
-                url: "https://scikit-learn.org/stable/modules/clustering.html",
+                label:
+                  "東京大学 Pythonプログラミング入門「scikit-learnライブラリ」",
+                url: "https://utokyo-ipp.github.io/7/7-2.html",
               },
             ],
             summary:
@@ -4738,8 +4909,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-dim-reduction",
             links: [
               {
-                label: "scikit-learn「Decomposing signals in components」",
-                url: "https://scikit-learn.org/stable/modules/decomposition.html",
+                label: "Qiita「pythonで主成分分析（情報Ⅱ 教員研修用教材）」",
+                url: "https://qiita.com/ereyester/items/b78b22a76a8f50006880",
               },
               {
                 label:
@@ -4766,8 +4937,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-nn",
             links: [
               {
-                label: "Neural networks（3Blue1Brown）",
-                url: "https://www.3blue1brown.com/topics/neural-networks",
+                label: "Google 機械学習集中講座「ニューラル ネットワーク」",
+                url: "https://developers.google.com/machine-learning/crash-course/neural-networks?hl=ja",
               },
               {
                 label: "TensorFlow Playground",
@@ -4783,12 +4954,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-activation-loss",
             links: [
               {
-                label: "Dive into Deep Learning「Multilayer Perceptrons」",
-                url: "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+                label: "Google 機械学習集中講座「活性化関数」",
+                url: "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions?hl=ja",
               },
               {
-                label: "PyTorch「Loss Functions」",
-                url: "https://docs.pytorch.org/docs/stable/nn.html#loss-functions",
+                label: "Google 機械学習集中講座「損失」",
+                url: "https://developers.google.com/machine-learning/crash-course/linear-regression/loss?hl=ja",
               },
             ],
             summary:
@@ -4800,12 +4971,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-backprop",
             links: [
               {
-                label: "Neural Networks: Zero to Hero（Andrej Karpathy）",
-                url: "https://karpathy.ai/zero-to-hero.html",
+                label: "Chainer チュートリアル「ニューラルネットワークの基礎」",
+                url: "https://tutorials.chainer.org/ja/13_Basics_of_Neural_Networks.html",
               },
               {
-                label: "CS231n「Backpropagation, Intuitions」",
-                url: "https://cs231n.github.io/optimization-2/",
+                label: "Dive into Deep Learning 日本語版「誤差逆伝播法」",
+                url: "https://ja.d2l.ai/chapter_multilayer-perceptrons/backprop.html",
               },
             ],
             summary:
@@ -4817,8 +4988,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-cnn",
             links: [
               {
-                label: "CS231n「Convolutional Neural Networks」",
-                url: "https://cs231n.github.io/convolutional-networks/",
+                label: "TensorFlow「畳み込みニューラルネットワーク」",
+                url: "https://www.tensorflow.org/tutorials/images/cnn?hl=ja",
               },
               {
                 label: "CNN Explainer",
@@ -4834,12 +5005,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-rnn-lstm",
             links: [
               {
-                label: "Understanding LSTM Networks（Christopher Olah）",
-                url: "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+                label:
+                  "LSTMネットワークの概要（Christopher Olah の記事の日本語訳）",
+                url: "https://qiita.com/KojiOhki/items/89cd7b69a8a6239d67ca",
               },
               {
-                label: "Dive into Deep Learning「Recurrent Neural Networks」",
-                url: "https://d2l.ai/chapter_recurrent-neural-networks/index.html",
+                label:
+                  "Dive into Deep Learning 日本語版「ゲート付きリカレントネットワーク」",
+                url: "https://ja.d2l.ai/chapter_recurrent-modern/lstm.html",
               },
             ],
             summary:
@@ -4851,8 +5024,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-transformer",
             links: [
               {
-                label: "The Illustrated Transformer（Jay Alammar）",
-                url: "https://jalammar.github.io/illustrated-transformer/",
+                label:
+                  "イラストでみるTransformer（The Illustrated Transformer の日本語訳）",
+                url: "https://tips-memo.com/translation-jayalmmar-transformer",
               },
               {
                 label: "Transformer Explainer",
@@ -4868,9 +5042,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-transfer",
             links: [
               {
-                label:
-                  "PyTorch「Transfer Learning for Computer Vision Tutorial」",
-                url: "https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html",
+                label: "TensorFlow「転移学習とファインチューニング」",
+                url: "https://www.tensorflow.org/tutorials/images/transfer_learning?hl=ja",
               },
               {
                 label: "Hugging Face「ファインチューニング」",
@@ -4896,8 +5069,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-sklearn",
             links: [
               {
-                label: "scikit-learn「Getting Started」",
-                url: "https://scikit-learn.org/stable/getting_started.html",
+                label:
+                  "東京大学 Pythonプログラミング入門「scikit-learnライブラリ」",
+                url: "https://utokyo-ipp.github.io/7/7-2.html",
               },
               {
                 label: "scikit-learn MOOC",
@@ -4913,8 +5087,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-pytorch",
             links: [
               {
-                label: "PyTorch 公式チュートリアル「Learn the Basics」",
-                url: "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+                label: "PyTorchチュートリアル（日本語翻訳版）「PyTorch入門」",
+                url: "https://yutaroogawa.github.io/pytorch_tutorials_jp/",
               },
             ],
             summary:
@@ -4947,8 +5121,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-jax",
             links: [
               {
-                label: "JAX 公式ドキュメント「Quickstart」",
-                url: "https://docs.jax.dev/en/latest/quickstart.html",
+                label: "Turing「今こそはじめるJAX/Flax入門 Part 1」",
+                url: "https://zenn.dev/turing_motors/articles/4a7e80c4a47b65",
               },
             ],
             summary:
@@ -4970,8 +5144,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-vision",
             links: [
               {
-                label: "CS231n: Deep Learning for Computer Vision",
-                url: "https://cs231n.stanford.edu/",
+                label: "TensorFlow 公式チュートリアル「画像の分類」",
+                url: "https://www.tensorflow.org/tutorials/images/classification?hl=ja",
               },
               {
                 label: "Ultralytics YOLO 公式ドキュメント（日本語）",
@@ -4991,8 +5165,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://huggingface.co/learn/llm-course/ja/chapter1/3",
               },
               {
-                label: "CS224N: Natural Language Processing with Deep Learning",
-                url: "https://web.stanford.edu/class/cs224n/",
+                label: "言語処理100本ノック 2025",
+                url: "https://nlp100.github.io/2025/ja/",
               },
             ],
             summary:
@@ -5004,12 +5178,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-speech",
             links: [
               {
-                label: "Hugging Face Audio Course",
-                url: "https://huggingface.co/learn/audio-course/chapter0/introduction",
+                label:
+                  "gihyo.jp「Pythonで音声認識モデルWhisperを使って文字起こし」",
+                url: "https://gihyo.jp/article/2024/12/monthly-python-2412",
               },
               {
-                label: "Whisper（GitHub）",
-                url: "https://github.com/openai/whisper",
+                label: "Hugging Face「テキスト読み上げ」",
+                url: "https://huggingface.co/docs/transformers/ja/tasks/text-to-speech",
               },
             ],
             summary:
@@ -5034,9 +5209,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-forecast",
             links: [
               {
-                label:
-                  "Forecasting: Principles and Practice（Hyndman, Athanasopoulos）",
-                url: "https://otexts.com/fpp3/",
+                label: "予測: 原理と実践 第3版（Hyndman, Athanasopoulos）",
+                url: "https://otexts.com/fppjp/",
               },
             ],
             summary:
@@ -5072,8 +5246,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-llm",
             links: [
               {
-                label: "Intro to Large Language Models（Andrej Karpathy）",
-                url: "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+                label: "Google 機械学習集中講座「大規模言語モデルの概要」",
+                url: "https://developers.google.com/machine-learning/crash-course/llm?hl=ja",
               },
               {
                 label: "Prompt Engineering Guide（日本語）",
@@ -5114,8 +5288,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developers.google.com/machine-learning/crash-course/embeddings?hl=ja",
               },
               {
-                label: "Sentence Transformers 公式ドキュメント",
-                url: "https://sbert.net/",
+                label: "Qiita「テキスト埋め込みモデル Ruri を使ってみる」",
+                url: "https://qiita.com/7shi/items/90c745833c7839e38c03",
               },
             ],
             summary:
@@ -5127,8 +5301,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-pre-post-training",
             links: [
               {
-                label: "State of GPT（Andrej Karpathy）",
-                url: "https://www.youtube.com/watch?v=bZQun8Y4L2A",
+                label:
+                  "Zenn「LLMの学習データの違い（事前学習・SFT・RLHF・DPO・RLVR）」",
+                url: "https://zenn.dev/podtech/articles/1c755a018de672",
               },
               {
                 label:
@@ -5145,8 +5320,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-image",
             links: [
               {
-                label: "Hugging Face Diffusion Models Course",
-                url: "https://huggingface.co/learn/diffusion-course/unit0/1",
+                label:
+                  "Zenn「ゼロから理解する拡散モデル① DDPMの数理とPytorch実装」",
+                url: "https://zenn.dev/dxclab/articles/bc9e25dcf984bc",
               },
               {
                 label: "Diffusers 公式ドキュメント（日本語）",
@@ -5175,8 +5351,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-rag",
             links: [
               {
-                label: "Hugging Face Cookbook「Advanced RAG」",
-                url: "https://huggingface.co/learn/cookbook/advanced_rag",
+                label:
+                  "Qiita「Ollama + 埋め込みでローカル RAG を最小構成で作ってみた」",
+                url: "https://qiita.com/hono_ai_labho/items/c9a40e481d4dd9c76fa5",
               },
               {
                 label: "Prompt Engineering Guide「RAG」",
@@ -5211,8 +5388,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             links: [
               {
                 label:
-                  "Illustrating Reinforcement Learning from Human Feedback（Hugging Face）",
-                url: "https://huggingface.co/blog/rlhf",
+                  "CyberAgent Developers Blog「LLMアライメント。２つの世界線」",
+                url: "https://developers.cyberagent.co.jp/blog/archives/53080/",
               },
               {
                 label: "Direct Preference Optimization（論文）",
@@ -5245,12 +5422,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-agent",
             links: [
               {
-                label: "Building effective agents（Anthropic）",
-                url: "https://www.anthropic.com/research/building-effective-agents",
+                label:
+                  "Claude のドキュメント「チュートリアル：ツールを使用するエージェントを構築する」",
+                url: "https://platform.claude.com/docs/ja/agents-and-tools/tool-use/build-a-tool-using-agent",
               },
               {
-                label: "Hugging Face Agents Course",
-                url: "https://huggingface.co/learn/agents-course/unit0/introduction",
+                label: "Building effective agents（Anthropic）",
+                url: "https://www.anthropic.com/research/building-effective-agents",
               },
             ],
             summary:
@@ -5303,8 +5481,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 label:
-                  "scikit-learn「Effect of model regularization on training and test error」",
-                url: "https://scikit-learn.org/stable/auto_examples/model_selection/plot_train_error_vs_test_error.html",
+                  "TensorFlow 公式チュートリアル「過学習と学習不足について知る」",
+                url: "https://www.tensorflow.org/tutorials/keras/overfit_and_underfit?hl=ja",
               },
             ],
             summary:
@@ -5315,6 +5493,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-ai-cv",
             links: [
+              {
+                label:
+                  "Helve Tech Blog「Scikit-learnのStratifiedKFoldクラスによる交差検証」",
+                url: "https://helve-blog.com/posts/python/sklearn-cross-validation/",
+              },
               {
                 label: "scikit-learn「Cross-validation」",
                 url: "https://scikit-learn.org/stable/modules/cross_validation.html",
@@ -5333,8 +5516,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=ja",
               },
               {
-                label: "scikit-learn「Metrics and scoring」",
-                url: "https://scikit-learn.org/stable/modules/model_evaluation.html",
+                label: "TensorFlow 公式チュートリアル「不均衡データの分類」",
+                url: "https://www.tensorflow.org/tutorials/structured_data/imbalanced_data?hl=ja",
               },
             ],
             summary:
@@ -5350,8 +5533,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developers.google.com/machine-learning/guides/rules-of-ml?hl=ja",
               },
               {
-                label: "scikit-learn「Dummy estimators」",
-                url: "https://scikit-learn.org/stable/modules/model_evaluation.html#dummy-estimators",
+                label:
+                  "まずは蝋の翼から。「テキトーに予測したベースラインを作成するDummyClassifierとDummyRegressorを試す」",
+                url: "https://knknkn.hatenablog.com/entry/2020/06/04/212516",
               },
             ],
             summary:
@@ -5363,12 +5547,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-leak",
             links: [
               {
-                label: "Kaggle Learn「Data Leakage」",
-                url: "https://www.kaggle.com/code/alexisbcook/data-leakage",
+                label:
+                  "セールスアナリティクス「時系列データの予測精度が良すぎたら疑う」",
+                url: "https://www.salesanalytics.co.jp/datascience/datascience416/",
               },
               {
-                label: "scikit-learn「Time Series Split」",
-                url: "https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split",
+                label: "Kaggle Learn「Data Leakage」",
+                url: "https://www.kaggle.com/code/alexisbcook/data-leakage",
               },
             ],
             summary:
@@ -5380,12 +5565,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-benchmark",
             links: [
               {
-                label: "Holistic Evaluation of Language Models（HELM）",
-                url: "https://crfm.stanford.edu/helm/",
+                label: "Swallow LLM「日本語LLM評価 - 評価について」",
+                url: "https://swallow-llm.github.io/evaluation/about.ja.html",
               },
               {
-                label: "LLM Evaluation Guidebook（Hugging Face）",
-                url: "https://huggingface.co/spaces/OpenEvals/evaluation-guidebook",
+                label: "Holistic Evaluation of Language Models（HELM）",
+                url: "https://crfm.stanford.edu/helm/",
               },
             ],
             summary:
@@ -5411,8 +5596,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://huggingface.co/docs/transformers/ja/quantization/overview",
               },
               {
-                label: "A Visual Guide to Quantization（Maarten Grootendorst）",
-                url: "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization",
+                label:
+                  "Qiita「量子化モデルを比較する：4bit・8bit化による速度と回答品質の変化」",
+                url: "https://qiita.com/aidocs/items/5b3e02369cfa34fc8867",
               },
             ],
             summary:
@@ -5424,12 +5610,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-distillation",
             links: [
               {
-                label: "Distilling the Knowledge in a Neural Network（論文）",
-                url: "https://arxiv.org/abs/1503.02531",
+                label: "Hugging Face「コンピュータビジョンにおける知識蒸留」",
+                url: "https://huggingface.co/docs/transformers/ja/tasks/knowledge_distillation_for_image_classification",
               },
               {
-                label: "PyTorch「Knowledge Distillation Tutorial」",
-                url: "https://docs.pytorch.org/tutorials/beginner/knowledge_distillation_tutorial.html",
+                label: "Distilling the Knowledge in a Neural Network（論文）",
+                url: "https://arxiv.org/abs/1503.02531",
               },
             ],
             summary:
@@ -5441,8 +5627,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-pruning",
             links: [
               {
-                label: "PyTorch「Pruning Tutorial」",
-                url: "https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html",
+                label:
+                  "PyTorchチュートリアル（日本語翻訳版）「8. モデル最適化」の枝刈り（Pruning）",
+                url: "https://yutaroogawa.github.io/pytorch_tutorials_jp/",
               },
               {
                 label: "The Lottery Ticket Hypothesis（論文）",
@@ -5458,9 +5645,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-batching",
             links: [
               {
-                label:
-                  "How continuous batching enables 23x throughput in LLM inference（Anyscale）",
-                url: "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+                label: "Hugging Face「連続バッチ処理」",
+                url: "https://huggingface.co/docs/transformers/ja/continuous_batching",
               },
             ],
             summary:
@@ -5485,12 +5671,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-onnx",
             links: [
               {
-                label: "ONNX Runtime 公式ドキュメント「Get Started」",
-                url: "https://onnxruntime.ai/docs/get-started/",
+                label: "Hugging Face「本番環境へのエクスポート」",
+                url: "https://huggingface.co/docs/transformers/ja/serialization",
               },
               {
-                label: "PyTorch「Export a PyTorch model to ONNX」",
-                url: "https://docs.pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html",
+                label: "ONNX Runtime 公式ドキュメント「Get Started」",
+                url: "https://onnxruntime.ai/docs/get-started/",
               },
             ],
             summary:
@@ -5502,13 +5688,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-vllm",
             links: [
               {
-                label: "vLLM 公式ドキュメント「Quickstart」",
-                url: "https://docs.vllm.ai/en/latest/getting_started/quickstart/",
+                label: "NTTPC「NVIDIA DGX B200でGPT-OSSを動かしてみた」",
+                url: "https://www.nttpc.co.jp/gpu/article/benchmark25.html",
               },
               {
-                label:
-                  "Efficient Memory Management for LLM Serving with PagedAttention（論文）",
-                url: "https://arxiv.org/abs/2309.06180",
+                label: "vLLM 公式ドキュメント「Quickstart」",
+                url: "https://docs.vllm.ai/en/latest/getting_started/quickstart/",
               },
             ],
             summary:
@@ -5527,8 +5712,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             url: "https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html",
           },
           {
-            label: "NIST AI Risk Management Framework",
-            url: "https://www.nist.gov/itl/ai-risk-management-framework",
+            label:
+              "NIST AI リスクマネジメントフレームワーク（AISI による日本語翻訳版）",
+            url: "https://aisi.go.jp/output/output_information/240704/",
           },
         ],
         summary:
@@ -5548,12 +5734,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-experiment-tracking",
             links: [
               {
-                label: "MLflow Tracking",
-                url: "https://mlflow.org/docs/latest/ml/tracking/",
+                label:
+                  "Weights & Biases のドキュメント「Experiments overview」（日本語）",
+                url: "https://docs.coreweave.com/ja/products/wandb/track",
               },
               {
-                label: "Weights & Biases「Experiments overview」",
-                url: "https://docs.coreweave.com/products/wandb/track",
+                label: "MLflow Tracking",
+                url: "https://mlflow.org/docs/latest/ml/tracking/",
               },
             ],
             summary:
@@ -5565,8 +5752,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-data-model-versioning",
             links: [
               {
-                label: "DVC 公式ドキュメント「Get Started」",
-                url: "https://doc.dvc.org/start",
+                label: "Zenn「DVC入門ガイド」",
+                url: "https://zenn.dev/m10k1/articles/2af4378a3eb7e6",
               },
               {
                 label: "MLflow Model Registry",
@@ -5582,8 +5769,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-reproducibility",
             links: [
               {
-                label: "PyTorch「Reproducibility」",
-                url: "https://docs.pytorch.org/docs/stable/notes/randomness.html",
+                label: "Qiita「AI for Scienceにおける再現性担保ガイド」",
+                url: "https://qiita.com/hisaho/items/2c5cbabe27f263441f9d",
               },
             ],
             summary:
@@ -5608,13 +5795,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-model-monitoring",
             links: [
               {
+                label: "Google 機械学習集中講座「パイプラインのモニタリング」",
+                url: "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring?hl=ja",
+              },
+              {
                 label:
                   "Google Cloud「MLOps: 機械学習における継続的デリバリーと自動化のパイプライン」",
                 url: "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning?hl=ja",
-              },
-              {
-                label: "Evidently AI「ML in production」ガイド",
-                url: "https://www.evidentlyai.com/ml-in-production/model-monitoring",
               },
             ],
             summary:
@@ -5626,12 +5813,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ai-drift",
             links: [
               {
-                label: "Evidently AI「What is data drift」",
-                url: "https://www.evidentlyai.com/ml-in-production/data-drift",
+                label:
+                  "Qiita「データドリフト vs コンセプトドリフト：何が変わると何が壊れる？」",
+                url: "https://qiita.com/Seine_A_Shintani/items/e0113b2495be827efdd3",
               },
               {
-                label: "Evidently AI「What is concept drift」",
-                url: "https://www.evidentlyai.com/ml-in-production/concept-drift",
+                label:
+                  "DATAFLUCT Tech Blog「機械学習の運用に欠かせないドリフト（Drift）の概念と重要性」",
+                url: "https://tech.datafluct.com/entry/20220323/1648028520",
               },
             ],
             summary:
@@ -5761,12 +5950,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-uikit",
             links: [
               {
-                label: "Apple「About app development with UIKit」",
-                url: "https://developer.apple.com/documentation/uikit/about-app-development-with-uikit",
+                label: "Apple「UIKitでのアプリ開発について」",
+                url: "https://developer.apple.com/jp/documentation/uikit/about-app-development-with-uikit",
               },
               {
-                label: "Apple「UIKit」ドキュメント",
-                url: "https://developer.apple.com/documentation/uikit",
+                label: "Apple「UIKit」ドキュメント（日本語）",
+                url: "https://developer.apple.com/jp/documentation/uikit",
               },
             ],
             summary:
@@ -5778,13 +5967,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-xcode",
             links: [
               {
-                label: "Apple「Xcode」ドキュメント",
-                url: "https://developer.apple.com/documentation/xcode",
+                label: "Apple「Xcode」ドキュメント（日本語）",
+                url: "https://developer.apple.com/jp/documentation/xcode",
               },
               {
-                label:
-                  "Apple「Running your app on simulated or physical devices」",
-                url: "https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices",
+                label: "Apple「シミュレータまたは実機でアプリを実行する」",
+                url: "https://developer.apple.com/jp/documentation/xcode/running-your-app-on-simulated-or-physical-devices",
               },
             ],
             summary:
@@ -5806,12 +5994,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-kotlin",
             links: [
               {
-                label: "Kotlin 公式ドキュメント「Get started」",
-                url: "https://kotlinlang.org/docs/getting-started.html",
+                label: "Android Developers「初めての Kotlin プログラム」",
+                url: "https://developer.android.com/codelabs/basic-android-kotlin-compose-first-program?hl=ja",
               },
               {
-                label: "Kotlin Koans",
-                url: "https://play.kotlinlang.org/koans/overview",
+                label: "とほほのWWW入門「とほほのKotlin入門」",
+                url: "https://www.tohoho-web.com/ex/kotlin.html",
               },
             ],
             summary:
@@ -5880,8 +6068,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-flutter",
             links: [
               {
-                label: "Flutter 公式「Flutter learning pathway」",
-                url: "https://docs.flutter.dev/learn/pathway",
+                label: "Zenn「いちから始めるFlutterモバイルアプリ開発」",
+                url: "https://zenn.dev/heyhey1028/books/flutter-basics",
               },
               {
                 label:
@@ -5898,12 +6086,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-rn",
             links: [
               {
-                label: "React Native 公式ドキュメント「Introduction」",
-                url: "https://reactnative.dev/docs/getting-started",
+                label: "Expo 公式チュートリアル（日本語）",
+                url: "https://docs.expo.dev/ja/tutorial/introduction/",
               },
               {
-                label: "Expo 公式チュートリアル",
-                url: "https://docs.expo.dev/tutorial/introduction/",
+                label: "React Native 公式ドキュメント「Introduction」",
+                url: "https://reactnative.dev/docs/getting-started",
               },
             ],
             summary:
@@ -5915,8 +6103,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-kmp",
             links: [
               {
-                label: "Kotlin Multiplatform 公式ドキュメント「Get started」",
-                url: "https://kotlinlang.org/docs/multiplatform/get-started.html",
+                label:
+                  "Android Developers「Kotlin マルチプラットフォームを既存のプロジェクトに追加する」",
+                url: "https://developer.android.com/kotlin/multiplatform/migrate?hl=ja",
               },
             ],
             summary:
@@ -5928,8 +6117,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-cmp",
             links: [
               {
-                label: "Compose Multiplatform 公式ドキュメント",
-                url: "https://kotlinlang.org/docs/multiplatform/compose-multiplatform.html",
+                label:
+                  "PLAY DEVELOPERS BLOG「Compose MultiplatformでのAndroid/iOSアプリ開発を試してみた」",
+                url: "https://developers.play.jp/entry/2026/04/01/100000",
               },
             ],
             summary:
@@ -5958,8 +6148,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-capacitor",
             links: [
               {
-                label: "Capacitor 公式ドキュメント",
-                url: "https://capacitorjs.com/docs",
+                label:
+                  "Capacitor 公式ドキュメント「Capacitorのインストール」（日本語）",
+                url: "https://capacitorjs.jp/docs/getting-started",
               },
             ],
             summary:
@@ -5971,8 +6162,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-pwa",
             links: [
               {
-                label: "web.dev「Learn PWA」",
-                url: "https://web.dev/learn/pwa",
+                label: "MDN「CycleTracker」（PWA のチュートリアル）",
+                url: "https://developer.mozilla.org/ja/docs/Web/Progressive_web_apps/Tutorials/CycleTracker",
               },
               {
                 label: "MDN「プログレッシブウェブアプリ」",
@@ -6024,12 +6215,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-qt",
             links: [
               {
-                label: "Qt 公式ドキュメント「Getting Started with Qt」",
-                url: "https://doc.qt.io/qt-6/gettingstarted.html",
+                label:
+                  "Qiita「【Python／GUI】PySide6のチュートリアル、作りました」",
+                url: "https://qiita.com/karakuri-t910/items/9d418a4edab081990243",
               },
               {
-                label: "Qt for Python 公式ドキュメント",
-                url: "https://doc.qt.io/qtforpython-6/",
+                label: "Qt 公式ドキュメント「Getting Started with Qt」",
+                url: "https://doc.qt.io/qt-6/gettingstarted.html",
               },
             ],
             summary:
@@ -6071,8 +6263,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-appkit",
             links: [
               {
-                label: "Apple「AppKit」ドキュメント",
-                url: "https://developer.apple.com/documentation/appkit",
+                label: "Apple「AppKit」ドキュメント（日本語）",
+                url: "https://developer.apple.com/jp/documentation/appkit",
               },
             ],
             summary:
@@ -6085,8 +6277,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-avalonia",
             links: [
               {
-                label: "Avalonia 公式ドキュメント「Get Started」",
-                url: "https://docs.avaloniaui.net/docs/get-started/",
+                label: "Avalonia Docs JP「始める」",
+                url: "https://avalonia-docs-ja.pages.dev/docs/getting-started/",
               },
             ],
             summary:
@@ -6098,8 +6290,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-gtk",
             links: [
               {
-                label: "GTK 公式「Getting Started with GTK」",
-                url: "https://docs.gtk.org/gtk4/getting_started.html",
+                label: "vivacocoa.jp「GTK4 ウィンドウ」",
+                url: "https://vivacocoa.jp/cpp/gtk4/gtk4_window.php",
               },
             ],
             summary: "GTK で、Linux のデスクトップで動くアプリを作ってみる。",
@@ -6124,8 +6316,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.android.com/media/camera/choose-camera-library?hl=ja",
               },
               {
-                label: "Apple「Core Location」",
-                url: "https://developer.apple.com/documentation/corelocation",
+                label: "Apple「Core Location」（日本語）",
+                url: "https://developer.apple.com/jp/documentation/corelocation",
               },
             ],
             summary:
@@ -6141,8 +6333,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.android.com/training/permissions/requesting?hl=ja",
               },
               {
-                label: "Apple「Requesting access to protected resources」",
-                url: "https://developer.apple.com/documentation/uikit/requesting-access-to-protected-resources",
+                label: "Apple「保護されたリソースへのアクセス要求」",
+                url: "https://developer.apple.com/jp/documentation/uikit/requesting-access-to-protected-resources",
               },
             ],
             summary:
@@ -6158,8 +6350,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.android.com/guide/components/activities/activity-lifecycle?hl=ja",
               },
               {
-                label: "Apple「Managing your app's life cycle」",
-                url: "https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle",
+                label: "Apple「アプリのライフサイクルの管理」",
+                url: "https://developer.apple.com/jp/documentation/uikit/managing-your-app-s-life-cycle",
               },
             ],
             summary:
@@ -6175,8 +6367,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.android.com/develop/background-work/background-tasks?hl=ja",
               },
               {
-                label: "Apple「Background Tasks」",
-                url: "https://developer.apple.com/documentation/backgroundtasks",
+                label: "Apple「Background Tasks」（日本語）",
+                url: "https://developer.apple.com/jp/documentation/backgroundtasks",
               },
             ],
             summary:
@@ -6193,8 +6385,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.android.com/training/data-storage?hl=ja",
               },
               {
-                label: "Apple「SwiftData」",
-                url: "https://developer.apple.com/documentation/swiftdata",
+                label: "Apple「SwiftData」（日本語）",
+                url: "https://developer.apple.com/jp/documentation/swiftdata",
               },
             ],
             summary:
@@ -6224,8 +6416,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-sync",
             links: [
               {
-                label: "Local-first software（Ink & Switch）",
-                url: "https://www.inkandswitch.com/essay/local-first/",
+                label:
+                  "Android Developers「オフライン ファースト アプリを作成する」",
+                url: "https://developer.android.com/topic/architecture/data-layer/offline-first?hl=ja",
               },
               { label: "crdt.tech", url: "https://crdt.tech/" },
             ],
@@ -6242,8 +6435,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.android.com/studio/profile?hl=ja",
               },
               {
-                label: "Apple「Improving your app's performance」",
-                url: "https://developer.apple.com/documentation/xcode/improving-your-app-s-performance",
+                label: "Apple「アプリのパフォーマンスの改善」",
+                url: "https://developer.apple.com/jp/documentation/xcode/improving-your-app-s-performance",
               },
             ],
             summary:
@@ -6273,8 +6466,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.android.com/guide/app-bundle?hl=ja",
               },
               {
-                label: "Electron Forge 公式ドキュメント",
-                url: "https://www.electronforge.io/",
+                label:
+                  "Electron 公式チュートリアル「アプリケーションのパッケージ」",
+                url: "https://www.electronjs.org/ja/docs/latest/tutorial/tutorial-packaging",
               },
             ],
             summary:
@@ -6286,8 +6480,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-code-signing",
             links: [
               {
-                label: "Apple「About Code Signing」",
-                url: "https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Introduction/Introduction.html",
+                label: "Apple「macOSでのアプリのコード署名プロセス」",
+                url: "https://support.apple.com/ja-jp/guide/security/sec3ad8e6e53/web",
               },
               {
                 label: "Android Developers「アプリへの署名」",
@@ -6320,8 +6514,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-mo-desktop-distribution",
             links: [
               {
-                label: "Apple「Notarizing macOS software before distribution」",
-                url: "https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution",
+                label: "Apple「配信前にmacOSソフトウェアを公証する」",
+                url: "https://developer.apple.com/jp/documentation/security/notarizing-macos-software-before-distribution",
               },
               {
                 label: "Microsoft Learn「MSIX とは」",
@@ -6341,8 +6535,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.android.com/training/data-storage/room/migrating-db-versions?hl=ja",
               },
               {
-                label: "Apple「SchemaMigrationPlan」",
-                url: "https://developer.apple.com/documentation/swiftdata/schemamigrationplan",
+                label: "Apple「SchemaMigrationPlan」（日本語）",
+                url: "https://developer.apple.com/jp/documentation/swiftdata/schemamigrationplan",
               },
             ],
             summary:
@@ -6434,7 +6628,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                   "AtCoder「C++入門 AtCoder Programming Guide for beginners (APG4b)」",
                 url: "https://atcoder.jp/contests/apg4b",
               },
-              { label: "Learn C++", url: "https://www.learncpp.com/" },
+              {
+                label: "江添亮のC++入門",
+                url: "https://ezoeryou.github.io/cpp-intro/",
+              },
               {
                 label: "cpprefjp（C++ 日本語リファレンス）",
                 url: "https://cpprefjp.github.io/",
@@ -6470,8 +6667,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://doc.rust-jp.rs/book-ja/",
               },
               {
-                label: "Rustlings",
-                url: "https://github.com/rust-lang/rustlings",
+                label: "Rust By Example 日本語版",
+                url: "https://doc.rust-jp.rs/rust-by-example-ja/",
               },
             ],
             summary:
@@ -6551,12 +6748,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-bevy",
             links: [
               {
-                label: "Bevy 公式「Quick Start」",
-                url: "https://bevy.org/learn/quick-start/introduction/",
+                label: "Zenn「インベーダーゲームを作って Bevy の基礎を学ぶ」",
+                url: "https://zenn.dev/st_little/articles/learn-the-basics-of-bevy-by-making-an-invader-game",
               },
               {
-                label: "Tainted Coders「Bevy Tutorial: Pong」",
-                url: "https://taintedcoders.com/bevy/tutorials/pong-tutorial",
+                label: "Bevy 公式「Quick Start」",
+                url: "https://bevy.org/learn/quick-start/introduction/",
               },
             ],
             summary:
@@ -6568,8 +6765,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-raylib",
             links: [
               {
-                label: "raylib Introduction Course",
-                url: "https://github.com/raysan5/raylib-intro-course",
+                label:
+                  "Think IT「「C/C++」の「RayLib」でコンソールゲーム「Color」を開発してみよう」",
+                url: "https://thinkit.co.jp/article/39345",
               },
               {
                 label: "raylib examples",
@@ -6607,12 +6805,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-monogame",
             links: [
               {
-                label: "MonoGame 公式「Building 2D Games with MonoGame」",
-                url: "https://docs.monogame.net/articles/tutorials/building_2d_games/",
+                label:
+                  "ドクロモエ「２Dゲームライブラリ MonoGame のインストール方法」",
+                url: "https://dokuro.moe/dotnet8-csharp-how-to-install-monogame/",
               },
               {
-                label: "MonoGame 公式ドキュメント「Getting Started」",
-                url: "https://docs.monogame.net/articles/getting_started/",
+                label: "MonoGame 公式「Building 2D Games with MonoGame」",
+                url: "https://docs.monogame.net/articles/tutorials/building_2d_games/",
               },
             ],
             summary:
@@ -6650,12 +6849,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://webglfundamentals.org/webgl/lessons/ja/webgl-3d-camera.html",
               },
               {
-                label: "LearnOpenGL「Transformations」",
-                url: "https://learnopengl.com/Getting-started/Transformations",
+                label: "MDN「ウェブの行列計算」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/WebGL_API/Matrix_math_for_the_web",
               },
               {
-                label: "Essence of linear algebra（3Blue1Brown）",
-                url: "https://www.3blue1brown.com/topics/linear-algebra",
+                label: "3Blue1BrownJapan「線形代数のエッセンス」",
+                url: "https://www.youtube.com/playlist?list=PL5WufEA7WHQGX7Su06JzbPDXUQGOd0wlq",
               },
             ],
             summary:
@@ -6667,8 +6866,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-pipeline",
             links: [
               {
-                label: "LearnOpenGL「Hello Triangle」",
-                url: "https://learnopengl.com/Getting-started/Hello-Triangle",
+                label: "MDN「基本の 3D 理論の解説」",
+                url: "https://developer.mozilla.org/ja/docs/Games/Techniques/3D_on_the_web/Basic_theory",
               },
               {
                 label:
@@ -6698,8 +6897,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-lighting",
             links: [
               {
-                label: "LearnOpenGL「Basic Lighting」",
-                url: "https://learnopengl.com/Lighting/Basic-Lighting",
+                label: "WebGLFundamentals「WebGL三次元点光源」（日本語）",
+                url: "https://webglfundamentals.org/webgl/lessons/ja/webgl-3d-lighting-point.html",
               },
             ],
             summary:
@@ -6711,8 +6910,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-raytracing",
             links: [
               {
-                label: "Ray Tracing in One Weekend",
-                url: "https://raytracing.github.io/books/RayTracingInOneWeekend.html",
+                label: "週末レイトレーシング 第一週（翻訳）",
+                url: "https://inzkyk.xyz/ray_tracing_in_one_weekend/week_1/",
               },
             ],
             summary:
@@ -6724,16 +6923,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-pbr",
             links: [
               {
-                label: "three.js Manual「Materials」",
-                url: "https://threejs.org/manual/pages/materials.html",
+                label: "ICS MEDIA「Three.jsのさまざまなマテリアル」",
+                url: "https://ics.media/tutorial-three/material_variation/",
               },
               {
-                label: "LearnOpenGL「PBR Lighting」",
-                url: "https://learnopengl.com/PBR/Lighting",
-              },
-              {
-                label: "LearnOpenGL「PBR Theory」",
-                url: "https://learnopengl.com/PBR/Theory",
+                label: "Zenn「基礎からはじめる物理ベースレンダリング」",
+                url: "https://zenn.dev/mebiusbox/books/619c81d2fbeafd",
               },
             ],
             summary:
@@ -6750,8 +6945,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://webgpufundamentals.org/webgpu/lessons/ja/webgpu-timing.html",
               },
               {
-                label: "RenderDoc 公式ドキュメント",
-                url: "https://renderdoc.org/docs/index.html",
+                label:
+                  "CyberAgent「RenderDocの使い方をステップバイステップで解説」",
+                url: "https://developers.cyberagent.co.jp/blog/archives/38917/",
               },
             ],
             summary:
@@ -6771,7 +6967,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         under: [
           {
             id: "tm-ga-opengl",
-            links: [{ label: "LearnOpenGL", url: "https://learnopengl.com/" }],
+            links: [
+              {
+                label: "床井浩平「GLFW による OpenGL 入門」（PDF）",
+                url: "https://tokoik.github.io/GLFWdraft.pdf",
+              },
+            ],
             summary:
               "OpenGL で、三角形を一つ画面に描いてみる。多くの環境で動き、資料も多い描画の仕組みに触れられる。",
             timing: "いつでも",
@@ -6781,12 +6982,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-vulkan",
             links: [
               {
-                label: "Khronos Vulkan Tutorial",
-                url: "https://docs.vulkan.org/tutorial/latest/00_Introduction.html",
+                label: "やっていくVulkan入門",
+                url: "https://chaosplant.tech/do/vulkan/",
               },
               {
-                label: "Vulkan Guide（Khronos）",
-                url: "https://docs.vulkan.org/guide/latest/index.html",
+                label: "Khronos Vulkan Tutorial",
+                url: "https://docs.vulkan.org/tutorial/latest/00_Introduction.html",
               },
             ],
             summary:
@@ -6841,16 +7042,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-metal",
             links: [
               {
-                label: "Apple「Drawing a triangle with Metal 4」",
-                url: "https://developer.apple.com/documentation/metal/drawing-a-triangle-with-metal-4",
+                label: "Apple「Metal 4で三角形を描く」",
+                url: "https://developer.apple.com/jp/documentation/metal/drawing-a-triangle-with-metal-4",
+              },
+              {
+                label: "Apple「Metal」ドキュメント（日本語）",
+                url: "https://developer.apple.com/jp/documentation/metal",
               },
               {
                 label: "Metal Tutorial「Hello Triangle」",
                 url: "https://metaltutorial.com/Lesson%201%3A%20Hello%20Metal/2.%20Hello%20Triangle/",
-              },
-              {
-                label: "Apple「Metal」ドキュメント",
-                url: "https://developer.apple.com/documentation/metal",
               },
             ],
             summary:
@@ -6877,8 +7078,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.mozilla.org/ja/docs/Games/Tutorials/2D_breakout_game_pure_JavaScript",
               },
               {
-                label: "Game Programming Patterns「Game Loop」",
-                url: "https://gameprogrammingpatterns.com/game-loop.html",
+                label: "MDN「ビデオゲームの構造」",
+                url: "https://developer.mozilla.org/ja/docs/Games/Anatomy",
               },
               {
                 label: "Fix Your Timestep!（Glenn Fiedler）",
@@ -6894,12 +7095,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-ai",
             links: [
               {
-                label: "Unity Learn「Adding AI Navigation」（Roll-a-Ball）",
-                url: "https://learn.unity.com/course/roll-a-ball/tutorial/adding-ai-navigation",
+                label:
+                  "Unity マニュアル「エージェントに一連の地点を巡回させる」",
+                url: "https://docs.unity3d.com/ja/2022.3/Manual/nav-AgentPatrol.html",
               },
               {
-                label: "Red Blob Games「Implementation of A*」",
-                url: "https://www.redblobgames.com/pathfinding/a-star/implementation.html",
+                label: "Qiita「よくわかるA*(A-star)アルゴリズム」",
+                url: "https://qiita.com/2dgames_jp/items/f29e915357c1decbc4b7",
               },
               {
                 label: "Game Programming Patterns「State」",
@@ -6915,12 +7117,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-physics",
             links: [
               {
-                label: "The Nature of Code「Forces」",
-                url: "https://natureofcode.com/forces/",
+                label:
+                  "かしろすのITラボ「FPS固定と固定タイムステップの違い｜C++での実装とすり抜け対策」",
+                url: "https://kashiroslog.com/game_development/fps_fixed_timestep/",
               },
               {
-                label: "Gaffer On Games「Integration Basics」",
-                url: "https://gafferongames.com/post/integration_basics/",
+                label: "The Nature of Code「Forces」",
+                url: "https://natureofcode.com/forces/",
               },
               {
                 label: "Box2D 公式「Hello Box2D」",
@@ -6936,12 +7139,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-ecs",
             links: [
               {
-                label: "Bevy 公式「Quick Start: ECS」",
-                url: "https://bevy.org/learn/quick-start/getting-started/ecs/",
+                label:
+                  "Qiita「ECS (Entity Component System) ざっくり概念解説」",
+                url: "https://qiita.com/aobat/items/262293651fbbd696c171",
               },
               {
-                label: "Game Programming Patterns「Component」",
-                url: "https://gameprogrammingpatterns.com/component.html",
+                label: "Bevy 公式「Quick Start: ECS」",
+                url: "https://bevy.org/learn/quick-start/getting-started/ecs/",
               },
             ],
             summary:
@@ -6953,12 +7157,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-state-machine",
             links: [
               {
-                label: "GDQuest「Make a Finite State Machine in Godot 4」",
-                url: "https://www.gdquest.com/tutorial/godot/design-patterns/finite-state-machine/",
+                label:
+                  "Game Foundry Studio「UnityでStateMachineを作ってみる 前編」",
+                url: "https://crdg.jp/studio-tech-1/2025/09/08/1004/",
               },
               {
-                label: "Game Programming Patterns「State」",
-                url: "https://gameprogrammingpatterns.com/state.html",
+                label: "GDQuest「Make a Finite State Machine in Godot 4」",
+                url: "https://www.gdquest.com/tutorial/godot/design-patterns/finite-state-machine/",
               },
             ],
             summary:
@@ -6975,9 +7180,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://docs.godotengine.org/ja/4.x/getting_started/first_2d_game/03.coding_the_player.html",
               },
               {
-                label:
-                  "Aleksandr Hovhannisyan「Performant Game Loops in JavaScript」",
-                url: "https://www.aleksandrhovhannisyan.com/blog/javascript-game-loop/",
+                label: "MDN「Window: requestAnimationFrame() メソッド」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/Window/requestAnimationFrame",
               },
               {
                 label: "Fix Your Timestep!（Glenn Fiedler）",
@@ -7003,8 +7207,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-client-server",
             links: [
               {
-                label: "Colyseus「Phaser: Real Time Multiplayer Tutorial」",
-                url: "https://docs.colyseus.io/learn/tutorial/phaser",
+                label:
+                  "PlayCanvas「Colyseusを使ったリアルタイムマルチプレイヤー」",
+                url: "https://developer.playcanvas.com/ja/tutorials/real-time-multiplayer-colyseus/",
               },
               {
                 label: "Gabriel Gambetta「Fast-Paced Multiplayer」",
@@ -7020,12 +7225,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-sync",
             links: [
               {
-                label: "Colyseus「Phaser #2: Linear Interpolation」",
-                url: "https://docs.colyseus.io/learn/tutorial/phaser/linear-interpolation",
+                label: "Photon Fusion 2「3 - 予測」",
+                url: "https://doc.photonengine.com/ja-jp/fusion/v2/tutorials/host-mode-basics/3-prediction",
               },
               {
-                label: "Colyseus「Phaser #3: Client Predicted Input」",
-                url: "https://docs.colyseus.io/learn/tutorial/phaser/client-predicted-input",
+                label: "Colyseus「Phaser #2: Linear Interpolation」",
+                url: "https://docs.colyseus.io/learn/tutorial/phaser/linear-interpolation",
               },
               {
                 label:
@@ -7043,13 +7248,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             links: [
               {
                 label:
-                  "Gabriel Gambetta「Fast-Paced Multiplayer: Sample Code and Live Demo」",
-                url: "https://www.gabrielgambetta.com/client-side-prediction-live-demo.html",
+                  "Unreal Engine「ネットワーク エミュレーションを使用する」",
+                url: "https://dev.epicgames.com/documentation/ja-jp/unreal-engine/using-network-emulation-in-unreal-engine",
               },
               {
                 label:
-                  "Unity Netcode for GameObjects「Testing multiplayer games with artificial network conditions」",
-                url: "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.7/manual/tutorials/testing/testing_with_artificial_conditions.html",
+                  "Gabriel Gambetta「Fast-Paced Multiplayer: Sample Code and Live Demo」",
+                url: "https://www.gabrielgambetta.com/client-side-prediction-live-demo.html",
               },
               {
                 label: "Gabriel Gambetta「Lag Compensation」",
@@ -7075,8 +7280,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-modeling",
             links: [
               {
-                label: "Blender Studio「Modeling the Watering Can」",
-                url: "https://studio.blender.org/training/blender-fundamentals-45-lts/blender_4-5_lts_modeling-the-watering-can/",
+                label: "デジタルハリウッド「ブレンダー（Blender）の使い方」",
+                url: "https://school.dhw.co.jp/course/3dcg/contents/r_blender-how-to-beginner.html",
               },
               {
                 label: "Blender マニュアル（日本語）「モデリング」",
@@ -7092,12 +7297,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-ga-blender",
             links: [
               {
-                label: "Blender Studio「Blender Fundamentals 4.5 LTS」",
-                url: "https://studio.blender.org/training/blender-fundamentals-45-lts/",
+                label: "デジタルハリウッド「ブレンダー（Blender）の使い方」",
+                url: "https://school.dhw.co.jp/course/3dcg/contents/r_blender-how-to-beginner.html",
               },
               {
-                label: "Blender Studio「Importing & Exporting」",
-                url: "https://studio.blender.org/training/blender-fundamentals-45-lts/blender_4-5_lts_importing-exporting/",
+                label:
+                  "PERSC JOURNAL「BlenderのglTFのエクスポートとインポート」",
+                url: "https://journal.persc.jp/blender-gltf-export-import/",
               },
               {
                 label:
@@ -7238,8 +7444,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             links: [
               {
                 label:
-                  "Unity Learn「1.1 - VR Project Setup」（Create with VR）",
-                url: "https://learn.unity.com/course/create-with-vr/unit/vr-basics/tutorial/1-1-vr-project-setup",
+                  "フレームシンセシス「Unity VR開発メモ（XR Interaction Toolkit）」",
+                url: "https://tech.framesynthesis.co.jp/unity/xr/",
               },
               {
                 label: "XR Interaction Simulator",
@@ -7255,8 +7461,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-webxr",
             links: [
               {
-                label: "Meta「WebXR First Steps」",
-                url: "https://github.com/meta-quest/webxr-first-steps",
+                label: "MDN「移動、向き、モーション: WebXR の例」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/WebXR_Device_API/Movement_and_motion",
               },
               {
                 label: "WebXR Samples",
@@ -7298,13 +7504,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-visionos",
             links: [
               {
+                label: "Apple Developer「最初のvisionOSアプリを作成する」",
+                url: "https://developer.apple.com/jp/documentation/visionos/creating-your-first-visionos-app",
+              },
+              {
                 label:
                   "Apple「Add depth to your app」（Develop in Swift Tutorials）",
                 url: "https://developer.apple.com/tutorials/develop-in-swift/add-depth-to-your-app",
-              },
-              {
-                label: "Apple Developer「Creating your first visionOS app」",
-                url: "https://developer.apple.com/documentation/visionos/creating-your-first-visionos-app",
               },
             ],
             summary:
@@ -7326,14 +7532,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-pose",
             links: [
               {
-                label:
-                  "MDN「Movement, orientation, and motion: A WebXR example」",
-                url: "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Movement_and_motion",
+                label: "MDN「移動、向き、モーション: WebXR の例」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/WebXR_Device_API/Movement_and_motion",
               },
               {
-                label:
-                  "MDN「Spaces and reference spaces: Spatial tracking in WebXR」",
-                url: "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Spatial_tracking",
+                label: "MDN「WebXR の基礎」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/WebXR_Device_API/Fundamentals",
               },
             ],
             summary:
@@ -7345,9 +7549,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-input",
             links: [
               {
-                label:
-                  "Meta「WebXR First Steps」Chapter 2: Working with Controllers",
-                url: "https://github.com/meta-quest/webxr-first-steps/blob/main/tutorial/chapter2.md",
+                label: "Qiita「UnityEditorでXRの基本動作を実装」",
+                url: "https://qiita.com/m-bibou-hash/items/2faf67287c053f6d7953",
               },
               {
                 label: "XR Interaction Simulator",
@@ -7393,8 +7596,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://cbagames.jp/2026/08/23/unity-ar-foundation-guide/",
               },
               {
-                label: "Immersive Web SDK「Chapter 11: Scene Understanding」",
-                url: "https://iwsdk.dev/guides/11-scene-understanding.html",
+                label: "ARCore「アンカーの使用」",
+                url: "https://developers.google.com/ar/develop/anchors?hl=ja",
               },
               {
                 label: "AR Foundation「Anchors」",
@@ -7410,12 +7613,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-occlusion",
             links: [
               {
-                label: "Immersive Web SDK「Chapter 15: Depth Occlusion」",
-                url: "https://iwsdk.dev/guides/15-depth-occlusion.html",
+                label:
+                  "ARCore「AR Foundation Android アプリで Depth を使用する」",
+                url: "https://developers.google.com/ar/develop/unity-arf/depth/developer-guide?hl=ja",
               },
               {
-                label: "AR Foundation「Occlusion」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/features/occlusion.html",
+                label: "Immersive Web SDK「Chapter 15: Depth Occlusion」",
+                url: "https://iwsdk.dev/guides/15-depth-occlusion.html",
               },
             ],
             summary:
@@ -7457,16 +7661,18 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             links: [
               {
                 label:
+                  "gihyo.jp「VR上のオブジェクトを「触る」「つかむ」「持ち運ぶ」仕組みを実装しよう」",
+                url: "https://gihyo.jp/article/2023/12/vr-apps-development-guide-03",
+              },
+              {
+                label:
+                  'Qiita「XR Interaction Toolkitのサンプルから理解する"つかむ処理"」',
+                url: "https://qiita.com/OKsaiyowa/items/746de627b0f8d75fb903",
+              },
+              {
+                label:
                   "Unity Learn「2.3 - Near-Far and Ray Interactors」（Create with VR）",
                 url: "https://learn.unity.com/course/create-with-vr/unit/vr-events-and-interactions/tutorial/2-3-near-far-and-ray-interactors",
-              },
-              {
-                label: "Immersive Web SDK「Chapter 6: Built-in Interactions」",
-                url: "https://iwsdk.dev/guides/06-built-in-interactions.html",
-              },
-              {
-                label: "XR Interaction Toolkit「Near-Far Interactor」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/near-far-interactor.html",
               },
             ],
             summary:
@@ -7478,13 +7684,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-grab",
             links: [
               {
-                label:
-                  "Unity Learn「1.3 - Grabbable GameObjects」（Create with VR）",
-                url: "https://learn.unity.com/course/create-with-vr/unit/vr-basics/tutorial/1-3-grabbable-gameobjects",
+                label: "Qiita「UnityEditorでXRの基本動作を実装」",
+                url: "https://qiita.com/m-bibou-hash/items/2faf67287c053f6d7953",
               },
               {
-                label: "Immersive Web SDK「Chapter 6: Built-in Interactions」",
-                url: "https://iwsdk.dev/guides/06-built-in-interactions.html",
+                label:
+                  "gihyo.jp「VR上のオブジェクトを「触る」「つかむ」「持ち運ぶ」仕組みを実装しよう」",
+                url: "https://gihyo.jp/article/2023/12/vr-apps-development-guide-03",
               },
               {
                 label: "XR Interaction Toolkit「XR Grab Interactable」",
@@ -7500,12 +7706,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-spatial-ui",
             links: [
               {
-                label: "Unity Learn「2.4 - User Interface」（Create with VR）",
-                url: "https://learn.unity.com/course/create-with-vr/unit/vr-events-and-interactions/tutorial/2-4-user-interface-2",
+                label: "Qiita「Apple Vision Pro でカメラに追従するUIの作り方」",
+                url: "https://qiita.com/Cova8bitdot/items/3c5c8145c957b18045f0",
               },
               {
-                label: "XR Interaction Toolkit「Lazy Follow」",
-                url: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.3/manual/lazy-follow.html",
+                label: "Unity Learn「2.4 - User Interface」（Create with VR）",
+                url: "https://learn.unity.com/course/create-with-vr/unit/vr-events-and-interactions/tutorial/2-4-user-interface-2",
               },
             ],
             summary:
@@ -7527,16 +7733,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-stereo",
             links: [
               {
-                label: "Three.js Demos「Stereo Rig Sandbox」",
-                url: "https://threejsdemos.com/demos/camera/stereo-rig-lab",
+                label:
+                  "MDN「レンダリングと WebXR フレームアニメーションコールバック」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/WebXR_Device_API/Rendering",
               },
               {
                 label: "Chrome DevTools「Analyze runtime performance」",
                 url: "https://developer.chrome.com/docs/devtools/performance?hl=ja",
               },
               {
-                label: "three.js「StereoEffect」",
-                url: "https://threejs.org/docs/pages/StereoEffect.html",
+                label: "Three.js Demos「Stereo Rig Sandbox」",
+                url: "https://threejsdemos.com/demos/camera/stereo-rig-lab",
               },
             ],
             summary:
@@ -7553,8 +7760,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
               },
               {
                 label:
-                  "Apple Developer「Analyzing the performance of your visionOS app」",
-                url: "https://developer.apple.com/documentation/visionos/analyzing-the-performance-of-your-visionos-app",
+                  "Apple Developer「visionOSアプリのパフォーマンスを解析中」",
+                url: "https://developer.apple.com/jp/documentation/visionos/analyzing-the-performance-of-your-visionos-app",
               },
             ],
             summary:
@@ -7566,12 +7773,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-locomotion",
             links: [
               {
-                label: "Unity Learn「1.2 - VR Locomotion」（Create with VR）",
-                url: "https://learn.unity.com/course/create-with-vr/unit/vr-basics/tutorial/1-2-vr-locomotion",
+                label: "gihyo.jp「VR開発の基礎「移動と酔い対策」を点検しよう」",
+                url: "https://gihyo.jp/article/2023/11/vr-apps-development-guide-02",
               },
               {
-                label: "Immersive Web SDK「Chapter 6: Built-in Interactions」",
-                url: "https://iwsdk.dev/guides/06-built-in-interactions.html",
+                label: "Qiita「UnityEditorでXRの基本動作を実装」",
+                url: "https://qiita.com/m-bibou-hash/items/2faf67287c053f6d7953",
               },
               {
                 label: "XR Interaction Toolkit「Locomotion」",
@@ -7598,12 +7805,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-boundary",
             links: [
               {
-                label: "MDN「Using bounded reference spaces」",
-                url: "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Bounded_reference_spaces",
+                label: "MDN「XRBoundedReferenceSpace」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/XRBoundedReferenceSpace",
               },
               {
-                label: "MDN「XRSession: end()」",
-                url: "https://developer.mozilla.org/en-US/docs/Web/API/XRSession/end",
+                label: "MDN「WebXR セッションの起動と停止」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/WebXR_Device_API/Startup_and_shutdown",
               },
             ],
             summary:
@@ -7615,12 +7822,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-spatial-data",
             links: [
               {
-                label: "Immersive Web「WebXR Privacy and Security Explainer」",
-                url: "https://immersive-web.github.io/webxr/privacy-security-explainer.html",
+                label: "Apple Developer「ARKitデータへのアクセスを設定中」",
+                url: "https://developer.apple.com/jp/documentation/visionos/setting-up-access-to-arkit-data",
               },
               {
-                label: "Apple Developer「Setting up access to ARKit data」",
-                url: "https://developer.apple.com/documentation/visionos/setting-up-access-to-arkit-data",
+                label: "Immersive Web「WebXR Privacy and Security Explainer」",
+                url: "https://immersive-web.github.io/webxr/privacy-security-explainer.html",
               },
             ],
             summary:
@@ -7632,12 +7839,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-xr-permission-fallback",
             links: [
               {
-                label: "Immersive Web SDK「Camera access」",
-                url: "https://iwsdk.dev/guides/13-camera-access.html",
-              },
-              {
                 label: "MDN「MediaDevices: getUserMedia() メソッド」",
                 url: "https://developer.mozilla.org/ja/docs/Web/API/MediaDevices/getUserMedia",
+              },
+              {
+                label: "MDN「権限 API の使用」",
+                url: "https://developer.mozilla.org/ja/docs/Web/API/Permissions_API/Using_the_Permissions_API",
               },
             ],
             summary:
@@ -7754,12 +7961,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-arduino",
             links: [
               {
-                label: "Arduino 公式「Getting Started」",
-                url: "https://docs.arduino.cc/learn/starting-guide/getting-started-arduino/",
+                label:
+                  "Arduino 公式ドキュメント日本語訳「Arduinoを使い始める」",
+                url: "https://garretlab.web.fc2.com/arduino.cc/docs/learn/starting-guide/getting-started-arduino/",
               },
               {
-                label: "Arduino 公式「Built-in Examples」",
-                url: "https://docs.arduino.cc/built-in-examples/",
+                label: "garretlab「Arduinoサンプルプログラム解説」",
+                url: "https://garretlab.web.fc2.com/arduino/examples/",
               },
             ],
             summary:
@@ -7771,12 +7979,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-esp32",
             links: [
               {
-                label: "ESP-IDF Programming Guide「Get Started」",
-                url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html",
+                label: "CHIRIMEN「WiFi経由でセンサーデータを送信する」",
+                url: "https://chirimen.org/electronics/sending-sensor-data-over-wifi.html",
               },
               {
-                label: "ESP-IDF Programming Guide「Wi-Fi」",
-                url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi.html",
+                label: "ESP-IDF Programming Guide「Get Started」",
+                url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html",
               },
             ],
             summary:
@@ -7788,12 +7996,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-pico",
             links: [
               {
-                label: "Raspberry Pi「Pico documentation」",
-                url: "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+                label: "Indoor Corgi「Raspberry Pi Pico C言語開発の始め方」",
+                url: "https://www.indoorcorgielec.com/resources/pico/csdk/",
               },
               {
-                label: "MicroPython「Quick reference for the RP2」",
-                url: "https://docs.micropython.org/en/latest/rp2/quickref.html",
+                label:
+                  "MicroPython 日本語ドキュメント「RP2 用クイックリファレンス」",
+                url: "https://micropython-docs-ja.readthedocs.io/ja/latest/rp2/quickref.html",
               },
             ],
             summary:
@@ -7805,8 +8014,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-stm32",
             links: [
               {
-                label: "STM32 MCU Wiki",
-                url: "https://wiki.st.com/stm32mcu/wiki/Main_Page",
+                label:
+                  "STマイクロエレクトロニクス「STM32マイコン体験実習（導入編）」",
+                url: "https://www.stmcu.jp/video/handson/stm32_handson_introduction/",
               },
               {
                 label: "STM32CubeIDE（ST）",
@@ -7849,13 +8059,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-circuit",
             links: [
               {
-                label: "SparkFun「What is Electricity?」",
-                url: "https://learn.sparkfun.com/tutorials/what-is-electricity",
+                label: "CHIRIMEN「電気とは何か」",
+                url: "https://chirimen.org/electronics/what-is-electricity",
               },
               {
-                label:
-                  "SparkFun「Voltage, Current, Resistance, and Ohm's Law」",
-                url: "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law",
+                label: "CHIRIMEN「電圧、電流、抵抗とオームの法則」",
+                url: "https://chirimen.org/electronics/voltage-current-resistance-and-ohms-law",
               },
             ],
             summary:
@@ -7866,11 +8075,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-em-digital",
             links: [
-              { label: "Nand2Tetris", url: "https://www.nand2tetris.org/" },
               {
-                label: "SparkFun「Digital Logic」",
-                url: "https://learn.sparkfun.com/tutorials/digital-logic",
+                label: "CHIRIMEN「デジタルロジック」",
+                url: "https://chirimen.org/electronics/digital-logic",
               },
+              { label: "Nand2Tetris", url: "https://www.nand2tetris.org/" },
             ],
             summary:
               "0 と 1 の信号を組み合わせて計算や記憶をする、論理回路の仕組みを学ぶ。コンピュータの中で足し算がどう行われているのかが分かる。",
@@ -7881,16 +8090,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-power-parts",
             links: [
               {
-                label: "SparkFun「Resistors」",
-                url: "https://learn.sparkfun.com/tutorials/resistors",
+                label: "CHIRIMEN「抵抗器」",
+                url: "https://chirimen.org/electronics/resistors",
               },
               {
-                label: "SparkFun「Capacitors」",
-                url: "https://learn.sparkfun.com/tutorials/capacitors",
+                label: "CHIRIMEN「コンデンサ」",
+                url: "https://chirimen.org/electronics/capacitors",
               },
               {
-                label: "SparkFun「Transistors」",
-                url: "https://learn.sparkfun.com/tutorials/transistors",
+                label: "CHIRIMEN「トランジスタ」",
+                url: "https://chirimen.org/electronics/transistors",
               },
             ],
             summary:
@@ -7902,8 +8111,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-multimeter",
             links: [
               {
-                label: "SparkFun「How to Use a Multimeter」",
-                url: "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter",
+                label: "CHIRIMEN「テスターの使い方」",
+                url: "https://chirimen.org/electronics/how-to-use-a-multimeter",
               },
             ],
             summary:
@@ -7915,8 +8124,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-scope-la",
             links: [
               {
-                label: "SparkFun「How to Use an Oscilloscope」",
-                url: "https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope",
+                label: "CHIRIMEN「オシロスコープの使い方」",
+                url: "https://chirimen.org/electronics/how-to-use-an-oscilloscope",
               },
               {
                 label: "sigrok / PulseView",
@@ -7976,8 +8185,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-rtos",
             links: [
               {
-                label: "FreeRTOS「What is An RTOS?」",
-                url: "https://www.freertos.org/Documentation/01-FreeRTOS-quick-start/01-Beginners-guide/01-RTOS-fundamentals",
+                label:
+                  "TOPPERSプロジェクト「ソフトウェアプラットフォームとRTOSの基礎」",
+                url: "https://toppers.jp/trac_user/ev3pf/raw-attachment/wiki/seminar_text/SPF%E3%81%A8RTOS%E3%81%AE%E5%9F%BA%E7%A4%8E2021.pdf",
               },
             ],
             summary:
@@ -7989,12 +8199,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-baremetal",
             links: [
               {
-                label: "Interrupt「From Zero to main(): Bare metal C」",
-                url: "https://interrupt.nordicsemi.com/blog/zero-to-main-1/",
+                label: "Zenn「STM32F3Discoveryでベアメタル開発Part1」",
+                url: "https://zenn.dev/132005/articles/41a604e5ece2c2",
               },
               {
-                label: "Bare metal programming guide（cpq）",
-                url: "https://github.com/cpq/bare-metal-programming-guide",
+                label: "Interrupt「From Zero to main(): Bare metal C」",
+                url: "https://interrupt.nordicsemi.com/blog/zero-to-main-1/",
               },
             ],
             summary:
@@ -8006,16 +8216,16 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-gpio-pwm-adc",
             links: [
               {
-                label: "Arduino「Digital Pins」",
-                url: "https://docs.arduino.cc/learn/microcontrollers/digital-pins/",
+                label: "Arduino 公式ドキュメント日本語訳「デジタルピン」",
+                url: "https://garretlab.web.fc2.com/arduino.cc/docs/learn/microcontrollers/digital-pins/",
               },
               {
-                label: "Arduino「Basics of PWM」",
-                url: "https://docs.arduino.cc/learn/microcontrollers/analog-output/",
+                label: "Arduino 公式ドキュメント日本語訳「PWMの基本」",
+                url: "https://garretlab.web.fc2.com/arduino.cc/docs/learn/microcontrollers/analog-output/",
               },
               {
-                label: "SparkFun「Analog to Digital Conversion」",
-                url: "https://learn.sparkfun.com/tutorials/analog-to-digital-conversion",
+                label: "CHIRIMEN「アナログ-デジタル変換 (ADC)」",
+                url: "https://chirimen.org/electronics/analog-to-digital-conversion",
               },
             ],
             summary:
@@ -8027,13 +8237,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-interrupt-timer-dma",
             links: [
               {
-                label:
-                  "Interrupt「A Practical guide to ARM Cortex-M Exception Handling」",
-                url: "https://interrupt.nordicsemi.com/blog/arm-cortex-m-exceptions-and-nvic/",
+                label: "CHIRIMEN「Arduinoにおけるプロセッサ割り込み」",
+                url: "https://chirimen.org/electronics/processor-interrupts-with-arduino",
               },
               {
-                label: "STM32 MCU Wiki「Getting started with DMA」",
-                url: "https://wiki.st.com/stm32mcu/wiki/Getting_started_with_DMA",
+                label:
+                  "STマイクロエレクトロニクス AN4031「STM32F2、STM32F4、および STM32F7 シリーズの DMA コントローラの使用」",
+                url: "https://www.st.com/resource/ja/application_note/an4031-using-the-stm32f2-stm32f4-and-stm32f7-series-dma-controller-stmicroelectronics.pdf",
               },
             ],
             summary:
@@ -8045,12 +8255,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-freertos",
             links: [
               {
-                label: "FreeRTOS 公式「Beginner's guide」",
-                url: "https://www.freertos.org/Documentation/01-FreeRTOS-quick-start/01-Beginners-guide/00-Overview",
+                label: "Lang-ship「ESP32のFreeRTOS入門 その3 マルチタスク」",
+                url: "https://lang-ship.com/blog/work/esp32-freertos-l03-multitask/",
               },
               {
-                label: "Mastering the FreeRTOS Real Time Kernel（GitHub）",
-                url: "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book",
+                label:
+                  "Lang-ship「ESP32のFreeRTOS入門 その6 セマフォとミューテックス」",
+                url: "https://lang-ship.com/blog/work/esp32-freertos-l06-semaphore-mutex/",
+              },
+              {
+                label: "FreeRTOS 公式「Beginner's guide」",
+                url: "https://www.freertos.org/Documentation/01-FreeRTOS-quick-start/01-Beginners-guide/00-Overview",
               },
             ],
             summary:
@@ -8062,8 +8277,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-zephyr",
             links: [
               {
-                label: "Zephyr 公式「Getting Started Guide」",
-                url: "https://docs.zephyrproject.org/latest/develop/getting_started/index.html",
+                label:
+                  "ZEPエンジニアリング「高移植性リアルタイムOS『Zephyr』入門」",
+                url: "https://www.zep.co.jp/magazine/nxp_zephyr_1/",
               },
             ],
             summary:
@@ -8075,13 +8291,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-jtag-swd",
             links: [
               {
-                label: "OpenOCD User's Guide",
-                url: "https://openocd.org/doc/html/index.html",
+                label: "Interface「オープンソース OpenOCD 入門」（CQ出版）",
+                url: "https://interface.cqpub.co.jp/wp-content/uploads/interface/2015/03/if03_096.pdf",
               },
               {
-                label:
-                  "Interrupt「A Deep Dive into ARM Cortex-M Debug Interfaces」",
-                url: "https://interrupt.nordicsemi.com/blog/a-deep-dive-into-arm-cortex-m-debug-interfaces/",
+                label: "OpenOCD User's Guide",
+                url: "https://openocd.org/doc/html/index.html",
               },
             ],
             summary:
@@ -8103,16 +8318,17 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-uart-i2c-spi",
             links: [
               {
-                label: "SparkFun「Serial Communication」",
-                url: "https://learn.sparkfun.com/tutorials/serial-communication",
+                label: "CHIRIMEN「シリアル通信」",
+                url: "https://chirimen.org/electronics/serial-communication",
               },
               {
-                label: "SparkFun「I2C」",
-                url: "https://learn.sparkfun.com/tutorials/i2c",
+                label: "CHIRIMEN「I2C」",
+                url: "https://chirimen.org/electronics/i2c",
               },
               {
-                label: "SparkFun「Serial Peripheral Interface (SPI)」",
-                url: "https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi",
+                label:
+                  "CHIRIMEN「SPI（シリアルペリフェラルインターフェース）」",
+                url: "https://chirimen.org/electronics/serial-peripheral-interface-spi",
               },
             ],
             summary:
@@ -8124,8 +8340,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-can",
             links: [
               {
-                label: "CSS Electronics「CAN Bus Explained」",
-                url: "https://www.csselectronics.com/pages/can-bus-simple-intro-tutorial",
+                label: "マクニカ「CAN通信プロトコルの基礎」",
+                url: "https://emb.macnica.co.jp/articles/33225/",
               },
             ],
             summary:
@@ -8137,13 +8353,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-ble-wifi",
             links: [
               {
-                label:
-                  "Nordic Developer Academy「Bluetooth Low Energy Fundamentals」",
-                url: "https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/",
+                label: "araisun.com「はじめてのBLE通信、iOSからESP32のLチカ」",
+                url: "https://araisun.com/esp32-bluetooth-blink-led/",
               },
               {
-                label: "Bluetooth SIG「Bluetooth Technology Overview」",
-                url: "https://www.bluetooth.com/learn-about-bluetooth/tech-overview/",
+                label: "ムセンコネクト「無線通信規格の種類を一覧比較」",
+                url: "https://www.musen-connect.co.jp/blog/course/planning/wireless-technology-comparison/",
               },
             ],
             summary:
@@ -8154,11 +8369,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-em-mqtt",
             links: [
-              { label: "MQTT.org", url: "https://mqtt.org/" },
               {
-                label: "HiveMQ「MQTT Essentials」",
-                url: "https://www.hivemq.com/mqtt/",
+                label: "CHIRIMEN「MQTT入門」",
+                url: "https://chirimen.org/electronics/introduction-to-mqtt",
               },
+              { label: "MQTT.org", url: "https://mqtt.org/" },
             ],
             summary:
               "MQTT で、機器からサーバーへセンサーの値を送ってみる。基板上の部品間通信とは異なる層の問題であることを確かめる。",
@@ -8178,11 +8393,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-em-fpga",
             links: [
-              { label: "HDLBits", url: "https://hdlbits.01xz.net/" },
               {
-                label: "Nandland – Learn FPGA, VHDL & Verilog",
-                url: "https://nandland.com/",
+                label: "CHIRIMEN「FPGAはどうやって動いているのか」",
+                url: "https://chirimen.org/electronics/how-does-an-fpga-work",
               },
+              { label: "HDLBits", url: "https://hdlbits.01xz.net/" },
             ],
             summary:
               "回路の構成を後から書き換えられる FPGA で、簡単な回路を作ってみる。ハードウェアの動きを、プログラムのような言葉で書く方法を知る。",
@@ -8192,11 +8407,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-em-hdl",
             links: [
-              { label: "HDLBits", url: "https://hdlbits.01xz.net/" },
               {
-                label: "ChipVerify「Verilog Tutorial」",
-                url: "https://chipverify.com/verilog/verilog-tutorial",
+                label:
+                  "京都大学 計算機科学実験及演習3「Verilog-HDLによる回路記述」",
+                url: "https://isle3hw.kuis.kyoto-u.ac.jp/kuis_le3a_hdl.pdf",
               },
+              { label: "HDLBits", url: "https://hdlbits.01xz.net/" },
             ],
             summary:
               "Verilog、SystemVerilog、VHDL などのハードウェア記述言語で、簡単な回路を書いてみる。命令を順に実行するプログラムとの違いを確かめる。",
@@ -8207,12 +8423,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-synthesis-timing",
             links: [
               {
-                label: "Verilator 公式ドキュメント",
-                url: "https://verilator.org/guide/latest/",
+                label: "VLSI.JP「OpenLANEと半導体設計入門」",
+                url: "https://vlsi.jp/learn_lsi.html",
               },
               {
-                label: "Yosys 公式ドキュメント",
-                url: "https://yosyshq.readthedocs.io/projects/yosys/en/latest/",
+                label: "Verilator 公式ドキュメント",
+                url: "https://verilator.org/guide/latest/",
               },
               {
                 label: "OpenSTA（静的タイミング解析、GitHub）",
@@ -8238,8 +8454,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-pcb",
             links: [
               {
-                label: "SparkFun「PCB Basics」",
-                url: "https://learn.sparkfun.com/tutorials/pcb-basics",
+                label: "CHIRIMEN「PCB基板の基礎」",
+                url: "https://chirimen.org/electronics/pcb-basics",
               },
               {
                 label: "KiCad「Getting Started in KiCad」",
@@ -8255,6 +8471,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-kicad",
             links: [
               {
+                label:
+                  "ソースに絡まるエスカルゴ「KiCadでの回路図作成から発注用基板データ出力までのやり方」",
+                url: "https://rikoubou.hatenablog.com/entry/2024/08/19/174058",
+              },
+              {
                 label: "KiCad「Getting Started in KiCad」（日本語）",
                 url: "https://docs.kicad.org/9.0/ja/getting_started_in_kicad/getting_started_in_kicad.html",
               },
@@ -8267,8 +8488,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-easyeda",
             links: [
               {
-                label: "EasyEDA 公式ドキュメント",
-                url: "https://docs.easyeda.com/en/Introduction/Introduction-to-EasyEDA/index.html",
+                label:
+                  "JLCPCB「EasyEDAで初めてのPCB設計：ゼロから発注までの全手順」",
+                url: "https://jlcpcb.com/jp/blog/easyeda-pcb-design-for-beginners",
               },
             ],
             summary: "EasyEDA で、ブラウザから回路図と基板を設計してみる。",
@@ -8296,13 +8518,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-em-bom-manufacturing",
             links: [
               {
-                label:
-                  "JLCPCB「Bill of Materials (BOM) File for PCB Assembly」",
-                url: "https://jlcpcb.com/help/article/bill-of-materials-for-pcb-assembly",
+                label: "JLCPCB「PCBアセンブリの部品表(BOM)ファイル」",
+                url: "https://jlcpcb.com/jp/help/article/bill-of-materials-for-pcb-assembly",
               },
               {
-                label: "JLCPCB「PCB Manufacturing & Assembly Capabilities」",
-                url: "https://jlcpcb.com/capabilities/pcb-capabilities",
+                label: "JLCPCB「プリント基板の製造と組立能力」",
+                url: "https://jlcpcb.com/jp/capabilities/pcb-capabilities",
               },
             ],
             summary:
@@ -8337,8 +8558,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             url: "https://docs.aws.amazon.com/ja_jp/iot/latest/developerguide/what-is-aws-iot.html",
           },
           {
-            label: "OWASP IoT Top 10",
-            url: "https://owasp.org/www-project-internet-of-things/",
+            label: "IPA「IoT開発におけるセキュリティ設計の手引き」",
+            url: "https://www.ipa.go.jp/security/iot/iotguide.html",
           },
         ],
         summary:
@@ -8350,8 +8571,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-em-control",
         links: [
           {
-            label: "Feedback Systems（Åström, Murray）",
-            url: "https://fbswiki.org/",
+            label: "制御工学ブログ「PID制御の基本理論と設計法」",
+            url: "https://blog.control-theory.com/entry/pid-control",
           },
         ],
         summary:
@@ -8458,8 +8679,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-cs-algo",
             links: [
               {
-                label: "VisuAlgo「Sorting」",
-                url: "https://visualgo.net/en/sorting",
+                label: "アルゴリズムビジュアル大事典（アニメーション）",
+                url: "https://yutaka-watanobe.github.io/star-aida/books/",
               },
               {
                 label: "AtCoder Beginners Selection",
@@ -8478,7 +8699,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-cs-ds",
             links: [
-              { label: "VisuAlgo", url: "https://visualgo.net/en" },
+              {
+                label: "アルゴリズムビジュアル大事典（アニメーション）",
+                url: "https://yutaka-watanobe.github.io/star-aida/books/",
+              },
               {
                 label: "Open Data Structures（日本語訳）",
                 url: "https://sites.google.com/view/open-data-structures-ja/home",
@@ -8503,9 +8727,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-cs-discrete",
             links: [
               {
-                label:
-                  "MIT 6.1200J Mathematics for Computer Science（OpenCourseWare）",
-                url: "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/",
+                label: "筑波大学「離散構造」講義テキスト",
+                url: "https://www.logic.cs.tsukuba.ac.jp/~kam/lecture/discrete2013/text/main.pdf",
               },
             ],
             summary:
@@ -8517,8 +8740,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-cs-automata",
             links: [
               {
-                label: "Theory of Computation（MIT 18.404J OpenCourseWare）",
-                url: "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+                label: "佐賀大学「形式言語とオートマトン」講義テキスト",
+                url: "https://www.fu.is.saga-u.ac.jp/yaman/AUTOMATA2/auto.pdf",
               },
               { label: "regex101", url: "https://regex101.com/" },
             ],
@@ -8531,8 +8754,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-cs-computability",
             links: [
               {
-                label: "Theory of Computation（MIT 18.404J OpenCourseWare）",
-                url: "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+                label:
+                  "コンピューター科学概論「コンピューターでは解けない問題」",
+                url: "https://tkub.github.io/edu/cs/11-halting/cs-11.html",
               },
             ],
             summary:
@@ -8544,12 +8768,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-cs-complexity",
             links: [
               {
-                label: "Theory of Computation（MIT 18.404J OpenCourseWare）",
-                url: "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+                label: "神戸大学「計算量理論」第1章",
+                url: "https://www2.kobe-u.ac.jp/~ky/complexity/chap1.pdf",
               },
               {
-                label: "MIT 6.006 Introduction to Algorithms（OpenCourseWare）",
-                url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+                label: "東京都立大学「計算可能性理論（第II部 計算複雑性）」",
+                url: "https://mathsuzuki.fpark.tmu.ac.jp/lec/np24/computability_part2_k1.pdf",
               },
             ],
             summary:
@@ -8562,11 +8786,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-cs-arch",
         links: [
-          { label: "Nand2Tetris", url: "https://www.nand2tetris.org/" },
           {
-            label: "Computation Structures（MIT 6.004 OpenCourseWare）",
-            url: "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+            label: "法政大学「コンピュータ構成と設計」講義資料",
+            url: "https://yamin.cis.k.hosei.ac.jp/lectures/cod/index.html",
           },
+          { label: "Nand2Tetris", url: "https://www.nand2tetris.org/" },
         ],
         summary:
           "CPU やメモリがどのように命令を実行しているのかを学ぶ。書いたプログラムが実際にどう動くのかの見通しが立つ。",
@@ -8577,12 +8801,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-cs-os",
         links: [
           {
-            label: "Operating Systems: Three Easy Pieces",
-            url: "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+            label: "1000行でOSを作ってみよう",
+            url: "https://1000os.seiya.me/ja",
           },
           {
-            label: "MIT 6.1810 Operating System Engineering（xv6 を使う講義）",
-            url: "https://pdos.csail.mit.edu/6.1810/2026/",
+            label: "RISC-V 版 xv6 テキストの和訳（菅原研究室）",
+            url: "https://www.sugawara-lab.jp/lecture",
           },
         ],
         summary:
@@ -8594,14 +8818,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-cs-network",
         links: [
           {
-            label:
-              "Computer Networks: A Systems Approach「Reliable Transmission」",
-            url: "https://book.systemsapproach.org/direct/reliable.html",
+            label: "3 Minutes Networking「第40回 レイヤ4 TCP シーケンス番号」",
+            url: "https://www5e.biglobe.ne.jp/~aji/3min/40.html",
           },
           {
-            label:
-              "Computer Networks: A Systems Approach「Reliable Byte Stream (TCP)」",
-            url: "https://book.systemsapproach.org/e2e/tcp.html",
+            label: "3 Minutes Networking「第41回 レイヤ4 TCP ウィンドウ」",
+            url: "https://www5e.biglobe.ne.jp/~aji/3min/41.html",
           },
         ],
         summary:
@@ -8613,8 +8835,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-cs-plt",
         links: [
           {
-            label: "Programming Languages: Application and Interpretation",
-            url: "https://www.plai.org/",
+            label:
+              "京都大学「プログラミング言語処理系」講義資料（IoPLMaterials）",
+            url: "https://kuis-isle3sw.github.io/IoPLMaterials/",
           },
         ],
         summary:
@@ -8626,8 +8849,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-cs-compiler",
         links: [
           {
-            label: "Crafting Interpreters",
-            url: "https://craftinginterpreters.com/",
+            label:
+              "京都大学「プログラミング言語処理系」講義資料（IoPLMaterials）",
+            url: "https://kuis-isle3sw.github.io/IoPLMaterials/",
           },
           {
             label: "低レイヤを知りたい人のためのCコンパイラ作成入門",
@@ -8644,8 +8868,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         links: [
           {
             label:
-              "Software Foundations Vol.2「Programming Language Foundations」",
-            url: "https://softwarefoundations.cis.upenn.edu/plf-current/index.html",
+              "ソフトウェアの基礎 第2巻「プログラミング言語の基礎」（日本語訳）",
+            url: "https://www.chiguri.info/sfja/plf/toc.html",
           },
         ],
         summary:
@@ -8657,9 +8881,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-cs-information",
         links: [
           {
-            label:
-              "Information Theory, Inference, and Learning Algorithms（David MacKay）",
-            url: "https://www.inference.org.uk/itila/book.html",
+            label: "西田豊明「情報符号理論」講義スライドとノート",
+            url: "https://sites.google.com/view/toyoakinishida-j/%E6%83%85%E5%A0%B1%E7%AC%A6%E5%8F%B7%E7%90%86%E8%AB%96",
           },
         ],
         summary:
@@ -8671,8 +8894,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-cs-crypto",
         links: [
           {
-            label: "A Graduate Course in Applied Cryptography（Boneh, Shoup）",
-            url: "https://toc.cryptobook.us/",
+            label: "クラウドを支えるこれからの暗号技術（無料PDF）",
+            url: "https://herumi.github.io/ango/",
           },
           { label: "CryptoHack", url: "https://cryptohack.org/" },
         ],
@@ -8685,13 +8908,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-cs-concurrency",
         links: [
           {
-            label: "The Little Book of Semaphores",
-            url: "https://greenteapress.com/wp/semaphores/",
+            label: "慶應義塾大学 プログラミング言語論「並行プログラミング」",
+            url: "https://web.sfc.keio.ac.jp/~hattori/prog-theory/ja/concurrent.html",
           },
           {
-            label:
-              "Operating Systems: Three Easy Pieces「Concurrency: An Introduction」",
-            url: "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
+            label: "The Rust Programming Language 日本語版「状態共有並行性」",
+            url: "https://doc.rust-jp.rs/book-ja/ch16-03-shared-state.html",
           },
         ],
         summary:
@@ -8702,11 +8924,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
       {
         id: "tm-cs-formal",
         links: [
-          { label: "Learn TLA+", url: "https://learntla.com/" },
           {
-            label: "Practical Alloy",
-            url: "https://practicalalloy.github.io/",
+            label:
+              "Zenn「TLA+とTLC入門：順番によって起きるバグを形式検証で発見する」",
+            url: "https://zenn.dev/polysoft/articles/613da360ca673c",
           },
+          { label: "Learn TLA+", url: "https://learntla.com/" },
         ],
         summary:
           "プログラムや設計が仕様どおりに動くことを、数学的に確かめる方法を学ぶ。小さな仕様を書いて、検証の道具で確かめてみる。考え方と限界は、共通技術の「形式手法」で詳しく扱う。",
@@ -8717,8 +8940,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-cs-db-theory",
         links: [
           {
-            label: "CMU 15-445/645 Database Systems の講義動画（YouTube）",
-            url: "https://www.youtube.com/@CMUDatabaseGroup",
+            label: "名古屋大学「データベース1・2」講義資料",
+            url: "https://www.db.is.i.nagoya-u.ac.jp/~ishikawa/lectures/db19/",
           },
         ],
         summary:
@@ -8730,8 +8953,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-cs-distributed",
         links: [
           {
-            label: "MIT 6.5840 Distributed Systems",
-            url: "https://pdos.csail.mit.edu/6.824/",
+            label: "分散システムについて語らせてくれ（kumagi）",
+            url: "https://www.docswell.com/s/kumagi/ZXYYLN-let-me-talk-about-distributed-system",
           },
           {
             label: "Distributed Systems（Martin Kleppmann の講義ノート）",
@@ -8748,8 +8971,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         links: [
           {
             label:
-              "The Encyclopedia of Human-Computer Interaction, 2nd Ed.（IxDF）",
-            url: "https://ixdf.org/literature/book/the-encyclopedia-of-human-computer-interaction-2nd-ed",
+              "東京大学「ユーザインタフェース」第1回 講義資料（五十嵐健夫）",
+            url: "https://www-ui.is.s.u-tokyo.ac.jp/~takeo/course/2019/ui/introduction.pdf",
           },
           {
             label: "CHI 2026 のプログラム（論文一覧）",
@@ -8856,12 +9079,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-se-assets-threats",
             links: [
               {
-                label: "OWASP「Threat Modeling Cheat Sheet」",
-                url: "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+                label:
+                  "Microsoft Learn「データフロー ダイアグラムの要素を使用して脅威モデルを作成する」",
+                url: "https://learn.microsoft.com/ja-jp/training/modules/tm-create-a-threat-model-using-foundational-data-flow-diagram-elements/",
               },
               {
-                label: "Threat Modeling Manifesto",
-                url: "https://www.threatmodelingmanifesto.org/",
+                label:
+                  "脅威モデリング宣言（Threat Modeling Manifesto 日本語訳）",
+                url: "https://coky-t.github.io/threatmodelingmanifesto-ja/",
               },
             ],
             summary:
@@ -8878,8 +9103,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://learn.microsoft.com/ja-jp/azure/security/develop/threat-modeling-tool-threats",
               },
               {
-                label: "OWASP「Threat Modeling Cheat Sheet」",
-                url: "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+                label:
+                  "Microsoft Learn「フレームワークを使用して、脅威を特定し、リスクを軽減または排除する方法を見つける」",
+                url: "https://learn.microsoft.com/ja-jp/training/modules/tm-use-a-framework-to-identify-threats-and-find-ways-to-reduce-or-eliminate-risk/",
               },
             ],
             summary:
@@ -8914,12 +9140,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-be-auth",
             links: [
               {
-                label: "OWASP Authentication Cheat Sheet",
-                url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+                label: "OWASP Top 10:2025「認証の不備」",
+                url: "https://top10.owasp.org/2025/ja/A07_2025-Authentication_Failures/",
               },
               {
-                label: "OWASP Authorization Cheat Sheet",
-                url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+                label: "OWASP Top 10:2025「アクセス制御の不備」",
+                url: "https://top10.owasp.org/2025/ja/A01_2025-Broken_Access_Control/",
               },
             ],
             summary:
@@ -8931,8 +9157,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-se-injection",
             links: [
               {
-                label: "PortSwigger Web Security Academy",
-                url: "https://portswigger.net/web-security",
+                label: "IPA「安全なウェブサイトの作り方」",
+                url: "https://www.ipa.go.jp/security/vuln/websecurity/index.html",
               },
               {
                 label: "OWASP Juice Shop",
@@ -8956,8 +9182,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/CSP",
               },
               {
-                label: "OWASP「Session Management Cheat Sheet」",
-                url: "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+                label:
+                  "IPA「安全なウェブサイトの作り方 - 1.4 セッション管理の不備」",
+                url: "https://www.ipa.go.jp/security/vuln/websecurity/session-management.html",
               },
             ],
             summary:
@@ -8973,8 +9200,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://www.ipa.go.jp/security/vuln/websecurity/about.html",
               },
               {
-                label: "OWASP Cheat Sheet Series",
-                url: "https://cheatsheetseries.owasp.org/",
+                label: "OWASP Top 10:2025 日本語版",
+                url: "https://top10.owasp.org/2025/ja/",
               },
             ],
             summary:
@@ -8988,8 +9215,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-se-network",
         links: [
           {
-            label: "Wireshark User's Guide",
-            url: "https://www.wireshark.org/docs/wsug_html_chunked/",
+            label:
+              "ネットワークエンジニアとして「Wiresharkでパケットキャプチャ」",
+            url: "https://www.infraexpert.com/info/wiresharkindex.html",
           },
           {
             label: "Cloudflare Learning Center「中間者攻撃とは？」",
@@ -9012,7 +9240,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-se-sym-pub",
             links: [
-              { label: "Crypto 101", url: "https://www.crypto101.io/" },
+              {
+                label: "とほほのWWW入門「とほほの暗号化入門」",
+                url: "https://www.tohoho-web.com/ex/crypt.html",
+              },
               {
                 label: "Cloudflare Learning Center「公開鍵暗号とは？」",
                 url: "https://www.cloudflare.com/ja-jp/learning/ssl/how-does-public-key-encryption-work/",
@@ -9026,10 +9257,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-se-hash-sig",
             links: [
-              { label: "Crypto 101", url: "https://www.crypto101.io/" },
               {
-                label: "Practical Cryptography for Developers",
-                url: "https://cryptobook.nakov.com/",
+                label: "ネットワークエンジニアとして「デジタル署名とは」",
+                url: "https://www.infraexpert.com/study/security5.html",
+              },
+              {
+                label: "とほほのWWW入門「とほほの暗号化入門」",
+                url: "https://www.tohoho-web.com/ex/crypt.html",
               },
             ],
             summary:
@@ -9041,8 +9275,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-se-keys-random",
             links: [
               {
-                label: "OWASP「Key Management Cheat Sheet」",
-                url: "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html",
+                label: "IPA「暗号鍵設定ガイダンス」",
+                url: "https://www.ipa.go.jp/security/crypto/guideline/ckms_setting.html",
               },
               {
                 label: "OWASP「Cryptographic Storage Cheat Sheet」",
@@ -9058,8 +9292,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-se-tls-pki",
             links: [
               {
-                label: "The Illustrated TLS 1.3 Connection",
-                url: "https://tls13.xargs.org/",
+                label:
+                  "PKIちゃんねる「TLSハンドシェイクとは：TLS 1.3の鍵共有と証明書認証を図解」",
+                url: "https://pki-channel.com/ja/articles/what-is-tls-handshake",
               },
               {
                 label: "Let's Encrypt「Let's Encrypt の仕組み」",
@@ -9085,8 +9320,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-se-assessment",
             links: [
               {
-                label: "OWASP Web Security Testing Guide",
-                url: "https://owasp.org/www-project-web-security-testing-guide/",
+                label:
+                  "脆弱性診断士スキルマッププロジェクト「Webアプリケーション脆弱性診断ガイドライン」",
+                url: "https://github.com/WebAppPentestGuidelines/WebAppPentestGuidelines",
               },
               {
                 label: "IPA「ウェブ健康診断仕様」（PDF）",
@@ -9102,8 +9338,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-se-zap-burp",
             links: [
               {
-                label: "ZAP 公式「Getting Started」",
-                url: "https://www.zaproxy.org/getting-started/",
+                label: "サンアットマーク「OWASP ZAP 基本的な使い方」",
+                url: "https://sunatmark.co.jp/blog/tech/development-testing/owaspzap",
               },
               {
                 label: "PortSwigger「Burp Suite documentation」",
@@ -9118,10 +9354,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-se-cve-cvss",
             links: [
-              { label: "CVE 公式サイト", url: "https://www.cve.org/" },
               {
-                label: "FIRST「CVSS v4.0 User Guide」",
-                url: "https://www.first.org/cvss/v4.0/user-guide",
+                label: "IPA「共通脆弱性識別子CVE概説」",
+                url: "https://www.ipa.go.jp/security/vuln/scap/cve.html",
+              },
+              {
+                label:
+                  "SecuShard「CVSSとは？CVEとの違い・深刻度の目安と「スコアだけで判断しない」理由」",
+                url: "https://secushard.co.jp/media/cvss/",
               },
             ],
             summary:
@@ -9137,8 +9377,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
                 url: "https://www.ipa.go.jp/security/todokede/vuln/index.html",
               },
               {
-                label: "OWASP「Vulnerability Disclosure Cheat Sheet」",
-                url: "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html",
+                label: "GitHub Docs「セキュリティ脆弱性の調整された開示」",
+                url: "https://docs.github.com/ja/code-security/concepts/vulnerability-reporting-and-management/coordinated-disclosure",
               },
             ],
             summary:
@@ -9161,8 +9401,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-se-deps-lockfile",
             links: [
               {
-                label: "npm Docs「package-lock.json」",
-                url: "https://docs.npmjs.com/cli/configuring-npm/package-lock-json",
+                label:
+                  "Qiita「package-lock.json をコミットしないと何がずれるか」",
+                url: "https://qiita.com/ennagara128/items/c51dec406b105899c41f",
               },
               {
                 label: "GitHub「依存関係グラフ」",
@@ -9178,12 +9419,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-se-sca-sbom",
             links: [
               {
-                label: "OWASP Dependency-Check",
-                url: "https://owasp.org/www-project-dependency-check/",
+                label:
+                  "GitHub Docs「リポジトリのソフトウェア部品表のエクスポート」",
+                url: "https://docs.github.com/ja/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom",
               },
               {
-                label: "CISA「Software Bill of Materials」",
-                url: "https://www.cisa.gov/sbom",
+                label: "OWASP Dependency-Check",
+                url: "https://owasp.org/www-project-dependency-check/",
               },
             ],
             summary:
@@ -9194,11 +9436,11 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-se-slsa",
             links: [
-              { label: "SLSA 公式サイト", url: "https://slsa.dev/" },
               {
-                label: "Sigstore 公式ドキュメント",
-                url: "https://docs.sigstore.dev/",
+                label: "GitHub Docs「アーティファクト証明書」",
+                url: "https://docs.github.com/ja/actions/concepts/security/artifact-attestations",
               },
+              { label: "SLSA 公式サイト", url: "https://slsa.dev/" },
             ],
             summary:
               "成果物の出所や生成過程を確かめる SLSA、来歴、署名の考え方を学ぶ。",
@@ -9209,8 +9451,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-se-cicd-secrets",
             links: [
               {
-                label: "OWASP Top 10 CI/CD Security Risks",
-                url: "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
+                label: "OWASP Top 10 CI/CD セキュリティリスク 日本語訳",
+                url: "https://github.com/coky-t/owasp-top-10-ci-cd-security-risks-ja/blob/main/Document/index.md",
               },
               {
                 label:
@@ -9229,11 +9471,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         id: "tm-se-forensics",
         links: [
           {
-            label:
-              "NIST SP 800-86「Guide to Integrating Forensic Techniques into Incident Response」",
-            url: "https://csrc.nist.gov/pubs/sp/800/86/final",
+            label: "JPCERT/CC「Log Analysis Training」",
+            url: "https://jpcertcc.github.io/log-analysis-training/",
           },
-          { label: "CyberDefenders", url: "https://cyberdefenders.org/" },
+          {
+            label:
+              "IPA「インシデント対応へのフォレンジック技法の統合に関するガイド」（SP 800-86 日本語訳、PDF）",
+            url: "https://www.ipa.go.jp/security/reports/oversea/nist/ug65p90000019cp4-att/begoj9000000bf0q.pdf",
+          },
         ],
         summary:
           "攻撃を受けた機器に残った記録から、何が起きたのかを調べる方法を学ぶ。練習用のデータで、記録をたどってみる。",
@@ -9365,8 +9610,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-dbt",
             links: [
               {
-                label: "dbt 公式「Quickstart for dbt Core」",
-                url: "https://docs.getdbt.com/guides/manual-install",
+                label: "Zenn「dbt入門」",
+                url: "https://zenn.dev/psc/articles/f1bd403b3a3d95",
               },
               {
                 label: "dbt 公式「Add data tests to your DAG」",
@@ -9395,12 +9640,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-dagster",
             links: [
               {
-                label: "Dagster 公式「Quickstart」",
-                url: "https://dagster.io/docs/getting-started/quickstart",
+                label:
+                  "Zenn「Dagster入門 - Docker Composeで始めるデータパイプライン」",
+                url: "https://zenn.dev/toshiro3/articles/dagster-introduction",
               },
               {
-                label: "Dagster 公式「Assets」",
-                url: "https://dagster.io/docs/guides/build/assets",
+                label: "Dagster 公式「Quickstart」",
+                url: "https://dagster.io/docs/getting-started/quickstart",
               },
             ],
             summary:
@@ -9412,12 +9658,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-idempotency",
             links: [
               {
-                label: "Functional Data Engineering（Maxime Beauchemin）",
-                url: "https://maximebeauchemin.medium.com/functional-data-engineering-a-modern-paradigm-for-batch-data-processing-2327ec32c42a",
+                label:
+                  "Google Cloud 公式ブログ「Airflow DAG の改良による Cloud Composer の最適化」",
+                url: "https://cloud.google.com/blog/ja/products/data-analytics/optimize-cloud-composer-via-better-airflow-dags?hl=ja",
               },
               {
-                label: "Apache Airflow「Backfill」",
-                url: "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html",
+                label:
+                  "Google Cloud「Airflow DAG のスケジュール設定とトリガー」",
+                url: "https://docs.cloud.google.com/composer/docs/composer-3/schedule-and-trigger-dags?hl=ja",
               },
             ],
             summary:
@@ -9474,8 +9722,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-lakehouse",
             links: [
               {
-                label: "Lakehouse: A New Generation of Open Platforms（論文）",
-                url: "https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf",
+                label: "Databricks「データレイクハウスとは」",
+                url: "https://docs.databricks.com/aws/ja/lakehouse/",
               },
             ],
             summary:
@@ -9487,12 +9735,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-parquet",
             links: [
               {
-                label: "Apache Parquet 公式ドキュメント",
-                url: "https://parquet.apache.org/docs/",
+                label:
+                  "Qiita「DuckDBハンズオン これまでのDBとの違いを体感しよう！」",
+                url: "https://qiita.com/ys-yoshida/items/63058b9f6682bd66362d",
               },
               {
-                label: "DuckDB「Reading and Writing Parquet Files」",
-                url: "https://duckdb.org/docs/stable/data/parquet/overview",
+                label:
+                  "PKSHAテックブログ「分析基盤でParquetが選ばれやすい理由をDuckDBで検証してみた」",
+                url: "https://zenn.dev/pksha/articles/038bcf47e627c2",
               },
             ],
             summary:
@@ -9504,8 +9754,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-iceberg",
             links: [
               {
-                label: "Apache Iceberg 公式「Quickstart」",
-                url: "https://iceberg.apache.org/spark-quickstart/",
+                label:
+                  "apache-iceberg-101-ja「はじめようApache Icebergハンズオン」（GitHub）",
+                url: "https://github.com/lawofcycles/apache-iceberg-101-ja",
               },
               {
                 label: "Apache Iceberg「Evolution」",
@@ -9520,6 +9771,10 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
           {
             id: "tm-de-delta",
             links: [
+              {
+                label: "Qiita「Delta Lake のデータフォーマットを理解する」",
+                url: "https://qiita.com/c-irei/items/66dfdad42c27548aa27c",
+              },
               {
                 label: "Delta Lake 公式「Quickstart」",
                 url: "https://docs.delta.io/quick-start/",
@@ -9545,12 +9800,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-batch",
             links: [
               {
-                label: "Apache Spark「Quick Start」",
-                url: "https://spark.apache.org/docs/latest/quick-start.html",
+                label:
+                  "Databricks「バッチデータ処理とストリーミングデータ処理」",
+                url: "https://docs.databricks.com/aws/ja/data-engineering/batch-vs-streaming",
               },
               {
-                label: "Functional Data Engineering（Maxime Beauchemin）",
-                url: "https://maximebeauchemin.medium.com/functional-data-engineering-a-modern-paradigm-for-batch-data-processing-2327ec32c42a",
+                label: "Apache Spark「Quick Start」",
+                url: "https://spark.apache.org/docs/latest/quick-start.html",
               },
             ],
             summary:
@@ -9562,8 +9818,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-stream",
             links: [
               {
-                label: "Streaming 101（Tyler Akidau）",
-                url: "https://www.oreilly.com/radar/the-world-beyond-batch-streaming-101/",
+                label:
+                  "Databricks「バッチデータ処理とストリーミングデータ処理」",
+                url: "https://docs.databricks.com/aws/ja/data-engineering/batch-vs-streaming",
               },
               {
                 label: "Apache Flink「Learn Flink」",
@@ -9580,12 +9837,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             links: [
               {
                 label:
-                  "MapReduce: Simplified Data Processing on Large Clusters（論文）",
-                url: "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/",
+                  "Qiita「Spark SQLによるビッグデータ集計をチューニングするために分散処理の基礎から駈けぬける速習ガイド」",
+                url: "https://qiita.com/piyo7/items/b2b26ca5a91b813562d4",
               },
               {
-                label: "Apache Spark「RDD Programming Guide」",
-                url: "https://spark.apache.org/docs/latest/rdd-programming-guide.html",
+                label:
+                  "MapReduce: Simplified Data Processing on Large Clusters（論文）",
+                url: "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/",
               },
             ],
             summary:
@@ -9597,12 +9855,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-spark",
             links: [
               {
-                label: "Apache Spark「Quick Start」",
-                url: "https://spark.apache.org/docs/latest/quick-start.html",
+                label:
+                  "神戸デジタル・ラボ「【PySpark】Pythonで分散処理を体験してみよう」",
+                url: "https://kdl-di.hatenablog.com/entry/2023/02/13/090000",
               },
               {
-                label: "Apache Spark「Spark SQL Guide」",
-                url: "https://spark.apache.org/docs/latest/sql-programming-guide.html",
+                label: "Apache Spark「Quick Start」",
+                url: "https://spark.apache.org/docs/latest/quick-start.html",
               },
             ],
             summary:
@@ -9614,12 +9873,13 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-flink",
             links: [
               {
-                label: "Apache Flink「First steps」",
-                url: "https://nightlies.apache.org/flink/flink-docs-stable/docs/getting-started/local_installation/",
+                label:
+                  "SIOS Tech Lab「Apache Kafka で体験する『イベントストリーミング入門』」",
+                url: "https://tech-lab.sios.jp/archives/54310",
               },
               {
-                label: "Apache Flink「Learn Flink」",
-                url: "https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/overview/",
+                label: "Apache Flink「First steps」",
+                url: "https://nightlies.apache.org/flink/flink-docs-stable/docs/getting-started/local_installation/",
               },
             ],
             summary:
@@ -9631,8 +9891,9 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-kafka",
             links: [
               {
-                label: "Apache Kafka「Quickstart」",
-                url: "https://kafka.apache.org/quickstart/",
+                label:
+                  "SIOS Tech Lab「Apache Kafka で体験する『イベントストリーミング入門』」",
+                url: "https://tech-lab.sios.jp/archives/54310",
               },
             ],
             summary:
@@ -9644,12 +9905,14 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-event-time",
             links: [
               {
-                label: "Streaming 102（Tyler Akidau）",
-                url: "https://www.oreilly.com/radar/the-world-beyond-batch-streaming-102/",
+                label:
+                  "Google Cloud「ストリーミング パイプライン」（Dataflow）",
+                url: "https://docs.cloud.google.com/dataflow/docs/concepts/streaming-pipelines?hl=ja",
               },
               {
-                label: "Apache Flink「Timely Stream Processing」",
-                url: "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
+                label:
+                  "Databricks「ウォーターマークを適用してデータ処理のしきい値を制御する」",
+                url: "https://docs.databricks.com/aws/ja/structured-streaming/watermarks",
               },
             ],
             summary:
@@ -9688,12 +9951,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-data-tests",
             links: [
               {
-                label: "dbt 公式「Add data tests to your DAG」",
-                url: "https://docs.getdbt.com/docs/build/data-tests",
+                label: "Zenn「ローカル環境のみ利用したdbtチュートリアル」",
+                url: "https://zenn.dev/yutaro/articles/dbt_tutorial_with_duckdb",
               },
               {
-                label: "Great Expectations 公式ドキュメント",
-                url: "https://docs.greatexpectations.io/docs/home/",
+                label: "dbt 公式「Add data tests to your DAG」",
+                url: "https://docs.getdbt.com/docs/build/data-tests",
               },
             ],
             summary:
@@ -9705,8 +9968,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-contracts",
             links: [
               {
-                label: "dbt 公式「Model contracts」",
-                url: "https://docs.getdbt.com/docs/mesh/govern/model-contracts",
+                label: "primeNumber「データコントラクト」超入門",
+                url: "https://primenumber.com/blog/datacontract/",
               },
               {
                 label: "Open Data Contract Standard",
@@ -9722,12 +9985,12 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
             id: "tm-de-catalog-lineage",
             links: [
               {
-                label: "OpenLineage 公式ドキュメント",
-                url: "https://openlineage.io/docs/",
+                label: "Google Cloud「Knowledge Catalog の概要」",
+                url: "https://docs.cloud.google.com/knowledge-catalog/docs/introduction?hl=ja",
               },
               {
-                label: "DataHub 公式ドキュメント",
-                url: "https://docs.datahub.com/docs/",
+                label: "Google Cloud「データリネージについて」",
+                url: "https://docs.cloud.google.com/knowledge-catalog/docs/about-data-lineage?hl=ja",
               },
             ],
             summary:
@@ -9760,8 +10023,8 @@ export const TECH_MEANS_OUTLINE: readonly OutlineEntry[] = [
         links: [
           {
             label:
-              "Data Visualization: A practical introduction（Kieran Healy）",
-            url: "https://socviz.co/",
+              "デジタル庁「ダッシュボードデザインの実践ガイドブックとデザインテンプレート」",
+            url: "https://www.digital.go.jp/resources/dashboard-guidebook",
           },
           {
             label: "Fundamentals of Data Visualization（Claus O. Wilke）",
