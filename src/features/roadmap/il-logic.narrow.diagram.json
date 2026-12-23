@@ -1,0 +1,1107 @@
+{
+  "attributes": {
+    "data-source-sha256": "5802fb71cd723446095e389fbd5e5b1b3ae67ddec99316acd0fcb4461073e4ef",
+    "viewBox": "1 -1 258 267.20001220703125"
+  },
+  "children": [
+    {
+      "attributes": {},
+      "children": [
+        {
+          "attributes": {
+            "id": "narrow-diagram-il-logic_flowchart-v2-pointEnd",
+            "className": "marker flowchart-v2",
+            "viewBox": "0 0 10 10",
+            "refX": "5",
+            "refY": "5",
+            "markerUnits": "userSpaceOnUse",
+            "markerWidth": "8",
+            "markerHeight": "8",
+            "orient": "auto"
+          },
+          "children": [
+            {
+              "attributes": {
+                "d": "M 0 0 L 10 5 L 0 10 z",
+                "className": "arrowMarkerPath"
+              },
+              "children": [],
+              "kind": "element",
+              "style": { "strokeWidth": "1", "strokeDasharray": "1, 0" },
+              "tag": "path"
+            }
+          ],
+          "kind": "element",
+          "style": {},
+          "tag": "marker"
+        },
+        {
+          "attributes": { "className": "root" },
+          "children": [
+            {
+              "attributes": { "className": "edges edgePaths" },
+              "children": [
+                {
+                  "attributes": {
+                    "d": "M32,82.8L32,175A5,5 0 0,0 37,180L103,180A5,5 0 0,1 108,185L108,196",
+                    "id": "narrow-diagram-il-logic-L_A_D_0",
+                    "className": "edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_A_D_0",
+                    "markerEnd": "url(#narrow-diagram-il-logic_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M124,82.8L124,196",
+                    "id": "narrow-diagram-il-logic-L_B_D_0",
+                    "className": "edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_B_D_0",
+                    "markerEnd": "url(#narrow-diagram-il-logic_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M224,82.8L224,175A5,5 0 0,1 219,180L145,180A5,5 0 0,0 140,185L140,196",
+                    "id": "narrow-diagram-il-logic-L_C_D_0",
+                    "className": "edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_C_D_0",
+                    "markerEnd": "url(#narrow-diagram-il-logic_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "clusters" },
+              "children": [],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "edgeLabels" },
+              "children": [
+                {
+                  "attributes": {
+                    "className": "edgeLabel",
+                    "transform": "translate(32, 132.4000015258789)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "data-id": "L_A_D_0",
+                        "transform": "translate(0, -26.599998474121094)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": {
+                                "className": "background",
+                                "x": "-26",
+                                "y": "-5",
+                                "width": "52",
+                                "height": "63.19999694824219"
+                              },
+                              "children": [],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": {
+                                "y": "-10.1",
+                                "textAnchor": "middle"
+                              },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "原因" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "という" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "2.1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "推論" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "edgeLabel",
+                    "transform": "translate(124, 132.4000015258789)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "data-id": "L_B_D_0",
+                        "transform": "translate(0, -17.799999237060547)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": {
+                                "className": "background",
+                                "x": "-34",
+                                "y": "-5",
+                                "width": "68",
+                                "height": "45.599998474121094"
+                              },
+                              "children": [],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": {
+                                "y": "-10.1",
+                                "textAnchor": "middle"
+                              },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "別の" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "原因候補" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "edgeLabel",
+                    "transform": "translate(224, 132.4000015258789)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "data-id": "L_C_D_0",
+                        "transform": "translate(0, -17.799999237060547)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": {
+                                "className": "background",
+                                "x": "-34",
+                                "y": "-5",
+                                "width": "68",
+                                "height": "45.599998474121094"
+                              },
+                              "children": [],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": {
+                                "y": "-10.1",
+                                "textAnchor": "middle"
+                              },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "別の" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "原因候補" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "nodes" },
+              "children": [
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "narrow-diagram-il-logic-flowchart-A-0",
+                    "transform": "translate(32, 50.20000457763672)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-30",
+                        "y": "-32.599998474121094",
+                        "width": "60",
+                        "height": "65.19999694824219"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -29.599998474121094)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "事実" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "技術を" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "2.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "導入" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "narrow-diagram-il-logic-flowchart-D-1",
+                    "transform": "translate(124, 232.5999984741211)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-46",
+                        "y": "-32.599998474121094",
+                        "width": "92",
+                        "height": "65.19999694824219"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -29.599998474121094)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "事実" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "開発速度が" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "2.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "向上" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "narrow-diagram-il-logic-flowchart-B-2",
+                    "transform": "translate(124, 41.400001525878906)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-30",
+                        "y": "-41.400001525878906",
+                        "width": "60",
+                        "height": "82.80000305175781"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -38.400001525878906)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "仮定" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "チーム" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "2.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "構成が" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "3.2em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "変化" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "narrow-diagram-il-logic-flowchart-C-4",
+                    "transform": "translate(224, 41.400001525878906)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-30",
+                        "y": "-41.400001525878906",
+                        "width": "60",
+                        "height": "82.80000305175781"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -38.400001525878906)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "仮定" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "仕事が" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "2.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "簡単に" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "3.2em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "なった" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            }
+          ],
+          "kind": "element",
+          "style": {},
+          "tag": "g"
+        }
+      ],
+      "kind": "element",
+      "style": {},
+      "tag": "g"
+    }
+  ],
+  "kind": "element",
+  "style": { "--diagram-width": "258px" },
+  "tag": "svg"
+}

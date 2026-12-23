@@ -1,0 +1,671 @@
+{
+  "attributes": {
+    "data-source-sha256": "0d4e9ed954f717f2e370e3fbddc25c1358e25bb72b6e75fe08f85d1f515ed062",
+    "viewBox": "4 4 1068 105.19999694824219"
+  },
+  "children": [
+    {
+      "attributes": {},
+      "children": [
+        {
+          "attributes": {
+            "id": "diagram-ai-safety_flowchart-v2-pointEnd",
+            "className": "marker flowchart-v2",
+            "viewBox": "0 0 10 10",
+            "refX": "5",
+            "refY": "5",
+            "markerUnits": "userSpaceOnUse",
+            "markerWidth": "8",
+            "markerHeight": "8",
+            "orient": "auto"
+          },
+          "children": [
+            {
+              "attributes": {
+                "d": "M 0 0 L 10 5 L 0 10 z",
+                "className": "arrowMarkerPath"
+              },
+              "children": [],
+              "kind": "element",
+              "style": { "strokeWidth": "1", "strokeDasharray": "1, 0" },
+              "tag": "path"
+            }
+          ],
+          "kind": "element",
+          "style": {},
+          "tag": "marker"
+        },
+        {
+          "attributes": { "className": "root" },
+          "children": [
+            {
+              "attributes": { "className": "clusters" },
+              "children": [],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "edges edgePaths" },
+              "children": [
+                {
+                  "attributes": {
+                    "d": "M192,56.599998474121094L228,56.599998474121094",
+                    "id": "diagram-ai-safety-L_A_B_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_A_B_0",
+                    "markerEnd": "url(#diagram-ai-safety_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M420,56.599998474121094L456,56.599998474121094",
+                    "id": "diagram-ai-safety-L_B_C_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_B_C_0",
+                    "markerEnd": "url(#diagram-ai-safety_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M640,56.599998474121094L880,56.599998474121094",
+                    "id": "diagram-ai-safety-L_C_D_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_C_D_0",
+                    "markerEnd": "url(#diagram-ai-safety_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "edgeLabels" },
+              "children": [
+                {
+                  "attributes": {
+                    "className": "edgeLabel",
+                    "transform": "translate(762, 56.099998474121094)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "data-id": "L_C_D_0",
+                        "transform": "translate(0, -9)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": {
+                                "className": "background",
+                                "x": "-82",
+                                "y": "-5",
+                                "width": "164",
+                                "height": "28"
+                              },
+                              "children": [],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": {
+                                "y": "-10.1",
+                                "textAnchor": "middle"
+                              },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "許可されていない操作"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "nodes" },
+              "children": [
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-ai-safety-flowchart-A-0",
+                    "transform": "translate(102, 56.599998474121094)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-90",
+                        "y": "-27",
+                        "width": "180",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "Issue内の指示"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-ai-safety-flowchart-B-1",
+                    "transform": "translate(326, 56.599998474121094)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-94",
+                        "y": "-35.79999923706055",
+                        "width": "188",
+                        "height": "71.5999984741211"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -20.799999237060547)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "意図しない操作を"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "試みる" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-ai-safety-flowchart-C-3",
+                    "transform": "translate(550, 56.599998474121094)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-90",
+                        "y": "-44.599998474121094",
+                        "width": "180",
+                        "height": "89.19999694824219"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -29.599998474121094)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "サンドボックス"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "認証情報の権限"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "2.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "独立した承認"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-ai-safety-flowchart-D-5",
+                    "transform": "translate(974, 56.599998474121094)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-90",
+                        "y": "-27",
+                        "width": "180",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "操作を拒否" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            }
+          ],
+          "kind": "element",
+          "style": {},
+          "tag": "g"
+        }
+      ],
+      "kind": "element",
+      "style": {},
+      "tag": "g"
+    }
+  ],
+  "kind": "element",
+  "style": { "--diagram-width": "1068px" },
+  "tag": "svg"
+}
