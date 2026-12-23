@@ -1,20 +1,9 @@
-import type { ReactNode } from "react";
-import { createElement, use } from "react";
+import { use } from "react";
+import type { DiagramNode } from "@/shared/lib/diagram-tree.ts";
+import { DiagramDrawing } from "@/shared/ui/diagram-drawing/diagram-drawing.tsx";
 import type { DiagramBefore } from "./diagram-step.ts";
 import { markDiagramStep } from "./diagram-step.ts";
 import type { LessonDiagram } from "./graph.ts";
-import type { DiagramNode } from "./lesson-diagram-trees.ts";
-
-const buildNode = (node: DiagramNode): ReactNode => {
-  if (node.kind === "text") {
-    return node.text;
-  }
-  return createElement(
-    node.tag,
-    { ...node.attributes, style: node.style },
-    ...node.children.map(buildNode)
-  );
-};
 
 interface LessonDiagramDrawingProps {
   /** What the line before showed of the same diagram, so the parts new in this step can be told apart. */
@@ -33,5 +22,6 @@ export const LessonDiagramDrawing = ({
   before,
   diagram,
   tree,
-}: LessonDiagramDrawingProps) =>
-  buildNode(markDiagramStep(use(tree), diagram, before));
+}: LessonDiagramDrawingProps) => (
+  <DiagramDrawing tree={markDiagramStep(use(tree), diagram, before)} />
+);

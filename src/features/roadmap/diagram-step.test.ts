@@ -1,6 +1,7 @@
 import type { Array } from "effect";
 import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
+import type { DiagramElement, DiagramNode } from "@/shared/lib/diagram-tree.ts";
 import type { DiagramBefore } from "./diagram-step.ts";
 import {
   pickDiagramArrival,
@@ -8,7 +9,6 @@ import {
   markDiagramStep,
 } from "./diagram-step.ts";
 import type { LessonDiagram } from "./graph.ts";
-import type { DiagramElement, DiagramNode } from "./lesson-diagram-trees.ts";
 
 const element = (
   tag: string,

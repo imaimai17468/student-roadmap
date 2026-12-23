@@ -1,7 +1,7 @@
 import { Array, Option } from "effect";
+import type { DiagramElement, DiagramNode } from "@/shared/lib/diagram-tree.ts";
 import type { LessonDiagram, LessonLine } from "./graph.ts";
 import { diagramSvgId } from "./lesson-diagram-file.ts";
-import type { DiagramElement, DiagramNode } from "./lesson-diagram-trees.ts";
 import type { LessonPosition } from "./lesson.ts";
 import { classifyLine } from "./lesson.ts";
 
