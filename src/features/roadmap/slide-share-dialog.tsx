@@ -57,7 +57,7 @@ export const SlideShareDialog = ({
         </Suspense>
       </div>
       <div className="flex flex-wrap gap-2">
-        <CopyLinkButton look="dialog" path={path} />
+        <CopyLinkButton path={path} />
         <Suspense fallback={<SlideSharePending label={SHARE_COPY.saveImage} />}>
           <SlideShareSave image={image} />
         </Suspense>

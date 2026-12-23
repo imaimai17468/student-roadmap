@@ -22,10 +22,11 @@ import {
   playedUpdate,
 } from "./celebration.ts";
 import { createChangeListeners } from "./change-listeners.ts";
-import { CopyLinkButton } from "./copy-link-button.tsx";
+import { DetailActions } from "./detail-actions.tsx";
 import { boxPlaceOf } from "./detail-meta.ts";
 import { glideFrame } from "./glide.ts";
 import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
+import { HintedIconButton } from "./hinted-icon-button.tsx";
 import { loadLessonDiagrams } from "./lesson-diagram-trees.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
@@ -71,7 +72,7 @@ import { createProgressStore } from "./progress-store.ts";
 import type { Status } from "./progress.ts";
 import { doneIdsOf, EMPTY_PROGRESS, statusOf } from "./progress.ts";
 import { createReadLaterStore } from "./read-later-store.ts";
-import { ReadLaterToggle } from "./read-later-toggle.tsx";
+import { READ_LATER_COPY } from "./read-later.content.ts";
 import type { ReadLater } from "./read-later.ts";
 import {
   allToggledReadLater,
@@ -86,7 +87,9 @@ import { RelatedList } from "./related-list.tsx";
 import { RoadmapMap } from "./roadmap-map.tsx";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
+import { SavedBookmark } from "./saved-bookmark.tsx";
 import type { ShareImageHost } from "./share-image.ts";
+import { ShareItemButton } from "./share-item-button.tsx";
 import { itemPath, MAP_PATH, pageTitle } from "./share-path.ts";
 import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
@@ -1095,11 +1098,9 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   // the control that marks it or starts it.
   const actionFor = (node: RoadmapNode): ReactNode => {
     const status = statusOf(progress, node.id);
-    const shareControl = (
-      <CopyLinkButton look="detail" path={itemPath(node.id)} />
-    );
+    const shareControl = <ShareItemButton path={itemPath(node.id)} />;
     const markWith = (kind: MarkedKind) => (
-      <div className="flex flex-col gap-2">
+      <DetailActions shortcuts={shareControl}>
         <StatusPicker
           kind={kind}
           onStatusChange={(next: Status) => {
@@ -1112,28 +1113,36 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
           }}
           status={status}
         />
-        <div className="-ml-4 flex">{shareControl}</div>
-      </div>
+      </DetailActions>
     );
+    const isSaved = readLater.includes(node.id);
     const actions = {
       dialog: (
-        <LessonStart
-          onStart={() => {
-            startLesson(node.id, "detail");
-          }}
-          readLaterControl={
-            <ReadLaterToggle
-              isSaved={readLater.includes(node.id)}
-              look="labelled"
-              onToggle={() => {
-                toggleReadLater(node.id, EMPTY_READ_LATER);
-              }}
-            />
+        <DetailActions
+          shortcuts={
+            <>
+              {shareControl}
+              <HintedIconButton
+                isPressed={isSaved}
+                label={READ_LATER_COPY.label}
+                onPress={() => {
+                  toggleReadLater(node.id, EMPTY_READ_LATER);
+                }}
+                side="bottom"
+              >
+                <SavedBookmark isSaved={isSaved} />
+              </HintedIconButton>
+            </>
           }
-          shareControl={shareControl}
-          startButtonRef={startButtonRef}
-          status={status}
-        />
+        >
+          <LessonStart
+            onStart={() => {
+              startLesson(node.id, "detail");
+            }}
+            startButtonRef={startButtonRef}
+            status={status}
+          />
+        </DetailActions>
       ),
       progress: markWith("progress"),
       reflection: markWith("reflection"),
