@@ -1,4 +1,4 @@
-import { Match } from "effect";
+import { Match, Option } from "effect";
 import { html } from "void/html";
 import type { HtmlEscapedString } from "void/html";
 import guideAvatar from "../../../public/guide-avatar.webp?inline";
@@ -9,11 +9,13 @@ import {
   SLIDE_TEXT,
   SLIDE_TITLE,
 } from "./shared-card.tuning.ts";
+import { drawDiagram } from "./shared-diagram.ts";
+import type { SharedDiagram } from "./shared-diagram.ts";
 import { SITE_METADATA } from "./site-metadata.content.ts";
 import { fittedStyle, linesOf, linesOfEach } from "./text-fit.ts";
 
-/** What a slide's picture holds under its title. */
-export type SlideContent =
+/** What a slide of words holds in its picture. */
+type WordsContent =
   | { readonly kind: "text"; readonly text: string }
   | { readonly kind: "statement"; readonly text: string }
   | {
@@ -32,6 +34,11 @@ export type SlideContent =
       /** What holds across the columns, empty where nothing is said. */
       readonly note: string;
     };
+
+/** What a slide's picture holds under its title. */
+export type SlideContent =
+  | WordsContent
+  | (SharedDiagram & { readonly kind: "diagram" });
 
 const CATEGORY_DOT = {
   ability: "bg-category-ability",
@@ -63,7 +70,7 @@ type Markup = HtmlEscapedString | Promise<HtmlEscapedString>;
 const slideStyle = (texts: readonly string[]): string =>
   fittedStyle(SLIDE_TEXT, (ems) => linesOfEach(texts, ems));
 
-const drawContent = (content: SlideContent): Markup =>
+const drawWords = (content: WordsContent): Markup =>
   Match.value(content).pipe(
     Match.discriminatorsExhaustive("kind")({
       columns: ({ columns, note }) => {
@@ -128,6 +135,18 @@ const drawContent = (content: SlideContent): Markup =>
     })
   );
 
+/** What stands under the band: a diagram, or words beside the guide, which stand for a diagram that cannot be drawn. */
+const drawContent = (content: SlideContent): Markup => {
+  if (content.kind === "diagram") {
+    return Option.getOrElse(drawDiagram(content), () =>
+      drawContent({ kind: "text", text: content.description })
+    );
+  }
+  return html`<div class="min-h-0 flex-1 pt-8 pr-15 pb-4 pl-42 font-semibold">
+    ${drawWords(content)}
+  </div>`;
+};
+
 /** The line at the foot of the picture: the site's name, and `place` where the picture is one of several. */
 const drawFoot = (place: string): Markup =>
   html`<footer
@@ -178,9 +197,7 @@ export const drawSharedCard = (card: SharedCard): Markup => {
       >
         ${card.title}
       </h1>
-      <div class="min-h-0 flex-1 pt-8 pr-15 pb-4 pl-42 font-semibold">
-        ${drawContent(card.content)}
-      </div>
+      ${drawContent(card.content)}
     </article>
     <img
       alt=""

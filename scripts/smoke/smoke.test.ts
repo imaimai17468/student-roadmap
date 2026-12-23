@@ -301,6 +301,7 @@ describe("smoke", () => {
       "/items/no-such-item",
       "/og/items/tm-frontend",
       "/og/items/start/2",
+      "/og/items/tm-fe-reactive/11",
       "/og/items/no-such-item",
       "/og/items/start/999",
     ]);

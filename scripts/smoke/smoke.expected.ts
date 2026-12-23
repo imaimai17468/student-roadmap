@@ -144,6 +144,14 @@ export const ROUTES: readonly Route[] = [
     path: "/og/items/start/2",
     status: 200,
   },
+  {
+    headers: { "Content-Type": "image/png" },
+    location: null,
+    marker: null,
+    method: "HEAD",
+    path: "/og/items/tm-fe-reactive/11",
+    status: 200,
+  },
   // An address the map does not hold draws no picture.
   {
     headers: {},
