@@ -156,7 +156,7 @@ export const LessonSlide = ({
        * 「文字の演出」 and 「前へ」 sit above the click area of 「次へ」, so a
        * press on either does what it says and never also moves on. A phone
        * has no room for all four in a row, so 「文字の演出」 takes a row of
-       * its own under the others there.
+       * its own over the others there.
        */}
       <div className="flex shrink-0 flex-wrap items-center gap-x-2">
         <p
@@ -165,7 +165,7 @@ export const LessonSlide = ({
         >
           {place.at} / {place.total}
         </p>
-        <div className="order-last basis-full sm:order-0 sm:mr-auto sm:basis-auto">
+        <div className="order-first basis-full sm:order-0 sm:mr-auto sm:basis-auto">
           <LessonTextEffect
             className="relative z-10 -ml-2 cursor-pointer sm:ml-0"
             effect={screen.textEffect}
