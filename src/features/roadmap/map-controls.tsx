@@ -6,15 +6,19 @@ import {
   SearchIcon,
   SignpostIcon,
 } from "lucide-react";
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import { MapControlButton } from "./map-control-button.tsx";
 import { SEARCH_COPY } from "./node-search.content.ts";
+import { READ_LATER_COPY } from "./read-later.content.ts";
 import { FIT_COPY } from "./roadmap-ui.content.ts";
+import { SavedBookmark } from "./saved-bookmark.tsx";
 import { START_GUIDE_COPY } from "./start-guide.content.ts";
 import { TOUR_COPY } from "./tour.content.ts";
 
 interface MapControlsProps {
   readonly onFit: () => void;
+  /** Opens the lessons saved to read later. */
+  readonly onReadLater: () => void;
   /** Opens the map tour again from its first step. */
   readonly onReplayTour: () => void;
   /** Opens the search for an item. */
@@ -23,42 +27,62 @@ interface MapControlsProps {
   readonly onStartGuide: () => void;
   readonly onZoomIn: () => void;
   readonly onZoomOut: () => void;
+  /** The button that opens the lessons saved to read later, which takes focus back when they close. */
+  readonly readLaterButtonRef: Ref<HTMLButtonElement>;
+  /** How many lessons are saved to read later. */
+  readonly readLaterCount: number;
   /** The button that opens the guide, which takes focus back when the guide closes. */
   readonly startGuideButtonRef: Ref<HTMLButtonElement>;
+  /** What points at the button that opens the guide. */
+  readonly startGuideHint: ReactNode;
 }
 
 const GROUP_CLASS =
   "pointer-events-auto flex flex-col rounded-xl border bg-card p-1";
 
 /**
- * The map's square icon buttons, from the top: the ways to an item, the
- * tour's replay, and the zoom.
+ * The map's square icon buttons, from the top: the tour's replay, the ways to
+ * an item, and the zoom.
  */
 export const MapControls = ({
   onFit,
+  onReadLater,
   onReplayTour,
   onSearch,
   onStartGuide,
   onZoomIn,
   onZoomOut,
+  readLaterButtonRef,
+  readLaterCount,
   startGuideButtonRef,
+  startGuideHint,
 }: MapControlsProps) => (
   <>
-    <div aria-label="項目への入口" className={GROUP_CLASS} role="toolbar">
-      <MapControlButton
-        buttonRef={startGuideButtonRef}
-        label={START_GUIDE_COPY.label}
-        onPress={onStartGuide}
-      >
-        <SignpostIcon />
-      </MapControlButton>
-      <MapControlButton label={SEARCH_COPY.label} onPress={onSearch}>
-        <SearchIcon />
-      </MapControlButton>
-    </div>
     <div className={GROUP_CLASS}>
       <MapControlButton label={TOUR_COPY.replay} onPress={onReplayTour}>
         <CircleHelpIcon />
+      </MapControlButton>
+    </div>
+    <div aria-label="項目への入口" className={GROUP_CLASS} role="toolbar">
+      <MapControlButton
+        buttonRef={readLaterButtonRef}
+        label={READ_LATER_COPY.open(readLaterCount)}
+        onPress={onReadLater}
+      >
+        <SavedBookmark isSaved={readLaterCount > 0} />
+      </MapControlButton>
+      <div className="relative">
+        {startGuideHint}
+        <MapControlButton
+          buttonRef={startGuideButtonRef}
+          label={START_GUIDE_COPY.label}
+          onPress={onStartGuide}
+        >
+          <SignpostIcon />
+        </MapControlButton>
+      </div>
+      <MapControlButton label={SEARCH_COPY.label} onPress={onSearch}>
+        <SearchIcon />
       </MapControlButton>
     </div>
     <div aria-label="表示の操作" className={GROUP_CLASS} role="toolbar">

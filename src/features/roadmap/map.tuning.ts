@@ -167,7 +167,7 @@ export const TOUR_GEOMETRY = {
 };
 
 /** The height, in CSS pixels, up to which the map's controls stand side by side, as the page's stylesheet sets them. */
-export const SHORT_SCREEN = 452;
+export const SHORT_SCREEN = 488;
 
 /**
  * The map while it highlights items. `holePadding` is the room left undimmed
