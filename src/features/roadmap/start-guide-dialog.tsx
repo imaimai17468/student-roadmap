@@ -1,3 +1,4 @@
+import { ShuffleIcon } from "lucide-react";
 import { useRef } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/shared/ui/button";
@@ -7,11 +8,12 @@ import { GOAL_PARTS, START_CHOICES } from "./goals.content.ts";
 import { cardTitleIdOf, SIDE_TRIP_TITLE_ID } from "./guide-card.ts";
 import { MapDialog } from "./map-dialog.tsx";
 import { showModalFocusing } from "./modal-dialog.ts";
+import { ReadLaterList } from "./read-later-list.tsx";
 import { ReadLaterToggle } from "./read-later-toggle.tsx";
 import { READ_LATER_COPY } from "./read-later.content.ts";
 import type { ReadLater } from "./read-later.ts";
 import { EMPTY_READ_LATER, listedReadLater } from "./read-later.ts";
-import { SavedLessonsButton } from "./saved-lessons-button.tsx";
+import { SavedBookmark } from "./saved-bookmark.tsx";
 import type { ResultSources } from "./search-result.ts";
 import { itemResultsOf } from "./search-result.ts";
 import { SideTripStory } from "./side-trip-story.tsx";
@@ -26,6 +28,7 @@ import type {
 } from "./start-guide.ts";
 import { itemCardsOf, viewBefore, viewOfChoice } from "./start-guide.ts";
 import { StartOptionList } from "./start-option-list.tsx";
+import { StartSideWay } from "./start-side-way.tsx";
 import { drawnViewOf } from "./start-view.ts";
 
 interface StartGuideDialogProps {
@@ -50,23 +53,22 @@ const HEADING_ID = "start-guide-heading";
 
 const HEADING = `#${HEADING_ID}`;
 
-const SIDE_TRIP_ID = "side-trip";
+const SIDE_WAYS = { readLater: "read-later", sideTrip: "side-trip" };
+
+const sideWayButton = (name: string) => `[data-start-side-way="${name}"]`;
 
 const choiceButton = (id: string) => `[data-start-choice="${id}"]`;
 
-/** The lessons to read later where some are saved, and the first choice where none is. */
-const FIRST_WAY_IN = "[data-start-read-later], [data-start-choice]";
-
-const showModal = showModalFocusing(FIRST_WAY_IN);
+const showModal = showModalFocusing("[data-start-choice]");
 
 /**
  * The way into the map for a reader who does not know where to start: asks
  * what they want, then lists the items that lead there, which the map can
- * highlight together. A reader who would rather not pick takes a side trip to
- * a lesson drawn for them, and one who saved lessons to read later finds them
- * above the choices. Choosing changes no progress. Escape and the button at
- * the top right put it away, and so does a press outside it where the browser
- * reads `closedby`.
+ * highlight together. Above the choices, and apart from them because neither
+ * answers the question, stand the lessons saved to read later and a side trip
+ * to a lesson drawn for a reader who would rather not pick. Choosing changes no
+ * progress. Escape and the button at the top right put it away, and so does a
+ * press outside it where the browser reads `closedby`.
  */
 export const StartGuideDialog = ({
   guide,
@@ -124,8 +126,8 @@ export const StartGuideDialog = ({
   );
 
   const readLaterView = (listed: ReadLater) => (
-    <ul className="grid gap-3 sm:grid-cols-2" data-start-cards="">
-      {itemCardsOf(listed, sources).map((entry) => (
+    <ReadLaterList
+      cards={itemCardsOf(listed, sources).map((entry) => (
         <StartCard
           entry={entry}
           key={entry.id}
@@ -139,37 +141,35 @@ export const StartGuideDialog = ({
           )}
         />
       ))}
-    </ul>
+    />
   );
 
   const choosingView = () => (
     <>
-      <SavedLessonsButton
-        count={readLater.length}
-        onOpen={() => {
-          show({ held: readLater, kind: "read-later" }, HEADING);
-        }}
-      />
+      <div className="grid shrink-0 gap-3 sm:grid-cols-2">
+        <StartSideWay
+          count={READ_LATER_COPY.count(readLater.length)}
+          icon={<SavedBookmark isSaved={readLater.length > 0} />}
+          label={READ_LATER_COPY.label}
+          name={SIDE_WAYS.readLater}
+          onOpen={() => {
+            show({ held: readLater, kind: "read-later" }, HEADING);
+          }}
+        />
+        <StartSideWay
+          icon={<ShuffleIcon aria-hidden="true" />}
+          label={SIDE_TRIP_COPY.label}
+          name={SIDE_WAYS.sideTrip}
+          onOpen={() => {
+            move(onSideTrip, HEADING);
+          }}
+        />
+      </div>
       <StartOptionList
-        onPick={({ open }) => {
-          open();
+        onPick={(choice) => {
+          show(viewOfChoice(choice), HEADING);
         }}
-        options={[
-          ...START_CHOICES.map((choice) => ({
-            id: choice.id,
-            label: choice.label,
-            open: () => {
-              show(viewOfChoice(choice), HEADING);
-            },
-          })),
-          {
-            id: SIDE_TRIP_ID,
-            label: SIDE_TRIP_COPY.label,
-            open: () => {
-              move(onSideTrip, HEADING);
-            },
-          },
-        ]}
+        options={START_CHOICES}
       />
     </>
   );
@@ -262,7 +262,7 @@ export const StartGuideDialog = ({
       back: backButton(
         START_GUIDE_COPY.chooseAgain,
         { kind: "choosing" },
-        FIRST_WAY_IN
+        sideWayButton(SIDE_WAYS.readLater)
       ),
       content: readLaterView(listedReadLater(readLater, held)),
       title: READ_LATER_COPY.label,
@@ -271,7 +271,7 @@ export const StartGuideDialog = ({
       back: backButton(
         START_GUIDE_COPY.chooseAgain,
         { kind: "choosing" },
-        choiceButton(SIDE_TRIP_ID)
+        sideWayButton(SIDE_WAYS.sideTrip)
       ),
       content: sideTripView(id),
       title: SIDE_TRIP_COPY.heading,

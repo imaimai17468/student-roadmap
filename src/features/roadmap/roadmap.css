@@ -190,11 +190,11 @@ html:has([data-map-canvas]) {
   background-color: var(--accent);
 }
 
-[data-start-read-later] {
+[data-start-side-way] {
   --pressed-fill: color-mix(in oklab, var(--secondary), var(--foreground) 6%);
 }
 
-[data-start-read-later]:active {
+[data-start-side-way]:active {
   background-color: var(--pressed-fill);
 }
 
@@ -204,7 +204,7 @@ html:has([data-map-canvas]) {
     background-color: var(--accent);
   }
 
-  [data-start-read-later]:hover {
+  [data-start-side-way]:hover {
     background-color: var(--pressed-fill);
   }
 }

@@ -560,10 +560,7 @@ const focused = () => [
   document.activeElement?.getAttribute("aria-describedby")?.split(" ")[0],
 ];
 
-const CHOICE_LABELS = [
-  ...START_CHOICES.map(({ label }) => label),
-  "寄り道する",
-];
+const CHOICE_LABELS = START_CHOICES.map(({ label }) => label);
 
 /** The words on the buttons of the guide, in order, the one that closes it first. */
 const waysIn = (page: ReturnType<typeof openPage>) =>
@@ -572,18 +569,18 @@ const waysIn = (page: ReturnType<typeof openPage>) =>
     .map((button) => button.textContent);
 
 describe("the guide to where to start", () => {
-  it("should offer the goals, the group of jobs and a side trip alone, with focus on the first, when no lesson is saved to read later", () => {
+  it("should offer the lessons to read later and a side trip before the choices, with focus on the first choice, when no lesson is saved", () => {
     standInForDialog();
     const page = openPage({});
     page.press("どこから始める？");
 
     expect([waysIn(page), document.activeElement?.textContent]).toStrictEqual([
-      ["", ...CHOICE_LABELS],
+      ["", "あとで読む0件", "寄り道する", ...CHOICE_LABELS],
       CHOICE_LABELS[0],
     ]);
   });
 
-  it("should offer the lessons saved to read later before the choices, with how many there are and focus on them, when some are saved", () => {
+  it("should tell how many lessons are saved to read later when some are", () => {
     standInForDialog();
     const page = openPage({}, [
       ...TOUR_SEEN,
@@ -592,8 +589,8 @@ describe("the guide to where to start", () => {
     page.press("どこから始める？");
 
     expect([waysIn(page), document.activeElement?.textContent]).toStrictEqual([
-      ["", "あとで読む2件", ...CHOICE_LABELS],
-      "あとで読む2件",
+      ["", "あとで読む2件", "寄り道する", ...CHOICE_LABELS],
+      CHOICE_LABELS[0],
     ]);
   });
 
@@ -1046,12 +1043,22 @@ describe("the lessons to read later", () => {
     expect(page.queryByRole("button", { name: "あとで読む" })).toBeNull();
   });
 
-  it("should focus the first choice when the reader goes back after taking off every lesson", () => {
+  it("should say how to save when nothing is saved", () => {
+    const page = openReadLater();
+
+    expect([
+      page.titles(),
+      page.queryByText(/まだ何も保存していません/u) === null,
+      document.activeElement?.textContent,
+    ]).toStrictEqual([[], false, "あとで読む"]);
+  });
+
+  it("should focus the way to the list when the reader goes back after taking off every lesson", () => {
     const page = openReadLater("te-start");
     page.toggle("勉強の始め方");
     page.press("入口を選び直す");
 
-    expect(focused()[0]).toBe(CHOICE_LABELS[0]);
+    expect(focused()[0]).toBe("あとで読む0件");
   });
 
   it("should offer to put a lesson back until the list is left when it is taken off", () => {
