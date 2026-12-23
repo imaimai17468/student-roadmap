@@ -2,6 +2,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import type { AnimationEvent, MouseEvent, ReactNode, Ref } from "react";
 import { cn } from "@/shared/lib/utils";
 import { LessonBubble } from "./lesson-bubble.tsx";
+import { LessonLineScroller } from "./lesson-line-scroller.tsx";
 import { LessonTextEffect } from "./lesson-text-effect.tsx";
 import type {
   LessonScreen,
@@ -18,6 +19,7 @@ import {
   locateLineClick,
   placeOnScreen,
 } from "./lesson.ts";
+import type { Motion } from "./motion.ts";
 import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
 /** The look 「前へ」 and 「次へ」 share. */
@@ -58,6 +60,8 @@ const showLineFromTop = (line: HTMLDivElement | null) => {
 };
 
 interface LessonSlideProps {
+  /** The motion a change the reader starts now plays with. */
+  readonly currentMotion: () => Motion;
   /** 「次へ」: the control focus moves to when the lesson opens, and the one → presses. */
   readonly nextButtonRef: Ref<HTMLButtonElement>;
   /** Called when the reader turns the typing of new lines on or off. */
@@ -80,6 +84,7 @@ interface LessonSlideProps {
  * the lesson's lines, 「文字の演出」, and 「前へ」 and 「次へ」.
  */
 export const LessonSlide = ({
+  currentMotion,
   nextButtonRef,
   onChooseTextEffect,
   onPieceShown,
@@ -108,14 +113,13 @@ export const LessonSlide = ({
        * a selection or lands on a link, a control, or a box that scrolls on
        * its own.
        */}
-      <div
-        className={cn("relative z-10 min-h-0 flex-1 overflow-y-auto", {
+      <LessonLineScroller
+        className={cn("relative z-10", {
           "cursor-default": !isNextActive,
           "cursor-pointer": isNextActive,
         })}
+        currentMotion={currentMotion}
         onClick={clickLine}
-        data-lesson-line-scroller=""
-        role="presentation"
       >
         <div
           aria-atomic="true"
@@ -151,7 +155,7 @@ export const LessonSlide = ({
             {related}
           </div>
         )}
-      </div>
+      </LessonLineScroller>
       {/*
        * 「文字の演出」 and 「前へ」 sit above the click area of 「次へ」, so a
        * press on either does what it says and never also moves on. A phone

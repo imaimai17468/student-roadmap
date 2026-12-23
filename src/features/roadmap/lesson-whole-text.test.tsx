@@ -1,43 +1,8 @@
 import { fireEvent } from "@testing-library/react";
-import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
+import { describe, expect, it, onTestFinished } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
+import { watchResizes } from "@/shared/testing/watch-resizes";
 import { LessonWholeText } from "./lesson-whole-text.tsx";
-
-/**
- * Stands in for the browser's `ResizeObserver`, which jsdom lacks, and hands
- * back `resize`, which reports a change in height to every observer still
- * connected, as a browser does once a line above has grown.
- */
-const watchResizes = () => {
-  const connected = new Set<() => void>();
-  class ResizeObserverDouble implements ResizeObserver {
-    readonly #report: () => void;
-    constructor(report: () => void) {
-      this.#report = report;
-    }
-    observe = () => {
-      connected.add(this.#report);
-    };
-    unobserve = () => {
-      connected.delete(this.#report);
-    };
-    disconnect = () => {
-      connected.delete(this.#report);
-    };
-  }
-  vi.stubGlobal("ResizeObserver", ResizeObserverDouble);
-  onTestFinished(() => {
-    vi.unstubAllGlobals();
-  });
-  return {
-    resize: () => {
-      [...connected].map((report) => {
-        report();
-        return report;
-      });
-    },
-  };
-};
 
 /**
  * Renders the whole text of three lines opened on the third, recording every
