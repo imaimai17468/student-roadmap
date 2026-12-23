@@ -54,17 +54,6 @@ const openingOf = (lines: readonly LessonLine[]) =>
       return `[${line.kind}]`;
     })
     .join("");
-/** Each diagram in the lessons, as `lesson name: the line before … the line after`, with the note on it at the end where it has one. */
-const DIAGRAM_PLACES = placesOf((bubble) => bubble.kind === "mermaid").flatMap(
-  ({ after, before, lesson, line }) => {
-    const bubble = classifyLine(line);
-    if (bubble.kind !== "mermaid") {
-      return [];
-    }
-    const place = `${lesson} ${bubble.name}: ${openingOf(before)} … ${openingOf(after)}`;
-    return [[place, ...Option.toArray(Option.fromUndefinedOr(bubble.note))]];
-  }
-);
 /** Each material in the lessons, with the lines around it. */
 const INTERACTIVE_PLACES = placesOf((bubble) => bubble.kind === "interactive");
 /** Each sentence set apart, quotation and comparison in the lessons, as `lesson kind: the line before … the line after`. */
@@ -554,7 +543,7 @@ describe("the roadmap content", () => {
         }
         const texts = node.mode.lines.map((line) => {
           const bubble = classifyLine(line);
-          if (bubble.kind === "mermaid" || bubble.kind === "code") {
+          if (bubble.kind === "code") {
             return bubble.source;
           }
           if (bubble.kind === "interactive") {
@@ -596,155 +585,6 @@ describe("the roadmap content", () => {
         });
       })
     ).toStrictEqual([]);
-  });
-
-  it("should draw each diagram name from one pair of sources when the diagrams are listed, so the steps of a diagram share its file and no two diagrams do", () => {
-    const diagrams = NODES.flatMap((node) => {
-      if (node.mode.kind !== "dialog") {
-        return [];
-      }
-      return node.mode.lines
-        .map(classifyLine)
-        .filter((bubble) => bubble.kind === "mermaid");
-    });
-    const sources = Map.groupBy(diagrams, (diagram) => diagram.name);
-
-    expect(
-      [...sources].filter(
-        ([, named]) =>
-          new Set(
-            named.map(
-              ({ narrowSource, source }) => `${source}\n\n${narrowSource}`
-            )
-          ).size > 1
-      )
-    ).toStrictEqual([]);
-  });
-
-  it("should show each diagram, with the owner's note on it where it has one, between the paragraphs the owner placed it between when the lessons with diagrams are listed, so no paragraph shifts around it", () => {
-    expect(DIAGRAM_PLACES).toStrictEqual([
-      [
-        "tm-fe-ui tm-fe-ui: 例えば、入力欄を持つ行が並ぶ一覧 … また、コンポーネントという抽象化",
-      ],
-      [
-        "tm-fe-a11y-tree tm-fe-a11y-tree: ただし、アクセシビリティツリーが … アクセシビリティツリーは、視覚だ",
-      ],
-      [
-        "tm-fe-fvsa tm-fe-fvsa: 機能内部では、商品の料金計算や状 … 注文機能に固有の純粋関数は、注文",
-      ],
-      [
-        "tm-fe-reactive tm-fe-reactive: 例えば、一覧の件数と一覧そのもの … この違いは単に記述量や好みの違い",
-      ],
-      [
-        "tm-ux-service tm-ux-service: サービスデザインでは、利用者が直 … また、すべてをアプリケーションで",
-      ],
-      [
-        "tm-backend tm-backend: 二人の利用者がほぼ同時に購入ボタ … 一人ずつ操作しているときには正し",
-      ],
-      [
-        "tm-be-web-framework tm-be-web-framework: フレームワークが提供する安全性と … 例えば、ルーティングやデータベー",
-      ],
-      [
-        "tm-be-layers-dip tm-be-layers-dip: これが、依存性逆転の原則を利用し … Hexagonal Archit",
-      ],
-      [
-        "tm-be-consistency-cost tm-be-consistency-cost: プロフィールを作成して、作成に成 … データベースが提供していない保証",
-      ],
-      [
-        "tm-be-unknown-outcome tm-be-unknown-outcome: イベントへの申し込みを送信した直 … この状態で何も考えずに再試行する",
-        "通信が失敗したように見えても、業務処理の結果は複数あり得る。結果不明のまま再試行する場合、同一操作を識別する仕組みが必要になる。",
-      ],
-      [
-        "tm-be-unknown-outcome tm-be-unknown-outcome-retry: 冪等性（Idempotency） … 重要なのは、同じパラメータと同じ",
-      ],
-      [
-        "tm-in-virtualization tm-in-virtualization: 仮想マシンは、仮想的なコンピュー … それぞれ、隔離の方法やリソース消",
-      ],
-      [
-        "tm-in-components tm-in-components: 画像の変換を非同期にすると、画像 … 特にサーバーレスという考え方にお",
-      ],
-      [
-        "tm-in-fewer-failover-parts tm-in-fewer-failover-parts: 障害が発生しても追加の構成変更を … 平常時だけを見れば、使われていな",
-      ],
-      [
-        "tm-mo-async-concurrency tm-mo-async-concurrency: さらに、データ競合を防ぐことと、 … Androidなど、別の実行モデ",
-      ],
-      [
-        "tm-mo-ffi-boundaries tm-mo-ffi-boundaries: 例えば、ターミナルの設定を変更し … ただし、GObjectを利用すれ",
-      ],
-      [
-        "tm-ga-netcode-fairness tm-ga-netcode-fairness: ロールバックとは、他のプレイヤー … しかし、ロールバックを導入したと",
-      ],
-      [
-        "tm-ga-end-of-service tm-ga-end-of-service: この事例で採用された方法は、.N … この事例から、オンラインゲームを",
-      ],
-      [
-        "tm-xr-shared-view tm-xr-shared-view: 2025年には、MR空間で共同作 … この仕組みを使えば、同じ部屋にい",
-      ],
-      [
-        "tm-em-protocol tm-em-protocol: 基板上の部品間通信と、無線による … 通信の選択には、速度だけでなく、",
-      ],
-      [
-        "tm-em-timing tm-em-timing: また、処理の優先度を高く設定する … RTOSによって優先度付きのスケ",
-      ],
-      [
-        "tm-em-safe-updates tm-em-safe-updates: A/B更新などの仕組みでは、複数 … また、セキュリティの観点では、常",
-      ],
-      [
-        "tm-se-human-error tm-se-human-error: 利用者の判断に誤りがあったとして … 一方で、パスキーに対応することに",
-      ],
-      [
-        "tm-se-patch-delivery tm-se-patch-delivery: ソフトウェアの脆弱性に対する対応 … 脆弱性に関する情報をいつ公開する",
-      ],
-      [
-        "tm-de-bitemporal tm-de-bitemporal: この二つの問いに答えられるように … 単にcreated_atやupd",
-      ],
-      [
-        "tm-de-open-formats tm-de-open-formats: Apache Icebergのよ … 複数の計算エンジンから同じテーブ",
-      ],
-      [
-        "ai-agent-vs-model ai-agent-vs-model: モデルがファイルを読みたいと判断 … このように、モデルによる判断と、",
-      ],
-      [
-        "ai-verification ai-verification: 型システムによって表現できる性質 … たとえば、金額を計算するプログラ",
-      ],
-      [
-        "ai-self-verification ai-self-verification: 新しい情報が得られなくなった場合 … 自律的に仕事を行うことには、解決",
-      ],
-      [
-        "ai-automation ai-automation: 一方で、記事の内容を理解し、利用 … すべての処理をAIに任せるよりも",
-      ],
-      [
-        "ai-safety ai-safety: サンドボックスによってアクセスで … AI自身の判断によらずに成立する",
-      ],
-      [
-        "tc-git-remote tc-git-remote: origin/mainという名前 … GitHubでは、あるブランチの",
-      ],
-      [
-        "tc-git-combine tc-git-combine: どちらを使うか考えるときには、そ … 変更を取り込む途中で、Gitが二",
-      ],
-      [
-        "tc-git-undo tc-git-undo: また、間違ってブランチを以前の位 … いざというときには、急いで次のコ",
-      ],
-      [
-        "tc-tdd tc-tdd: これらは、Red・Green・R … テスト駆動開発の価値は、単にテス",
-      ],
-      [
-        "tc-formal-what-proved tc-formal-what-proved: 仕様と実装が整合していることを保 … また、AIに検証を通過することだ",
-      ],
-      [
-        "cw-work-between-roles cw-work-between-roles: 一時的に問題を解決することに価値 … 反対に、役割の境界をなくし、誰も",
-      ],
-      [
-        "il-logic il-logic: 論理的に考えるには、何を事実とし … この能力を、他者の誤りを指摘する",
-      ],
-      [
-        "il-structural-problems il-structural-problems: また、開発に余裕がないことで技術 … このように、ある問題の結果が、再",
-      ],
-      [
-        "il-science il-science: 科学では、観測から説明を作り、そ … 物理学、化学、生物学、地球科学な",
-      ],
-    ]);
   });
 
   it("should put each material, with its description and the owner's note on it, between the paragraphs the owner placed it between when the lessons are listed, so no paragraph shifts around it", () => {

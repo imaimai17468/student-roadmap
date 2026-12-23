@@ -27,7 +27,6 @@ import { boxPlaceOf } from "./detail-meta.ts";
 import { glideFrame } from "./glide.ts";
 import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { HintedIconButton } from "./hinted-icon-button.tsx";
-import { loadLessonDiagrams } from "./lesson-diagram-trees.ts";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
 import type { LessonStage, LineStep } from "./lesson.ts";
@@ -758,10 +757,6 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
       return;
     }
     bringIntoView(firstBoxKeyOf(opening.id), "instant");
-    const mode = NODE_BY_ID.get(opening.id)?.mode;
-    if (opening.kind === "slide" && mode?.kind === "dialog") {
-      void loadLessonDiagrams(mode.lines);
-    }
   });
 
   useEffect(() => {
@@ -930,10 +925,6 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   // opened from, which leaving it goes back to, so each of them records that
   // the item was started.
   const startLesson = (id: string, opener: LessonOpener) => {
-    const mode = NODE_BY_ID.get(id)?.mode;
-    if (mode?.kind === "dialog") {
-      void loadLessonDiagrams(mode.lines);
-    }
     dropCelebration();
     coveredCelebration.current = NO_CELEBRATION;
     setPanel((current) => lessonAskedPanel(current, { id, opener }));

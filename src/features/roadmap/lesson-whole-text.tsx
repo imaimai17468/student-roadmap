@@ -6,13 +6,12 @@ import { LESSON_COPY } from "./roadmap-ui.content.ts";
 
 /**
  * Brings the line the reader was on to the top as the text opens, and keeps
- * it there while a line above it changes height, such as a diagram whose
- * drawing comes in after the text is on screen, until the text is scrolled
- * anywhere else: by the wheel, a key, a touch, the scrollbar, a search in the
- * page or a move of focus. A browser without scroll anchoring would otherwise
- * push the line down by the drawing's height. The scroller is the lines'
- * offset parent and has no padding above them, so the line reaches the top at
- * its own offset.
+ * it there while a line above it changes height, as when the window is
+ * resized, until the text is scrolled anywhere else: by the wheel, a key, a
+ * touch, the scrollbar, a search in the page or a move of focus. A browser
+ * without scroll anchoring would otherwise move the line by what the lines
+ * above it gained or lost. The scroller is the lines' offset parent and has no
+ * padding above them, so the line reaches the top at its own offset.
  */
 const holdLineHere = (
   scroller: HTMLElement | null

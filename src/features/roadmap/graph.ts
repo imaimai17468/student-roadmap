@@ -115,28 +115,6 @@ export interface LessonList {
 }
 
 /**
- * A diagram the guide shows in one bubble, written in Mermaid twice: `source`
- * for a wide card, and `narrowSource` for a phone, holding the same nodes,
- * subgraphs, edges, ids and words, laid out to fit its width. `name` names the two
- * SVGs drawn from them that sit beside the lessons, and `description` says in
- * words what the diagram shows, for a reader who cannot see it.
- * `shown`, where given, lists the Mermaid ids of the nodes and subgraphs this
- * line shows, so lines that repeat one diagram build it up a step at a time;
- * an edge shows once both its ends do. Without it the whole diagram shows.
- * `note`, where given, is what the owner adds about the diagram, shown under
- * its description.
- */
-export interface LessonDiagram {
-  readonly description: string;
-  readonly kind: "mermaid";
-  readonly name: string;
-  readonly narrowSource: string;
-  readonly note?: string;
-  readonly shown?: Array.NonEmptyReadonlyArray<string>;
-  readonly source: string;
-}
-
-/**
  * A paragraph the owner chose to set apart as a sentence to remember, shown
  * large in the middle of the card.
  */
@@ -233,7 +211,7 @@ export interface LessonInteractive {
 /**
  * What one bubble of a lesson holds: a paragraph, a sentence set apart, a
  * quotation, an example, a list of items, a comparison, code, a question
- * with the owner's thinking on it, a material to work with, or a diagram.
+ * with the owner's thinking on it, or a material to work with.
  */
 export type LessonLine =
   | string
@@ -244,8 +222,7 @@ export type LessonLine =
   | LessonComparison
   | LessonCode
   | LessonQuestion
-  | LessonInteractive
-  | LessonDiagram;
+  | LessonInteractive;
 
 /** The lines of a lesson, which always has a first line to show. */
 export type LessonLines = Array.NonEmptyReadonlyArray<LessonLine>;

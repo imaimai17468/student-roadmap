@@ -1,12 +1,12 @@
 interface LessonFigureCaptionProps {
   readonly description: string;
-  /** What the owner adds about the figure, where they add anything. */
+  /** What the owner adds about the material, where they add anything. */
   readonly note?: string | undefined;
 }
 
 /**
- * The caption of a diagram or a material in a lesson: its description, and
- * the owner's note on it, where it has one, under that.
+ * The caption of a material in a lesson: its description, and the owner's
+ * note on it, where it has one, under that.
  */
 export const LessonFigureCaption = ({
   description,
