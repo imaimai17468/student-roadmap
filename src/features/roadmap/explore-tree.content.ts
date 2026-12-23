@@ -115,8 +115,8 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-start-verbalize",
     links: [
       {
-        label: "Stack Overflow「How do I ask a good question?」",
-        url: "https://stackoverflow.com/help/how-to-ask",
+        label: "Zenn「答えやすい質問、答えづらい質問」",
+        url: "https://zenn.dev/praha/articles/9aeaed6a0cd975",
       },
     ],
     mode: PROGRESS,
@@ -279,7 +279,10 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
         label: "MDN「フェッチ API の使用」",
         url: "https://developer.mozilla.org/ja/docs/Web/API/Fetch_API/Using_Fetch",
       },
-      { label: "Open-Meteo（無料の天気 API）", url: "https://open-meteo.com/" },
+      {
+        label: "天気予報 API（livedoor 天気互換）",
+        url: "https://weather.tsukumijima.net/",
+      },
     ],
     mode: PROGRESS,
     summary:
@@ -294,8 +297,8 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-touch-server",
     links: [
       {
-        label: "Node.js 公式「Learn」",
-        url: "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+        label: "MDN「フレームワークなしの Node.js サーバー」",
+        url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Extensions/Server-side/Node_server_without_framework",
       },
       {
         label: "Python ドキュメント「http.server」",
@@ -354,8 +357,8 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-touch-hardware",
     links: [
       {
-        label: "Arduino 公式「Getting Started」",
-        url: "https://docs.arduino.cc/learn/starting-guide/getting-started-arduino/",
+        label: "Arduino 公式ドキュメント（日本語訳）「Arduinoを使い始める」",
+        url: "https://garretlab.web.fc2.com/arduino.cc/docs/learn/starting-guide/getting-started-arduino/",
       },
       { label: "micro:bit 公式サイト", url: "https://microbit.org/ja/" },
     ],
@@ -393,8 +396,9 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
         url: "https://developer.android.com/develop/ui/compose/tutorial?hl=ja",
       },
       {
-        label: "Apple「SwiftUI Tutorials」",
-        url: "https://developer.apple.com/tutorials/swiftui",
+        label:
+          "Alteil「Swift入門：SwiftUIで『押すと増える』最初のiOS画面を作ろう」",
+        url: "https://alteil.net/blog/swift-getting-started/",
       },
     ],
     mode: PROGRESS,
@@ -414,8 +418,8 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
         url: "https://www.e-stat.go.jp/",
       },
       {
-        label: "Kaggle Learn「Pandas」",
-        url: "https://www.kaggle.com/learn/pandas",
+        label: "東京大学 Pythonプログラミング入門「pandasライブラリ」",
+        url: "https://utokyo-ipp.github.io/7/7-1.html",
       },
     ],
     mode: PROGRESS,
@@ -431,8 +435,8 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-touch-cloud",
     links: [
       {
-        label: "Cloudflare Workers「Get started」",
-        url: "https://developers.cloudflare.com/workers/get-started/guide/",
+        label: "AWS「最初の Lambda 関数を作成する」",
+        url: "https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/getting-started.html",
       },
       {
         label: "Google Cloud の無料プログラム",
@@ -452,8 +456,8 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-touch-ctf",
     links: [
       {
-        label: "CyLab Security Academy（picoCTF）",
-        url: "https://cylabacademy.org/",
+        label: "Satoooon1024 CTF Wiki「CTFの始め方」",
+        url: "https://scrapbox.io/satoooon-ctf-wiki/CTF%E3%81%AE%E5%A7%8B%E3%82%81%E6%96%B9",
       },
     ],
     mode: PROGRESS,
@@ -540,7 +544,7 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     category: "ability",
     id: "te-works-students",
     links: [
-      { label: "Devpost", url: "https://devpost.com/software" },
+      { label: "Topa'z「プロジェクト」", url: "https://topaz.dev/projects" },
       { label: "ProtoPedia", url: "https://protopedia.net/" },
     ],
     mode: PROGRESS,
@@ -573,8 +577,9 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     id: "te-works-papers",
     links: [
       {
-        label: "How to Read a Paper（S. Keshav）",
-        url: "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf",
+        label:
+          "エナゴ学術英語アカデミー「論文の読み方の基本ステップ：初心者のためのガイド」",
+        url: "https://www.enago.jp/academy/steps-to-read-academic-papers/",
       },
       { label: "Google Scholar", url: "https://scholar.google.com/" },
     ],
@@ -674,7 +679,10 @@ export const EXPLORE_NODES: readonly RoadmapNode[] = [
     category: "ability",
     id: "te-beyond-fields",
     links: [
-      { label: "MIT OpenCourseWare", url: "https://ocw.mit.edu/" },
+      {
+        label: "UTokyo Channel（東京大学公式動画メディア）",
+        url: "https://ch.u-tokyo.ac.jp/",
+      },
       { label: "JMOOC", url: "https://www.jmooc.jp/" },
     ],
     mode: PROGRESS,

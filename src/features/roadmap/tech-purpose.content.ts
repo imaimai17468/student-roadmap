@@ -190,10 +190,14 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-product-stack",
     links: [
       {
-        label: "Technology Radar（Thoughtworks）",
-        url: "https://www.thoughtworks.com/radar",
+        label:
+          "Qiita「個人開発のすゝめ ― 題材探し、技術選定、Git、mise、インフラ、そして AI」",
+        url: "https://qiita.com/heki-dm/items/eba19ee8af362a609e0d",
       },
-      { label: "State of JavaScript", url: "https://stateofjs.com/" },
+      {
+        label: "State of JavaScript 2025（日本語）",
+        url: "https://2025.stateofjs.com/ja-JP/",
+      },
     ],
     mode: PROGRESS,
     summary:
@@ -208,9 +212,8 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-product-build",
     links: [
       {
-        label:
-          "UX Prototypes: Low Fidelity vs. High Fidelity（Nielsen Norman Group）",
-        url: "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/",
+        label: "U-Site「UXプロトタイプ：低忠実度か高忠実度か」",
+        url: "https://u-site.jp/alertbox/ux-prototype-hi-lo-fidelity",
       },
     ],
     mode: PROGRESS,
@@ -226,12 +229,12 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-product-release",
     links: [
       {
-        label: "Vercel 公式ドキュメント「Getting Started」",
-        url: "https://vercel.com/docs/getting-started-with-vercel",
+        label: "MDN「ウェブサイトの公開」",
+        url: "https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website",
       },
       {
-        label: "Cloudflare Workers「Get started」",
-        url: "https://developers.cloudflare.com/workers/get-started/guide/",
+        label: "GitHub「GitHub Pages のクイックスタート」",
+        url: "https://docs.github.com/ja/pages/quickstart",
       },
     ],
     mode: PROGRESS,
@@ -247,8 +250,8 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-product-feedback",
     links: [
       {
-        label: "User Interviews 101（Nielsen Norman Group）",
-        url: "https://www.nngroup.com/articles/user-interviews/",
+        label: "U-Site「ユーザーインタビュー：実施の理由・方法・タイミング」",
+        url: "https://u-site.jp/alertbox/user-interviews",
       },
       {
         label: "Google フォーム ヘルプ",
@@ -268,8 +271,9 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-product-operate",
     links: [
       {
-        label: "Google SRE Book「Monitoring Distributed Systems」",
-        url: "https://sre.google/sre-book/monitoring-distributed-systems/",
+        label:
+          "Sreake「SREの中核を担うモニタリングの必要性とその戦略について理解する」",
+        url: "https://sreake.com/blog/sre-monitoring-strategy/",
       },
     ],
     mode: PROGRESS,
@@ -328,7 +332,10 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
         label: "Google Apps Script のドキュメント",
         url: "https://developers.google.com/apps-script?hl=ja",
       },
-      { label: "Zapier「Guides」", url: "https://zapier.com/resources/guides" },
+      {
+        label: "Microsoft Learn「Power Automate でクラウド フローを作成する」",
+        url: "https://learn.microsoft.com/ja-jp/power-automate/get-started-logic-flow",
+      },
     ],
     mode: PROGRESS,
     summary:
@@ -343,8 +350,9 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-solve-automate",
     links: [
       {
-        label: "Automate the Boring Stuff with Python",
-        url: "https://automatetheboringstuff.com/",
+        label:
+          "Google Codelabs「Google スプレッドシートでの Apps Script の基礎 #1」",
+        url: "https://developers.google.com/codelabs/apps-script-fundamentals-1?hl=ja",
       },
       {
         label: "Google Apps Script のドキュメント",
@@ -410,7 +418,12 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
   {
     category: "ability",
     id: "tp-team-kanban",
-    links: [{ label: "The Kanban Guide", url: "https://kanbanguides.org/" }],
+    links: [
+      {
+        label: "カンバンガイド（日本語）",
+        url: "https://kanbanguides.org/ja/the-kanban-guide/",
+      },
+    ],
     mode: PROGRESS,
     summary:
       "チームの作業を見える形にし、同時に進める作業数を制限して、進み方がどう変わるかを確かめる。ボードを用意するだけで導入できたことにしない。",
@@ -424,8 +437,8 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-team-xp",
     links: [
       {
-        label: "Extreme Programming（Martin Fowler）",
-        url: "https://martinfowler.com/bliki/ExtremeProgramming.html",
+        label: "オブジェクト倶楽部「エクストリームプログラミングとは何か？」",
+        url: "https://objectclub.jp/community/XP-jp/xp_relate/whatisxp-j",
       },
     ],
     mode: PROGRESS,
@@ -456,7 +469,10 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
           "GitHub「プロジェクトのコントリビューター向けガイドラインを設定する」",
         url: "https://docs.github.com/ja/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
       },
-      { label: "Architecture Decision Records", url: "https://adr.github.io/" },
+      {
+        label: "Google Cloud「アーキテクチャ決定レコードの概要」",
+        url: "https://docs.cloud.google.com/architecture/architecture-decision-records?hl=ja",
+      },
     ],
     mode: PROGRESS,
     summary:
@@ -509,8 +525,9 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-team-review",
     links: [
       {
-        label: "Google「Engineering Practices: Code Review」",
-        url: "https://google.github.io/eng-practices/review/",
+        label:
+          "Google Engineering Practices（日本語訳）「コードレビュー開発者ガイド」",
+        url: "https://fujiharuka.github.io/google-eng-practices-ja/ja/review/",
       },
       {
         label: "GitHub「プルリクエストのレビューについて」",
@@ -574,11 +591,11 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     category: "ability",
     id: "ctf",
     links: [
-      { label: "CTFtime", url: "https://ctftime.org/" },
       {
-        label: "CyLab Security Academy（picoCTF）",
-        url: "https://cylabacademy.org/",
+        label: "Satoooon1024 CTF Wiki「CTFの始め方」",
+        url: "https://scrapbox.io/satoooon-ctf-wiki/CTF%E3%81%AE%E5%A7%8B%E3%82%81%E6%96%B9",
       },
+      { label: "CTFtime", url: "https://ctftime.org/" },
     ],
     mode: PROGRESS,
     summary:
@@ -593,7 +610,10 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     id: "tp-contest-gamejam",
     links: [
       { label: "unityroom", url: "https://unityroom.com/" },
-      { label: "itch.io「Game Jams」", url: "https://itch.io/jams" },
+      {
+        label: "unityroom「Unity 1週間ゲームジャム」",
+        url: "https://unityroom.com/unity1weeks",
+      },
     ],
     mode: PROGRESS,
     summary:
@@ -709,8 +729,8 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
         url: "https://docs.github.com/ja/pull-requests/how-tos/create-pull-requests/creating-a-pull-request",
       },
       {
-        label: "First Contributions",
-        url: "https://github.com/firstcontributions/first-contributions",
+        label: "First Contributions（日本語）",
+        url: "https://github.com/firstcontributions/first-contributions/blob/main/docs/translations/README.ja.md",
       },
     ],
     mode: PROGRESS,
@@ -725,7 +745,10 @@ export const TECH_PURPOSE_NODES: readonly RoadmapNode[] = [
     category: "ability",
     id: "tp-oss-publish",
     links: [
-      { label: "Choose a License", url: "https://choosealicense.com/" },
+      {
+        label: "Choose a License（日本語）",
+        url: "https://choosealicense.com/ja/",
+      },
       {
         label: "Starting an Open Source Project（Open Source Guides）",
         url: "https://opensource.guide/ja/starting-a-project/",
