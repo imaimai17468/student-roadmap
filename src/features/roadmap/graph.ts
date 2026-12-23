@@ -1,4 +1,4 @@
-import { Array, Option, Record, Schema } from "effect";
+import { Array, Option, pipe, Record, Schema } from "effect";
 import type { SectorToLabel } from "./category-label.ts";
 import { labelHalfSize, placeCategoryLabels } from "./category-label.ts";
 import type { Comb, CombItem, CombRows } from "./comb.ts";
@@ -354,11 +354,15 @@ export interface PlacedEdge {
   readonly id: string;
   readonly kind: EdgeKind;
   readonly sourceId: string;
+  /** The key of the box the line leaves, or whose comb it is part of. */
+  readonly sourceKey: string;
   /**
    * The items the line leads to: the one it reaches, or, for a trunk, every
    * item hung on its comb.
    */
   readonly targetIds: Array.NonEmptyReadonlyArray<string>;
+  /** The keys of the boxes of `targetIds` the line leads to, in their order. */
+  readonly targetKeys: Array.NonEmptyReadonlyArray<string>;
   readonly to: Point;
   /** Which stroke the line is drawn as. */
   readonly part: EdgePart;
@@ -1111,6 +1115,12 @@ interface Stroke {
   readonly toBlock: number;
 }
 
+/** A box hung on a comb: its item's id and its own key. */
+interface HungBox {
+  readonly id: string;
+  readonly key: string;
+}
+
 /** A box, and the block it moves with. */
 interface BlockBox extends PlacedNode {
   readonly block: number;
@@ -1125,24 +1135,31 @@ const trunksOf = (
   places: ReadonlyMap<string, PushedPlace>
 ): readonly Trunk[] => {
   const hungFrom = Array.groupBy(
-    [...places.values()].flatMap((place) =>
-      Option.toArray(place.hang).map(({ parent }) => ({ id: place.id, parent }))
+    [...places].flatMap(([hungKey, place]) =>
+      Option.toArray(place.hang).map(
+        (hang): HungBox & { readonly parent: string } => ({
+          id: place.id,
+          key: hungKey,
+          parent: hang.parent,
+        })
+      )
     ),
     ({ parent }) => parent
   );
   return [...places].flatMap(([key, place]) => {
-    const hungIds = Option.toArray(Record.get(hungFrom, key)).flatMap((hung) =>
-      hung.map(({ id }) => id)
+    const hung = Option.getOrElse(
+      Record.get(hungFrom, key),
+      (): readonly HungBox[] => []
     );
     const strokeTo = (
       id: string,
       from: Point,
       to: Point,
-      targets: readonly string[]
+      targets: readonly HungBox[]
     ): readonly Trunk[] =>
       Option.toArray(
         Option.liftPredicate(targets, Array.isReadonlyArrayNonEmpty)
-      ).map((targetIds): Trunk => ({
+      ).map((found): Trunk => ({
         block: place.block,
         edge: {
           from,
@@ -1150,14 +1167,29 @@ const trunksOf = (
           kind: "next",
           part: "trunk",
           sourceId: place.id,
-          targetIds,
+          sourceKey: key,
+          targetIds: pipe(
+            found,
+            Array.map((target) => target.id)
+          ),
+          targetKeys: pipe(
+            found,
+            Array.map((target) => target.key)
+          ),
           to,
         },
       }));
     return Option.toArray(place.trunkEnd).flatMap((end) => [
-      ...strokeTo(`${key}->trunk`, place.at, end, hungIds),
+      ...strokeTo(`${key}->trunk`, place.at, end, hung),
       ...place.buses.flatMap((bus, index) =>
-        strokeTo(`${key}->bus-${index}`, bus.from, bus.to, bus.targetIds)
+        strokeTo(
+          `${key}->bus-${index}`,
+          bus.from,
+          bus.to,
+          bus.targetIds.flatMap((id) =>
+            Option.toArray(Array.findFirst(hung, (other) => other.id === id))
+          )
+        )
       ),
     ]);
   });
@@ -1196,7 +1228,9 @@ const linesOf = (
           kind: edge.kind,
           part,
           sourceId: edge.from,
+          sourceKey,
           targetIds: [edge.to],
+          targetKeys: [target.key],
           to: { x: target.x, y: target.y },
         },
         fromBlock,

@@ -590,21 +590,15 @@ describe(layoutGraph, () => {
         Option.flatMap((box) => Option.fromNullishOr(box.parentKeys[0])),
         Option.match({ onNone: () => key, onSome: rootOf })
       );
-    /** The tree `edge` belongs to: its trunk's own box's, and any other line's end's. */
-    const treeOf = ({ id, part }: PlacedEdge): string => {
-      const [leaves = "", reaches = ""] = id.split("->");
-      if (part === "trunk") {
-        return rootOf(leaves);
-      }
-      return rootOf(reaches);
-    };
 
     expect(
       edges.flatMap((one, index) =>
         edges
           .slice(index + 1)
           .filter(
-            (other) => treeOf(one) !== treeOf(other) && isCrossed(one, other)
+            (other) =>
+              rootOf(one.targetKeys[0]) !== rootOf(other.targetKeys[0]) &&
+              isCrossed(one, other)
           )
           .map((other) => `${one.id} x ${other.id}`)
       )
@@ -694,7 +688,9 @@ describe(layoutGraph, () => {
         kind: "next",
         part: "line",
         sourceId: "a",
+        sourceKey: "a",
         targetIds: ["b"],
+        targetKeys: ["b"],
         to: { x: 0, y: ringAt(1) },
       },
     ]);
@@ -1008,7 +1004,9 @@ describe(edgePath, () => {
       kind: "next",
       part: "line",
       sourceId: "a",
+      sourceKey: "a",
       targetIds: ["b"],
+      targetKeys: ["b"],
       to: { x: 310, y: -80 },
     });
     const [move = "", steps = ""] = path.split("l");
@@ -1294,7 +1292,9 @@ describe(touchesItem, () => {
     kind: "next",
     part: "line",
     sourceId: "a",
+    sourceKey: "a",
     targetIds: ["b"],
+    targetKeys: ["b"],
     to: { x: 1, y: 1 },
   };
 
@@ -1569,6 +1569,18 @@ describe("layoutGraph's wide combs", () => {
     categories
   );
 
+  it("should lead each bus to the keys of the boxes hung on its side of the row when a node hangs a wide comb", () => {
+    expect(
+      edges
+        .filter((edge) => edge.part === "trunk")
+        .map(({ id, sourceKey, targetKeys }) => [id, sourceKey, targetKeys])
+    ).toStrictEqual([
+      ["p->trunk", "p", ["a", "b", "c"]],
+      ["p->bus-0", "p", ["a", "b"]],
+      ["p->bus-1", "p", ["c"]],
+    ]);
+  });
+
   it("should run a bus across each side of a row and rise a branch from it to each item when a node hangs a wide comb", () => {
     const busAt = top - (3 * row) / 4;
 
@@ -1689,6 +1701,20 @@ describe("layoutGraph's shared items", () => {
         ["d", ["q"]],
       ]
     );
+  });
+
+  it("should name the boxes each line leaves and leads to by their keys when an item is listed twice", () => {
+    expect(
+      edges.map(({ id, sourceKey, targetKeys }) => [id, sourceKey, targetKeys])
+    ).toStrictEqual([
+      ["p->trunk", "p", ["c"]],
+      ["q->trunk", "q", ["c@q", "d"]],
+      ["r->p", "r", ["p"]],
+      ["r->q", "r", ["q"]],
+      ["p->c", "p", ["c"]],
+      ["q->c@q", "q", ["c@q"]],
+      ["q->d", "q", ["d"]],
+    ]);
   });
 });
 

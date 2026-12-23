@@ -29,7 +29,9 @@ const edgeAt = (index: number): PlacedEdge => ({
   kind: "next",
   part: "line",
   sourceId: `n${index}`,
+  sourceKey: `n${index}`,
   targetIds: [`n${index + 1}`],
+  targetKeys: [`n${index + 1}`],
   to: { x: index + 1, y: 0 },
 });
 
