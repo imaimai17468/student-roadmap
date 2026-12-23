@@ -179,8 +179,9 @@ const DIAGRAM_TAGS: ReadonlySet<string> = new Set([
 
 /**
  * The attributes a drawing's elements may carry, named as React names them.
- * None runs code or loads anything, and `markerEnd`, the one that names
- * another element, is held to the drawing's own ids by `reachesOutside`.
+ * None runs code or loads anything, and `markerEnd` and `markerStart`, the
+ * two that name another element, are held to the drawing's own ids by
+ * `reachesOutside`.
  */
 const DIAGRAM_ATTRIBUTES: ReadonlySet<string> = new Set([
   SOURCE_HASH,
@@ -194,12 +195,15 @@ const DIAGRAM_ATTRIBUTES: ReadonlySet<string> = new Set([
   "id",
   "markerEnd",
   "markerHeight",
+  "markerStart",
   "markerUnits",
   "markerWidth",
   "orient",
   "points",
   "refX",
   "refY",
+  "rx",
+  "ry",
   "textAnchor",
   "transform",
   "viewBox",
@@ -568,10 +572,17 @@ const INVISIBLE_LINK = "edge-thickness-invisible";
 const isDrawn = (element: DiagramElement): boolean =>
   !classesOf(element).includes(INVISIBLE_LINK);
 
+/** The attributes that say how a part looks: the heads at a line's two ends and the rounding of a box's corners. */
+const LOOK_ATTRIBUTES: ReadonlySet<string> = new Set([
+  "markerEnd",
+  "markerStart",
+  "rx",
+]);
+
 /**
  * What `element`, one of a part's, says of how the part looks: the pattern of
- * a line, the head it ends in, and the shape of a box, without `svgId`, which
- * is the drawing's own.
+ * a line, the heads at its ends, and the shape of a box and its corners,
+ * without `svgId`, which is the drawing's own.
  */
 const readLook = (
   element: DiagramElement,
@@ -581,7 +592,7 @@ const readLook = (
   return [
     ...classes.filter((name) => name.startsWith("edge-pattern-")),
     ...Object.entries(element.attributes)
-      .filter(([name]) => name === "markerEnd")
+      .filter(([name]) => LOOK_ATTRIBUTES.has(name))
       .map(([, value]) => value.replace(svgId, "")),
     ...classes
       .filter((name) => name === "label-container")

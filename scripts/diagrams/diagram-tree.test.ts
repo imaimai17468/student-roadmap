@@ -310,6 +310,13 @@ describe(findFormMismatches, () => {
       "edge L_b_a_0",
     ],
     [
+      "a line lost the head at its start",
+      (id) =>
+        `<marker id="${id}_pointStart"/><path data-id="L_b_a_0" marker-start="url(#${id}_pointStart)"/>`,
+      () => '<path data-id="L_b_a_0"/>',
+      "edge L_b_a_0",
+    ],
+    [
       "a dotted line turned solid",
       () => '<path class="edge-pattern-dotted" data-id="L_b_a_0"/>',
       () => '<path class="edge-pattern-solid" data-id="L_b_a_0"/>',
@@ -319,6 +326,14 @@ describe(findFormMismatches, () => {
       "a box changed its shape",
       (id) =>
         `<g class="node" id="${id}-flowchart-b-1"><polygon class="label-container"/></g>`,
+      (id) =>
+        `<g class="node" id="${id}-flowchart-b-1"><rect class="label-container"/></g>`,
+      "node b",
+    ],
+    [
+      "a rounded box turned square",
+      (id) =>
+        `<g class="node" id="${id}-flowchart-b-1"><rect class="label-container" rx="5" ry="5"/></g>`,
       (id) =>
         `<g class="node" id="${id}-flowchart-b-1"><rect class="label-container"/></g>`,
       "node b",

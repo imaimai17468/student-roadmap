@@ -1,0 +1,1130 @@
+{
+  "attributes": {
+    "data-source-sha256": "ad285c2c041dbd65ee20f20d8162991102e0eb0718234ad6e4b31f26bcc35c02",
+    "viewBox": "4 4 1366 231.43333435058594"
+  },
+  "children": [
+    {
+      "attributes": {},
+      "children": [
+        {
+          "attributes": {
+            "id": "diagram-il-science_flowchart-v2-pointEnd",
+            "className": "marker flowchart-v2",
+            "viewBox": "0 0 10 10",
+            "refX": "5",
+            "refY": "5",
+            "markerUnits": "userSpaceOnUse",
+            "markerWidth": "8",
+            "markerHeight": "8",
+            "orient": "auto"
+          },
+          "children": [
+            {
+              "attributes": {
+                "d": "M 0 0 L 10 5 L 0 10 z",
+                "className": "arrowMarkerPath"
+              },
+              "children": [],
+              "kind": "element",
+              "style": { "strokeWidth": "1", "strokeDasharray": "1, 0" },
+              "tag": "path"
+            }
+          ],
+          "kind": "element",
+          "style": {},
+          "tag": "marker"
+        },
+        {
+          "attributes": { "className": "root" },
+          "children": [
+            {
+              "attributes": { "className": "clusters" },
+              "children": [],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "edges edgePaths" },
+              "children": [
+                {
+                  "attributes": {
+                    "d": "M192,128.61666584014893L204.92893218813452,128.61666584014893Q212,128.61666584014893 212,135.6877336520144L212,165.32893085299048Q212,172.39999866485596 219.07106781186548,172.39999866485596L228,172.39999866485596",
+                    "id": "diagram-il-science-L_A_B_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_A_B_0",
+                    "markerEnd": "url(#diagram-il-science_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M412,166.7333319981893L424.9289321881345,166.7333319981893Q432,166.7333319981893 432,159.66226418632382L432,139.5043996193199Q432,132.43333180745444 439.0710678118655,132.43333180745444L448,132.43333180745444",
+                    "id": "diagram-il-science-L_B_C_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_B_C_0",
+                    "markerEnd": "url(#diagram-il-science_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M632,132.43333180745444L668,132.43333180745444",
+                    "id": "diagram-il-science-L_C_D_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_C_D_0",
+                    "markerEnd": "url(#diagram-il-science_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M852,126.76666514078778L864.9289321881345,126.76666514078778Q872,126.76666514078778 872,119.6955973289223L872,63.471066794612874Q872,56.3999989827474 879.0710678118655,56.3999989827474L888,56.3999989827474",
+                    "id": "diagram-il-science-L_D_E_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_D_E_0",
+                    "markerEnd": "url(#diagram-il-science_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M892,39.1999994913737L762,39.199999491373696L322,39.199999491373696L219.07106781186548,39.199999491373696Q212,39.199999491373696 212,46.27106730323917L212,110.21226469495014Q212,117.28333250681561 204.92893218813452,117.28333250681561L196,117.28333250681561",
+                    "id": "diagram-il-science-L_E_A_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_E_A_0",
+                    "markerEnd": "url(#diagram-il-science_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M1042,47.79999923706055L1146.9289321881345,47.79999923706055Q1154,47.79999923706055 1154,54.87106704892602L1154,118.12893104372534Q1154,125.19999885559082 1161.0710678118655,125.19999885559082L1170,125.19999885559082",
+                    "id": "diagram-il-science-L_E_F_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_E_F_0",
+                    "markerEnd": "url(#diagram-il-science_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M1174,138.0999984741211L1108,138.0999984741211L856,138.0999984741211",
+                    "id": "diagram-il-science-L_F_D_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_F_D_0",
+                    "markerEnd": "url(#diagram-il-science_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                },
+                {
+                  "attributes": {
+                    "d": "M1174,150.99999809265137L1161.0710678118655,150.99999809265137Q1154,150.99999809265137 1154,158.07106590451684L1154,206.86226399558893Q1154,213.9333318074544 1146.9289321881345,213.9333318074544L1108,213.9333318074544L967,213.9333318074544L542,213.9333318074544L439.0710678118655,213.9333318074544Q432,213.9333318074544 432,206.86226399558893L432,185.13773314338812Q432,178.06666533152264 424.9289321881345,178.06666533152264L416,178.06666533152264",
+                    "id": "diagram-il-science-L_F_B_0",
+                    "className": "edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link",
+                    "data-id": "L_F_B_0",
+                    "markerEnd": "url(#diagram-il-science_flowchart-v2-pointEnd)"
+                  },
+                  "children": [],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "path"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "edgeLabels" },
+              "children": [
+                {
+                  "attributes": {
+                    "className": "edgeLabel",
+                    "transform": "translate(542, 38.699999491373696)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "data-id": "L_E_A_0",
+                        "transform": "translate(0, -9)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": {
+                                "className": "background",
+                                "x": "-18",
+                                "y": "-5",
+                                "width": "36",
+                                "height": "28"
+                              },
+                              "children": [],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": {
+                                "y": "-10.1",
+                                "textAnchor": "middle"
+                              },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "はい" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "edgeLabel",
+                    "transform": "translate(1108, 47.29999923706055)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "data-id": "L_E_F_0",
+                        "transform": "translate(0, -9)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": {
+                                "className": "background",
+                                "x": "-26",
+                                "y": "-5",
+                                "width": "52",
+                                "height": "28"
+                              },
+                              "children": [],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": {
+                                "y": "-10.1",
+                                "textAnchor": "middle"
+                              },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "いいえ" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "edgeLabel",
+                    "transform": "translate(967, 137.5999984741211)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "data-id": "L_F_D_0",
+                        "transform": "translate(0, -9)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": {
+                                "className": "background",
+                                "x": "-34",
+                                "y": "-5",
+                                "width": "68",
+                                "height": "28"
+                              },
+                              "children": [],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": {
+                                "y": "-10.1",
+                                "textAnchor": "middle"
+                              },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "観測方法" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "edgeLabel",
+                    "transform": "translate(762, 213.4333318074544)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "data-id": "L_F_B_0",
+                        "transform": "translate(0, -9)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": {
+                                "className": "background",
+                                "x": "-18",
+                                "y": "-5",
+                                "width": "36",
+                                "height": "28"
+                              },
+                              "children": [],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": {
+                                "y": "-10.1",
+                                "textAnchor": "middle"
+                              },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em",
+                                    "textAnchor": "middle"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "仮説" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            },
+            {
+              "attributes": { "className": "nodes" },
+              "children": [
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-il-science-flowchart-A-0",
+                    "transform": "translate(102, 122.94999917348227)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-90",
+                        "y": "-27",
+                        "width": "180",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "観測" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-il-science-flowchart-B-1",
+                    "transform": "translate(322, 172.39999866485596)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-90",
+                        "y": "-27",
+                        "width": "180",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "説明を作る" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-il-science-flowchart-C-3",
+                    "transform": "translate(542, 132.43333180745444)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-90",
+                        "y": "-27",
+                        "width": "180",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "予測を導く" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-il-science-flowchart-D-5",
+                    "transform": "translate(762, 132.43333180745444)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-90",
+                        "y": "-27",
+                        "width": "180",
+                        "height": "54"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -12)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "新たな観測" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-il-science-flowchart-E-7",
+                    "transform": "translate(967, 47.79999923706055)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "rx": "12",
+                        "ry": "12",
+                        "x": "-75",
+                        "y": "-35.79999923706055",
+                        "width": "150",
+                        "height": "71.5999984741211"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -20.799999237060547)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "期待した結果が"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "得られた？" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                },
+                {
+                  "attributes": {
+                    "className": "node default",
+                    "id": "diagram-il-science-flowchart-F-11",
+                    "transform": "translate(1268, 138.0999984741211)"
+                  },
+                  "children": [
+                    {
+                      "attributes": {
+                        "className": "basic label-container",
+                        "x": "-94",
+                        "y": "-35.79999923706055",
+                        "width": "188",
+                        "height": "71.5999984741211"
+                      },
+                      "children": [],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "rect"
+                    },
+                    {
+                      "attributes": {
+                        "className": "label",
+                        "transform": "translate(0, -20.799999237060547)"
+                      },
+                      "children": [
+                        {
+                          "attributes": {},
+                          "children": [],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "rect"
+                        },
+                        {
+                          "attributes": {},
+                          "children": [
+                            {
+                              "attributes": { "className": "background" },
+                              "children": [],
+                              "kind": "element",
+                              "style": { "stroke": "none" },
+                              "tag": "rect"
+                            },
+                            {
+                              "attributes": { "y": "-10.1" },
+                              "children": [
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "-0.1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "text": "観測方法や仮説を"
+                                        }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                },
+                                {
+                                  "attributes": {
+                                    "className": "text-outer-tspan row",
+                                    "x": "0",
+                                    "y": "1em",
+                                    "dy": "1.1em"
+                                  },
+                                  "children": [
+                                    {
+                                      "attributes": {
+                                        "fontStyle": "normal",
+                                        "className": "text-inner-tspan",
+                                        "fontWeight": "normal"
+                                      },
+                                      "children": [
+                                        { "kind": "text", "text": "見直す" }
+                                      ],
+                                      "kind": "element",
+                                      "style": {},
+                                      "tag": "tspan"
+                                    }
+                                  ],
+                                  "kind": "element",
+                                  "style": {},
+                                  "tag": "tspan"
+                                }
+                              ],
+                              "kind": "element",
+                              "style": {},
+                              "tag": "text"
+                            }
+                          ],
+                          "kind": "element",
+                          "style": {},
+                          "tag": "g"
+                        }
+                      ],
+                      "kind": "element",
+                      "style": {},
+                      "tag": "g"
+                    }
+                  ],
+                  "kind": "element",
+                  "style": {},
+                  "tag": "g"
+                }
+              ],
+              "kind": "element",
+              "style": {},
+              "tag": "g"
+            }
+          ],
+          "kind": "element",
+          "style": {},
+          "tag": "g"
+        }
+      ],
+      "kind": "element",
+      "style": {},
+      "tag": "g"
+    }
+  ],
+  "kind": "element",
+  "style": { "--diagram-width": "1366px" },
+  "tag": "svg"
+}

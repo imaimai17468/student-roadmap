@@ -1,6 +1,6 @@
 /**
  * The forms every diagram is drawn in: `wide` for a card with room beside the
- * text, and `narrow`, which runs downwards, for a phone. The page holds both
+ * text, and `narrow`, which fits a phone. The page holds both
  * and the stylesheet shows the one that fits.
  */
 export const DIAGRAM_FORMS = ["wide", "narrow"] as const;
