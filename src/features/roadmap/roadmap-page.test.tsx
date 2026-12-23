@@ -18,7 +18,7 @@ import { START_LESSON_LINES } from "./start-lesson.content.ts";
 import { TOUR_SEEN_STORAGE_KEY } from "./tour-seen-store.ts";
 import { pixelsPerUnit } from "./viewport.ts";
 
-/** A screen large enough for the map to draw every box, where jsdom measures none. */
+/** A screen large enough for the map to open showing the whole of it, where jsdom measures none. */
 const LARGE_SCREEN = new DOMRect(0, 0, 60_000, 44_000);
 
 /** jsdom gives an element no `scrollTo`, which a lesson shows each line from its top with. */
@@ -803,12 +803,15 @@ describe("the items highlighted on the map", () => {
     expect(holesOn(page)).toBe(before);
   });
 
-  it("should stay drawn when the map is zoomed out until it leaves deep boxes out", () => {
+  it("should leave every box on the map when the reader puts them away on a map zoomed out to show them", () => {
     vi.useFakeTimers();
     onTestFinished(() => {
       vi.useRealTimers();
     });
     const page = openGoal();
+    const boxCount = () =>
+      page.container.querySelectorAll("[data-box-key]").length;
+    const opened = boxCount();
     vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
       new DOMRect(0, 0, 1280, 800)
     );
@@ -816,12 +819,9 @@ describe("the items highlighted on the map", () => {
     act(() => {
       vi.advanceTimersByTime(VIEW_SETTLE_MS);
     });
-    const isDrawn = () =>
-      page.box(GROUPED.item).dataset.boxKey === GROUPED.item;
-    const whileHighlighted = isDrawn();
     page.press("ハイライトを解除");
 
-    expect([whileHighlighted, isDrawn()]).toStrictEqual([true, false]);
+    expect(boxCount()).toBe(opened);
   });
 
   it("should go when the reader puts them away, with focus on the guide's button", () => {
@@ -1354,40 +1354,6 @@ const openTrailPage = (progress: Saved = {}) => {
     related,
   };
 };
-
-describe("the map zoomed out until it leaves deep boxes out", () => {
-  it("should draw the box of an item picked in the search when the zoom had left it out", () => {
-    standInForDialog();
-    vi.useFakeTimers();
-    onTestFinished(() => {
-      vi.useRealTimers();
-    });
-    const page = openTrailPage();
-    const isDrawn = () =>
-      page.container.querySelector('[data-box-key="lf-unequal-start"]') !==
-      null;
-    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
-      new DOMRect(0, 0, 1280, 800)
-    );
-    page.press("縮小");
-    act(() => {
-      vi.advanceTimersByTime(VIEW_SETTLE_MS);
-    });
-    const before = isDrawn();
-    fireEvent.keyDown(window, { key: "/" });
-    const field = page.getByRole("combobox", { name: "ノードを探す" });
-    fireEvent.change(field, {
-      target: { value: "成長できる環境は平等ではない" },
-    });
-    fireEvent.keyDown(field, { key: "Enter" });
-
-    expect([before, isDrawn(), page.place().selected]).toStrictEqual([
-      false,
-      true,
-      "lf-unequal-start",
-    ]);
-  });
-});
 
 describe("an item with related items", () => {
   it("should list each related item by its title when its details are open", () => {

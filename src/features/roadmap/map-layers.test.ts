@@ -2,7 +2,7 @@ import { Match, Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import type { PlacedEdge, PlacedNode } from "./graph.ts";
 import type { MapLayer } from "./map-layers.ts";
-import { mapLayersOf, PLANE_OF_LAYER, shownLayersOf } from "./map-layers.ts";
+import { mapLayersOf, PLANE_OF_LAYER } from "./map-layers.ts";
 
 const nodeAt = (index: number): PlacedNode => ({
   key: `n${index}`,
@@ -85,29 +85,6 @@ describe(mapLayersOf, () => {
   it("should keep every line in one layer when the layers are listed", () => {
     expect(layers.filter((layer) => layer.kind === "edges")).toStrictEqual([
       { edges, kind: "edges" },
-    ]);
-  });
-});
-
-describe(shownLayersOf, () => {
-  const shown = shownLayersOf(layers, {
-    edges: [edgeAt(0)],
-    nodes: [nodeAt(0), nodeAt(4)],
-  });
-
-  it("should keep each box drawn in the layer it takes on the whole map when the other boxes are hidden", () => {
-    expect(shown.flatMap(nodeRunsOf)).toStrictEqual([
-      [nodeAt(0)],
-      [],
-      [nodeAt(4)],
-    ]);
-  });
-
-  it("should draw only the lines shown and keep the sectors and the overlay when boxes are hidden", () => {
-    expect(shown.filter((layer) => layer.kind !== "nodes")).toStrictEqual([
-      { kind: "sectors" },
-      { edges: [edgeAt(0)], kind: "edges" },
-      { kind: "overlay" },
     ]);
   });
 });

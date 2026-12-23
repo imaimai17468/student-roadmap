@@ -82,12 +82,10 @@ import { RelatedList } from "./related-list.tsx";
 import { RoadmapMap } from "./roadmap-map.tsx";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
-import { keptPathOf, labelPixelsOn, reachOf } from "./semantic-zoom.ts";
 import type { ShareImageHost } from "./share-image.ts";
 import { itemPath, MAP_PATH, pageTitle } from "./share-path.ts";
 import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
-import { shownMapOf } from "./shown-map.ts";
 import { SIDE_TRIP_IDS } from "./side-trip.content.ts";
 import { drawSideTrip, sideTripStoriesOf } from "./side-trip.ts";
 import { SlideShareDialog } from "./slide-share-dialog.tsx";
@@ -139,7 +137,6 @@ import {
   frameView,
   zoomAt,
 } from "./viewport.ts";
-import { createZoomGrainStore } from "./zoom-grain-store.ts";
 
 const NODE_BY_ID = new Map(NODES.map((node) => [node.id, node]));
 const BOX_BY_KEY = new Map(LAYOUT.nodes.map((placed) => [placed.key, placed]));
@@ -225,18 +222,6 @@ const firstBoxKeyOf = (id: string): string =>
 
 const viewStore = createViewStore(FIT_VIEW);
 
-// The page opens zoomed in far enough to read a label on every screen, and
-// the server draws every box.
-const grainStore = createZoomGrainStore("detail");
-
-/** Moves the map's grain on to the zoom `view` shows on `screen`. */
-const followZoom = (view: View, screen: Size) => {
-  grainStore.follow(labelPixelsOn(view, LAYOUT.bounds, screen));
-};
-
-/** Keeps drawn the box that takes keyboard focus. */
-const holdFocusedBox = grainStore.hold;
-
 const BREADCRUMB_PLACES = {
   boxes: BOX_BY_KEY,
   categories: CATEGORIES,
@@ -297,7 +282,7 @@ const showItemsOnMap = (
   });
 };
 
-/** Moves keyboard focus to the box keyed `key` where the map draws it. */
+/** Moves keyboard focus to the box keyed `key`. */
 const focusBox = (key: string) => {
   const element = document.querySelector(`[data-box-key="${CSS.escape(key)}"]`);
   if (element instanceof SVGElement) {
@@ -721,12 +706,6 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     serverReadLater
   );
 
-  const { grain, heldKey } = useSyncExternalStore(
-    grainStore.subscribe,
-    grainStore.getSnapshot,
-    grainStore.getSnapshot
-  );
-
   const shownNode = NODE_BY_ID.get(panel.nodeId);
   const lessonNode = NODE_BY_ID.get(panel.lessonId);
   const doneIds = useMemo(() => doneIdsOf(progress), [progress]);
@@ -816,10 +795,9 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   };
 
   // Fits the whole map from the breadcrumb, which goes with the open box, so
-  // keyboard focus moves to that box, which the zoom keeps drawn.
+  // keyboard focus moves to that box.
   const showWhole = () => {
     const key = selectedKeyOf(panel);
-    grainStore.hold(key);
     flushSync(fit);
     focusBox(key);
   };
@@ -1062,27 +1040,6 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     setStartHint("shown");
   });
 
-  const tourTargets = tourTargetsOf(shownTour);
-  // The boxes a change of zoom keeps drawn, and the boxes above them: the
-  // open item's, the one keyboard focus is or was last on, the tour's and the
-  // highlighted ones.
-  // Joined into one string, so the drawing is worked out
-  // again only when the boxes kept change.
-  const keptPath = keptPathOf(
-    grain,
-    [
-      heldKey,
-      selectedKeyOf(panel),
-      ...boxKeysOf(tourTargets),
-      ...boxKeysOf(highlightedIdsOf(highlight)),
-    ],
-    BOX_BY_KEY
-  ).join("\n");
-  const shownMap = useMemo(
-    () => shownMapOf(LAYOUT, reachOf(grain, new Set(keptPath.split("\n")))),
-    [grain, keptPath]
-  );
-
   // Saves the status at once and returns the animation that shows it, which
   // the caller plays when the page is ready for it.
   const changeStatus = (id: string, status: Status): Celebration => {
@@ -1249,14 +1206,11 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
           doneIds={doneIds}
           onSelect={select}
           onViewChange={changeView}
-          onFocusBox={holdFocusedBox}
-          onViewSettle={followZoom}
           overlay={drawOverlay()}
           progress={progress}
           selectedId={selectedId}
           selectedKey={selectedKeyOf(panel)}
           mapRef={mapRef}
-          shown={shownMap}
           categories={CATEGORIES}
           tracks={TRACKS}
           viewStore={viewStore}
