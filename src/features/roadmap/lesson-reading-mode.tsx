@@ -46,6 +46,7 @@ export const LessonReadingMode = ({
         className
       )}
       data-lesson-mode={surface}
+      data-lesson-part="mode"
     >
       <legend className="sr-only">{LESSON_COPY.readingMode}</legend>
       <button
