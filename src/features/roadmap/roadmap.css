@@ -1,11 +1,13 @@
 /*
  * The curves the roadmap's motion takes: entering and leaving, moving on
- * screen, and a sheet or side panel sliding from an edge.
+ * screen, a sheet or side panel sliding in from an edge, and one sliding back
+ * out.
  */
 :root {
   --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --motion-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-ease-leave: cubic-bezier(0.4, 0, 0.6, 1);
 }
 
 [data-map-canvas] {
@@ -669,10 +671,14 @@ html:has([data-map-canvas]) {
 
 /*
  * The detail panel slides and fades in from the edge it sits on, the bottom
- * on a narrow screen and the right from md up, and leaves the same way,
- * faster than it came. Switching items keeps it open, so nothing replays. Under
- * reduced motion it crossfades in place, and a keyboard opens and closes it
- * at once. `visibility` turns off only once the exit has finished.
+ * on a narrow screen and the right from md up, and leaves the same way.
+ * Leaving has a curve of its own that starts gently, because the drawer curve
+ * covers most of its way in the first frames, which settles a panel coming in
+ * but takes one leaving off the screen before the reader sees it move. The
+ * fade trails the slide for the same reason. Switching items keeps
+ * it open, so nothing replays. Under reduced motion it crossfades in place,
+ * and a keyboard opens and closes it at once. `visibility` turns off only once
+ * the exit has finished.
  */
 [data-detail-panel] {
   transition-property: transform, opacity, visibility;
@@ -687,8 +693,9 @@ html:has([data-map-canvas]) {
   visibility: hidden;
   opacity: 0;
   transform: translateY(100%);
-  transition-duration: 200ms, 200ms, 0s;
-  transition-delay: 0s, 0s, 200ms;
+  transition-duration: 320ms, 320ms, 0s;
+  transition-timing-function: var(--motion-ease-leave), ease-in, linear;
+  transition-delay: 0s, 0s, 320ms;
 }
 
 @media (min-width: 48rem) {
