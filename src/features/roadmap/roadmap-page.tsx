@@ -73,7 +73,11 @@ import { doneIdsOf, EMPTY_PROGRESS, statusOf } from "./progress.ts";
 import { createReadLaterStore } from "./read-later-store.ts";
 import { ReadLaterToggle } from "./read-later-toggle.tsx";
 import type { ReadLater } from "./read-later.ts";
-import { EMPTY_READ_LATER, toggledReadLater } from "./read-later.ts";
+import {
+  allToggledReadLater,
+  EMPTY_READ_LATER,
+  toggledReadLater,
+} from "./read-later.ts";
 import { createReadingPlaceStore } from "./reading-place-store.ts";
 import type { RelatedItem } from "./related-items.ts";
 import { relatedItemsOf } from "./related-items.ts";
@@ -188,6 +192,11 @@ const toggleReadLater = (id: string, listed: ReadLater) => {
   readLaterStore.save(
     toggledReadLater(readLaterStore.getSnapshot(), id, listed)
   );
+};
+
+/** Saves the lessons `ids` to read later, or takes them off where all of them are saved. */
+const toggleAllReadLater = (ids: readonly string[]) => {
+  readLaterStore.save(allToggledReadLater(readLaterStore.getSnapshot(), ids));
 };
 
 const tourSeenStore = createTourSeenStore(browserStorage);
@@ -1402,6 +1411,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
             setStartGuide({ ...view, motion: currentMotion() });
           }}
           onSideTrip={showSideTrip}
+          onToggleAllReadLater={toggleAllReadLater}
           onToggleReadLater={(id, listed) => {
             setStartGuide((current) => guideHolding(current, listed));
             toggleReadLater(id, listed);

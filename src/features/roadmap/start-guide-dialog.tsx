@@ -1,4 +1,4 @@
-import { ShuffleIcon } from "lucide-react";
+import { ArrowLeftIcon, ShuffleIcon } from "lucide-react";
 import { useRef } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/shared/ui/button";
@@ -12,7 +12,11 @@ import { ReadLaterList } from "./read-later-list.tsx";
 import { ReadLaterToggle } from "./read-later-toggle.tsx";
 import { READ_LATER_COPY } from "./read-later.content.ts";
 import type { ReadLater } from "./read-later.ts";
-import { EMPTY_READ_LATER, listedReadLater } from "./read-later.ts";
+import {
+  areAllSaved,
+  EMPTY_READ_LATER,
+  listedReadLater,
+} from "./read-later.ts";
 import type { ResultSources } from "./search-result.ts";
 import { itemResultsOf } from "./search-result.ts";
 import { SideTripStory } from "./side-trip-story.tsx";
@@ -25,7 +29,12 @@ import type {
   StartGuideView,
   StartSources,
 } from "./start-guide.ts";
-import { itemCardsOf, viewBefore, viewOfChoice } from "./start-guide.ts";
+import {
+  itemCardsOf,
+  unreadLessonIdsOf,
+  viewBefore,
+  viewOfChoice,
+} from "./start-guide.ts";
 import { StartOptionList } from "./start-option-list.tsx";
 import { StartSideWay } from "./start-side-way.tsx";
 import { drawnViewOf } from "./start-view.ts";
@@ -42,6 +51,8 @@ interface StartGuideDialogProps {
   readonly onShowView: (view: StartGuideView) => void;
   /** Shows a lesson the reader did not ask for, another one each time. */
   readonly onSideTrip: () => void;
+  /** Saves the lessons `ids` to read later, or takes them off where all of them are saved. */
+  readonly onToggleAllReadLater: (ids: readonly string[]) => void;
   /** Saves a lesson to read later or takes it off, with the list of saved lessons on screen where it shows it. */
   readonly onToggleReadLater: (id: string, listed: ReadLater) => void;
   readonly readLater: ReadLater;
@@ -64,7 +75,7 @@ const showModal = showModalFocusing(
 /**
  * The way into the map for a reader who does not know where to start: asks
  * what they want, then lists the items that lead there, which the map can
- * highlight together. Above the choices, and apart from them because it does
+ * highlight together and whose lessons can be saved to read later at once. Above the choices, and apart from them because it does
  * not answer the question, stands a side trip to a lesson drawn for a reader
  * who would rather not pick. It also shows the lessons saved to read later,
  * which the map opens it on. Choosing changes no progress. Escape and the
@@ -80,6 +91,7 @@ export const StartGuideDialog = ({
   onShowOnMap,
   onShowView,
   onSideTrip,
+  onToggleAllReadLater,
   onToggleReadLater,
   readLater,
   sources,
@@ -201,11 +213,14 @@ export const StartGuideDialog = ({
   // Goes back to `view`, with focus on the control that led on from it.
   const backButton = (label: string, view: StartGuideView, focus: string) => (
     <Button
+      className="-ml-2.5"
       onClick={() => {
         show(view, focus);
       }}
+      size="sm"
       variant="quiet"
     >
+      <ArrowLeftIcon />
       {label}
     </Button>
   );
@@ -219,7 +234,28 @@ export const StartGuideDialog = ({
     return backButton(view.group.chooseAgain, view, focus);
   };
 
-  const { action, back, content, title } = drawnViewOf(guide, {
+  // Saves the lessons in the order the view lists them in.
+  const saveAllControl = ({ itemIds }: Goal) => {
+    const ids = unreadLessonIdsOf(
+      GOAL_PARTS.flatMap(({ part }) => itemIds[part] ?? []),
+      sources.nodes,
+      sources.progress
+    );
+    return (
+      ids.length > 0 && (
+        <ReadLaterToggle
+          isSaved={areAllSaved(readLater, ids)}
+          label={READ_LATER_COPY.all(ids.length)}
+          look="action"
+          onToggle={() => {
+            onToggleAllReadLater(ids);
+          }}
+        />
+      )
+    );
+  };
+
+  const { actions, back, content, title } = drawnViewOf(guide, {
     choosing: () => ({
       content: choosingView(),
       title: START_GUIDE_COPY.heading,
@@ -234,14 +270,17 @@ export const StartGuideDialog = ({
       title: group.label,
     }),
     goal: ({ goal }) => ({
-      action: (
-        <Button
-          onClick={() => {
-            onHighlight(goal);
-          }}
-        >
-          {START_GUIDE_COPY.highlight}
-        </Button>
+      actions: (
+        <>
+          {saveAllControl(goal)}
+          <Button
+            onClick={() => {
+              onHighlight(goal);
+            }}
+          >
+            {START_GUIDE_COPY.highlight}
+          </Button>
+        </>
       ),
       back: backFromGoal(goal),
       content: goalView(goal),
@@ -272,14 +311,17 @@ export const StartGuideDialog = ({
     >
       <div className="flex h-full flex-col" ref={viewsRef}>
         <header className="flex items-start justify-between gap-3 pt-4 pr-3 pb-2 pl-5 sm:pt-5 sm:pr-4 sm:pl-6">
-          <h2
-            className="w-fit py-1 text-xl leading-snug font-bold tracking-tight outline-none"
-            id={HEADING_ID}
-            key={title}
-            tabIndex={-1}
-          >
-            {title}
-          </h2>
+          <div className="min-w-0">
+            {back}
+            <h2
+              className="w-fit py-1 text-xl leading-snug font-bold tracking-tight outline-none"
+              id={HEADING_ID}
+              key={title}
+              tabIndex={-1}
+            >
+              {title}
+            </h2>
+          </div>
           <DialogClose label={START_GUIDE_COPY.close} onClose={onClose} />
         </header>
         <div
@@ -289,9 +331,8 @@ export const StartGuideDialog = ({
         >
           {content}
         </div>
-        <footer className="flex justify-between border-t px-3 py-2 empty:hidden sm:px-4">
-          {back}
-          {action}
+        <footer className="flex flex-wrap justify-end gap-2 border-t px-3 py-2 empty:hidden sm:px-4">
+          {actions}
         </footer>
       </div>
     </MapDialog>

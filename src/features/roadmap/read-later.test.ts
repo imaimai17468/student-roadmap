@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { SavedLessons } from "./read-later.ts";
 import {
+  allToggledReadLater,
+  areAllSaved,
   decodeReadLater,
   encodeReadLater,
   listedReadLater,
@@ -102,4 +104,31 @@ describe(toggledReadLater, () => {
       ]);
     }
   );
+});
+
+describe(areAllSaved, () => {
+  it.each([
+    [true, ["b", "a", "c"]],
+    [false, ["a", "c"]],
+    [false, []],
+  ])("should be %s when the lessons saved are %j", (isEvery, saved) => {
+    expect(areAllSaved(saved, ["a", "b"])).toBe(isEvery);
+  });
+});
+
+describe(allToggledReadLater, () => {
+  it("should put the lessons not saved yet first, in their order, and leave the others in place when some are missing", () => {
+    expect(allToggledReadLater(["x", "b"], ["a", "b", "c"])).toStrictEqual([
+      "a",
+      "c",
+      "x",
+      "b",
+    ]);
+  });
+
+  it("should take the lessons off and keep the others when all of them are saved", () => {
+    expect(
+      allToggledReadLater(["a", "x", "c", "b"], ["a", "b", "c"])
+    ).toStrictEqual(["x"]);
+  });
 });

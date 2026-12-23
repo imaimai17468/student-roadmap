@@ -4,6 +4,8 @@ import type { PlacedNode, RoadmapNode } from "./graph.ts";
 import type { LessonStage } from "./lesson.ts";
 import type { Motion } from "./motion.ts";
 import { ITEM_KIND_LABELS } from "./node-search.content.ts";
+import type { Progress } from "./progress.ts";
+import { statusOf } from "./progress.ts";
 import type { ReadLater } from "./read-later.ts";
 import { pathOf } from "./search-result.ts";
 
@@ -173,3 +175,14 @@ export const itemCardsOf = (
   sources: StartSources
 ): readonly StartEntry[] =>
   ids.flatMap((id) => Option.toArray(cardOf(id, sources)));
+
+/** The lessons among the items `ids` that are not done yet, in their order, which a reader may keep to read later. */
+export const unreadLessonIdsOf = (
+  ids: readonly string[],
+  nodes: StartSources["nodes"],
+  progress: Progress
+): readonly string[] =>
+  ids.filter(
+    (id) =>
+      nodes.get(id)?.mode.kind === "dialog" && statusOf(progress, id) !== "done"
+  );
