@@ -2,12 +2,16 @@ import { describe, expect, it } from "vite-plus/test";
 import { siteHead } from "./site-head.ts";
 import { SITE_METADATA } from "./site-metadata.content.ts";
 
+const SITE = "https://site.example";
+
+const headAt = (path: string) => siteHead(`${SITE}${path}`);
+
 const contentOf = (path: string, property: string) =>
-  siteHead(path).meta?.find((tag) => tag.property === property)?.content;
+  headAt(path).meta?.find((tag) => tag.property === property)?.content;
 
 describe(siteHead, () => {
   it("should give every page the site's title and summary when no page names its own", () => {
-    const head = siteHead("/");
+    const head = headAt("/");
 
     expect({
       description: head.meta?.find((tag) => tag.name === "description"),
@@ -19,7 +23,7 @@ describe(siteHead, () => {
   });
 
   it("should point a shared link's preview at the image route at the size it is drawn when the link is shared", () => {
-    const head = siteHead("/login");
+    const head = headAt("/login");
 
     expect(
       head.meta?.filter(
@@ -48,10 +52,12 @@ describe(siteHead, () => {
 
   it("should preload the font subset holding the kana when any page loads", () => {
     expect(
-      siteHead("/").link?.map(({ href, ...attributes }) => ({
-        ...attributes,
-        file: href.split("/").at(-1),
-      }))
+      headAt("/")
+        .link?.filter(({ rel }) => rel === "preload")
+        .map(({ href, ...attributes }) => ({
+          ...attributes,
+          file: href.split("/").at(-1),
+        }))
     ).toStrictEqual([
       {
         as: "font",
@@ -71,6 +77,21 @@ describe(siteHead, () => {
     "should keep the page's address on this site when the path %s opens like another host's",
     (path) => {
       expect(contentOf(path, "og:url")).toBe("/evil.example/x");
+    }
+  );
+
+  it.each([
+    ["/", "/"],
+    ["/items/a", "/items/a"],
+    ["/items/a/", "/items/a"],
+    ["/items/a?from=x", "/items/a"],
+    ["//evil.example/x", "/evil.example/x"],
+  ])(
+    "should name one address of the page for search engines when %s is opened",
+    (path, page) => {
+      expect(
+        headAt(path).link?.filter(({ rel }) => rel === "canonical")
+      ).toStrictEqual([{ href: `${SITE}${page}`, rel: "canonical" }]);
     }
   );
 });

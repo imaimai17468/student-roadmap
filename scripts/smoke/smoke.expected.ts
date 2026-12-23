@@ -54,6 +54,32 @@ export const ROUTES: readonly Route[] = [
     path: "/favicon.svg",
     status: 200,
   },
+  // Tells a search engine where the sitemap is.
+  {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    location: null,
+    marker: null,
+    method: "GET",
+    path: "/robots.txt",
+    status: 200,
+  },
+  {
+    headers: { "Content-Type": "application/xml; charset=utf-8" },
+    location: null,
+    marker: null,
+    method: "GET",
+    path: "/sitemap.xml",
+    status: 200,
+  },
+  // The query is left out of the address the page gives search engines.
+  {
+    headers: EXPECTED_DOCUMENT_HEADERS,
+    location: null,
+    marker: '/items/tm-frontend" rel="canonical"',
+    method: "GET",
+    path: "/items/tm-frontend?from=smoke",
+    status: 200,
+  },
   // Signed out, so the profile loader answers with its redirect rather than a
   // page. Nothing else here runs that guard. A redirect is not an HTML
   // document, so this row names no headers.
