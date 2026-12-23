@@ -16,7 +16,6 @@ interface ReadLaterToggleProps {
 const LOOKS = {
   action: { size: "default", text: "", variant: "secondary" },
   icon: { size: "icon", text: "sr-only", variant: "quiet" },
-  labelled: { size: "lg", text: "", variant: "quiet" },
 } as const;
 
 /** Saves a lesson, or several at once, to read later, or takes them off: the bookmark is filled while they are saved. */

@@ -1,5 +1,5 @@
 import { ExternalLinkIcon, XIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { Button } from "@/shared/ui/button";
 import { CategoryDot } from "./category-dot.tsx";
 import { formatPlaceLabel } from "./detail-meta.ts";
@@ -22,7 +22,7 @@ interface NodeDetailProps {
   /** The item's other boxes, under other parents. */
   readonly otherPlaces: readonly OtherPlace[];
   /** The items related to this one, under everything else, where it has any. */
-  readonly related: ReactNode;
+  readonly related: ReactElement | false;
   /** The control that goes back to the item this one was followed from, over the heading, where it was. */
   readonly returnControl: ReactNode;
   readonly trackLabel: string;
@@ -159,7 +159,12 @@ export const NodeDetail = ({
         </ul>
       )}
       {action}
-      {related}
+      {related !== false && (
+        <>
+          <hr className="-mx-5" />
+          {related}
+        </>
+      )}
     </div>
   </aside>
 );

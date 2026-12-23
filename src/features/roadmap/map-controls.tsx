@@ -7,7 +7,7 @@ import {
   SignpostIcon,
 } from "lucide-react";
 import type { ReactNode, Ref } from "react";
-import { MapControlButton } from "./map-control-button.tsx";
+import { HintedIconButton } from "./hinted-icon-button.tsx";
 import { SEARCH_COPY } from "./node-search.content.ts";
 import { READ_LATER_COPY } from "./read-later.content.ts";
 import { FIT_COPY } from "./roadmap-ui.content.ts";
@@ -59,42 +59,52 @@ export const MapControls = ({
 }: MapControlsProps) => (
   <>
     <div className={GROUP_CLASS}>
-      <MapControlButton label={TOUR_COPY.replay} onPress={onReplayTour}>
+      <HintedIconButton
+        side="right"
+        label={TOUR_COPY.replay}
+        onPress={onReplayTour}
+      >
         <CircleHelpIcon />
-      </MapControlButton>
+      </HintedIconButton>
     </div>
     <div aria-label="項目への入口" className={GROUP_CLASS} role="toolbar">
-      <MapControlButton
+      <HintedIconButton
+        side="right"
         buttonRef={readLaterButtonRef}
         label={READ_LATER_COPY.open(readLaterCount)}
         onPress={onReadLater}
       >
         <SavedBookmark isSaved={readLaterCount > 0} />
-      </MapControlButton>
+      </HintedIconButton>
       <div className="relative">
         {startGuideHint}
-        <MapControlButton
+        <HintedIconButton
+          side="right"
           buttonRef={startGuideButtonRef}
           label={START_GUIDE_COPY.label}
           onPress={onStartGuide}
         >
           <SignpostIcon />
-        </MapControlButton>
+        </HintedIconButton>
       </div>
-      <MapControlButton label={SEARCH_COPY.label} onPress={onSearch}>
+      <HintedIconButton
+        side="right"
+        label={SEARCH_COPY.label}
+        onPress={onSearch}
+      >
         <SearchIcon />
-      </MapControlButton>
+      </HintedIconButton>
     </div>
     <div aria-label="表示の操作" className={GROUP_CLASS} role="toolbar">
-      <MapControlButton label="拡大" onPress={onZoomIn}>
+      <HintedIconButton side="right" label="拡大" onPress={onZoomIn}>
         <PlusIcon />
-      </MapControlButton>
-      <MapControlButton label="縮小" onPress={onZoomOut}>
+      </HintedIconButton>
+      <HintedIconButton side="right" label="縮小" onPress={onZoomOut}>
         <MinusIcon />
-      </MapControlButton>
-      <MapControlButton label={FIT_COPY.label} onPress={onFit}>
+      </HintedIconButton>
+      <HintedIconButton side="right" label={FIT_COPY.label} onPress={onFit}>
         <MaximizeIcon />
-      </MapControlButton>
+      </HintedIconButton>
     </div>
   </>
 );

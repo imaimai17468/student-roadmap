@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import { describe, expect, it } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
 import type { RoadmapNode } from "./graph.ts";
@@ -14,7 +15,10 @@ const node: RoadmapNode = {
   track: "expertise",
 };
 
-const renderDetail = (shown: RoadmapNode) =>
+const renderDetail = (
+  shown: RoadmapNode,
+  related: ComponentProps<typeof NodeDetail>["related"] = false
+) =>
   render(
     <NodeDetail
       action={null}
@@ -25,7 +29,7 @@ const renderDetail = (shown: RoadmapNode) =>
       onClose={() => {}}
       onShowPlace={() => {}}
       otherPlaces={[]}
-      related={null}
+      related={related}
       returnControl={null}
       trackLabel="技術を学ぶ"
     />
@@ -74,5 +78,17 @@ describe(NodeDetail, () => {
       queryByRole("region", { name: "参考資料" }),
       container.querySelector("a"),
     ]).toStrictEqual([null, null]);
+  });
+
+  it("should draw a line over the related items when the item has any", () => {
+    const { getByRole } = renderDetail(node, <p>関連</p>);
+
+    expect(getByRole("separator").nextElementSibling?.textContent).toBe("関連");
+  });
+
+  it("should draw no line when the item has no related items", () => {
+    const { queryByRole } = renderDetail(node);
+
+    expect(queryByRole("separator")).toBeNull();
   });
 });
