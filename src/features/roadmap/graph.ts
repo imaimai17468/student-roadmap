@@ -354,15 +354,11 @@ export interface PlacedEdge {
   readonly id: string;
   readonly kind: EdgeKind;
   readonly sourceId: string;
-  /** The key of the box the line leaves, or whose comb it is part of. */
-  readonly sourceKey: string;
   /**
    * The items the line leads to: the one it reaches, or, for a trunk, every
    * item hung on its comb.
    */
   readonly targetIds: Array.NonEmptyReadonlyArray<string>;
-  /** The keys of the boxes of `targetIds` the line leads to, in their order. */
-  readonly targetKeys: Array.NonEmptyReadonlyArray<string>;
   readonly to: Point;
   /** Which stroke the line is drawn as. */
   readonly part: EdgePart;
@@ -1167,14 +1163,9 @@ const trunksOf = (
           kind: "next",
           part: "trunk",
           sourceId: place.id,
-          sourceKey: key,
           targetIds: pipe(
             found,
             Array.map((target) => target.id)
-          ),
-          targetKeys: pipe(
-            found,
-            Array.map((target) => target.key)
           ),
           to,
         },
@@ -1228,9 +1219,7 @@ const linesOf = (
           kind: edge.kind,
           part,
           sourceId: edge.from,
-          sourceKey,
           targetIds: [edge.to],
-          targetKeys: [target.key],
           to: { x: target.x, y: target.y },
         },
         fromBlock,

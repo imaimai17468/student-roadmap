@@ -24,7 +24,7 @@ import { createLayerCatchUp, withLayerView } from "./layer-catch-up.ts";
 import { MapEdgeLayer } from "./map-edge-layer.tsx";
 import { MapLayerBox } from "./map-layer-box.tsx";
 import type { MapLayer } from "./map-layers.ts";
-import { mapLayersOf, PLANE_OF_LAYER, shownLayersOf } from "./map-layers.ts";
+import { mapLayersOf, PLANE_OF_LAYER } from "./map-layers.ts";
 import { MapNodes } from "./map-nodes.tsx";
 import type { MapNodesProps } from "./map-nodes.tsx";
 import { MapPlaneBox } from "./map-plane-box.tsx";
@@ -35,11 +35,10 @@ import {
   VIEW_SETTLE_MS,
 } from "./map.tuning.ts";
 import { PAGE_COPY } from "./roadmap-ui.content.ts";
-import type { ShownMap } from "./shown-map.ts";
 import { createViewBatch } from "./view-batch.ts";
 import { watchViewSettle } from "./view-settle.ts";
 import type { ViewStore } from "./view-store.ts";
-import type { MeasuredScreen, Size, View, ViewUpdate } from "./viewport.ts";
+import type { MeasuredScreen, Size, ViewUpdate } from "./viewport.ts";
 import {
   clientToViewBox,
   grownAround,
@@ -56,19 +55,10 @@ interface RoadmapMapProps extends MapNodesProps {
   readonly doneIds: ReadonlySet<string>;
   readonly layout: GraphLayout;
   readonly onViewChange: (update: ViewUpdate) => void;
-  /** Called with the key of a box that takes keyboard focus. */
-  readonly onFocusBox: (key: string) => void;
-  /**
-   * Called with the view and the map's size on screen once the view comes to
-   * rest, when the map is first measured, and when its size changes.
-   */
-  readonly onViewSettle: (view: View, screen: Size) => void;
   /** Drawn over the items, inside the map's pan and zoom. */
   readonly overlay: ReactNode;
   /** The map's frame on screen, which a pan or a zoom in progress leaves in place. */
   readonly mapRef: RefObject<HTMLDivElement | null>;
-  /** The boxes and lines of `layout` drawn. */
-  readonly shown: ShownMap;
   /**
    * The view, which this map follows by moving and scaling its layers. It
    * draws one layer again on each new view once the view nears the edge of
@@ -104,15 +94,12 @@ export const RoadmapMap = ({
   layout,
   doneIds,
   onSelect,
-  onFocusBox,
   onViewChange,
-  onViewSettle,
   overlay,
   progress,
   selectedId,
   selectedKey,
   mapRef,
-  shown: shownMap,
   categories,
   tracks,
   viewStore,
@@ -126,14 +113,7 @@ export const RoadmapMap = ({
   const [screen, setScreen] = useState<MeasuredScreen>(UNMEASURED_SCREEN);
   const { bounds } = layout;
   const sharedIds = useMemo(() => sharedIdsOf(layout.nodes), [layout]);
-  const wholeLayers = useMemo(
-    () => mapLayersOf(layout, MAP_LAYER_COUNTS),
-    [layout]
-  );
-  const layers = useMemo(
-    () => shownLayersOf(wholeLayers, shownMap),
-    [wholeLayers, shownMap]
-  );
+  const layers = useMemo(() => mapLayersOf(layout, MAP_LAYER_COUNTS), [layout]);
   const [drawnLayers, setDrawnLayers] = useState(() =>
     drawnLayersOf(layers.map(viewStore.getSnapshot))
   );
@@ -161,7 +141,6 @@ export const RoadmapMap = ({
       const opening = sizeOnScreen();
       const opened = openingView(bounds, opening);
       onViewChange(() => opened);
-      onViewSettle(opened, opening);
       setDrawnLayers((drawn) => drawnLayersOf(drawn.views.map(() => opened)));
       setScreen(measuredScreenOf(opening));
       const frames = {
@@ -183,10 +162,7 @@ export const RoadmapMap = ({
       );
       const stopSettleWatch = watchViewSettle(
         viewStore,
-        (settled) => {
-          onViewSettle(settled, sizeOnScreen());
-          catchUp.start(settled);
-        },
+        catchUp.start,
         {
           clear: (timerId) => {
             window.clearTimeout(timerId);
@@ -237,19 +213,8 @@ export const RoadmapMap = ({
       const handleKeyDown = () => {
         gesture.current = IDLE_GESTURE;
       };
-      const handleFocusIn = (event: FocusEvent) => {
-        if (!(event.target instanceof SVGElement)) {
-          return;
-        }
-        const { boxKey } = event.target.dataset;
-        if (boxKey !== undefined) {
-          onFocusBox(boxKey);
-        }
-      };
       const screenObserver = new ResizeObserver(() => {
-        const size = sizeOnScreen();
-        onViewSettle(viewStore.getSnapshot(), size);
-        setScreen(measuredScreenOf(size));
+        setScreen(measuredScreenOf(sizeOnScreen()));
       });
       screenObserver.observe(element);
       element.addEventListener("wheel", handleWheel, { passive: false });
@@ -260,7 +225,6 @@ export const RoadmapMap = ({
       window.addEventListener("pointercancel", handlePointerUp);
       element.addEventListener("click", handleClick, { capture: true });
       element.addEventListener("keydown", handleKeyDown);
-      element.addEventListener("focusin", handleFocusIn);
       element.addEventListener("touchmove", holdPageStill, { passive: false });
       return () => {
         stopSettleWatch();
@@ -275,19 +239,10 @@ export const RoadmapMap = ({
         window.removeEventListener("pointercancel", handlePointerUp);
         element.removeEventListener("click", handleClick, { capture: true });
         element.removeEventListener("keydown", handleKeyDown);
-        element.removeEventListener("focusin", handleFocusIn);
         mapRef.current = null;
       };
     },
-    [
-      bounds,
-      layerCount,
-      mapRef,
-      onFocusBox,
-      onViewChange,
-      onViewSettle,
-      viewStore,
-    ]
+    [bounds, layerCount, mapRef, onViewChange, viewStore]
   );
 
   return (
