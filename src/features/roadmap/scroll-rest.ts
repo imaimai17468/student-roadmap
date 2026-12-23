@@ -12,17 +12,17 @@ export interface EdgeFades {
 /** A browser rounds the heights and not the place scrolled to, so what is left at the end can come to a part of a pixel. */
 const ROUNDING = 1;
 
-/** The fade over `hidden` pixels of text past an edge: as high as what is hidden, but no less than `least` and no more than the box has room for. */
+/** A fade `wanted` pixels high at an edge with `hidden` pixels of text past it: none where nothing is hidden, and no higher than the box has room for. */
 const fadeOver = (
   hidden: number,
-  least: number,
+  wanted: number,
   clientHeight: number
 ): number => {
   if (hidden <= ROUNDING) {
     return 0;
   }
   return Math.min(
-    Math.max(hidden, least),
+    wanted,
     SCROLL_REST.fade,
     clientHeight * SCROLL_REST.fadeShare
   );
@@ -35,15 +35,21 @@ const hiddenBelow = ({
   scrollTop,
 }: ScrollBox): number => scrollHeight - clientHeight - scrollTop;
 
-/** The fades of `box`, each there while text is hidden past its edge. */
-export const edgeFadesOf = (box: ScrollBox): EdgeFades => ({
-  above: fadeOver(box.scrollTop, 0, box.clientHeight),
-  below: fadeOver(
-    hiddenBelow(box),
-    SCROLL_REST.fadeUnderArrow,
-    box.clientHeight
-  ),
-});
+/**
+ * The fades of `box`, each there while text is hidden past its edge and as
+ * high as what is hidden, or at the bottom at least as high as the arrow needs.
+ */
+export const edgeFadesOf = (box: ScrollBox): EdgeFades => {
+  const below = hiddenBelow(box);
+  return {
+    above: fadeOver(box.scrollTop, box.scrollTop, box.clientHeight),
+    below: fadeOver(
+      below,
+      Math.max(below, SCROLL_REST.fadeUnderArrow),
+      box.clientHeight
+    ),
+  };
+};
 
 /** How far a press of the arrow scrolls `box`: to the end of the text, or a screen of it less what is kept. */
 export const scrollStepOf = (box: ScrollBox): number =>
