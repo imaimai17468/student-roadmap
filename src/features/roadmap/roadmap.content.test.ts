@@ -114,7 +114,7 @@ AIの扱い方
 │  ├─ コーディングエージェント [文章]
 │  │  ├─ Claude Code [ToDo]
 │  │  ├─ Codex [ToDo]
-│  │  ├─ Gemini CLI [ToDo]
+│  │  ├─ Antigravity CLI [ToDo]
 │  │  ├─ OpenCode [ToDo]
 │  │  └─ Pi [ToDo]
 │  └─ AI統合開発環境 [文章]

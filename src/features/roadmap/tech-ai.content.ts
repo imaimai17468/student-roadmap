@@ -396,21 +396,21 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
             title: "Codex",
           },
           {
-            id: "ai-gemini-cli",
+            id: "ai-antigravity-cli",
             links: [
               {
-                label: "Gemini CLI（GitHub）",
-                url: "https://github.com/google-gemini/gemini-cli",
+                label: "Google Codelabs「Antigravity CLI を使った実践演習」",
+                url: "https://codelabs.developers.google.com/antigravity-cli-hands-on?hl=ja",
               },
               {
-                label: "Gemini CLI ドキュメント",
-                url: "https://geminicli.com/docs/",
+                label: "Antigravity CLI ドキュメント「Get started」（英語）",
+                url: "https://antigravity.google/docs/getting-started/?tab=cli",
               },
             ],
             summary:
-              "Gemini CLI をターミナルで動かし、小さなプログラムを作らせてみる。ほかのエージェントに同じ作業を頼んで、進め方と出来上がりを比べる。",
+              "Google の Antigravity CLI をターミナルで動かし、小さなプログラムを作らせてみる。ほかのエージェントに同じ作業を頼んで、進め方と出来上がりを比べる。",
             timing: "いつでも",
-            title: "Gemini CLI",
+            title: "Antigravity CLI",
           },
           {
             id: "ai-opencode",
