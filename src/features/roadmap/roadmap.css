@@ -1079,6 +1079,48 @@ html:has([data-map-canvas]) {
 }
 
 /*
+ * A line taller than the card fades towards the edge it goes on past, as far
+ * as the scroller measured, so a line cut at the card's edge reads as one with
+ * more to it. The card's own colour covers the text, whole at the bottom where
+ * the arrow stands. A control in the text that takes focus is scrolled clear of
+ * both.
+ */
+[data-lesson-line-content] :is(a, button, input, select, summary) {
+  scroll-margin-block: var(--lesson-fade-above) var(--lesson-fade-below);
+}
+
+[data-lesson-fade]::before {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+  content: "";
+}
+
+[data-lesson-fade="above"]::before {
+  top: 0;
+  height: var(--lesson-fade-above);
+  background: linear-gradient(to bottom, var(--map-card), transparent);
+}
+
+[data-lesson-fade="below"]::before {
+  bottom: 0;
+  height: var(--lesson-fade-below);
+  background: linear-gradient(to top, var(--map-card) 50%, transparent);
+}
+
+[data-lesson-scroll-on] {
+  transition:
+    opacity 150ms ease,
+    visibility 0s;
+}
+
+[data-lesson-scroll-on="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0s, 150ms;
+}
+
+/*
  * A list keeps the line's size and leading, and draws its bullets in the
  * muted ink, so the items read as the owner wrote them and the bullet only
  * marks where each one starts.
@@ -1100,7 +1142,7 @@ html:has([data-map-canvas]) {
  * change in rhythm marks it as a sentence to remember. Read whole, it keeps the
  * body size and only takes the heavier weight.
  */
-[data-lesson-line-scroller]:has([data-lesson-copy="statement"]) {
+[data-lesson-line-content]:has([data-lesson-copy="statement"]) {
   display: grid;
   place-items: center;
 }

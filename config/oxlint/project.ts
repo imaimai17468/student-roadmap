@@ -292,6 +292,7 @@ export default defineConfig({
         "config/vitest/setup.ts",
         "src/shared/testing/render.tsx",
         "src/shared/testing/stand-in-for-dialog.ts",
+        "src/shared/testing/watch-resizes.ts",
       ],
       rules: {
         // vitest.config.mts sets no `globals`, so the import is what defines

@@ -271,6 +271,7 @@ export const LessonView = ({
               >
                 {mode === "slide" && (
                   <LessonSlide
+                    currentMotion={currentMotion}
                     nextButtonRef={nextButtonRef}
                     onChooseTextEffect={(effect) => {
                       textEffect.keep(effect);

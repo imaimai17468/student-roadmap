@@ -123,6 +123,7 @@ export const LESSON_COPY = {
   previous: "前へ",
   readingMode: "読み方",
   revealThought: "考えを見る",
+  scrollOn: "続きを表示",
   slide: "スライド",
   start: "はじめる",
   textEffect: "文字の演出",
