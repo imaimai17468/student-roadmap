@@ -36,9 +36,7 @@ const placed = (link: RoadmapEdge): PlacedEdge => ({
   kind: link.kind,
   part: "line",
   sourceId: link.from,
-  sourceKey: link.from,
   targetIds: [link.to],
-  targetKeys: [link.to],
   to: { x: 1, y: 1 },
 });
 

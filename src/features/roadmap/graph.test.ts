@@ -590,15 +590,21 @@ describe(layoutGraph, () => {
         Option.flatMap((box) => Option.fromNullishOr(box.parentKeys[0])),
         Option.match({ onNone: () => key, onSome: rootOf })
       );
+    /** The root of the tree `edge` is part of, read off its id: from the box a trunk or a bus leaves, or the box any other line reaches. */
+    const treeOf = ({ id, part }: PlacedEdge): string => {
+      const [source = "", target = ""] = id.split("->");
+      if (part === "trunk") {
+        return rootOf(source);
+      }
+      return rootOf(target);
+    };
 
     expect(
       edges.flatMap((one, index) =>
         edges
           .slice(index + 1)
           .filter(
-            (other) =>
-              rootOf(one.targetKeys[0]) !== rootOf(other.targetKeys[0]) &&
-              isCrossed(one, other)
+            (other) => treeOf(one) !== treeOf(other) && isCrossed(one, other)
           )
           .map((other) => `${one.id} x ${other.id}`)
       )
@@ -688,9 +694,7 @@ describe(layoutGraph, () => {
         kind: "next",
         part: "line",
         sourceId: "a",
-        sourceKey: "a",
         targetIds: ["b"],
-        targetKeys: ["b"],
         to: { x: 0, y: ringAt(1) },
       },
     ]);
@@ -1004,9 +1008,7 @@ describe(edgePath, () => {
       kind: "next",
       part: "line",
       sourceId: "a",
-      sourceKey: "a",
       targetIds: ["b"],
-      targetKeys: ["b"],
       to: { x: 310, y: -80 },
     });
     const [move = "", steps = ""] = path.split("l");
@@ -1292,9 +1294,7 @@ describe(touchesItem, () => {
     kind: "next",
     part: "line",
     sourceId: "a",
-    sourceKey: "a",
     targetIds: ["b"],
-    targetKeys: ["b"],
     to: { x: 1, y: 1 },
   };
 
@@ -1569,15 +1569,27 @@ describe("layoutGraph's wide combs", () => {
     categories
   );
 
-  it("should lead each bus to the keys of the boxes hung on its side of the row when a node hangs a wide comb", () => {
+  it("should lead a trunk and its buses only to the items hung on the comb when one of its items sits on an inner tier", () => {
+    const layout = layoutGraph(
+      [
+        { ...node("p", "network", 2), branches: "wide-comb" },
+        node("a", "network", 1),
+        node("b", "network", 3),
+        node("c", "network", 3),
+      ],
+      [lead("p", "a"), lead("p", "b"), lead("p", "c")],
+      tracks,
+      categories
+    );
+
     expect(
-      edges
+      layout.edges
         .filter((edge) => edge.part === "trunk")
-        .map(({ id, sourceKey, targetKeys }) => [id, sourceKey, targetKeys])
+        .map(({ id, targetIds }) => [id, targetIds])
     ).toStrictEqual([
-      ["p->trunk", "p", ["a", "b", "c"]],
-      ["p->bus-0", "p", ["a", "b"]],
-      ["p->bus-1", "p", ["c"]],
+      ["p->trunk", ["b", "c"]],
+      ["p->bus-0", ["b"]],
+      ["p->bus-1", ["c"]],
     ]);
   });
 
@@ -1701,20 +1713,6 @@ describe("layoutGraph's shared items", () => {
         ["d", ["q"]],
       ]
     );
-  });
-
-  it("should name the boxes each line leaves and leads to by their keys when an item is listed twice", () => {
-    expect(
-      edges.map(({ id, sourceKey, targetKeys }) => [id, sourceKey, targetKeys])
-    ).toStrictEqual([
-      ["p->trunk", "p", ["c"]],
-      ["q->trunk", "q", ["c@q", "d"]],
-      ["r->p", "r", ["p"]],
-      ["r->q", "r", ["q"]],
-      ["p->c", "p", ["c"]],
-      ["q->c@q", "q", ["c@q"]],
-      ["q->d", "q", ["d"]],
-    ]);
   });
 });
 
