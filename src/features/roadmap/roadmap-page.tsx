@@ -88,7 +88,6 @@ import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { CATEGORIES, EDGES, NODES, TRACKS } from "./roadmap.content.ts";
 import { SavedBookmark } from "./saved-bookmark.tsx";
 import type { ShareImageHost } from "./share-image.ts";
-import { ShareItemButton } from "./share-item-button.tsx";
 import { itemPath, MAP_PATH, pageTitle } from "./share-path.ts";
 import type { Surface } from "./shortcuts.ts";
 import { shortcutFor } from "./shortcuts.ts";
@@ -1089,41 +1088,35 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   // the control that marks it or starts it.
   const actionFor = (node: RoadmapNode): ReactNode => {
     const status = statusOf(progress, node.id);
-    const shareControl = <ShareItemButton path={itemPath(node.id)} />;
     const markWith = (kind: MarkedKind) => (
-      <DetailActions shortcuts={shareControl}>
-        <StatusPicker
-          kind={kind}
-          onStatusChange={(next: Status) => {
-            const shown = changeStatus(node.id, next);
-            bringIntoView(panel.boxKey, currentMotion());
-            holdCelebration(node.id, shown);
-            afterDrawnFrame(() => {
-              playCelebration(shown);
-            });
-          }}
-          status={status}
-        />
-      </DetailActions>
+      <StatusPicker
+        kind={kind}
+        onStatusChange={(next: Status) => {
+          const shown = changeStatus(node.id, next);
+          bringIntoView(panel.boxKey, currentMotion());
+          holdCelebration(node.id, shown);
+          afterDrawnFrame(() => {
+            playCelebration(shown);
+          });
+        }}
+        status={status}
+      />
     );
     const isSaved = readLater.includes(node.id);
     const actions = {
       dialog: (
         <DetailActions
-          shortcuts={
-            <>
-              {shareControl}
-              <HintedIconButton
-                isPressed={isSaved}
-                label={READ_LATER_COPY.label}
-                onPress={() => {
-                  toggleReadLater(node.id, EMPTY_READ_LATER);
-                }}
-                side="bottom"
-              >
-                <SavedBookmark isSaved={isSaved} />
-              </HintedIconButton>
-            </>
+          keepControl={
+            <HintedIconButton
+              isPressed={isSaved}
+              label={READ_LATER_COPY.label}
+              onPress={() => {
+                toggleReadLater(node.id, EMPTY_READ_LATER);
+              }}
+              side="bottom"
+            >
+              <SavedBookmark isSaved={isSaved} />
+            </HintedIconButton>
           }
         >
           <LessonStart

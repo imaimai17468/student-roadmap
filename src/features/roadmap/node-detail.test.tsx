@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { describe, expect, it } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
+import { TooltipProvider } from "@/shared/ui/tooltip";
 import type { RoadmapNode } from "./graph.ts";
 import { NodeDetail } from "./node-detail.tsx";
 
@@ -20,19 +21,21 @@ const renderDetail = (
   related: ComponentProps<typeof NodeDetail>["related"] = false
 ) =>
   render(
-    <NodeDetail
-      action={null}
-      category="ability"
-      categoryLabel="能力形成"
-      focusesHeading={false}
-      node={shown}
-      onClose={() => {}}
-      onShowPlace={() => {}}
-      otherPlaces={[]}
-      related={related}
-      returnControl={null}
-      trackLabel="技術を学ぶ"
-    />
+    <TooltipProvider>
+      <NodeDetail
+        action={null}
+        category="ability"
+        categoryLabel="能力形成"
+        focusesHeading={false}
+        node={shown}
+        onClose={() => {}}
+        onShowPlace={() => {}}
+        otherPlaces={[]}
+        related={related}
+        returnControl={null}
+        trackLabel="技術を学ぶ"
+      />
+    </TooltipProvider>
   );
 
 describe(NodeDetail, () => {
