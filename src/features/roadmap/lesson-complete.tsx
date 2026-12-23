@@ -10,7 +10,7 @@ export const LessonComplete = ({
   <button
     aria-describedby="lesson-complete-note"
     aria-labelledby="lesson-complete-label"
-    className="grid w-58 shrink-0 self-end overflow-hidden rounded-lg border border-strong"
+    className="grid w-58 min-w-0 overflow-hidden rounded-lg border border-strong"
     data-lesson-finish=""
     data-lesson-part="finish"
     onClick={onComplete}
