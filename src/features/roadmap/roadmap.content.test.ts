@@ -1,6 +1,6 @@
-import { Array, Option, String } from "effect";
+import { Array, Option, Predicate, String } from "effect";
 import { describe, expect, it } from "vite-plus/test";
-import type { MarkedKind, NodeMode } from "./graph.ts";
+import type { LessonLine, MarkedKind, NodeMode } from "./graph.ts";
 import type { BubbleContent } from "./lesson.ts";
 import { classifyLine } from "./lesson.ts";
 import { MERGED_ITEMS } from "./merged-items.content.ts";
@@ -64,9 +64,22 @@ const DIAGRAM_PLACES = placesOf((bubble) => bubble.kind === "mermaid").flatMap(
 );
 /** Each material in the lessons, with the lines around it. */
 const INTERACTIVE_PLACES = placesOf((bubble) => bubble.kind === "interactive");
-/** Each sentence set apart, quotation and comparison in the lessons, with the lines around it. */
+/** The first characters of the line in `lines`, its kind in brackets where it is no paragraph, and nothing where there is no line. */
+const openingOf = (lines: readonly LessonLine[]) =>
+  lines
+    .map((line) => {
+      if (Predicate.isString(line)) {
+        return line.slice(0, 16);
+      }
+      return `[${line.kind}]`;
+    })
+    .join("");
+/** Each sentence set apart, quotation and comparison in the lessons, as `lesson kind: the line before … the line after`. */
 const SET_APART_PLACES = placesOf((bubble) =>
   ["statement", "quote", "comparison"].includes(bubble.kind)
+).map(
+  ({ after, before, lesson, line }) =>
+    `${lesson} ${classifyLine(line).kind}: ${openingOf(before)} … ${openingOf(after)}`
 );
 
 /** What `groupsBelow` gives for groups that are lessons over items of the kind `kind`. */
@@ -693,51 +706,36 @@ describe("the roadmap content", () => {
 
   it("should set apart each sentence, quotation and comparison between the paragraphs the owner placed it between when the lessons are listed, so no paragraph shifts around it", () => {
     expect(SET_APART_PLACES).toStrictEqual([
-      {
-        after: [
-          "どの道を通るか、どこで立ち止まるか、あるいは地図にない道を進むかは、自分自身で決めてください。",
-        ],
-        before: [
-          "道に迷ったり、寄り道をしたり、一見役に立たないことに没頭したりする経験には、最短距離を進むだけでは得られない価値があります。",
-        ],
-        lesson: "start",
-        line: {
-          kind: "statement",
-          text: "このロードマップは、学びを管理するためのものではなく、方向を見失ったときに立ち返るための地図です。",
-        },
-      },
-      {
-        after: [
-          "近年は、技術はあくまで手段であり、目的から逆算して技術を選択することが重要だという考え方が、特に強調されているように感じます。実現したいことに対して適切な技術を選ぶという意味では、私もこの考え方に同意しています。",
-        ],
-        before: [
-          "このロードマップでは、それぞれを目的駆動、手段駆動、探索駆動と呼んでいます。",
-        ],
-        lesson: "expertise-intro",
-        line: {
-          kind: "comparison",
-          note: "相互に移行でき、どれから始めてもよい",
-          sides: [
-            { heading: "目的駆動", items: ["作りたいものから手段を探す"] },
-            { heading: "手段駆動", items: ["使いたい技術から可能性を探す"] },
-            {
-              heading: "探索駆動",
-              items: ["まだ分からなくても興味のあるものに触れる"],
-            },
-          ],
-        },
-      },
-      {
-        after: [],
-        before: [
-          "このロードマップを通じて技術や社会について理解を深め、その結果としてエンジニアとは異なる道を選んだのであれば、私はそれも、このロードマップが役割を果たした結果だと考えています。",
-        ],
-        lesson: "lf-not-becoming-engineer",
-        line: {
-          kind: "statement",
-          text: "皆さんの人生の目的は、エンジニアになることではありません。エンジニアになることは、皆さんの人生に存在する数多くの選択肢の一つです。",
-        },
-      },
+      "start statement: 道に迷ったり、寄り道をしたり、一 … どの道を通るか、どこで立ち止まる",
+      "expertise-intro comparison: このロードマップでは、それぞれを … 近年は、技術はあくまで手段であり",
+      "tm-fe-hypermedia comparison: オフラインでも編集できるツールや … HTMLを中心に開発する場合も、",
+      "tm-ux-synthetic-users comparison: AIを利用したユーザーリサーチに … 一方で、疑似ユーザーの活用に価値",
+      "tm-be-db-analytics comparison: こうした違いから、データを行単位 … DuckDBやClickHous",
+      "tm-be-db-search comparison: 例えば、古い法律や廃止された社内 … また、近似最近傍探索を利用する場",
+      "tm-be-architecture comparison: さらに、Event-Driven … 例えば、業務上のルールを適切に表",
+      "tm-be-monolith-distributed comparison: 反対に、複数のサービスに分割して … システムを分散させることには、独",
+      "tm-ai-abstain comparison: 例えば、100件の質問に対して、 … 機械学習では、予測の信頼度を数値",
+      "tm-ai-predict-vs-change comparison: このように、ある条件で起こりそう … ランダムに介入対象を割り当てて、",
+      "tm-mo-cross comparison: これらの技術は、複数のOSに対応 … 例えば、入力したフォームの値を検",
+      "tm-mo-native-behavior comparison: 例えば、メールを読むアプリケーシ … また、2026年6月には、mac",
+      "tm-em-datasheet comparison: また、データシートに代表値として … 問題を解決するときにも、その区別",
+      "tm-em-hardware-in-loop comparison: 例えば、センサーから情報を取得し … さらに、モデル化した装置では、意",
+      "tm-cs-meaning-of-optimal comparison: 同研究では、空きの割合をδとした … また、ある条件において可能なアル",
+      "tm-se-crypto comparison: 暗号技術は、情報を読めない形に変 … 広く利用されている暗号方式を採用",
+      "tm-se-whom-encryption-protects comparison: 例えば、メッセージの内容を端末か … 例えば、鍵を複数のサーバーに分け",
+      "tm-de-platform comparison: 例えば商品の購入履歴だけでなく、 … 新しい基盤への移行は、現在どの作",
+      "ai-ide comparison: さらに、複数のエージェントを同時 … ただし、これらは単純な進化の段階",
+      "ai-hard-soft-constraints comparison: そのような思想については、背景や … Hard Constraints",
+      "ai-verification-vs-evaluation comparison: Evalsは、今後もこの仕組みに … 成果物への信頼と、成果物を生み出",
+      "ai-bottleneck comparison: AIによって実装時間を十分の一に … さらに、複数のエージェントによっ",
+      "tc-no-silver-bullet comparison: 優れたフレームワークや開発ツール … アーキテクチャについても同様です",
+      "tc-placement-dependency-behavior comparison: また、純粋な計算と副作用を分けた … ディレクトリ構成は、アーキテクチ",
+      "cr-whose-productivity comparison: しかし、後輩が独立して仕事を進め … 開発基盤を整備すること、テストを",
+      "lf-going-on comparison: どちらか一方の利益だけを見るので … もちろん、大学院へ進学する理由が",
+      "lf-research-vs-dev comparison: しかし、研究という観点では、その … 何かを成功させることと、何かにつ",
+      "lf-letting-go-effort comparison: 過去に費やした時間それ自体と、そ … また、ある領域を離れたとしても、",
+      "lf-not-becoming-engineer statement: このロードマップを通じて技術や社 … ",
+      "lf-happiness comparison: 自分が最も望んでいる未来を、唯一 … また、将来に対する期待を考える中",
     ]);
   });
 
