@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import type { LessonDiagram, LessonLine } from "./graph.ts";
+import type { LessonCode, LessonLine } from "./graph.ts";
 import type {
   LessonPosition,
   LessonScreen,
@@ -72,17 +72,16 @@ describe(classifyLine, () => {
   });
 });
 
-const DIAGRAM: LessonDiagram = {
-  description: "図の説明：a から b に進む。",
-  kind: "mermaid",
-  name: "a-to-b",
-  narrowSource: "flowchart TB",
-  source: "flowchart LR\n    a --> b",
+const CODE: LessonCode = {
+  description: "1 を出す",
+  kind: "code",
+  language: "TypeScript",
+  source: "log(1)",
 };
 
 describe(classifyLine, () => {
-  it("should draw the diagram as it is written when the line is a diagram", () => {
-    expect(classifyLine(DIAGRAM)).toStrictEqual(DIAGRAM);
+  it("should draw the code as it is written when the line is code", () => {
+    expect(classifyLine(CODE)).toStrictEqual(CODE);
   });
 });
 
@@ -287,10 +286,8 @@ describe("a lesson opening where the reader left it", () => {
     });
   });
 
-  it("should bring the kept line in as its own kind says, whole for a diagram, when the lesson opens on it moving", () => {
-    expect(openScreen(["a", DIAGRAM], "move", 2, "typing").reveal).toBe(
-      "whole"
-    );
+  it("should bring the kept line in as its own kind says, whole for code, when the lesson opens on it moving", () => {
+    expect(openScreen(["a", CODE], "move", 2, "typing").reveal).toBe("whole");
   });
 
   it("should open on the last line when the kept place lies past the end", () => {
@@ -300,42 +297,38 @@ describe("a lesson opening where the reader left it", () => {
   });
 });
 
-describe("a diagram coming in", () => {
-  it("should show the first line whole when the lesson opens moving on a diagram, which has no text to type", () => {
-    expect(openScreen([DIAGRAM, "b"], "move", 1, "typing").reveal).toBe(
-      "whole"
-    );
+describe("code coming in", () => {
+  it("should show the first line whole when the lesson opens moving on code, which is read as a whole", () => {
+    expect(openScreen([CODE, "b"], "move", 1, "typing").reveal).toBe("whole");
   });
 
-  it("should bring the next line in whole when it is a diagram and switches in at once", () => {
+  it("should bring the next line in whole when it is code and switches in at once", () => {
     expect(
       pressStepNext(
-        screenOf({ position: { said: ["a"], unsaid: [DIAGRAM] } }),
+        screenOf({ position: { said: ["a"], unsaid: [CODE] } }),
         "instant"
       )
-    ).toStrictEqual(
-      screenOf({ position: { said: ["a", DIAGRAM], unsaid: [] } })
-    );
+    ).toStrictEqual(screenOf({ position: { said: ["a", CODE], unsaid: [] } }));
   });
 
-  it("should bring the next line in whole when it is a diagram coming in moving", () => {
+  it("should bring the next line in whole when it is code coming in moving", () => {
     expect(
       settleLine(
         screenOf({
           motion: "move",
-          position: { said: ["a"], unsaid: [DIAGRAM] },
+          position: { said: ["a"], unsaid: [CODE] },
           stage: "leaving",
         })
       ).reveal
     ).toBe("whole");
   });
 
-  it("should type the next line in after a diagram when it is text and comes in moving", () => {
+  it("should type the next line in after code when it is text and comes in moving", () => {
     expect(
       settleLine(
         screenOf({
           motion: "move",
-          position: { said: [DIAGRAM], unsaid: ["b"] },
+          position: { said: [CODE], unsaid: ["b"] },
           stage: "leaving",
         })
       ).reveal
@@ -600,11 +593,11 @@ describe(classifyLineClick, () => {
   );
 });
 
-/** A line holding a paragraph with a link in it, a button, a disclosure, a diagram's drawing, and code. */
-const lineWithLinkAndDiagram = () => {
+/** A line holding a paragraph with a link in it, a button, a disclosure, a material, and code. */
+const lineWithLinkAndCode = () => {
   const line = document.createElement("div");
   line.innerHTML =
-    '<p>段落<a href="#x"><span>リンク</span></a></p><button type="button"><span>コピー</span></button><details><summary><span>考えを見る</span></summary></details><figure data-lesson-interactive=""><p>コントラスト比</p></figure><div data-lesson-diagram=""><svg><g><text>図</text></g></svg></div><pre data-lesson-code-source=""><code>log(1)</code></pre>';
+    '<p>段落<a href="#x"><span>リンク</span></a></p><button type="button"><span>コピー</span></button><details><summary><span>考えを見る</span></summary></details><figure data-lesson-interactive=""><p>コントラスト比</p></figure><pre data-lesson-code-source=""><code>log(1)</code></pre>';
   return line;
 };
 
@@ -615,10 +608,9 @@ describe(locateLineClick, () => {
     ["control", "button span"],
     ["control", "summary span"],
     ["control", "[data-lesson-interactive] p"],
-    ["scroller", "[data-lesson-diagram] text"],
     ["scroller", "[data-lesson-code-source] code"],
   ])("should land on %s when the click starts on %s", (target, selector) => {
-    const line = lineWithLinkAndDiagram();
+    const line = lineWithLinkAndCode();
 
     expect(locateLineClick(line.querySelector(selector) ?? line)).toBe(target);
   });

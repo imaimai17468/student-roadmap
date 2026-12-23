@@ -2,7 +2,6 @@ import { Array, Predicate } from "effect";
 import type {
   LessonCode,
   LessonComparison,
-  LessonDiagram,
   LessonExample,
   LessonLine,
   LessonLines,
@@ -95,15 +94,14 @@ export type TextBubble = RunningBubble | LessonList;
 
 /**
  * A bubble that stands whole rather than typing in: a comparison, code, a
- * question with the owner's thinking folded under it, a material to work
- * with, or a diagram.
+ * question with the owner's thinking folded under it, or a material to work
+ * with.
  */
 export type StandingBubble =
   | LessonComparison
   | LessonCode
   | LessonQuestion
-  | LessonInteractive
-  | LessonDiagram;
+  | LessonInteractive;
 
 /** A bubble as it is drawn: words, or one that stands whole. */
 export type BubbleContent = TextBubble | StandingBubble;
@@ -148,8 +146,8 @@ const REVEAL_OF_MOTION = {
 /**
  * Whether a bubble of each kind can type in, or always comes in whole. A
  * comparison and code are read as a whole, side by side or line by line, a
- * question stands whole so its thinking can be opened at once, a material is
- * there to be worked with, and a diagram has no text to type.
+ * question stands whole so its thinking can be opened at once, and a material
+ * is there to be worked with.
  */
 const TYPING_OF_KIND = {
   code: "whole",
@@ -157,7 +155,6 @@ const TYPING_OF_KIND = {
   example: "typing",
   interactive: "whole",
   list: "typing",
-  mermaid: "whole",
   paragraph: "typing",
   question: "whole",
   quote: "typing",
@@ -634,8 +631,8 @@ type LineClick = "next" | "none";
 
 /**
  * What a click on the line lands on: its text, a link in it, a control in it
- * such as a button, a field or anywhere in a material, or a box that scrolls
- * on its own, a diagram's or code's.
+ * such as a button, a field or anywhere in a material, or the box code
+ * scrolls in.
  */
 export type LineClickTarget = "control" | "link" | "scroller" | "text";
 
@@ -656,11 +653,7 @@ export const locateLineClick = (target: EventTarget): LineClickTarget => {
   ) {
     return "control";
   }
-  if (
-    Predicate.isNotNullish(
-      target.closest("[data-lesson-diagram], [data-lesson-code-source]")
-    )
-  ) {
+  if (Predicate.isNotNullish(target.closest("[data-lesson-code-source]"))) {
     return "scroller";
   }
   return "text";
@@ -669,7 +662,7 @@ export const locateLineClick = (target: EventTarget): LineClickTarget => {
 /**
  * Tell what a click on the line does. A click that ends a text selection, or
  * lands on a link or a control, is left to the selection, the link or the
- * control. One on a box that scrolls on its own, a diagram's or code's, is
+ * control. One on the box code scrolls in is
  * left to the box, which the reader scrolls and touches to read, so only
  * 「次へ」 moves on from it. Any other click moves on as 「次へ」 does.
  */

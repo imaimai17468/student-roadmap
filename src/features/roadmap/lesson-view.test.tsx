@@ -125,7 +125,7 @@ const endAnimation = (element: Element) => {
 };
 
 describe(LessonView, () => {
-  it("should stay on a diagram when the reader clicks on its drawing, and move on only from 「次へ」", () => {
+  it("should stay on code when the reader clicks on its source, and move on only from 「次へ」", () => {
     giveElementsScrollTo();
     const { container, getByRole } = render(
       <LessonView
@@ -134,13 +134,10 @@ describe(LessonView, () => {
         id="lesson"
         lines={[
           {
-            description: "図の説明：料金計算がデータベースに依存している。",
-            kind: "mermaid",
-            // No drawing carries this name, so the box the drawing sits in
-            // renders at once, empty, with nothing to load.
-            name: "no-drawing",
-            narrowSource: "flowchart TB",
-            source: "flowchart LR\n    a --> b",
+            description: "1 を出す",
+            kind: "code",
+            language: "TypeScript",
+            source: "log(1)",
           },
           "次の段落",
         ]}
@@ -154,22 +151,22 @@ describe(LessonView, () => {
         related={[]}
         startPlace={1}
         textEffect={KEEPS_TYPING}
-        title="レイヤーと依存性逆転"
+        title="コードの読み方"
       />
     );
     const shownLine = () =>
       container.querySelector(
         "[data-lesson-line] figcaption, [data-lesson-line] .sr-only"
       )?.textContent;
-    const drawing = container.querySelector("[data-lesson-diagram]");
+    const source = container.querySelector("[data-lesson-code-source]");
 
-    fireEvent.click(drawing ?? container);
-    const afterDrawingClick = shownLine();
+    fireEvent.click(source ?? container);
+    const afterSourceClick = shownLine();
     fireEvent.click(getByRole("button", { name: "次へ" }));
 
-    expect([drawing?.tagName, afterDrawingClick, shownLine()]).toStrictEqual([
-      "DIV",
-      "図の説明：料金計算がデータベースに依存している。",
+    expect([source?.tagName, afterSourceClick, shownLine()]).toStrictEqual([
+      "PRE",
+      "1 を出す",
       "次の段落",
     ]);
   });
@@ -385,13 +382,7 @@ describe(LessonView, () => {
     const { container, getByRole } = renderLesson([
       "一",
       { items: ["項目A", "項目B"], kind: "list" },
-      {
-        description: "図の説明",
-        kind: "mermaid",
-        name: "no-drawing",
-        narrowSource: "flowchart TB",
-        source: "flowchart LR\n    a --> b",
-      },
+      { kind: "statement", text: "一文" },
     ]);
     fireEvent.click(getByRole("button", { name: "次へ" }));
 
@@ -410,7 +401,7 @@ describe(LessonView, () => {
       slide: container.querySelector("[data-lesson-line]"),
     }).toStrictEqual({
       here: "項目A項目B",
-      lines: ["一", "項目A項目B", "図の説明"],
+      lines: ["一", "項目A項目B", "一文"],
       pressed: ["全文", "全文"],
       slide: null,
     });

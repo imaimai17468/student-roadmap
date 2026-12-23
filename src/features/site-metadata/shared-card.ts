@@ -1,4 +1,4 @@
-import { Match, Option } from "effect";
+import { Match } from "effect";
 import { html } from "void/html";
 import type { HtmlEscapedString } from "void/html";
 import guideAvatar from "../../../public/guide-avatar.webp?inline";
@@ -9,13 +9,11 @@ import {
   SLIDE_TEXT,
   SLIDE_TITLE,
 } from "./shared-card.tuning.ts";
-import { drawDiagram } from "./shared-diagram.ts";
-import type { SharedDiagram } from "./shared-diagram.ts";
 import { SITE_METADATA } from "./site-metadata.content.ts";
 import { fittedStyle, linesOf, linesOfEach } from "./text-fit.ts";
 
-/** What a slide of words holds in its picture. */
-type WordsContent =
+/** What a slide's picture holds under its title. */
+export type SlideContent =
   | { readonly kind: "text"; readonly text: string }
   | { readonly kind: "statement"; readonly text: string }
   | {
@@ -34,11 +32,6 @@ type WordsContent =
       /** What holds across the columns, empty where nothing is said. */
       readonly note: string;
     };
-
-/** What a slide's picture holds under its title. */
-export type SlideContent =
-  | WordsContent
-  | (SharedDiagram & { readonly kind: "diagram" });
 
 const CATEGORY_DOT = {
   ability: "bg-category-ability",
@@ -70,7 +63,7 @@ type Markup = HtmlEscapedString | Promise<HtmlEscapedString>;
 const slideStyle = (texts: readonly string[]): string =>
   fittedStyle(SLIDE_TEXT, (ems) => linesOfEach(texts, ems));
 
-const drawWords = (content: WordsContent): Markup =>
+const drawContent = (content: SlideContent): Markup =>
   Match.value(content).pipe(
     Match.discriminatorsExhaustive("kind")({
       columns: ({ columns, note }) => {
@@ -82,10 +75,7 @@ const drawWords = (content: WordsContent): Markup =>
             )
           );
         return html`<div
-          style="${fittedStyle(
-            SLIDE_TEXT,
-            (ems) => tallest(ems) + 1 + linesOf(note, ems)
-          )}"
+          style="${fittedStyle(SLIDE_TEXT, (ems) => tallest(ems) + 1 + linesOf(note, ems))}"
         >
           <div
             class="grid gap-[1em] pb-[1em]"
@@ -110,9 +100,7 @@ const drawWords = (content: WordsContent): Markup =>
       list: ({ items }) =>
         html`<ul
           class="list-disc pl-[1.25em]"
-          style="${fittedStyle(SLIDE_TEXT, (ems) =>
-            linesOfEach(items, ems - INDENT_EMS)
-          )}"
+          style="${fittedStyle(SLIDE_TEXT, (ems) => linesOfEach(items, ems - INDENT_EMS))}"
         >
           ${items.map((item) => html`<li>${item}</li>`)}
         </ul>`,
@@ -134,18 +122,6 @@ const drawWords = (content: WordsContent): Markup =>
       text: ({ text }) => html`<p style="${slideStyle([text])}">${text}</p>`,
     })
   );
-
-/** What stands under the band: a diagram, or words beside the guide, which stand for a diagram that cannot be drawn. */
-const drawContent = (content: SlideContent): Markup => {
-  if (content.kind === "diagram") {
-    return Option.getOrElse(drawDiagram(content), () =>
-      drawContent({ kind: "text", text: content.description })
-    );
-  }
-  return html`<div class="min-h-0 flex-1 pt-8 pr-15 pb-4 pl-42 font-semibold">
-    ${drawWords(content)}
-  </div>`;
-};
 
 /** The line at the foot of the picture: the site's name, and `place` where the picture is one of several. */
 const drawFoot = (place: string): Markup =>
@@ -178,9 +154,7 @@ export const drawSharedCard = (card: SharedCard): Markup => {
         ${card.title}
       </h1>
       <p
-        style="${fittedStyle(ITEM_SUMMARY, (ems) =>
-          linesOf(card.summary, ems)
-        )}"
+        style="${fittedStyle(ITEM_SUMMARY, (ems) => linesOf(card.summary, ems))}"
       >
         ${card.summary}
       </p>
@@ -197,7 +171,9 @@ export const drawSharedCard = (card: SharedCard): Markup => {
       >
         ${card.title}
       </h1>
-      ${drawContent(card.content)}
+      <div class="min-h-0 flex-1 pt-8 pr-15 pb-4 pl-42 font-semibold">
+        ${drawContent(card.content)}
+      </div>
     </article>
     <img
       alt=""
