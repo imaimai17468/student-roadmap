@@ -5,11 +5,11 @@ import type {
   RoadmapNode,
 } from "../../src/features/roadmap/graph.ts";
 import { diagramFileName } from "../../src/features/roadmap/lesson-diagram-file.ts";
+import { classifyLine } from "../../src/features/roadmap/lesson.ts";
 import type {
   DiagramElement,
   DiagramNode,
-} from "../../src/features/roadmap/lesson-diagram-trees.ts";
-import { classifyLine } from "../../src/features/roadmap/lesson.ts";
+} from "../../src/shared/lib/diagram-tree.ts";
 
 /** The directory each lesson diagram's drawing sits in, beside the lessons. */
 export const DIAGRAM_DIRECTORY = "src/features/roadmap";

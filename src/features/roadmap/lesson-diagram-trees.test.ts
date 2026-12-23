@@ -1,9 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Effect, Option } from "effect";
-import type {
-  DiagramNode,
-  DiagramTreeLoaders,
-} from "./lesson-diagram-trees.ts";
+import type { DiagramNode } from "@/shared/lib/diagram-tree.ts";
+import type { DiagramTreeLoaders } from "./lesson-diagram-trees.ts";
 import {
   loadDiagramTree,
   loadDiagramTreeFrom,

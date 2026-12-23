@@ -1,5 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Effect } from "effect";
+import type { DiagramElement } from "@/shared/lib/diagram-tree.ts";
 import { settledMarkup } from "./settled-markup.ts";
 import { drawSharedCard } from "./shared-card.ts";
 import type { SharedCard, SlideContent } from "./shared-card.ts";
@@ -274,6 +275,157 @@ describe("a slide's picture", () => {
         ];
 
         expect([sizeIn(large), sizeIn(small)]).toStrictEqual(["40px", "33px"]);
+      })
+  );
+});
+
+const partOf = (
+  tag: string,
+  attributes: DiagramElement["attributes"]
+): DiagramElement => ({
+  attributes,
+  children: [],
+  kind: "element",
+  style: {},
+  tag,
+});
+
+/** A diagram `width` wide and `height` high, holding one box. */
+const diagramOf = (
+  width: number,
+  height: number,
+  description = "図の説明",
+  parts: readonly DiagramElement[] = []
+): SlideContent => ({
+  description,
+  drawing: {
+    attributes: { viewBox: `0 0 ${width} ${height}` },
+    children: [
+      {
+        attributes: { markerEnd: "url(#end)" },
+        children: [{ kind: "text", text: "<箱>" }],
+        kind: "element",
+        style: {},
+        tag: "text",
+      },
+      ...parts,
+    ],
+    kind: "element",
+    style: {},
+    tag: "svg",
+  },
+  kind: "diagram",
+});
+
+const drawDiagramSlide = (content: SlideContent) =>
+  parsed({ at: 2, content, kind: "slide", title: "題名", total: 5 }).pipe(
+    Effect.map((page) => page.querySelector("article") ?? page.body)
+  );
+
+describe("a diagram in a slide's picture", () => {
+  it.effect(
+    "should show the drawing over its description when there is room for both",
+    () =>
+      Effect.gen(function* () {
+        const slide = yield* drawDiagramSlide(diagramOf(1054, 200));
+
+        expect({
+          marker: slide.querySelector("text")?.getAttribute("marker-end"),
+          size: slide
+            .querySelector("[data-diagram] > div")
+            ?.getAttribute("style"),
+          texts: textsOf(slide, "h1, text, p"),
+          viewBox: slide
+            .querySelector("[data-diagram] > div > svg")
+            ?.getAttribute("viewBox"),
+        }).toStrictEqual({
+          marker: "url(#end)",
+          size: "width: 1054px; height: 200px",
+          texts: ["題名", "<箱>", "図の説明"],
+          viewBox: "0 0 1054 200",
+        });
+      })
+  );
+
+  // The room is 326 high, the space over the description 16, and one line of it 30 at the smallest.
+  it.effect.each([
+    ["hold", 280, "<箱> 図の説明"],
+    ["not hold", 281, "<箱>"],
+  ] as const)(
+    "should drop the description when the room left does %s it",
+    ([, height, texts]) =>
+      Effect.gen(function* () {
+        const slide = yield* drawDiagramSlide(diagramOf(1054, height));
+
+        expect(
+          textsOf(slide, "h1, article > div").map((text) =>
+            text.replaceAll(/\s+/gu, " ")
+          )
+        ).toStrictEqual(["題名", texts]);
+      })
+  );
+
+  it.effect(
+    "should be drawn in two rows joined by its line when one row leaves its labels too small to read",
+    () =>
+      Effect.gen(function* () {
+        const slide = yield* drawDiagramSlide(
+          diagramOf(2108, 155, "図の説明", [
+            partOf("rect", { className: "node", width: "1000", x: "0" }),
+            partOf("rect", { className: "node", width: "1000", x: "1108" }),
+            partOf("path", {
+              className: "flowchart-link",
+              d: "M1000,60L1108,60",
+            }),
+          ])
+        );
+        const [join] = slide.querySelectorAll("[data-diagram] > svg path");
+
+        expect({
+          join: join?.getAttribute("d")?.startsWith("M 1054 60 "),
+          joinedOver: slide
+            .querySelector("[data-diagram] > svg")
+            ?.getAttribute("viewBox"),
+          rows: [...slide.querySelectorAll("[data-diagram] > div > svg")].map(
+            (row) => row.getAttribute("viewBox")
+          ),
+        }).toStrictEqual({
+          join: true,
+          joinedOver: "0 0 1054 326",
+          rows: ["0 0 1054 155", "1054 0 1054 155"],
+        });
+      })
+  );
+
+  it.effect(
+    "should count the description's lines at the length they are held to when it is long",
+    () =>
+      Effect.gen(function* () {
+        const slide = yield* drawDiagramSlide(
+          diagramOf(1054, 240, "あ".repeat(39))
+        );
+
+        expect(slide.querySelector("p")?.style.fontSize).toBe("22px");
+      })
+  );
+
+  it.effect(
+    "should show the description beside the guide when the drawing cannot be fitted",
+    () =>
+      Effect.gen(function* () {
+        const body = yield* drawSlide({
+          description: "図の説明",
+          drawing: {
+            attributes: {},
+            children: [],
+            kind: "element",
+            style: {},
+            tag: "svg",
+          },
+          kind: "diagram",
+        });
+
+        expect(textsOf(body, "p")).toStrictEqual(["図の説明"]);
       })
   );
 });

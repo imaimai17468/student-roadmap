@@ -4,15 +4,15 @@ interface TextStep {
   readonly size: number;
 }
 
-/** The room, in pixels, a part of the picture gives its text. */
-interface TextRoom {
+/** The room, in pixels, a part of the picture gives what it holds. */
+export interface Room {
   readonly height: number;
   readonly width: number;
 }
 
 /** How a part of the picture sets its text: its room, and the sizes it tries, the largest first. */
 export interface TextSetting {
-  readonly room: TextRoom;
+  readonly room: Room;
   readonly steps: readonly [TextStep, ...TextStep[]];
 }
 
@@ -37,6 +37,28 @@ export const SLIDE_TEXT: TextSetting = {
     { leading: 1.6, size: 24 },
     { leading: 1.5, size: 20 },
     { leading: 1.45, size: 17 },
+  ],
+};
+
+/** How a slide's diagram is set under the band: its room, the space between two parts one over the other, and its labels. */
+export const DIAGRAM = {
+  gap: 16,
+  /** The size a label is set at before the diagram is scaled. Its box, drawn for 16px with 30px to each side, holds any label at it. */
+  labelSize: 18,
+  /** The size, in pixels, a label is drawn at or larger where the diagram is not folded, the least the lesson shrinks one to. */
+  leastLabelSize: 12,
+  room: { height: 326, width: 1054 },
+};
+
+/** The sizes a diagram's description tries, and the length of its lines. */
+export const DIAGRAM_DESCRIPTION: Pick<TextSetting, "steps"> & {
+  readonly lineEms: number;
+} = {
+  lineEms: 40,
+  steps: [
+    { leading: 1.5, size: 24 },
+    { leading: 1.5, size: 22 },
+    { leading: 1.5, size: 20 },
   ],
 };
 

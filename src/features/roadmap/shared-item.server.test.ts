@@ -1,16 +1,21 @@
 // @vitest-environment node
 
 import { describe, expect, it } from "@effect/vitest";
-import { Option } from "effect";
+import { Effect, Option } from "effect";
+import type { DiagramNode } from "@/shared/lib/diagram-tree.ts";
 import type { LessonLine } from "./graph.ts";
 import { MERGED_ITEMS } from "./merged-items.content.ts";
+import type { SharedOpening } from "./opening.ts";
 import { NODES } from "./roadmap.content.ts";
 import {
+  drawnDiagram,
+  loadDrawing,
   pictureOf,
   readSharedAddress,
-  sharedPageAt,
   sharedPageOf,
   sharedPageProps,
+  sharedPictureAt,
+  sharedPictureResult,
   wordsOf,
 } from "./shared-item.server.ts";
 import { START_LESSON_LINES } from "./start-lesson.content.ts";
@@ -187,31 +192,153 @@ describe(sharedPageOf, () => {
   );
 });
 
-describe(sharedPageAt, () => {
-  it("should give a picture to an address on the map alone when pictures are asked for", () => {
-    expect(
-      [
-        readSharedAddress({ address: "start" }),
-        readSharedAddress({ address: "start/1" }),
-        readSharedAddress({ address: FOLDED }),
-        readSharedAddress({ address: "nothing-here" }),
-        readSharedAddress({ address: "start/999" }),
-        readSharedAddress({ address: `${STEP}/1` }),
-      ].map((address) =>
-        Option.match(sharedPageAt(address), {
-          onNone: () => "none",
-          onSome: ({ imagePath }) => imagePath,
-        })
-      )
-    ).toStrictEqual([
-      "/og/items/start",
-      "/og/items/start/1",
-      "none",
-      "none",
-      "none",
-      "none",
-    ]);
+/** What the picture at `address` holds and the path it is served at, or none where there is no picture. */
+const pictureAt = (address: string) =>
+  sharedPictureResult(readSharedAddress({ address })).pipe(
+    Effect.map((shared) =>
+      Option.match(shared, {
+        onNone: () => "none",
+        onSome: ({ card, imagePath }) => {
+          if (card.kind === "item") {
+            return [imagePath, "item"];
+          }
+          return [imagePath, ...Object.keys(card.content)];
+        },
+      })
+    )
+  );
+
+describe(sharedPictureResult, () => {
+  it.effect(
+    "should give a picture to an address on the map alone when pictures are asked for",
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* Effect.all(
+            [
+              "start",
+              "start/1",
+              "tm-fe-reactive/11",
+              FOLDED,
+              "nothing-here",
+              "start/999",
+              `${STEP}/1`,
+            ].map(pictureAt)
+          )
+        ).toStrictEqual([
+          ["/og/items/start", "item"],
+          ["/og/items/start/1", "kind", "text"],
+          ["/og/items/tm-fe-reactive/11", "description", "drawing", "kind"],
+          "none",
+          "none",
+          "none",
+          "none",
+        ]);
+      })
+  );
+});
+
+const DIAGRAM = {
+  description: "shows",
+  kind: "mermaid",
+  name: "tm-be-layers-dip",
+  source: "x",
+} as const;
+
+/** The marks on the parts of `node`. */
+const marksIn = (node: DiagramNode): readonly string[] => {
+  if (node.kind === "text") {
+    return [];
+  }
+  return [
+    ...Option.toArray(
+      Option.fromNullishOr(node.attributes["data-diagram-part"])
+    ),
+    ...node.children.flatMap(marksIn),
+  ];
+};
+
+/** The marks a picture's drawing carries. */
+const marksOf = (picture: Effect.Success<ReturnType<typeof loadDrawing>>) => {
+  if (picture.kind !== "diagram") {
+    return Option.none();
+  }
+  return new Set(marksIn(picture.drawing));
+};
+
+const loadPicture = (line: LessonLine) => loadDrawing(pictureOf(line));
+
+describe("the picture of what an address opens", () => {
+  it.effect.each<readonly [string, SharedOpening]>([
+    ["start", { id: "start", kind: "item" }],
+    ["start/2", { id: "start", kind: "slide", place: 2 }],
+  ])(
+    "should hold what the page says of itself when the address is %s",
+    ([address, opening]) =>
+      Effect.gen(function* () {
+        const { card, imagePath } = Option.getOrThrow(sharedPageOf(opening));
+
+        expect(
+          yield* Effect.promise(() =>
+            sharedPictureAt(readSharedAddress({ address }))
+          )
+        ).toStrictEqual(Option.some({ card, imagePath }));
+      })
+  );
+});
+
+describe("the diagram of a slide in its picture", () => {
+  it.effect(
+    "should be drawn with its description when the lesson holds its drawing",
+    () =>
+      Effect.gen(function* () {
+        expect(yield* loadPicture(DIAGRAM)).toMatchObject({
+          description: "shows",
+          drawing: { kind: "element", tag: "svg" },
+          kind: "diagram",
+        });
+      })
+  );
+
+  it.effect(
+    "should have its other parts hidden when the slide shows some of them",
+    () =>
+      Effect.gen(function* () {
+        const [whole, step] = yield* Effect.all([
+          loadPicture(DIAGRAM),
+          loadPicture({ ...DIAGRAM, shown: ["BEFORE", "B1", "B2"] }),
+        ]);
+
+        expect([whole, step].map(marksOf)).toStrictEqual([
+          new Set(),
+          new Set(["hidden"]),
+        ]);
+      })
+  );
+
+  it.effect("should give way to its description when it has no drawing", () =>
+    Effect.gen(function* () {
+      expect(
+        yield* loadPicture({ ...DIAGRAM, name: "no-such-diagram" })
+      ).toStrictEqual({ kind: "text", text: "shows" });
+    })
+  );
+
+  it("should give way to its description when its drawing did not load", () => {
+    expect(drawnDiagram(DIAGRAM, { kind: "text", text: "" })).toStrictEqual({
+      kind: "text",
+      text: "shows",
+    });
   });
+
+  it.effect("should leave any other slide as it is", () =>
+    Effect.gen(function* () {
+      expect(yield* loadPicture("text")).toStrictEqual({
+        kind: "text",
+        text: "text",
+      });
+    })
+  );
 });
 
 const SIDES = [
@@ -271,9 +398,9 @@ describe("a slide in its picture", () => {
       "does",
     ],
     [
-      "a diagram, by its description",
-      { description: "shows", kind: "mermaid", name: "n", source: "x" },
-      { kind: "text", text: "shows" },
+      "a diagram, described in words",
+      DIAGRAM,
+      { diagram: DIAGRAM, kind: "diagram" },
       "shows",
     ],
     [

@@ -31,7 +31,7 @@ export const LessonDiagramFigure = ({
       data-diagram-arrival={pickDiagramArrival(before)}
       data-lesson-figure=""
     >
-      <div aria-hidden="true" data-lesson-diagram="">
+      <div aria-hidden="true" data-diagram="" data-lesson-diagram="">
         {tree !== null && (
           <Suspense fallback={null}>
             <LessonDiagramDrawing

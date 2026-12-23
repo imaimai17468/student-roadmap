@@ -1,6 +1,15 @@
-import { Array, Match, Option, String } from "effect";
+import { Array, Effect, Layer, Match, Option, String } from "effect";
+import { makeRunHandler } from "@/shared/infrastructure/runtime";
+import type { DiagramNode } from "@/shared/lib/diagram-tree.ts";
 import { boxPlaceOf, formatPlaceLabel } from "./detail-meta.ts";
-import type { LessonLine, LessonLines, RoadmapNode } from "./graph.ts";
+import { markDiagramStep } from "./diagram-step.ts";
+import type {
+  LessonDiagram,
+  LessonLine,
+  LessonLines,
+  RoadmapNode,
+} from "./graph.ts";
+import { loadDiagramTree } from "./lesson-diagram-trees.ts";
 import { classifyLine } from "./lesson.ts";
 import { MERGED_ITEMS } from "./merged-items.content.ts";
 import type { SharedOpening } from "./opening.ts";
@@ -132,9 +141,9 @@ const describedPicture = ({ description }: { readonly description: string }) =>
   textPicture(description);
 
 /**
- * What a picture of `line` holds. A diagram, code and a material to work with
- * cannot be used in a picture, so their descriptions stand for them, and a
- * question leaves out the thinking folded under it.
+ * What a picture of `line` holds. Code and a material to work with cannot be
+ * used in a picture, so their descriptions stand for them, and a question
+ * leaves out the thinking folded under it.
  */
 export const pictureOf = (line: LessonLine) =>
   Match.value(classifyLine(line)).pipe(
@@ -146,7 +155,7 @@ export const pictureOf = (line: LessonLine) =>
         ({ kind: "example", label: LESSON_COPY.example, text }) as const,
       interactive: describedPicture,
       list: ({ items }) => ({ items, kind: "list" }) as const,
-      mermaid: describedPicture,
+      mermaid: (diagram) => ({ diagram, kind: "diagram" }) as const,
       paragraph: ({ text }) => textPicture(text),
       question: ({ question }) => textPicture(question),
       quote: ({ source, text }) => ({ kind: "quote", source, text }) as const,
@@ -170,6 +179,9 @@ export const wordsOf = (picture: Picture): string => {
     ]
       .join(" ")
       .trim();
+  }
+  if (picture.kind === "diagram") {
+    return picture.diagram.description;
   }
   return picture.text;
 };
@@ -239,11 +251,85 @@ export const sharedPageOf = (
   });
 
 /** What `sharedPageOf` says of what `address` opens, or none for an address that opens nothing. */
-export const sharedPageAt = (
-  address: SharedAddress
-): Option.Option<SharedPage> => {
+const sharedPageAt = (address: SharedAddress): Option.Option<SharedPage> => {
   if (address.kind === "opens") {
     return sharedPageOf(address.opening);
   }
   return Option.none();
 };
+
+/** `diagram` with `tree`, its drawing, as its slide shows it, or its description where `tree` draws nothing. */
+export const drawnDiagram = (diagram: LessonDiagram, tree: DiagramNode) => {
+  const drawing = markDiagramStep(tree, diagram, { kind: "none" });
+  if (drawing.kind === "text") {
+    return describedPicture(diagram);
+  }
+  return {
+    description: diagram.description,
+    drawing,
+    kind: "diagram",
+  } as const;
+};
+
+type DrawnPicture =
+  | Exclude<Picture, { readonly kind: "diagram" }>
+  | ReturnType<typeof drawnDiagram>;
+
+/** `picture` with the drawing of its diagram, where it holds one, loaded. */
+export const loadDrawing = (picture: Picture): Effect.Effect<DrawnPicture> => {
+  if (picture.kind !== "diagram") {
+    return Effect.succeed(picture);
+  }
+  const { diagram } = picture;
+  return Option.match(Option.fromNullishOr(loadDiagramTree(diagram.name)), {
+    onNone: () => Effect.succeed(describedPicture(diagram)),
+    onSome: (tree) =>
+      Effect.map(
+        Effect.promise(() => tree),
+        (loaded) => drawnDiagram(diagram, loaded)
+      ),
+  });
+};
+
+type DrawnCard =
+  | Extract<SharedPage["card"], { readonly kind: "item" }>
+  | (Omit<
+      Extract<SharedPage["card"], { readonly kind: "slide" }>,
+      "content"
+    > & {
+      readonly content: DrawnPicture;
+    });
+
+const loadCard = (card: SharedPage["card"]): Effect.Effect<DrawnCard> => {
+  if (card.kind === "item") {
+    return Effect.succeed(card);
+  }
+  return Effect.map(loadDrawing(card.content), (content) => ({
+    ...card,
+    content,
+  }));
+};
+
+/** A shared address's picture, and the path it is served at. */
+interface SharedPicture {
+  readonly card: DrawnCard;
+  readonly imagePath: string;
+}
+
+/** The picture `address` is shared with, or none for an address that opens nothing. */
+export const sharedPictureResult = (
+  address: SharedAddress
+): Effect.Effect<Option.Option<SharedPicture>> =>
+  Option.match(sharedPageAt(address), {
+    onNone: () => Effect.succeedNone,
+    onSome: ({ card, imagePath }) =>
+      Effect.map(loadCard(card), (drawn) =>
+        Option.some({ card: drawn, imagePath })
+      ),
+  });
+
+const runSharedPicture = makeRunHandler(Layer.empty);
+
+/** Hands the route what `sharedPictureResult` finds for `address`. */
+export const sharedPictureAt = (address: SharedAddress) =>
+  runSharedPicture(sharedPictureResult(address));

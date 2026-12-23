@@ -1477,76 +1477,6 @@ html:has([data-map-canvas]) {
 }
 
 /*
- * The diagram takes the card's colours, so it follows the theme: a box is the
- * map's surface outlined in the strong colour, a group is a dashed outline in
- * muted ink, and a line and its arrowhead are muted ink, with a label on a
- * line set on the card so the line breaks around it.
- */
-[data-lesson-diagram] text {
-  fill: var(--card-foreground);
-}
-
-[data-lesson-diagram] .node .label text {
-  text-anchor: middle;
-}
-
-[data-lesson-diagram] .node :is(rect, polygon, circle, ellipse, path) {
-  fill: var(--map-surface);
-  stroke: var(--strong);
-  stroke-width: 1.5px;
-}
-
-[data-lesson-diagram] .node .label rect {
-  fill: none;
-  stroke: none;
-}
-
-[data-lesson-diagram] .cluster rect {
-  fill: none;
-  stroke: var(--muted-foreground);
-  stroke-width: 1px;
-  stroke-dasharray: 6 4;
-}
-
-/*
- * Mermaid sets a group's label on its top edge when labels are SVG text, so
- * the label moves down inside the group, clear of the dashed outline.
- */
-[data-lesson-diagram] .cluster-label text {
-  fill: var(--muted-foreground);
-  transform: translateY(0.75em);
-}
-
-[data-lesson-diagram] .flowchart-link {
-  fill: none;
-  stroke: var(--muted-foreground);
-  stroke-width: 1.5px;
-}
-
-/*
- * A dotted relation, which Mermaid writes as `-.->`, keeps its dots, set
- * finer than a group's dashed outline so the two never read alike.
- */
-[data-lesson-diagram] .flowchart-link.edge-pattern-dotted {
-  stroke-dasharray: 2 4;
-}
-
-/* A link Mermaid writes as `~~~` only places two groups side by side. */
-[data-lesson-diagram] .edge-thickness-invisible {
-  fill: none;
-  stroke: none;
-}
-
-[data-lesson-diagram] .marker {
-  fill: var(--muted-foreground);
-  stroke: none;
-}
-
-[data-lesson-diagram] .edgeLabel rect {
-  fill: var(--map-card);
-}
-
-/*
  * Moving to the next line plays like advancing a slide: the line fades out
  * and drifts up a little, then the next one rises into its place, so two
  * lines are never on screen at once. Going back plays the same steps the
@@ -1606,12 +1536,7 @@ html:has([data-map-canvas]) {
  * where the reader moved by pointer, the rest of the diagram standing still,
  * so the eye goes to what the step adds. The figure itself does not pop
  * again for a further step.
- */
-[data-diagram-part="hidden"] {
-  opacity: 0;
-}
-
-/*
+ *
  * A node or a label sits where its group's transform attribute puts it,
  * which the transform property would replace and a scale on the group would
  * slide, so the shape and text inside the group pop, around their own
