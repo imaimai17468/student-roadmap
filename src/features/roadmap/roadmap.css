@@ -110,12 +110,16 @@ html:has([data-map-canvas]) {
 
 /*
  * A window too short for the column of controls, such as a phone held
- * sideways, sets its groups side by side so the topmost stays on screen.
+ * sideways, sets them all in one row along the bottom, which takes a second
+ * line where the window is narrower than the row.
  */
 @media (max-height: 30.5rem) {
   [data-map-controls] {
+    flex-flow: row wrap;
+  }
+
+  [data-map-controls] > div {
     flex-direction: row;
-    align-items: flex-end;
   }
 }
 
@@ -220,9 +224,9 @@ html:has([data-map-canvas]) {
 
 /*
  * The hint stands beside the guide's button, its corner pointing at it, clear
- * of the start item in the middle of the map. Where the controls stand side
- * by side it stands above them without its corner, clear of the group beside
- * it. It gives its place to the button's tooltip.
+ * of the start item in the middle of the map. Where the controls stand in a
+ * row it stands above the button, its corner pointing down. It gives its place
+ * to the button's tooltip.
  */
 [data-start-guide-hint] {
   position: absolute;
@@ -253,13 +257,16 @@ html:has([data-map-canvas]) {
 @media (max-height: 30.5rem) {
   [data-start-guide-hint] {
     top: auto;
-    bottom: calc(100% + 3.0625rem);
-    left: -3.6875rem;
-    max-width: 15rem;
+    bottom: calc(100% + 0.875rem);
+    left: 0;
+    max-width: min(15rem, 100vw - 8rem);
   }
 
   [data-start-guide-hint]::after {
-    content: none;
+    top: auto;
+    bottom: -0.3125rem;
+    left: 0.875rem;
+    border-width: 0 1px 1px 0;
   }
 }
 

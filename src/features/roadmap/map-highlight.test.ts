@@ -83,16 +83,21 @@ describe(highlightFrameOf, () => {
   it("should keep clear of the bar and the controls in their column when the screen is tall", () => {
     expect(frameOn(SHORT_SCREEN + 1)).toStrictEqual({
       bottom: 5 + SHORT_SCREEN + 1 - margin,
-      left: 10 + controls.column,
+      left: 10 + controls,
       right: 1010 - margin,
       top: 5 + top,
     });
   });
 
   it.each([SHORT_SCREEN, SHORT_SCREEN - 1])(
-    "should keep clear of the controls side by side when the screen is %i pixels tall",
+    "should keep clear of the bar and the controls in their row when the screen is %i pixels tall",
     (height) => {
-      expect(frameOn(height).left).toBe(10 + controls.row);
+      expect(frameOn(height)).toStrictEqual({
+        bottom: 5 + height - controls,
+        left: 10 + margin,
+        right: 1010 - margin,
+        top: 5 + top,
+      });
     }
   );
 });

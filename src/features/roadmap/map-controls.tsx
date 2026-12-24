@@ -15,9 +15,14 @@ import { SavedBookmark } from "./saved-bookmark.tsx";
 import { START_GUIDE_COPY } from "./start-guide.content.ts";
 import { TOUR_COPY } from "./tour.content.ts";
 
+/** The side of the map's controls that no other of them stands on: right of their column, or above their row. */
+export type ControlHintSide = "right" | "top";
+
 interface MapControlsProps {
   /** The button that links an account, which stands last. */
   readonly accountControl: ReactNode;
+  /** Where a button's name shows, on the side no other button stands. */
+  readonly hintSide: ControlHintSide;
   readonly onFit: () => void;
   /** Opens the lessons saved to read later. */
   readonly onReadLater: () => void;
@@ -48,6 +53,7 @@ const GROUP_CLASS =
  */
 export const MapControls = ({
   accountControl,
+  hintSide,
   onFit,
   onReadLater,
   onReplayTour,
@@ -63,7 +69,7 @@ export const MapControls = ({
   <>
     <div className={GROUP_CLASS}>
       <HintedIconButton
-        side="right"
+        side={hintSide}
         label={TOUR_COPY.replay}
         onPress={onReplayTour}
       >
@@ -72,7 +78,7 @@ export const MapControls = ({
     </div>
     <div aria-label="項目への入口" className={GROUP_CLASS} role="toolbar">
       <HintedIconButton
-        side="right"
+        side={hintSide}
         buttonRef={readLaterButtonRef}
         label={READ_LATER_COPY.open(readLaterCount)}
         onPress={onReadLater}
@@ -82,7 +88,7 @@ export const MapControls = ({
       <div className="relative">
         {startGuideHint}
         <HintedIconButton
-          side="right"
+          side={hintSide}
           buttonRef={startGuideButtonRef}
           label={START_GUIDE_COPY.label}
           onPress={onStartGuide}
@@ -91,7 +97,7 @@ export const MapControls = ({
         </HintedIconButton>
       </div>
       <HintedIconButton
-        side="right"
+        side={hintSide}
         label={SEARCH_COPY.label}
         onPress={onSearch}
       >
@@ -99,13 +105,13 @@ export const MapControls = ({
       </HintedIconButton>
     </div>
     <div aria-label="表示の操作" className={GROUP_CLASS} role="toolbar">
-      <HintedIconButton side="right" label="拡大" onPress={onZoomIn}>
+      <HintedIconButton side={hintSide} label="拡大" onPress={onZoomIn}>
         <PlusIcon />
       </HintedIconButton>
-      <HintedIconButton side="right" label="縮小" onPress={onZoomOut}>
+      <HintedIconButton side={hintSide} label="縮小" onPress={onZoomOut}>
         <MinusIcon />
       </HintedIconButton>
-      <HintedIconButton side="right" label={FIT_COPY.label} onPress={onFit}>
+      <HintedIconButton side={hintSide} label={FIT_COPY.label} onPress={onFit}>
         <MaximizeIcon />
       </HintedIconButton>
     </div>

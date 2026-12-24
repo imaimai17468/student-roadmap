@@ -68,20 +68,21 @@ interface HighlightFrame {
   readonly room: Size;
 }
 
-const controlsWidthOn = ({ height }: Size): number => {
-  const { column, row } = HIGHLIGHT_GEOMETRY.controls;
+/** What is kept clear at the left and the bottom of a screen of that size, on one of which the map's controls stand. */
+const clearedOn = ({ height }: Size) => {
+  const { controls, margin } = HIGHLIGHT_GEOMETRY;
   if (height <= SHORT_SCREEN) {
-    return row;
+    return { bottom: controls, left: margin };
   }
-  return column;
+  return { bottom: margin, left: controls };
 };
 
 /** The part of `rect`, the map's box on screen, that neither the bar nor the map's controls cover. */
 export const highlightFrameOf = (rect: Rect): HighlightFrame => {
   const { margin, top } = HIGHLIGHT_GEOMETRY;
-  const left = controlsWidthOn(rect);
+  const { bottom, left } = clearedOn(rect);
   const room = {
-    height: rect.height - top - margin,
+    height: rect.height - top - bottom,
     width: rect.width - left - margin,
   };
   return {

@@ -10,10 +10,13 @@ import { AccountMenu } from "./account-menu.tsx";
 import { ACCOUNT_COPY } from "./account.content.ts";
 import { GoogleMark } from "./google-mark.tsx";
 import { HintedIconButton } from "./hinted-icon-button.tsx";
+import type { ControlHintSide } from "./map-controls.tsx";
 
 interface AccountControlProps {
   /** The control's box, which the tour's explanation sits beside. */
   readonly controlRef: Ref<HTMLDivElement>;
+  /** Where the button's name and menu show, on the side no other button stands. */
+  readonly hintSide: ControlHintSide;
   readonly onLink: () => Promise<LinkEnd>;
   /** Signs the reader out of `account`. */
   readonly onUnlink: (account: string) => Promise<LinkEnd>;
@@ -30,6 +33,7 @@ interface AccountControlProps {
  */
 export const AccountControl = ({
   controlRef,
+  hintSide,
   onLink,
   onUnlink,
   user,
@@ -96,7 +100,7 @@ export const AccountControl = ({
           onPress={() => {
             run(onLink, ACCOUNT_COPY.linkFailed);
           }}
-          side="right"
+          side={hintSide}
         >
           {drawIcon(<GoogleMark />)}
         </HintedIconButton>
@@ -104,6 +108,7 @@ export const AccountControl = ({
       {user !== null && (
         <AccountMenu
           email={user.email}
+          side={hintSide}
           onUnlink={() => {
             run(() => onUnlink(user.id), ACCOUNT_COPY.unlinkFailed);
           }}
