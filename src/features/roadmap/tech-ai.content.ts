@@ -7,14 +7,6 @@ import { AI_LESSON_LINES } from "./tech-ai-lessons.content.ts";
  */
 export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
   {
-    id: "ai-stance",
-    lines: AI_LESSON_LINES["ai-stance"],
-    summary:
-      "AIの活用とは、自分の外側にある知能を自分の目的のために扱うことであり、自分自身の専門性によって外部の能力を扱える範囲も広がることを、案内役と話しながら知る。",
-    timing: "いつでも",
-    title: "AIとの向き合い方",
-  },
-  {
     id: "ai-models",
     lines: AI_LESSON_LINES["ai-models"],
     summary:
@@ -1736,6 +1728,14 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
     timing: "いつでも",
     title: "AI時代のものづくり",
     under: [
+      {
+        id: "ai-stance",
+        lines: AI_LESSON_LINES["ai-stance"],
+        summary:
+          "AIの活用とは、自分の外側にある知能を自分の目的のために扱うことであり、自分自身の専門性によって外部の能力を扱える範囲も広がることを、案内役と話しながら知る。",
+        timing: "いつでも",
+        title: "AIとの向き合い方",
+      },
       {
         id: "ai-amplifier",
         lines: AI_LESSON_LINES["ai-amplifier"],

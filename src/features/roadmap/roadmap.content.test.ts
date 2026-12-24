@@ -84,8 +84,6 @@ const categoryOfNode = new Map(NODES.map((node) => [node.id, node.category]));
 /** The tree the owner wrote for 「AIの扱い方」, verbatim: each line an item, `[文章]` a lesson and `[ToDo]` a step. */
 const AI_TREE = `
 AIの扱い方
-├─ AIとの向き合い方 [文章]
-│
 ├─ AIモデル・利用環境 [文章]
 │  ├─ クラウドモデル [文章]
 │  │  ├─ GPT [ToDo]
@@ -224,6 +222,7 @@ AIの扱い方
 │  └─ 情報収集・調査 [ToDo]
 │
 └─ AI時代のものづくり [文章]
+   ├─ AIとの向き合い方 [文章]
    ├─ AIは増幅器なのか [文章]
    ├─ コードそのものがメモリである [文章]
    ├─ 実装コストと理解コスト [文章]
