@@ -64,7 +64,7 @@ const [
 
 const GROUPED_ITEM_TITLE = TITLES.get(GROUPED.item) ?? "";
 
-const SITE = "いまいまいのエンジニアになるまで";
+const SITE = "いまいまいのエンジニアになるには";
 
 const START_LINES = START_LESSON_LINES.length;
 

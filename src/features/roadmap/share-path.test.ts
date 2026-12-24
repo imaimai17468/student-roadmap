@@ -20,7 +20,7 @@ describe("the addresses of what is shared", () => {
 describe("the titles of what is shared", () => {
   it("should tell a slide's place and the site's name when a tab shows it", () => {
     expect(pageTitle(slideTitle("はじめに", 2, 10))).toBe(
-      "はじめに（2 / 10） | いまいまいのエンジニアになるまで"
+      "はじめに（2 / 10） | いまいまいのエンジニアになるには"
     );
   });
 });

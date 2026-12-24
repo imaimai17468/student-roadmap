@@ -266,7 +266,7 @@ export const RoadmapMap = ({
       ref={attachFrame}
     >
       <figure
-        aria-label={`${PAGE_COPY.title}の全体図`}
+        aria-label={`「${PAGE_COPY.title}」の全体図`}
         className="absolute inset-0 m-0"
       >
         {planes.map((plane, planeIndex) => (
