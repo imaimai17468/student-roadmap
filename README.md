@@ -37,6 +37,7 @@ src/
 │   ├── _layouts/     # ページが名前で選ぶレイアウト（fullscreen はトップページのマップが使う）
 │   ├── (home)/       # features/roadmap のページを再エクスポートし、fullscreen レイアウトを選ぶ index.tsx
 │   ├── login/        # index.tsx と、ログイン失敗を読む index.server.ts
+│   ├── privacy/      # プライバシーポリシーのページ
 │   └── profile/      # index.tsx と、features/profile のサーバーモジュールを呼ぶ index.server.ts
 ├── routes/       # API ルートと画像のルート（/api/avatars、SNS で共有したときのプレビュー画像を返す /og など）
 ├── middleware/   # すべてのリクエストに掛けるミドルウェア
@@ -44,6 +45,7 @@ src/
 │   ├── roadmap/       # トップページのロードマップ（項目と関係、配置、パンとズーム、進み具合の保存。描画の数値は map.tuning.ts）
 │   ├── login/         # ログインページとサインインの流れ
 │   ├── profile/       # プロフィールのページとフォーム、保存、ユーザーとアバターの書き込み
+│   ├── privacy/       # プライバシーポリシーの文とページ
 │   ├── user-menu/     # ヘッダーのサインインリンクとユーザーメニュー
 │   ├── site-metadata/ # サイトの名前と説明、それを載せる head のタグと /og のプレビュー画像
 │   └── theme-toggle/  # テーマの切り替え

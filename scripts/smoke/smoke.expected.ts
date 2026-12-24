@@ -44,6 +44,14 @@ export const ROUTES: readonly Route[] = [
     path: "/login?error=access_denied",
     status: 200,
   },
+  {
+    headers: EXPECTED_DOCUMENT_HEADERS,
+    location: null,
+    marker: "プライバシーポリシー | いまいまいのエンジニアになるには",
+    method: "GET",
+    path: "/privacy",
+    status: 200,
+  },
   // A build that stops copying `public/` answers 404 here while every
   // rendered route still passes.
   {
