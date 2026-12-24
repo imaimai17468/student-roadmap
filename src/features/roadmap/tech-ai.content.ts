@@ -1802,4 +1802,21 @@ export const TECH_AI_OUTLINE: readonly OutlineEntry[] = [
       },
     ],
   },
+
+  {
+    id: "ai-career-skills",
+    lines: AI_LESSON_LINES["ai-career-skills"],
+    summary:
+      "AIが実装を担う場面が増えても、何を解決するのかを考え、技術を選び、結果に責任を持つエンジニアの役割は残ることと、そのために必要な能力は一つではないことを、案内役と話しながら知る。",
+    timing: "いつでも",
+    title: "AI時代のエンジニアに求められる能力",
+  },
+  {
+    id: "ai-workplace",
+    lines: AI_LESSON_LINES["ai-workplace"],
+    summary:
+      "開発現場では実装だけでなく、要求の確認からリリース後の運用まで多くの仕事があり、新人はチームの中で小さな変更や調査から担当し、レビューや対話を通じて仕事を学んでいくことを、案内役と話しながら知る。",
+    timing: "いつでも",
+    title: "AI時代の開発現場と新人エンジニアの仕事",
+  },
 ];
