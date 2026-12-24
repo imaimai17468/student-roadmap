@@ -9,15 +9,16 @@ import {
 import { Button } from "@/shared/ui/button";
 import { showModalFocusing } from "./modal-dialog.ts";
 import { TOUR_COPY } from "./tour.content.ts";
-import { cardPlacement } from "./tour.ts";
+import { cardPlacement, centredPlacement } from "./tour.ts";
 import type { ViewStore } from "./view-store.ts";
+import type { Size } from "./viewport.ts";
 
 interface MapTourProps {
   /** Where the step is in the tour, counted from 0. */
   readonly index: number;
   readonly isLast: boolean;
-  /** What the step lights up, which the explanation sits beside. */
-  readonly litRef: RefObject<Element | null>;
+  /** What the step lights up, which the explanation sits beside, or nothing where it stands in the middle of the screen. */
+  readonly litRef: RefObject<Element | null> | undefined;
   /** Called when the reader moves past the step, which on the last one ends the tour. */
   readonly onNext: () => void;
   readonly onSkip: () => void;
@@ -29,8 +30,20 @@ interface MapTourProps {
 
 const showModal = showModalFocusing("[data-map-tour-next]");
 
+/** Where the explanation goes: beside `lit`, or in the middle of the screen where nothing is lit. */
+const placeBeside = (
+  lit: Element | null | undefined,
+  card: Size,
+  screen: Size
+) => {
+  if (lit === null || lit === undefined) {
+    return centredPlacement(card, screen);
+  }
+  return cardPlacement(lit.getBoundingClientRect(), card, screen);
+};
+
 /**
- * The tour's explanation, a modal dialog placed beside the lit items. Focus
+ * The tour's explanation, a modal dialog placed beside what is lit. Focus
  * moves to 「次へ」 on every step, Enter and → move on, and Escape skips the
  * rest of the tour. The last step has 「はじめる」 in its place, which ends the
  * tour on the map.
@@ -70,12 +83,11 @@ export const MapTour = ({
   useLayoutEffect(() => {
     const place = () => {
       const dialog = dialogRef.current;
-      const lit = litRef.current;
-      if (dialog === null || lit === null) {
+      if (dialog === null) {
         return;
       }
-      const at = cardPlacement(
-        lit.getBoundingClientRect(),
+      const at = placeBeside(
+        litRef?.current,
         { height: dialog.offsetHeight, width: dialog.offsetWidth },
         { height: window.innerHeight, width: window.innerWidth }
       );

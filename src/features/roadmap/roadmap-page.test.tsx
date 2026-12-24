@@ -25,6 +25,7 @@ import { RoadmapPage } from "./roadmap-page.tsx";
 import { NODES } from "./roadmap.content.ts";
 import { START_LESSON_LINES } from "./start-lesson.content.ts";
 import { TOUR_SEEN_STORAGE_KEY } from "./tour-seen-store.ts";
+import { TOUR_STEPS } from "./tour.content.ts";
 import { pixelsPerUnit } from "./viewport.ts";
 
 /** A screen large enough for the map to open showing the whole of it, where jsdom measures none. */
@@ -322,24 +323,30 @@ describe("the account button", () => {
   });
 });
 
-/** Moves the first tour on to its last step. */
+/** Moves the tour on to its last step. */
 const pressToLastStep = (page: ReturnType<typeof openPage>) => {
+  page.press("次へ");
+  page.press("次へ");
+  page.press("次へ");
   page.press("次へ");
   page.press("次へ");
   page.press("次へ");
 };
 
 describe("the map tour's steps", () => {
-  it("should explain the map and end on the button that opens the guide when the tour is replayed", () => {
+  it("should explain the map, then its ways to an item from the top, and see the reader off when the tour is replayed", () => {
     expect(tourTexts(() => openPage({}))).toStrictEqual([
       "線は、項目のつながりとおすすめの順番です。どの項目からでも始められます。",
       "項目によっては、案内役と話しながら学べます。",
       "そのほかの項目は、開いて進み具合をつけられます。",
-      "メニューの看板のボタンから、やりたいことに合わせて探せます。それでは、始めましょう。",
+      "「あとで読む」に保存した文章は、メニューのしおりのボタンから開けます。",
+      "看板のボタンからは、やりたいことに合わせて項目を探せます。",
+      "虫めがねのボタンからは、言葉で項目を検索できます。",
+      "案内は以上です。気になる項目から、自由に始めてください。いってらっしゃい！",
     ]);
   });
 
-  it("should light up the guide's button in place of items on the map when it reaches the last step", () => {
+  it("should light up items on the map, then each button in turn, then nothing when it moves on", () => {
     standInForDialog();
     const page = openPage({});
     page.press("使い方");
@@ -348,12 +355,21 @@ describe("the map tour's steps", () => {
         .mapTourSpot,
       page.container.querySelectorAll('[data-map-part="tour-hole"]').length,
     ];
-    const first = lit();
-    pressToLastStep(page);
+    const shown = TOUR_STEPS.map((_, index) => {
+      if (index > 0) {
+        page.press("次へ");
+      }
+      return lit();
+    });
 
-    expect([first, lit()]).toStrictEqual([
+    expect(shown).toStrictEqual([
       ["items", 1],
+      ["items", 1],
+      ["items", 1],
+      ["readLater", 0],
       ["guide", 0],
+      ["search", 0],
+      ["farewell", 0],
     ]);
   });
 });
