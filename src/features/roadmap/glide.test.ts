@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { Glide } from "./glide.ts";
-import { easeInOut, glideFrame, viewBetween } from "./glide.ts";
+import { easeInOut, glideFrame, heldGlide, viewBetween } from "./glide.ts";
 import type { Point } from "./graph.ts";
-import { GLIDE_DURATION } from "./map.tuning.ts";
+import { LONGEST_GLIDE_FRAME } from "./map.tuning.ts";
 import type { View } from "./viewport.ts";
 import { viewBoxToGraph } from "./viewport.ts";
 
@@ -63,7 +63,7 @@ describe(viewBetween, () => {
 });
 
 describe(glideFrame, () => {
-  const glide: Glide = { anchor, from, startedAt: 1000, to };
+  const glide: Glide = { anchor, duration: 600, from, startedAt: 1000, to };
 
   it("should show the start view when the frame comes before the glide began", () => {
     const frame = glideFrame(glide, 900);
@@ -75,13 +75,13 @@ describe(glideFrame, () => {
   });
 
   it("should show the eased view when the glide is under way", () => {
-    expect(glideFrame(glide, 1000 + GLIDE_DURATION / 4)).toStrictEqual({
+    expect(glideFrame(glide, 1000 + 600 / 4)).toStrictEqual({
       kind: "moving",
       view: viewBetween(from, to, anchor, easeInOut(0.25)),
     });
   });
 
-  it.each([GLIDE_DURATION, GLIDE_DURATION * 2])(
+  it.each([600, 1200])(
     "should arrive at the end view exactly when %s milliseconds have passed",
     (elapsed) => {
       expect(glideFrame(glide, 1000 + elapsed)).toStrictEqual({
@@ -90,4 +90,22 @@ describe(glideFrame, () => {
       });
     }
   );
+});
+
+describe(heldGlide, () => {
+  const glide: Glide = { anchor, duration: 600, from, startedAt: 1000, to };
+
+  it("should go on as it was when the frame came in time", () => {
+    expect(heldGlide(glide, 1200, 1200 + LONGEST_GLIDE_FRAME)).toStrictEqual(
+      glide
+    );
+  });
+
+  it("should move on by the longest frame alone when the page was too busy to draw", () => {
+    const now = 1200 + 500;
+
+    expect(glideFrame(heldGlide(glide, 1200, now), now)).toStrictEqual(
+      glideFrame(glide, 1200 + LONGEST_GLIDE_FRAME)
+    );
+  });
 });

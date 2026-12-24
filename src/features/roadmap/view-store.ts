@@ -7,17 +7,22 @@ import type { View } from "./viewport.ts";
  * page around the map.
  */
 export interface ViewStore {
+  /** The view a glide in progress ends at, or the view itself while none plays. */
+  readonly getHeading: () => View;
   readonly getSnapshot: () => View;
-  readonly show: (view: View) => void;
+  /** Shows `view`, on the way to `heading` where a glide shows it. */
+  readonly show: (view: View, heading?: View) => void;
   readonly subscribe: (listener: () => void) => () => void;
 }
 
 export const createViewStore = (initial: View): ViewStore => {
   const changes = createChangeListeners();
-  const state = { view: initial };
+  const state = { heading: initial, view: initial };
   return {
+    getHeading: () => state.heading,
     getSnapshot: () => state.view,
-    show: (view) => {
+    show: (view, heading = view) => {
+      state.heading = heading;
       state.view = view;
       changes.notify();
     },

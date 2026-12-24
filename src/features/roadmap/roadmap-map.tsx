@@ -38,7 +38,7 @@ import { PAGE_COPY } from "./roadmap-ui.content.ts";
 import { createViewBatch } from "./view-batch.ts";
 import { watchViewSettle } from "./view-settle.ts";
 import type { ViewStore } from "./view-store.ts";
-import type { MeasuredScreen, Size, ViewUpdate } from "./viewport.ts";
+import type { MeasuredScreen, Size, View, ViewUpdate } from "./viewport.ts";
 import {
   clientToViewBox,
   grownAround,
@@ -54,6 +54,8 @@ interface RoadmapMapProps extends MapNodesProps {
   /** The items that are done, whose lines are drawn solid. */
   readonly doneIds: ReadonlySet<string>;
   readonly layout: GraphLayout;
+  /** Brings the map to `opened`, the view its box on screen opens with, once that box is measured. */
+  readonly onOpen: (opened: View) => void;
   readonly onViewChange: (update: ViewUpdate) => void;
   /** Drawn over the items, inside the map's pan and zoom. */
   readonly overlay: ReactNode;
@@ -62,8 +64,9 @@ interface RoadmapMapProps extends MapNodesProps {
   /**
    * The view, which this map follows by moving and scaling its layers. It
    * draws one layer again on each new view once the view nears the edge of
-   * that layer's drawing, and every layer again once the view settles, one
-   * layer per frame.
+   * that layer's drawing or, while a glide zooms far in, once a drawing at the
+   * glide's end covers the screen, and every layer again once the view
+   * settles, one layer per frame.
    */
   readonly viewStore: ViewStore;
 }
@@ -93,6 +96,7 @@ export const RoadmapMap = ({
   celebration,
   layout,
   doneIds,
+  onOpen,
   onSelect,
   onViewChange,
   overlay,
@@ -109,6 +113,11 @@ export const RoadmapMap = ({
     viewStore.getSnapshot,
     viewStore.getSnapshot
   );
+  const heading = useSyncExternalStore(
+    viewStore.subscribe,
+    viewStore.getHeading,
+    viewStore.getHeading
+  );
   const gesture = useRef<Gesture>(IDLE_GESTURE);
   const [screen, setScreen] = useState<MeasuredScreen>(UNMEASURED_SCREEN);
   const { bounds } = layout;
@@ -117,10 +126,10 @@ export const RoadmapMap = ({
   const [drawnLayers, setDrawnLayers] = useState(() =>
     drawnLayersOf(layers.map(viewStore.getSnapshot))
   );
-  const shown = drawingsFor(view, layers, drawnLayers, bounds, screen);
+  const shown = drawingsFor(view, layers, drawnLayers, bounds, screen, heading);
   if (shown.drawn !== drawnLayers) {
     setDrawnLayers(
-      (drawn) => drawingsFor(view, layers, drawn, bounds, screen).drawn
+      (drawn) => drawingsFor(view, layers, drawn, bounds, screen, heading).drawn
     );
   }
   const planes = planeDrawingsOf(shown.drawings, planeOf, bounds, screen);
@@ -139,9 +148,10 @@ export const RoadmapMap = ({
         return { height, width };
       };
       const opening = sizeOnScreen();
-      const opened = openingView(bounds, opening);
-      onViewChange(() => opened);
-      setDrawnLayers((drawn) => drawnLayersOf(drawn.views.map(() => opened)));
+      onOpen(openingView(bounds, opening));
+      setDrawnLayers((drawn) =>
+        drawnLayersOf(drawn.views.map(viewStore.getSnapshot))
+      );
       setScreen(measuredScreenOf(opening));
       const frames = {
         cancel: (frameId: number) => {
@@ -154,10 +164,13 @@ export const RoadmapMap = ({
         frames,
         (settled) => settled === viewStore.getSnapshot(),
         (layer, settled) => {
-          setDrawnLayers((drawn) => ({
-            ...drawn,
-            views: withLayerView(drawn.views, layer, settled),
-          }));
+          setDrawnLayers((drawn) => {
+            const views = withLayerView(drawn.views, layer, settled);
+            if (views === drawn.views) {
+              return drawn;
+            }
+            return { ...drawn, views };
+          });
         }
       );
       const stopSettleWatch = watchViewSettle(
@@ -242,7 +255,7 @@ export const RoadmapMap = ({
         mapRef.current = null;
       };
     },
-    [bounds, layerCount, mapRef, onViewChange, viewStore]
+    [bounds, layerCount, mapRef, onOpen, onViewChange, viewStore]
   );
 
   return (

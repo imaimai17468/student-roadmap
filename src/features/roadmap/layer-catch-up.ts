@@ -4,16 +4,21 @@ import type { View } from "./viewport.ts";
 
 /**
  * `layerViews` with the layer at `index` drawn at `view` and the rest left as
- * they are, or `layerViews` itself where no layer sits at `index`.
+ * they are, or `layerViews` itself where no layer sits at `index` or the one
+ * there is drawn at `view` already.
  */
 export const withLayerView = (
   layerViews: readonly View[],
   index: number,
   view: View
-): readonly View[] =>
-  Array.replace(layerViews, index, view).pipe(
+): readonly View[] => {
+  if (layerViews[index] === view) {
+    return layerViews;
+  }
+  return Array.replace(layerViews, index, view).pipe(
     Option.getOrElse(() => layerViews)
   );
+};
 
 /** The frame the catch-up running asked for, to draw its next layer on. */
 interface WaitingLayer {

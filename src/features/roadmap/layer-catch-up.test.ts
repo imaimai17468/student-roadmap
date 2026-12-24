@@ -62,6 +62,12 @@ describe(withLayerView, () => {
 
     expect(withLayerView(layerViews, 2, SETTLED)).toBe(layerViews);
   });
+
+  it("should leave every layer as it was when the layer is drawn at the view already", () => {
+    const layerViews = [START, SETTLED];
+
+    expect(withLayerView(layerViews, 1, SETTLED)).toBe(layerViews);
+  });
 });
 
 describe(createLayerCatchUp, () => {

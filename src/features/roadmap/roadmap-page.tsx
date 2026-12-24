@@ -24,7 +24,8 @@ import {
 import { createChangeListeners } from "./change-listeners.ts";
 import { DetailActions } from "./detail-actions.tsx";
 import { boxPlaceOf } from "./detail-meta.ts";
-import { glideFrame } from "./glide.ts";
+import type { Glide } from "./glide.ts";
+import { glideFrame, heldGlide } from "./glide.ts";
 import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { HintedIconButton } from "./hinted-icon-button.tsx";
 import { LessonStart } from "./lesson-start.tsx";
@@ -48,6 +49,7 @@ import {
 } from "./map-highlight.ts";
 import { MAP_LAYOUT as LAYOUT } from "./map-layout.ts";
 import { MapTour } from "./map-tour.tsx";
+import { GLIDE_DURATION, OPENING_GLIDE_DURATION } from "./map.tuning.ts";
 import { MERGED_ITEMS } from "./merged-items.content.ts";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
@@ -434,28 +436,51 @@ const useCelebration = () => {
   };
 };
 
+/** Where the glide playing ends, how long the whole of it takes, and what follows once it arrives or gives way. */
+interface PlayingGlide {
+  readonly duration: number;
+  readonly onEnd: (() => void) | undefined;
+  readonly to: View;
+}
+
 /**
  * The map's view, which the reader's own input moves at once and picking an
  * item can move over several frames. `changeView` applies an input and stops a
  * glide still playing, so a drag or the wheel takes over from it. `glideTo`
- * moves from the view on screen now to the view `target` computes from it.
+ * moves from the view on screen now to the view `target` computes from it, and
+ * takes as long as a glide it takes over from where that one was longer, so the
+ * item a shared address opens is moved to at the opening's pace.
+ * `openAt` brings the page to the view it opens with. The page arrives from
+ * the server showing the whole map, so the view moves in from there, while a
+ * map shown again after another page starts at that view. It runs `onOpened`
+ * once the view is there or something else has moved it.
  * `restingView` is the view on screen, or the one a glide still playing ends at.
  * The view is kept in `viewStore` rather than in this page's state, so a
  * moving view draws the map again without drawing the page around it.
  */
 const useGlidingView = () => {
   const glideFrameId = useRef<number | undefined>(undefined);
-  const glideEnd = useRef<View | undefined>(undefined);
+  const playing = useRef<PlayingGlide | undefined>(undefined);
 
-  const stopGlide = useCallback(() => {
+  const cancelFrame = useCallback(() => {
     if (glideFrameId.current !== undefined) {
       cancelAnimationFrame(glideFrameId.current);
       glideFrameId.current = undefined;
     }
-    glideEnd.current = undefined;
   }, []);
 
-  useEffect(() => stopGlide, [stopGlide]);
+  useEffect(() => cancelFrame, [cancelFrame]);
+
+  const endGlide = useCallback(() => {
+    const ended = playing.current;
+    playing.current = undefined;
+    ended?.onEnd?.();
+  }, []);
+
+  const stopGlide = useCallback(() => {
+    cancelFrame();
+    endGlide();
+  }, [cancelFrame, endGlide]);
 
   const changeView = useCallback(
     (update: ViewUpdate) => {
@@ -465,30 +490,56 @@ const useGlidingView = () => {
     [stopGlide]
   );
 
-  const glideTo = (target: ViewUpdate, anchor: Point) => {
-    stopGlide();
-    const from = viewStore.getSnapshot();
-    const to = target(from);
-    glideEnd.current = to;
-    glideFrameId.current = requestAnimationFrame((startedAt) => {
-      const glide = { anchor, from, startedAt, to };
-      const step = (now: number) => {
-        const frame = glideFrame(glide, now);
-        viewStore.show(frame.view);
-        glideFrameId.current = undefined;
-        if (frame.kind === "moving") {
-          glideFrameId.current = requestAnimationFrame(step);
-        } else {
-          glideEnd.current = undefined;
-        }
-      };
-      step(startedAt);
-    });
-  };
+  const glideTo = useCallback(
+    (
+      target: ViewUpdate,
+      anchor: Point,
+      asked: number = GLIDE_DURATION,
+      onEnd?: () => void
+    ) => {
+      const duration = Math.max(asked, playing.current?.duration ?? 0);
+      stopGlide();
+      const from = viewStore.getSnapshot();
+      const to = target(from);
+      playing.current = { duration, onEnd, to };
+      glideFrameId.current = requestAnimationFrame((startedAt) => {
+        const step = (glide: Glide, drawnAt: number, now: number) => {
+          const held = heldGlide(glide, drawnAt, now);
+          const frame = glideFrame(held, now);
+          viewStore.show(frame.view, to);
+          glideFrameId.current = undefined;
+          if (frame.kind === "moving") {
+            glideFrameId.current = requestAnimationFrame((next) => {
+              step(held, now, next);
+            });
+          } else {
+            endGlide();
+          }
+        };
+        step({ anchor, duration, from, startedAt, to }, startedAt, startedAt);
+      });
+    },
+    [endGlide, stopGlide]
+  );
 
-  const restingView = (): View => glideEnd.current ?? viewStore.getSnapshot();
+  const openAt = useCallback(
+    (opened: View, onOpened: () => void) => {
+      const movesIn =
+        opened !== FIT_VIEW && viewStore.getSnapshot() === FIT_VIEW;
+      if (movesIn && !prefersReducedMotion()) {
+        glideTo(() => opened, VIEW_CENTER, OPENING_GLIDE_DURATION, onOpened);
+      } else {
+        changeView(() => opened);
+        onOpened();
+      }
+    },
+    [changeView, glideTo]
+  );
 
-  return { changeView, glideTo, restingView };
+  const restingView = (): View =>
+    playing.current?.to ?? viewStore.getSnapshot();
+
+  return { changeView, glideTo, openAt, restingView };
 };
 
 /**
@@ -498,16 +549,21 @@ const useGlidingView = () => {
  * `beforeReplay` clears the map before it opens again. `onFirstSkipped` runs when
  * the reader leaves the first tour this device has shown before its last step,
  * which asks how to start. The tour stays away until it is asked for where
- * `opening` brought the reader to something other than the map.
+ * `opening` brought the reader to something other than the map, and until
+ * `onMapOpened` says the map has moved in, so its explanation does not move
+ * about with the map. It also waits while `coverStage` says
+ * something the reader opened in the meantime covers the map.
  */
 const useMapTour = (
   opening: Opening,
+  coverStage: DialogStage,
   mapRef: RefObject<HTMLDivElement | null>,
   moveView: (update: ViewUpdate, anchor: Point) => void,
   beforeReplay: () => void,
   onFirstSkipped: () => void
 ) => {
   const [tour, setTour] = useState<Tour>(CLOSED_TOUR);
+  const [isMapStill, setIsMapStill] = useState(false);
   const hasSeen = useSyncExternalStore(
     tourSeenStore.subscribe,
     tourSeenStore.getSnapshot,
@@ -515,7 +571,7 @@ const useMapTour = (
   );
   const shown = shownTourOf(
     tour,
-    hasSeen || opening.kind !== "map",
+    hasSeen || !isMapStill || coverStage === "open" || opening.kind !== "map",
     TOUR_STEPS
   );
   const targets = tourTargetsOf(shown);
@@ -539,6 +595,13 @@ const useMapTour = (
     };
   }, [targets]);
 
+  // Draws the page again only where the tour is about to open on it.
+  const onMapOpened = useCallback(() => {
+    if (!tourSeenStore.getSnapshot()) {
+      setIsMapStill(true);
+    }
+  }, []);
+
   const finish = () => {
     tourSeenStore.markSeen();
     setTour(CLOSED_TOUR);
@@ -554,6 +617,7 @@ const useMapTour = (
         setTour(change.tour);
       }
     },
+    onMapOpened,
     replay: () => {
       beforeReplay();
       setTour(startedTour(TOUR_STEPS));
@@ -661,7 +725,7 @@ interface RoadmapPageProps {
 }
 
 export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
-  const { changeView, glideTo, restingView } = useGlidingView();
+  const { changeView, glideTo, openAt, restingView } = useGlidingView();
   const {
     celebration,
     drop: dropCelebration,
@@ -750,12 +814,17 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     moveView(towardsBox, clientToViewBox(anchor, LAYOUT.bounds, rect), motion);
   };
 
-  // Brings what a shared address opened into view once the map is measured.
+  // Brings what a shared address opened into view once the map is measured. A
+  // slide covers the map, so the view under it needs no move.
   const onOpened = useEffectEvent(() => {
     if (opening.kind === "map") {
       return;
     }
-    bringIntoView(firstBoxKeyOf(opening.id), "instant");
+    if (opening.kind === "item") {
+      bringIntoView(firstBoxKeyOf(opening.id), currentMotion());
+    } else {
+      bringIntoView(firstBoxKeyOf(opening.id), "instant");
+    }
   });
 
   useEffect(() => {
@@ -1032,15 +1101,31 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     });
   };
 
+  const shownGuide = shownGuideOf(startGuide, lessonStage);
+  const dialogStage = dialogStageOf([
+    shownGuide.kind,
+    searchStage,
+    slideShare.kind,
+  ]);
+  const coverStage = dialogStageOf([panel.state, lessonStage, dialogStage]);
+
   const {
     finish: finishTour,
     next: showNextTourStep,
+    onMapOpened,
     replay: replayTour,
     shown: shownTour,
     skip: skipTour,
-  } = useMapTour(opening, mapRef, moveView, close, () => {
+  } = useMapTour(opening, coverStage, mapRef, moveView, close, () => {
     setStartHint("shown");
   });
+
+  const openMap = useCallback(
+    (opened: View) => {
+      openAt(opened, onMapOpened);
+    },
+    [onMapOpened, openAt]
+  );
 
   // Saves the status at once and returns the animation that shows it, which
   // the caller plays when the page is ready for it.
@@ -1148,12 +1233,6 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     next: nextButtonRef,
     previous: previousButtonRef,
   } satisfies Record<LineStep, RefObject<HTMLButtonElement | null>>;
-  const shownGuide = shownGuideOf(startGuide, lessonStage);
-  const dialogStage = dialogStageOf([
-    shownGuide.kind,
-    searchStage,
-    slideShare.kind,
-  ]);
   usePageKeys(recordInput, surfaceOf(shownTour, lessonStage, dialogStage), {
     changeView,
     close,
@@ -1206,6 +1285,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
           celebration={celebration}
           layout={LAYOUT}
           doneIds={doneIds}
+          onOpen={openMap}
           onSelect={select}
           onViewChange={changeView}
           overlay={drawOverlay()}

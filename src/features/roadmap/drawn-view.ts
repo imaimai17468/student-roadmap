@@ -1,6 +1,11 @@
 import { Array, Option } from "effect";
 import type { Bounds } from "./graph.ts";
-import { MAP_OVERSCAN, MAP_REDRAW_AHEAD, ZOOM_OUT_LEAD } from "./map.tuning.ts";
+import {
+  MAP_OVERSCAN,
+  MAP_REDRAW_AHEAD,
+  SHARPEN_AHEAD_ZOOM,
+  ZOOM_OUT_LEAD,
+} from "./map.tuning.ts";
 import type { MeasuredScreen, Size, View } from "./viewport.ts";
 import {
   centreOf,
@@ -138,19 +143,75 @@ export const drawnLayersOf = (views: readonly View[]): DrawnLayers => ({
 });
 
 /**
- * The layers as `drawn` with each drawn at the view `drawLayer` gives for it,
- * or `drawn` itself where no view changes.
+ * The layers as `drawn` with each drawn at its view in `views`, or `drawn`
+ * itself where no view changes.
  */
 const redrawn = (
   drawn: DrawnLayers,
   aheadAt: Option.Option<View>,
-  drawLayer: (drawnView: View, index: number) => View
+  views: readonly View[]
 ): DrawnLayers => {
-  const views = drawn.views.map(drawLayer);
   if (views.every((drawnView, index) => drawnView === drawn.views[index])) {
     return drawn;
   }
   return { aheadAt, views };
+};
+
+/** Whether the SVG drawn at `heading` already covers `screen` showing `view`. */
+const isCoveredAt: Measure<boolean> = (view, heading, viewBox, screen) =>
+  contains(
+    grownAround(visibleGraphArea(heading, viewBox, screen), MAP_OVERSCAN),
+    visibleGraphArea(view, viewBox, screen)
+  );
+
+/** The view a layer is to be drawn again at, ahead of the screen needing it or at once. */
+interface Redraw {
+  readonly at: View;
+  readonly due: "ahead" | "now";
+}
+
+const DUE_AT_REACH = {
+  nearEdge: "ahead",
+  pastEdge: "now",
+} as const satisfies Record<EdgeReach, Redraw["due"]>;
+
+/**
+ * How the SVG drawn at `drawnView` is to be drawn again, if at all, to show `view` on `screen` on the
+ * way to `heading`, where `isCovered` says whether a drawing at `heading`
+ * already covers the screen. A drawing at `heading` that does is left alone.
+ * Where no glide is on its way, `heading` is `view` itself, and a zoom in by
+ * hand leaves the drawing to be drawn again once it settles.
+ */
+const redrawOf = (
+  view: View,
+  heading: View,
+  isCovered: boolean,
+  drawnView: View,
+  viewBox: Bounds,
+  screen: Size
+): Option.Option<Redraw> => {
+  if (isCovered && drawnView === heading) {
+    return Option.none();
+  }
+  const due = edgeReachOf(view, drawnView, viewBox, screen).pipe(
+    Option.map((reach) => DUE_AT_REACH[reach])
+  );
+  const sharpensAhead =
+    isCovered &&
+    heading !== view &&
+    heading.scale >= drawnView.scale * SHARPEN_AHEAD_ZOOM;
+  if (sharpensAhead) {
+    return Option.some({
+      at: heading,
+      due: Option.getOrElse(due, () => "ahead"),
+    });
+  }
+  return due.pipe(
+    Option.map((when) => ({
+      at: redrawnView(view, drawnView, viewBox),
+      due: when,
+    }))
+  );
 };
 
 /**
@@ -160,40 +221,53 @@ const redrawn = (
  * is moved and scaled instead. A layer whose drawing no longer covers the
  * screen is drawn again at once. Once a drawing nears its edge, one such
  * layer, the lowest, is drawn again for each new view, so a pan or a zoom
- * spreads the work over its frames before the screen reaches the edge. Until
- * the screen is measured every layer is drawn at `view` itself.
+ * spreads the work over its frames before the screen reaches the edge. A
+ * glide that zooms far in to `heading` has its layers drawn at `heading` the
+ * same way, as soon as a drawing there covers the screen, so the map turns
+ * sharp while it still moves. Until the screen is measured every layer is
+ * drawn at `view` itself.
  */
 const layersToShow = (
   view: View,
   drawn: DrawnLayers,
   viewBox: Bounds,
-  screen: MeasuredScreen
+  screen: MeasuredScreen,
+  heading: View
 ): DrawnLayers =>
   Option.match(screen, {
-    onNone: () => redrawn(drawn, drawn.aheadAt, () => view),
+    onNone: () =>
+      redrawn(
+        drawn,
+        drawn.aheadAt,
+        drawn.views.map(() => view)
+      ),
     onSome: (measured) => {
-      const reaches = drawn.views.map((drawnView) =>
-        edgeReachOf(view, drawnView, viewBox, measured)
-      );
-      const layersPastEdge = reaches.map((reach) =>
-        Option.contains(reach, "pastEdge")
+      const isCovered = isCoveredAt(view, heading, viewBox, measured);
+      const redraws = drawn.views.map((drawnView) =>
+        redrawOf(view, heading, isCovered, drawnView, viewBox, measured)
       );
       const isAheadAtView = Option.exists(
         drawn.aheadAt,
         (aheadAt) => aheadAt === view
       );
-      const ahead = Array.findFirstIndex(reaches, (reach) =>
-        Option.contains(reach, "nearEdge")
+      const ahead = Array.findFirstIndex(
+        redraws,
+        Option.exists(({ due }) => due === "ahead")
       ).pipe(Option.filter(() => !isAheadAtView));
       return redrawn(
         drawn,
         Option.as(ahead, view).pipe(Option.orElse(() => drawn.aheadAt)),
-        (drawnView, index) => {
-          if (layersPastEdge[index] === true || Option.contains(ahead, index)) {
-            return redrawnView(view, drawnView, viewBox);
-          }
-          return drawnView;
-        }
+        Array.zipWith(drawn.views, redraws, (drawnView, redraw) => ({
+          drawnView,
+          redraw,
+        })).map(({ drawnView, redraw }, index) =>
+          redraw.pipe(
+            Option.filter(
+              ({ due }) => due === "now" || Option.contains(ahead, index)
+            ),
+            Option.match({ onNone: () => drawnView, onSome: ({ at }) => at })
+          )
+        )
       );
     },
   });
@@ -216,16 +290,18 @@ interface LayerDrawings<L> {
 /**
  * How the map shows `view` on `screen` with each of `layers`, drawn as
  * `drawn` says in the same order, in the SVG whose viewBox is `viewBox`, and
- * how the layers are to be drawn.
+ * how the layers are to be drawn. `heading` is the view a glide in progress
+ * ends at.
  */
 export const drawingsFor = <L>(
   view: View,
   layers: readonly L[],
   drawn: DrawnLayers,
   viewBox: Bounds,
-  screen: MeasuredScreen
+  screen: MeasuredScreen,
+  heading: View = view
 ): LayerDrawings<L> => {
-  const shown = layersToShow(view, drawn, viewBox, screen);
+  const shown = layersToShow(view, drawn, viewBox, screen, heading);
   return {
     drawings: Array.zipWith(layers, shown.views, (layer, drawnView) => ({
       box: boxBetween(view, drawnView, viewBox, screen),

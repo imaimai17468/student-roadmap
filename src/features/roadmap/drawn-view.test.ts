@@ -8,7 +8,12 @@ import type {
 } from "./drawn-view.ts";
 import { drawingsFor, drawnLayersOf, planeDrawingsOf } from "./drawn-view.ts";
 import type { Point } from "./graph.ts";
-import { MAP_OVERSCAN, MAP_REDRAW_AHEAD, ZOOM_OUT_LEAD } from "./map.tuning.ts";
+import {
+  MAP_OVERSCAN,
+  MAP_REDRAW_AHEAD,
+  SHARPEN_AHEAD_ZOOM,
+  ZOOM_OUT_LEAD,
+} from "./map.tuning.ts";
 import type { View } from "./viewport.ts";
 import { measuredScreenOf, UNMEASURED_SCREEN } from "./viewport.ts";
 
@@ -57,6 +62,83 @@ const toFixed = ({ x, y }: Point): readonly string[] => [
   x.toFixed(6),
   y.toFixed(6),
 ];
+
+describe("drawingsFor: a glide zooming in to its heading", () => {
+  const heading: View = { scale: 2 * SHARPEN_AHEAD_ZOOM, x: 0, y: 0 };
+  // The farthest out the drawing at `heading` still covers the screen.
+  const covered: View = { scale: heading.scale / MAP_OVERSCAN, x: 0, y: 0 };
+
+  const layersOnTheWay = (
+    view: View,
+    layers: DrawnLayers,
+    end: View = heading
+  ) =>
+    drawingsFor(
+      view,
+      layers.views.map(() => "layer"),
+      layers,
+      viewBox,
+      screen,
+      end
+    ).drawn;
+
+  it("should draw one layer at the heading for each new view, the lowest first, when a drawing there covers the screen", () => {
+    const first = layersOnTheWay(covered, drawnLayersOf([drawn, drawn]));
+    const again = layersOnTheWay(covered, first);
+    const second = layersOnTheWay({ ...covered, scale: 2 }, again);
+
+    expect([first.views, again, second.views]).toStrictEqual([
+      [heading, drawn],
+      first,
+      [heading, heading],
+    ]);
+  });
+
+  it("should draw the layer at the heading when the glide zooms in by more than the least worth drawing it for", () => {
+    const far = { ...heading, scale: heading.scale * 2 };
+    const view = { ...far, scale: far.scale / MAP_OVERSCAN };
+
+    expect(
+      layersOnTheWay(view, drawnLayersOf([drawn]), far).views
+    ).toStrictEqual([far]);
+  });
+
+  it("should keep the drawing when a drawing at the heading does not cover the screen yet", () => {
+    const early = { ...covered, scale: covered.scale - 0.001 };
+
+    expect(layersOnTheWay(early, drawnLayersOf([drawn])).views).toStrictEqual([
+      drawn,
+    ]);
+  });
+
+  it("should keep the drawing when the glide zooms it in by less than the least worth drawing it for", () => {
+    const near = { ...heading, scale: heading.scale - 0.001 };
+
+    expect(
+      layersOnTheWay({ ...near, scale: 2 }, drawnLayersOf([drawn]), near).views
+    ).toStrictEqual([drawn]);
+  });
+
+  it("should draw every layer at the heading at once when the screen has left their drawings", () => {
+    const left: View = { scale: 2, x: 20_000, y: 0 };
+
+    expect(
+      layersOnTheWay(covered, drawnLayersOf([left, left])).views
+    ).toStrictEqual([heading, heading]);
+  });
+
+  it("should keep the drawing when the reader zooms in as far without a glide", () => {
+    expect(loneLayerAt(heading)).toStrictEqual([drawn]);
+  });
+
+  it("should draw the layer again when the screen has left the drawing at the heading", () => {
+    const away = { scale: heading.scale, x: 20_000, y: 0 };
+
+    expect(layersOnTheWay(away, drawnLayersOf([heading])).views).toStrictEqual([
+      away,
+    ]);
+  });
+});
 
 describe("drawingsFor: the view each layer is drawn at", () => {
   it("should draw every layer at the view itself when the screen is not measured yet", () => {

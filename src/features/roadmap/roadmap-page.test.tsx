@@ -6,8 +6,14 @@ import { render } from "@/shared/testing/render";
 import { standInForDialog } from "@/shared/testing/stand-in-for-dialog";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { GOAL_PARTS, START_CHOICES } from "./goals.content.ts";
-import { MAP_OVERSCAN, VIEW_SETTLE_MS } from "./map.tuning.ts";
+import {
+  MAP_OVERSCAN,
+  VIEW_SETTLE_MS,
+  GLIDE_DURATION,
+  LONGEST_GLIDE_FRAME,
+} from "./map.tuning.ts";
 import type { Opening } from "./opening.ts";
+import { MAP_OPENING } from "./opening.ts";
 import { PROGRESS_STORAGE_KEY } from "./progress-store.ts";
 import { encodeProgress } from "./progress.ts";
 import { READ_LATER_STORAGE_KEY } from "./read-later-store.ts";
@@ -121,19 +127,19 @@ const openDevice = (progress: Saved, entries = TOUR_SEEN) => {
 const openPage = (
   progress: Saved,
   entries = TOUR_SEEN,
-  Page: (props: { readonly opening?: Opening }) => ReactNode = RoadmapPage
+  Page: (props: { readonly opening?: Opening }) => ReactNode = RoadmapPage,
+  screen: DOMRect = LARGE_SCREEN,
+  opening: Opening = MAP_OPENING
 ) => {
   giveElementsScrollTo();
   onTestFinished(() => {
     window.history.replaceState(null, "", "/");
   });
-  vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
-    LARGE_SCREEN
-  );
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(screen);
   const device = openDevice(progress, entries);
   const page = render(
     <TooltipProvider>
-      <Page />
+      <Page opening={opening} />
     </TooltipProvider>
   );
   fireEvent.keyDown(window, { key: "Tab" });
@@ -1357,30 +1363,143 @@ const shownViewOf = (container: HTMLElement) => {
   ].join(" ");
 };
 
-/** Holds each animation frame until `run` plays them all, and every one they ask for, to the end. */
+/** The id of the first frame `holdFrames` holds, past any the page asked for before it. */
+const FIRST_HELD_FRAME = 1_000_000;
+
+/** Holds each animation frame until `run` plays them, and every one they ask for, to the end or `most` of them. */
 const holdFrames = () => {
   const frames: FrameRequestCallback[] = [];
-  vi.spyOn(window, "requestAnimationFrame").mockImplementation((frame) =>
-    frames.push(frame)
+  vi.spyOn(window, "requestAnimationFrame").mockImplementation(
+    (frame) => FIRST_HELD_FRAME + frames.push(frame) - 1
   );
   vi.spyOn(window, "cancelAnimationFrame").mockImplementation((id) => {
-    frames[id - 1] = () => {};
+    frames[id - FIRST_HELD_FRAME] = () => {};
   });
   const clock = { played: 0 };
-  const playRest = (): void => {
+  const play = (most: number): void => {
     const frame = frames[clock.played];
-    if (frame !== undefined) {
+    if (frame !== undefined && most > 0) {
       clock.played += 1;
       frame(clock.played * 100);
-      playRest();
+      play(most - 1);
     }
   };
   return {
-    run: () => {
-      act(playRest);
+    run: (most = Infinity) => {
+      act(() => {
+        play(most);
+      });
     },
   };
 };
+
+/** The scale the map shows its lowest layer at, whatever the layer is drawn at. */
+const shownScaleOf = (container: HTMLElement): number => {
+  const plane = container.querySelector<HTMLElement>("[data-map-plane]");
+  const drawnAt = plane?.querySelector("g[transform]");
+  const scale = numbersIn(drawnAt?.getAttribute("transform")).at(2) ?? 0;
+  return scale * Number(plane?.style.getPropertyValue("--map-box-scale"));
+};
+
+describe("the map as the page opens on a small screen", () => {
+  const PHONE = new DOMRect(0, 0, 390, 844);
+
+  /** More frames than a pick's glide takes, and fewer than the opening's. */
+  const FRAMES_PAST_A_PICK =
+    Math.ceil(GLIDE_DURATION / LONGEST_GLIDE_FRAME) + 2;
+
+  const openOnPhone = (
+    entries: typeof TOUR_SEEN | [] = TOUR_SEEN,
+    opening?: Opening
+  ) =>
+    loadFirstVisit().then(({ RoadmapPage: Page }) => {
+      standInForDialog();
+      const frames = holdFrames();
+      return { ...openPage({}, entries, Page, PHONE, opening), Page, frames };
+    });
+
+  it("should move in from the whole map when the page opens", () =>
+    openOnPhone().then(({ container, frames }) => {
+      const opened = shownScaleOf(container);
+      frames.run();
+
+      expect([opened, shownScaleOf(container)]).toStrictEqual([1, 24]);
+    }));
+
+  it("should start at the hub at once when the reader asked for reduced motion", () => {
+    vi.spyOn(window, "matchMedia").mockImplementation((query) =>
+      Object.assign(new EventTarget(), {
+        addListener: () => {},
+        matches: true,
+        media: query,
+        onchange: null,
+        removeListener: () => {},
+      })
+    );
+    return openOnPhone().then(({ container }) => {
+      expect(shownScaleOf(container)).toBe(24);
+    });
+  });
+
+  it("should open the first tour once the map has moved in when a new reader comes", () =>
+    openOnPhone([]).then(({ container, frames }) => {
+      const tour = () => container.querySelector("[data-map-tour]");
+      const whileMoving = tour();
+      frames.run();
+
+      expect([whileMoving, tour()?.isConnected]).toStrictEqual([null, true]);
+    }));
+
+  it("should open the first tour when a new reader moves the map before it has moved in", () =>
+    openOnPhone([]).then(({ container }) => {
+      fireEvent.keyDown(window, { key: "+" });
+
+      expect(container.querySelector("[data-map-tour]")).not.toBeNull();
+    }));
+
+  it("should hold the first tour until the details are closed when a new reader opens an item before the map has moved in", () =>
+    openOnPhone([]).then(({ container, frames, openBox }) => {
+      const tour = () => container.querySelector("[data-map-tour]");
+      openBox("start");
+      frames.run();
+      const whileOpen = tour();
+      fireEvent.keyDown(window, { key: "Escape" });
+
+      expect([whileOpen, tour()?.isConnected]).toStrictEqual([null, true]);
+    }));
+
+  it("should start at the hub at once when the map is shown again after another page", () =>
+    openOnPhone().then(({ frames, Page, unmount }) => {
+      frames.run();
+      fireEvent.keyDown(window, { key: "-" });
+      unmount();
+      const { container } = openPage({}, TOUR_SEEN, Page, PHONE);
+
+      expect(shownScaleOf(container)).toBe(24);
+    }));
+
+  it("should move in to the item at the opening's pace when a link opens it", () =>
+    openOnPhone(TOUR_SEEN, { id: "start", kind: "item" }).then(
+      ({ container, frames }) => {
+        fireEvent.pointerDown(window);
+        const opened = shownScaleOf(container);
+        frames.run(FRAMES_PAST_A_PICK);
+        const pastPick = shownScaleOf(container);
+        frames.run();
+
+        expect([
+          opened,
+          pastPick > 1 && pastPick < 24,
+          shownScaleOf(container),
+        ]).toStrictEqual([1, true, 24]);
+      }
+    ));
+
+  it("should show the map at the item at once when a link opens a slide of its lesson", () =>
+    openOnPhone(TOUR_SEEN, LINKED_SLIDE).then(({ container }) => {
+      expect(shownScaleOf(container)).toBe(24);
+    }));
+});
 
 /** Gives the page view transitions that wait for `run` before they change it, in the order they were asked for. */
 const holdTransitions = () => {

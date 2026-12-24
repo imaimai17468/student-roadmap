@@ -1,17 +1,18 @@
 import type { Point } from "./graph.ts";
-import { GLIDE_DURATION } from "./map.tuning.ts";
+import { LONGEST_GLIDE_FRAME } from "./map.tuning.ts";
 import type { View } from "./viewport.ts";
 import { centerOn, viewBoxToGraph } from "./viewport.ts";
 
 /**
- * A move of the view from `from` to `to` that began at `startedAt`, in
- * milliseconds on the clock the frames report. The graph point under
- * `anchor`, in viewBox units, travels in a straight line while the scale
- * changes by the same ratio each step, so the move reads as one camera
+ * A move of the view from `from` to `to` that began at `startedAt` and takes
+ * `duration`, both in milliseconds on the clock the frames report. The graph
+ * point under `anchor`, in viewBox units, travels in a straight line while the
+ * scale changes by the same ratio each step, so the move reads as one camera
  * moving rather than a pan and a zoom fighting.
  */
 export interface Glide {
   readonly anchor: Point;
+  readonly duration: number;
   readonly from: View;
   readonly startedAt: number;
   readonly to: View;
@@ -49,16 +50,31 @@ type GlideFrame =
 
 /**
  * The frame of `glide` at `now`. A time before the start shows `from`, and
- * from `GLIDE_DURATION` on the glide has arrived at `to` exactly.
+ * from its `duration` on the glide has arrived at `to` exactly.
  */
 export const glideFrame = (glide: Glide, now: number): GlideFrame => {
   const elapsed = now - glide.startedAt;
-  if (elapsed >= GLIDE_DURATION) {
+  if (elapsed >= glide.duration) {
     return { kind: "arrived", view: glide.to };
   }
-  const progress = Math.max(0, elapsed / GLIDE_DURATION);
+  const progress = Math.max(0, elapsed / glide.duration);
   return {
     kind: "moving",
     view: viewBetween(glide.from, glide.to, glide.anchor, easeInOut(progress)),
   };
 };
+
+/**
+ * `glide` as it goes on at `now`, where its frame before was drawn at
+ * `drawnAt`. The time past `LONGEST_GLIDE_FRAME` between the two is left out,
+ * so a page too busy to draw, as it is while it starts, holds the view where
+ * it was rather than skipping the way it would have moved.
+ */
+export const heldGlide = (
+  glide: Glide,
+  drawnAt: number,
+  now: number
+): Glide => ({
+  ...glide,
+  startedAt: glide.startedAt + Math.max(0, now - drawnAt - LONGEST_GLIDE_FRAME),
+});

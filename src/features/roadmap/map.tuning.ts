@@ -150,6 +150,16 @@ export const TAP_SLOP = 6;
 export const GLIDE_DURATION = 400;
 
 /**
+ * How long the view takes to move in from the whole map when the page opens,
+ * in milliseconds. It zooms in about 6 times on a 2560-pixel-wide screen and 24
+ * times on a phone, which `GLIDE_DURATION` is too short for the eye to follow.
+ */
+export const OPENING_GLIDE_DURATION = 900;
+
+/** The most a glide moves on in one frame, in milliseconds, however long the page took to draw it. */
+export const LONGEST_GLIDE_FRAME = 34;
+
+/**
  * The map tour's geometry. `holePadding` is the room left around the items a
  * step lights up, in graph units, and `holeRadius` the hole's corner radius.
  * The lit items are brought to `anchorShare` of the screen's height, inside a
@@ -253,3 +263,10 @@ export const MAP_LAYER_COUNTS = { nodes: 6 };
  * to this factor and looks a little soft.
  */
 export const ZOOM_OUT_LEAD = 2;
+
+/**
+ * How many times a glide has to zoom a drawing in before the map is drawn at
+ * the glide's end while it still moves. A drawing scaled up less looks only a
+ * little soft and waits until the view settles.
+ */
+export const SHARPEN_AHEAD_ZOOM = 2;
