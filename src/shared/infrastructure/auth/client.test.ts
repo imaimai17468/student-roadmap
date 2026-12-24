@@ -69,7 +69,9 @@ describe("auth client calls", () => {
           buildMemoryAuth(false)
         );
 
-        const failure = yield* Effect.promise(() => client.startGoogleSignIn());
+        const failure = yield* Effect.promise(() =>
+          client.startGoogleSignIn({ failed: "/login", signedIn: "/" })
+        );
         const bodies = yield* Effect.forEach(
           browser.sent(),
           (request) => Effect.promise(() => request.json()),

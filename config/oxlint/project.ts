@@ -646,7 +646,7 @@ export default defineConfig({
         "src/data/**",
         "src/features/**/*.server.ts",
         "src/features/**/*.server.*.ts",
-        "src/features/login/dev.ts",
+        "src/shared/infrastructure/auth/sign-in/dev.ts",
         "src/shared/infrastructure/runtime.ts",
         "src/shared/testing/defect.ts",
       ],
@@ -694,7 +694,13 @@ export default defineConfig({
     {
       // Where the dev sign-in hands an Effect's result back to the sign-in
       // button, which awaits a Promise.
-      files: ["src/features/login/dev.ts"],
+      files: ["src/shared/infrastructure/auth/sign-in/dev.ts"],
+      rules: { "rules/no-effect-runtime-run": "off" },
+    },
+    {
+      // Where the account sync hands an Effect's result back to the map page,
+      // which awaits a Promise.
+      files: ["src/features/roadmap/account-sync.ts"],
       rules: { "rules/no-effect-runtime-run": "off" },
     },
     {

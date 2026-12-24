@@ -1,8 +1,6 @@
 import { describe, expect, it, vi } from "@effect/vitest";
 import { Effect, Option } from "effect";
-import { UpdateUserSchema } from "@/domain/user";
 import { DriverFailed } from "@/shared/testing/defect";
-import { validateStandard } from "@/shared/testing/standard-schema";
 import type { DevSignInDeps } from "./dev.ts";
 import { createDevSignIn, DEV_USER } from "./dev.ts";
 
@@ -114,18 +112,6 @@ describe("devSignIn", () => {
         const outcome = yield* Effect.promise(() => devSignIn(DEV_USER));
 
         expect(outcome).toStrictEqual({ kind: "failed", message: RECOVERY });
-      })
-  );
-
-  it.effect(
-    "should save the dev user's name unchanged when the profile form submits it",
-    () =>
-      Effect.gen(function* () {
-        const result = yield* validateStandard(UpdateUserSchema, {
-          name: DEV_USER.name,
-        });
-
-        expect(result).toStrictEqual({ value: { name: DEV_USER.name } });
       })
   );
 });

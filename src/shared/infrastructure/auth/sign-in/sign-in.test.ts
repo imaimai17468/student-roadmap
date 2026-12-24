@@ -10,6 +10,8 @@ import { DEV_USER } from "./dev.ts";
 import type { SignInClient } from "./sign-in.ts";
 import { createSignIn } from "./sign-in.ts";
 
+const RETURN_TO = { failed: "/login", signedIn: "/" };
+
 const client = {
   signInWithEmail: vi.fn<SignInClient["signInWithEmail"]>(),
   signUpWithEmail: vi.fn<SignInClient["signUpWithEmail"]>(),
@@ -35,7 +37,7 @@ const pressSignIn = (dev: boolean, googleSignIn: Option.Option<string>) => {
   client.startGoogleSignIn.mockRejectedValue(
     DriverFailed.make({ message: "unreachable in a test" })
   );
-  return createSignIn(client)();
+  return createSignIn(client)(RETURN_TO);
 };
 
 const providerCalls = () => ({
@@ -100,7 +102,9 @@ describe(createSignIn, () => {
         );
         client.signUpWithEmail.mockResolvedValue(Option.none());
 
-        const outcome = yield* Effect.promise(createSignIn(client));
+        const outcome = yield* Effect.promise(() =>
+          createSignIn(client)(RETURN_TO)
+        );
 
         expect({
           outcome,
@@ -122,7 +126,7 @@ describe("signIn through Better Auth", () => {
         const auth = buildMemoryAuth(true);
         const { browser, signIn } = yield* loadSignInAgainst(auth);
 
-        const outcome = yield* Effect.promise(signIn);
+        const outcome = yield* Effect.promise(() => signIn(RETURN_TO));
         const session = yield* Effect.promise(() =>
           auth.api.getSession({
             headers: new Headers({ cookie: browser.cookie() }),
@@ -148,7 +152,7 @@ describe("signIn through Better Auth", () => {
         stubBuild(false, Option.none());
         const { signIn } = yield* loadSignInAgainst(buildMemoryAuth(false));
 
-        const outcome = yield* Effect.promise(signIn);
+        const outcome = yield* Effect.promise(() => signIn(RETURN_TO));
 
         expect(outcome).toStrictEqual({ kind: "redirecting" });
       })

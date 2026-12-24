@@ -1,18 +1,21 @@
 import { Option, Predicate } from "effect";
-import type { AuthClientFailure } from "@/shared/infrastructure/auth/client";
+import type {
+  AuthClientFailure,
+  SignInReturn,
+} from "@/shared/infrastructure/auth/client";
 
 /**
  * How one sign-in attempt ended: the client is already navigating to the
- * provider, the session exists while the page is still on /login, or nothing
- * was signed in.
+ * provider, the session exists while the page is still the one signed out, or
+ * nothing was signed in.
  */
 export type SignInOutcome =
   | { readonly kind: "redirecting" }
   | { readonly kind: "signed-in" }
   | { readonly kind: "failed"; readonly message: string };
 
-/** One press of the sign-in button, whichever build picked the provider. */
-export type SignIn = () => Promise<SignInOutcome>;
+/** One press of a sign-in button, whichever build picked the provider, and where the provider hands the browser back to. */
+export type SignIn = (returnTo: SignInReturn) => Promise<SignInOutcome>;
 
 const FALLBACK_MESSAGE = "sign-in failed";
 

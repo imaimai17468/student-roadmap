@@ -34,13 +34,30 @@ export const signUpWithEmail = (account: {
   readonly password: string;
 }) => authClient.signUp.email(account).then(reportedFailure);
 
-export const startGoogleSignIn = () =>
+/** The paths Google hands the browser back to. */
+export interface SignInReturn {
+  /** Where a sign-in that failed or was called off ends, with an `error` in its query. */
+  readonly failed: string;
+  readonly signedIn: string;
+}
+
+export const startGoogleSignIn = ({ failed, signedIn }: SignInReturn) =>
   authClient.signIn
     .social({
-      callbackURL: "/",
-      errorCallbackURL: "/login",
+      callbackURL: signedIn,
+      errorCallbackURL: failed,
       provider: "google",
     })
     .then(reportedFailure);
 
-export const endSession = () => authClient.signOut();
+/** Ends the session, and answers whether the server did. */
+export const endSession = () =>
+  authClient
+    .signOut()
+    .then(reportedFailure)
+    .then(
+      Option.match({
+        onNone: () => "ended" as const,
+        onSome: () => "refused" as const,
+      })
+    );
