@@ -308,6 +308,7 @@ describe("smoke", () => {
       EXPECTED_DOCUMENT_HEADERS,
       EXPECTED_DOCUMENT_HEADERS,
       EXPECTED_DOCUMENT_HEADERS,
+      EXPECTED_DOCUMENT_HEADERS,
     ]);
   });
 
@@ -316,6 +317,7 @@ describe("smoke", () => {
       "/",
       "/login",
       "/login?error=access_denied",
+      "/privacy",
       "/favicon.svg",
       "/robots.txt",
       "/sitemap.xml",
