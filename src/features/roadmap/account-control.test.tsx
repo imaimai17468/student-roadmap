@@ -1,4 +1,4 @@
-import { fireEvent, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { toast } from "sonner";
 import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
@@ -7,7 +7,12 @@ import { AccountControl } from "./account-control.tsx";
 import type { LinkEnd } from "./account-link.ts";
 import { ACCOUNT_COPY } from "./account.content.ts";
 
-const READER = { avatarUrl: null, id: "reader", name: "Reader" };
+const READER = {
+  avatarUrl: null,
+  email: "reader@example.com",
+  id: "reader",
+  name: "Reader",
+};
 
 /** The button for `user` on the page at `address`, whose every press ends in `end`. */
 const openControl = (
@@ -37,6 +42,8 @@ const openControl = (
   return {
     onLink,
     onUnlink,
+    openMenu: () =>
+      fireEvent.keyDown(page.getByRole("button"), { key: "Enter" }),
     press: () => fireEvent.click(page.getByRole("button")),
     told,
   };
@@ -79,9 +86,20 @@ describe(AccountControl, () => {
     });
   });
 
+  it("should name the account and sign nobody out when the reader's picture is pressed", () => {
+    const { onUnlink, openMenu } = openControl(READER, "leaving");
+    openMenu();
+
+    expect([
+      screen.getByRole("menu").textContent,
+      onUnlink.mock.calls,
+    ]).toStrictEqual([`${READER.email}${ACCOUNT_COPY.unlink}`, []]);
+  });
+
   it("should sign the reader out of their own account, and tell them when it failed", () => {
-    const { onUnlink, press, told } = openControl(READER, "failed");
-    press();
+    const { onUnlink, openMenu, told } = openControl(READER, "failed");
+    openMenu();
+    fireEvent.click(screen.getByRole("menuitem"));
 
     return waitFor(() => {
       expect([onUnlink.mock.calls, told.mock.calls]).toStrictEqual([

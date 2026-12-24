@@ -125,6 +125,7 @@ const openDevice = (progress: Saved, entries = TOUR_SEEN) => {
 interface SharedData {
   readonly currentUser: {
     readonly avatarUrl: null;
+    readonly email: string;
     readonly id: string;
     readonly name: string;
   } | null;
@@ -133,7 +134,12 @@ interface SharedData {
 const SIGNED_OUT: SharedData = { currentUser: null };
 
 const SIGNED_IN: SharedData = {
-  currentUser: { avatarUrl: null, id: "reader", name: "Reader" },
+  currentUser: {
+    avatarUrl: null,
+    email: "reader@example.com",
+    id: "reader",
+    name: "Reader",
+  },
 };
 
 /** What the page is drawn inside: who is signed in, and the tooltips its buttons open. */
@@ -309,12 +315,12 @@ describe("the account button", () => {
     ).toBe(ACCOUNT_COPY.link);
   });
 
-  it("should offer to sign out in place of linking when an account is linked", () => {
+  it("should open the account's menu in place of linking when an account is linked", () => {
     const page = openLinkedPage({}, {});
 
     expect([
       page.queryByRole("button", { name: ACCOUNT_COPY.link }),
-      page.getByRole("button", { name: ACCOUNT_COPY.unlink }).textContent,
+      page.getByRole("button", { name: ACCOUNT_COPY.menu }).textContent,
     ]).toStrictEqual([null, "R"]);
   });
 
