@@ -17,4 +17,6 @@ vi.stubGlobal("scrollTo", vi.fn<() => void>());
 
 // jsdom は matchMedia を持たない。ロードマップのページが、動きを減らす設定かを
 // 読むのに使う。
-vi.stubGlobal("matchMedia", (media: string) => ({ matches: false, media }));
+vi.stubGlobal("matchMedia", (media: string) =>
+  Object.assign(new EventTarget(), { matches: false, media })
+);

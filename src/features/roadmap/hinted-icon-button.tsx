@@ -13,7 +13,7 @@ interface HintedIconButtonProps {
   readonly label: string;
   readonly onPress: () => void;
   /** Where the tooltip stands from the button. */
-  readonly side: "bottom" | "right";
+  readonly side: "bottom" | "right" | "top";
 }
 
 /** A square icon button named by its label, shown in a tooltip beside it. */

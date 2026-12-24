@@ -33,6 +33,7 @@ const openControl = (
     <TooltipProvider>
       <AccountControl
         controlRef={null}
+        hintSide="right"
         onLink={onLink}
         onUnlink={onUnlink}
         user={user}

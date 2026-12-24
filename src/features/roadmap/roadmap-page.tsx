@@ -56,6 +56,7 @@ import {
 } from "./lesson.ts";
 import { litBoxOf } from "./lit-box.ts";
 import { MapBreadcrumb } from "./map-breadcrumb.tsx";
+import type { ControlHintSide } from "./map-controls.tsx";
 import { MapControls } from "./map-controls.tsx";
 import { MapHighlightBar } from "./map-highlight-bar.tsx";
 import { MapHighlightVeil } from "./map-highlight-veil.tsx";
@@ -67,7 +68,11 @@ import {
 } from "./map-highlight.ts";
 import { MAP_LAYOUT as LAYOUT } from "./map-layout.ts";
 import { MapTour } from "./map-tour.tsx";
-import { GLIDE_DURATION, OPENING_GLIDE_DURATION } from "./map.tuning.ts";
+import {
+  GLIDE_DURATION,
+  OPENING_GLIDE_DURATION,
+  SHORT_SCREEN,
+} from "./map.tuning.ts";
 import { MERGED_ITEMS } from "./merged-items.content.ts";
 import type { InputKind, Motion } from "./motion.ts";
 import { motionFor } from "./motion.ts";
@@ -330,6 +335,26 @@ const LESSON_SETTINGS = {
 const subscribeToNothing = createChangeListeners().subscribe;
 
 const browserLessonSettings = () => LESSON_SETTINGS.browser;
+
+/** Whether the window is too short for the map's controls to stand in a column. */
+const shortScreen = () => window.matchMedia(`(max-height: ${SHORT_SCREEN}px)`);
+
+const watchScreenHeight = (listener: () => void) => {
+  const query = shortScreen();
+  query.addEventListener("change", listener);
+  return () => {
+    query.removeEventListener("change", listener);
+  };
+};
+
+const controlHintSide = (): ControlHintSide => {
+  if (shortScreen().matches) {
+    return "top";
+  }
+  return "right";
+};
+
+const serverControlHintSide = (): ControlHintSide => "right";
 
 const serverLessonSettings = () => LESSON_SETTINGS.server;
 
@@ -878,6 +903,11 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     subscribeToNothing,
     browserLessonSettings,
     serverLessonSettings
+  );
+  const hintSide = useSyncExternalStore(
+    watchScreenHeight,
+    controlHintSide,
+    serverControlHintSide
   );
   const [searchStage, setSearchStage] = useState<DialogStage>("closed");
   const [startGuide, setStartGuide] = useState<StartGuide>(CLOSED_GUIDE);
@@ -1482,9 +1512,11 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
         inert={lessonStage === "open"}
       >
         <MapControls
+          hintSide={hintSide}
           accountControl={
             <AccountControl
               controlRef={accountControlRef}
+              hintSide={hintSide}
               onLink={handleLink}
               onUnlink={handleUnlink}
               user={currentUser}
