@@ -32,7 +32,6 @@ const openControl = (
   const page = render(
     <TooltipProvider>
       <AccountControl
-        controlRef={null}
         hintSide="right"
         onLink={onLink}
         onUnlink={onUnlink}

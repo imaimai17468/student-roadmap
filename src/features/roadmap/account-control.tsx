@@ -1,5 +1,5 @@
 import { Loader2Icon } from "lucide-react";
-import type { ReactNode, Ref } from "react";
+import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { displayName } from "@/domain/user";
@@ -13,8 +13,6 @@ import { HintedIconButton } from "./hinted-icon-button.tsx";
 import type { ControlHintSide } from "./map-controls.tsx";
 
 interface AccountControlProps {
-  /** The control's box, which the tour's explanation sits beside. */
-  readonly controlRef: Ref<HTMLDivElement>;
   /** Where the button's name and menu show, on the side no other button stands. */
   readonly hintSide: ControlHintSide;
   readonly onLink: () => Promise<LinkEnd>;
@@ -32,7 +30,6 @@ interface AccountControlProps {
  * reader's own picture, which opens a menu to sign out from.
  */
 export const AccountControl = ({
-  controlRef,
   hintSide,
   onLink,
   onUnlink,
@@ -89,11 +86,7 @@ export const AccountControl = ({
   };
 
   return (
-    <div
-      className="pointer-events-auto rounded-xl border bg-card p-1"
-      data-account-control=""
-      ref={controlRef}
-    >
+    <div className="pointer-events-auto rounded-xl border bg-card p-1">
       {user === null && (
         <HintedIconButton
           label={ACCOUNT_COPY.link}

@@ -302,9 +302,6 @@ const tourTexts = (open: () => ReturnType<typeof openPage>) => {
   });
 };
 
-const ACCOUNT_STEP =
-  "Googleと連携すると、進み具合を他のデバイスと共有できます。";
-
 describe("the account button", () => {
   it("should stand last in the map's controls when the map is shown", () => {
     const page = openPage({});
@@ -323,16 +320,16 @@ describe("the account button", () => {
       page.getByRole("button", { name: ACCOUNT_COPY.menu }).textContent,
     ]).toStrictEqual([null, "R"]);
   });
+});
 
-  it("should be told of right before the tour asks where to start when no account is linked", () => {
-    expect(tourTexts(() => openPage({})).slice(-2)).toStrictEqual([
-      ACCOUNT_STEP,
+describe("the map tour's steps", () => {
+  it("should be about the map alone, ending on where to start, when no account is linked", () => {
+    expect(tourTexts(() => openPage({}))).toStrictEqual([
+      "線は、項目のつながりとおすすめの順番です。どの項目からでも始められます。",
+      "項目によっては、案内役と話しながら学べます。",
+      "そのほかの項目は、開いて進み具合をつけられます。",
       "どこから始めますか？",
     ]);
-  });
-
-  it("should be left out of the tour when an account is linked", () => {
-    expect(tourTexts(() => openLinkedPage({}, {}))).not.toContain(ACCOUNT_STEP);
   });
 });
 
@@ -1394,7 +1391,6 @@ const loadFirstVisit = () => {
 
 /** Moves the first tour on to its last step. */
 const pressToLastStep = (page: ReturnType<typeof openPage>) => {
-  page.press("次へ");
   page.press("次へ");
   page.press("次へ");
   page.press("次へ");
