@@ -54,9 +54,14 @@ const settleOnOwnAnimation = (
   }
 };
 
-/** Each new line starts at its top, however far the one before it was scrolled. */
+/**
+ * Each new line starts at its top, however far the one before it was scrolled:
+ * inside the card, or, in a window where the card grows with its line, with
+ * the page.
+ */
 const showLineFromTop = (line: HTMLDivElement | null) => {
   line?.closest("[data-lesson-line-scroller]")?.scrollTo({ top: 0 });
+  line?.closest("[data-lesson-view]")?.scrollTo({ top: 0 });
 };
 
 interface LessonSlideProps {

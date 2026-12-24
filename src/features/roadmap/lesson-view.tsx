@@ -39,6 +39,7 @@ import type { TextEffectStore } from "./text-effect-store.ts";
 const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
   "--halftone-dark-height": `${BAND_HALFTONE.solidHeight + BAND_HALFTONE.cell}px`,
   "--halftone-height": `${BAND_HALFTONE.height}px`,
+  "--halftone-width": `${BAND_HALFTONE.width}px`,
 };
 
 /** The line, counted from 1, the reader reached in a lesson, and how they were reading. */
@@ -183,10 +184,7 @@ export const LessonView = ({
         path={slidePath(id, here)}
         title={pageTitle(slideTitle(title, here, total))}
       />
-      <div
-        className="flex items-center justify-between gap-3"
-        data-lesson-head=""
-      >
+      <div className="flex items-center justify-between gap-3">
         <Button
           className="-ml-2"
           data-lesson-part="menu"

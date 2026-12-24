@@ -1001,7 +1001,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
       flushSync(() => {
         setPanel(lessonOpenedPanel);
       });
-      nextButtonRef.current?.focus();
+      nextButtonRef.current?.focus({ preventScroll: true });
     });
   };
 
