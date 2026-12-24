@@ -1291,8 +1291,9 @@ const LINKS_OF = {
  * tracks. Each comb's block, moved out until it lies inside its root's
  * angle, and an arch's on past the other blocks of its track, then moves back
  * towards the hub as far as its category's sector and the other blocks leave
- * room. An edge naming a node `nodes` does not hold is
- * left out rather than drawn to nowhere. An item listed under several parents
+ * room, or further out where it is not clear and no nearer spot is. An edge
+ * naming a node `nodes` does not hold is left out rather than drawn to
+ * nowhere. An item listed under several parents
  * gets a box under each, and each parent's line leads to the box under it.
  */
 export const layoutGraph = (

@@ -63,6 +63,11 @@ export interface PackBlock {
  * distances from its least one out to where it stands, on each of `turns`,
  * the angles in radians it may turn around the hub, and the first clear
  * distance is refined by `refinements` halvings towards the step before it.
+ * `stepsBeyond` more distances, as far apart, start from where it stands. A
+ * block that is not clear there may move out to one, and one that is clear
+ * takes one only where that brings its furthest box in by more than a row. A
+ * block on its least distance, as the hub is, has no distance between its
+ * steps, so it never moves out.
  */
 export interface PackStyle {
   readonly between: BoxSize;
@@ -74,6 +79,7 @@ export interface PackStyle {
     readonly passes: number;
     readonly refinements: number;
     readonly steps: number;
+    readonly stepsBeyond: number;
     readonly turns: readonly number[];
   };
 }
@@ -113,11 +119,10 @@ const replacedAt = (
  * another block's run or a link between other blocks. A block that is clear
  * where it stands moves only where that brings its furthest box in by more
  * than a row, so one that already sits close keeps its place. One that is not
- * clear there takes, of the clear spots the search finds with its root no
- * further from the hub, the one whose furthest box lies nearest, even where
- * that box ends up further out than before, and stays where the search finds
- * none. The largest blocks move first. Returns how far each block moved, in
- * the order `blocks` lists them.
+ * clear there takes, of the clear spots the search finds, the one whose
+ * furthest box lies nearest, even where that box ends up further out than
+ * before, and stays where the search finds none. The largest blocks move
+ * first. Returns how far each block moved, in the order `blocks` lists them.
  */
 export const pullsOf = (
   blocks: readonly PackBlock[],
@@ -302,7 +307,7 @@ export const pullsOf = (
     const clearAt = (radius: number, turn: number) =>
       isClear(index, body, byAt(radius, turn), offsets);
     const radii = Array.makeBy(
-      style.search.steps,
+      style.search.steps + style.search.stepsBeyond,
       (step) =>
         block.least + ((outer - block.least) * step) / style.search.steps
     );

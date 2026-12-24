@@ -10,7 +10,7 @@ const style: PackStyle = {
   inner: 0,
   line: { height: 8, width: 8 },
   node: { height: 8, width: 8 },
-  search: { passes: 1, refinements: 5, steps: 4, turns: [0] },
+  search: { passes: 1, refinements: 5, steps: 4, stepsBeyond: 0, turns: [0] },
 };
 
 /** A block of one box `id` at `at`, which may come in to `least` from the hub. */
@@ -288,6 +288,36 @@ describe(pullsOf, () => {
         )
       )
     ).toStrictEqual({ x: 0, y: 5 });
+  });
+
+  it("should move a block further out when it overlaps another where it stands and no nearer spot is clear", () => {
+    expect(
+      lastMove(
+        pullsOf(
+          [
+            fixed("w", column(0, [20, 30, 40, 50, 60, 70, 80, 90, 98])),
+            single("a", { x: 0, y: -100 }, 20),
+          ],
+          [],
+          { ...style, search: { ...style.search, stepsBeyond: 2 } }
+        )
+      )
+    ).toStrictEqual({ x: 0, y: -8.12 });
+  });
+
+  it("should keep a block on its least distance when it overlaps another there and only a spot further out is clear, so the hub stays put", () => {
+    expect(
+      lastMove(
+        pullsOf(
+          [
+            fixed("w", column(0, [60, 70, 80, 90, 100])),
+            single("a", { x: 0, y: -102 }, 102),
+          ],
+          [],
+          { ...style, search: { ...style.search, stepsBeyond: 2 } }
+        )
+      )
+    ).toStrictEqual({ x: 0, y: 0 });
   });
 
   it("should keep a block where it stands when it already overlaps another and no nearer spot is clear", () => {
