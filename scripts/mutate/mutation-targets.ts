@@ -28,6 +28,10 @@ const NOT_MUTATED = [
   // shape comes out rather than what the code decides. Its tests state the
   // bounds the shape keeps: where it starts and ends, how far it may stray.
   "src/**/*.shape.ts",
+  // The table declarations. The database is made from the migrations generated
+  // from them, so a mutant reaches no query a test runs, and `void deploy` stops
+  // where the two differ.
+  "src/db/schema.ts",
   // A `*.expected.ts` module holds the answers the smoke run compares a live
   // dev server against, which no unit test reads.
   "scripts/**/*.expected.ts",
