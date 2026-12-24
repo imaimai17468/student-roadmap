@@ -23,7 +23,7 @@ export const ROUTES: readonly Route[] = [
   {
     headers: EXPECTED_DOCUMENT_HEADERS,
     location: null,
-    marker: "いまいまいのエンジニアになるまでの全体図",
+    marker: "「いまいまいのエンジニアになるには」の全体図",
     method: "GET",
     path: "/",
     status: 200,
@@ -117,7 +117,7 @@ export const ROUTES: readonly Route[] = [
   {
     headers: EXPECTED_DOCUMENT_HEADERS,
     location: null,
-    marker: "フロントエンド | いまいまいのエンジニアになるまで",
+    marker: "フロントエンド | いまいまいのエンジニアになるには",
     method: "GET",
     path: "/items/tm-frontend",
     status: 200,

@@ -147,7 +147,7 @@ describe(sharedPageOf, () => {
       description:
         "ブラウザで動き、利用者が直接操作する部分を作る分野のことを、案内役と話しながら知る。",
       imagePath: "/og/items/tm-frontend",
-      pageTitle: "フロントエンド | いまいまいのエンジニアになるまで",
+      pageTitle: "フロントエンド | いまいまいのエンジニアになるには",
       path: "/items/tm-frontend",
       title: "フロントエンド",
     });
@@ -169,7 +169,7 @@ describe(sharedPageOf, () => {
       description:
         "目的駆動: 作りたいものから手段を探す 手段駆動: 使いたい技術から可能性を探す 探索駆動: まだ分からなくても興味のあるものに触れる 相互に移行でき、どれから始めてもよい",
       imagePath: "/og/items/expertise-intro/3",
-      pageTitle: "志向の見方（3 / 10） | いまいまいのエンジニアになるまで",
+      pageTitle: "志向の見方（3 / 10） | いまいまいのエンジニアになるには",
       path: "/items/expertise-intro/3",
       title: "志向の見方（3 / 10）",
     });
