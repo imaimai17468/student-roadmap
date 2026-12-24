@@ -101,12 +101,15 @@ const DEGREE = Math.PI / 180;
  * How the layout looks for a nearer spot for each comb's block: how many
  * times every block is tried, how many distances out from its least one, the
  * angles it may turn around the hub, its own first, and how many halvings
- * refine the first clear distance.
+ * refine the first clear distance. `stepsBeyond` is how many more distances
+ * are tried from where the block stands on out, which lets one standing across
+ * another's line get out of its way.
  */
 export const PACKING_SEARCH = {
   passes: 2,
   refinements: 4,
   steps: 12,
+  stepsBeyond: 12,
   turns: [0, 6, -6, 12, -12].map((degrees) => degrees * DEGREE),
 };
 

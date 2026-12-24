@@ -244,15 +244,20 @@ const clearBoxOf = (label: string, size: number) => ({
     2 * CATEGORY_LABEL.clearance,
 });
 
-/** Whether two boxes centred on `centre` and `other` overlap. */
+/** The most, in graph units, that rounding may bring two boxes set exactly side by side to overlap by. */
+const ROUNDING = 1e-6;
+
+/** Whether two boxes centred on `centre` and `other` overlap by more than rounding does. */
 const boxesMeet = (
   centre: Point,
   size: { readonly height: number; readonly width: number },
   other: Point,
   otherSize: { readonly height: number; readonly width: number }
 ): boolean =>
-  Math.abs(centre.x - other.x) < (size.width + otherSize.width) / 2 &&
-  Math.abs(centre.y - other.y) < (size.height + otherSize.height) / 2;
+  Math.abs(centre.x - other.x) <
+    (size.width + otherSize.width) / 2 - ROUNDING &&
+  Math.abs(centre.y - other.y) <
+    (size.height + otherSize.height) / 2 - ROUNDING;
 
 describe(layoutGraph, () => {
   it("should place the hub at the origin and centre the first track on the top when both are laid out", () => {

@@ -1200,7 +1200,8 @@ html:has([data-map-canvas]) {
  * A comparison steps down from the line's size, because its columns share
  * the line's width. Each side spans a heading row and an items row of one
  * grid, so where the sides stand in columns the headings sit on one line and
- * the items start on one line under them, however long any heading is. On a
+ * the items start on one line under them, however long any heading is, and a
+ * shorter side keeps its items together rather than spreading them down. On a
  * narrow card there is one column and each side follows the one before it.
  * Two sides stand in columns from a tablet, and three or more from a wider
  * screen, where each column still holds about ten characters to a line. The
@@ -1226,6 +1227,7 @@ html:has([data-map-canvas]) {
   grid-row: span 2;
   grid-template-rows: subgrid;
   row-gap: 0.75rem;
+  align-items: start;
 }
 
 [data-lesson-comparison-note] {
