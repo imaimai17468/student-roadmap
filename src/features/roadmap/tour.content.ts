@@ -1,31 +1,29 @@
-import type { Array } from "effect";
-import type { TourStep } from "./tour.ts";
+import type { TourSteps } from "./tour.ts";
 
-/** The map tour's steps, in the order they are shown, each naming the items it lights up. */
-export const TOUR_STEPS: Array.NonEmptyReadonlyArray<TourStep> = [
+/** The map tour's steps, in the order they are shown, each naming what it lights up. */
+export const TOUR_STEPS: TourSteps = [
   {
-    targets: ["start", "expertise-intro"],
+    spot: { ids: ["start", "expertise-intro"], kind: "items" },
     text: "線は、項目のつながりとおすすめの順番です。どの項目からでも始められます。",
   },
   {
-    targets: ["expertise-intro"],
+    spot: { ids: ["expertise-intro"], kind: "items" },
     text: "項目によっては、案内役と話しながら学べます。",
   },
   {
-    targets: ["tm-frontend"],
+    spot: { ids: ["tm-frontend"], kind: "items" },
     text: "そのほかの項目は、開いて進み具合をつけられます。",
   },
   {
-    targets: ["start"],
-    text: "どこから始めますか？",
+    spot: { ids: ["start"], kind: "guide" },
+    text: "メニューの看板のボタンから、やりたいことに合わせて探せます。それでは、始めましょう。",
   },
 ];
 
 export const TOUR_COPY = {
-  chooseGoal: "やりたいことから選ぶ",
-  explore: "自分で探す",
   next: "次へ",
   replay: "使い方",
   skip: "スキップ",
+  start: "はじめる",
   title: "地図の使い方",
 };

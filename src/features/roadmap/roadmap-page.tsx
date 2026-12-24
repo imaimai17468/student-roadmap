@@ -37,7 +37,13 @@ import { DetailActions } from "./detail-actions.tsx";
 import { boxPlaceOf } from "./detail-meta.ts";
 import type { Glide } from "./glide.ts";
 import { glideFrame, heldGlide } from "./glide.ts";
-import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
+import type {
+  Bounds,
+  MarkedKind,
+  NodeMode,
+  Point,
+  RoadmapNode,
+} from "./graph.ts";
 import { HintedIconButton } from "./hinted-icon-button.tsx";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
@@ -136,7 +142,7 @@ import {
 import { createTourSeenStore } from "./tour-seen-store.ts";
 import { TourSpotlight } from "./tour-spotlight.tsx";
 import { TOUR_STEPS } from "./tour.content.ts";
-import type { DialogStage, Tour } from "./tour.ts";
+import type { DialogStage, Tour, TourSpot } from "./tour.ts";
 import {
   CLOSED_TOUR,
   dialogStageOf,
@@ -145,6 +151,7 @@ import {
   startedTour,
   surfaceOf,
   tourFrame,
+  tourSpotOf,
   tourTargetsOf,
 } from "./tour.ts";
 import { TrailReturn } from "./trail-return.tsx";
@@ -731,7 +738,6 @@ const useMapTour = (
   };
 
   return {
-    finish,
     next: (shownIndex: number) => {
       const change = nextTourChange(shownIndex, TOUR_STEPS);
       if (change.kind === "finish") {
@@ -840,6 +846,14 @@ const usePageKeys = (
       window.removeEventListener("pointerdown", handlePointerDown);
     };
   }, []);
+};
+
+/** What a tour step leaves undimmed on the map, nothing where it lights up a button. */
+const tourBoxOf = (spot: TourSpot): Bounds | null => {
+  if (spot.kind === "guide") {
+    return null;
+  }
+  return litBoxOf(LAYOUT.nodes, spot.ids);
 };
 
 interface RoadmapPageProps {
@@ -1240,7 +1254,6 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   const coverStage = dialogStageOf([panel.state, lessonStage, dialogStage]);
 
   const {
-    finish: finishTour,
     next: showNextTourStep,
     onMapOpened,
     replay: replayTour,
@@ -1374,12 +1387,17 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     },
   });
 
+  const tourLitRefs = {
+    guide: startGuideButtonRef,
+    items: tourHoleRef,
+  } satisfies Record<TourSpot["kind"], RefObject<Element | null>>;
+
   // The tour dims the map itself, so what is highlighted waits under it.
   const drawOverlay = (): ReactNode => {
     if (shownTour.kind === "open") {
       return (
         <TourSpotlight
-          box={litBoxOf(LAYOUT.nodes, shownTour.step.targets)}
+          box={tourBoxOf(shownTour.step.spot)}
           dimmed={DIMMED_AREA}
           holeRef={tourHoleRef}
         />
@@ -1405,6 +1423,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     <div
       className="relative isolate h-dvh w-full overflow-hidden bg-map-surface"
       data-map-tour-open={shownTour.kind === "open"}
+      data-map-tour-spot={tourSpotOf(shownTour)}
     >
       <h1 className="sr-only">{PAGE_COPY.title}</h1>
       {lessonStage !== "open" && <AddressBar {...addressOf(selectedId)} />}
@@ -1655,14 +1674,9 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
 
       {shownTour.kind === "open" && (
         <MapTour
-          holeRef={tourHoleRef}
+          litRef={tourLitRefs[shownTour.step.spot.kind]}
           index={shownTour.index}
           isLast={shownTour.index === TOUR_STEPS.length - 1}
-          onChooseGoal={() => {
-            finishTour();
-            openStartGuide();
-          }}
-          onExplore={finishTour}
           onNext={() => {
             showNextTourStep(shownTour.index);
           }}

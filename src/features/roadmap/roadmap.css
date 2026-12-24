@@ -1899,6 +1899,16 @@ html:has([data-map-canvas]) {
   visibility: hidden;
 }
 
+/* The step about the guide to where to start lights up its button, which stands outside the map. */
+[data-map-tour-spot="guide"] [data-start-guide-control] {
+  visibility: visible;
+  outline: 2px solid var(--strong);
+  outline-offset: 4px;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 4px var(--card);
+}
+
 [data-map-tour] {
   position: fixed;
   inset: 0 auto auto 0;

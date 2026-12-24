@@ -322,13 +322,38 @@ describe("the account button", () => {
   });
 });
 
+/** Moves the first tour on to its last step. */
+const pressToLastStep = (page: ReturnType<typeof openPage>) => {
+  page.press("次へ");
+  page.press("次へ");
+  page.press("次へ");
+};
+
 describe("the map tour's steps", () => {
-  it("should be about the map alone, ending on where to start, when no account is linked", () => {
+  it("should explain the map and end on the button that opens the guide when the tour is replayed", () => {
     expect(tourTexts(() => openPage({}))).toStrictEqual([
       "線は、項目のつながりとおすすめの順番です。どの項目からでも始められます。",
       "項目によっては、案内役と話しながら学べます。",
       "そのほかの項目は、開いて進み具合をつけられます。",
-      "どこから始めますか？",
+      "メニューの看板のボタンから、やりたいことに合わせて探せます。それでは、始めましょう。",
+    ]);
+  });
+
+  it("should light up the guide's button in place of items on the map when it reaches the last step", () => {
+    standInForDialog();
+    const page = openPage({});
+    page.press("使い方");
+    const lit = () => [
+      page.container.querySelector<HTMLElement>("[data-map-tour-spot]")?.dataset
+        .mapTourSpot,
+      page.container.querySelectorAll('[data-map-part="tour-hole"]').length,
+    ];
+    const first = lit();
+    pressToLastStep(page);
+
+    expect([first, lit()]).toStrictEqual([
+      ["items", 1],
+      ["guide", 0],
     ]);
   });
 });
@@ -1389,16 +1414,9 @@ const loadFirstVisit = () => {
   return importPage();
 };
 
-/** Moves the first tour on to its last step. */
-const pressToLastStep = (page: ReturnType<typeof openPage>) => {
-  page.press("次へ");
-  page.press("次へ");
-  page.press("次へ");
-};
-
 describe("the hint to the guide", () => {
   const HINT = "何から始めるか迷ったら、ここから選べます。";
-  const LAST_STEP = "どこから始めますか？";
+  const TOUR_TITLE = "地図の使い方";
   const GUIDE_HEADING = "今、何がしたいですか？";
 
   it("should come once the first tour is skipped and go when an item is opened", () =>
@@ -1417,32 +1435,20 @@ describe("the hint to the guide", () => {
       ]);
     }));
 
-  it("should stay away when the reader chooses to look around the map at the end of the first tour", () =>
+  it("should stay away, with neither the tour nor the guide on screen, when the reader starts at the end of the first tour", () =>
     loadFirstVisit().then((firstVisit) => {
       standInForDialog();
       const page = openPage({}, [], firstVisit.RoadmapPage);
       pressToLastStep(page);
-      page.press("自分で探す");
+      const lastStep = page.queryByText(TOUR_TITLE)?.textContent;
+      page.press("はじめる");
 
       expect([
+        lastStep,
         page.queryByText(HINT),
-        page.queryByText(LAST_STEP),
+        page.queryByText(TOUR_TITLE),
         page.queryByText(GUIDE_HEADING),
-      ]).toStrictEqual([null, null, null]);
-    }));
-
-  it("should give way to the guide itself when the reader chooses to start from what they want at the end of the first tour", () =>
-    loadFirstVisit().then((firstVisit) => {
-      standInForDialog();
-      const page = openPage({}, [], firstVisit.RoadmapPage);
-      pressToLastStep(page);
-      page.press("やりたいことから選ぶ");
-
-      expect([
-        page.queryByText(HINT),
-        page.queryByText(LAST_STEP),
-        page.getByText(GUIDE_HEADING).textContent,
-      ]).toStrictEqual([null, null, GUIDE_HEADING]);
+      ]).toStrictEqual([TOUR_TITLE, null, null, null]);
     }));
 
   it("should stay away when a reader who has seen the tour replays it", () => {
