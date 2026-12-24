@@ -6,6 +6,7 @@ import { displayName } from "@/domain/user";
 import type { UserWithEmail } from "@/domain/user";
 import { UserAvatar } from "@/shared/ui/user-avatar/user-avatar";
 import type { LinkEnd } from "./account-link.ts";
+import { AccountMenu } from "./account-menu.tsx";
 import { ACCOUNT_COPY } from "./account.content.ts";
 import { GoogleMark } from "./google-mark.tsx";
 import { HintedIconButton } from "./hinted-icon-button.tsx";
@@ -17,12 +18,15 @@ interface AccountControlProps {
   /** Signs the reader out of `account`. */
   readonly onUnlink: (account: string) => Promise<LinkEnd>;
   /** Who is signed in, or nobody. */
-  readonly user: Pick<UserWithEmail, "avatarUrl" | "id" | "name"> | null;
+  readonly user: Pick<
+    UserWithEmail,
+    "avatarUrl" | "email" | "id" | "name"
+  > | null;
 }
 
 /**
  * The button that links a Google account, and, once one is linked, the
- * reader's own picture, which signs them out.
+ * reader's own picture, which opens a menu to sign out from.
  */
 export const AccountControl = ({
   controlRef,
@@ -98,12 +102,11 @@ export const AccountControl = ({
         </HintedIconButton>
       )}
       {user !== null && (
-        <HintedIconButton
-          label={ACCOUNT_COPY.unlink}
-          onPress={() => {
+        <AccountMenu
+          email={user.email}
+          onUnlink={() => {
             run(() => onUnlink(user.id), ACCOUNT_COPY.unlinkFailed);
           }}
-          side="right"
         >
           {drawIcon(
             <UserAvatar
@@ -112,7 +115,7 @@ export const AccountControl = ({
               size="sm"
             />
           )}
-        </HintedIconButton>
+        </AccountMenu>
       )}
     </div>
   );
