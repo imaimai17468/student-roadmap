@@ -634,12 +634,6 @@ describe("the roadmap content", () => {
       "ai-bottleneck comparison: AIによって実装時間を十分の一に … さらに、複数のエージェントによっ",
       "tc-no-silver-bullet comparison: 優れたフレームワークや開発ツール … アーキテクチャについても同様です",
       "tc-placement-dependency-behavior comparison: また、純粋な計算と副作用を分けた … ディレクトリ構成は、アーキテクチ",
-      "cr-conveying-experience comparison: 例えば、同じハッカソンの経験でも … このように、同じ経験から複数の能",
-      "cr-interview-prep comparison: まずは、これから受ける面接の担当 … ただし、面接官の立場と質問の内容",
-      "cr-tech-selection-prep comparison: 技術選考には、プログラムを書いて … コーディングテストでは、与えられ",
-      "cr-job-axis comparison: 例えば、成長できる環境を求めてい … 書き換えた問いについて、求人票や",
-      "cr-company-matching comparison: 情報を書き込むときは、その情報を … 情報が見つからない欄には、推測で",
-      "cr-approach-company comparison: 企業に興味を持った理由を書くとき … ポートフォリオを添えるときは、こ",
       "cr-whose-productivity comparison: しかし、後輩が独立して仕事を進め … 開発基盤を整備すること、テストを",
       "lf-going-on comparison: どちらか一方の利益だけを見るので … もちろん、大学院へ進学する理由が",
       "lf-research-vs-dev comparison: しかし、研究という観点では、その … 何かを成功させることと、何かにつ",
@@ -1564,7 +1558,7 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should open the nine groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps or, in 働くということ, over lessons, and 自己提示・選考, 就職活動の戦略 and 長期的なキャリア形成 over both, when the track is listed", () => {
+  it("should open the nine groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps or, in 働くということ, over lessons, and 長期的なキャリア形成 over both, when the track is listed", () => {
     expect(groupsBelow("career-intro")).toStrictEqual([
       ...asLessonGroups([
         [
@@ -1608,35 +1602,29 @@ describe("the roadmap content", () => {
             "キャリア選択の可逆性を考える",
           ],
         ],
+        [
+          "自己提示・選考",
+          [
+            "自身の経験や成果を整理する",
+            "履歴書・職務経歴書の書き方を知る",
+            "ポートフォリオを作成する",
+            "面接を経験する",
+            "技術選考を経験する",
+            "他者から自身の評価を聞く",
+          ],
+        ],
+        [
+          "就職活動の戦略",
+          [
+            "採用のスケジュールを把握する",
+            "自身の選択基準を整理する",
+            "複数の企業や選考に触れる",
+            "選考結果やフィードバックを振り返る",
+            "内定先の労働条件を確かめる",
+            "就職活動の終わり方を考える",
+          ],
+        ],
       ]),
-      {
-        group: "自己提示・選考 dialog",
-        steps: [
-          "自身の経験や成果を整理する progress",
-          "履歴書・職務経歴書の書き方を知る progress",
-          "ポートフォリオを作成する progress",
-          "面接を経験する progress",
-          "技術選考を経験する progress",
-          "他者から自身の評価を聞く progress",
-          "経験と能力の伝え方 dialog",
-          "面接の準備の仕方 dialog",
-          "技術選考の種類と対策 dialog",
-        ],
-      },
-      {
-        group: "就職活動の戦略 dialog",
-        steps: [
-          "採用のスケジュールを把握する progress",
-          "自身の選択基準を整理する progress",
-          "複数の企業や選考に触れる progress",
-          "選考結果やフィードバックを振り返る progress",
-          "内定先の労働条件を確かめる progress",
-          "就職活動の終わり方を考える progress",
-          "就活の軸の決め方 dialog",
-          "企業とのマッチングの整理 dialog",
-          "自分から企業に接触する dialog",
-        ],
-      },
       {
         group: "長期的なキャリア形成 dialog",
         steps: [
@@ -1674,73 +1662,6 @@ describe("the roadmap content", () => {
           ],
         ],
       ]),
-    ]);
-  });
-
-  it("should lead from each lesson on practising the job hunt to the steps that put it into practice, when the track is listed", () => {
-    expect(
-      [
-        "cr-conveying-experience",
-        "cr-interview-prep",
-        "cr-tech-selection-prep",
-        "cr-job-axis",
-        "cr-company-matching",
-        "cr-approach-company",
-      ].map((id) => [labelOf(id), below(id).map(labelOf)])
-    ).toStrictEqual([
-      [
-        "経験と能力の伝え方 dialog",
-        [
-          "経験から能力を抽出する progress",
-          "採用要件と経験を対応づける progress",
-          "企業に応じた実績の提示 progress",
-          "技術的な強みの言語化 progress",
-        ],
-      ],
-      [
-        "面接の準備の仕方 dialog",
-        [
-          "面接の種類と評価観点 progress",
-          "想定質問と回答の整理 progress",
-          "深掘り質問への対応 progress",
-          "逆質問の準備 progress",
-        ],
-      ],
-      [
-        "技術選考の種類と対策 dialog",
-        [
-          "コーディングテスト progress",
-          "ライブコーディング progress",
-          "持ち帰り課題 progress",
-          "技術面接 progress",
-          "コードの説明とレビュー progress",
-        ],
-      ],
-      [
-        "就活の軸の決め方 dialog",
-        [
-          "就活の軸の具体化 progress",
-          "必須条件と希望条件の区別 progress",
-          "選考を通じた軸の更新 progress",
-        ],
-      ],
-      [
-        "企業とのマッチングの整理 dialog",
-        [
-          "企業比較表の作成 progress",
-          "選考状況の管理 progress",
-          "企業への確認事項の整理 progress",
-        ],
-      ],
-      [
-        "自分から企業に接触する dialog",
-        [
-          "採用担当者への直接連絡 progress",
-          "ポートフォリオを用いた提案 progress",
-          "カジュアル面談の打診 progress",
-          "募集されていない職種への打診 progress",
-        ],
-      ],
     ]);
   });
 
