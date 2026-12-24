@@ -342,7 +342,10 @@ describe("the saves of a linked account", () => {
     const page = openLinkedPage({}, { [STEP_ID]: "done" });
 
     return waitFor(() => {
-      expect(page.savedProgress()).toBe(textOf({ [STEP_ID]: "done" }));
+      expect([
+        page.request.mock.calls.map(([address]) => address),
+        page.savedProgress(),
+      ]).toStrictEqual([["/api/saves"], textOf({ [STEP_ID]: "done" })]);
     });
   });
 });

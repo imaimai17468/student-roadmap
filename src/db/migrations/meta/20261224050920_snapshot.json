@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "61f4fcdd-1cc6-49c0-b66d-010a98645767",
+  "id": "63202c70-c94b-41cd-9ca6-4d89f5f94e12",
   "prevId": "f153f235-c520-4492-a9ca-d572e9ca30c2",
   "tables": {
     "roadmapSaves": {
@@ -17,13 +17,6 @@
         "readLater": {
           "name": "readLater",
           "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "updatedAt": {
-          "name": "updatedAt",
-          "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false

@@ -19,7 +19,7 @@ import { createSavedStore } from "./saved-store.ts";
  * device's own saves differ from them in is what the account has yet to hear,
  * so a change made signed out or offline is sent once it can be.
  */
-export const ACCOUNT_SAVES_STORAGE_KEY = "student-roadmap:account-saves:v1";
+const ACCOUNT_SAVES_STORAGE_KEY = "student-roadmap:account-saves:v1";
 
 /** The saves of `account` as this device last saw them. */
 interface SeenAccount {
@@ -129,15 +129,11 @@ const decodeAnswer = Schema.decodeOption(
   Schema.fromJsonString(AccountAnswerSchema)
 );
 
-/** What `response` answers, or none where the server refused or failed. */
+/** What `response` answers, or none where the server refused or failed, whose answer holds no saves. */
 const answerIn = (
   response: Response
-): Effect.Effect<Option.Option<AccountAnswer>> => {
-  if (!response.ok) {
-    return Effect.succeedNone;
-  }
-  return Effect.promise(() => response.text()).pipe(Effect.map(decodeAnswer));
-};
+): Effect.Effect<Option.Option<AccountAnswer>> =>
+  Effect.promise(() => response.text()).pipe(Effect.map(decodeAnswer));
 
 /**
  * The sync of one page. A request that fails changes nothing on the device,
@@ -168,29 +164,40 @@ export const createAccountSync = (
     isEmptyChange(changeBetween(device.read(), settled, now())) ||
     device.save(settled);
 
-  /** Sends `body` and settles the answer with the device, and answers whether both hold it. */
-  const exchange = Effect.fn("accountSync.exchange")(function* (
-    account: string,
-    body: Option.Option<string>
-  ) {
-    const settle = settlingFor(seen.getSnapshot());
-    const sent = device.read();
-    const answer = yield* Effect.tryPromise(() => request(body)).pipe(
-      Effect.flatMap(answerIn),
-      Effect.catchCause(() => Effect.succeed(Option.none<AccountAnswer>()))
-    );
-    if (Option.isNone(answer) || answer.value.account !== account) {
-      return false;
-    }
-    const saves = savesOf(answer.value, onMap);
+  /** Settles `answer` with the device, which had `sent` when it asked, and answers whether both hold it. */
+  const settleAnswer = (
+    answer: AccountAnswer,
+    settle: typeof rebasedSaves,
+    sent: Saves
+  ): boolean => {
+    const saves = savesOf(answer, onMap);
     // Were the account's kept without the device's, what the device lacks of
     // them would read as taken away on it.
     if (!keepOnDevice(settle(saves, sent, device.read()))) {
       return false;
     }
-    seen.save(Option.some({ account, saves }));
+    seen.save(Option.some({ account: answer.account, saves }));
     return true;
-  });
+  };
+
+  /** Sends `body` for `account`, and answers whether the device and the account hold the same as its answer. */
+  const exchange = (
+    account: string,
+    body: Option.Option<string>
+  ): Effect.Effect<boolean> => {
+    const settle = settlingFor(seen.getSnapshot());
+    const sent = device.read();
+    return Effect.tryPromise(() => request(body)).pipe(
+      Effect.flatMap(answerIn),
+      Effect.catchCause(() => Effect.succeed(Option.none<AccountAnswer>())),
+      Effect.map((given) =>
+        given.pipe(
+          Option.filter((answer) => answer.account === account),
+          Option.exists((answer) => settleAnswer(answer, settle, sent))
+        )
+      )
+    );
+  };
 
   const sendOnce = (account: string): Effect.Effect<boolean> => {
     const body = unsentTo(account);

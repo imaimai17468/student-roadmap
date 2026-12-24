@@ -2,6 +2,7 @@ import { describe, expect, it } from "@effect/vitest";
 import { Effect, Exit, Layer, Option } from "effect";
 import { UserPersistenceError } from "@/data/user/persistence";
 import { CurrentSession } from "@/shared/infrastructure/auth/session/current-session";
+import { defectsToLog } from "@/shared/infrastructure/runtime";
 import { DriverFailed } from "@/shared/testing/defect";
 import { validateStandard } from "@/shared/testing/standard-schema";
 import {
@@ -21,7 +22,11 @@ const SAVED: SavesText = { progress: '{"start":"done"}', readLater: "{}" };
 
 const CHANGE: AccountChange = {
   account: "reader",
-  progress: { "no-such-item": Option.some("done"), start: Option.none() },
+  progress: {
+    "ai-gemini-cli": Option.none(),
+    "no-such-item": Option.some("done"),
+    start: Option.none(),
+  },
   readLater: { "no-such-item": Option.some(1), start: Option.some(2) },
 };
 
@@ -109,7 +114,7 @@ describe("the account's saves", () => {
   );
 
   it.effect(
-    "should patch the caller's own row with the entries that name an item when they change",
+    "should patch the caller's own row with the entries that name an item, folded ones included, when they change",
     () =>
       Effect.gen(function* () {
         const { asked, through } = makeGateway(
@@ -123,7 +128,10 @@ describe("the account's saves", () => {
           [
             [
               "reader",
-              { progress: '{"start":null}', readLater: '{"start":2}' },
+              {
+                progress: '{"ai-gemini-cli":null,"start":null}',
+                readLater: '{"start":2}',
+              },
             ],
           ],
           200,
@@ -195,6 +203,34 @@ describe("the account's saves", () => {
 
       expect(exit).toStrictEqual(Exit.die(cause));
     })
+  );
+
+  it.effect(
+    "should name the change it was in when the row cannot be written",
+    () =>
+      Effect.gen(function* () {
+        const { through } = makeGateway(
+          CALLER,
+          Effect.fail(
+            UserPersistenceError.make({
+              cause: DriverFailed.make({ message: "D1 is down" }),
+            })
+          )
+        );
+
+        const operations = yield* through(
+          changeSavesResponse(CHANGE).pipe(
+            Effect.as<readonly string[]>([]),
+            Effect.catchCause((cause) =>
+              Effect.succeed(
+                defectsToLog(cause).flatMap((defect) => defect.operations)
+              )
+            )
+          )
+        );
+
+        expect(operations).toStrictEqual(["changeSavesResponse"]);
+      })
   );
 
   // Outside a request Void's auth middleware has stored no session, which is

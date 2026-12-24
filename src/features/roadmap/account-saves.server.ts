@@ -1,13 +1,5 @@
 import { roadmapSaves } from "@schema";
-import {
-  Context,
-  DateTime,
-  Effect,
-  Layer,
-  Option,
-  Record,
-  Schema,
-} from "effect";
+import { Context, Effect, Layer, Option, Record, Schema } from "effect";
 import { db, eq, sql } from "void/db";
 import {
   dieOnPersistenceError,
@@ -97,8 +89,7 @@ export class ReaderSaves extends Context.Service<
     /** Changes the entries `patch` names, leaves the rest as they are, and answers the row it leaves. */
     readonly patch: (
       userId: string,
-      patch: SavesText,
-      updatedAt: DateTime.Utc
+      patch: SavesText
     ) => Effect.Effect<Option.Option<SavesText>, UserPersistenceError>;
   }
 >()("student-roadmap/features/roadmap/account-saves.server/ReaderSaves") {
@@ -115,29 +106,25 @@ export class ReaderSaves extends Context.Service<
         ),
       // SQLite merges the patch inside the one statement, so of two devices
       // writing at once neither overwrites what the other changed.
-      patch: (userId, { progress, readLater }, updatedAt) => {
-        const changedAt = DateTime.toDateUtc(updatedAt);
-        return persistenceEffect(() =>
+      patch: (userId, { progress, readLater }) =>
+        persistenceEffect(() =>
           db
             .insert(roadmapSaves)
             .values({
               progress: sql`json_patch('{}', ${progress})`,
               readLater: sql`json_patch('{}', ${readLater})`,
-              updatedAt: changedAt,
               userId,
             })
             .onConflictDoUpdate({
               set: {
                 progress: sql`json_patch(${roadmapSaves.progress}, ${progress})`,
                 readLater: sql`json_patch(${roadmapSaves.readLater}, ${readLater})`,
-                updatedAt: changedAt,
               },
               target: roadmapSaves.userId,
             })
             .returning(SAVES_COLUMNS)
             .then(onlyRow)
-        );
-      },
+        ),
     })
   );
 }
@@ -186,19 +173,19 @@ export class AccountSaves extends Context.Service<
         return answerFor(id, yield* saves.find(id));
       });
 
-      const change = Effect.fn("AccountSaves.change")(function* (
-        asked: AccountChange
-      ) {
-        const id = yield* callerId;
-        if (asked.account !== id) {
-          return yield* SavesOfAnother.make();
-        }
-        const patch = yield* patchOf(asked);
-        return answerFor(
-          id,
-          yield* saves.patch(id, patch, yield* DateTime.now)
+      const change = (asked: AccountChange) =>
+        callerId.pipe(
+          Effect.filterOrFail(
+            (id) => id === asked.account,
+            () => SavesOfAnother.make()
+          ),
+          Effect.flatMap((id) =>
+            patchOf(asked).pipe(
+              Effect.flatMap((patch) => saves.patch(id, patch)),
+              Effect.map((row) => answerFor(id, row))
+            )
+          )
         );
-      });
 
       return AccountSaves.of({ change, read });
     })

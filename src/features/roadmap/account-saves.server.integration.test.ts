@@ -1,12 +1,10 @@
 // @vitest-environment node
 
 import { expect, layer } from "@effect/vitest";
-import { DateTime, Effect, Layer, Option } from "effect";
+import { Effect, Layer, Option } from "effect";
 import { insertUser } from "@/data/user/testing/users";
 import { LocalBindings } from "@/shared/testing/local-bindings";
 import { ReaderSaves } from "./account-saves.server.ts";
-
-const AT = DateTime.makeUnsafe("2026-12-24T00:00:00.000Z");
 
 layer(Layer.mergeAll(LocalBindings.layer, ReaderSaves.layer), {
   timeout: 30_000,
@@ -31,29 +29,20 @@ layer(Layer.mergeAll(LocalBindings.layer, ReaderSaves.layer), {
         yield* within(insertUser("reader-1"));
         yield* within(insertUser("reader-2"));
         const first = yield* within(
-          saves.patch(
-            "reader-1",
-            {
-              progress: '{"a":"done","b":"doing","gone":null}',
-              readLater: '{"a":1}',
-            },
-            AT
-          )
+          saves.patch("reader-1", {
+            progress: '{"a":"done","b":"doing","gone":null}',
+            readLater: '{"a":1}',
+          })
         );
         yield* within(
-          saves.patch(
-            "reader-2",
-            { progress: '{"z":"done"}', readLater: "{}" },
-            AT
-          )
+          saves.patch("reader-2", { progress: '{"z":"done"}', readLater: "{}" })
         );
 
         const second = yield* within(
-          saves.patch(
-            "reader-1",
-            { progress: '{"b":null,"c":"doing"}', readLater: '{"b":2}' },
-            AT
-          )
+          saves.patch("reader-1", {
+            progress: '{"b":null,"c":"doing"}',
+            readLater: '{"b":2}',
+          })
         );
         const found = yield* within(
           Effect.all([saves.find("reader-1"), saves.find("reader-2")])

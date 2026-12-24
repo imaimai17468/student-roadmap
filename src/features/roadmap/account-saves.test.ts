@@ -155,6 +155,23 @@ describe(rebasedSaves, () => {
     ).toStrictEqual(["a", "b"]);
   });
 
+  it("should take in a lesson when another device added one to those this device holds", () => {
+    expect(
+      rebasedSaves(saves({}, ["b", "a"]), saves({}, ["a"]), saves({}, ["a"]))
+        .readLater
+    ).toStrictEqual(["b", "a"]);
+  });
+
+  it("should take the account's lessons when only some of as many are the same", () => {
+    expect(
+      rebasedSaves(
+        saves({}, ["a", "c"]),
+        saves({}, ["a", "b"]),
+        saves({}, ["a", "b"])
+      ).readLater
+    ).toStrictEqual(["a", "c"]);
+  });
+
   it("should take the account's lessons when it holds as many but not the same", () => {
     expect(
       rebasedSaves(saves({}, ["b"]), saves({}, ["a"]), saves({}, ["a"]))

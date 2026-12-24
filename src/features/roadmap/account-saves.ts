@@ -1,6 +1,6 @@
-import { Array, Option, Order, Record, Schema, pipe } from "effect";
+import { Array, Option, Order, Predicate, Record, Schema, pipe } from "effect";
 import type { MapItems, Progress } from "./progress.ts";
-import { decodeProgress, StartedSchema, withStatus } from "./progress.ts";
+import { decodeProgress, StartedSchema } from "./progress.ts";
 import type { ReadLater, SavedLessons } from "./read-later.ts";
 import { decodeReadLater, encodeReadLater } from "./read-later.ts";
 
@@ -185,18 +185,14 @@ export const rebasedSaves = (
   sent: Saves,
   latest: Saves
 ): Saves => {
-  const progress = Array.reduce(
-    Record.toEntries(statusChanges(sent.progress, latest.progress)),
-    account.progress,
-    (current, [id, status]) =>
-      withStatus(
-        current,
-        id,
-        Option.getOrElse(status, () => "todo")
-      )
-  );
+  const changed = statusChanges(sent.progress, latest.progress);
+  const isChanged = ([id]: readonly [string, unknown]) =>
+    Record.has(changed, id);
   return {
-    progress,
+    progress: new Map([
+      ...Array.filter([...account.progress], Predicate.not(isChanged)),
+      ...Array.filter([...latest.progress], isChanged),
+    ]),
     readLater: rebasedReadLater(
       account.readLater,
       sent.readLater,

@@ -1,5 +1,5 @@
 import { userTable } from "@auth-schema";
-import { integer, sqliteTable, text } from "void/schema-d1";
+import { sqliteTable, text } from "void/schema-d1";
 
 /**
  * What a signed-in reader has saved on the map, one row a reader, so their
@@ -13,7 +13,6 @@ export const roadmapSaves = sqliteTable("roadmapSaves", {
   progress: text("progress").notNull(),
   /** When each lesson kept to read later was saved, in milliseconds. */
   readLater: text("readLater").notNull(),
-  updatedAt: integer("updatedAt", { mode: "timestamp_ms" }).notNull(),
   userId: text("userId")
     .primaryKey()
     .references(() => userTable.id, { onDelete: "cascade" }),

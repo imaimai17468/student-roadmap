@@ -3,7 +3,6 @@ import { Array, Effect, Function, Option } from "effect";
 import { DriverFailed } from "@/shared/testing/defect";
 import type { Saves } from "./account-saves.ts";
 import {
-  ACCOUNT_SAVES_STORAGE_KEY,
   createAccountSync,
   createLastSeenStore,
   savesRequest,
@@ -45,7 +44,7 @@ const answersInTurn = (first: Response, second = first) =>
 const storageThatSaw = (account: Option.Option<string>) =>
   new Map(
     Option.toArray(account).map((id) => [
-      ACCOUNT_SAVES_STORAGE_KEY,
+      "student-roadmap:account-saves:v1",
       `{"account":"${id}","progress":"{\\"a\\":\\"done\\"}","readLater":"[]"}`,
     ])
   );
