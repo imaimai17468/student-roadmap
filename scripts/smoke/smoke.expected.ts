@@ -102,6 +102,34 @@ export const ROUTES: readonly Route[] = [
     path: "/api/avatars",
     status: 401,
   },
+  // Signed out, a reader has no saves of an account to be answered with.
+  {
+    headers: { "Content-Type": "application/json" },
+    location: null,
+    marker: null,
+    method: "GET",
+    path: "/api/saves",
+    status: 401,
+  },
+  {
+    body: { account: "smoke", progress: { start: "done" }, readLater: {} },
+    headers: { "Content-Type": "application/json" },
+    location: null,
+    marker: null,
+    method: "PATCH",
+    path: "/api/saves",
+    status: 401,
+  },
+  // A status the map does not have is refused before anything reads who asks.
+  {
+    body: { account: "smoke", progress: { start: "nope" }, readLater: {} },
+    headers: { "Content-Type": "application/json" },
+    location: null,
+    marker: null,
+    method: "PATCH",
+    path: "/api/saves",
+    status: 400,
+  },
   // The social preview image. A HEAD answers the route's status and headers
   // without drawing the image, because drawing it needs the Chromium the dev
   // server downloads on the first render, which a CI runner lacks.

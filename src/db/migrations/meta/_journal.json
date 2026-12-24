@@ -15,6 +15,13 @@
       "when": 1796284518006,
       "tag": "20261203075518_previous_chronomancer",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798085849814,
+      "tag": "20261224041729_striped_butterfly",
+      "breakpoints": true
     }
   ]
 }

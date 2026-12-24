@@ -1,10 +1,12 @@
-import { act, fireEvent, within } from "@testing-library/react";
+import { act, fireEvent, waitFor, within } from "@testing-library/react";
+import { SharedContext } from "@void/react";
 import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
 import { standInForDialog } from "@/shared/testing/stand-in-for-dialog";
 import { TooltipProvider } from "@/shared/ui/tooltip";
+import { ACCOUNT_COPY } from "./account.content.ts";
 import { GOAL_PARTS, START_CHOICES } from "./goals.content.ts";
 import {
   MAP_OVERSCAN,
@@ -119,6 +121,34 @@ const openDevice = (progress: Saved, entries = TOUR_SEEN) => {
   };
 };
 
+/** Who is signed in, as every page is handed it. */
+interface SharedData {
+  readonly currentUser: {
+    readonly avatarUrl: null;
+    readonly id: string;
+    readonly name: string;
+  } | null;
+}
+
+const SIGNED_OUT: SharedData = { currentUser: null };
+
+const SIGNED_IN: SharedData = {
+  currentUser: { avatarUrl: null, id: "reader", name: "Reader" },
+};
+
+/** What the page is drawn inside: who is signed in, and the tooltips its buttons open. */
+const PageFrame = ({
+  children,
+  shared = SIGNED_OUT,
+}: {
+  readonly children: ReactNode;
+  readonly shared?: SharedData;
+}) => (
+  <SharedContext value={{ ...shared }}>
+    <TooltipProvider>{children}</TooltipProvider>
+  </SharedContext>
+);
+
 /**
  * The page on a device whose saved progress is `progress`, one that has seen
  * the tour unless `entries` says otherwise, used from the keyboard, so nothing
@@ -129,7 +159,8 @@ const openPage = (
   entries = TOUR_SEEN,
   Page: (props: { readonly opening?: Opening }) => ReactNode = RoadmapPage,
   screen: DOMRect = LARGE_SCREEN,
-  opening: Opening = MAP_OPENING
+  opening: Opening = MAP_OPENING,
+  shared: SharedData = SIGNED_OUT
 ) => {
   giveElementsScrollTo();
   onTestFinished(() => {
@@ -138,9 +169,9 @@ const openPage = (
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(screen);
   const device = openDevice(progress, entries);
   const page = render(
-    <TooltipProvider>
+    <PageFrame shared={shared}>
       <Page opening={opening} />
-    </TooltipProvider>
+    </PageFrame>
   );
   fireEvent.keyDown(window, { key: "Tab" });
   const press = (name: string) =>
@@ -201,9 +232,9 @@ const CRAWLED_BYTES = 2_000_000;
 /** The page as the server sends it, before the browser has measured the screen. */
 const serverPage = () =>
   renderToString(
-    <TooltipProvider>
+    <PageFrame>
       <RoadmapPage opening={LINKED_SLIDE} />
-    </TooltipProvider>
+    </PageFrame>
   );
 
 describe("the page a search engine reads", () => {
@@ -221,6 +252,98 @@ describe("the page a search engine reads", () => {
         line.getAttribute("d")?.startsWith("M")
       )
     ).toStrictEqual([true]);
+  });
+});
+
+/** The page of a reader signed in to an account whose saved progress is `account`, with the requests it makes. */
+const openLinkedPage = (progress: Saved, account: Saved) => {
+  const request = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+    Response.json({
+      account: "reader",
+      progress: textOf(account),
+      readLater: "{}",
+    })
+  );
+  const page = openPage(
+    progress,
+    TOUR_SEEN,
+    RoadmapPage,
+    LARGE_SCREEN,
+    MAP_OPENING,
+    SIGNED_IN
+  );
+  return { ...page, request };
+};
+
+/** What the tour says at each step, from the first to the last. */
+const tourTexts = (open: () => ReturnType<typeof openPage>) => {
+  standInForDialog();
+  const page = open();
+  page.press("使い方");
+  const text = () =>
+    page.container.querySelector("[data-map-tour-text]")?.textContent;
+  const count = Number(
+    page.container
+      .querySelector("[data-map-tour-count]")
+      ?.textContent.split(" / ")[1]
+  );
+  return Array.from({ length: count }, (_, index) => {
+    const shown = text();
+    if (index < count - 1) {
+      page.press("次へ");
+    }
+    return shown;
+  });
+};
+
+const ACCOUNT_STEP =
+  "Googleと連携すると、進み具合を他のデバイスと共有できます。";
+
+describe("the account button", () => {
+  it("should stand last in the map's controls when the map is shown", () => {
+    const page = openPage({});
+
+    expect(
+      [...page.container.querySelectorAll("[data-map-controls] button")].at(-1)
+        ?.ariaLabel
+    ).toBe(ACCOUNT_COPY.link);
+  });
+
+  it("should offer to sign out in place of linking when an account is linked", () => {
+    const page = openLinkedPage({}, {});
+
+    expect([
+      page.queryByRole("button", { name: ACCOUNT_COPY.link }),
+      page.getByRole("button", { name: ACCOUNT_COPY.unlink }).textContent,
+    ]).toStrictEqual([null, "R"]);
+  });
+
+  it("should be told of right before the tour asks where to start when no account is linked", () => {
+    expect(tourTexts(() => openPage({})).slice(-2)).toStrictEqual([
+      ACCOUNT_STEP,
+      "どこから始めますか？",
+    ]);
+  });
+
+  it("should be left out of the tour when an account is linked", () => {
+    expect(tourTexts(() => openLinkedPage({}, {}))).not.toContain(ACCOUNT_STEP);
+  });
+});
+
+describe("the saves of a linked account", () => {
+  it("should ask the server for nothing when no account is linked", () => {
+    const request = vi.spyOn(globalThis, "fetch");
+    openPage({ [STEP_ID]: "doing" });
+
+    expect(request).not.toHaveBeenCalled();
+  });
+
+  it("should put what the account holds on this device when the page opens", () => {
+    const page = openLinkedPage({}, { [STEP_ID]: "done" });
+
+    return waitFor(() => {
+      expect(page.savedProgress()).toBe(textOf({ [STEP_ID]: "done" }));
+    });
   });
 });
 
@@ -1262,6 +1385,7 @@ const loadFirstVisit = () => {
 
 /** Moves the first tour on to its last step. */
 const pressToLastStep = (page: ReturnType<typeof openPage>) => {
+  page.press("次へ");
   page.press("次へ");
   page.press("次へ");
   page.press("次へ");

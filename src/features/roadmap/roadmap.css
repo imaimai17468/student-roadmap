@@ -1892,6 +1892,13 @@ html:has([data-map-canvas]) {
   visibility: hidden;
 }
 
+/* The step about linking an account lights up its button, which stands outside the map. */
+[data-map-tour-spot="account"] [data-account-control] {
+  visibility: visible;
+  outline: 2px solid var(--strong);
+  outline-offset: 4px;
+}
+
 [data-map-tour] {
   position: fixed;
   inset: 0 auto auto 0;

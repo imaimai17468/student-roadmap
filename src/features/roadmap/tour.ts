@@ -6,11 +6,22 @@ import { TOUR_GEOMETRY } from "./map.tuning.ts";
 import type { Surface } from "./shortcuts.ts";
 import type { Rect, Size } from "./viewport.ts";
 
-/** One step of the map tour: the items it lights up, and what it says about them. */
+/** What a step of the map tour lights up: items on the map, or the button that links an account. */
+export type TourSpot =
+  | { readonly kind: "account" }
+  | {
+      readonly ids: Array.NonEmptyReadonlyArray<string>;
+      readonly kind: "items";
+    };
+
+/** One step of the map tour: what it lights up, and what it says about it. */
 export interface TourStep {
-  readonly targets: Array.NonEmptyReadonlyArray<string>;
+  readonly spot: TourSpot;
   readonly text: string;
 }
+
+/** The steps of one tour, in the order they are shown. */
+export type TourSteps = Array.NonEmptyReadonlyArray<TourStep>;
 
 /** The map tour, either not shown or showing the step at `index`. */
 export type Tour =
@@ -24,9 +35,11 @@ export type Tour =
 export const CLOSED_TOUR: Tour = { kind: "closed" };
 
 /** The tour at its first step. */
-export const startedTour = (
-  steps: Array.NonEmptyReadonlyArray<TourStep>
-): Tour => ({ index: 0, kind: "open", step: steps[0] });
+export const startedTour = (steps: TourSteps): Tour => ({
+  index: 0,
+  kind: "open",
+  step: steps[0],
+});
 
 /**
  * The tour on screen: the one the reader opened, or, on a device that has
@@ -35,7 +48,7 @@ export const startedTour = (
 export const shownTourOf = (
   tour: Tour,
   hasSeen: boolean,
-  steps: Array.NonEmptyReadonlyArray<TourStep>
+  steps: TourSteps
 ): Tour => {
   if (tour.kind === "closed" && !hasSeen) {
     return startedTour(steps);
@@ -45,12 +58,20 @@ export const shownTourOf = (
 
 const NO_TARGETS: readonly string[] = [];
 
-/** The items the tour on screen lights up, none while it is closed. */
+/** The items the tour on screen lights up, none while it is closed or lights up a button. */
 export const tourTargetsOf = (tour: Tour): readonly string[] => {
-  if (tour.kind === "closed") {
+  if (tour.kind === "closed" || tour.step.spot.kind === "account") {
     return NO_TARGETS;
   }
-  return tour.step.targets;
+  return tour.step.spot.ids;
+};
+
+/** What the tour on screen lights up, or none while it is closed. */
+export const tourSpotOf = (tour: Tour): TourSpot["kind"] | "none" => {
+  if (tour.kind === "closed") {
+    return "none";
+  }
+  return tour.step.spot.kind;
 };
 
 /** Whether a dialog other than the tour is on screen over the map. */

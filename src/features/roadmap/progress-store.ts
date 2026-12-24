@@ -15,6 +15,8 @@ export interface ProgressStorage {
 
 interface ProgressStore {
   readonly getSnapshot: () => Progress;
+  /** Puts `progress` in place of every status kept, and answers whether storage took it. */
+  readonly replace: (progress: Progress) => boolean;
   readonly setStatus: (id: string, status: Status) => void;
   readonly subscribe: (listener: () => void) => () => void;
 }
@@ -41,6 +43,7 @@ export const createProgressStore = (
   );
   return {
     getSnapshot: store.getSnapshot,
+    replace: store.save,
     setStatus: (id, status) => {
       store.save(withStatus(store.getSnapshot(), id, status));
     },

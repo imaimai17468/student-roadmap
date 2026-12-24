@@ -187,7 +187,7 @@ export const SHORT_SCREEN = 488;
  * `controls`, the map's controls standing in a column or side by side.
  */
 export const HIGHLIGHT_GEOMETRY = {
-  controls: { column: 76, row: 184 },
+  controls: { column: 76, row: 238 },
   holePadding: 8,
   holeRadius: 20,
   margin: 20,

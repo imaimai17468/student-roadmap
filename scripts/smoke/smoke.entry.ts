@@ -38,6 +38,7 @@ import {
   pointsAt,
   missedBy,
   readyUrlIn,
+  requestPayload,
   served,
   SIGN_IN_BURST,
   signInBurstFailure,
@@ -179,6 +180,7 @@ const stopOnSignals = (
 const request = async (baseUrl: string, route: Route): Promise<RouteResult> => {
   try {
     const response = await fetch(new URL(route.path, baseUrl), {
+      ...requestPayload(route),
       method: route.method,
       redirect: "manual",
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),

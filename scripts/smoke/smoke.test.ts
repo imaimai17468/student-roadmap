@@ -286,7 +286,7 @@ describe("smoke", () => {
     ]);
   });
 
-  it("should request every page route, the favicon, the search engine files, the avatar path, the preview image and the shared addresses when the smoke run boots the Worker", () => {
+  it("should request every page route, the favicon, the search engine files, the avatar path, the saves path, the preview image and the shared addresses when the smoke run boots the Worker", () => {
     expect(ROUTES.map((route) => route.path)).toStrictEqual([
       "/",
       "/login",
@@ -297,6 +297,9 @@ describe("smoke", () => {
       "/items/tm-frontend?from=smoke",
       "/profile",
       "/api/avatars",
+      "/api/saves",
+      "/api/saves",
+      "/api/saves",
       "/og",
       "/items/tm-frontend",
       "/items/start/2",

@@ -33,7 +33,13 @@ export type Route =
       readonly marker: string | null;
       readonly method: "GET";
     })
-  | (RouteAnswer & { readonly marker: null; readonly method: "HEAD" });
+  | (RouteAnswer & { readonly marker: null; readonly method: "HEAD" })
+  | (RouteAnswer & {
+      /** What the request sends as JSON. */
+      readonly body: unknown;
+      readonly marker: null;
+      readonly method: "PATCH";
+    });
 
 /**
  * The sign-in burst the run sends from one address after the routes.
@@ -85,6 +91,17 @@ export const missingFrom = (body: string, route: Route): readonly string[] =>
   route.marker === null
     ? []
     : [CLOSING_TAG, route.marker].filter((needle) => !body.includes(needle));
+
+/** What the request for `route` sends beside its method, nothing where it only reads. */
+export const requestPayload = (
+  route: Route
+): Pick<RequestInit, "body" | "headers"> =>
+  route.method === "PATCH"
+    ? {
+        body: JSON.stringify(route.body),
+        headers: { "Content-Type": "application/json" },
+      }
+    : {};
 
 /** The headers the route names that the answer did not carry with that value. */
 export const missingHeaders = (
