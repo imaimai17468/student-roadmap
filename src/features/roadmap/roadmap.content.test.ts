@@ -634,6 +634,7 @@ describe("the roadmap content", () => {
       "ai-bottleneck comparison: AIによって実装時間を十分の一に … さらに、複数のエージェントによっ",
       "tc-no-silver-bullet comparison: 優れたフレームワークや開発ツール … アーキテクチャについても同様です",
       "tc-placement-dependency-behavior comparison: また、純粋な計算と副作用を分けた … ディレクトリ構成は、アーキテクチ",
+      "cr-conveying-experience comparison: 例えば、同じハッカソンの経験でも … このように、同じ経験から複数の能",
       "cr-whose-productivity comparison: しかし、後輩が独立して仕事を進め … 開発基盤を整備すること、テストを",
       "lf-going-on comparison: どちらか一方の利益だけを見るので … もちろん、大学院へ進学する理由が",
       "lf-research-vs-dev comparison: しかし、研究という観点では、その … 何かを成功させることと、何かにつ",
@@ -1558,7 +1559,7 @@ describe("the roadmap content", () => {
     ]);
   });
 
-  it("should open the nine groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps or, in 働くということ, over lessons, and 長期的なキャリア形成 over both, when the track is listed", () => {
+  it("should open the nine groups of キャリア・社会理解 from its opening lesson, each group a lesson over its own steps or, in 働くということ, over lessons, and 自己提示・選考 and 長期的なキャリア形成 over both, when the track is listed", () => {
     expect(groupsBelow("career-intro")).toStrictEqual([
       ...asLessonGroups([
         [
@@ -1602,17 +1603,20 @@ describe("the roadmap content", () => {
             "キャリア選択の可逆性を考える",
           ],
         ],
-        [
-          "自己提示・選考",
-          [
-            "自身の経験や成果を整理する",
-            "履歴書・職務経歴書の書き方を知る",
-            "ポートフォリオを作成する",
-            "面接を経験する",
-            "技術選考を経験する",
-            "他者から自身の評価を聞く",
-          ],
+      ]),
+      {
+        group: "自己提示・選考 dialog",
+        steps: [
+          "自身の経験や成果を整理する progress",
+          "履歴書・職務経歴書の書き方を知る progress",
+          "ポートフォリオを作成する progress",
+          "面接を経験する progress",
+          "技術選考を経験する progress",
+          "他者から自身の評価を聞く progress",
+          "経験と能力の伝え方 dialog",
         ],
+      },
+      ...asLessonGroups([
         [
           "就職活動の戦略",
           [
@@ -1662,6 +1666,15 @@ describe("the roadmap content", () => {
           ],
         ],
       ]),
+    ]);
+  });
+
+  it("should lead from 経験と能力の伝え方 to the steps that put it into practice, when the track is listed", () => {
+    expect(below("cr-conveying-experience").map(labelOf)).toStrictEqual([
+      "経験から能力を抽出する progress",
+      "採用要件と経験を対応づける progress",
+      "企業に応じた実績の提示 progress",
+      "技術的な強みの言語化 progress",
     ]);
   });
 
