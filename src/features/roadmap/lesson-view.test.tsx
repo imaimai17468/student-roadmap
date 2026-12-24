@@ -1,6 +1,6 @@
 import { act, fireEvent, within } from "@testing-library/react";
 import { createRef } from "react";
-import { describe, expect, it, onTestFinished } from "vite-plus/test";
+import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { render } from "@/shared/testing/render";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import type { LessonLines } from "./graph.ts";
@@ -198,6 +198,24 @@ describe(LessonView, () => {
       expect(document.activeElement).toBe(button);
     }
   );
+
+  it("should show each new line from its top, in the card and on the page, when the reader steps", () => {
+    giveElementsScrollTo();
+    const { container, getByRole } = renderLesson(["前の段落", "次の段落"]);
+    const scrolled: Element[] = [];
+    vi.spyOn(Element.prototype, "scrollTo").mockImplementation(
+      function scrollTo(this: Element) {
+        scrolled.push(this);
+      }
+    );
+
+    fireEvent.click(getByRole("button", { name: "次へ" }));
+
+    expect(scrolled).toStrictEqual([
+      container.querySelector("[data-lesson-line-scroller]"),
+      container.querySelector("[data-lesson-view]"),
+    ]);
+  });
 
   it("should leave focus where it was when the reader steps with focus outside the line", () => {
     giveElementsScrollTo();

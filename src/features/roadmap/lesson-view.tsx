@@ -39,6 +39,7 @@ import type { TextEffectStore } from "./text-effect-store.ts";
 const CARD_GEOMETRY: CSSProperties & Record<`--${string}`, string> = {
   "--halftone-dark-height": `${BAND_HALFTONE.solidHeight + BAND_HALFTONE.cell}px`,
   "--halftone-height": `${BAND_HALFTONE.height}px`,
+  "--halftone-width": `${BAND_HALFTONE.width}px`,
 };
 
 /** The line, counted from 1, the reader reached in a lesson, and how they were reading. */
@@ -176,6 +177,7 @@ export const LessonView = ({
       aria-labelledby="lesson-title"
       className="fixed inset-0 z-10 flex flex-col gap-4 overflow-y-auto bg-map-surface p-4 text-card-foreground sm:p-6"
       data-dotted-surface=""
+      data-lesson-view={mode}
       ref={viewRef}
     >
       <AddressBar
@@ -201,7 +203,7 @@ export const LessonView = ({
         />
       </div>
 
-      <div className="flex min-h-0 flex-1">
+      <div className="flex min-h-0 flex-1" data-lesson-frame="">
         <div
           className="relative flex w-full flex-col"
           data-lesson-card=""
@@ -309,7 +311,7 @@ export const LessonView = ({
         </div>
       </div>
 
-      <div className="flex shrink-0 justify-end gap-2">
+      <div className="flex shrink-0 justify-end gap-2" data-lesson-actions="">
         <LessonShare
           onShare={() => {
             onShare(placeReached(), total);

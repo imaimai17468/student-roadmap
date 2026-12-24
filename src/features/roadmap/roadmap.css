@@ -1018,6 +1018,10 @@ html:has([data-map-canvas]) {
 }
 
 [data-lesson-card-band] {
+  /* The solid part goes on where the halftone ends, which half its size leaves short of a wide card. */
+  background: linear-gradient(var(--strong) 0 0)
+    calc(var(--halftone-width) * var(--band-scale)) 0 / 100%
+    var(--band-dark-height) no-repeat;
   height: var(--band-height);
   padding-left: calc(var(--notch-width) + 1.5rem);
 }
@@ -1722,6 +1726,115 @@ html:has([data-map-canvas]) {
 
   [data-lesson-finish-note] {
     font-size: 0.875rem;
+  }
+}
+
+/*
+ * A window as short as a phone held sideways leaves the line no room once the
+ * band, 「完了」 and the gaps have theirs. There the band, its notch and the
+ * guide shrink by half, whose halftone squares become 1px, the guide's name
+ * and the note under 「完了」 are left out, and the gaps close up.
+ */
+@media (max-height: 30.5rem) {
+  [data-lesson-view] {
+    --finish-width: 5.5rem;
+    --share-width: calc(2.375rem + 2px);
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+  }
+
+  [data-lesson-card] {
+    --band-scale: 0.5;
+  }
+
+  [data-lesson-card] [data-lesson-title] {
+    font-size: 1rem;
+    line-height: 1.25rem;
+  }
+
+  [data-lesson-guide] {
+    padding-top: calc((var(--notch-height) - 2.75rem) / 2);
+  }
+
+  [data-lesson-guide] img {
+    width: 2.75rem;
+  }
+
+  [data-lesson-guide] span,
+  [data-lesson-finish-note] {
+    display: none;
+  }
+
+  [data-lesson-card-body] {
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  [data-lesson-finish] {
+    width: var(--finish-width);
+    grid-template-rows: 2.375rem;
+  }
+
+  [data-lesson-share] {
+    width: var(--share-width);
+  }
+}
+
+/*
+ * In a window short and narrow at once, such as a laptop's zoomed in to 300%,
+ * the controls wrap into rows that leave the line no room again, and a window
+ * shorter still has little even with the controls in one row. There the card
+ * grows as tall as the line needs and the page scrolls.
+ */
+@media (max-height: 30.5rem) and (max-width: 34.99rem), (max-height: 15.99rem) {
+  [data-lesson-view="slide"] [data-lesson-frame] {
+    flex: 1 0 auto;
+  }
+}
+
+/*
+ * Where that window is also wide enough, the lesson's controls stand in one
+ * row, and sharing and 「完了」 take the end of it, over the card's lower right
+ * corner, rather than a row under the card. The whole text has no such row, so
+ * there they stay under it.
+ */
+@media (min-height: 16rem) and (max-height: 30.5rem) and (min-width: 35rem) {
+  [data-lesson-view="slide"] {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  [data-lesson-view="slide"] [data-lesson-frame],
+  [data-lesson-view="slide"] [data-lesson-actions] {
+    grid-area: 2 / 1;
+  }
+
+  [data-lesson-view="slide"] [data-lesson-actions] {
+    z-index: 10;
+    place-self: end;
+    padding: 0 0.75rem 0.375rem 0;
+  }
+
+  [data-lesson-controls] {
+    flex-wrap: nowrap;
+    column-gap: 0.25rem;
+    min-height: 2.75rem;
+    padding-right: calc(var(--finish-width) + var(--share-width) + 0.5rem);
+  }
+
+  [data-lesson-controls] :is([data-lesson-place], [data-lesson-text-effect]) {
+    font-size: 0.875rem;
+  }
+
+  [data-lesson-place] {
+    margin-right: 0;
+  }
+
+  [data-lesson-effect] {
+    flex-basis: auto;
+    order: 0;
+    margin-right: auto;
   }
 }
 
