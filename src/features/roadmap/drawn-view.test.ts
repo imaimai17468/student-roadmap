@@ -94,6 +94,15 @@ describe("drawingsFor: a glide zooming in to its heading", () => {
     ]);
   });
 
+  it("should draw the layer at the heading when the glide zooms in by more than the least worth drawing it for", () => {
+    const far = { ...heading, scale: heading.scale * 2 };
+    const view = { ...far, scale: far.scale / MAP_OVERSCAN };
+
+    expect(
+      layersOnTheWay(view, drawnLayersOf([drawn]), far).views
+    ).toStrictEqual([far]);
+  });
+
   it("should keep the drawing when a drawing at the heading does not cover the screen yet", () => {
     const early = { ...covered, scale: covered.scale - 0.001 };
 

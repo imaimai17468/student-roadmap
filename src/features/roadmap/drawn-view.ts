@@ -143,15 +143,14 @@ export const drawnLayersOf = (views: readonly View[]): DrawnLayers => ({
 });
 
 /**
- * The layers as `drawn` with each drawn at the view `drawLayer` gives for it,
- * or `drawn` itself where no view changes.
+ * The layers as `drawn` with each drawn at its view in `views`, or `drawn`
+ * itself where no view changes.
  */
 const redrawn = (
   drawn: DrawnLayers,
   aheadAt: Option.Option<View>,
-  drawLayer: (drawnView: View, index: number) => View
+  views: readonly View[]
 ): DrawnLayers => {
-  const views = drawn.views.map(drawLayer);
   if (views.every((drawnView, index) => drawnView === drawn.views[index])) {
     return drawn;
   }
@@ -165,20 +164,19 @@ const isCoveredAt: Measure<boolean> = (view, heading, viewBox, screen) =>
     visibleGraphArea(view, viewBox, screen)
   );
 
-/** What a layer's drawing needs while the map moves: nothing, or to be drawn again at a view, soon or at once. */
-type Redraw =
-  | { readonly kind: "keep" }
-  | { readonly at: View; readonly kind: "ahead" | "now" };
+/** The view a layer is to be drawn again at, ahead of the screen needing it or at once. */
+interface Redraw {
+  readonly at: View;
+  readonly due: "ahead" | "now";
+}
 
-const KEEP: Redraw = { kind: "keep" };
-
-const REDRAW_OF_REACH = {
+const DUE_AT_REACH = {
   nearEdge: "ahead",
   pastEdge: "now",
-} as const satisfies Record<EdgeReach, Redraw["kind"]>;
+} as const satisfies Record<EdgeReach, Redraw["due"]>;
 
 /**
- * What the SVG drawn at `drawnView` needs to show `view` on `screen` on the
+ * How the SVG drawn at `drawnView` is to be drawn again, if at all, to show `view` on `screen` on the
  * way to `heading`, where `isCovered` says whether a drawing at `heading`
  * already covers the screen. A drawing at `heading` that does is left alone.
  * Where no glide is on its way, `heading` is `view` itself, and a zoom in by
@@ -191,27 +189,29 @@ const redrawOf = (
   drawnView: View,
   viewBox: Bounds,
   screen: Size
-): Redraw => {
+): Option.Option<Redraw> => {
   if (isCovered && drawnView === heading) {
-    return KEEP;
+    return Option.none();
   }
-  const redraw = edgeReachOf(view, drawnView, viewBox, screen).pipe(
-    Option.map((reach) => REDRAW_OF_REACH[reach])
+  const due = edgeReachOf(view, drawnView, viewBox, screen).pipe(
+    Option.map((reach) => DUE_AT_REACH[reach])
   );
   const sharpensAhead =
     isCovered &&
     heading !== view &&
     heading.scale >= drawnView.scale * SHARPEN_AHEAD_ZOOM;
   if (sharpensAhead) {
-    return { at: heading, kind: Option.getOrElse(redraw, () => "ahead") };
+    return Option.some({
+      at: heading,
+      due: Option.getOrElse(due, () => "ahead"),
+    });
   }
-  return Option.match(redraw, {
-    onNone: () => KEEP,
-    onSome: (kind): Redraw => ({
+  return due.pipe(
+    Option.map((when) => ({
       at: redrawnView(view, drawnView, viewBox),
-      kind,
-    }),
-  });
+      due: when,
+    }))
+  );
 };
 
 /**
@@ -235,7 +235,12 @@ const layersToShow = (
   heading: View
 ): DrawnLayers =>
   Option.match(screen, {
-    onNone: () => redrawn(drawn, drawn.aheadAt, () => view),
+    onNone: () =>
+      redrawn(
+        drawn,
+        drawn.aheadAt,
+        drawn.views.map(() => view)
+      ),
     onSome: (measured) => {
       const isCovered = isCoveredAt(view, heading, viewBox, measured);
       const redraws = drawn.views.map((drawnView) =>
@@ -247,21 +252,22 @@ const layersToShow = (
       );
       const ahead = Array.findFirstIndex(
         redraws,
-        (redraw) => redraw.kind === "ahead"
+        Option.exists(({ due }) => due === "ahead")
       ).pipe(Option.filter(() => !isAheadAtView));
       return redrawn(
         drawn,
         Option.as(ahead, view).pipe(Option.orElse(() => drawn.aheadAt)),
-        (drawnView, index) => {
-          const redraw = redraws[index] ?? KEEP;
-          if (
-            redraw.kind === "now" ||
-            (redraw.kind === "ahead" && Option.contains(ahead, index))
-          ) {
-            return redraw.at;
-          }
-          return drawnView;
-        }
+        Array.zipWith(drawn.views, redraws, (drawnView, redraw) => ({
+          drawnView,
+          redraw,
+        })).map(({ drawnView, redraw }, index) =>
+          redraw.pipe(
+            Option.filter(
+              ({ due }) => due === "now" || Option.contains(ahead, index)
+            ),
+            Option.match({ onNone: () => drawnView, onSome: ({ at }) => at })
+          )
+        )
       );
     },
   });
