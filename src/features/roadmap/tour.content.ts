@@ -15,8 +15,20 @@ export const TOUR_STEPS: TourSteps = [
     text: "そのほかの項目は、開いて進み具合をつけられます。",
   },
   {
+    spot: { ids: ["start"], kind: "readLater" },
+    text: "「あとで読む」に保存した文章は、メニューのしおりのボタンから開けます。",
+  },
+  {
     spot: { ids: ["start"], kind: "guide" },
-    text: "メニューの看板のボタンから、やりたいことに合わせて探せます。それでは、始めましょう。",
+    text: "看板のボタンからは、やりたいことに合わせて項目を探せます。",
+  },
+  {
+    spot: { ids: ["start"], kind: "search" },
+    text: "虫めがねのボタンからは、言葉で項目を検索できます。",
+  },
+  {
+    spot: { ids: ["start"], kind: "farewell" },
+    text: "案内は以上です。気になる項目から、自由に始めてください。いってらっしゃい！",
   },
 ];
 

@@ -4,6 +4,7 @@ import { TOUR_GEOMETRY } from "./map.tuning.ts";
 import type { Tour, TourStep } from "./tour.ts";
 import {
   cardPlacement,
+  centredPlacement,
   CLOSED_TOUR,
   dialogStageOf,
   nextTourChange,
@@ -209,6 +210,26 @@ describe(cardPlacement, () => {
     ).toStrictEqual({
       x: screen.width - screenMargin - card.width,
       y: 300 + cardGap,
+    });
+  });
+});
+
+describe(centredPlacement, () => {
+  const { screenMargin } = TOUR_GEOMETRY;
+  const card = { height: 200, width: 300 };
+  const screen = { height: 900, width: 1400 };
+
+  it("should place the card in the middle of the screen when it fits", () => {
+    expect(centredPlacement(card, screen)).toStrictEqual({
+      x: 550,
+      y: 350,
+    });
+  });
+
+  it("should keep the card inside the margins when the screen is smaller than it", () => {
+    expect(centredPlacement(card, { height: 100, width: 100 })).toStrictEqual({
+      x: screenMargin,
+      y: screenMargin,
     });
   });
 });

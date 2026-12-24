@@ -848,12 +848,12 @@ const usePageKeys = (
   }, []);
 };
 
-/** What a tour step leaves undimmed on the map, nothing where it lights up a button. */
+/** What a tour step leaves undimmed on the map, nothing where it lights up no item. */
 const tourBoxOf = (spot: TourSpot): Bounds | null => {
-  if (spot.kind === "guide") {
-    return null;
+  if (spot.kind === "items") {
+    return litBoxOf(LAYOUT.nodes, spot.ids);
   }
-  return litBoxOf(LAYOUT.nodes, spot.ids);
+  return null;
 };
 
 interface RoadmapPageProps {
@@ -899,6 +899,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   const highlightBarRef = useRef<HTMLElement | null>(null);
   const startGuideButtonRef = useRef<HTMLButtonElement | null>(null);
   const readLaterButtonRef = useRef<HTMLButtonElement | null>(null);
+  const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const highlightListButtonRef = useRef<HTMLButtonElement | null>(null);
   // The button the guide was opened with, which takes focus back when it closes.
   const guideOpener = useRef<HTMLButtonElement | null>(null);
@@ -1388,9 +1389,12 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   });
 
   const tourLitRefs = {
+    farewell: undefined,
     guide: startGuideButtonRef,
     items: tourHoleRef,
-  } satisfies Record<TourSpot["kind"], RefObject<Element | null>>;
+    readLater: readLaterButtonRef,
+    search: searchButtonRef,
+  } satisfies Record<TourSpot["kind"], RefObject<Element | null> | undefined>;
 
   // The tour dims the map itself, so what is highlighted waits under it.
   const drawOverlay = (): ReactNode => {
@@ -1508,6 +1512,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
           onStartGuide={openStartGuide}
           readLaterButtonRef={readLaterButtonRef}
           readLaterCount={readLater.length}
+          searchButtonRef={searchButtonRef}
           startGuideButtonRef={startGuideButtonRef}
           startGuideHint={<StartGuideHint isShown={startHint === "shown"} />}
         />

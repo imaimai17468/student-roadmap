@@ -8,11 +8,13 @@ import type { Rect, Size } from "./viewport.ts";
 
 /**
  * What a step of the map tour lights up while the map shows the items `ids`:
- * the items themselves, or the button that opens the guide to where to start.
+ * the items themselves, the button that opens the lessons saved to read later,
+ * the guide to where to start or the search, or, on the step that sends the
+ * reader off, nothing.
  */
 export interface TourSpot {
   readonly ids: Array.NonEmptyReadonlyArray<string>;
-  readonly kind: "guide" | "items";
+  readonly kind: "farewell" | "guide" | "items" | "readLater" | "search";
 }
 
 /** One step of the map tour: what it lights up, and what it says about it. */
@@ -140,6 +142,15 @@ export const tourFrame = (rect: Rect): TourFrame => ({
     width: rect.width - TOUR_GEOMETRY.screenMargin * 2,
   },
 });
+
+/** The top left corner of the explanation, `card` in size, in the middle of a `screen` of that size and kept off its edges. */
+export const centredPlacement = (card: Size, screen: Size): Point => {
+  const { screenMargin } = TOUR_GEOMETRY;
+  return {
+    x: Math.max(screenMargin, (screen.width - card.width) / 2),
+    y: Math.max(screenMargin, (screen.height - card.height) / 2),
+  };
+};
 
 /**
  * The top left corner of the explanation, `card` in size, beside `hole`, the

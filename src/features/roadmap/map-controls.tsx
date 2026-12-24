@@ -38,6 +38,8 @@ interface MapControlsProps {
   readonly readLaterButtonRef: Ref<HTMLButtonElement>;
   /** How many lessons are saved to read later. */
   readonly readLaterCount: number;
+  /** The button that opens the search, which the tour's explanation sits beside. */
+  readonly searchButtonRef: Ref<HTMLButtonElement>;
   /** The button that opens the guide, which takes focus back when the guide closes. */
   readonly startGuideButtonRef: Ref<HTMLButtonElement>;
   /** What points at the button that opens the guide. */
@@ -63,6 +65,7 @@ export const MapControls = ({
   onZoomOut,
   readLaterButtonRef,
   readLaterCount,
+  searchButtonRef,
   startGuideButtonRef,
   startGuideHint,
 }: MapControlsProps) => (
@@ -77,15 +80,17 @@ export const MapControls = ({
       </HintedIconButton>
     </div>
     <div aria-label="項目への入口" className={GROUP_CLASS} role="toolbar">
-      <HintedIconButton
-        side={hintSide}
-        buttonRef={readLaterButtonRef}
-        label={READ_LATER_COPY.open(readLaterCount)}
-        onPress={onReadLater}
-      >
-        <SavedBookmark isSaved={readLaterCount > 0} />
-      </HintedIconButton>
-      <div className="relative" data-start-guide-control="">
+      <div data-map-entry="readLater">
+        <HintedIconButton
+          side={hintSide}
+          buttonRef={readLaterButtonRef}
+          label={READ_LATER_COPY.open(readLaterCount)}
+          onPress={onReadLater}
+        >
+          <SavedBookmark isSaved={readLaterCount > 0} />
+        </HintedIconButton>
+      </div>
+      <div className="relative" data-map-entry="guide">
         {startGuideHint}
         <HintedIconButton
           side={hintSide}
@@ -96,13 +101,16 @@ export const MapControls = ({
           <SignpostIcon />
         </HintedIconButton>
       </div>
-      <HintedIconButton
-        side={hintSide}
-        label={SEARCH_COPY.label}
-        onPress={onSearch}
-      >
-        <SearchIcon />
-      </HintedIconButton>
+      <div data-map-entry="search">
+        <HintedIconButton
+          side={hintSide}
+          buttonRef={searchButtonRef}
+          label={SEARCH_COPY.label}
+          onPress={onSearch}
+        >
+          <SearchIcon />
+        </HintedIconButton>
+      </div>
     </div>
     <div aria-label="表示の操作" className={GROUP_CLASS} role="toolbar">
       <HintedIconButton side={hintSide} label="拡大" onPress={onZoomIn}>

@@ -1899,8 +1899,10 @@ html:has([data-map-canvas]) {
   visibility: hidden;
 }
 
-/* The step about the guide to where to start lights up its button, which stands outside the map. */
-[data-map-tour-spot="guide"] [data-start-guide-control] {
+/* A step about one of the ways to an item lights up its button, which stands outside the map. */
+[data-map-tour-spot="readLater"] [data-map-entry="readLater"],
+[data-map-tour-spot="guide"] [data-map-entry="guide"],
+[data-map-tour-spot="search"] [data-map-entry="search"] {
   visibility: visible;
   outline: 2px solid var(--strong);
   outline-offset: 4px;
