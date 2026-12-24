@@ -16,12 +16,9 @@ interface MapTourProps {
   /** Where the step is in the tour, counted from 0. */
   readonly index: number;
   readonly isLast: boolean;
-  /** The outline round the lit items, which the explanation sits beside. */
-  readonly holeRef: RefObject<SVGRectElement | null>;
-  /** Called when the reader asks, on the last step, to be shown where to start. */
-  readonly onChooseGoal: () => void;
-  /** Called when the reader would rather look around the map, on the last step. */
-  readonly onExplore: () => void;
+  /** What the step lights up, which the explanation sits beside. */
+  readonly litRef: RefObject<Element | null>;
+  /** Called when the reader moves past the step, which on the last one ends the tour. */
   readonly onNext: () => void;
   readonly onSkip: () => void;
   readonly stepCount: number;
@@ -35,15 +32,13 @@ const showModal = showModalFocusing("[data-map-tour-next]");
 /**
  * The tour's explanation, a modal dialog placed beside the lit items. Focus
  * moves to 「次へ」 on every step, Enter and → move on, and Escape skips the
- * rest of the tour. The last step asks how to start instead: from what the
- * reader wants, which takes the focus, or by looking around the map.
+ * rest of the tour. The last step has 「はじめる」 in its place, which ends the
+ * tour on the map.
  */
 export const MapTour = ({
-  holeRef,
+  litRef,
   index,
   isLast,
-  onChooseGoal,
-  onExplore,
   onNext,
   onSkip,
   stepCount,
@@ -75,12 +70,12 @@ export const MapTour = ({
   useLayoutEffect(() => {
     const place = () => {
       const dialog = dialogRef.current;
-      const hole = holeRef.current;
-      if (dialog === null || hole === null) {
+      const lit = litRef.current;
+      if (dialog === null || lit === null) {
         return;
       }
       const at = cardPlacement(
-        hole.getBoundingClientRect(),
+        lit.getBoundingClientRect(),
         { height: dialog.offsetHeight, width: dialog.offsetWidth },
         { height: window.innerHeight, width: window.innerWidth }
       );
@@ -132,8 +127,8 @@ export const MapTour = ({
         >
           {text}
         </p>
-        {!isLast && (
-          <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3">
+          {!isLast && (
             <Button
               className="-ml-2"
               onClick={onSkip}
@@ -142,32 +137,23 @@ export const MapTour = ({
             >
               {TOUR_COPY.skip}
             </Button>
-            <Button
-              data-map-tour-next=""
-              onClick={onNext}
-              ref={focusNext}
-              size="sm"
-            >
-              {TOUR_COPY.next}
-              <ChevronRightIcon aria-hidden="true" />
-            </Button>
-          </div>
-        )}
-        {isLast && (
-          <div className="flex flex-wrap items-center justify-end gap-3">
-            <Button onClick={onExplore} size="sm" variant="outline">
-              {TOUR_COPY.explore}
-            </Button>
-            <Button
-              data-map-tour-next=""
-              onClick={onChooseGoal}
-              ref={focusNext}
-              size="sm"
-            >
-              {TOUR_COPY.chooseGoal}
-            </Button>
-          </div>
-        )}
+          )}
+          <Button
+            className="ml-auto"
+            data-map-tour-next=""
+            onClick={onNext}
+            ref={focusNext}
+            size="sm"
+          >
+            {isLast && TOUR_COPY.start}
+            {!isLast && (
+              <>
+                {TOUR_COPY.next}
+                <ChevronRightIcon aria-hidden="true" />
+              </>
+            )}
+          </Button>
+        </div>
       </div>
     </dialog>
   );

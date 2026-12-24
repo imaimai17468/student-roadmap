@@ -85,7 +85,7 @@ export const MapControls = ({
       >
         <SavedBookmark isSaved={readLaterCount > 0} />
       </HintedIconButton>
-      <div className="relative">
+      <div className="relative" data-start-guide-control="">
         {startGuideHint}
         <HintedIconButton
           side={hintSide}
