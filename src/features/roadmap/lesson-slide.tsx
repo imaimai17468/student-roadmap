@@ -162,14 +162,20 @@ export const LessonSlide = ({
        * has no room for all four in a row, so 「文字の演出」 takes a row of
        * its own over the others there.
        */}
-      <div className="flex shrink-0 flex-wrap items-center gap-x-2">
+      <div
+        className="flex shrink-0 flex-wrap items-center gap-x-2"
+        data-lesson-controls=""
+      >
         <p
           className="mr-auto text-sm whitespace-nowrap text-muted-foreground tabular-nums sm:mr-0 sm:text-base"
           data-lesson-place=""
         >
           {place.at} / {place.total}
         </p>
-        <div className="order-first basis-full sm:order-0 sm:mr-auto sm:basis-auto">
+        <div
+          className="order-first basis-full sm:order-0 sm:mr-auto sm:basis-auto"
+          data-lesson-effect=""
+        >
           <LessonTextEffect
             className="relative z-10 -ml-2 cursor-pointer sm:ml-0"
             effect={screen.textEffect}

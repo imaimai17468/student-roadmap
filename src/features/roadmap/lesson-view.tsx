@@ -176,13 +176,17 @@ export const LessonView = ({
       aria-labelledby="lesson-title"
       className="fixed inset-0 z-10 flex flex-col gap-4 overflow-y-auto bg-map-surface p-4 text-card-foreground sm:p-6"
       data-dotted-surface=""
+      data-lesson-view={mode}
       ref={viewRef}
     >
       <AddressBar
         path={slidePath(id, here)}
         title={pageTitle(slideTitle(title, here, total))}
       />
-      <div className="flex items-center justify-between gap-3">
+      <div
+        className="flex items-center justify-between gap-3"
+        data-lesson-head=""
+      >
         <Button
           className="-ml-2"
           data-lesson-part="menu"
@@ -201,7 +205,7 @@ export const LessonView = ({
         />
       </div>
 
-      <div className="flex min-h-0 flex-1">
+      <div className="flex min-h-0 flex-1" data-lesson-frame="">
         <div
           className="relative flex w-full flex-col"
           data-lesson-card=""
@@ -309,7 +313,7 @@ export const LessonView = ({
         </div>
       </div>
 
-      <div className="flex shrink-0 justify-end gap-2">
+      <div className="flex shrink-0 justify-end gap-2" data-lesson-actions="">
         <LessonShare
           onShare={() => {
             onShare(placeReached(), total);

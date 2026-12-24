@@ -1725,6 +1725,108 @@ html:has([data-map-canvas]) {
   }
 }
 
+/*
+ * A window as short as a phone held sideways leaves the line no room once the
+ * band, 「完了」 and the gaps have theirs. There the band, its notch and the
+ * guide shrink by half, whose halftone squares become 1px, the guide's name
+ * and the note under 「完了」 are left out, and the gaps close up.
+ */
+@media (max-height: 30.5rem) {
+  [data-lesson-view] {
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+  }
+
+  [data-lesson-card] {
+    --band-scale: 0.5;
+  }
+
+  [data-lesson-card] [data-lesson-title] {
+    -webkit-line-clamp: 1;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  [data-lesson-guide] {
+    padding-top: calc((var(--notch-height) - 2.75rem) / 2);
+  }
+
+  [data-lesson-guide] img {
+    width: 2.75rem;
+  }
+
+  [data-lesson-guide] span,
+  [data-lesson-finish-note] {
+    display: none;
+  }
+
+  [data-lesson-card-body] {
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  [data-lesson-finish] {
+    width: 5.5rem;
+    grid-template-rows: 2.375rem;
+  }
+
+  [data-lesson-share] {
+    width: calc(2.375rem + 2px);
+  }
+}
+
+/*
+ * In a window short and narrow at once, such as a laptop's zoomed in to 300%,
+ * the controls wrap into rows that leave the line no room again, so there the
+ * card grows as tall as the line needs and the page scrolls.
+ */
+@media (max-height: 30.5rem) and (max-width: 34.99rem) {
+  [data-lesson-view="slide"] [data-lesson-frame] {
+    flex: 1 0 auto;
+  }
+}
+
+/*
+ * Where that window is also wide enough, the lesson's controls stand in one
+ * row, and sharing and 「完了」 take the end of it, over the card's lower right
+ * corner, rather than a row under the card. The whole text has no such row, so
+ * there they stay under it.
+ */
+@media (max-height: 30.5rem) and (min-width: 35rem) {
+  [data-lesson-view="slide"] {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  [data-lesson-view="slide"] [data-lesson-frame],
+  [data-lesson-view="slide"] [data-lesson-actions] {
+    grid-area: 2 / 1;
+  }
+
+  [data-lesson-view="slide"] [data-lesson-actions] {
+    z-index: 10;
+    place-self: end;
+    padding: 0 0.75rem 0.375rem 0;
+  }
+
+  [data-lesson-controls] {
+    flex-wrap: nowrap;
+    min-height: 2.75rem;
+    padding-right: 8.75rem;
+  }
+
+  [data-lesson-place] {
+    margin-right: 0;
+  }
+
+  [data-lesson-effect] {
+    flex-basis: auto;
+    order: 0;
+    margin-right: auto;
+  }
+}
+
 :is([data-lesson-finish], [data-lesson-share]):focus-visible {
   outline: 2px solid var(--strong);
   outline-offset: 2px;
