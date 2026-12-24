@@ -11,7 +11,6 @@ import {
   useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
-import type { UserWithEmail } from "@/domain/user";
 import { endSession } from "@/shared/infrastructure/auth/client";
 import { signIn } from "@/shared/infrastructure/auth/sign-in/sign-in";
 import { AccountControl } from "./account-control.tsx";
@@ -38,13 +37,7 @@ import { DetailActions } from "./detail-actions.tsx";
 import { boxPlaceOf } from "./detail-meta.ts";
 import type { Glide } from "./glide.ts";
 import { glideFrame, heldGlide } from "./glide.ts";
-import type {
-  Bounds,
-  MarkedKind,
-  NodeMode,
-  Point,
-  RoadmapNode,
-} from "./graph.ts";
+import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
 import { HintedIconButton } from "./hinted-icon-button.tsx";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
@@ -143,13 +136,7 @@ import {
 import { createTourSeenStore } from "./tour-seen-store.ts";
 import { TourSpotlight } from "./tour-spotlight.tsx";
 import { TOUR_STEPS } from "./tour.content.ts";
-import type {
-  DialogStage,
-  Tour,
-  TourSpot,
-  TourStep,
-  TourSteps,
-} from "./tour.ts";
+import type { DialogStage, Tour } from "./tour.ts";
 import {
   CLOSED_TOUR,
   dialogStageOf,
@@ -158,7 +145,6 @@ import {
   startedTour,
   surfaceOf,
   tourFrame,
-  tourSpotOf,
   tourTargetsOf,
 } from "./tour.ts";
 import { TrailReturn } from "./trail-return.tsx";
@@ -693,7 +679,6 @@ const useGlidingView = () => {
  */
 const useMapTour = (
   opening: Opening,
-  steps: TourSteps,
   coverStage: DialogStage,
   mapRef: RefObject<HTMLDivElement | null>,
   moveView: (update: ViewUpdate, anchor: Point) => void,
@@ -710,7 +695,7 @@ const useMapTour = (
   const shown = shownTourOf(
     tour,
     hasSeen || !isMapStill || coverStage === "open" || opening.kind !== "map",
-    steps
+    TOUR_STEPS
   );
   const targets = tourTargetsOf(shown);
 
@@ -748,7 +733,7 @@ const useMapTour = (
   return {
     finish,
     next: (shownIndex: number) => {
-      const change = nextTourChange(shownIndex, steps);
+      const change = nextTourChange(shownIndex, TOUR_STEPS);
       if (change.kind === "finish") {
         finish();
       } else {
@@ -758,7 +743,7 @@ const useMapTour = (
     onMapOpened,
     replay: () => {
       beforeReplay();
-      setTour(startedTour(steps));
+      setTour(startedTour(TOUR_STEPS));
     },
     shown,
     skip: () => {
@@ -857,21 +842,6 @@ const usePageKeys = (
   }, []);
 };
 
-/** What a tour step leaves undimmed on the map, nothing where it lights up a button. */
-const tourBoxOf = ({ spot }: TourStep): Bounds | null => {
-  if (spot.kind === "account") {
-    return null;
-  }
-  return litBoxOf(LAYOUT.nodes, spot.ids);
-};
-
-const accountStageOf = (user: UserWithEmail | null) => {
-  if (user === null) {
-    return "unlinked";
-  }
-  return "linked";
-};
-
 interface RoadmapPageProps {
   /** What the address the reader came by opens. */
   readonly opening?: Opening;
@@ -879,8 +849,6 @@ interface RoadmapPageProps {
 
 export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   const { currentUser } = useShared();
-  const account = accountStageOf(currentUser);
-  const tourSteps = TOUR_STEPS[account];
   useAccountSync(currentUser?.id);
   const { changeView, glideTo, openAt, restingView } = useGlidingView();
   const {
@@ -931,7 +899,6 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   const lastInput = useRef<InputKind>("pointer");
   const mapRef = useRef<HTMLDivElement | null>(null);
   const tourHoleRef = useRef<SVGRectElement | null>(null);
-  const accountControlRef = useRef<HTMLDivElement | null>(null);
   const progress = useSyncExternalStore(
     progressStore.subscribe,
     progressStore.getSnapshot,
@@ -1279,17 +1246,9 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     replay: replayTour,
     shown: shownTour,
     skip: skipTour,
-  } = useMapTour(
-    opening,
-    tourSteps,
-    coverStage,
-    mapRef,
-    moveView,
-    close,
-    () => {
-      setStartHint("shown");
-    }
-  );
+  } = useMapTour(opening, coverStage, mapRef, moveView, close, () => {
+    setStartHint("shown");
+  });
 
   const openMap = useCallback(
     (opened: View) => {
@@ -1415,17 +1374,12 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     },
   });
 
-  const tourLitRefs = {
-    account: accountControlRef,
-    items: tourHoleRef,
-  } satisfies Record<TourSpot["kind"], RefObject<Element | null>>;
-
   // The tour dims the map itself, so what is highlighted waits under it.
   const drawOverlay = (): ReactNode => {
     if (shownTour.kind === "open") {
       return (
         <TourSpotlight
-          box={tourBoxOf(shownTour.step)}
+          box={litBoxOf(LAYOUT.nodes, shownTour.step.targets)}
           dimmed={DIMMED_AREA}
           holeRef={tourHoleRef}
         />
@@ -1451,7 +1405,6 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     <div
       className="relative isolate h-dvh w-full overflow-hidden bg-map-surface"
       data-map-tour-open={shownTour.kind === "open"}
-      data-map-tour-spot={tourSpotOf(shownTour)}
     >
       <h1 className="sr-only">{PAGE_COPY.title}</h1>
       {lessonStage !== "open" && <AddressBar {...addressOf(selectedId)} />}
@@ -1515,7 +1468,6 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
           hintSide={hintSide}
           accountControl={
             <AccountControl
-              controlRef={accountControlRef}
               hintSide={hintSide}
               onLink={handleLink}
               onUnlink={handleUnlink}
@@ -1703,9 +1655,9 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
 
       {shownTour.kind === "open" && (
         <MapTour
-          litRef={tourLitRefs[shownTour.step.spot.kind]}
+          holeRef={tourHoleRef}
           index={shownTour.index}
-          isLast={shownTour.index === tourSteps.length - 1}
+          isLast={shownTour.index === TOUR_STEPS.length - 1}
           onChooseGoal={() => {
             finishTour();
             openStartGuide();
@@ -1715,7 +1667,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
             showNextTourStep(shownTour.index);
           }}
           onSkip={skipTour}
-          stepCount={tourSteps.length}
+          stepCount={TOUR_STEPS.length}
           text={shownTour.step.text}
           viewStore={viewStore}
         />

@@ -1,41 +1,25 @@
-import type { TourStep, TourSteps } from "./tour.ts";
+import type { Array } from "effect";
+import type { TourStep } from "./tour.ts";
 
-const START_STEP: TourStep = {
-  spot: { ids: ["start"], kind: "items" },
-  text: "どこから始めますか？",
-};
-
-/** The steps about the map itself, which every tour opens with. */
-const MAP_STEPS: TourSteps = [
+/** The map tour's steps, in the order they are shown, each naming the items it lights up. */
+export const TOUR_STEPS: Array.NonEmptyReadonlyArray<TourStep> = [
   {
-    spot: { ids: ["start", "expertise-intro"], kind: "items" },
+    targets: ["start", "expertise-intro"],
     text: "線は、項目のつながりとおすすめの順番です。どの項目からでも始められます。",
   },
   {
-    spot: { ids: ["expertise-intro"], kind: "items" },
+    targets: ["expertise-intro"],
     text: "項目によっては、案内役と話しながら学べます。",
   },
   {
-    spot: { ids: ["tm-frontend"], kind: "items" },
+    targets: ["tm-frontend"],
     text: "そのほかの項目は、開いて進み具合をつけられます。",
   },
+  {
+    targets: ["start"],
+    text: "どこから始めますか？",
+  },
 ];
-
-/**
- * The map tour's steps, in the order they are shown, by whether an account is
- * linked: a reader who linked one is not told that they can.
- */
-export const TOUR_STEPS = {
-  linked: [...MAP_STEPS, START_STEP],
-  unlinked: [
-    ...MAP_STEPS,
-    {
-      spot: { kind: "account" },
-      text: "Googleと連携すると、進み具合を他のデバイスと共有できます。",
-    },
-    START_STEP,
-  ],
-} satisfies Record<string, TourSteps>;
 
 export const TOUR_COPY = {
   chooseGoal: "やりたいことから選ぶ",
