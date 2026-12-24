@@ -15,6 +15,13 @@
       "when": 1796284518006,
       "tag": "20261203075518_previous_chronomancer",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798088960136,
+      "tag": "20261224050920_romantic_george_stacy",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { useShared } from "@void/react";
 import type { ReactNode, RefObject } from "react";
 import {
   useCallback,
@@ -10,6 +11,17 @@ import {
   useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
+import type { UserWithEmail } from "@/domain/user";
+import { endSession } from "@/shared/infrastructure/auth/client";
+import { signIn } from "@/shared/infrastructure/auth/sign-in/sign-in";
+import { AccountControl } from "./account-control.tsx";
+import { createAccountLink } from "./account-link.ts";
+import {
+  createAccountSync,
+  createLastSeenStore,
+  SAVES_PATH,
+  savesRequest,
+} from "./account-sync.ts";
 import { AddressBar } from "./address-bar.tsx";
 import { breadcrumbOf } from "./breadcrumb.ts";
 import type { Celebration, CelebrationUpdate } from "./celebration.ts";
@@ -26,7 +38,13 @@ import { DetailActions } from "./detail-actions.tsx";
 import { boxPlaceOf } from "./detail-meta.ts";
 import type { Glide } from "./glide.ts";
 import { glideFrame, heldGlide } from "./glide.ts";
-import type { MarkedKind, NodeMode, Point, RoadmapNode } from "./graph.ts";
+import type {
+  Bounds,
+  MarkedKind,
+  NodeMode,
+  Point,
+  RoadmapNode,
+} from "./graph.ts";
 import { HintedIconButton } from "./hinted-icon-button.tsx";
 import { LessonStart } from "./lesson-start.tsx";
 import { LessonView } from "./lesson-view.tsx";
@@ -120,7 +138,13 @@ import {
 import { createTourSeenStore } from "./tour-seen-store.ts";
 import { TourSpotlight } from "./tour-spotlight.tsx";
 import { TOUR_STEPS } from "./tour.content.ts";
-import type { DialogStage, Tour } from "./tour.ts";
+import type {
+  DialogStage,
+  Tour,
+  TourSpot,
+  TourStep,
+  TourSteps,
+} from "./tour.ts";
 import {
   CLOSED_TOUR,
   dialogStageOf,
@@ -129,6 +153,7 @@ import {
   startedTour,
   surfaceOf,
   tourFrame,
+  tourSpotOf,
   tourTargetsOf,
 } from "./tour.ts";
 import { TrailReturn } from "./trail-return.tsx";
@@ -174,19 +199,19 @@ const browserStorage: ProgressStorage = {
   },
 };
 
-const progressStore = createProgressStore(browserStorage, {
+const ITEMS_ON_MAP = {
   kinds: new Map(NODES.map((node) => [node.id, node.mode.kind])),
-  mergedInto: MERGED_ITEMS,
-});
-
-const serverProgress = () => EMPTY_PROGRESS;
-
-const readLaterStore = createReadLaterStore(browserStorage, {
   lessonIds: new Set(
     NODES.filter((node) => node.mode.kind === "dialog").map((node) => node.id)
   ),
   mergedInto: MERGED_ITEMS,
-});
+};
+
+const progressStore = createProgressStore(browserStorage, ITEMS_ON_MAP);
+
+const serverProgress = () => EMPTY_PROGRESS;
+
+const readLaterStore = createReadLaterStore(browserStorage, ITEMS_ON_MAP);
 
 const serverReadLater = () => EMPTY_READ_LATER;
 
@@ -200,6 +225,93 @@ const toggleReadLater = (id: string, listed: ReadLater) => {
 /** Saves the lessons `ids` to read later, or takes them off where all of them are saved. */
 const toggleAllReadLater = (ids: readonly string[]) => {
   readLaterStore.save(allToggledReadLater(readLaterStore.getSnapshot(), ids));
+};
+
+/** How long, in milliseconds, a request for the account's saves may take before it counts as failed, so that none keeps a reader from signing out. */
+const SAVES_TIMEOUT = 10_000;
+
+const accountSync = createAccountSync(
+  {
+    device: {
+      read: () => ({
+        progress: progressStore.getSnapshot(),
+        readLater: readLaterStore.getSnapshot(),
+      }),
+      save: ({ progress, readLater }) => {
+        const saved = [
+          progressStore.replace(progress),
+          readLaterStore.save(readLater),
+        ];
+        return saved.every(Boolean);
+      },
+    },
+    now: () => Date.now(),
+    request: (body) =>
+      fetch(SAVES_PATH, {
+        ...savesRequest(body),
+        signal: AbortSignal.timeout(SAVES_TIMEOUT),
+      }),
+    seen: createLastSeenStore(browserStorage, ITEMS_ON_MAP),
+  },
+  ITEMS_ON_MAP
+);
+
+const { link: handleLink, unlink: handleUnlink } = createAccountLink({
+  endSession,
+  page: {
+    path: () => window.location.pathname,
+    reload: () => {
+      window.location.reload();
+    },
+  },
+  send: accountSync.push,
+  signIn,
+});
+
+/**
+ * Keeps this device's saves and those of `account` the same while the page is
+ * open: takes the account's in when the page opens and whenever the reader
+ * comes back to it, and sends each change as it is made. Nobody is signed in
+ * where there is no `account`.
+ */
+const useAccountSync = (account: string | undefined) => {
+  const onChange = useEffectEvent(() => {
+    if (account !== undefined) {
+      void accountSync.push(account);
+    }
+  });
+  const onShown = useEffectEvent(() => {
+    if (account !== undefined && document.visibilityState === "visible") {
+      void accountSync.pull(account);
+    }
+  });
+
+  useEffect(() => {
+    const handleShown = () => {
+      onShown();
+    };
+    handleShown();
+    document.addEventListener("visibilitychange", handleShown);
+    return () => {
+      document.removeEventListener("visibilitychange", handleShown);
+    };
+  }, []);
+
+  useEffect(
+    () =>
+      progressStore.subscribe(() => {
+        onChange();
+      }),
+    []
+  );
+
+  useEffect(
+    () =>
+      readLaterStore.subscribe(() => {
+        onChange();
+      }),
+    []
+  );
 };
 
 const tourSeenStore = createTourSeenStore(browserStorage);
@@ -556,6 +668,7 @@ const useGlidingView = () => {
  */
 const useMapTour = (
   opening: Opening,
+  steps: TourSteps,
   coverStage: DialogStage,
   mapRef: RefObject<HTMLDivElement | null>,
   moveView: (update: ViewUpdate, anchor: Point) => void,
@@ -572,7 +685,7 @@ const useMapTour = (
   const shown = shownTourOf(
     tour,
     hasSeen || !isMapStill || coverStage === "open" || opening.kind !== "map",
-    TOUR_STEPS
+    steps
   );
   const targets = tourTargetsOf(shown);
 
@@ -610,7 +723,7 @@ const useMapTour = (
   return {
     finish,
     next: (shownIndex: number) => {
-      const change = nextTourChange(shownIndex, TOUR_STEPS);
+      const change = nextTourChange(shownIndex, steps);
       if (change.kind === "finish") {
         finish();
       } else {
@@ -620,7 +733,7 @@ const useMapTour = (
     onMapOpened,
     replay: () => {
       beforeReplay();
-      setTour(startedTour(TOUR_STEPS));
+      setTour(startedTour(steps));
     },
     shown,
     skip: () => {
@@ -719,12 +832,31 @@ const usePageKeys = (
   }, []);
 };
 
+/** What a tour step leaves undimmed on the map, nothing where it lights up a button. */
+const tourBoxOf = ({ spot }: TourStep): Bounds | null => {
+  if (spot.kind === "account") {
+    return null;
+  }
+  return litBoxOf(LAYOUT.nodes, spot.ids);
+};
+
+const accountStageOf = (user: UserWithEmail | null) => {
+  if (user === null) {
+    return "unlinked";
+  }
+  return "linked";
+};
+
 interface RoadmapPageProps {
   /** What the address the reader came by opens. */
   readonly opening?: Opening;
 }
 
 export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
+  const { currentUser } = useShared();
+  const account = accountStageOf(currentUser);
+  const tourSteps = TOUR_STEPS[account];
+  useAccountSync(currentUser?.id);
   const { changeView, glideTo, openAt, restingView } = useGlidingView();
   const {
     celebration,
@@ -769,6 +901,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
   const lastInput = useRef<InputKind>("pointer");
   const mapRef = useRef<HTMLDivElement | null>(null);
   const tourHoleRef = useRef<SVGRectElement | null>(null);
+  const accountControlRef = useRef<HTMLDivElement | null>(null);
   const progress = useSyncExternalStore(
     progressStore.subscribe,
     progressStore.getSnapshot,
@@ -1116,9 +1249,17 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     replay: replayTour,
     shown: shownTour,
     skip: skipTour,
-  } = useMapTour(opening, coverStage, mapRef, moveView, close, () => {
-    setStartHint("shown");
-  });
+  } = useMapTour(
+    opening,
+    tourSteps,
+    coverStage,
+    mapRef,
+    moveView,
+    close,
+    () => {
+      setStartHint("shown");
+    }
+  );
 
   const openMap = useCallback(
     (opened: View) => {
@@ -1244,12 +1385,17 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     },
   });
 
+  const tourLitRefs = {
+    account: accountControlRef,
+    items: tourHoleRef,
+  } satisfies Record<TourSpot["kind"], RefObject<Element | null>>;
+
   // The tour dims the map itself, so what is highlighted waits under it.
   const drawOverlay = (): ReactNode => {
     if (shownTour.kind === "open") {
       return (
         <TourSpotlight
-          box={litBoxOf(LAYOUT.nodes, shownTour.step.targets)}
+          box={tourBoxOf(shownTour.step)}
           dimmed={DIMMED_AREA}
           holeRef={tourHoleRef}
         />
@@ -1275,6 +1421,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
     <div
       className="relative isolate h-dvh w-full overflow-hidden bg-map-surface"
       data-map-tour-open={shownTour.kind === "open"}
+      data-map-tour-spot={tourSpotOf(shownTour)}
     >
       <h1 className="sr-only">{PAGE_COPY.title}</h1>
       {lessonStage !== "open" && <AddressBar {...addressOf(selectedId)} />}
@@ -1335,6 +1482,14 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
         inert={lessonStage === "open"}
       >
         <MapControls
+          accountControl={
+            <AccountControl
+              controlRef={accountControlRef}
+              onLink={handleLink}
+              onUnlink={handleUnlink}
+              user={currentUser}
+            />
+          }
           onFit={fit}
           onZoomIn={() => {
             changeView((current) => zoomAt(current, ZOOM_STEP, VIEW_CENTER));
@@ -1516,9 +1671,9 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
 
       {shownTour.kind === "open" && (
         <MapTour
-          holeRef={tourHoleRef}
+          litRef={tourLitRefs[shownTour.step.spot.kind]}
           index={shownTour.index}
-          isLast={shownTour.index === TOUR_STEPS.length - 1}
+          isLast={shownTour.index === tourSteps.length - 1}
           onChooseGoal={() => {
             finishTour();
             openStartGuide();
@@ -1528,7 +1683,7 @@ export const RoadmapPage = ({ opening = MAP_OPENING }: RoadmapPageProps) => {
             showNextTourStep(shownTour.index);
           }}
           onSkip={skipTour}
-          stepCount={TOUR_STEPS.length}
+          stepCount={tourSteps.length}
           text={shownTour.step.text}
           viewStore={viewStore}
         />

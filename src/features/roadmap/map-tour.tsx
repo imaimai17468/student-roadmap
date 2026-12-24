@@ -16,8 +16,8 @@ interface MapTourProps {
   /** Where the step is in the tour, counted from 0. */
   readonly index: number;
   readonly isLast: boolean;
-  /** The outline round the lit items, which the explanation sits beside. */
-  readonly holeRef: RefObject<SVGRectElement | null>;
+  /** What the step lights up, which the explanation sits beside. */
+  readonly litRef: RefObject<Element | null>;
   /** Called when the reader asks, on the last step, to be shown where to start. */
   readonly onChooseGoal: () => void;
   /** Called when the reader would rather look around the map, on the last step. */
@@ -39,7 +39,7 @@ const showModal = showModalFocusing("[data-map-tour-next]");
  * reader wants, which takes the focus, or by looking around the map.
  */
 export const MapTour = ({
-  holeRef,
+  litRef,
   index,
   isLast,
   onChooseGoal,
@@ -75,12 +75,12 @@ export const MapTour = ({
   useLayoutEffect(() => {
     const place = () => {
       const dialog = dialogRef.current;
-      const hole = holeRef.current;
-      if (dialog === null || hole === null) {
+      const lit = litRef.current;
+      if (dialog === null || lit === null) {
         return;
       }
       const at = cardPlacement(
-        hole.getBoundingClientRect(),
+        lit.getBoundingClientRect(),
         { height: dialog.offsetHeight, width: dialog.offsetWidth },
         { height: window.innerHeight, width: window.innerWidth }
       );

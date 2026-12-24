@@ -69,7 +69,9 @@ describe("auth client calls", () => {
           buildMemoryAuth(false)
         );
 
-        const failure = yield* Effect.promise(() => client.startGoogleSignIn());
+        const failure = yield* Effect.promise(() =>
+          client.startGoogleSignIn({ failed: "/login", signedIn: "/" })
+        );
         const bodies = yield* Effect.forEach(
           browser.sent(),
           (request) => Effect.promise(() => request.json()),
@@ -98,12 +100,30 @@ describe("auth client calls", () => {
         yield* Effect.promise(() => client.signUpWithEmail(ACCOUNT));
         const heldCookie = browser.cookie();
 
-        yield* Effect.promise(() => client.endSession());
+        const end = yield* Effect.promise(() => client.endSession());
         const session = yield* Effect.promise(() =>
           auth.api.getSession({ headers: new Headers({ cookie: heldCookie }) })
         );
 
-        expect(session).toBeNull();
+        expect([end, Option.fromNullishOr(session)]).toStrictEqual([
+          "ended",
+          Option.none(),
+        ]);
+      })
+  );
+
+  it.effect(
+    "should answer that the server refused when it ends no session",
+    () =>
+      Effect.gen(function* () {
+        const { client } = yield* loadClientAgainst(buildMemoryAuth(true));
+        vi.mocked(globalThis.fetch).mockResolvedValue(
+          Response.json({ message: "down" }, { status: 503 })
+        );
+
+        const end = yield* Effect.promise(() => client.endSession());
+
+        expect(end).toBe("refused");
       })
   );
 });

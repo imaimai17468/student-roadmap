@@ -77,6 +77,13 @@ describe(createProgressStore, () => {
     expect(items.get(PROGRESS_STORAGE_KEY)).toBe('{"a":"doing"}');
   });
 
+  it("should save the statuses given in place of the ones kept when they are replaced", () => {
+    const { items, storage } = memoryStorage('{"a":"done"}');
+    createProgressStore(storage, onMap).replace(new Map([["b", "doing"]]));
+
+    expect(items.get(PROGRESS_STORAGE_KEY)).toBe('{"b":"doing"}');
+  });
+
   it("should tell a subscriber when a status is set", () => {
     const store = createProgressStore(memoryStorage("{}").storage, onMap);
     const listener = vi.fn<() => void>();

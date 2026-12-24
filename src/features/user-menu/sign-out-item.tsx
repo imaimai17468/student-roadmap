@@ -1,9 +1,14 @@
 import { LogOut } from "lucide-react";
+import { toast } from "sonner";
 import { endSession } from "@/shared/infrastructure/auth/client";
 import { DropdownMenuItem } from "@/shared/ui/dropdown-menu";
 
 const handleSignOut = (): Promise<void> =>
-  endSession().then(() => {
+  endSession().then((end) => {
+    if (end === "refused") {
+      toast.error("Log out failed");
+      return;
+    }
     window.location.reload();
   });
 

@@ -36,6 +36,7 @@
     "paths": {
       "@/*": ["./src/*"],
       "@auth-schema": ["./.void/better-auth-schema.ts"],
+      "@schema": ["./src/db/schema.ts"],
       "void/db": ["./.void/db.d.ts"]
     }
   },

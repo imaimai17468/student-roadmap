@@ -16,6 +16,8 @@ import { START_GUIDE_COPY } from "./start-guide.content.ts";
 import { TOUR_COPY } from "./tour.content.ts";
 
 interface MapControlsProps {
+  /** The button that links an account, which stands last. */
+  readonly accountControl: ReactNode;
   readonly onFit: () => void;
   /** Opens the lessons saved to read later. */
   readonly onReadLater: () => void;
@@ -42,9 +44,10 @@ const GROUP_CLASS =
 
 /**
  * The map's square icon buttons, from the top: the tour's replay, the ways to
- * an item, and the zoom.
+ * an item, the zoom, and the account.
  */
 export const MapControls = ({
+  accountControl,
   onFit,
   onReadLater,
   onReplayTour,
@@ -106,5 +109,6 @@ export const MapControls = ({
         <MaximizeIcon />
       </HintedIconButton>
     </div>
+    {accountControl}
   </>
 );

@@ -11,12 +11,13 @@ import {
   startedTour,
   surfaceOf,
   tourFrame,
+  tourSpotOf,
   tourTargetsOf,
 } from "./tour.ts";
 
-const first: TourStep = { targets: ["a"], text: "一つ目" };
+const first: TourStep = { spot: { ids: ["a"], kind: "items" }, text: "一つ目" };
 const second: TourStep = {
-  targets: ["b", "c"],
+  spot: { ids: ["b", "c"], kind: "items" },
   text: "二つ目",
 };
 const steps: Array.NonEmptyReadonlyArray<TourStep> = [first, second];
@@ -65,6 +66,22 @@ describe(tourTargetsOf, () => {
 
   it("should hand back the same empty list each time when the tour stays closed", () => {
     expect(tourTargetsOf(CLOSED_TOUR)).toBe(tourTargetsOf(CLOSED_TOUR));
+  });
+});
+
+describe("a step that lights up the account's button", () => {
+  const account = startedTour([{ spot: { kind: "account" }, text: "連携" }]);
+
+  it("should light no item on the map when it is shown", () => {
+    expect(tourTargetsOf(account)).toStrictEqual([]);
+  });
+
+  it("should name what the tour lights up when it is open, and nothing when it is closed", () => {
+    expect([
+      tourSpotOf(account),
+      tourSpotOf(startedTour(steps)),
+      tourSpotOf(CLOSED_TOUR),
+    ]).toStrictEqual(["account", "items", "none"]);
   });
 });
 

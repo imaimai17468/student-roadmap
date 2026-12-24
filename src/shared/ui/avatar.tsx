@@ -12,6 +12,7 @@ const avatarVariants = cva(
       size: {
         default: "size-8",
         lg: "size-24 text-2xl",
+        sm: "size-7 text-xs",
       },
     },
     defaultVariants: {

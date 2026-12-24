@@ -23,6 +23,7 @@ describe(mutationTargets, () => {
       ".github/scripts/mutation-gate/mutation-gate.test.ts",
     ],
     ["page copy", "src/features/roadmap/roadmap.content.ts"],
+    ["the table declarations", "src/db/schema.ts"],
     ["drawing numbers picked by eye", "src/features/roadmap/map.tuning.ts"],
     ["a decorative shape", "src/features/roadmap/hand-line.shape.ts"],
     ["a component", "src/features/roadmap/roadmap-page.tsx"],

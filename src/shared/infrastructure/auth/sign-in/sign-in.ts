@@ -30,8 +30,8 @@ const signInAsDevUser =
 
 const signInWithGoogle =
   (client: SignInClient): SignIn =>
-  () =>
-    client.startGoogleSignIn().then(socialSignInOutcome);
+  (returnTo) =>
+    client.startGoogleSignIn(returnTo).then(socialSignInOutcome);
 
 /**
  * Vite replaces both `import.meta.env` reads with literals, so this call folds
@@ -51,8 +51,8 @@ const selectSignIn = (client: SignInClient): SignIn => {
  */
 export const createSignIn =
   (client: SignInClient): SignIn =>
-  () =>
-    selectSignIn(client)().catch(signInThrewOutcome);
+  (returnTo) =>
+    selectSignIn(client)(returnTo).catch(signInThrewOutcome);
 
 export const signIn: SignIn = createSignIn({
   signInWithEmail,

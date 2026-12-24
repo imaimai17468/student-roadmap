@@ -6,7 +6,7 @@ import type { MarkedKind, NodeMode } from "./graph.ts";
  * done, and a reflection item is touched. An item with none has not been
  * started.
  */
-const StartedSchema = Schema.Literals(["doing", "done", "touched"]);
+export const StartedSchema = Schema.Literals(["doing", "done", "touched"]);
 
 type Started = typeof StartedSchema.Type;
 

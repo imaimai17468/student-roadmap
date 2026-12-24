@@ -14,6 +14,7 @@ import {
   pointsAt,
   missedBy,
   missingFrom,
+  requestPayload,
   missingHeaders,
   readyUrlIn,
   repeatedChunking,
@@ -48,6 +49,30 @@ const unanswered: RouteResult = {
   path: "/login",
   reason: "timed out",
 };
+
+describe(requestPayload, () => {
+  const answer = { headers: {}, location: null, path: "/api/x", status: 401 };
+
+  it("should send the body as JSON when the route is a write", () => {
+    expect(
+      requestPayload({
+        ...answer,
+        body: { a: 1 },
+        marker: null,
+        method: "PATCH",
+      })
+    ).toStrictEqual({
+      body: '{"a":1}',
+      headers: { "Content-Type": "application/json" },
+    });
+  });
+
+  it("should send nothing beside the method when the route is a read", () => {
+    expect(
+      requestPayload({ ...answer, marker: null, method: "GET" })
+    ).toStrictEqual({});
+  });
+});
 
 describe("smoke", () => {
   it("should find nothing missing when the body closes the document and holds the marker", () => {
@@ -287,7 +312,7 @@ describe("smoke", () => {
     ]);
   });
 
-  it("should request every page route, the favicon, the search engine files, the avatar path, the preview image and the shared addresses when the smoke run boots the Worker", () => {
+  it("should request every page route, the favicon, the search engine files, the avatar path, the saves path, the preview image and the shared addresses when the smoke run boots the Worker", () => {
     expect(ROUTES.map((route) => route.path)).toStrictEqual([
       "/",
       "/login",
@@ -299,6 +324,9 @@ describe("smoke", () => {
       "/items/tm-frontend?from=smoke",
       "/profile",
       "/api/avatars",
+      "/api/saves",
+      "/api/saves",
+      "/api/saves",
       "/og",
       "/items/tm-frontend",
       "/items/start/2",

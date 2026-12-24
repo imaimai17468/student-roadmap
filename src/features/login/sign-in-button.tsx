@@ -1,8 +1,8 @@
 import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { signIn } from "@/shared/infrastructure/auth/sign-in/sign-in";
 import { Button } from "@/shared/ui/button";
-import { signIn } from "./sign-in.ts";
 
 export const SignInButton = () => {
   const [pending, setPending] = useState(false);
@@ -23,7 +23,7 @@ export const SignInButton = () => {
 
   const handleSignIn = (): Promise<void> => {
     setPending(true);
-    return signIn().then((outcome) => {
+    return signIn({ failed: "/login", signedIn: "/" }).then((outcome) => {
       switch (outcome.kind) {
         case "failed": {
           setPending(false);

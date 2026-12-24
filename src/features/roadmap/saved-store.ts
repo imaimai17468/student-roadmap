@@ -7,8 +7,8 @@ export type SavedStorage = Pick<Storage, "getItem" | "setItem">;
 /** A value kept in storage as text under one key, for `useSyncExternalStore`. */
 export interface SavedStore<A> {
   readonly getSnapshot: () => A;
-  /** Shows `value` at once and saves it, where storage takes the write. */
-  readonly save: (value: A) => void;
+  /** Shows `value` at once and saves it, and answers whether storage took the write. */
+  readonly save: (value: A) => boolean;
   readonly subscribe: (listener: () => void) => () => void;
 }
 
@@ -58,10 +58,11 @@ export const createSavedStore = <A>(
     return state.current;
   };
 
-  const save = (value: A): void => {
+  const save = (value: A): boolean => {
     state.current = value;
-    write(encode(value));
+    const written = write(encode(value));
     changes.notify();
+    return Option.isSome(written);
   };
 
   return { getSnapshot, save, subscribe: changes.subscribe };
