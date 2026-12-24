@@ -56,7 +56,7 @@ export const tourTargetsOf = (tour: Tour): readonly string[] => {
 /** Whether a dialog other than the tour is on screen over the map. */
 export type DialogStage = "closed" | "open";
 
-/** Whether any of the dialogs whose stages are `stages` is on screen. */
+/** Whether any of the dialogs and panels whose stages are `stages` is on screen. */
 export const dialogStageOf = (stages: readonly string[]): DialogStage => {
   if (stages.every((stage) => stage === "closed")) {
     return "closed";

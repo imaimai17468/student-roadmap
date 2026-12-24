@@ -20,6 +20,20 @@ describe(createViewStore, () => {
     ]);
   });
 
+  it("should head for the view a glide ends at, and for the view itself again, when a view is shown on its own after it", () => {
+    const store = createViewStore({ scale: 1, x: 0, y: 0 });
+    const opened = store.getHeading();
+    store.show({ scale: 2, x: 0, y: 0 }, { scale: 8, x: 1, y: 1 });
+    const gliding = store.getHeading();
+    store.show({ scale: 3, x: 0, y: 0 });
+
+    expect([opened, gliding, store.getHeading()]).toStrictEqual([
+      { scale: 1, x: 0, y: 0 },
+      { scale: 8, x: 1, y: 1 },
+      { scale: 3, x: 0, y: 0 },
+    ]);
+  });
+
   it("should stop telling a subscriber when it unsubscribed", () => {
     const store = createViewStore({ scale: 1, x: 0, y: 0 });
     const listener = vi.fn<() => void>();
